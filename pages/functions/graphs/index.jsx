@@ -1522,7 +1522,9 @@ A function can have zero, one, or many $x$-intercepts. The parabola $f(x) = x^2 
 Finding the $x$-intercept of $f(x) = 2x - 6$ by putting $x = 0$ gives $-6$, which belongs to the $y$-intercept $(0, -6)$. For the $x$-intercept the output is set to zero: $2x - 6 = 0$, so the point is $(3, 0)$.
 [Read more](!#pitfall-setting-the-wrong-variable-to-zero)]@
 
-The $x$-intercepts are the zeros of the function, and finding them is equivalent to solving the equation $f(x) = 0$. This connection makes intercepts central to both graphing and equation-solving. The table below sets the two intercept types side by side with their algebraic methods, graphical meaning, and count.`,
+The $x$-intercepts are the zeros of the function, and finding them is equivalent to solving the equation $f(x) = 0$. This connection makes intercepts central to both graphing and equation-solving. The [Roots of a Function Calculator](!/functions/calculators/roots-of-a-function) finds the $x$-intercepts of any function on an interval and marks them on the graph. The table below sets the two intercept types side by side with their algebraic methods, graphical meaning, and count.
+
+For the intercepts of your own function, worked out step by step, use the [intercepts calculator](https://functionsexplorer.com/calculators/intercepts) on Functions Explorer.`,
     before: ``,
     after: ``,
     link: '',
@@ -1587,7 +1589,7 @@ Trace features allow reading coordinates of points on the graph. Moving along th
 @academic[fact,aside:true,width:35%:A fast wave disguised as a slow one
 A plotter that computes points every $0.1$ units and joins them draws $\\sin(x + 20\\pi x)$ exactly like $\\sin x$: at each $x = 0.1k$ the extra $20\\pi x = 2\\pi k$ is a whole number of turns. The true graph swings about ten times per unit.]@
 
-Built-in tools find intercepts, maxima, minima, and intersections. These calculations may be numerical approximations rather than exact answers, but they provide valuable information quickly.
+Built-in tools find intercepts, maxima, minima, and intersections. These calculations may be numerical approximations rather than exact answers, but they provide valuable information quickly. The [Graphing Calculator](!/functions/calculators/graphing-calculator) on this site works this way: type an equation and the graph appears, with intercepts, turning points and intersections marked.
 
 Technology has limitations. It cannot show true asymptotic behavior — only increasingly steep curves within the finite window. It cannot reveal holes unless the software is designed to indicate them. Resolution limits mean that rapid oscillations may appear as solid bands.
 

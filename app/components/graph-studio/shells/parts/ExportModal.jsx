@@ -7,6 +7,11 @@
 //                   theme can be chosen
 //   Scene           the scene document as JSON: the graph itself, which
 //                   any shell can open again
+//   Save as illustration
+//                   the same scene as a saved-scene record (id, title,
+//                   subject, concept, pages that use it), ready to be kept
+//                   in a data file and turned into a lesson picture by
+//                   illustration-build.js
 //
 //   <ExportModal open={open} onClose={() => setOpen(false)}
 //                graphRef={graphRef} scene={doc} fileName="my-graph" />
@@ -19,7 +24,8 @@ import { getTheme, themeNames } from '../../themes/themes.js';
 const TABS = [
   { key: 'png', label: 'Picture (PNG)' },
   { key: 'svg', label: 'Picture (SVG)' },
-  { key: 'scene', label: 'Scene' }
+  { key: 'scene', label: 'Scene' },
+  { key: 'illustration', label: 'Save as illustration' }
 ];
 const SIZES = [
   { key: 'screen', label: 'As on screen' },
@@ -55,6 +61,7 @@ export default function ExportModal(props) {
   const [sizeKey, setSizeKey] = useState('screen');
   const [svgTheme, setSvgTheme] = useState('');       // '' = the theme on screen
   const [copied, setCopied] = useState(false);
+  const [record, setRecord] = useState({ title: '', subject: '', concept: '', tool: 'calculator', page: '', section: '' });
 
   useEffect(() => { if (open) setCopied(false); }, [open, tab]);
 
@@ -71,6 +78,21 @@ export default function ExportModal(props) {
     return graph.getSVG(opts);
   }, [open, graph, tab, size, svgTheme, doc]);
   const json = useMemo(() => (open && tab === 'scene' ? JSON.stringify(doc, null, 2) : ''), [open, tab, doc]);
+  // a saved-scene record: the scene without its settings for the screen
+  const recordJson = useMemo(() => {
+    if (!open || tab !== 'illustration') return '';
+    const title = record.title || doc.authoring.title || 'Untitled';
+    const out = {
+      id: safeName(title),
+      title,
+      subject: record.subject,
+      concept: record.concept,
+      tool: record.tool,
+      scene: { expressions: doc.expressions.map(({ id, text, color, hidden, slider, lock, width, dashed }) => ({ id, text, color, hidden, slider, lock, width, dashed })), view: doc.view },
+      usedOn: record.page ? [{ page: record.page, section: record.section }] : []
+    };
+    return JSON.stringify(out, null, 2);
+  }, [open, tab, doc, record]);
 
   const copy = text => {
     if (!navigator.clipboard) return;
@@ -85,6 +107,7 @@ export default function ExportModal(props) {
       {copied && <span style={{ fontSize: 12, color: ui.textMuted, marginRight: 'auto' }}>Copied</span>}
       {tab === 'svg' && <button type="button" style={modalButtonStyle(ui)} onClick={() => copy(svg)}>Copy SVG</button>}
       {tab === 'scene' && <button type="button" style={modalButtonStyle(ui)} onClick={() => copy(json)}>Copy</button>}
+      {tab === 'illustration' && <button type="button" style={modalButtonStyle(ui, true)} onClick={() => copy(recordJson)}>Copy</button>}
       {tab === 'png' && <button type="button" style={modalButtonStyle(ui, true)} disabled={!png} onClick={() => png && download(png, `${name}.png`)}>Download PNG</button>}
       {tab === 'svg' && <button type="button" style={modalButtonStyle(ui, true)} onClick={() => downloadText(svg, 'image/svg+xml', `${name}.svg`)}>Download SVG</button>}
       {tab === 'scene' && <button type="button" style={modalButtonStyle(ui, true)} onClick={() => downloadText(json, 'application/json', `${name}.json`)}>Download JSON</button>}
@@ -130,6 +153,27 @@ export default function ExportModal(props) {
             </div>
             <div className="gs-export-svg" style={{ ...previewBox, lineHeight: 0 }} dangerouslySetInnerHTML={{ __html: svg }} />
             <style>{'.gs-export-svg svg{max-width:100%;height:auto;display:block;margin:0 auto}'}</style>
+          </>
+        )}
+
+        {tab === 'illustration' && (
+          <>
+            <div style={{ fontSize: 12, color: ui.textMuted, marginBottom: 8 }}>A lesson picture of this graph is made from a saved scene. Fill in what it shows and where it goes, then copy the record into the subject's file in app/api/db/repositories/saved-scenes.</div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 8, marginBottom: 10 }}>
+              {[['title', 'Title'], ['subject', 'Subject'], ['concept', 'Concept'], ['page', 'Page address'], ['section', 'Section']].map(([k, label]) => (
+                <label key={k} style={{ display: 'grid', gap: 3, fontSize: 12, color: ui.textMuted }}>{label}
+                  <input type="text" value={record[k]} onChange={e => setRecord(r => ({ ...r, [k]: e.target.value }))} aria-label={label}
+                    style={{ ...select, padding: '6px 8px', fontSize: 13 }} />
+                </label>
+              ))}
+              <label style={{ display: 'grid', gap: 3, fontSize: 12, color: ui.textMuted }}>Opens in
+                <select value={record.tool} onChange={e => setRecord(r => ({ ...r, tool: e.target.value }))} style={{ ...select, padding: '6px 8px', fontSize: 13 }}>
+                  <option value="calculator">Calculator</option>
+                  <option value="explorer">Explorer</option>
+                </select>
+              </label>
+            </div>
+            <pre style={{ ...previewBox, margin: 0, padding: 12, fontSize: 12, lineHeight: 1.5, fontFamily: ui.fontMono, color: ui.text, whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>{recordJson}</pre>
           </>
         )}
 

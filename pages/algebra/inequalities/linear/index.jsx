@@ -15,6 +15,22 @@ import renderFunctionPlotV2 from '@/app/utils/illustrations/functions/graphs/fun
 import renderFunctionPlotV4 from '@/app/utils/illustrations/functions/graphs/functionPlot.v4'
 import CaseSplit from '@/app/components/infographics/CaseSplit/CaseSplit'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
+import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
+
+// FormulaSheet (card) 2026-11-19: replaces the table obj3Table (multi-step linear inequalities: step, action, example); actions and examples taken from the table.
+const linearInequalityStepsCard = {
+  columns: [
+    { key: 'name', label: 'Step', kind: 'name' },
+    { key: 'formula', label: 'Example', kind: 'formula' },
+  ],
+  rows: [
+    { name: '1. Clear parentheses (distribute)', formula: '$3(x - 2) < 9 \\;\\to\\; 3x - 6 < 9$' },
+    { name: '2. Clear fractions or decimals (multiply by LCD or $10^n$: must be positive)', formula: '$\\frac{x}{3} + 1 < 5 \\;\\to\\; \\times 3 \\;\\to\\; x + 3 < 15$' },
+    { name: '3. Gather variable terms on one side', formula: '$4x - 7 \\leq 2x + 11 \\;\\to\\; 2x - 7 \\leq 11$' },
+    { name: '4. Gather constants on the other side', formula: '$2x - 7 \\leq 11 \\;\\to\\; 2x \\leq 18$' },
+    { name: '5. Isolate the variable: flip direction if dividing by a negative', formula: '$2x \\leq 18 \\;\\to\\; x \\leq 9$ $\\quad$ $-2x > 8 \\;\\to\\; x < -4$' },
+  ],
+}
 import IntervalLine from '@/app/components/infographics/IntervalLine/IntervalLine'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
@@ -1004,11 +1020,15 @@ $$ax + b < 0$$]@`,
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
-          <div
-            key={'obj3-table'}
-            style={tableWrapStyle}
-            dangerouslySetInnerHTML={{ __html: obj3Table }}
-          />,
+          <DiagramFrame
+            key={'formula-sheet-linear-inequality-five-steps'}
+            id="linear-inequality-five-steps"
+            title="Solving a Linear Inequality in Five Steps"
+            source="/algebra/inequalities/linear"
+            related={false}
+          >
+            <FormulaSheet data={linearInequalityStepsCard} variant="card" />
+          </DiagramFrame>,
         ]
     },
     {

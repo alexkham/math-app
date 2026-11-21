@@ -12,6 +12,8 @@
 //   <ExplorerShell analysisRange={[-20, 20]} links={{ tools: { domain: '/my/page' } }} />
 //   <ExplorerShell calculatorHref="/graphing-calculator" />   adds "Open in Calculator"
 //   <ExplorerShell initialExpression="a sin(bx) + c" initialParams={{ a: 2 }} />
+//   input="text" types the functions in plain text boxes instead of the
+//   math editor (recorded demos type into those).
 //
 // Letters other than x are parameters. Each gets a slider in a strip
 // under the expression box; every property and marker follows it.
@@ -38,7 +40,7 @@ import { Tex } from './parts/MathText.jsx';
 import SliderControl from './parts/SliderControl.jsx';
 import MathInput from './parts/MathInput.jsx';
 import ComparePanel, { COMPARE_COLOR } from './explorer/ComparePanel.jsx';
-import { createScene, analyzeFunction, readFunction, pickFunction, functionRows, numberText, valueAt, markersIn, antiderivative, areaPolygon, compareFunctions, sceneHash, readSceneHash } from '../engine/index.js';
+import { createScene, analyzeFunction, readFunction, pickFunction, functionRows, numberText, valueAt, markersIn, antiderivative, areaPolygon, compareFunctions, sceneHash, readSceneHash, readSceneLink } from '../engine/index.js';
 import { getTheme } from '../themes/themes.js';
 import { T, ExplorerContext, buildDefaultLinks, mergeLinks } from './explorer/explorerTokens.js';
 import {
@@ -136,6 +138,8 @@ export default function ExplorerShell(props) {
     compareWith,               // a second function to open with, e.g. 'x + 2'; Compare is then on
     calculatorHref,            // address of a page with the Calculator shell
     linkParam = 'scene',       // name used in the address: …#scene=…; null to ignore links
+    savedScenes,               // records of repositories/saved-scenes: opens …?scene=<id>
+    input = 'math',            // 'math' or 'text' (plain text boxes, for recorded demos)
     onSearch, onSettings, onCompare, onAnimate
   } = props;
 
@@ -323,9 +327,10 @@ export default function ExplorerShell(props) {
   // from the same page.
   useEffect(() => {
     if (!linkParam || typeof window === 'undefined') return;
-    const scene = readSceneHash(window.location.hash, linkParam);
-    if (!scene) return;
-    try { window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search); } catch { /* address stays as it is */ }
+    const link = readSceneLink(window.location, savedScenes, linkParam);
+    if (!link) return;
+    const scene = link.scene;
+    try { window.history.replaceState(window.history.state, '', link.address); } catch { /* address stays as it is */ }
     const picked = pickFunction(scene);
     if (!picked) return;
     setParamState(prev => ({ ...prev, ...picked.params }));
@@ -478,6 +483,7 @@ export default function ExplorerShell(props) {
             onAnimate={toggleAnimate}
             animateOn={animateOn}
             calculatorLink={calculatorLink}
+            input={input}
           />
 
           {/* this row of the layout holds the g(x) box (while comparing) and the sliders */}
@@ -489,7 +495,9 @@ export default function ExplorerShell(props) {
               </span>
               <span style={{ fontSize: 13, color: COMPARE_COLOR, flexShrink: 0 }}><Tex tex="g(x)=" /></span>
               <div style={{ flex: '1 1 110px', minWidth: 110, display: 'flex', alignItems: 'center', minHeight: 30, boxSizing: 'border-box', padding: '0 10px', background: T.bg.subtle, border: `1px solid ${dataG && dataG.error ? COMPARE_COLOR : T.border.soft}`, borderRadius: T.radius.sm }}>
-                <MathInput value={expressionG} onChange={setExpressionG} ariaLabel="Second function of x, to compare with" placeholder="type a second function of x" fontSize={15} color={T.text.strong} accent={COMPARE_COLOR} />
+                {input === 'text'
+                  ? <input type="text" value={expressionG} onChange={ev => setExpressionG(ev.target.value)} aria-label="Second function of x, to compare with" placeholder="type a second function of x" spellCheck={false} autoComplete="off" style={{ width: '100%', border: 'none', outline: 'none', background: 'transparent', fontSize: 15, fontFamily: '"Cambria Math", Cambria, serif', color: T.text.strong, padding: '5px 0' }} />
+                  : <MathInput value={expressionG} onChange={setExpressionG} ariaLabel="Second function of x, to compare with" placeholder="type a second function of x" fontSize={15} color={T.text.strong} accent={COMPARE_COLOR} />}
               </div>
               {okG && <span className="gs-fb-family" style={{ display: 'inline-flex', alignItems: 'center', padding: '3px 9px', background: T.bg.subtle, border: `1px solid ${T.border.mid}`, borderRadius: 999, fontSize: 11.5, fontWeight: 500, color: COMPARE_COLOR, flexShrink: 0 }}>{dataG.family}</span>}
               <button type="button" onClick={toggleCompare} title="Stop comparing" aria-label="Stop comparing"
@@ -498,7 +506,7 @@ export default function ExplorerShell(props) {
           )}
           {animateOn && (() => {
             const slope = ok ? data.fnPrime(cursorX) : NaN;
-            const two = v => (v === null || !Number.isFinite(v) ? '\\text{—}' : v.toFixed(2));
+            const two = v => (v === null || !Number.isFinite(v) ? '\\text{—}' : v.toFixed(2).replace(/^-(0\.00)$/, '$1'));
             const round = { width: 26, height: 26, minWidth: 0, padding: 0, flexShrink: 0, boxSizing: 'border-box', border: `1px solid ${T.border.strong}`, background: '#fff', color: T.text.body, cursor: 'pointer', lineHeight: 1 };
             return (
               <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '6px 14px', borderBottom: `1px solid ${T.border.soft}`, background: T.bg.panel, overflow: 'hidden' }}>

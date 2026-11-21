@@ -101,7 +101,13 @@ function simpson(f, a, b, n = 2000) {
 }
 export function conceptScope({ values = {}, constants = {}, functions = {}, derived = [] } = {}) {
   const scope = { ...constants, ...values };
-  for (const name of Object.keys(functions)) if (typeof functions[name] === 'function') scope[name] = healed(functions[name]);
+  // f is healed (a lone hole takes the value its neighbours agree on);
+  // f_raw is the function as written, for rules that must see the hole
+  for (const name of Object.keys(functions)) {
+    if (typeof functions[name] !== 'function') continue;
+    scope[name] = healed(functions[name]);
+    scope[`${name}_raw`] = functions[name];
+  }
   for (const d of derived) {
     if (!d || !d.name) continue;
     if (d.sum !== undefined) {

@@ -10,7 +10,9 @@ import '@/pages/pages.css'
 import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
 // Canonical per-family explanations live in getStaticProps below (SSR/SEO-visible);
 // the component renders them as the info panel's "Family" tab.
-import FunctionAsymptotes from '../../../../app/components/functions/asymptotes/FunctionAsymptotes'
+// the main tool of the page, and of its demos, is Graph Studio's Concept tool
+import ConceptShell from '@/app/components/graph-studio/shells/ConceptShell.jsx'
+import asymptotesConcept from '@/app/components/graph-studio/shells/concepts/asymptotes.js'
 import asymDiagrams from '../../../../app/components/functions/asymptotes/functionAsymptotesDiagrams'
 import demoUnitFrame from '../../../../app/components/demo-unit/demoUnitFrame'
 import RelatedTools from '@/app/components/related-tools/RelatedTools'
@@ -44,17 +46,11 @@ export async function getStaticProps(){
 
     obj1: {
       title: `Getting Started with the Visualizer`,
-      content: `Open the page and three panels appear. On the left is the **function picker** with eleven [functions](!/functions/basics#1) grouped by the type of asymptote they have — vertical only, horizontal only, both, or oblique. In the center is the **plot panel** with the function curve in blue and its [asymptotes](!/functions/properties#13) drawn as dashed lines:
+      content: `The tool has three parts. Across the top runs a bar with the **Function** menu and the buttons for zooming, the starting view, saving a picture and full screen. On the left is the graph. On the right is the explanation, with the controls under it.
 
-• **Red dashed verticals** mark vertical asymptotes
-• **Green dashed horizontals** mark horizontal asymptotes
-• **Purple dashed slants** mark oblique asymptotes
+The graph shows the base function $f$ as a dashed gray curve and the transformed function $g(x) = a \\cdot f(b(x - h)) + k$ in blue, with its asymptotes drawn as dashed lines: **red** for vertical, **green** for horizontal, **amber** for slant. The explanation lists each one with its equation.
 
-Below the plot, a **detected asymptotes panel** lists each one as a colored pill with its equation. For vertical asymptotes it also shows the one-sided limits ($x \\to c^-$ and $x \\to c^+$, each tagged $+\\infty$ or $-\\infty$). On the right is the **info panel** with three tabs — Detected (state-specific), Family (the chosen function) and Concepts (general theory).
-
-The page launches with the [reciprocal function](!#the-reciprocal-function) $1/x$. The plot shows the two-branch hyperbola, a red dashed vertical line at $x = 0$, and a green dashed horizontal at $y = 0$ — the canonical example of a function with both kinds of asymptote.
-
-The **S**, **M**, **L** and **XL** buttons above the plot set its height; the curves and readouts stay the same.`,
+The tool opens with the reciprocal $1/x$: a vertical asymptote $x = 0$ and a horizontal one $y = 0$ on both sides.`,
       before: ``,
       after: ``,
       link: '',
@@ -62,16 +58,14 @@ The **S**, **M**, **L** and **XL** buttons above the plot set its height; the cu
 
     obj2: {
       title: `Picking a Function`,
-      content: `The picker groups eleven functions by which asymptotes they have:
+      content: `The **Function** menu groups eleven functions by which asymptotes they have:
 
-• [Vertical only](!#families-with-vertical-asymptotes-only) — [Logarithm](!#the-logarithmic-family) $\\ln(x)$ (VA at $x = 0$), [Tangent](!#the-tangent-family) (VAs at $\\pi/2 + n\\pi$)
-• [Horizontal only](!#families-with-horizontal-asymptotes-only) — [Exponential decay](!#exponential-decay) $e^{-x}$, [the bell](!#the-bell-curve) $1/(1+x^2)$, [Arctangent](!#the-arctangent-function), [Logistic](!#the-logistic-curve)
-• [Both V and H](!#families-with-both-asymptote-types) — [Reciprocal](!#the-reciprocal-function) $1/x$, [the shifted rational](!#the-shifted-rational-function) $(x+1)/(x-1)$, [the three-branch rational](!#the-three-branch-rational-function) $x/(x^2-1)$
-• [Oblique](!#oblique-asymptotes) — [the classic](!#the-classic-oblique-function) $x + 1/x$, [the oblique rational](!#the-oblique-rational-function) $(x^2 - 1)/x$
+• [Vertical only](!#families-with-vertical-asymptotes-only) — the logarithm and the tangent, whose vertical asymptotes repeat every $\\pi$.
+• [Horizontal only](!#families-with-horizontal-asymptotes-only) — exponential decay, $1/(1 + x^2)$, arctan and the logistic curve; arctan and the logistic curve level off at **different** heights on the two sides.
+• [Vertical and horizontal](!#families-with-both-asymptote-types) — the reciprocal, $(x + 1)/(x - 1)$ and $x/(x^2 - 1)$, which has two vertical asymptotes.
+• [Slant](!#oblique-asymptotes) — $x + 1/x$ and $(x^2 - 1)/x$, both with the slant asymptote $y = x$.
 
-The grouping is a teaching tool. **Arctan** is the classic two-different-HA example — $\\pi/2$ on the right, $-\\pi/2$ on the left. **Exponential decay** is the classic one-sided HA — converges on the right, blows up on the left. **$x/(x^2-1)$** has two VAs ($x = \\pm 1$) and one HA ($y = 0$). **$(x^2-1)/x$** simplifies to $x - 1/x$, so its oblique asymptote is $y = x$.
-
-Clicking any entry switches the function and resets [transformation](!/functions/visual-tools/transformations) parameters to defaults.`,
+A new function keeps the slider values.`,
       before: ``,
       after: ``,
       link: '',
@@ -79,50 +73,44 @@ Clicking any entry switches the function and resets [transformation](!/functions
 
     obj3: {
       title: `Reading the Plot`,
-      content: `The plot uses **color as a type code** — every visual element's color tells you what kind of asymptote it is.
+      content: `The colours are a type code:
 
-• **Blue solid** — the function curve itself, $g(x)$
-• **Red dashed verticals** — vertical asymptotes. The curve heads toward $\\pm\\infty$ as $x$ approaches the line.
-• **Green dashed horizontals** — horizontal asymptotes. The curve flattens out toward the line as $x \\to \\pm\\infty$.
-• **Purple dashed slants** — oblique asymptotes. The curve approaches the slanted line at infinity.
+• **Blue curve** — the transformed function $g$; **dashed gray** — the base function $f$ (switch it off under the controls).
+• **Red dashed vertical lines** — vertical asymptotes, where $g$ shoots off to $\\pm\\infty$.
+• **Green dashed horizontal lines** — horizontal asymptotes, the heights $g$ levels off at far to the left or right.
+• **Amber dashed sloping line** — a slant asymptote, the line $g$ hugs far out.
 
-Each line is labeled with its equation directly on the plot. The detector finds all asymptotes numerically at render time, so when you transform the function with sliders, the dashed lines move with it.
-
-A key visual: the function curve **can cross** a horizontal or oblique asymptote in the middle, but never crosses a vertical asymptote (because the function isn't defined there). The asymptote is about long-term behavior, not a barrier the curve must stay away from.`,
+The switch **Asymptotes** hides or shows all three kinds at once.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj4: {
-      title: `The Detected Asymptotes Panel`,
-      content: `Below the plot, a panel organizes the detected asymptotes by type with color-coded pills:
+      title: `The Asymptotes in the Explanation`,
+      content: `Under **For the current setup**, the explanation lists every asymptote of $g$ with its equation, worked out from the sliders:
 
-• **Vertical section** — one row per VA. Each row shows the equation $x = c$ as a red pill, followed by the one-sided limit information: $x \\to c^-$ tagged with $+\\infty$ or $-\\infty$, and $x \\to c^+$ similarly. Reading $1/(x-1)$ for example: $x \\to 1^-: -\\infty$ and $x \\to 1^+: +\\infty$ — the curve drops to negative infinity from the left and rises to positive infinity from the right.
+• **Vertical** — each $x = \\ldots$; for the tangent, the whole family $x = \\ldots + n \\cdot \\ldots$.
+• **Horizontal** — each $y = \\ldots$, and on which side: both sides, or only as $x \\to +\\infty$ or $x \\to -\\infty$.
+• **Slant** — the line $y = mx + n$.
 
-• **Horizontal section** — one row per HA. The pill shows $y = L$ in green, followed by which direction the limit applies: $x \\to +\\infty$, $x \\to -\\infty$, or $x \\to \\pm\\infty$ (when both sides converge to the same value).
-
-• **Oblique section** — one row per oblique asymptote. The pill shows $y = mx + b$ in purple with the side indicator.
-
-A counter at the top of the panel reads the total: "$3$ total" for the reciprocal-with-shift case, for example.`,
+These are exact, not searched for: each base function brings its own asymptotes, and the formulas of the next section move them. With $b = 0$ the function becomes a constant and has none of its own, which the explanation says.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj5: {
-      title: `One-Sided Limits at Vertical Asymptotes`,
-      content: `Not every vertical asymptote behaves the same on both sides. The visualizer probes each VA from the left and from the right separately, then reports each one-sided limit independently.
+      title: `One-Sided Behaviour at Vertical Asymptotes`,
+      content: `Not every vertical asymptote behaves the same on both sides. Three patterns show up among the functions here:
 
-Three patterns show up:
+• **Sign flip** — like $1/x$ at $x = 0$: $-\\infty$ from the left, $+\\infty$ from the right. The curve dives on one side and climbs on the other.
 
-• **Sign-flip** (the curve crosses infinity) — like $1/x$ at $x = 0$. Left limit: $-\\infty$. Right limit: $+\\infty$. The curve flies down on the left, up on the right.
+• **Same sign** — like $x/(x^2 - 1)$ near its poles, or $1/x^2$: both sides head the same way.
 
-• **Same-sign blow-up** — like $1/x^2$ at $x = 0$. Both sides go to $+\\infty$. The curve forms an upside-down bowl with its peak hidden at the asymptote.
+• **One-sided** — like $\\ln x$ at $x = 0$: only the right side exists, because the function is not defined for $x < 0$.
 
-• **One-sided** — like $\\ln(x)$ at $x = 0$. Only the right side is defined; the function isn't real for $x < 0$. The panel shows only the right limit and omits the left entry entirely.
-
-Watching the symbols ($+\\infty$ vs $-\\infty$, present vs absent) gives you the full behavior at the asymptote without needing to compute limits by hand.`,
+Look at the blue curve beside each red line to read which pattern you have; the one-sided limits are worked out in the [Limits](!/calculus/visual-tools/limit) tool.`,
       before: ``,
       after: ``,
       link: '',
@@ -130,16 +118,14 @@ Watching the symbols ($+\\infty$ vs $-\\infty$, present vs absent) gives you the
 
     obj6: {
       title: `Transforming and Tracking Asymptotes`,
-      content: `Four sliders apply the affine [transformation](!/functions/transformations#2) $g(x) = a \\cdot f(b(x - h)) + k$:
+      content: `The sliders apply the [transformation](!/functions/transformations#2) $g(x) = a \\cdot f(b(x - h)) + k$, split between two tabs:
 
-• $a$ — **vertical scale** rescales the output. Horizontal asymptotes move with $a$: a HA at $y = L$ becomes $y = aL + k$.
-• $k$ — **vertical shift** lifts the whole curve. HAs shift by $k$; verticals are unaffected.
-• $b$ — **horizontal scale** stretches the input. VAs move: $x = c$ becomes $x = c/b + h$.
-• $h$ — **horizontal shift** translates left/right. Verticals shift by $h$; HAs are unaffected.
+• **Input: b, h** — they move the **vertical** asymptotes: $x = c$ becomes $x = h + c/b$. A negative $b$ also swaps the two ends of the graph, and with them the horizontal asymptotes of the two sides.
+• **Output: a, k** — they move the **horizontal** asymptotes: $y = L$ becomes $y = aL + k$. The vertical ones stay.
 
-Concrete example: start on the reciprocal, default parameters — VA at $x = 0$, HA at $y = 0$. Drag $h$ to $+2$ — the VA tracks to $x = 2$. Drag $k$ to $+3$ — the HA tracks to $y = 3$. The dashed lines move in real time, and the detector's labels update accordingly.
+A slant asymptote $y = mx + n$ moves with all four: it becomes $y = amb\\,x + (an + k - amb\\,h)$.
 
-The detection is purely numerical — no formula manipulation — so even fairly complex compositions like the shifted-and-scaled tangent get correct asymptote labeling.`,
+Example: on the reciprocal, drag $h$ to $2$ and the red line moves to $x = 2$; open the other tab and drag $k$ to $3$, and the green line moves to $y = 3$.`,
       before: ``,
       after: ``,
       link: '',
@@ -147,7 +133,7 @@ The detection is purely numerical — no formula manipulation — so even fairly
 
     obj7: {
       title: `Oblique Asymptotes`,
-      content: `An **oblique** (or **slant**) asymptote is a non-horizontal line $y = mx + b$ that the curve approaches at infinity. Two functions in the picker demonstrate this:
+      content: `An **oblique** (or **slant**) asymptote is a non-horizontal line $y = mx + b$ that the curve approaches at infinity. Two functions in the menu demonstrate this:
 
 • [The classic oblique](!#the-classic-oblique-function) $x + 1/x$ — at large $|x|$, the $1/x$ term shrinks to zero, leaving $y = x$. The asymptote is the line $y = x$ through the origin.
 • [The oblique rational](!#the-oblique-rational-function) $(x^2 - 1)/x$ — polynomial-divide to get $x - 1/x$. Same oblique asymptote: $y = x$.
@@ -198,7 +184,7 @@ The visualizer lets you build intuition by watching the dashed lines emerge from
       title: `Related Concepts and Tools`,
       content: `**[Limits at Infinity](!/calculus/limits/infinity#2)** — formal theory of $\\lim_{x \\to \\infty} f(x)$. Horizontal and oblique asymptotes are exactly these limits made visible.
 
-**[One-Sided Limits](!/calculus/limits/one-sided)** — the $x \\to c^-$ and $x \\to c^+$ notation in the VA panel. Vertical asymptotes correspond to one-sided limits being $\\pm\\infty$.
+**[One-Sided Limits](!/calculus/limits/one-sided)** — the $x \\to c^-$ and $x \\to c^+$ notation for the two sides of a vertical asymptote. Vertical asymptotes correspond to one-sided limits being $\\pm\\infty$.
 
 **[Rational Functions](!/functions/families#8)** — the natural home of asymptotes. Polynomial-division and degree comparisons let you find HAs and OAs algebraically; setting the denominator to zero gives VA candidates.
 
@@ -222,7 +208,7 @@ The visualizer lets you build intuition by watching the dashed lines emerge from
 
     obj11: {
       title: `Families with Vertical Asymptotes Only`,
-      content: `Two functions in the picker have vertical asymptotes and nothing else: the [logarithm](!#the-logarithmic-family), whose single wall stands at its domain edge, and the [tangent](!#the-tangent-family), whose walls repeat forever at every half-period. They bracket the two ways a vertical asymptote arises — a domain boundary the function cannot cross, and a periodic division by zero.
+      content: `Two functions in the menu have vertical asymptotes and nothing else: the [logarithm](!#the-logarithmic-family), whose single wall stands at its domain edge, and the [tangent](!#the-tangent-family), whose walls repeat forever at every half-period. They bracket the two ways a vertical asymptote arises — a domain boundary the function cannot cross, and a periodic division by zero.
 
 Neither function settles toward any height at infinity: the logarithm keeps climbing (ever more slowly), and tangent never stops cycling. That is what "vertical only" means — singular behavior without end-behavior flattening.`,
       before: ``, after: ``, link: '',
@@ -231,7 +217,7 @@ Neither function settles toward any height at infinity: the logarithm keeps clim
       title: `The Logarithmic Family`,
       content: `The natural logarithm $\\ln(x)$ is the cleanest one-sided vertical asymptote in elementary mathematics: a single wall at $x = 0$, approached from the right only.`,
       before: ``,
-      after: `The one-sidedness is the point: for $x < 0$ the function simply does not exist, so the [detected asymptotes panel](!#the-detected-asymptotes-panel) reports only the right-hand limit, $x \\to 0^+ : -\\infty$, and omits the left entry entirely — the pattern examined in [One-Sided Limits](!#one-sided-limits-at-vertical-asymptotes).
+      after: `The one-sidedness is the point: for $x < 0$ the function simply does not exist, so the [list in the explanation](!#the-asymptotes-in-the-explanation) gives only the right-hand limit, $x \\to 0^+ : -\\infty$, and omits the left entry entirely — the pattern examined in [One-Sided Limits](!#one-sided-behaviour-at-vertical-asymptotes).
 
 There is no horizontal asymptote: $\\ln(x)$ grows without bound. It just does so at an ever-decreasing pace — a slow climb that is easy to mistake for flattening until you scroll the plot.
 
@@ -244,14 +230,14 @@ Drag the horizontal shift $h$ and the wall tracks to $x = h$; the [transformatio
       before: ``,
       after: `Each wall is a sign-flip asymptote — the curve leaves through $+\\infty$ on one side and re-enters from $-\\infty$ on the other — and between consecutive walls the function sweeps the entire real line once.
 
-The walls come from $\\tan(x) = \\sin(x)/\\cos(x)$: wherever cosine vanishes, the ratio blows up. Because cosine has infinitely many zeros, no other elementary function in the picker matches tangent's asymptote count.
+The walls come from $\\tan(x) = \\sin(x)/\\cos(x)$: wherever cosine vanishes, the ratio blows up. Because cosine has infinitely many zeros, no other elementary function in the menu matches tangent's asymptote count.
 
 The horizontal-scale slider $b$ compresses the spacing: at $b = 2$ the walls stand $\\pi/2$ apart instead of $\\pi$. Watching the red lines re-space themselves live is the fastest way to internalize the input-transform rule $x = c/b + h$.`,
       link: '',
     },
     obj14: {
       title: `Families with Horizontal Asymptotes Only`,
-      content: `Four picker functions flatten toward a height without ever blowing up: [exponential decay](!#exponential-decay), the [bell curve](!#the-bell-curve), the [arctangent](!#the-arctangent-function), and the [logistic curve](!#the-logistic-curve). Between them they cover every horizontal-asymptote pattern: one-sided (decay), one line serving both directions (bell), two different lines (arctan), and a pair of lines boxing the curve in (logistic).
+      content: `Four functions in the menu flatten toward a height without ever blowing up: [exponential decay](!#exponential-decay), the [bell curve](!#the-bell-curve), the [arctangent](!#the-arctangent-function), and the [logistic curve](!#the-logistic-curve). Between them they cover every horizontal-asymptote pattern: one-sided (decay), one line serving both directions (bell), two different lines (arctan), and a pair of lines boxing the curve in (logistic).
 
 None of them has a vertical asymptote — each is defined and finite on the whole real line. Their interest lies entirely at infinity.`,
       before: ``, after: ``, link: '',
@@ -260,7 +246,7 @@ None of them has a vertical asymptote — each is defined and finite on the whol
       title: `Exponential Decay`,
       content: `The decay curve $e^{-x}$ is the textbook one-sided horizontal asymptote: it hugs $y = 0$ ever more tightly to the right, and explodes without bound to the left.`,
       before: ``,
-      after: `The asymmetry is the lesson. A horizontal asymptote is a statement about one direction of travel: here $f(x) \\to 0$ as $x \\to +\\infty$, while the limit as $x \\to -\\infty$ does not exist at all. The detected panel tags the green pill accordingly — $x \\to +\\infty$ only.
+      after: `The asymmetry is the lesson. A horizontal asymptote is a statement about one direction of travel: here $f(x) \\to 0$ as $x \\to +\\infty$, while the limit as $x \\to -\\infty$ does not exist at all. The explanation gives the horizontal asymptote with its side — $x \\to +\\infty$ only.
 
 The curve never touches its asymptote: $e^{-x}$ is strictly positive. But that is a special feature of this function, not a law — the [bell curve](!#the-bell-curve) shares the same asymptote and also never touches it, while other functions cross their HA freely.
 
@@ -273,7 +259,7 @@ Vertical shift $k$ moves the resting level: $y = k$ becomes the new floor, the m
       before: ``,
       after: `The denominator $1 + x^2$ is never zero, so there is no vertical asymptote anywhere: a rational function with poles nowhere on the real line. Peak value $1$ at $x = 0$, half-height at $x = \\pm 1$, and from there the long symmetric slide toward the green line.
 
-Because the function is even, both tails behave identically — the detected panel shows a single HA tagged $x \\to \\pm\\infty$, the both-sides case.
+Because the function is even, both tails behave identically — the explanation lists a single horizontal asymptote for $x \\to \\pm\\infty$, the both-sides case.
 
 Compare it with [exponential decay](!#exponential-decay): same asymptote, but the bell approaches it polynomially ($\\sim 1/x^2$) rather than exponentially — visibly slower once you look for it.`,
       link: '',
@@ -282,7 +268,7 @@ Compare it with [exponential decay](!#exponential-decay): same asymptote, but th
       title: `The Arctangent Function`,
       content: `Arctangent is the canonical two-asymptote function: it rises from $y = -\\pi/2$ on the far left to $y = +\\pi/2$ on the far right, a different horizontal asymptote on each side.`,
       before: ``,
-      after: `The two limits are genuinely different numbers — $\\lim_{x \\to -\\infty} = -\\pi/2$ and $\\lim_{x \\to +\\infty} = +\\pi/2$ — which is why the detected panel lists two separate green pills, each tagged with its own direction.
+      after: `The two limits are genuinely different numbers — $\\lim_{x \\to -\\infty} = -\\pi/2$ and $\\lim_{x \\to +\\infty} = +\\pi/2$ — which is why the explanation lists two separate horizontal asymptotes, each with its own side.
 
 The reason lives in the inverse relationship: arctangent undoes [tangent](!#the-tangent-family), so tangent's vertical walls at $\\pm\\pi/2$ become arctangent's horizontal ceilings. Inverting a function reflects its graph across $y = x$, and the reflection turns vertical asymptotes into horizontal ones.
 
@@ -302,7 +288,7 @@ Vertical scale $a$ and shift $k$ move both bounds together: floor $k$, ceiling $
     },
     obj19: {
       title: `Families with Both Asymptote Types`,
-      content: `Three rational functions in the picker carry vertical and horizontal asymptotes at once: the [reciprocal](!#the-reciprocal-function), the [shifted rational](!#the-shifted-rational-function) $(x+1)/(x-1)$, and the [three-branch rational](!#the-three-branch-rational-function) $x/(x^2 - 1)$. This is the classic rational-function situation — poles from the denominator's zeros, plus flattening at infinity because the degrees balance.
+      content: `Three rational functions in the menu carry vertical and horizontal asymptotes at once: the [reciprocal](!#the-reciprocal-function), the [shifted rational](!#the-shifted-rational-function) $(x+1)/(x-1)$, and the [three-branch rational](!#the-three-branch-rational-function) $x/(x^2 - 1)$. This is the classic rational-function situation — poles from the denominator's zeros, plus flattening at infinity because the degrees balance.
 
 Together the dashed lines form a scaffold: sketch the red walls and the green floor first, and the branches of the curve hang from that frame almost by themselves.`,
       before: ``, after: ``, link: '',
@@ -311,7 +297,7 @@ Together the dashed lines form a scaffold: sketch the red walls and the green fl
       title: `The Reciprocal Function`,
       content: `The reciprocal $1/x$ is the archetype — one vertical asymptote, one horizontal, two branches, and the page's opening view.`,
       before: ``,
-      after: `The vertical wall at $x = 0$ is a sign-flip: $x \\to 0^-$ dives to $-\\infty$, $x \\to 0^+$ soars to $+\\infty$ — the first pattern in [One-Sided Limits](!#one-sided-limits-at-vertical-asymptotes). The horizontal floor $y = 0$ catches both tails.
+      after: `The vertical wall at $x = 0$ is a sign-flip: $x \\to 0^-$ dives to $-\\infty$, $x \\to 0^+$ soars to $+\\infty$ — the first pattern in [One-Sided Limits](!#one-sided-behaviour-at-vertical-asymptotes). The horizontal floor $y = 0$ catches both tails.
 
 Every transformed reciprocal $\\frac{a}{b(x-h)} + k$ keeps exactly this structure with the lines moved to $x = h$ and $y = k$ — which makes it the cleanest function for practicing the [tracking rules](!#transforming-and-tracking-asymptotes): two sliders, two dashed lines, one-to-one correspondence.
 
@@ -348,7 +334,7 @@ The function is odd — symmetric through the origin — which the three-branch 
 
 There is also a vertical asymptote at $x = 0$ from the $1/x$ term, so the two branches each cling to the purple line at their far end and to the red wall at their near end. The upper branch bottoms out at $(1, 2)$, the lower peaks at $(-1, -2)$.
 
-Its picker partner, the [oblique rational](!#the-oblique-rational-function), hides the same structure inside a quotient — polynomial division is what uncovers it.`,
+Its partner in the menu, the [oblique rational](!#the-oblique-rational-function), hides the same structure inside a quotient — polynomial division is what uncovers it.`,
       link: '',
     },
     obj24: {
@@ -375,7 +361,7 @@ Zeros at $x = \\pm 1$ anchor the two branches to the axis on their way between w
   const faqQuestions = {
     obj1: {
       question: "What does the Asymptotes Visualizer do?",
-      answer: "It plots a function alongside all of its asymptotes — verticals in red, horizontals in green, obliques in purple — and lists each one in a panel below the graph with its equation and direction information. Eleven functions are organized by asymptote type, and four transformation sliders let you watch how shifts and scales move the asymptotes in real time."
+      answer: "It draws a function together with its asymptotes — vertical in red, horizontal in green, slant in amber — and lists their equations. Pick one of eleven functions grouped by asymptote type and transform it with four sliders; the asymptotes move with the curve, worked out exactly from the transformation."
     },
     obj2: {
       question: "What is a vertical asymptote?",
@@ -411,13 +397,13 @@ Zeros at $x = \\pm 1$ anchor the two branches to the axis on their way between w
         "priceCurrency": "USD"
       },
       "featureList": [
-        "Eleven functions grouped by asymptote type: vertical only, horizontal only, both, and oblique",
-        "Color-coded asymptotes: red vertical, green horizontal, purple oblique",
-        "Numerical detection at render time, so asymptotes track all transformations",
-        "One-sided limit probes at each vertical asymptote with plus or minus infinity tags",
-        "Detected asymptotes panel listing equations and direction indicators",
-        "Four transformation sliders to test how shifts and scales move asymptotes",
-        "Side info panel with state-specific listing and general asymptote theory"
+        "Eleven functions grouped by asymptote type: vertical only, horizontal only, both, and slant",
+        "Colour-coded asymptotes: red vertical, green horizontal, amber slant",
+        "Exact asymptotes that follow every transformation: x = h + c/b, y = aL + k",
+        "Horizontal asymptotes per side, including functions that level off at different heights",
+        "An explanation listing every asymptote with its equation",
+        "Input and Output tabs showing which sliders move which asymptotes",
+        "A Concepts tab on the three kinds of asymptote"
       ],
       "author": {
         "@type": "Organization",
@@ -566,137 +552,77 @@ Zeros at $x = \\pm 1$ anchor the two branches to the axis on their way between w
   };
 
   const instructions = [
-    'The picker on the left lists eleven functions in four groups: **Vertical only**, **Horizontal only**, **Both V and H** and **Oblique**. Tapping one switches the function and resets the parameters. [Learn more about picking a function](!#picking-a-function)',
-    'The four **Parameters** sliders set $a$, $k$, $b$ and $h$ in $g(x) = a \\cdot f(b(x - h)) + k$; the dashed lines move with the curve, the **Applied** chips light up for every changed value, and **Reset** restores the defaults. [Learn more about transforming and tracking asymptotes](!#transforming-and-tracking-asymptotes)',
-    'The plot draws the curve in solid blue, vertical asymptotes as red dashed lines, horizontal ones as green dashed lines and oblique ones as purple dashed slants. [Learn more about reading the plot](!#reading-the-plot)',
-    'The **S**, **M**, **L** and **XL** buttons set the height of the plot. [Learn more about the plot panel](!#getting-started-with-the-visualizer)',
-    'The **Detected asymptotes** panel under the plot lists every line found as a coloured pill with its equation, and counts the total. [Learn more about the detected asymptotes panel](!#the-detected-asymptotes-panel)',
-    'Each vertical row reports the two one-sided limits, $x \\to c^-$ and $x \\to c^+$, as $+\\infty$ or $-\\infty$; horizontal and oblique rows show the direction, $x \\to +\\infty$, $x \\to -\\infty$ or $x \\to \\pm\\infty$. [Learn more about one-sided limits](!#one-sided-limits-at-vertical-asymptotes)',
-    'The two **Oblique** functions add a purple slant $y = x$ that the curve approaches far from the origin. [Learn more about oblique asymptotes](!#oblique-asymptotes)',
-    'The info panel has three tabs: **Detected** writes out the asymptotes found, **Family** describes the chosen function, and **Concepts** explains the three kinds of asymptote. [Learn more about the info panel](!#getting-started-with-the-visualizer)',
+    'Pick a function in the **Function** menu at the top; the groups say which asymptotes it has. The slider values stay as they are. [Learn more about picking a function](!#picking-a-function)',
+    'Asymptotes are dashed lines: **red** vertical, **green** horizontal, **amber** slant. [Learn more about reading the plot](!#reading-the-plot)',
+    'The explanation lists every asymptote with its equation and, for a horizontal one, its side. [Learn more about the list](!#the-asymptotes-in-the-explanation)',
+    'The tab **Input: b, h** moves the vertical asymptotes, **Output: a, k** the horizontal ones. [Learn more about transforming](!#transforming-and-tracking-asymptotes)',
+    '▶ runs a slider by itself and **Reset** puts back the sliders of the tab; the switches hide the base curve or the asymptotes. The **Concepts** tab explains the three kinds.',
   ]
 
-  /* Animated demos (ToolDemoPlayer v3) against the real FunctionAsymptotes tool
-     (opens on Reciprocal). Range inputs in DOM order: 0 = a, 1 = k, 2 = b, 3 = h.
-     Only states whose detection was probed are used (see the page report). */
+  /* Animated demos (ToolDemoPlayer v3) against the Concept tool (ConceptShell with
+     the asymptotes data). It opens on Reciprocal, tab Input: b, h. Range inputs:
+     tab Input = 0 b, 1 h; tab Output = 0 a, 1 k. The Function menu is a <select>. */
   const demos = {
+    'getting-started-with-the-visualizer': {
+      title: 'Getting started',
+      script: [
+        { say: `g(x) = 1/x
+Red: the vertical asymptote x = 0.
+Green: the horizontal one, y = 0.` },
+        { wait: 3000 },
+        { say: `UNTICK Original function f
+Only g and its asymptotes are left.` },
+        { set: { css: 'input[type="checkbox"]', nth: 0 }, value: false },
+        { wait: 2400 },
+      ],
+    },
     'picking-a-function': {
       title: 'Picking a function',
       script: [
-        { say: `TAP Logistic
-Two green dashed lines.
+        { say: `PICK Logistic
+Two different green lines:
 y = 1 on the right, y = 0 on the left.` },
-        { click: { button: 'Logistic', exact: true } },
-        { wait: 2600 },
-        { say: `TAP 1 / (1 + x²)
-Bell curve. One green line y = 0.
-Same limit on both sides.` },
-        { click: { button: '1 / (1 + x²)', exact: true } },
-        { wait: 2600 },
-        { say: `TAP (x + 1) / (x − 1)
-Red dashed vertical x = 1.
-Curve splits into two branches there.` },
-        { click: { button: '(x + 1) / (x − 1)', exact: true } },
-        { wait: 2600 },
-        { say: `TAP x / (x² − 1)
-Two red verticals: x = −1, x = 1.
-Three branches.` },
-        { click: { button: 'x / (x² − 1)', exact: true } },
-        { wait: 2600 },
-        { say: `TAP x + 1/x
-Red x = 0 + purple slant y = x.
-Far out, curve hugs y = x.` },
-        { click: { button: 'x + 1/x', exact: true } },
-        { wait: 2800 },
+        { set: 'select', value: 'logistic' },
+        { wait: 3000 },
+        { say: `PICK Tangent
+Red lines every π, one between
+each pair of branches.` },
+        { set: 'select', value: 'tangent' },
+        { wait: 3000 },
+        { say: `PICK x + 1/x
+A slant asymptote, the amber line y = x.` },
+        { set: 'select', value: 'x-plus-1-over-x' },
+        { wait: 3000 },
       ],
     },
-    'the-detected-asymptotes-panel': {
-      title: 'Detected asymptotes panel',
+    'the-asymptotes-in-the-explanation': {
+      title: 'Two vertical asymptotes',
       script: [
-        { say: `TAP (x² − 1) / x
-Vertical row x = 0: 0⁻ → +∞, 0⁺ → −∞.
-Oblique row y = x. 2 total.` },
-        { click: { button: '(x² − 1) / x', exact: true } },
+        { say: `PICK x / (x² − 1)
+Two red lines, x = −1 and x = 1,
+and the green line y = 0.` },
+        { set: 'select', value: 'two-poles' },
+        { wait: 3000 },
+        { say: `DRAG b → 0.5
+The input is halved, so the
+poles move out to x = ±2.` },
+        { slide: { range: 0 }, to: 0.5, ms: 1500 },
         { wait: 2800 },
-        { say: `TAP x + 1/x
-Same pills. Limits swap:
-0⁻ → −∞, 0⁺ → +∞.` },
-        { click: { button: 'x + 1/x', exact: true } },
-        { wait: 2600 },
-        { say: `TAP x / (x² − 1)
-Two vertical rows, x = −1 and x = 1.
-Each: −∞ from the left, +∞ from the right.` },
-        { click: { button: 'x / (x² − 1)', exact: true } },
-        { wait: 2800 },
-        { say: `TAP Exponential decay
-Horizontal row y = 0, x → +∞ only.
-Left side blows up. 1 total.` },
-        { click: { button: 'Exponential decay', exact: true } },
-        { wait: 2600 },
-        { say: `TAP Logistic
-Two horizontal rows:
-y = 1 as x → +∞, y = 0 as x → −∞.` },
-        { click: { button: 'Logistic', exact: true } },
-        { wait: 2600 },
       ],
     },
     'transforming-and-tracking-asymptotes': {
       title: 'Tracking asymptotes with a, k, b, h',
       script: [
         { say: `DRAG h → 2
-Red vertical moves x = 0 → x = 2.
-g(x) = 1/(x − 2). Chip h = 2 lit.` },
-        { slide: { range: 3 }, to: 2, ms: 1400 },
-        { wait: 2600 },
-        { say: `DRAG a → −1
-Curve flips. Line stays at x = 2.
-Limits swap: 2⁻ → +∞, 2⁺ → −∞.` },
-        { slide: { range: 0 }, to: -1, ms: 1400 },
-        { wait: 2800 },
-        { say: `TAP Logistic, DRAG a → 3
-New function resets the sliders.
-Right line y = 1 → y = 3.` },
-        { click: { button: 'Logistic', exact: true } },
-        { slide: { range: 0 }, to: 3, ms: 1200 },
-        { wait: 2600 },
-        { say: `DRAG k → −1
-Both green lines drop by 1:
-y = 2 right, y = −1 left.` },
-        { slide: { range: 1 }, to: -1, ms: 1400 },
-        { wait: 2600 },
-        { say: `DRAG b → −1
-Curve mirrored left–right.
-Sides swap: y = −1 right, y = 2 left.` },
-        { slide: { range: 2 }, to: -1, ms: 1400 },
-        { wait: 2800 },
-      ],
-    },
-    'getting-started-with-the-visualizer': {
-      title: 'Plot size and info panel',
-      script: [
-        { say: `TAP L
-Taller plot.
-Same curve, same dashed lines.` },
-        { click: { button: 'L', exact: true } },
+The red line follows: x = 2.` },
+        { slide: { range: 1 }, to: 2, ms: 1500 },
         { wait: 2400 },
-        { say: `TAP S
-Compact plot.` },
-        { click: { button: 'S', exact: true } },
-        { wait: 2200 },
-        { say: `TAP Family
-Reciprocal: sign-flip vertical x = 0,
-horizontal y = 0.` },
-        { click: { button: 'Family', exact: true } },
-        { wait: 2800 },
-        { say: `TAP Concepts
-What an asymptote is.
-Vertical, horizontal, oblique.` },
-        { click: { button: 'Concepts', exact: true } },
-        { wait: 2600 },
-        { say: `TAP Detected
-Function and every line found,
-with its one-sided limits.` },
-        { click: { button: 'Detected', exact: true } },
+        { say: `TAP Output: a, k
+DRAG k → 3
+The green line follows: y = 3.` },
+        { click: { button: 'Output' } },
+        { wait: 500 },
+        { slide: { range: 1 }, to: 3, ms: 1500 },
         { wait: 2600 },
       ],
     },
@@ -720,7 +646,7 @@ with its one-sided limits.` },
         url: "/functions/visual-tools/asymptotes",
         svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="44" x2="74" y2="44" stroke="#B5D4F4" stroke-width="0.8"/><line x1="36" y1="10" x2="36" y2="74" stroke="#B5D4F4" stroke-width="0.8"/><line x1="52" y1="8" x2="52" y2="74" stroke="#ED93B1" stroke-width="1.4" stroke-dasharray="3,2.5"/><line x1="8" y1="30" x2="74" y2="30" stroke="#97C459" stroke-width="1.4" stroke-dasharray="3,2.5"/><path d="M 12 28.5 C 30 27.5, 40 25, 46 17 C 47.5 14, 48.5 12, 49 10" fill="none" stroke="#FAC775" stroke-width="1.8"/><path d="M 54 60 C 56 46, 60 37.5, 66 34.5 C 69 33.7, 72 33.1, 74 32.8" fill="none" stroke="#FAC775" stroke-width="1.8"/></svg>`,
         name: "Function Asymptotes Visualizer",
-        hubDescription: "Find vertical, horizontal, and oblique asymptotes of common functions and watch them drawn as color-coded dashed lines over the curve. One-sided limit probes report whether each vertical asymptote tends to plus or minus infinity from each side, and four transformation sliders let you watch every asymptote track shifts and scales in real time.",
+        hubDescription: "Find vertical, horizontal, and oblique asymptotes of common functions and watch them drawn as color-coded dashed lines over the curve. Four transformation sliders let you watch every asymptote move with the curve, worked out exactly from the transformation.",
         category: "Function Properties",
         subCategory: ""
       },
@@ -737,10 +663,9 @@ export default function FunctionAsymptotesPage({ instructions, demos,relatedTool
       script={demos[id].script}
       title={demos[id].title}
       label={`Demo: ${demos[id].title}`}
-      scale={0.6}
       renderText={processContent}
     >
-      <FunctionAsymptotes explanations={explanations}/>
+      <ConceptShell concept={asymptotesConcept} height={560} />
     </ToolDemoPlayer>
   )
   const withDemo = (row) => ({ ...row, content: [demo(row.id), ...row.content] })
@@ -752,8 +677,8 @@ export default function FunctionAsymptotesPage({ instructions, demos,relatedTool
     { id:'getting-started-with-the-visualizer',        title:sectionsContent.obj1.title,  link:sectionsContent.obj1.link,  content:[demo('getting-started-with-the-visualizer'), sectionsContent.obj1.content] },
     { id:'picking-a-function',                         title:sectionsContent.obj2.title,  link:sectionsContent.obj2.link,  content:[demo('picking-a-function'), sectionsContent.obj2.content] },
     { id:'reading-the-plot',                           title:sectionsContent.obj3.title,  link:sectionsContent.obj3.link,  content:[sectionsContent.obj3.content] },
-    { id:'the-detected-asymptotes-panel',              title:sectionsContent.obj4.title,  link:sectionsContent.obj4.link,  content:[demo('the-detected-asymptotes-panel'), sectionsContent.obj4.content] },
-    { id:'one-sided-limits-at-vertical-asymptotes',    title:sectionsContent.obj5.title,  link:sectionsContent.obj5.link,  content:[sectionsContent.obj5.content] },
+    { id:'the-asymptotes-in-the-explanation',              title:sectionsContent.obj4.title,  link:sectionsContent.obj4.link,  content:[demo('the-asymptotes-in-the-explanation'), sectionsContent.obj4.content] },
+    { id:'one-sided-behaviour-at-vertical-asymptotes',    title:sectionsContent.obj5.title,  link:sectionsContent.obj5.link,  content:[sectionsContent.obj5.content] },
     { id:'transforming-and-tracking-asymptotes',       title:sectionsContent.obj6.title,  link:sectionsContent.obj6.link,  content:[demo('transforming-and-tracking-asymptotes'), sectionsContent.obj6.content] },
     { id:'oblique-asymptotes',                         title:sectionsContent.obj7.title,  link:sectionsContent.obj7.link,  content:[sectionsContent.obj7.content] },
     { id:'what-is-an-asymptote',                       title:sectionsContent.obj8.title,  link:sectionsContent.obj8.link,  content:[sectionsContent.obj8.content] },
@@ -829,12 +754,13 @@ export default function FunctionAsymptotesPage({ instructions, demos,relatedTool
       <br/>
       <h1 className='title' style={{marginTop:'0px',marginBottom:'0px'}}>Asymptotes</h1>
    <div style={{width:'80%', margin:'auto'}}>
-     <ExplanationDetails title='How to use' instructions={instructions} accent='#4F46E5' />
+     <ExplanationDetails title='How to use' instructions={instructions} accent='#2563EB' />
    </div>
    <br/>
       <br/>
-      <FunctionAsymptotes explanations={explanations}/>
-      <br/>
+      <div style={{ width: '94%', maxWidth: 1280, margin: '0 auto 300px' }}>
+        <ConceptShell concept={asymptotesConcept} height={660} />
+      </div>
       <SectionTableOfContents sections={genericSections}
         showSecondaryNav={true}
         secondaryNavMode="siblings"

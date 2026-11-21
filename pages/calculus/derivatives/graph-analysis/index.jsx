@@ -643,7 +643,7 @@ $$y - f(a) = f'(a)(x - a) \\qquad y = f(a) + f'(a)(x - a)$$
 Putting the derivative function into the formula for $f(x) = x^2$ at $a = 3$ gives $y - 9 = 2x(x - 3)$, a parabola, not a line. The slope is the number $f'(3) = 6$: $y - 9 = 6(x - 3)$, so $y = 6x - 9$.
 [Read more](!#pitfall-leaving-x-in-the-slope)]@
 
-This line is the best linear approximation to $f$ near $x = a$. For values of $x$ close to $a$, the tangent line and the curve are nearly indistinguishable. This is the geometric foundation of [linear approximation](!/calculus/derivatives/differentials).
+This line is the best linear approximation to $f$ near $x = a$. For values of $x$ close to $a$, the tangent line and the curve are nearly indistinguishable. This is the geometric foundation of [linear approximation](!/calculus/derivatives/differentials). The [Tangent Line Calculator](!/calculus/calculators/tangent-line-calculator) finds this equation for any function and point and draws the line on the curve.
 
 The normal line at the same point is perpendicular to the tangent. If $f'(a) \\neq 0$, its slope is $-1/f'(a)$. If $f'(a) = 0$, the tangent is horizontal and the normal is vertical.
 

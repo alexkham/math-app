@@ -2875,7 +2875,7 @@ export default function PropertiesPage({ pitfallData,complexOperationProperties,
             source="/complex-numbers/properties"
             related={false}
           >
-            <ConceptCompare data={fieldAxiomsCompare} variant="versus" theme={fieldAxiomsTheme} />
+            <ConceptCompare data={fieldAxiomsCompare} variant="table" theme={fieldAxiomsTheme} />
           </DiagramFrame>,
         ]
     },

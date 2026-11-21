@@ -466,7 +466,7 @@ $$\\text{Total area} = \\int_a^b |f(x)|\\, dx$$
 Taking $\\left|\\int_{-1}^{2} x\\, dx\\right| = \\frac{3}{2}$ as the area still lets the part below the axis cancel against the part above. Splitting at the zero $x = 0$ gives $\\frac{1}{2} + 2 = \\frac{5}{2}$.
 [Read more](!#pitfall-moving-the-absolute-value-outside)]@
 
-Computing $\\int_a^b |f(x)|\\, dx$ starts with the zeros of $f$ in $[a, b]$. Between consecutive zeros $f$ keeps one sign, so on each piece $|f(x)|$ is either $f(x)$ or $-f(x)$ and an ordinary antiderivative applies. The integrals over the pieces are then added.
+Computing $\\int_a^b |f(x)|\\, dx$ starts with the zeros of $f$ in $[a, b]$. Between consecutive zeros $f$ keeps one sign, so on each piece $|f(x)|$ is either $f(x)$ or $-f(x)$ and an ordinary antiderivative applies. The integrals over the pieces are then added. The [Area Between Curves Calculator](!/calculus/calculators/area-between-curves-calculator) with $g(x) = 0$ does exactly this: it finds the zeros in the interval, counts every piece as positive and gives the total area.
 `,
     before: ``,
     after: ``,
@@ -560,7 +560,7 @@ Assuming $F(0) = 0$ in $\\int_0^{\\pi} \\sin x\\, dx = \\left[-\\cos x\\right]_0
 
 This result, detailed on the [rules](!/calculus/integrals/rules) page, transforms integration from a limiting process into a two-step procedure: find an antiderivative, then evaluate at the endpoints.
 
-The notation $F(x) \\Big|_a^b$ or $[F(x)]_a^b$ denotes the evaluation $F(b) - F(a)$.
+The notation $F(x) \\Big|_a^b$ or $[F(x)]_a^b$ denotes the evaluation $F(b) - F(a)$. The [Definite Integral Calculator](!/calculus/calculators/definite-integral-calculator) gives the value of $\\int_a^b f(x)\\, dx$ for any function and limits and shades the signed area.
 `,
     before: ``,
     after: ``,

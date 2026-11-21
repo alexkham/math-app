@@ -1435,7 +1435,7 @@ Turning points mark transitions between increasing and decreasing behavior. At a
 
 A function is negative where its output is less than zero. On the graph, these are intervals where the curve lies below the $x$-axis.
 
-A function equals zero at its $x$-intercepts — the points where the curve crosses the horizontal axis. Zeros where the curve crosses the axis (rather than just touching it) separate positive and negative intervals.
+A function equals zero at its $x$-intercepts — the points where the curve crosses the horizontal axis. Zeros where the curve crosses the axis (rather than just touching it) separate positive and negative intervals. The [Roots of a Function Calculator](!/functions/calculators/roots-of-a-function) finds these zeros on any interval.
 
 @academic[example:Example
 For $f(x) = x^2 - 4$, the zeros occur at $x = -2$ and $x = 2$. The parabola opens upward, so it dips below the axis between the zeros and rises above the axis outside them. The function is positive on $(-\\infty, -2) \\cup (2, \\infty)$ and negative on $(-2, 2)$.]@

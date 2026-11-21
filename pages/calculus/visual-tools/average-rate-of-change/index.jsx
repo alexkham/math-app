@@ -494,7 +494,9 @@ import SectionTableOfContents from '@/app/components/page-components/section/Sec
 import Head from 'next/head'
 import '@/pages/pages.css'
 import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
-import FunctionDerivativeLocal from '../../../../app/components/calculus/visualizers/FunctionDerivativeLocal'
+// the main tool of the page, and of its demos, is Graph Studio's Concept tool
+import ConceptShell from '@/app/components/graph-studio/shells/ConceptShell.jsx'
+import averageRateConcept from '@/app/components/graph-studio/shells/concepts/average-rate.js'
 import functionDerivativeLocalDiagrams from '../../../../app/components/calculus/visualizers/functionDerivativeLocalDiagrams'
 import demoUnitFrame from '@/app/components/demo-unit/demoUnitFrame'
 import RelatedTools from '@/app/components/related-tools/RelatedTools'
@@ -546,62 +548,48 @@ export async function getStaticProps(){
 
     obj1: {
       title: `Getting Started with the Visualizer`,
-      content: `The visualizer shows the cubic function $f(x) = \\frac{1}{3}x^3 - x$ together with two sample points labeled $P_1$ and $P_2$. The straight line connecting them is the **secant line**, and its slope is the average rate of change between the two points.
+      content: `The tool shows the cubic $f(x) = \\frac{1}{3}x^3 - x$ and two points on it, $P_1$ and $P_2$. The navy **secant** runs through them, and a shaded slope triangle under it shows the horizontal change $\\Delta x$ along its bottom and the vertical change $\\Delta y$ up its side.
 
-The interface is split into two parts. The left panel holds the graph, four scenario buttons, and a row of numeric readouts. The right panel is a tabbed sidebar with three views: **Computation**, **Meaning**, and **Theory**.
+On the left is the graph, on the right the explanation with the controls under it. Three amber labels along the bottom of the graph give $\\Delta x$, $\\Delta y$ and their ratio $\\Delta y / \\Delta x$ — the **average rate of change**, the slope of the secant.
 
-There are two ways to drive the tool:
-
-- **Drag** $P_1$ or $P_2$ along the curve to place them anywhere you like. The slope, $\\Delta x$, and $\\Delta y$ all update in real time.
-- **Pick a scenario** to play a guided animation that moves the points into a textbook configuration and walks through every measurement step by step.
-
-Use dragging to explore freely; use scenarios to learn what each configuration is telling you.`,
+The tool opens with $P_1$ at $x = -2$ and $P_2$ at $x = -1.3$, on the rising left wing: the secant tilts upward, slope $1.763$.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj2: {
-      title: `Choosing Among the Four Scenarios`,
-      content: `Four buttons sit below the graph, each tied to a color theme and a short narrated animation.
+      title: `Four Situations on the Curve`,
+      content: `On the tab **Two points**, the sliders $x_1$ and $x_2$ place $P_1$ and $P_2$ anywhere from $-2.6$ to $2.6$. The explanation recognises four situations:
 
-- **Ascending** (blue) — places both points on the left wing where the curve is climbing. The secant slope comes out positive.
-- **Descending** (red) — places the points on either side of the middle interval where the curve is falling. The slope is negative.
-- **Local max** (amber) — straddles the peak at $x = -1$. The animation continues with two extra **tighten** steps that bring the points together symmetrically, shrinking the slope toward zero.
-- **Local min** (teal) — does the same around the valley at $x = 1$, with the slope approaching zero from the other side.
+- **Rising** — both points on a wing ($|x| > 1$): $\\Delta y > 0$, the secant tilts up, and $f$ is increasing there.
+- **Falling** — both points in the middle ($-1 < x < 1$): $\\Delta y < 0$, the secant tilts down.
+- **Straddling the peak** — the points on either side of $x = -1$: squeeze them together around it and the slope goes to $0$, Fermat's theorem.
+- **Straddling the valley** — the points on either side of $x = 1$: the same, at the minimum.
 
-Click **Reset** to clear the scenario and return $P_1$ and $P_2$ to their default positions for free dragging. While an animation is running, dragging is temporarily disabled so the scripted sequence can play out without interference.`,
+A level secant — both points at the same height — is named too.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj3: {
-      title: `Reading the Computation Tab`,
-      content: `The Computation tab breaks the slope calculation into three highlighted sections that light up as the animation reaches them.
+      title: `Reading the Numbers`,
+      content: `The three labels on the graph and the first line of the explanation give the computation:
 
-- **The two points** — shows the coordinates $(x_1, f(x_1))$ and $(x_2, f(x_2))$ for the current positions of $P_1$ and $P_2$.
-- **Step 1 — horizontal and vertical change** — computes $\\Delta x = x_2 - x_1$ and $\\Delta y = f(x_2) - f(x_1)$ with the actual numbers substituted in.
-- **Step 2 — average rate of change** — divides $\\Delta y$ by $\\Delta x$ to produce the secant slope $m = \\Delta y / \\Delta x$.
+$$\\frac{\\Delta y}{\\Delta x} = \\frac{f(x_2) - f(x_1)}{x_2 - x_1}.$$
 
-Each formula box dims while its quantity has not yet been revealed in the animation, so the panel mirrors the geometry on the canvas. Drag the points freely and all three blocks recalculate continuously, giving a live numeric companion to the visual.`,
+$\\Delta x$ is the bottom of the slope triangle, $\\Delta y$ its side, and the ratio the slope of the secant. When the two points coincide, $\\Delta x = 0$ and there is no secant; the explanation asks you to pull them apart.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj4: {
-      title: `Reading the Meaning and Theory Tabs`,
-      content: `The **Meaning** tab opens automatically once an animation finishes. It shows a colored verdict card that names the configuration — ascending, descending, local maximum, or local minimum — and explains what the sign of the slope says about the function on that interval. A second card underneath gives the deeper reason: why the sign tells you about monotonicity, or why a zero slope at a peak is necessary but not sufficient on its own.
+      title: `Closing In and the Concepts Tab`,
+      content: `The tab **Close in on c** puts the points at $c - h$ and $c + h$, with sliders for the centre $c$ and the half-gap $h$. A dashed amber tangent at $c$ shows where the secant is heading. Shrink $h$ and the secant closes in on the tangent; the explanation gives the tangent's slope $f'(c) = c^2 - 1$ and how far the secant's slope still is from it, and says when they agree.
 
-The **Theory** tab is always available and holds four reference blocks:
-
-- **Definition** — the formal limit definition of the derivative.
-- **Sign and monotonicity** — the connection between the sign of $f'$ and whether the function is increasing or decreasing.
-- **Fermat's theorem** — why smooth local extrema force $f'(c) = 0$.
-- **On this function** — what each of these statements looks like for the specific cubic shown.
-
-Use Meaning for interpretation of the current scenario; use Theory for the underlying rules that apply to any differentiable function.`,
+Above the explanation, the **Concepts** tab holds the theory: the limit definition of the derivative, the sign of $f'$ and monotonicity, Fermat's theorem, and what all this says on this function.`,
       before: ``,
       after: ``,
       link: '',
@@ -609,14 +597,12 @@ Use Meaning for interpretation of the current scenario; use Theory for the under
 
     obj5: {
       title: `Tips for Exploring the Curve`,
-      content: `A few patterns are worth trying once you have the controls in hand.
+      content: `A few patterns are worth trying:
 
-- **Sweep through the interval** — keep $P_1$ at a fixed position and slide $P_2$ across the curve. Watch the slope readout flip sign as $P_2$ crosses the local max and local min.
-- **Shrink the interval manually** — place $P_1$ and $P_2$ very close to each other near $x = -1$. The slope approaches zero, mirroring what the tighten animation does automatically.
-- **Compare equal intervals** — put both points on the left wing, then on the right wing. Both readings are positive, but the magnitudes differ because the curve steepens away from the origin.
-- **Cross the inflection** — straddle $x = 0$ symmetrically. Over $[-a, a]$ the average rate works out to $\\frac{a^2}{3} - 1$, so it is always negative and climbs toward $-1$ as the interval shrinks. The Descending scenario uses $a = 0.55$ and reads $-0.90$.
-
-The bottom-of-graph readouts and the formulas in the Computation tab stay synchronized, so any drag is immediately reflected in the arithmetic.`,
+- **Sweep a wing.** Keep both points left of $-1$ and move them around: the slope stays positive however you place them.
+- **Cross the peak.** Put $P_1$ left of $-1$ and $P_2$ right of it: the slope can be positive, negative or zero depending on how far each point is from the peak.
+- **Level secant.** Place $P_1$ at $-\\sqrt{3} \\approx -1.73$ and $P_2$ at $\\sqrt{3}$: both are at height $0$, so the secant is level even though the curve rises and falls in between.
+- **Close in.** On the second tab, set $c = 0.5$ and shrink $h$ to $0.01$: the secant's slope matches $f'(0.5) = -0.75$.`,
       before: ``,
       after: ``,
       link: '',
@@ -646,7 +632,7 @@ The formal statement is the limit definition of the derivative:
 
 $$f'(c) = \\lim_{\\Delta x \\to 0} \\frac{f(c + \\Delta x) - f(c)}{\\Delta x}$$
 
-So the derivative is the average rate of change over a vanishing interval — an instantaneous rate. The Local max and Local min scenarios visualize this collapse directly: the slope readout falls toward zero as the two points squeeze together around the extremum.
+So the derivative is the average rate of change over a vanishing interval — an instantaneous rate. Placing the two points on either side of the peak or the valley, and squeezing them together, shows this collapse directly: the slope label falls toward zero.
 
 For the full treatment see the **derivative theory page** and the **limit definition page**.`,
       before: ``,
@@ -661,7 +647,7 @@ For the full treatment see the **derivative theory page** and the **limit defini
 - If $f'(x) > 0$ for every $x$ in the interval, then $f$ is **strictly increasing** there.
 - If $f'(x) < 0$ for every $x$ in the interval, then $f$ is **strictly decreasing** there.
 
-For the cubic in the visualizer, $f'(x) = x^2 - 1$. This is positive when $|x| > 1$ and negative when $|x| < 1$, which is exactly what the Ascending and Descending scenarios are showcasing: the left and right wings climb, and the middle section falls.
+For the cubic in the visualizer, $f'(x) = x^2 - 1$. This is positive when $|x| > 1$ and negative when $|x| < 1$, which is exactly what the rising and falling situations show: the left and right wings climb, and the middle section falls.
 
 This connection is the practical engine of curve sketching — the sign chart of $f'$ tells you the monotonicity intervals of $f$. For the rigorous statement and proof, see the **monotonicity theorem page**.`,
       before: ``,
@@ -673,7 +659,7 @@ This connection is the practical engine of curve sketching — the sign chart of
       title: `Local Extrema and Fermat's Theorem`,
       content: `**Fermat's theorem** states that if $f$ has a local maximum or local minimum at an interior point $c$ and $f'(c)$ exists, then $f'(c) = 0$. Points where the derivative is zero or undefined are called **critical points**.
 
-The intuition matches what the Local max and Local min scenarios animate: just before a peak the function is rising, just after it the function is falling, and a continuous slope must pass through zero in between. The same argument with the signs reversed applies to a valley.
+The intuition matches what you see when the points straddle the peak or the valley: just before a peak the function is rising, just after it the function is falling, and a continuous slope must pass through zero in between. The same argument with the signs reversed applies to a valley.
 
 A zero derivative on its own does not guarantee an extremum — it only certifies a horizontal tangent. To confirm a maximum or minimum, check that $f'$ actually changes sign at $c$ (the **first derivative test**) or that $f''(c)$ has the right sign (the [second derivative test](!/calculus/visual-tools/inflection-points)).
 
@@ -880,13 +866,12 @@ Both extrema also demonstrate the limitation of a single secant reading. A slope
         "priceCurrency": "USD"
       },
       "featureList": [
-        "Drag two sample points along a cubic curve to update the secant slope in real time",
-        "Animated walkthroughs for ascending, descending, local max, and local min configurations",
-        "Computation tab shows the slope calculation broken into points, deltas, and ratio",
-        "Meaning tab interprets the sign of the slope and connects it to monotonicity",
-        "Theory tab presents the limit definition of the derivative and Fermat's theorem",
-        "Tighten animation for the max and min scenarios visualizes the slope tending to zero",
-        "Live numeric readouts for both point coordinates and the secant slope"
+        "Place two points on a cubic curve and watch the secant and its slope update",
+        "A shaded slope triangle showing the horizontal change, the vertical change and their ratio",
+        "Automatic recognition of rising, falling, and straddling the peak or the valley",
+        "A second tab that closes the two points in on c, turning the secant into the tangent",
+        "Labels for the changes in x and y and the secant slope",
+        "A Concepts tab with the limit definition of the derivative and Fermat's theorem"
       ],
       "author": {
         "@type": "Organization",
@@ -948,102 +933,62 @@ Both extrema also demonstrate the limitation of a single secant reading. A slope
 
 
   const instructions = [
-    'Drag $P_1$ or $P_2$ along the curve to set the interval; the secant, the readouts and the **Computation** tab update as you drag, and dragging pauses while a scenario plays. [Learn more about getting started](!#getting-started)',
-    'The four scenario buttons under the graph, **Ascending**, **Descending**, **Local max** and **Local min**, move $P_1$ and $P_2$ to a textbook interval and play a narrated animation with a numbered step banner on the graph; the last two end by tightening the points around $x = -1$ or $x = 1$. [Learn more about the four scenarios](!#the-four-scenarios)',
-    '**Reset** clears the scenario and returns $P_1$ and $P_2$ to $x = -1.40$ and $x = -0.40$ for free dragging. [Learn more about the four scenarios](!#the-four-scenarios)',
-    'The readout row under the buttons prints the x of $P_1$ and $P_2$ and the slope to two decimals, next to the legend for $f(x)$, the secant and $\\Delta x$, $\\Delta y$. [Learn more about exploring the curve](!#exploring-freely)',
-    'The **Computation** tab shows the two points, then $\\Delta x$ and $\\Delta y$, then $m = \\Delta y / \\Delta x$; during a scenario each block lights up when the animation reaches it. [Learn more about the computation tab](!#the-computation-tab)',
-    'The **Meaning** tab opens by itself when a scenario ends and names the configuration on a coloured verdict card; **Theory** holds the definition, sign and monotonicity, Fermat\'s theorem and the rules on this function. [Learn more about the meaning and theory tabs](!#the-meaning-and-theory-tabs)',
+    'On the tab **Two points**, drag $x_1$ and $x_2$ to place $P_1$ and $P_2$ on the curve; the navy secant joins them. [Learn more about the four situations](!#four-situations-on-the-curve)',
+    'The slope triangle and the labels give $\\Delta x$, $\\Delta y$ and the average rate of change $\\Delta y / \\Delta x$. [Learn more about the numbers](!#reading-the-numbers)',
+    'The explanation names the situation: rising, falling, straddling the peak or the valley. [Learn more about the situations](!#four-situations-on-the-curve)',
+    'On the tab **Close in on c**, shrink the half-gap $h$ and the secant turns into the tangent at $c$; the **Concepts** tab holds the theory. [Learn more about closing in](!#closing-in-and-the-concepts-tab)',
   ]
 
-  /* Animated demos (ToolDemoPlayer v3) against the real FunctionDerivativeLocal
-     tool (opens with P1 = -1.40, P2 = -0.40, no scenario, Computation tab).
-     Scenario buttons carry a glyph: '↗Ascending', '↘Descending', '⌒Local max',
-     '⌣Local min'. Each scenario plays its own timed animation (about 5.0 s, or
-     7.2 s with the two tighten steps) and then opens Meaning by itself, so every
-     scenario step waits past its end, and the step after a scenario is always
-     another scenario or Reset (both stop or replace the running animation).
-     Panel tabs are divs: targeted by text. P1/P2 canvas drags are not used:
-     the canvas maps pointer positions with its unscaled width. */
+  /* Animated demos (ToolDemoPlayer v3) against the Concept tool (ConceptShell with
+     the average-rate data). It opens on tab Two points, x₁ = −2, x₂ = −1.3.
+     Range inputs: tab Two points = 0 x₁, 1 x₂; tab Close in on c = 0 h, 1 c. */
   const demos = {
-    'the-four-scenarios': {
-      title: 'The four scenarios',
+    'four-situations-on-the-curve': {
+      title: 'The four situations',
       script: [
-        { say: `TAP Ascending
-Blue. P₁ −2.05, P₂ −1.35 on the left wing.
-Slope 1.93. Meaning opens: ASCENDING.` },
-        { click: { button: '↗Ascending', exact: true } },
-        { wait: 6200 },
-        { say: `TAP Descending
-Red. P₁ −0.55, P₂ 0.55 across the middle.
-Slope −0.90. DESCENDING.` },
-        { click: { button: '↘Descending', exact: true } },
-        { wait: 6200 },
-        { say: `TAP Local max
-Amber. Points straddle the peak at x = −1,
-then tighten to −1.08 and −0.92. Slope 0.00.` },
-        { click: { button: '⌒Local max', exact: true } },
-        { wait: 8400 },
-        { say: `TAP Local min
-Teal. Same around the valley at x = 1.
-Ends at 0.92 and 1.08. Slope 0.00.` },
-        { click: { button: '⌣Local min', exact: true } },
-        { wait: 8400 },
-        { say: `TAP Reset
-Points back to −1.40 and −0.40.
-Slope −0.11. Free to drag.` },
-        { click: { button: 'Reset', exact: true } },
+        { say: `x₁ = −2, x₂ = −1.3
+Rising: the secant tilts up, slope 1.763.` },
         { wait: 2600 },
+        { say: `DRAG x₁ → −0.5, x₂ → 0.5
+Falling: slope −0.917.` },
+        { slide: { range: 0 }, to: -0.5, ms: 1300 },
+        { slide: { range: 1 }, to: 0.5, ms: 1300 },
+        { wait: 2800 },
+        { say: `DRAG x₁ → −1.4, x₂ → −0.6
+The points straddle the peak at −1:
+the slope is nearly 0.` },
+        { slide: { range: 0 }, to: -1.4, ms: 1300 },
+        { slide: { range: 1 }, to: -0.6, ms: 1300 },
+        { wait: 3000 },
       ],
     },
-    'the-computation-tab': {
-      title: 'Reading the Computation tab',
+    'reading-the-numbers': {
+      title: 'Reading the numbers',
       script: [
-        { say: `TAP Ascending
-Blocks light in turn: points, Δx, Δy, m.
-Δx = 0.70, Δy = 1.35, m = 1.93.`, at: 'tl' },
-        { click: { button: '↗Ascending', exact: true } },
-        { wait: 6200 },
-        { say: `TAP Reset
-Computation back, every block lit.
-P₁ (−1.40, 0.49), P₂ (−0.40, 0.38). m = −0.11.`, at: 'tl' },
-        { click: { button: 'Reset', exact: true } },
+        { say: `Δx = 0.7, Δy = 1.234
+Δy / Δx = 1.763: the bottom and the side
+of the shaded slope triangle.` },
+        { wait: 3200 },
+        { say: `DRAG x₂ → −1.7
+A smaller triangle: Δx = 0.3.` },
+        { slide: { range: 1 }, to: -1.7, ms: 1300 },
         { wait: 2800 },
-        { say: `TAP Descending
-Δx = 1.10, Δy = −0.99.
-m = −0.90.`, at: 'tl' },
-        { click: { button: '↘Descending', exact: true } },
-        { wait: 6200 },
-        { say: `TAP Local max
-Slope block stays lit while points tighten:
-m = 0.07, then 0.02, then 0.00.`, at: 'tl' },
-        { click: { button: '⌒Local max', exact: true } },
-        { wait: 8400 },
       ],
     },
-    'the-meaning-and-theory-tabs': {
-      title: 'Meaning and Theory tabs',
+    'closing-in-and-the-concepts-tab': {
+      title: 'Closing in on c',
       script: [
-        { say: `TAP Meaning
-No scenario: verdict from the slope.
-−0.11 < 0: DESCENDING card.`, at: 'tl' },
-        { click: { text: 'Meaning' } },
+        { say: `TAP Close in on c
+Points at c − h and c + h around c = −1;
+the dashed tangent at c is level.` },
+        { click: { button: 'Close in' } },
         { wait: 2800 },
-        { say: `TAP Theory
-Definition, Sign & monotonicity,
-Fermat's theorem, On this function.`, at: 'tl' },
-        { click: { text: 'Theory' } },
-        { wait: 2800 },
-        { say: `TAP Local min
-Animation runs on Computation.
-Meaning opens by itself: LOCAL MINIMUM.`, at: 'tl' },
-        { click: { button: '⌣Local min', exact: true } },
-        { wait: 8400 },
-        { say: `TAP Reset
-Scenario cleared.
-Computation tab back.`, at: 'tl' },
-        { click: { button: 'Reset', exact: true } },
-        { wait: 2600 },
+        { say: `DRAG c → 0.5, h → 0.01
+The secant's slope, −0.75, matches
+the tangent's: f′(0.5) = −0.75.` },
+        { slide: { range: 1 }, to: 0.5, ms: 1300 },
+        { slide: { range: 0 }, to: 0.01, ms: 1500 },
+        { wait: 3200 },
       ],
     },
   }
@@ -1064,7 +1009,7 @@ Computation tab back.`, at: 'tl' },
            keywords: keyWords.join(", "),
            url: "/calculus/visual-tools/average-rate-of-change",
            name: "Average Rate of Change Visualizer",
-           hubDescription: "Drag two sample points along the cubic curve f(x) = ⅓x³ − x to watch the secant slope Δy/Δx update in real time. Four animated scenarios — ascending, descending, local max, and local min — walk through the geometry that turns the average rate of change into the derivative, with synchronized computation, meaning, and theory panels.",
+           hubDescription: "Drag two sample points along the cubic curve f(x) = ⅓x³ − x to watch the secant slope Δy/Δx update in real time. The tool recognises rising, falling, and straddling the peak or the valley, and a second tab closes the points in on one place, turning the average rate of change into the derivative.",
            category: "Calculus",
            subCategory: "Derivatives",
            svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="10" y1="62" x2="76" y2="62" stroke="#B5D4F4" stroke-width="0.9"/><line x1="12" y1="8" x2="12" y2="64" stroke="#B5D4F4" stroke-width="0.9"/><path d="M 24 44.47 L 58 44.47 L 58 16.07" fill="none" stroke="#C0DD97" stroke-width="1" stroke-dasharray="2.5,2"/><path d="M 16 56 Q 43 14 70 14" fill="none" stroke="#85B7EB" stroke-width="1.8"/><line x1="20" y1="47.81" x2="62" y2="12.73" stroke="#FAC775" stroke-width="1.6"/><circle cx="24" cy="44.47" r="2.8" fill="#FAC775" stroke="#854F0B" stroke-width="1"/><circle cx="58" cy="16.07" r="2.8" fill="#FAC775" stroke="#854F0B" stroke-width="1"/><text x="41" y="51" font-family="Georgia,serif" font-size="7" fill="#C0DD97" text-anchor="middle" font-style="italic">&#916;x</text><text x="65" y="32" font-family="Georgia,serif" font-size="7" fill="#C0DD97" text-anchor="middle" font-style="italic">&#916;y</text></svg>`
@@ -1081,10 +1026,9 @@ export default function AverageRateOfChangeVisualizer({ instructions, demos,rela
       script={demos[id].script}
       title={demos[id].title}
       label={`Demo: ${demos[id].title}`}
-      scale={0.6}
       renderText={processContent}
     >
-      <FunctionDerivativeLocal explanations={explanations}/>
+      <ConceptShell concept={averageRateConcept} height={560} />
     </ToolDemoPlayer>
   )
   const withDemo = (row) => ({ ...row, content: [demo(row.id), ...row.content] })
@@ -1111,13 +1055,13 @@ export default function AverageRateOfChangeVisualizer({ instructions, demos,rela
   const genericSections=[
     plain('obj0', 'key-terms'),
     plain('obj1', 'getting-started'),
-    withDemo(plain('obj2', 'the-four-scenarios')),
+    withDemo(plain('obj2', 'four-situations-on-the-curve')),
     stateRow('obj11', 'ascending-interval', 'asc'),
     stateRow('obj12', 'descending-interval', 'desc'),
     stateRow('obj13', 'closing-in-on-a-maximum', 'max'),
     stateRow('obj14', 'closing-in-on-a-minimum', 'min'),
-    withDemo(plain('obj3', 'the-computation-tab')),
-    withDemo(plain('obj4', 'the-meaning-and-theory-tabs')),
+    withDemo(plain('obj3', 'reading-the-numbers')),
+    withDemo(plain('obj4', 'closing-in-and-the-concepts-tab')),
     stateRow('obj5', 'exploring-freely', 'idle'),
     plain('obj6', 'what-is-average-rate-of-change'),
     plain('obj7', 'from-secant-to-derivative'),
@@ -1188,13 +1132,12 @@ export default function AverageRateOfChangeVisualizer({ instructions, demos,rela
    <br/>
    <h1 className='title' style={{marginTop:'0px',marginBottom:'0px'}}>Average Rate of Change</h1>
    <div style={{width:'80%', margin:'auto'}}>
-     <ExplanationDetails title='How to use' instructions={instructions} accent='#4F46E5' />
+     <ExplanationDetails title='How to use' instructions={instructions} accent='#2563EB' />
    </div>
    <br/>
    <br/>
-   {/* zoom, not transform: scale keeps the full layout height and leaves empty space above and below the tool */}
-   <div style={{ zoom: 0.95,width:'80%',margin:'auto'}}>
-   <FunctionDerivativeLocal explanations={explanations}/>
+   <div style={{ width: '94%', maxWidth: 1280, margin: '0 auto 300px' }}>
+     <ConceptShell concept={averageRateConcept} height={660} />
    </div>
    <br/>
    <SectionTableOfContents sections={genericSections}

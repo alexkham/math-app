@@ -156,6 +156,13 @@ What changed against the earlier explorer:
 
 Files: `shells/ExplorerShell.jsx` (state and wiring), `shells/explorer/ExplorerAtoms.jsx` and `ExplorerPanels.jsx` (the layout parts and panels, copied from the earlier explorer), `shells/explorer/explorerTokens.js` (colours, sizes, link addresses).
 
+Added 2026-11-21:
+
+- `input="text"` types f and g in plain text boxes instead of the math editor; recorded demos type into those (`input[aria-label="Function of x"]`, `input[aria-label="Second function of x, to compare with"]`). Use it with `linkParam={null}` so a demo never reads the page address.
+- Every switch on the left and every tab on the right has a name a demo can press: `button[aria-label="Roots"]`, `"Highest and lowest points"`, `"Inflection points"`, `"Asymptotes"`, `"Tangent line"`, `"Shaded area"`, `"Derivative"`, `"Second derivative"`, `"Antiderivative"`, `"Inverse"`, `"Reset"`; tabs `"Properties tab"`, `"Transformations tab"`, `"Calculus tab"`, `"Theory tab"`, `"Compare tab"`. They also carry `aria-pressed`.
+- Roots, highest and lowest points and the tangent line are on when the Explorer opens; Compare starts with g(x) = x and opens its tab; Animate starts the point moving at once.
+- The panel links were written for planned addresses (theory pages such as `/functions/monotonicity`, a separate calculator site). `shells/explorer/siteLinks.js` sends each to the page that exists, or hides it when there is none; a family page such as `/functions/cubic` goes to `/functions/families`. When a new calculator or page is built, change its line there from `null` to its address.
+
 ### Compare
 
 The Compare button of the first row opens a second box, g(x). While it is open:
@@ -196,14 +203,14 @@ What the data file holds:
 | `sections` | The tabs: `[{ id, label, title, formula, hint, sliders: ['a'], general: [lines], notes: [{ when, text }] }]` |
 | `choices`, `choiceLabel`, `startChoice` | Things to choose between: `[{ id, label, group, rows: { f: 'f(x) = x^2' }, notes: { a: [cases] }, marks: [...] }]` |
 | `toggles` | `[{ id, label, rows: [ids], marks: true, on }]`: switches that show and hide rows or the marks |
-| `marks` | Teaching marks placed by the sliders: `[{ type: 'point', x: 'h', y: 'k', label, when }]`, also `vline`, `hline`, `line`, `polygon` |
+| `marks` | Teaching marks placed by the sliders: `[{ type: 'point', x: 'h', y: 'k', label, when }]`, also `vline`, `hline`, `line`, `polygon`, and `axisX` / `axisY`: a thick stretch of an axis from `from` to `to` (either may be `-Infinity` / `Infinity`), its ends filled, or hollow with `openFrom` / `openTo` |
 | `idleText`, `idleTextAll` | Said when a slider is where it started; `{choice}` is the chosen name |
 | `derived` | Quantities worked out from the sliders, in order, each may use the ones before: `{ name, value: 'math' }`, `{ name, sum: 'math in j', index: 'j', count: 'n' }`, `{ name, integral: 'f', from: 'a', to: 'b' }` (of a function of the scene) |
 | `readouts` | `[{ tex, value, decimals }]`: numbers shown on the graph beside the slider values |
 | `about` | `{ label, lines }`: a second page of text beside the explanation |
 | `appliedHeading` | The heading over the notes for the state shown (default "Applied to …") |
 
-A section may carry `constants` (`{ p: 0, q: 1 }`) for its rules to use, so tabs can differ by numbers alone. A choice may carry its own `view`. A mark with `repeat: { index: 'j', count: 'n' }` is made once per j, which is how the strips of a Riemann sum are drawn. The rules can call the functions of the scene (`f(a + j dx)`); a function with a hole at one point (sin(x)/x at 0) is given the value its neighbours agree on. `{{S | 4}}` writes a value with four decimals; a line starting with `### ` is a small heading.
+A choice may carry `says` (`[{ when, text }]`): lines for the state shown, said before the tab's own notes. A section may carry `constants` (`{ p: 0, q: 1 }`) for its rules to use, so tabs can differ by numbers alone. A choice may carry its own `view`. A mark with `repeat: { index: 'j', count: 'n' }` is made once per j, which is how the strips of a Riemann sum are drawn. The rules can call the functions of the scene (`f(a + j dx)`); a function with a hole at one point (sin(x)/x at 0) is given the value its neighbours agree on. `{{S | 4}}` writes a value with four decimals; a line starting with `### ` is a small heading.
 
 Texts: `$…$` is math, `**…**` is bold, a line starting with `- ` is a list item, `{{…}}` is a value worked out from the sliders (`{{2 pi / abs(b)}}`). A rule (`when`) is a piece of math such as `a < 0` or `a != 0 and b != 0`; in a list of cases the first true one is used, and a case without text says nothing. A tab with one slider shows that slider's case; a tab with several lists the sliders that have been moved. Rules, values and marks are read by `engine/concept.js` (`conceptTest`, `conceptValue`, `conceptText`, `conceptCase`, `conceptMarks`), so the shell holds no math.
 
@@ -213,8 +220,117 @@ Built with it so far:
 
 - Function transformations (`shells/concepts/transformations.js`, test page `pages/test47`), with the ten parent functions and the sentences of the earlier Transformations tool.
 - Riemann sums (`shells/concepts/riemann.js`, test page `pages/test48`): bounds a and b, n strips, the four rules as tabs (left, right, midpoint, trapezoid), the sum, the true integral and the error on the graph, eight functions, the earlier tool's explanation and its Concepts page. The true integral is worked out numerically (2000 strips, Simpson). The view does not fit itself to the interval as the earlier tool did; each function opens on its own view.
+- Domain of a function (`shells/concepts/domain.js`, test page `pages/test49`): the domain as a thick stretch of the x-axis with filled or hollow ends, how b and h move it and why a and k do not (two tabs), a test point p that is dark inside the domain and red outside, eleven functions (three restricted: logarithm, square root, reciprocal), the earlier tool's explanation and its Concepts page. The test point is called p because the graph language keeps t for curves traced in time.
+
+- Range of a function (`shells/concepts/range.js`, test page `pages/test55`, 2026-11-21): the range as a stretch of the y-axis with filled or hollow ends, two tabs (Output: a, k moves it; Input: b, h does not), a test level q drawn as a dashed line with a navy or red dot on the y-axis, eleven functions in four groups (unrestricted, bounded below, bounded between −1 and 1, one value left out), the cases a < 0 and a = 0. Not on its live page yet.
+- Reflections of a function (`shells/concepts/reflections.js`, test page `pages/test56`, 2026-11-21): seven tabs (x-axis, y-axis, y = x, y = c, x = c, |f|, f(|x|)), each replacing the row of g through the new `section.rows`; the y = x tab draws `x = f(y)`, so every branch of a function that is not one-to-one appears; one slider c for the two line tabs; the amber mirror line as a mark per tab (`when: 'm == 3'` with the tab constant m); ten functions with per-tab sentences (odd, even, one-sided, one-to-one, never negative). Not on its live page yet.
+- Symmetry of a function (`shells/concepts/symmetry.js`, test page `pages/test57`, 2026-11-21): f(x), the mirror f(−x) (amber) and the half turn −f(−x) (teal) on one graph; the verdict even / odd / both / neither is worked out on the transformed f at every change by two `derived` sums over 60 points (an input outside the domain makes the sum undefined, which reads as neither); tabs Shifts: h, k (break symmetry) and Scales: a, b (keep it); eleven base functions with their algebra. The four verdict lines exclude each other because every line of `notes` is tested on its own. Left out from the old tool: the purple crossing points of f and f(−x).
+- Asymptotes of a function (`shells/concepts/asymptotes.js`, test page `pages/test58`, 2026-11-21): exact instead of searched for — each base function lists its own (vertical c, horizontal limits per side, slant m x + n, tan's repeating ones as a `repeat` mark) and the sliders move them by formula: x = h + c/b, y = aL + k with the sides swapped when b < 0, slant y = amb x + (an + k − amb h). Red vertical, green horizontal, amber slant; tabs Input: b, h and Output: a, k; eleven functions in four groups.
+- Inverse of a function (`shells/concepts/inverse.js`, test page `pages/test59`, 2026-11-21): g and g⁻¹(x) = h + u((x − k)/a)/b drawn from formulas, u the principal inverse of the base, so the inverse lands on the right branch by itself; the branch of a function that is not one-to-one is the row g with a restriction on b(x − h) (a restriction on a named function is ignored, on a drawn row it works), the rest faded; mirror line y = x; tabs Input of g and Output of g, explaining that they swap roles in the inverse; self-inverse note for x and 1/x. The live formula line shows the slider numbers as they are (0 + 1/1 …) — tidy before placing.
+
+- Composition of functions (`shells/concepts/composition.js`, test page `pages/test60`, 2026-11-21): two menus, outer f and inner g (the new `choices2` / `choice2Label` / `startChoice2` / `choiceJoin` of the shell); f(g(x)) blue and g(f(x)) amber, f and g alone behind a switch; tabs Trace f ∘ g and Trace g ∘ f follow an input x = p through both steps, saying when a step falls outside a domain; one-number rows r and s let the notes recognise notable pairs (same function, identity, √ with x², e^x with ln).
+- Piecewise functions (`shells/concepts/piecewise.js`, test page `pages/test61`, 2026-11-21): two pieces L and R glued at a break k, R lifted by c; tab Glue the pieces (the right piece owns the break: continuous or a jump, with the change of c that closes it) and tab Value at the break (both ends open, f(k) = v on its own: continuous, removable or jump); six presets including a parabola and line that join smoothly at x = 1. The old tool was a free builder of up to many pieces; that freedom is not carried over.
+- Tangent line (`shells/concepts/tangent.js`, test page `pages/test62`, 2026-11-21): each base brings its exact derivative row d, the slope is a·b·d(b(x₀ − h)); the point slider is named `x_0` (a subscripted name works as a slider); no tangent where the slope is not finite (corner of |x|, vertical tangent of √x, outside the domain of ln); point-slope and slope-intercept with the signs tidied, a horizontal line written as y = y₀; tabs Tangent point x₀ and Transform f.
+
+- Limits (`shells/concepts/limit.js`, test page `pages/test63`, 2026-11-21): seven behaviours at a point c (continuous, hole, jump, two infinite, oscillating, one-sided); each brings c (a one-number row u), its one-sided limits and f(c) as data; two probes at c minus and plus epsilon, epsilon = 10^d so tiny distances are reachable; readouts epsilon, f(c - epsilon), f(c + epsilon).
+- Continuity (`shells/concepts/continuity.js`, test page `pages/test64`, 2026-11-21): move c along the graph and the three-part checklist (defined, limit exists, equal) and the verdict (continuous, removable, jump, infinite) are worked out there; A is the function near c, V the value at c, read as `V_raw` because the rules otherwise see healed functions (the engine now gives every function both: `f` healed, `f_raw` as written); six functions incl. a wrong value at x = 1 and a staircase.
+- The derivative (`shells/concepts/derivative.js`, test page `pages/test65`, 2026-11-21): f and f' (dashed) together, slider x_0, the tangent on f and the point (x_0, f'(x_0)) on f' joined by a dashed line; rising, falling or level said in words; seven functions with exact derivatives (ln's derivative carries ln's domain).
+
+- Fundamental Theorem of Calculus (`shells/concepts/ftc.js`, test page `pages/test66`, 2026-11-21): integrand f, the signed area from a to b shaded as 120 thin strips (a repeated polygon), the accumulator F(x) = G(x) - G(a) with an exact antiderivative G, the tangent to F at b with slope f(b); tabs Part 1 (F' = f) and Part 2 (area = G(b) - G(a)). The moving bound is b because x is the graph's variable.
+- Mean Value Theorem (`shells/concepts/mvt.js`, test page `pages/test67`, 2026-11-21): the secant and every c with f'(c) equal to its slope, found without solving: (a, b) cut into 400 pieces, a repeated mark appears where f'(x) - s changes sign (or is exactly 0 on a piece's left end), placed by straight-line interpolation; a count by the same test in `derived`; a straight line (every c works) and Rolle's case said in words.
+- Optimization (`shells/concepts/optimization.js`, test page `pages/test68`, 2026-11-21): critical points in a shaded interval [a, b] by the same 400-piece scan of the exact f': + to - is a maximum (navy), - to + a minimum (amber), touching 0 without a sign change a level point that is neither (gray, as x^3 at 0); f' and f'' drawn (f'' off by default); tabs First-derivative test and Second-derivative test. Absolute extremes on [a, b] are explained, not computed.
+
+- Average rate of change (`shells/concepts/average-rate.js`, test page `pages/test69`, 2026-11-21): f(x) = x^3/3 - x, tab Two points (x_1, x_2: the secant, a shaded slope triangle, and the old tool's four situations recognised — rising, falling, straddling the peak, straddling the valley) and tab Close in on c (points at c - h and c + h; the secant tends to the dashed tangent). A polygon needs three corners to draw.
+- Concavity and inflection points (`shells/concepts/concavity.js`, test page `pages/test70`, 2026-11-21): point c, its tangent, and the gap between curve and tangent shaded on both sides (blue above, amber below); verdict from f''(c) and the sign of f'' at c - 0.05 and c + 0.05, so an inflection the slider steps over (0.707 for e^(-x^2)) is still found; x^4 shows f'' = 0 without an inflection.
+- Newton's method (`shells/concepts/newton.js`, test page `pages/test71`, 2026-11-21): start x_0 and steps n (0 to 6), the six iterates chained in `derived`, tangent segments and drops drawn as three-corner polygons with two equal corners; converged / not there yet / flat tangent / diverged; three functions (x^3 - 2x - 5 with the old tool's three starts, x^2 - 2, cos x - x).
+- Tangent line, calculus (`shells/concepts/tangent-calculus.js`, test page `pages/test72`, 2026-11-21): the calculus page's single curve x^3/3 - x, tab Slope at c (rising, falling, level at the peak and the valley, the equation) and tab Linear approximation (step d from c, L(c + d) against f(c + d), the error in red).
+
+Placed 2026-11-21 (owner: "Place the 18 tools"): all eighteen data files above are now the main tool of their live pages — functions range, reflections, symmetry, asymptotes, inverse-function, composition, piecewise, tangent-line; calculus limit, continuity, derivative, fundamental-theorem, mean-value-theorem, optimization, average-rate-of-change, inflection-points, newtons-method, tangent-line. On each page: How to use, the usage sections, demos (ToolDemoPlayer on ConceptShell, height 560, no scale), feature list and FAQ answers rewritten; accent #2563EB; 300 px under the tool; renamed section ids carried to in-page links. The old tool components are no longer imported by these pages but are untouched. The placing scripts are in %TEMP%/brief-edit/place (lib.py + one p_<page>.py each).
+
+The first three are the main tool of their live pages (/functions/visual-tools/transformations, /calculus/visual-tools/riemann-sum, /functions/visual-tools/domain). Since 2026-11-21 the pages' How to use, usage sections, FAQ answers and recorded demos describe and drive the Concept tool too; the demos embed `<ConceptShell concept={…} height={560} />`. For demo scripts: the choice menu is the only `select` (set it by option value), tabs are pressed by their label (`{ click: { button: 'Custom' } }`), sliders are `{ slide: { range: i } }` in the order of the tab's `sliders`, play buttons are `button[aria-label="Play a"]`, switches are `input[type="checkbox"]`. A new choice keeps the slider values.
 
 From the Transformations tool these were left behind: the step-back and step-forward buttons, the picture icons in the function picker, the page's own "About" tab.
+
+## The Scenario player shell
+
+A prepared sequence of steps: the reader goes through it with Back and Next (or the arrow keys), jumps by the list of steps, or presses Play. Each step changes the scene and says what is happening; sliders move and the view glides over time. The scenario is a data file. Test page: `pages/test50`.
+
+```jsx
+import { ScenarioShell } from '@/app/components/graph-studio';
+import secantToTangent from '@/app/components/graph-studio/shells/scenarios/secant-to-tangent.js';
+
+<ScenarioShell scenario={secantToTangent} height={640} />
+```
+
+A step may have:
+
+| Field | What it does |
+| --- | --- |
+| `title`, `text` | The step's name in the list, and what is said (lines, same writing as the Concept tool: `$…$`, `**…**`, `- `, `### `, `{{…}}`) |
+| `show`, `hide` | Rows that appear or go (a row that comes later starts with `hidden: true`) |
+| `rows` | Rows rewritten: `{ id: 'new text' }` |
+| `set` | Slider values that jump |
+| `animate` | Slider values that move: `{ h: { from, to, seconds } }` (`from` defaults to where the slider was) |
+| `view` | Where the graph looks; it glides there in 0.8 s, zooming at a steady rate |
+| `marks` | Teaching marks from this step on (placed by values, as in the Concept tool) |
+| `hold` | Seconds the step stays when played (default 4, and never shorter than its moving parts plus 1 s) |
+
+Steps add up: the state at a step is the scene with every earlier step applied. Next plays the step's changes; Back and the list jump straight to a step's finished state. Play goes through the steps by itself at 0.5×, 1×, 2× or 4×. The scenario may also carry `legend`, `derived` (quantities for the texts), `readouts` (numbers on the graph; `steps: [3, 6]` shows one only on those steps) and `marks` shown from the start. The steps are worked out by `engine/scenario.js` (`scenarioState`, `scenarioTiming`, `scenarioFrame`); nothing there assumes the rows are functions. The graph does not move or zoom by hand. On a narrow screen the controls come right under the graph, then the text, then the list.
+
+The teaching text (`shells/parts/RichText.jsx`) is shared by the Concept tool and the Scenario player.
+
+Built with it so far: From secant to tangent (`shells/scenarios/secant-to-tangent.js`), seven steps on f(x) = x²/2 at x = 1.
+
+## The Calculator with graph shell
+
+A computing tool whose result is drawn. The reader types f (and g, a, b or x₀ when the task needs them); the answer, a short account of how it was found, and the graph follow as they type. What the tool works out is written into the scene as generated rows, read-only, listed under "Drawn by the tool", plus marks (points, shaded areas). Test page: `pages/test51`.
+
+```jsx
+import { CalculatorGraphShell } from '@/app/components/graph-studio';
+
+<CalculatorGraphShell calculatorHref="/…" />                                   all five tasks, as tabs
+<CalculatorGraphShell task="tangent" initial={{ f: 'x^2/2', x0: 1 }} />       one tool
+```
+
+| Task | Needs | Answer | Drawn |
+| --- | --- | --- | --- |
+| `derivative` | f | f′(x) as a formula | f′ as a generated row |
+| `tangent` | f, x₀ | y = mx + c and the point | the tangent line, the point |
+| `roots` | f | every root between −10 and 10 | the roots |
+| `integral` | f, a, b | ∫ₐᵇ f dx (numeric) | the signed area, lines at a and b |
+| `area` | f, g, a, b | ∫ₐᵇ \|f − g\| dx (numeric) and where they meet | g, the area between, the meetings |
+
+Props: `task` or `tasks`, `initial` (`{ f, g, a, b, x0 }`), `calculatorHref` (adds "Open in Calculator", carrying f and the generated rows), `height`. An integral or area across a vertical asymptote is refused with a sentence, not given a wrong number. While the input cannot be read, the last answer stays, dimmed, with one line saying why. Answers show at most four decimals; generated rows keep twelve digits. The answers come from `computeTask(task, input)` in `engine/compute.js`, which returns `{ ok, error, result: [{ label, tex }], steps, rows, marks }`.
+
+## The Illustration shell
+
+A frozen picture for a lesson page, made at build time from a saved scene and placed with the site's demonstration frame (`app/components/demo-unit/demoUnitFrame.js`), so it is a content item like the existing frozen pictures and the diagrams gallery can read it the same way. Test page: `pages/test52`. File: `illustration-build.js` (getStaticProps only).
+
+Saved scenes live in `app/api/db/repositories/saved-scenes/<subject>.json`, one file per subject, each a list of records (owner left the choice to me, 2026-11-19). JSON has no Infinity: an axis stretch that runs on for ever is written `"Infinity"` / `"-Infinity"` and read back as numbers. A saved scene is a record: `{ id, title, subject, concept, tool: 'calculator' | 'explorer', scene, annotations, width, height, usedOn: [{ page, section }] }`. The picture is never saved; it is made from the record on every build, so a theme change or an engine fix updates every picture.
+
+```js
+import { illustrationFrame, checkIllustrations } from '@/app/components/graph-studio/illustration-build';
+
+export async function getStaticProps() {
+  const problems = checkIllustrations(savedScenes);          // stop the build on a bad record
+  if (problems.length) throw new Error(problems.join('; '));
+  return { props: { vertexUnit: illustrationFrame(record, { caption: 'Frozen picture', text: '…', tools: { calculator: '/…', explorer: '/…' } }) } };
+}
+// <div dangerouslySetInnerHTML={{ __html: vertexUnit }} />
+```
+
+| Function | What it does |
+| --- | --- |
+| `illustration(record, { theme, width, height })` | The SVG, its size, its alt text and the `#scene=…` link part |
+| `illustrationFrame(record, { caption, text, tools, linkText })` | The picture in the frame, with one "Open in Calculator" or "Open in Explorer" link carrying the scene. The text is HTML as for demoUnitFrame (no `$…$`) |
+| `checkIllustrations(records)` (the engine checks run it over every file in `saved-scenes/`) | Missing fields, ids that are not lowercase-with-dashes, repeated ids, empty `usedOn`, rows that cannot be read, pictures that would not repeat |
+| `whereUsed(records, id)` | The pages and sections that show a saved scene |
+
+Pictures are drawn at 440 × 300 with 13 px labels and lesson colours; on a phone the frame shrinks them to the column and the labels stay about 10 px. The same record gives the same SVG, character for character (checked). Each SVG carries `data-scene-id`.
+
+Every shell's export window has a tab **Save as illustration**: title, subject, concept, page, section and the tool to open; it writes the record of what is on screen, ready to copy into the subject's file in `saved-scenes/`. The picture's link names the saved scene: `tool?scene=<id>` (`link: 'packed'` puts the whole scene in the link instead).
+
+Not built: choosing the tool from the content registry's concept-to-tool choice, the gallery generator run over a real page that uses these pictures.
 
 ## Analysis of one function
 
@@ -265,6 +381,25 @@ In code: `sceneHash(scene)` → `'#scene=…'`, `readSceneHash(location.hash)` �
 This settles decision 13 of the brief (how a link carries the state) in the simplest way that needs no server. Saved scenes with ids (decision 12) are still open; a link to a saved scene could later use the same `#` place.
 
 The Calculator has a "Copy link" button: it puts the address of the page with the whole graph (rows, sliders, view) on the clipboard. `linkParam={null}` takes the button away.
+
+## Closed gaps (2026-11-20)
+
+| Gap | Now |
+| --- | --- |
+| Typing `sin^2 x`, `sin^2(2x)` | Read as (sin x)², shown as sin²x. `sin^-1 x` (also cos, tan) is arcsin x |
+| Primes | `f'(x)`, `f''(x)`, `f′(x)` are the first and second derivative of a function f of the scene (worked out from f numerically). Without an f the row says so. The editor's `f^{\prime}` is read too |
+| `∞`, `≠` | Usable in restrictions: `{0 < x < ∞}`, `{x ≠ 1}`. A row such as `y ≠ x` says that ≠ belongs inside a restriction |
+| Curves that only touch zero | `(x² + y² − 1)² = 0` and `(x − y)² = 0` are drawn. When F never changes sign on screen but comes close to 0, the zero lines of its slopes are traced and kept where F is 0 |
+| Curves that swing faster than a pixel | A probe of every second pixel column counts turns; when a quarter of the columns turn several times, the curve is drawn column by column as the stretch of values it takes there (sin(1000x) is a band from −1 to 1; tan from far away fills every column) |
+| Special points | Also for x = g(y), parametric and polar curves (axis crossings, highest and lowest points) and equations in x and y (axis crossings); a selected y = f(x) curve also shows where it meets those |
+| Saved scenes by id | `/calculator?scene=parabola-vertex` opens that saved scene. The tool page gets the records in getStaticProps with `savedScenesForTools()` from `saved-scenes.js` and passes `savedScenes` to the shell. A scene packed after the # wins over an id. Lesson pictures now link by id |
+| Heavy work off the page | `graph/useGeometry.js`: a scene whose drawing takes longer than 12 ms on the page moves to a background thread (`engine/geometry.worker.js`); the last picture stays until the new one is ready. Curves given as functions (`curves` prop) and browsers without workers stay on the page. Graph prop `offThread`: 'auto' (default), 'never', 'always'. Test page: `pages/test53` |
+
+## Reading decisions (owner, 2026-11-20)
+
+- `sin x^2` is sin(x²), as in Desmos. The square of the sine is written `sin^2 x` or `(sin x)^2`.
+- A parametric curve without a range runs 0 ≤ t ≤ 2π (Desmos uses 0 ≤ t ≤ 1), so circles and ellipses come out whole.
+- A scene carried in a link is packed after the # (`#scene=…`); a saved scene is named by `?scene=<id>`.
 
 ## The Graph component
 
@@ -356,23 +491,19 @@ export async function getStaticProps() {
 ## Lab and tests
 
 - Lab page: `pages/test43` (not tracked by git). It lists 33 hard cases, each with a sentence saying what a correct picture is, and can show the SVG output beside the canvas.
-- Engine tests: `node app/components/graph-studio/engine/tests/engine.test.mjs` — 184 checks; exits 1 on failure. A reported bug becomes a new lab case and a new check.
+- Engine tests: `node app/components/graph-studio/engine/tests/engine.test.mjs` — 232 checks; exits 1 on failure. A reported bug becomes a new lab case and a new check.
 
 ## Known gaps
 
-- Curves that swing far faster than one pixel and are unbounded (tan zoomed out 1000×) are drawn almost flat. Needs the interval method planned for Part 2.
-- An implicit curve that only touches zero, such as `(x^2+y^2-1)^2 = 0`, is not drawn. Same remedy.
 - The filled area of a region is stepped at 2 px; the boundary line covers the steps, except along a restriction edge that is not straight up or across.
 - Nested absolute bars are not supported when typed as `|…|` in plain text; the math editor writes `abs(…)`, which nests.
-- Math editor: `sin^2 x`, primes (`f'`), `∞` and `≠` are not read. The on-screen keyboard was not tried on a real phone.
-- `sin x^2` is read as (sin x)²; Desmos reads sin(x²). Decision pending.
-- Parametric curves default to 0 ≤ t ≤ 2π; Desmos defaults to 0 ≤ t ≤ 1. Decision pending.
-- Special points cover curves y = f(x) only.
-- Geometry runs on the main thread (measured: 10 curves about 4 ms, 3 implicit curves about 15 ms at 1200 × 800).
+- The on-screen math keyboard was not tried on a real phone.
+- An x² + y² = 0 (a single point) shows a tiny mark at most.
+- After `?scene=<id>` the address keeps the id (Next.js puts it back after the page wakes), so a reload opens the saved scene again, as one Undo step over the draft.
 - Hover labels and pinned labels are not part of the SVG output. The Explorer's legend is HTML, so it is not in exported pictures either.
 - Explorer: `floor(x)` and similar step functions report a run of false roots on the step that lies on the axis (as the earlier explorer did).
 - Explorer: derivative formulas come from math.js as it simplifies them; some are correct but not in the shortest form.
 
 ## Not built yet
 
-Scenario player, Calculator with graph and Illustration shells; more concept tools (Domain needs axis highlights; the other wrappers after it); a play button for sliders in a lesson figure; in the Explorer: g in the Table and Map views while comparing, the picker for insight cards, a symbolic parent-and-transformations panel (still a static sketch); saved scenes with ids (decision 12 in the brief); "Explore" for a row that depends on another row; Web Worker; axis highlights, secant annotations.
+Calculator with graph on the site's existing calculator pages (the step-by-step solutions they already show are not connected); more scenarios; a proof-style scenario (the player is ready for non-function rows, untried); more concept tools (the other sixteen wrappers of the earlier site, as data files); a play button for sliders in a lesson figure; in the Explorer: g in the Table and Map views while comparing, the picker for insight cards, a symbolic parent-and-transformations panel (still a static sketch); saved scenes with ids (decision 12 in the brief); "Explore" for a row that depends on another row; Web Worker; axis highlights, secant annotations.

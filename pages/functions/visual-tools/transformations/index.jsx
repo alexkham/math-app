@@ -11,7 +11,9 @@ import '@/pages/pages.css'
 import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
 // Canonical per-tab explanations live in getStaticProps below (SSR/SEO-visible);
 // the component renders them as the info panel's "About" tab.
-import FunctionTransformations from '../../../../app/components/functions/transformations/FunctionsTransformations'
+// the main tool of the page, and of its demos, is Graph Studio's Concept tool
+import ConceptShell from '@/app/components/graph-studio/shells/ConceptShell.jsx'
+import transformationsConcept from '@/app/components/graph-studio/shells/concepts/transformations.js'
 import transformDiagrams from '../../../../app/components/functions/transformations/functionTransformationsDiagrams'
 import demoUnitFrame from '../../../../app/components/demo-unit/demoUnitFrame'
 import RelatedTools from '@/app/components/related-tools/RelatedTools'
@@ -45,11 +47,11 @@ export async function getStaticProps(){
 
     obj1: {
       title: `Getting Started with the Visualizer`,
-      content: `Open the page and three panels appear. On the left is the **base function picker** — every family the visualizer supports (linear, quadratic, cubic, reciprocal, exponential, logarithmic, sine, cosine, absolute value, square root). In the center is the **plot panel** with two curves: a dashed gray line showing the untransformed base $f(x)$, and a solid blue curve showing the transformed $g(x)$. On the right is the **info panel** with a contextual explanation of whatever [transformation](!/functions/transformations#2) you are currently studying.
+      content: `The tool has three parts. Across the top runs a bar with the **Parent function** menu and the buttons for zooming, the starting view, saving a picture and full screen. On the left is the graph. On the right is the explanation, with the controls under it.
 
-Below the plot sit two interactive strips. The **applied chip strip** shows the current values of all four transformation parameters ($a$, $k$, $b$, $h$), with active (non-default) parameters highlighted in blue. Below it, a **tab bar** lets you isolate one transformation at a time or jump to a Custom tab where all four work simultaneously.
+The graph shows two curves: the parent function $f(x)$ as a dashed gray curve and the transformed function $g(x) = a \\cdot f(b(x - h)) + k$ as a solid blue curve. The legend in the top corner names both. Along the bottom of the graph, four small labels show the current values of $a$, $k$, $b$ and $h$; a label turns blue as soon as its value moves away from the start.
 
-The page launches with quadratic as the base and all parameters at defaults — $g(x)$ sits exactly on top of $f(x)$. Drag any slider and the blue curve separates from the gray.`,
+The tool opens with the quadratic $f(x) = x^2$ and every value at its start, $a = 1$, $k = 0$, $b = 1$, $h = 0$, so the blue curve lies exactly on the gray one. Move any slider and the two separate.`,
       before: ``,
       after: ``,
       link: '',
@@ -57,11 +59,11 @@ The page launches with quadratic as the base and all parameters at defaults — 
 
     obj2: {
       title: `Picking a Base Function`,
-      content: `The picker on the left lists ten base function families, with sine and cosine grouped together under "Trigonometric". Each entry shows a small glyph of the family's characteristic shape. Click to switch — the plot resets the transformed curve to match the base, and all four transformation parameters return to their defaults ($a = 1$, $b = 1$, $h = 0$, $k = 0$).
+      content: `The **Parent function** menu lists ten base functions: linear, quadratic, cubic, reciprocal, exponential, logarithmic, sine and cosine (grouped under Trigonometric), absolute value and square root.
 
-The base function controls only the **starting shape**. The four transformations work the same way for every family: $a$ scales vertically, $k$ shifts vertically, $b$ scales horizontally, $h$ shifts horizontally. What changes between families is how those transformations affect family-specific features — moving the vertex of a parabola, the [asymptote](!/functions/properties#13) of a reciprocal, the midline of a sinusoid, or the [domain](!/functions/domain#1) start of a square root.
+The parent function sets only the **starting shape**. The four transformations work the same way for every family: $a$ scales vertically, $k$ shifts vertically, $b$ scales horizontally, $h$ shifts horizontally. What differs is what they do to the family's own features — the vertex of a parabola, the [asymptote](!/functions/properties#13) of the reciprocal, the midline of a sine wave, or the start of the [domain](!/functions/domain#1) of the square root.
 
-Switching base functions resets parameters but preserves the active tab, so you can compare the same transformation across different bases without losing your place.`,
+Changing the parent function keeps the slider values, so the same transformation can be compared across families: set $a = -1$ once and step through the menu to see each graph turned upside down.`,
       before: ``,
       after: ``,
       link: '',
@@ -69,30 +71,29 @@ Switching base functions resets parameters but preserves the active tab, so you 
 
     obj3: {
       title: `The Four Tabs and the Custom Tab`,
-      content: `Five tabs sit below the plot, controlling which transformation you study:
+      content: `Five tabs under the explanation choose what to change:
 
-• [Vertical scale](!#the-vertical-scale) — isolates $a$. Only the slider for $a$ appears; $k$, $b$, $h$ stay at their defaults
-• [Vertical shift](!#the-vertical-shift) — isolates $k$
-• [Horizontal scale](!#the-horizontal-scale) — isolates $b$
-• [Horizontal shift](!#the-horizontal-shift) — isolates $h$
-• [Custom](!#combining-all-four-transformations) — shows all four sliders at once for combined transformations
+• [V. scale](!#the-vertical-scale) — the slider for $a$ only
+• [V. shift](!#the-vertical-shift) — the slider for $k$ only
+• [H. scale](!#the-horizontal-scale) — the slider for $b$ only
+• [H. shift](!#the-horizontal-shift) — the slider for $h$ only
+• [Custom](!#combining-all-four-transformations) — all four sliders at once
 
-When a single transformation has a non-default value, its tab badge shows that value in monospace. Switching tabs does not reset parameters — values you set in one tab persist when you move to another, so you can build up multiple transformations even from the single-parameter tabs.
+A small amber dot on a tab means its value has moved from the start. Switching tabs never resets anything: a shift set in one tab stays when you open another, so a combined transformation can be built one move at a time.
 
-The Reset button inside each tab resets only that tab's parameter; the Custom tab's Reset resets all four.`,
+**Reset** puts back only the sliders shown in the current tab; in Custom it puts back all four.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj4: {
-      title: `Manual vs Auto Mode`,
-      content: `Each single-parameter tab (everything except Custom) has a **Manual / Auto** toggle at the top.
+      title: `Playing a Slider`,
+      content: `Every slider has a ▶ button on its left. Press it and the value runs back and forth across its whole range on its own, while the graph, the labels and the explanation follow; press ❚❚ to stop it where it is. Dragging the slider stops it too.
 
-• **Manual** — the default. Drag the slider yourself. Every drag updates the plot, the equation, and the info panel.
-• **Auto** — the slider becomes a playback control. Three buttons appear: step backward, play/pause, and step forward. Pressing play animates the parameter back and forth across its full [range](!/functions/range#1), ping-ponging between min and max indefinitely. The plot updates frame by frame, so you see exactly what the transformation does as the parameter sweeps.
+The **Speed** buttons (0.5×, 1×, 2×, 4×) set how fast a playing slider moves. In Custom, several sliders can play at once, which shows how the moves combine: a shift running together with a stretch, for instance.
 
-Auto mode is the fastest way to build intuition for a single transformation. Set $a$ to auto and watch the parabola stretch, compress, and flip across the $x$-axis without your hands leaving the keyboard. Custom tab does not support Auto — combined transformations are designed for manual exploration.`,
+Playing is the quickest way to get a feel for one transformation. Play $a$ and the parabola stretches, flattens, folds onto the $x$-axis at $a = 0$ and comes back upside down.`,
       before: ``,
       after: ``,
       link: '',
@@ -100,39 +101,35 @@ Auto mode is the fastest way to build intuition for a single transformation. Set
 
     obj5: {
       title: `Reading the Two Curves`,
-      content: `The plot always shows two curves at once:
+      content: `The graph always shows two curves:
 
-• **Dashed gray curve** — the untransformed base function $f(x)$. Stays fixed regardless of parameter values, so you always have a reference for what the transformation is doing
-• **Solid blue curve** — the transformed function $g(x) = a \\cdot f(b(x - h)) + k$. Moves, stretches, and flips as you adjust parameters
+• **Dashed gray curve** — the parent function $f(x)$. It never moves, so it is always there to compare with
+• **Solid blue curve** — the transformed function $g(x) = a \\cdot f(b(x - h)) + k$. It moves, stretches and flips as the sliders change
 
-Two equation badges in the plot header label the curves: the gray base equation (e.g., $f(x) = x^2$) and the blue transformed equation, which rewrites symbolically every time a parameter changes. When all four parameters are at their defaults, the equations are identical and the curves overlap exactly.
-
-Crosshair, axis labels, and curve tooltips work the same as in any other visualizer in the series — mouse over the blue curve to read off $g(x)$ at the cursor position.`,
+When every value is at its start the two curves lie on top of each other. The switch **Original function f** under the controls hides or shows the gray curve; **Key points and lines** hides or shows the marks the tool adds, such as the vertex of a parabola at $(h, k)$ or the asymptote of the reciprocal.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj6: {
-      title: `The Applied Chip Strip`,
-      content: `Just below the plot, a horizontal strip labeled "Applied" shows four chips: one each for $a$, $k$, $b$, and $h$. Each chip displays the parameter's current value in monospace.
+      title: `The Value Labels on the Graph`,
+      content: `Along the bottom of the graph sit four labels, one each for $a$, $k$, $b$ and $h$, with the current value.
 
-When a parameter is at its default ($a = 1$, $b = 1$, $h = 0$, $k = 0$), its chip is grayed out — indicating that no transformation is currently being applied in that direction. When a parameter is non-default, its chip lights up blue and bolds, making the active transformations scannable at a glance.
-
-The chip strip is especially useful in Custom mode, where multiple transformations can compound. A glance at the chips tells you exactly which transformations are active and at what magnitude, without having to read off four sliders.`,
+A label stays white while its value is at the start ($a = 1$, $b = 1$, $h = 0$, $k = 0$), which means no transformation in that direction. It turns blue as soon as the value moves. In Custom, where several moves add up, one look at the labels tells which transformations are in use and by how much.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj7: {
-      title: `The Side Info Panel`,
-      content: `The info panel on the right reads the current tab and the current base function and assembles a contextual explanation in two parts:
+      title: `The Explanation Beside the Graph`,
+      content: `The text on the right follows the current tab, the parent function and the slider values. It has two parts:
 
-• **General** — what this transformation does, independent of the base function. The formula, the qualitative effects of positive and negative parameter values, the conditions for stretches versus compressions, and [reflections](!/functions/visual-tools/reflections)
-• **Applied to [base]** — what this specific parameter value does to **this** specific function family. The vertex of the parabola moves to $(h, k)$, the amplitude of the sine becomes $|a|$, the vertical asymptote of the reciprocal moves to $x = h$, and so on
+• **General** — what this transformation does to any function: the formula, what positive and negative values do, when it stretches and when it compresses, and when it [reflects](!/functions/visual-tools/reflections)
+• **Applied to** the chosen function — what the current value does to this family: the vertex of the parabola moves to $(h, k)$, the amplitude of the sine becomes $|a|$, the asymptote of the reciprocal moves to $x = h$, and so on
 
-When the parameter is at its default, the applied section reminds you that no transformation has been applied yet and prompts you to move the slider. Switch to the Custom tab and the info panel lists every non-default transformation in one place, each with its general formula and family-specific consequence.`,
+While a value is still at its start, the second part says so and invites you to move the slider. In Custom it lists every move in use, each with its effect on the chosen function.`,
       before: ``,
       after: ``,
       link: '',
@@ -239,7 +236,7 @@ On the parabola, $f(2x) = 4x^2$ happens to equal a vertical scaling by $4$ — a
 
 Like the [vertical shift](!#the-vertical-shift), this is a rigid motion: shape perfectly preserved, position changed. Every feature — vertex, roots, extrema — translates by exactly $h$.
 
-The badge convention in the tool keeps the sign honest: the chip shows $h = 3$, and the equation card writes $f(x - 3)$, letting you watch the notation and the geometry agree.`,
+The tool keeps the sign honest: the label on the graph shows $h = 3$ while the blue curve sits 3 units to the right of the gray one, the graph of $f(x - 3)$, so the notation and the geometry can be checked against each other.`,
       link: '',
     },
     obj15: {
@@ -266,7 +263,7 @@ Reading a transformed formula backwards into its four moves is the skill this ta
   const faqQuestions = {
     obj1: {
       question: "What does the Transformations of Functions visualizer do?",
-      answer: "It applies the four affine transformations — vertical scale, vertical shift, horizontal scale, and horizontal shift — to any of ten base function families. Two curves are plotted side by side: the dashed base function and the solid transformed function. Sliders let you isolate one transformation at a time or combine all four, and the info panel explains the effect on the chosen family in real time."
+      answer: "It applies the four affine transformations — vertical scale, vertical shift, horizontal scale, and horizontal shift — to any of ten base function families. Two curves are plotted side by side: the dashed base function and the solid transformed function. Sliders let you isolate one transformation at a time or combine all four, and the explanation beside the graph describes the effect on the chosen family as the sliders move."
     },
     obj2: {
       question: "What is the general transformation formula?",
@@ -278,11 +275,11 @@ Reading a transformed formula backwards into its four moves is the skill this ta
     },
     obj4: {
       question: "What is the difference between the single-parameter tabs and the Custom tab?",
-      answer: "Each single-parameter tab — Vertical scale, Vertical shift, Horizontal scale, Horizontal shift — exposes one parameter at a time with a Manual/Auto toggle so you can animate that single transformation. The Custom tab shows all four sliders simultaneously without Auto mode, letting you build combined transformations and explore how multiple effects compound."
+      answer: "Each single-parameter tab — V. scale, V. shift, H. scale, H. shift — shows the slider for one parameter, so you can study that transformation alone. The Custom tab shows all four sliders at once, so you can build combined transformations and see how the effects compound. Values carry over between tabs, and a small dot marks a tab whose value has moved."
     },
     obj5: {
-      question: "How does Auto mode work?",
-      answer: "Auto mode replaces manual slider control with a playback animation. The parameter sweeps back and forth across its full range, ping-ponging between minimum and maximum indefinitely. Step-backward and step-forward buttons let you advance frame by frame; the play/pause button stops or resumes the animation. Available on every single-parameter tab but not on Custom."
+      question: "Can a slider move by itself?",
+      answer: "Yes. Every slider has a play button beside it. Pressed, the value runs back and forth across its whole range until you press pause or drag the slider. The Speed buttons set how fast it moves, and in the Custom tab several sliders can play at once."
     },
   }
 
@@ -305,10 +302,10 @@ Reading a transformed formula backwards into its four moves is the skill this ta
         "Ten base function families: linear, quadratic, cubic, reciprocal, exponential, logarithmic, sine, cosine, absolute value, square root",
         "Four affine transformations isolated in their own tabs plus a Custom tab combining all four",
         "Dashed base curve and solid transformed curve plotted together for instant comparison",
-        "Auto mode that animates a single parameter back and forth across its range with play, pause, and step controls",
-        "Applied chip strip showing current parameter values with active transformations highlighted",
-        "Side info panel with general explanation plus family-specific consequences of the current transformation",
-        "Equation badges that rewrite symbolically as parameters change"
+        "A play button on every slider that runs the value back and forth, with four speeds",
+        "Value labels on the graph showing the current parameters, with active transformations highlighted",
+        "An explanation beside the graph with the general rule plus its effect on the chosen function",
+        "Key points and lines, such as the vertex or the asymptote, that follow the sliders"
       ],
       "author": {
         "@type": "Organization",
@@ -405,20 +402,20 @@ Reading a transformed formula backwards into its four moves is the skill this ta
   };
 
   const instructions = [
-    'The picker on the left lists ten base functions; picking one returns $a$, $k$, $b$, $h$ to their defaults and keeps the active tab. [Learn more about picking a base function](!#picking-a-base-function)',
-    'The plot shows the base $f(x)$ as a dashed gray curve and the transformed $g(x) = a \\cdot f(b(x - h)) + k$ as a solid blue curve, with both equations in the header. [Learn more about reading the two curves](!#reading-the-two-curves)',
-    'The **S**, **M**, **L** and **XL** buttons set the plot size. [Learn more about the plot panel](!#getting-started-with-the-visualizer)',
-    'The **Applied** strip shows $a$, $k$, $b$, $h$; a parameter away from its default lights up blue. [Learn more about the Applied strip](!#the-applied-chip-strip)',
-    'The tab bar isolates one parameter (**V. scale**, **V. shift**, **H. scale**, **H. shift**) or shows all four sliders in **Custom**; values carry over between tabs. [Learn more about the tabs](!#the-four-tabs-and-the-custom-tab)',
-    'In a single-parameter tab, **Manual** means dragging the slider; **Auto** swaps in step-back, play and step-forward buttons plus speed chips. [Learn more about Manual and Auto mode](!#manual-vs-auto-mode)',
-    '**Reset** in a single-parameter tab resets that parameter; **Reset all** in Custom resets all four. [Learn more about the Reset buttons](!#the-four-tabs-and-the-custom-tab)',
-    'The info panel\'s **Explanation** tab gives the general rule and what the current value does to the chosen function; **About** gives a short note on the active tab. [Learn more about the info panel](!#the-side-info-panel)',
+    'Pick a base function in the **Parent function** menu at the top. The slider values stay as they are. [Learn more about picking a base function](!#picking-a-base-function)',
+    'The graph shows the parent $f(x)$ as a dashed gray curve and the transformed $g(x) = a \\cdot f(b(x - h)) + k$ as a solid blue curve. [Learn more about reading the two curves](!#reading-the-two-curves)',
+    'Choose what to change with the tabs under the explanation: **V. scale** ($a$), **V. shift** ($k$), **H. scale** ($b$), **H. shift** ($h$), or **Custom** for all four. Values carry over between tabs. [Learn more about the tabs](!#the-four-tabs-and-the-custom-tab)',
+    'Drag a slider, or press its ▶ to let it run by itself; **Speed** sets how fast. [Learn more about playing a slider](!#playing-a-slider)',
+    'The labels along the bottom of the graph show $a$, $k$, $b$, $h$; a value away from its start turns blue. [Learn more about the labels](!#the-value-labels-on-the-graph)',
+    'The text on the right gives the general rule and what the current value does to the chosen function. [Learn more about the explanation](!#the-explanation-beside-the-graph)',
+    '**Reset** puts back the sliders of the current tab. The buttons at the top zoom, return to the starting view, save a picture and open full screen.',
   ]
 
-  /* Animated demos (ToolDemoPlayer v3) against the real FunctionTransformations tool
-     (opens on Quadratic, V. scale tab, Manual). A single-parameter tab shows one range
-     (index 0); Custom shows four (0 a, 1 k, 2 b, 3 h). Tab labels gain a value badge when
-     non-default, so tabs are matched by prefix. Auto's ▶ is never pressed (timed sweep). */
+  /* Animated demos (ToolDemoPlayer v3) against the Concept tool (ConceptShell with
+     the transformations data). It opens on Quadratic, tab V. scale. A single tab shows
+     one slider (range 0); Custom shows four (0 a, 1 k, 2 b, 3 h). The parent function
+     is a <select>, set by its option value. */
+  const PARENT = 'select'
   const demos = {
     'picking-a-base-function': {
       title: 'Same move, different bases',
@@ -428,132 +425,87 @@ Blue g = −x². Opens downward.
 Dashed gray f = x² stays put.` },
         { slide: { range: 0 }, to: -1, ms: 1400 },
         { wait: 2600 },
-        { say: `TAP Sine, DRAG a → −1
-Pick resets a to 1. Tab stays V. scale.
-g = −sin(x). Flipped, still between −1 and 1.` },
-        { click: { button: 'Sine', exact: true } },
-        { wait: 600 },
-        { slide: { range: 0 }, to: -1, ms: 1200 },
+        { say: `PICK Sine
+a stays −1: g = −sin(x).
+Flipped, still between −1 and 1.` },
+        { set: PARENT, value: 'sine' },
         { wait: 2800 },
-        { say: `TAP Exponential, DRAG a → −1
-g = −eˣ.
-Flips below the x-axis.` },
-        { click: { button: 'Exponential', exact: true } },
-        { wait: 600 },
-        { slide: { range: 0 }, to: -1, ms: 1200 },
-        { wait: 2600 },
-        { say: `TAP Square root, DRAG a → −1
-g = −√x.
-Flips below the x-axis.` },
-        { click: { button: 'Square root', exact: true } },
-        { wait: 600 },
-        { slide: { range: 0 }, to: -1, ms: 1200 },
-        { wait: 2600 },
-        { say: `TAP Logarithmic
-a back to 1.
-Blue g on top of dashed f.` },
-        { click: { button: 'Logarithmic', exact: true } },
-        { wait: 2400 },
+        { say: `PICK Exponential
+g = −eˣ: the curve now lies
+below the x-axis.` },
+        { set: PARENT, value: 'exponential' },
+        { wait: 2800 },
       ],
     },
     'the-four-tabs-and-the-custom-tab': {
       title: 'Tabs and Custom',
       script: [
-        { say: `DRAG a → 2 (V. scale)
-g = 2x². Narrower.
-Tab badge shows 2.` },
-        { slide: { range: 0 }, to: 2, ms: 1300 },
-        { wait: 2400 },
-        { say: `TAP V. shift, DRAG k → 3
-a = 2 kept. g = 2x² + 3.
-Vertex (0, 3).` },
-        { click: { button: 'V. shift' } },
-        { wait: 600 },
-        { slide: { range: 0 }, to: 3, ms: 1300 },
-        { wait: 2600 },
         { say: `TAP H. shift, DRAG h → 2
-g = 2(x − 2)² + 3.
-Vertex (2, 3).` },
+The parabola moves 2 to the right.
+Vertex at (2, 0).` },
         { click: { button: 'H. shift' } },
-        { wait: 600 },
+        { wait: 500 },
         { slide: { range: 0 }, to: 2, ms: 1300 },
-        { wait: 2600 },
-        { say: `TAP Custom
-All four sliders at once.
-Chips a, k, h lit blue.` },
-        { click: { button: 'Custom' } },
-        { wait: 2600 },
-        { say: `TAP Reset all
-a, k, b, h back to defaults.
-g back on top of f.` },
-        { click: { button: 'Reset all', exact: true } },
         { wait: 2400 },
-      ],
-    },
-    'manual-vs-auto-mode': {
-      title: 'Manual and Auto',
-      script: [
-        { say: `TAP V. shift, TAP Auto
-Slider dims. ⏮ ▶ ⏭ and Speed appear.
-▶ sweeps k between −6 and 6.` },
+        { say: `TAP V. shift, DRAG k → −3
+The shift right is kept.
+Vertex at (2, −3).` },
         { click: { button: 'V. shift' } },
         { wait: 500 },
-        { click: { button: 'Auto', exact: true } },
-        { wait: 2800 },
-        { say: `TAP ⏭ ×5
-One step = 0.1.
-k = 0.5. Curve up 0.5.` },
-        { click: { button: '⏭', exact: true } },
-        { click: { button: '⏭', exact: true } },
-        { click: { button: '⏭', exact: true } },
-        { click: { button: '⏭', exact: true } },
-        { click: { button: '⏭', exact: true } },
+        { slide: { range: 0 }, to: -3, ms: 1300 },
         { wait: 2400 },
-        { say: `TAP ⏮ ×2
-k = 0.3.` },
-        { click: { button: '⏮', exact: true } },
-        { click: { button: '⏮', exact: true } },
-        { wait: 2200 },
-        { say: `TAP Manual
-Step buttons gone. Slider live.
-k stays 0.3.` },
-        { click: { button: 'Manual', exact: true } },
+        { say: `TAP Custom
+All four sliders, with h = 2 and k = −3
+already set.` },
+        { click: { button: 'Custom' } },
         { wait: 2400 },
-        { say: `DRAG k → −2
-g = x² − 2.
-Vertex (0, −2).` },
-        { slide: { range: 0 }, to: -2, ms: 1400 },
-        { wait: 2400 },
+        { say: `DRAG a → 0.5
+g = 0.5(x − 2)² − 3:
+a wider parabola, same vertex.` },
+        { slide: { range: 0 }, to: 0.5, ms: 1300 },
+        { wait: 2600 },
       ],
     },
-    'the-side-info-panel': {
-      title: 'The info panel',
+    'playing-a-slider': {
+      title: 'Playing a slider',
       script: [
-        { say: `DRAG a → 0.5
-Explanation, Applied to quadratic:
-wider, rises only 0.5× as fast.` },
-        { slide: { range: 0 }, to: 0.5, ms: 1300 },
-        { wait: 2800 },
-        { say: `TAP About
-Short note on V. scale:
-roots and x-positions never move.` },
-        { click: { button: 'About', exact: true } },
-        { wait: 2600 },
-        { say: `TAP H. scale
-About follows the tab.
-b > 1 compresses. The backwards one.` },
+        { say: `PRESS ▶ beside a
+a runs from −3 to 3 and back.
+The parabola stretches, flattens, flips.` },
+        { click: 'button[aria-label="Play a"]' },
+        { wait: 4200 },
+        { say: `PRESS 4×
+Four times as fast.` },
+        { click: { button: '4×' } },
+        { wait: 3000 },
+        { say: `PRESS ❚❚
+a stops where it is.` },
+        { click: 'button[aria-label="Pause a"]' },
+        { wait: 1600 },
+        { say: `PRESS Reset
+a goes back to 1.` },
+        { click: { button: 'Reset' } },
+        { wait: 1800 },
+      ],
+    },
+    'the-explanation-beside-the-graph': {
+      title: 'The explanation',
+      script: [
+        { say: `TAP H. scale, DRAG b → 2
+g = (2x)²: squeezed toward the y-axis.` },
         { click: { button: 'H. scale' } },
-        { wait: 2600 },
-        { say: `DRAG b → 2
-g = 0.5(2x)².
-Squeezed toward the y-axis.` },
+        { wait: 500 },
         { slide: { range: 0 }, to: 2, ms: 1300 },
         { wait: 2400 },
-        { say: `TAP Explanation
-General rules for b,
-then: b = 2 squeezes horizontally by 2×.` },
-        { click: { button: 'Explanation', exact: true } },
-        { wait: 2800 },
+        { say: `READ the right side
+General: the rule for any f.
+Applied: what b = 2 does to x².` },
+        { wait: 3200 },
+        { say: `PICK Sine
+The applied part now speaks of sine:
+the period becomes π.` },
+        { set: PARENT, value: 'sine' },
+        { wait: 3200 },
       ],
     },
   }
@@ -576,7 +528,7 @@ then: b = 2 squeezes horizontally by 2×.` },
         url: "/functions/visual-tools/transformations",
         svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="56" x2="74" y2="56" stroke="#B5D4F4" stroke-width="0.9"/><line x1="40" y1="10" x2="40" y2="66" stroke="#B5D4F4" stroke-width="0.9"/><path d="M 20 26 Q 40 62 60 26" fill="none" stroke="#B5D4F4" stroke-width="1.4" stroke-dasharray="3,2.5" opacity="0.8"/><path d="M 32 16 Q 52 44 72 16" fill="none" stroke="#FAC775" stroke-width="1.9"/><line x1="40" y1="44" x2="50" y2="32" stroke="#97C459" stroke-width="1.2" stroke-dasharray="2.5,2"/><path d="M 52 30 L 47 32 L 50 35 Z" fill="#97C459"/><circle cx="40" cy="44" r="2.4" fill="#B5D4F4" stroke="#185FA5" stroke-width="1"/><circle cx="52" cy="30" r="2.8" fill="#FAC775" stroke="#854F0B" stroke-width="1.1"/><text x="40" y="74" font-family="Georgia,serif" font-size="7" fill="#E6F1FB" text-anchor="middle" font-style="italic">a&#183;f(x&#8722;h)+k</text></svg>`,
         name: "Transformations of Functions Visualizer",
-        hubDescription: "Pick a base function — linear, quadratic, cubic, reciprocal, exponential, logarithmic, sine, cosine, absolute value, or square root — and apply the four affine transformations: g(x) = a · f(b(x − h)) + k. Isolate one transformation at a time with Auto-mode animation, or combine all four in the Custom tab. The dashed base curve stays visible alongside the transformed curve so every change reads at a glance.",
+        hubDescription: "Pick a base function — linear, quadratic, cubic, reciprocal, exponential, logarithmic, sine, cosine, absolute value, or square root — and apply the four affine transformations: g(x) = a · f(b(x − h)) + k. Isolate one transformation at a time, play its slider to animate it, or combine all four in the Custom tab. The dashed base curve stays visible alongside the transformed curve so every change reads at a glance.",
         category: "Transformations",
         subCategory: ""
       },
@@ -593,10 +545,9 @@ export default function FunctionTransformationsPage({ instructions, demos,relate
       script={demos[id].script}
       title={demos[id].title}
       label={`Demo: ${demos[id].title}`}
-      scale={0.6}
       renderText={processContent}
     >
-      <FunctionTransformations explanations={explanations}/>
+      <ConceptShell concept={transformationsConcept} height={560} />
     </ToolDemoPlayer>
   )
   const withDemo = (row) => ({ ...row, content: [demo(row.id), ...row.content] })
@@ -608,10 +559,10 @@ export default function FunctionTransformationsPage({ instructions, demos,relate
     { id:'getting-started-with-the-visualizer', title:sectionsContent.obj1.title, link:sectionsContent.obj1.link, content:[sectionsContent.obj1.content] },
     { id:'picking-a-base-function', title:sectionsContent.obj2.title, link:sectionsContent.obj2.link, content:[demo('picking-a-base-function'), sectionsContent.obj2.content] },
     { id:'the-four-tabs-and-the-custom-tab', title:sectionsContent.obj3.title, link:sectionsContent.obj3.link, content:[demo('the-four-tabs-and-the-custom-tab'), sectionsContent.obj3.content] },
-    { id:'manual-vs-auto-mode', title:sectionsContent.obj4.title, link:sectionsContent.obj4.link, content:[demo('manual-vs-auto-mode'), sectionsContent.obj4.content] },
+    { id:'playing-a-slider', title:sectionsContent.obj4.title, link:sectionsContent.obj4.link, content:[demo('playing-a-slider'), sectionsContent.obj4.content] },
     { id:'reading-the-two-curves', title:sectionsContent.obj5.title, link:sectionsContent.obj5.link, content:[sectionsContent.obj5.content] },
-    { id:'the-applied-chip-strip', title:sectionsContent.obj6.title, link:sectionsContent.obj6.link, content:[sectionsContent.obj6.content] },
-    { id:'the-side-info-panel', title:sectionsContent.obj7.title, link:sectionsContent.obj7.link, content:[demo('the-side-info-panel'), sectionsContent.obj7.content] },
+    { id:'the-value-labels-on-the-graph', title:sectionsContent.obj6.title, link:sectionsContent.obj6.link, content:[sectionsContent.obj6.content] },
+    { id:'the-explanation-beside-the-graph', title:sectionsContent.obj7.title, link:sectionsContent.obj7.link, content:[demo('the-explanation-beside-the-graph'), sectionsContent.obj7.content] },
     { id:'the-four-transformations-mathematically', title:sectionsContent.obj8.title, link:sectionsContent.obj8.link, content:[sectionsContent.obj8.content] },
     { id:'why-horizontal-transformations-are-backwards', title:sectionsContent.obj9.title, link:sectionsContent.obj9.link, content:[sectionsContent.obj9.content] },
     { id:'the-vertical-scale', title:sectionsContent.obj11.title, link:sectionsContent.obj11.link, content:[sectionsContent.obj11.content, unit('a'), sectionsContent.obj11.after] },
@@ -676,12 +627,12 @@ export default function FunctionTransformationsPage({ instructions, demos,relate
       <br/>
       <h1 className='title' style={{marginTop:'0px',marginBottom:'30px'}}>Transformations of Functions</h1>
    <div style={{width:'80%', margin:'auto'}}>
-     <ExplanationDetails title='How to use' instructions={instructions} accent='#4F46E5' />
+     <ExplanationDetails title='How to use' instructions={instructions} accent='#2563EB' />
    </div>
    <br/>
       <br/>
-      <div style={{transform:'scale(1.1)'}}>
-      <FunctionTransformations explanations={explanations}/>
+      <div style={{ width: '94%', maxWidth: 1280, margin: '0 auto 300px' }}>
+        <ConceptShell concept={transformationsConcept} height={660} />
       </div>
       <br/>
       <SectionTableOfContents sections={genericSections}

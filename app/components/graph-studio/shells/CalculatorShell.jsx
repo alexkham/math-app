@@ -10,6 +10,10 @@
 //   hint="…" replaces the yellow note above the list.
 //   "Copy link" puts the address of the graph on the clipboard (the
 //   scene packed after the #); linkParam={null} takes it away.
+//   input="text" types rows in plain text boxes instead of the math
+//   editor (recorded demos type into those).
+//   savedScenes={[…]} (the records of repositories/saved-scenes) lets the
+//   page open a saved scene by its id: /calculator?scene=parabola-vertex
 //   explorerHref="/function-explorer" adds "Explore": the selected
 //   function of x opens in the Explorer shell on that page, together
 //   with the sliders it uses.
@@ -35,7 +39,7 @@ import FullscreenFrame, { useFullscreen } from './parts/FullscreenFrame.jsx';
 import ExportModal from './parts/ExportModal.jsx';
 import OpenSceneModal, { readSceneText } from './parts/OpenSceneModal.jsx';
 import useSceneHistory from './parts/useSceneHistory.js';
-import { createScene, DEFAULT_VIEW, pickFunction, functionRows, sceneHash, readSceneHash } from '../engine/index.js';
+import { createScene, DEFAULT_VIEW, pickFunction, functionRows, sceneHash, readSceneHash, readSceneLink } from '../engine/index.js';
 import { getTheme } from '../themes/themes.js';
 
 const EMPTY_SCENE = { expressions: [{ text: '' }] };
@@ -50,7 +54,7 @@ const ICON_REDO = icon(<path d="M15 14l5-5-5-5M20 9H10a6 6 0 0 0 0 12h3" />);
 const ICON_LIST = icon(<path d="M4 6h16M4 12h16M4 18h10" />);
 
 export default function CalculatorShell(props) {
-  const { defaultScene = EMPTY_SCENE, height = 640, storageKey = 'graph-studio:calculator', theme: themeProp, title = 'Graph Studio', hint = DEFAULT_HINT, explorerHref, linkParam = 'scene' } = props;
+  const { defaultScene = EMPTY_SCENE, height = 640, storageKey = 'graph-studio:calculator', theme: themeProp, title = 'Graph Studio', hint = DEFAULT_HINT, explorerHref, linkParam = 'scene', savedScenes, input = 'math' } = props;
 
   const history = useSceneHistory(defaultScene);
   const doc = history.scene;
@@ -84,12 +88,13 @@ export default function CalculatorShell(props) {
     // A scene handed over in the address is shown instead. It is put on
     // top of the kept draft as one step, so Undo brings the draft back.
     if (linkParam && typeof window !== 'undefined') {
-      const linked = readSceneHash(window.location.hash, linkParam);
+      const link = readSceneLink(window.location, savedScenes, linkParam);
+      const linked = link && link.scene;
       if (linked) {
         if (hadDraft) history.set(linked); else history.reset(linked);
         setDraftState(hadDraft ? 'linked' : '');
         // used once: a reload must not bring the link back over later work
-        try { window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search); } catch { /* address stays as it is */ }
+        try { window.history.replaceState(window.history.state, '', link.address); } catch { /* address stays as it is */ }
       }
     }
   }, [storageKey, linkParam]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -192,7 +197,7 @@ export default function CalculatorShell(props) {
                 {draftState === 'saved' && <span title="Kept in this browser"> · draft kept</span>}
                 {draftState === 'linked' && <span title="Press Undo to return to the graph you had here before"> · opened from a link (Undo brings back your earlier graph)</span>}
               </div>
-              <ExpressionList scene={doc} onSceneChange={history.set} selectedId={selectedId} onSelect={setSelectedId} theme={themeName} reorder colors />
+              <ExpressionList scene={doc} onSceneChange={history.set} selectedId={selectedId} onSelect={setSelectedId} theme={themeName} reorder colors input={input} />
             </div>
           )}
 

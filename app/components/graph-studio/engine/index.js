@@ -14,10 +14,12 @@ export { RUNTIME, CONSTANTS, FUNCTION_NAMES, classify, scanDefinitions, compileN
 
 export { texToText } from './texinput.js';
 
-export { packScene, unpackScene, sceneHash, readSceneHash } from './scenelink.js';
+export { packScene, unpackScene, sceneHash, readSceneHash, readSavedScene, readSceneLink } from './scenelink.js';
 
 export { pickFunction, functionRows, numberText } from './analysis.js';
 export { conceptValue, conceptTest, conceptNumber, conceptText, conceptCase, conceptMarks, conceptScope } from './concept.js';
+export { scenarioState, scenarioTiming, scenarioFrame } from './scenario.js';
+export { computeTask, TASKS } from './compute.js';
 export { analyzeFunction, readFunction, valueAt, markersIn, antiderivative, areaPolygon, integrate, compareFunctions } from './analysis.js';
 
 export {
@@ -27,7 +29,8 @@ export {
 
 export {
   makeTransform, sampleCurve, sampleExplicitX, sampleExplicitY, sampleParametric,
-  contour, regionRuns, explicitSpecialPoints, intersectionsX
+  contour, regionRuns, explicitSpecialPoints, intersectionsX,
+  specialPointsY, specialPointsParam, specialPointsImplicit, intersectionsWith
 } from './numerics.js';
 
 export { computeGeometry } from './geometry.js';

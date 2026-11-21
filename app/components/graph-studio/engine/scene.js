@@ -22,7 +22,7 @@
 
 import {
   classify, scanDefinitions, compileNode, freeSymbols, calledFunctions,
-  isNumericLiteral, CONSTANTS, RESERVED_VARS
+  isNumericLiteral, CONSTANTS, RESERVED_VARS, PRIME, PRIME2
 } from './language.js';
 
 export const SCENE_VERSION = 1;
@@ -100,7 +100,8 @@ export function sliderRange(row) {
 
 function roundTo(v, decimals) {
   const s = v.toFixed(Math.max(0, Math.min(10, decimals)));
-  return s.includes('.') ? s.replace(/\.?0+$/, '') : s;
+  const t = s.includes('.') ? s.replace(/\.?0+$/, '') : s;
+  return t === '-0' ? '0' : t;     // never show −0
 }
 
 function sliderDecimals(min, max) {
@@ -207,6 +208,17 @@ export function compileScene(scene) {
       F[c.name] = safe1(compileNode(c.node, [c.param], env));
       rows[e.id] = { kind: 'function', name: c.name };
     } catch (err) { fail(e.id, err.message); }
+  }
+
+  // ---------- 1b. f' and f'': derivatives of the user functions ----------
+  // Worked out from f by central differences; a row that defines f'
+  // itself keeps its own definition.
+  for (const name of Object.keys(F)) {
+    if (name.endsWith(PRIME) || name.endsWith(PRIME2)) continue;
+    const f = F[name];
+    const h = x => 1e-4 * Math.max(1, Math.abs(x));
+    if (!F[name + PRIME]) F[name + PRIME] = x => { const d = h(x); return (f(x + d) - f(x - d)) / (2 * d); };
+    if (!F[name + PRIME2]) F[name + PRIME2] = x => { const d = 10 * h(x); return (f(x + d) - 2 * f(x) + f(x - d)) / (d * d); };
   }
 
   // ---------- 2. variables, evaluated in dependency order ----------
@@ -405,6 +417,16 @@ export function compileScene(scene) {
     }
   }
 
+  // f'(x) without a function f: say so, and offer no slider for it
+  for (const id of Object.keys(rows)) {
+    const r = rows[id];
+    if (r.kind !== 'error' || !r.missing || !r.missing.length) continue;
+    const primes = r.missing.filter(n => n.endsWith(PRIME) || n.endsWith(PRIME2));
+    if (!primes.length) continue;
+    const base = primes[0].endsWith(PRIME2) ? primes[0].slice(0, -PRIME2.length) : primes[0].slice(0, -PRIME.length);
+    const mark = primes[0].endsWith(PRIME2) ? "''" : "'";
+    rows[id] = { kind: 'error', error: `${base}${mark} is the derivative of ${base}: define ${base}(x) in a row of its own first`, missing: r.missing.filter(n => !primes.includes(n)) };
+  }
   return { rows, items, S, F };
 }
 

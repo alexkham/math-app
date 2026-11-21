@@ -22,7 +22,8 @@
 
 import {
   makeTransform, sampleExplicitX, sampleExplicitY, sampleParametric,
-  contour, regionRuns, explicitSpecialPoints, intersectionsX
+  contour, regionRuns, explicitSpecialPoints, intersectionsX,
+  specialPointsY, specialPointsParam, specialPointsImplicit, intersectionsWith
 } from './numerics.js';
 import { viewBounds } from './scene.js';
 
@@ -66,15 +67,20 @@ export function computeGeometry(compiled, view, W, H, options = {}) {
     }
   }
 
-  // Special points are shown for the selected explicit curve only.
+  // Special points are shown for the selected curve: y = f(x), x = g(y),
+  // parametric and polar, or an equation in x and y.
   let specials = [];
   if (specialPoints === 'selected' && selectedId !== null) {
-    const sel = compiled.items.find(it => it.id === selectedId && it.type === 'curveX');
+    const sel = compiled.items.find(it => it.id === selectedId && ['curveX', 'curveY', 'param', 'implicit'].includes(it.type));
     if (sel) {
-      specials = explicitSpecialPoints(sel.f, bounds, W);
+      if (sel.type === 'curveX') specials = explicitSpecialPoints(sel.f, bounds, W);
+      else if (sel.type === 'curveY') specials = specialPointsY(sel.g, bounds, H);
+      else if (sel.type === 'param') specials = specialPointsParam(sel.xy, sel.t0, sel.t1, W);
+      else specials = specialPointsImplicit(sel.F, bounds, W, H);
       for (const other of compiled.items) {
-        if (other === sel || other.type !== 'curveX') continue;
-        specials.push(...intersectionsX(sel.f, other.f, bounds, W));
+        if (other === sel) continue;
+        if (sel.type === 'curveX') specials.push(...intersectionsWith(sel.f, other, bounds, W, H));
+        else if (other.type === 'curveX') specials.push(...intersectionsWith(other.f, sel, bounds, W, H));
       }
       specials = specials
         .filter(p => p.y >= bounds.yMin && p.y <= bounds.yMax && p.x >= bounds.xMin && p.x <= bounds.xMax)

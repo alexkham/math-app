@@ -148,6 +148,29 @@ function placeAnnotations(annotations, geometry, T, theme) {
       if (!Number.isFinite(a.x) || !Number.isFinite(a.y) || !Number.isFinite(a.slope)) continue;
       const yAt = x => a.y + a.slope * (x - a.x);
       lines.push({ x0: 0, y0: T.sy(yAt(bounds.xMin)), x1: W, y1: T.sy(yAt(bounds.xMax)), color: a.color || theme.annotation.line, dashed: !!a.dashed, width: a.width || 1.5, label: null });
+    } else if (a.type === 'axisX' || a.type === 'axisY') {
+      // A stretch of an axis drawn thick, from `from` to `to` (either may be
+      // -Infinity / Infinity): where a function takes its inputs (axisX) or
+      // gives its outputs (axisY). An end is a filled dot when it belongs,
+      // a hollow one when it does not (openFrom / openTo).
+      const alongX = a.type === 'axisX';
+      const lo = Math.min(a.from, a.to), hi = Math.max(a.from, a.to);
+      const min = alongX ? bounds.xMin : bounds.yMin, max = alongX ? bounds.xMax : bounds.yMax;
+      if (Number.isNaN(lo) || Number.isNaN(hi)) continue;
+      const color = a.color || theme.annotation.line;
+      const at = a.at || 0;                                  // the axis itself, or a line beside it
+      const sAt = alongX ? T.sy(clampY(at)) : T.sx(clampX(at));
+      const place = v => (alongX ? { sx: T.sx(v), sy: sAt } : { sx: sAt, sy: T.sy(v) });
+      if (hi > min && lo < max && hi > lo) {
+        const p0 = place(Math.max(lo, min)), p1 = place(Math.min(hi, max));
+        lines.push({ x0: p0.sx, y0: p0.sy, x1: p1.sx, y1: p1.sy, color, dashed: false, width: a.width || 6, label: null });
+      }
+      const ends = hi > lo ? [[a.from <= a.to ? a.from : a.to, a.from <= a.to ? a.openFrom : a.openTo], [a.from <= a.to ? a.to : a.from, a.from <= a.to ? a.openTo : a.openFrom]] : [[lo, a.openFrom || a.openTo]];
+      for (const [v, open] of ends) {
+        if (!Number.isFinite(v) || v < min || v > max) continue;
+        const p = place(v);
+        points.push({ sx: p.sx, sy: p.sy, r: a.radius || 5.5, fill: open ? theme.background : color, stroke: color, width: 2.25, label: null });
+      }
     } else if (a.type === 'polygon') {
       // a filled shape given by its corners in world coordinates
       if (!a.points || a.points.length < 3) continue;

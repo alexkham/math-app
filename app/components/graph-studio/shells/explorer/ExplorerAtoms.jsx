@@ -5,6 +5,7 @@
 
 import React, { useState, useEffect, useContext } from 'react';
 import { T, ExplorerContext } from './explorerTokens.js';
+import { resolveSiteLink } from './siteLinks.js';
 import MathInput from '../parts/MathInput.jsx';
 
 // ============================================================
@@ -230,8 +231,12 @@ export function Tag({ variant = 'gray', children }) {
 // If href is set, browser handles navigation natively.
 // If not, click is prevented so the page doesn't jump to top.
 // ============================================================
-export function LinkChip({ ext = false, children, href }) {
+export function LinkChip({ ext: extAsked = false, children, href: planned }) {
   const [hover, setHover] = useState(false);
+  // the page that really exists for this link; none → the chip is not drawn
+  const href = resolveSiteLink(planned);
+  const ext = href === planned ? extAsked : false;
+  if (href === null) return null;
   const isExternal = ext || (typeof href === 'string' && /^https?:\/\//.test(href));
   return (
     <a
@@ -493,7 +498,7 @@ function HeaderBtn({ children, ttContent, onClick }) {
 // ============================================================
 // FUNCBAR  (live-update on every keystroke)
 // ============================================================
-export function Funcbar({ expression, onExpressionChange, family, onCompare, compareOn = false, onAnimate, animateOn = false, calculatorLink }) {
+export function Funcbar({ expression, onExpressionChange, family, onCompare, compareOn = false, onAnimate, animateOn = false, calculatorLink, input = 'math' }) {
   return (
     <div className="gs-fb" style={{
       display: 'flex', alignItems: 'center', gap: 14,
@@ -518,7 +523,9 @@ export function Funcbar({ expression, onExpressionChange, family, onCompare, com
         border: `1px solid ${T.border.soft}`,
         borderRadius: T.radius.sm,
       }}>
-        <MathInput
+        {input === 'text'
+          ? <input type="text" value={expression} onChange={ev => onExpressionChange(ev.target.value)} aria-label="Function of x" placeholder="type a function of x" spellCheck={false} autoComplete="off" style={{ width: '100%', border: 'none', outline: 'none', background: 'transparent', fontSize: 15, fontFamily: '"Cambria Math", Cambria, serif', color: T.text.strong, padding: '5px 0' }} />
+          : <MathInput
           value={expression}
           onChange={onExpressionChange}
           ariaLabel="Function of x"
@@ -526,7 +533,7 @@ export function Funcbar({ expression, onExpressionChange, family, onCompare, com
           fontSize={15}
           color={T.text.strong}
           accent={T.c.blue}
-        />
+        />}
       </div>
 
       {family && (
@@ -611,10 +618,11 @@ export function LeftRail({ overlays, annotations, onToggleOverlay, onToggleAnnot
       gap: 1,
     }}>
       <RailLabel>OVRL</RailLabel>
-      <RailToggle on={overlays.fp}   onClick={() => onToggleOverlay('fp')}   tt={<><b>Derivative f&apos;(x)</b>{' · overlay the derivative curve'}</>}><IcDeriv /></RailToggle>
-      <RailToggle on={overlays.fpp}  onClick={() => onToggleOverlay('fpp')}  tt={<><b>Second derivative f″(x)</b>{' · overlay curve'}</>}><IcDeriv2 /></RailToggle>
-      <RailToggle on={overlays.anti} onClick={() => onToggleOverlay('anti')} tt={<><b>Antiderivative F(x)</b>{' · area collected from 0'}</>}><IcAnti /></RailToggle>
+      <RailToggle label="Derivative" on={overlays.fp}   onClick={() => onToggleOverlay('fp')}   tt={<><b>Derivative f&apos;(x)</b>{' · overlay the derivative curve'}</>}><IcDeriv /></RailToggle>
+      <RailToggle label="Second derivative" on={overlays.fpp}  onClick={() => onToggleOverlay('fpp')}  tt={<><b>Second derivative f″(x)</b>{' · overlay curve'}</>}><IcDeriv2 /></RailToggle>
+      <RailToggle label="Antiderivative" on={overlays.anti} onClick={() => onToggleOverlay('anti')} tt={<><b>Antiderivative F(x)</b>{' · area collected from 0'}</>}><IcAnti /></RailToggle>
       <RailToggle
+        label="Inverse"
         on={overlays.inv}
         disabled={invDisabled}
         onClick={() => onToggleOverlay('inv')}
@@ -626,16 +634,16 @@ export function LeftRail({ overlays, annotations, onToggleOverlay, onToggleAnnot
       <RailDivider />
       <RailLabel>MRKS</RailLabel>
 
-      <RailToggle on={annotations.roots}   onClick={() => onToggleAnnot('roots')}   tt={<><b>Roots</b>{' · mark x-intercepts (where f(x) = 0)'}</>}><IcRoots /></RailToggle>
-      <RailToggle on={annotations.extrema} onClick={() => onToggleAnnot('extrema')} tt={<><b>Extrema</b>{' · mark local and global min/max'}</>}><IcExt /></RailToggle>
-      <RailToggle on={annotations.inflect} onClick={() => onToggleAnnot('inflect')} tt={<><b>Inflection points</b>{' · mark points where concavity changes'}</>}><IcInfl /></RailToggle>
-      <RailToggle on={annotations.asymp}   onClick={() => onToggleAnnot('asymp')}   tt={<><b>Asymptotes</b>{' · dashed vertical asymptote lines'}</>}><IcAsymp /></RailToggle>
-      <RailToggle on={annotations.tangent} onClick={() => onToggleAnnot('tangent')} tt={<><b>Tangent at cursor</b>{' · line touching f at the cursor x'}</>}><IcTan /></RailToggle>
-      <RailToggle on={annotations.area}    onClick={() => onToggleAnnot('area')}    tt={<><b>Shaded area</b>{' · signed area between the first two roots (or middle viewport)'}</>}><IcArea /></RailToggle>
+      <RailToggle label="Roots" on={annotations.roots}   onClick={() => onToggleAnnot('roots')}   tt={<><b>Roots</b>{' · mark x-intercepts (where f(x) = 0)'}</>}><IcRoots /></RailToggle>
+      <RailToggle label="Highest and lowest points" on={annotations.extrema} onClick={() => onToggleAnnot('extrema')} tt={<><b>Extrema</b>{' · mark local and global min/max'}</>}><IcExt /></RailToggle>
+      <RailToggle label="Inflection points" on={annotations.inflect} onClick={() => onToggleAnnot('inflect')} tt={<><b>Inflection points</b>{' · mark points where concavity changes'}</>}><IcInfl /></RailToggle>
+      <RailToggle label="Asymptotes" on={annotations.asymp}   onClick={() => onToggleAnnot('asymp')}   tt={<><b>Asymptotes</b>{' · dashed vertical asymptote lines'}</>}><IcAsymp /></RailToggle>
+      <RailToggle label="Tangent line" on={annotations.tangent} onClick={() => onToggleAnnot('tangent')} tt={<><b>Tangent at cursor</b>{' · line touching f at the cursor x'}</>}><IcTan /></RailToggle>
+      <RailToggle label="Shaded area" on={annotations.area}    onClick={() => onToggleAnnot('area')}    tt={<><b>Shaded area</b>{' · signed area between the first two roots (or middle viewport)'}</>}><IcArea /></RailToggle>
 
       <div style={{ flex: 1, minHeight: 4 }} />
 
-      <RailBtn onClick={onReset} tt={<><b>Reset</b>{' · turn off all overlays and marks'}</>}><IcReset /></RailBtn>
+      <RailBtn label="Reset" onClick={onReset} tt={<><b>Reset</b>{' · turn off all overlays and marks'}</>}><IcReset /></RailBtn>
     </nav>
   );
 }
@@ -653,10 +661,11 @@ function RailLabel({ children }) {
 function RailDivider() {
   return <div style={{ width: 22, height: 1, background: T.border.mid, margin: '6px auto 4px' }} />;
 }
-function RailToggle({ on, onClick, children, tt, disabled }) {
+function RailToggle({ on, onClick, children, tt, disabled, label }) {
   return (
     <Tooltip content={tt} placement="right">
       <button
+        aria-label={label} aria-pressed={!!on}
         onClick={disabled ? undefined : onClick}
         disabled={disabled}
         style={{
@@ -683,10 +692,11 @@ function RailToggle({ on, onClick, children, tt, disabled }) {
     </Tooltip>
   );
 }
-function RailBtn({ onClick, children, tt }) {
+function RailBtn({ onClick, children, tt, label }) {
   return (
     <Tooltip content={tt} placement="right">
       <button
+        aria-label={label}
         onClick={onClick}
         style={{
           width: 34, height: 32,
@@ -749,6 +759,7 @@ export function GraphViewSwitch({ value, onChange }) {
 // ============================================================
 // RIGHT TABS RAIL
 // ============================================================
+const TAB_NAMES = { compare: 'Compare tab', properties: 'Properties tab', transforms: 'Transformations tab', calculus: 'Calculus tab', theory: 'Theory tab' };
 export function RightTabs({ active, onChange, showCompare = false }) {
   const tabs = [
     ...(showCompare ? [{ id: 'compare', icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 18 Q9 2 21 8"/><path d="M3 8 L21 18"/></svg>, tt: <><b>Compare</b>{' · f and g: where they meet, which is higher, side by side'}</> }] : []),
@@ -769,6 +780,7 @@ export function RightTabs({ active, onChange, showCompare = false }) {
         return (
           <Tooltip key={t.id} content={t.tt} placement="left">
             <button
+              aria-label={TAB_NAMES[t.id]} aria-pressed={isActive}
               onClick={() => onChange(t.id)}
               style={{
                 width: 34, height: 34, position: 'relative',

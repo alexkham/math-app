@@ -492,7 +492,9 @@ import SectionTableOfContents from '@/app/components/page-components/section/Sec
 import Head from 'next/head'
 import '@/pages/pages.css'
 import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
-import FunctionTangentLine from '../../../../app/components/calculus/visualizers/FunctionTangentLine'
+// the main tool of the page, and of its demos, is Graph Studio's Concept tool
+import ConceptShell from '@/app/components/graph-studio/shells/ConceptShell.jsx'
+import tangentCalculusConcept from '@/app/components/graph-studio/shells/concepts/tangent-calculus.js'
 import functionTangentLineDiagrams from '../../../../app/components/calculus/visualizers/functionTangentLineDiagrams'
 import demoUnitFrame from '@/app/components/demo-unit/demoUnitFrame'
 import RelatedTools from '@/app/components/related-tools/RelatedTools'
@@ -545,93 +547,62 @@ This widget uses the cubic $f(x) = \\frac{1}{3}x^3 - x$, whose derivative is $f'
 
     obj1: {
       title: `Getting Started`,
-      content: `The visualizer shows the cubic $f(x) = \\frac{1}{3}x^3 - x$ with a draggable point $c$ on the x-axis. $P = (c, f(c))$ lifts vertically from $c$ to the curve, and the tangent line through $P$ extends in both directions with slope $f'(c)$.
+      content: `The tool shows the cubic $f(x) = \\frac{1}{3}x^3 - x$, a point $P = (c, f(c))$ on it, and the amber tangent through $P$ with slope $f'(c) = c^2 - 1$. On the left is the graph, on the right the explanation with the controls under it; the label at the bottom of the graph gives $f'(c)$.
 
-Drag $c$ left or right to move the point along the x-axis. The dashed drop line, the highlighted $P$, and the tangent line all update in real time, along with the live readouts below the canvas: $c$, $f(c)$, $f'(c)$, and the tangent slope.
-
-For a guided walkthrough, click one of the four scenario buttons at the bottom: Positive slope, Negative slope, Local max, or Local min. Each runs a six-step animation explaining what the tangent at that $c$ tells you about the curve.
-
-The Reset button clears the active scenario and returns $c$ to its default position.`,
+It opens at $c = -1.7$, on the rising left wing: the tangent rises to the right with slope $1.89$, and the explanation writes it as $y = 1.89\\,x + 3.275$.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj2: {
-      title: `Drag Mode vs Scenario Mode`,
-      content: `Two interaction styles share the same canvas.
+      title: `One Slider, Four Situations`,
+      content: `On the tab **Slope at c**, the slider **the point c** runs from $-2.4$ to $2.4$, and every situation is a position of it:
 
-**Free drag** — Grab the $c$ marker on the x-axis and slide it anywhere in the visible range. The tangent line pivots in real time as the slope $f'(c) = c^2 - 1$ changes. This is the fastest way to feel how the tangent rotates: drag through $c = -1$ or $c = 1$ and watch the tangent flatten exactly at the critical points where $f' = 0$.
+- **Rising** — on either wing, $|c| > 1$: $f'(c) > 0$, the tangent rises to the right.
+- **Falling** — in the middle, $|c| < 1$: $f'(c) < 0$, it falls to the right.
+- **The peak** — $c = -1$: $f'(-1) = 0$, a level tangent at the local maximum.
+- **The valley** — $c = 1$: a level tangent at the local minimum.
 
-**Scenario animation** — Click any of the four scenario buttons to lock $c$ to a specific value and play the six-step explanation. The full color theme of the visualizer changes to match: blue for positive slope, red for negative slope, amber for the local max, teal for the local min.
-
-Starting a scenario interrupts dragging. Once an animation completes, you can still drag $c$ — doing so clears the scenario tint and returns the visualizer to neutral.`,
+The slider moves in steps of $0.05$, so it lands exactly on $\\pm 1$. Press ▶ to let $c$ sweep the curve by itself.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj3: {
-      title: `Running the Four Scenarios`,
-      content: `**Positive slope** sets $c = -1.7$, where $f'(-1.7) = 1.89 > 0$. The tangent line tilts upward to the right, matching the curve&apos;s ascending behavior on the left wing of the cubic.
+      title: `Running Through the Situations`,
+      content: `Drag $c$ from left to right and the tangent tells the story of the curve: it rises less and less steeply up the left wing, turns level at the peak $c = -1$, falls through the middle — steepest at $c = 0$, where $f'(0) = -1$ — turns level again at the valley $c = 1$, and rises ever more steeply up the right wing.
 
-**Negative slope** sets $c = 0.4$, where $f'(0.4) = -0.84 < 0$. The tangent line tilts downward to the right, matching the curve&apos;s descending behavior across the middle interval between the local max and local min.
-
-**Local max** sets $c = -1$, where $f'(-1) = 0$. The tangent line is horizontal, parallel to the x-axis. Chevron arrows on the curve show the slope flipping from positive on the left to negative on the right — the signature of a local maximum.
-
-**Local min** sets $c = 1$, where $f'(1) = 0$. The tangent line is horizontal. Chevron arrows show the slope flipping from negative on the left to positive on the right — the signature of a local minimum.
-
-Each scenario takes a few seconds across the six animation phases.`,
+At each position the explanation names the situation in words and writes the tangent line.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj4: {
-      title: `Following the 6-Step Animation`,
-      content: `Each scenario plays the same six phases, labeled in a banner at the top of the canvas:
+      title: `The Linear Approximation Tab`,
+      content: `The second tab, **Linear approximation**, shows the tangent at work: near $c$ it is the best straight-line stand-in for the curve. A second slider, **step from c** $d$, picks a point $x = c + d$. There the tool marks the true value $f(c + d)$ in blue and the tangent's estimate $L(c + d) = f(c) + f'(c)\\,d$ as a hollow amber dot, joined by a short red segment — the error.
 
-Step 1 — Identify the region near $c$. A shaded band highlights the interval the analysis covers.
-
-Step 2 — Mark the point $c$ on the x-axis. The marker animates into position from wherever it was previously.
-
-Step 3 — Lift to the curve: $P = (c, f(c))$. A dashed drop line connects $c$ on the axis to $P$ on the curve.
-
-Step 4 — Evaluate the slope $f'(c)$. The Computation tab highlights the substitution $f'(c) = c^2 - 1$.
-
-Step 5 — Draw the tangent through $P$ with slope $f'(c)$. The tangent line extends outward from $P$, and a floating label shows the numerical slope value.
-
-Step 6 — Write the tangent equation: $y = f(c) + f'(c)(x - c)$. The Computation tab displays the equation with the numerical values substituted in.
-
-When the animation finishes, the right-side panel switches automatically to the Meaning tab.`,
+Halve $d$ and the error drops to about a quarter: at $c = 1$, the error is $0.2917$ for $d = 0.5$ and $0.0677$ for $d = 0.25$.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj5: {
-      title: `Using the Computation Tab`,
-      content: `The Computation tab walks through the tangent line construction algebraically, with the active step highlighted in the scenario color.
+      title: `Reading the Tangent Equation`,
+      content: `Under **Now**, the explanation gives $c$, $f(c)$ and the slope $f'(c) = c^2 - 1$, then the tangent in slope-intercept form with the signs folded in — $y = 1.89\\,x + 3.275$, or $y = -0.84\\,x - 0.043$ at $c = 0.4$. When the slope is $0$, the tangent is written $y = f(c)$, a horizontal line.
 
-**The point of tangency** — Shows the current values of $c$ and $f(c)$. These are the coordinates of $P$.
-
-**Step 1 — Slope from the derivative** — Substitutes $c$ into $f'(x) = x^2 - 1$ to give the numerical slope $f'(c)$. The colored result is the slope of the tangent.
-
-**Step 2 — Point-slope form** — Plugs $c$, $f(c)$, and $f'(c)$ into the formula $y - f(c) = f'(c)(x - c)$. The expanded slope-intercept form $y = mx + b$ is shown directly below, with $b$ computed from $f(c) - f'(c) \\cdot c$.
-
-You can switch to Computation at any time during free drag — the displayed equation always reflects the current $c$, so it updates as you move the marker.`,
+On the second tab, it gives the estimate, the true value and the error at $x = c + d$.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj6: {
-      title: `Using the Meaning and Theory Tabs`,
-      content: `**Meaning** explains what the current tangent reveals about the curve, with a verdict card themed to the active scenario. Positive and negative slope cards describe the curve&apos;s direction at $c$; max and min cards highlight the horizontal tangent and the connection to Fermat&apos;s theorem. A "why" note adds context — for example, clarifying that a horizontal tangent alone is necessary but not sufficient for a maximum or minimum. The Meaning tab opens automatically when a scenario animation finishes.
-
-**Theory** provides the formal background in five blocks: the definition of the tangent line and its point-slope equation, the derivative as the slope of the tangent, the tangent as the best linear approximation (linearization), horizontal tangents and critical points (including Fermat&apos;s theorem), and a worked breakdown of how the slope $f'(c) = c^2 - 1$ behaves across the specific cubic used in this widget.
-
-Switch tabs at any time without interrupting the canvas.`,
+      title: `The Concepts Tab`,
+      content: `Above the explanation, the **Concepts** tab holds a page that does not change with the controls: the definition of the tangent line and its point-slope form, the derivative as slope, the best linear approximation, level tangents and critical points, and what all this says on $\\frac{1}{3}x^3 - x$. The switch **Tangent** under the sliders hides or shows the tangent and its marks.`,
       before: ``,
       after: ``,
       link: '',
@@ -701,6 +672,8 @@ To classify a critical point, examine the sign change of $f'$ across $c$ or use 
 
 **[Linearization](!/calculus/derivatives/differentials#4)** — The tangent line viewed as a function $L(x) = f(c) + f'(c)(x - c)$, used for approximation.
 
+[Tangent Line Calculator](!/calculus/calculators/tangent-line-calculator) — type a function and a point and get the equation of the tangent line.
+
 **[Critical points](!/calculus/derivatives/graph-analysis#4)** — Where $f'(c) = 0$ or is undefined; the starting set for finding extrema.
 
 [First derivative test](!/calculus/visual-tools/optimization) — Sign analysis of $f'$ to classify critical points as maxima, minima, or neither.
@@ -721,9 +694,9 @@ To classify a critical point, examine the sign change of $f'$ across $c$ or use 
 
     obj11: {
       title: `Positive Slope: the Tangent Rises`,
-      content: `The Positive slope scenario locks $c = -1.7$, out on the left wing of the cubic. The slope there is $f'(-1.7) = (-1.7)^2 - 1 = 1.89$, a positive number, so the tangent line tilts upward as you read it left to right.
+      content: `The picture below fixes $c = -1.7$, out on the left wing of the cubic. The slope there is $f'(-1.7) = (-1.7)^2 - 1 = 1.89$, a positive number, so the tangent line tilts upward as you read it left to right.
 
-The shaded band covers the interval the scenario is talking about — the stretch left of the local maximum, where the curve is climbing. A tangent drawn at any $c$ inside that band leans the same way, because $f'(x) = x^2 - 1$ stays positive for every $x < -1$.`,
+The shaded band in the picture covers the interval in question — the stretch left of the local maximum, where the curve is climbing. A tangent drawn at any $c$ inside that band leans the same way, because $f'(x) = x^2 - 1$ stays positive for every $x < -1$.`,
       before: ``,
       after: `The general statement behind the picture: **$f'(c) > 0$ means $f$ is increasing at $c$**. The tangent makes that visible, because the sign of the slope of a line is exactly the direction it travels.
 
@@ -735,7 +708,7 @@ Reverse the sign and you get the [negative slope](!#negative-slope) case, where 
 
     obj12: {
       title: `Negative Slope: the Tangent Falls`,
-      content: `The Negative slope scenario locks $c = 0.4$, inside the middle interval between the two extrema. The slope is $f'(0.4) = 0.4^2 - 1 = -0.84$, a negative number, so the tangent line tilts downward to the right.
+      content: `The picture below fixes $c = 0.4$, inside the middle interval between the two extrema. The slope is $f'(0.4) = 0.4^2 - 1 = -0.84$, a negative number, so the tangent line tilts downward to the right.
 
 The shaded band here runs from $-1$ to $1$ — exactly the interval where $x^2 < 1$, and therefore where $f'(x) = x^2 - 1$ is negative. This is the descending stretch of the cubic, the run from the local maximum down to the local minimum.`,
       before: ``,
@@ -747,7 +720,7 @@ The two bands together account for all of the curve&apos;s direction. Outside $[
 
     obj13: {
       title: `Horizontal Tangent at the Local Maximum`,
-      content: `The Local max scenario locks $c = -1$, the left boundary between the rising and falling regions. The slope is $f'(-1) = (-1)^2 - 1 = 0$, so the tangent line is horizontal — perfectly parallel to the x-axis.
+      content: `The picture below fixes $c = -1$, the left boundary between the rising and falling regions. The slope is $f'(-1) = (-1)^2 - 1 = 0$, so the tangent line is horizontal — perfectly parallel to the x-axis.
 
 Chevron arrows appear along the curve on both sides of $c$. To the left they point uphill, to the right they point downhill. That flip from positive to negative slope across $c$ is the signature of a local maximum, and the flat tangent sits exactly at the turning point.`,
       before: ``,
@@ -759,11 +732,11 @@ The converse fails, which is why the panel calls the flat tangent necessary but 
 
     obj14: {
       title: `Horizontal Tangent at the Local Minimum`,
-      content: `The Local min scenario locks $c = 1$, the right boundary of the descending interval. Again $f'(1) = 1^2 - 1 = 0$, so the tangent is horizontal.
+      content: `The picture below fixes $c = 1$, the right boundary of the descending interval. Again $f'(1) = 1^2 - 1 = 0$, so the tangent is horizontal.
 
 The chevrons run the other way this time: downhill on the left of $c$, uphill on the right. The slope changes from negative to positive, which is the signature of a local minimum.`,
       before: ``,
-      after: `Both extrema of this cubic are found the same way: solve $f'(c) = 0$, which for $f'(x) = x^2 - 1$ gives $c = \\pm 1$. Those two values are the complete set of critical points, and the scenarios visit them one each.
+      after: `Both extrema of this cubic are found the same way: solve $f'(c) = 0$, which for $f'(x) = x^2 - 1$ gives $c = \\pm 1$. Those two values are the complete set of critical points, and the slider lands on each of them exactly.
 
 Comparing the two flat tangents side by side is the fastest way to see that zero slope by itself carries no verdict. The tangent at $c = -1$ and the tangent at $c = 1$ are both horizontal lines; only the behavior of $f'$ around them tells the peak from the valley.`,
       link: '',
@@ -827,7 +800,7 @@ Comparing the two flat tangents side by side is the fastest way to see that zero
     meaning: {
       idle: {
         note: `The derivative at a point IS the slope of the tangent there &mdash; that&apos;s the geometric meaning of f&prime;(c).` +
-          MORE('drag-and-scenario-modes', 'dragging c freely'),
+          MORE('one-slider-four-situations', 'dragging c freely'),
       },
       pos: {
         note: `On this f, the wings (|x| &gt; 1) have ${STR('f&prime;(x) = x² − 1 &gt; 0')} &mdash; ` +
@@ -899,13 +872,12 @@ Comparing the two flat tangents side by side is the fastest way to see that zero
         "priceCurrency": "USD"
       },
       "featureList": [
-        "Draggable point c on the x-axis with live readouts of c, f(c), f-prime(c), and the tangent slope",
-        "Four animated scenarios — Positive slope, Negative slope, Local max, and Local min — each running a six-step sequence from region selection to the tangent equation",
-        "Color-coded tangent line and floating slope label that update in real time as c moves",
-        "Computation panel showing the step-by-step derivation of the tangent equation, from f-prime(c) = c^2 - 1 through point-slope form to slope-intercept form",
-        "Meaning panel with scenario-specific verdict cards, color-themed for positive (blue), negative (red), max (amber), and min (teal) slopes",
-        "Theory panel covering the formal definition, the derivative as slope, linearization, and Fermat's theorem on horizontal tangents at critical points",
-        "Direction-arrow overlay on max and min scenarios showing the slope sign change across the local extremum"
+        "A point c on the cubic f(x) = (1/3)x^3 - x with its tangent line",
+        "Rising, falling, and the level tangents at the peak and the valley, named at every position",
+        "The tangent equation with the signs tidied, or y = f(c) for a level tangent",
+        "A linear-approximation tab comparing the tangent estimate with the true value a step away",
+        "A label for the slope f prime of c on the graph",
+        "A Concepts tab on the derivative as slope, linear approximation and critical points"
       ],
       "author": {
         "@type": "Organization",
@@ -967,107 +939,57 @@ Comparing the two flat tangents side by side is the fastest way to see that zero
 
 
   const instructions = [
-    'Drag the $c$ marker along the x-axis of the plot; the point $P = (c, f(c))$ and the tangent line follow, and the tangent pivots as the slope $f\'(c) = c^2 - 1$ changes. [Learn more about dragging c](!#drag-and-scenario-modes)',
-    'The plot draws $f(x) = \\frac{1}{3}x^3 - x$ in dark blue, the tangent in the scenario colour and the dashed grey drop line from $c$ up to $P$. [Learn more about the plot](!#getting-started)',
-    'The four scenario buttons, **Positive slope**, **Negative slope**, **Local max** and **Local min**, move $c$ to a fixed value, play the animation and tint the tool blue, red, amber or teal. [Learn more about the four scenarios](!#the-four-scenarios)',
-    'While a scenario runs, the banner at the top of the plot counts **Step 1 / 6** to **Step 6 / 6** and names each step. [Learn more about the six-step animation](!#the-six-step-animation)',
-    'The readout strip under the buttons shows $c$, $f(c)$, $f\'(c)$ and the slope of the tangent, which is always equal to $f\'(c)$. [Learn more about the readouts](!#getting-started)',
-    '**Reset** stops any scenario and returns $c$ to $-0.50$. [Learn more about Reset](!#getting-started)',
-    'The **Computation** tab gives the point of tangency, the slope from the derivative and the tangent equation in point-slope and slope-intercept form. [Learn more about the Computation tab](!#the-computation-tab)',
-    'The **Meaning** tab gives a verdict on the current tangent, and **Theory** holds five background blocks; Meaning opens by itself when a scenario finishes. [Learn more about the Meaning and Theory tabs](!#the-meaning-and-theory-tabs)',
+    'On the tab **Slope at c**, drag **the point c** along the curve; the amber tangent follows, with slope $f\'(c) = c^2 - 1$. [Learn more about the four situations](!#one-slider-four-situations)',
+    'The explanation names the situation — rising, falling, level at the peak or the valley — and writes the tangent line. [Learn more about the equation](!#reading-the-tangent-equation)',
+    'On the tab **Linear approximation**, step a distance $d$ from $c$ and compare the tangent\'s estimate with the true value. [Learn more about the approximation](!#the-linear-approximation-tab)',
+    'The **Concepts** tab holds the theory. [Learn more about the Concepts tab](!#the-concepts-tab)',
   ]
 
-  /* Animated demos (ToolDemoPlayer v3) against the real FunctionTangentLine tool.
-     Controls driven: the four scenario buttons, Reset, and the Computation /
-     Meaning / Theory tabs (divs, targeted by text). A scenario runs a ~4.3 s
-     six-step animation and ignores clicks while it runs, so every scenario
-     after the first in a demo is preceded by Reset (which cancels it); a
-     scenario is never followed by a tab step. The c handle is dragged on the
-     canvas with { drag, at, to } (fractions of the canvas: x from -2.6 to 2.6,
-     the axis at half height); the player sends mouse events too. */
+  /* Animated demos (ToolDemoPlayer v3) against the Concept tool (ConceptShell with
+     the calculus tangent data). It opens on tab Slope at c, c = −1.7. Range inputs:
+     tab Slope at c = 0 c; tab Linear approximation = 0 d, 1 c. */
   const demos = {
     'getting-started': {
-      title: 'Readout strip and Reset',
+      title: 'Slope at c',
       script: [
-        { say: `TAP Negative slope
-c = 0.40, f(c) = −0.38.
-f′(c) = slope of tangent = −0.84.` },
-        { click: { button: '↘Negative slope' } },
-        { wait: 5200 },
-        { say: `TAP Reset
-Back to c = −0.50, f(c) = 0.46.
-Slope −0.75. Scenario cleared.` },
-        { click: { button: 'Reset', exact: true } },
-        { wait: 2400 },
-        { say: `TAP Local max
-c = −1.00, f(c) = 0.67.
-Slope 0.00: flat tangent.` },
-        { click: { button: '⌒Local max' } },
-        { wait: 5200 },
-        { say: `TAP Reset
-c = −0.50 again.
-Computation tab back on top.` },
-        { click: { button: 'Reset', exact: true } },
-        { wait: 2400 },
-        { say: `DRAG c → 1.50
-f(c) = −0.38, slope 1.25.
-Tangent tilts up: f is rising here.` },
-        { drag: 'canvas', at: [0.4038, 0.5], to: [0.7885, 0.5], ms: 1600 },
-        { wait: 2400 },
-      ],
-    },
-    'the-four-scenarios': {
-      title: 'The four scenarios',
-      script: [
-        { say: `TAP Positive slope
-Blue. c = −1.70, f′(c) = 1.89 > 0.
-Tangent rises to the right.` },
-        { click: { button: '↗Positive slope' } },
-        { wait: 5200 },
-        { say: `TAP Reset, then Negative slope
-Red. c = 0.40, f′(c) = −0.84 < 0.
-Tangent falls to the right.` },
-        { click: { button: 'Reset', exact: true } },
-        { click: { button: '↘Negative slope' } },
-        { wait: 5200 },
-        { say: `TAP Reset, then Local max
-Amber. c = −1.00, f′(c) = 0.
-Flat tangent at the peak.` },
-        { click: { button: 'Reset', exact: true } },
-        { click: { button: '⌒Local max' } },
-        { wait: 5200 },
-        { say: `TAP Reset, then Local min
-Teal. c = 1.00, f′(c) = 0.
-Flat tangent at the valley.` },
-        { click: { button: 'Reset', exact: true } },
-        { click: { button: '⌣Local min' } },
-        { wait: 5200 },
-      ],
-    },
-    'the-computation-tab': {
-      title: 'Computation, Meaning, Theory',
-      script: [
-        { say: `TAP Theory
-Five blocks: definition, derivative as slope,
-linearization, critical points, this function.` },
-        { click: { text: 'Theory' } },
-        { wait: 2600 },
-        { say: `TAP Meaning
-Verdict: The tangent at c.
-Note: f′(c) IS the tangent's slope.` },
-        { click: { text: 'Meaning' } },
-        { wait: 2600 },
-        { say: `TAP Computation
-c = −0.50, f(c) = 0.458.
-f′(c) = (−0.50)² − 1 = −0.750.
-y = −0.750 x + 0.083.` },
-        { click: { text: 'Computation' } },
+        { say: `c = −1.7
+The tangent rises to the right:
+y = 1.89x + 3.275.` },
         { wait: 2800 },
-        { say: `TAP Local min
-Six steps; blocks light in turn.
-Ends on Meaning: horizontal tangent, min.` },
-        { click: { button: '⌣Local min' } },
-        { wait: 5200 },
+        { say: `DRAG c → 0.4
+It falls to the right: slope −0.84.` },
+        { slide: { range: 0 }, to: 0.4, ms: 1500 },
+        { wait: 2600 },
+      ],
+    },
+    'running-through-the-situations': {
+      title: 'The peak and the valley',
+      script: [
+        { say: `DRAG c → −1
+A level tangent, y = 0.667:
+the local maximum.` },
+        { slide: { range: 0 }, to: -1, ms: 1500 },
+        { wait: 2800 },
+        { say: `DRAG c → 1
+Level again, y = −0.667:
+the local minimum.` },
+        { slide: { range: 0 }, to: 1, ms: 1800 },
+        { wait: 2800 },
+      ],
+    },
+    'reading-the-tangent-equation': {
+      title: 'Linear approximation',
+      script: [
+        { say: `TAP Linear approximation
+At c = −1.7, step d = 0.5:
+the estimate against the true value.` },
+        { click: { button: 'Linear' } },
+        { wait: 2800 },
+        { say: `DRAG d → 0.25
+Half the step, about a quarter of the error:
+the tangent hugs the curve near c.` },
+        { slide: { range: 0 }, to: 0.25, ms: 1400 },
+        { wait: 3000 },
       ],
     },
   }
@@ -1089,7 +1011,7 @@ Ends on Meaning: horizontal tangent, min.` },
            keywords: keyWords.join(", "),
            url: "/calculus/visual-tools/tangent-line",
            name: "Tangent Line Visualizer at a Point",
-           hubDescription: "Drag point c along the cubic f(x) = (1/3)x^3 - x to see the tangent line drawn through P = (c, f(c)) with slope f'(c). Four pre-built scenarios animate the six analysis steps for positive slopes, negative slopes, local maxima, and local minima, then write the tangent in point-slope form.",
+           hubDescription: "Drag point c along the cubic f(x) = (1/3)x^3 - x to see the tangent line drawn through P = (c, f(c)) with slope f'(c). Slide c to see positive slopes, negative slopes and the level tangents at the peak and the valley, and compare the tangent with the curve as a linear approximation.",
            category: "Calculus",
            subCategory: "Derivatives",
            svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="10" y1="62" x2="76" y2="62" stroke="#B5D4F4" stroke-width="0.9"/><line x1="12" y1="8" x2="12" y2="64" stroke="#B5D4F4" stroke-width="0.9"/><line x1="40" y1="26.96" x2="40" y2="62" stroke="#B5D4F4" stroke-width="0.9" stroke-dasharray="2.5,2"/><path d="M 16 56 Q 43 14 70 14" fill="none" stroke="#85B7EB" stroke-width="1.8"/><line x1="26" y1="39.06" x2="56" y2="13.14" stroke="#FAC775" stroke-width="1.8"/><circle cx="40" cy="26.96" r="3.2" fill="#FAC775" stroke="#854F0B" stroke-width="1.2"/><text x="40" y="71" font-family="Georgia,serif" font-size="8" fill="#E6F1FB" text-anchor="middle" font-style="italic">a</text></svg>`
@@ -1106,10 +1028,9 @@ export default function TangentLineVisualizer({ instructions, demos,relatedTools
       script={demos[id].script}
       title={demos[id].title}
       label={`Demo: ${demos[id].title}`}
-      scale={0.6}
       renderText={processContent}
     >
-      <FunctionTangentLine explanations={explanations}/>
+      <ConceptShell concept={tangentCalculusConcept} height={560} />
     </ToolDemoPlayer>
   )
   const withDemo = (row) => ({ ...row, content: [demo(row.id), ...row.content] })
@@ -1136,15 +1057,15 @@ export default function TangentLineVisualizer({ instructions, demos,relatedTools
   const genericSections=[
     plain('obj0', 'key-terms'),
     withDemo(plain('obj1', 'getting-started')),
-    stateRow('obj2', 'drag-and-scenario-modes', 'idle'),
-    withDemo(plain('obj3', 'the-four-scenarios')),
+    stateRow('obj2', 'one-slider-four-situations', 'idle'),
+    withDemo(plain('obj3', 'running-through-the-situations')),
     stateRow('obj11', 'positive-slope', 'pos'),
     stateRow('obj12', 'negative-slope', 'neg'),
     stateRow('obj13', 'local-maximum', 'max'),
     stateRow('obj14', 'local-minimum', 'min'),
-    plain('obj4', 'the-six-step-animation'),
-    withDemo(plain('obj5', 'the-computation-tab')),
-    plain('obj6', 'the-meaning-and-theory-tabs'),
+    plain('obj4', 'the-linear-approximation-tab'),
+    withDemo(plain('obj5', 'reading-the-tangent-equation')),
+    plain('obj6', 'the-concepts-tab'),
     plain('obj7', 'what-is-a-tangent-line'),
     plain('obj8', 'derivative-as-slope'),
     plain('obj9', 'horizontal-tangents-and-critical-points'),
@@ -1211,13 +1132,12 @@ export default function TangentLineVisualizer({ instructions, demos,relatedTools
    <br/>
    <h1 className='title' style={{marginTop:'0px',marginBottom:'-30px'}}>Tangent Line</h1>
    <div style={{width:'80%', margin:'auto'}}>
-     <ExplanationDetails title='How to use' instructions={instructions} accent='#4F46E5' />
+     <ExplanationDetails title='How to use' instructions={instructions} accent='#2563EB' />
    </div>
    <br/>
    <br/>
-  {/* zoom, not transform: scale keeps the full layout height and leaves empty space above and below the tool */}
-  <div style={{ zoom: 0.9,width:'80%',margin:'auto'}}>
-   <FunctionTangentLine explanations={explanations}/>
+   <div style={{ width: '94%', maxWidth: 1280, margin: '0 auto 300px' }}>
+     <ConceptShell concept={tangentCalculusConcept} height={660} />
    </div>
    <br/>
    <SectionTableOfContents sections={genericSections}

@@ -1,0 +1,40 @@
+[
+  {
+    "id": "parabola-vertex",
+    "title": "The vertex of a parabola",
+    "subject": "algebra",
+    "concept": "vertex of a parabola",
+    "tool": "calculator",
+    "scene": {
+      "expressions": [
+        {
+          "id": "f",
+          "text": "y = (x - 1)^2 - 2",
+          "color": "#2563EB"
+        }
+      ],
+      "view": {
+        "cx": 1,
+        "cy": 0.5,
+        "ux": 0.025,
+        "uy": 0.025
+      }
+    },
+    "annotations": [
+      {
+        "type": "point",
+        "x": 1,
+        "y": -2,
+        "label": "vertex (1, −2)",
+        "style": "solid",
+        "color": "#06357A"
+      }
+    ],
+    "usedOn": [
+      {
+        "page": "/test52",
+        "section": "first"
+      }
+    ]
+  }
+]

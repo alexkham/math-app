@@ -459,7 +459,7 @@ The first two cards split an integral: at the boundary between the pieces of a p
 
 **Estimate:** For definite integrals, check that the answer is reasonable. A positive integrand on $[a,b]$ with $a < b$ should yield a positive result. The value should lie between $m(b-a)$ and $M(b-a)$ where $m$ and $M$ bound the integrand.
 
-**Numerical check:** When possible, compare to a calculator or numerical approximation.
+**Numerical check:** When possible, compare to a calculator or numerical approximation, such as the [Definite Integral Calculator](!/calculus/calculators/definite-integral-calculator).
 
 @academic[fact,aside:true,width:35%:Simpson's rule is exact for cubics
 Built to be exact for parabolas, the rule is exact for every cubic too: the cubic term, written as $(x - m)^3$, is odd about $m$, so its integral and its share of the formula are both $0$. For $x^4$ on $[0, 2]$ it gives $\\frac{20}{3}$ instead of $\\frac{32}{5}$.]@

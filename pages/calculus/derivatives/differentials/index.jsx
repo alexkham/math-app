@@ -1469,7 +1469,7 @@ $$f(x) \\approx f(a) + f'(a)(x - a) \\qquad \\Delta y \\approx f'(a)\\, \\Delta 
 @academic[formulas_link:Browse all derivative formulas
 /calculus/formulas]@
 
-This is the linearization of $f$ at $a$. Given a known value $f(a)$ and the slope $f'(a)$, the tangent line estimates $f$ at nearby points.
+This is the linearization of $f$ at $a$. Given a known value $f(a)$ and the slope $f'(a)$, the tangent line estimates $f$ at nearby points. The [Tangent Line Calculator](!/calculus/calculators/tangent-line-calculator) draws this line for any function and point and gives its equation.
 
 @academic[example:Example
 To approximate $\\sqrt{4.03}$: take $f(x) = \\sqrt{x}$, $x = 4$, $dx = 0.03$. Then $f(4) = 2$ and $f'(x) = \\frac{1}{2\\sqrt{x}}$, so $f'(4) = \\frac{1}{4}$. The estimate is $2 + \\frac{1}{4}(0.03) = 2.0075$. The actual value is $\\sqrt{4.03} \\approx 2.00749...$—the approximation agrees to four decimal places, with an error of about $0.000014$.]@

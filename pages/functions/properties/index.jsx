@@ -2450,7 +2450,9 @@ Calling $f(x) = x^3 + 1$ odd because its power is odd fails the test: $f(-x) = -
 
 For polynomials the substitution can be read term by term, since $(-x)^n = x^n$ when $n$ is even and $(-x)^n = -x^n$ when $n$ is odd. Each term either keeps its sign or flips it, and the function is even or odd only when all of its terms do the same.
 
-The table below collects the three possible outcomes with the algebraic test, the graphical symmetry it implies, and a few examples for each.`,
+The table below collects the three possible outcomes with the algebraic test, the graphical symmetry it implies, and a few examples for each.
+
+To test your own function step by step, use the [even or odd calculator](https://functionsexplorer.com/calculators/even-odd) on Functions Explorer.`,
     before: ``,
     after: ``,
     link: '',
@@ -2704,7 +2706,9 @@ An oblique (or slant) asymptote is a non-horizontal line $y = mx + b$ that the g
 
 A function can cross a horizontal or oblique asymptote; it describes limiting behavior, not a barrier. A function's graph meets a vertical asymptote at most once, and usually not at all — the function is typically undefined there.
 
-Asymptotes shape the large-scale structure of a graph, providing guidelines the curve follows at its extremes. The table below collects the three asymptote types with the form of the line, the condition that produces them, and a worked example.`,
+Asymptotes shape the large-scale structure of a graph, providing guidelines the curve follows at its extremes. The table below collects the three asymptote types with the form of the line, the condition that produces them, and a worked example.
+
+For every asymptote of your own function with the working shown, use the [asymptotes calculator](https://functionsexplorer.com/calculators/asymptotes) on Functions Explorer.`,
     before: ``,
     after: ``,
     link: '',
@@ -2724,7 +2728,9 @@ For rational functions, compare the degrees of numerator and denominator. If the
 
 For exponential functions, $a^x \\to \\infty$ as $x \\to \\infty$ when $a > 1$, and $a^x \\to 0$ as $x \\to \\infty$ when $0 < a < 1$.
 
-End behavior provides the frame for the entire graph — knowing where the curve ultimately goes constrains what can happen in between.`,
+End behavior provides the frame for the entire graph — knowing where the curve ultimately goes constrains what can happen in between.
+
+To find the end behavior of your own function, use the [end behavior calculator](https://functionsexplorer.com/calculators/end-behavior); to watch how degree and leading coefficient set the ends, try the [end behavior explorer](https://functionsexplorer.com/explore/end-behavior). Both are on Functions Explorer.`,
     before: ``,
     after: ``,
     link: '',
@@ -2745,7 +2751,9 @@ The amplitude measures half the vertical distance between maximum and minimum va
 
 Periodic functions model cyclic phenomena: sound waves, tides, seasons, heartbeats, alternating current. The period corresponds to the duration of one cycle; the amplitude corresponds to the intensity of oscillation.
 
-Not all functions are periodic. Non-constant polynomials, exponentials, and logarithms never repeat exactly. Linear combinations of periodic functions with incommensurable periods can produce non-periodic behavior.`,
+Not all functions are periodic. Non-constant polynomials, exponentials, and logarithms never repeat exactly. Linear combinations of periodic functions with incommensurable periods can produce non-periodic behavior.
+
+For the period, amplitude and shifts of your own sinusoid, use the [period and amplitude calculator](https://functionsexplorer.com/calculators/period-amplitude) on Functions Explorer.`,
     before: ``,
     after: ``,
     link: '',

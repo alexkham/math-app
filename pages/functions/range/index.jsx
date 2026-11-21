@@ -1288,7 +1288,9 @@ Solving $y = \\sqrt{x}$ to $x = y^2$ and stopping gives range $(-\\infty, \\inft
 
 Radical functions need one extra step in this method. Solving $y = \\sqrt{x - 1}$ for $x$ means squaring both sides, which gives $x = y^2 + 1$, a formula that produces a real $x$ for every real $y$. The squared equation and the original are not the same statement: the original also carries the sign of the square root, which the solved form no longer shows.
 
-The method works well for rational, quadratic, and simple radical functions. For more complex functions, other approaches may be needed.`,
+The method works well for rational, quadratic, and simple radical functions. For more complex functions, other approaches may be needed.
+
+For step-by-step results on your own function, use the [range calculator](https://functionsexplorer.com/calculators/range) on Functions Explorer.`,
     before: ``,
     after: ``,
     link: '',

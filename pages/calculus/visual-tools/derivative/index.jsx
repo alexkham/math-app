@@ -492,7 +492,9 @@ import SectionTableOfContents from '@/app/components/page-components/section/Sec
 import Head from 'next/head'
 import '@/pages/pages.css'
 import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
-import FunctionDerivative from '../../../../app/components/functions/derivative/FunctionDerivative'
+// the main tool of the page, and of its demos, is Graph Studio's Concept tool
+import ConceptShell from '@/app/components/graph-studio/shells/ConceptShell.jsx'
+import derivativeConcept from '@/app/components/graph-studio/shells/concepts/derivative.js'
 import functionDerivativeDiagrams from '../../../../app/components/functions/derivative/functionDerivativeDiagrams'
 import demoUnitFrame from '@/app/components/demo-unit/demoUnitFrame'
 import RelatedTools from '@/app/components/related-tools/RelatedTools'
@@ -544,17 +546,11 @@ export async function getStaticProps(){
 
     obj1: {
       title: `Getting Started`,
-      content: `The page opens with the **Quadratic** family $f(x) = x^2$ already loaded and the probing point $x_0$ parked at $1$. You see three things at once on the graph:
+      content: `The tool has three parts. Across the top runs a bar with the **Function** menu and the buttons for zooming, the starting view, saving a picture and full screen. On the left is the graph. On the right is the explanation, with the controls under it.
 
-• The solid blue curve of $f$.
+The graph shows $f$ in solid blue and its derivative $f'$ in dashed navy. At the point $x_0$, the amber tangent touches $f$, and a navy dot sits on the curve of $f'$ at the same $x_0$ — at exactly the height of the tangent's slope. A dashed vertical line joins the two.
 
-• The dashed deeper-blue curve of $f'$.
-
-• A light-blue tangent line touching $f$ at $x_0$.
-
-A faint vertical dashed line drops through both curves at $x_0$, so you can read off $f(x_0)$ and $f'(x_0)$ on the same vertical slice. The boxed card below the graph shows both numbers plus the tangent slope — all three are pictures of the same derivative value.
-
-To explore quickly, drag the **point x₀** slider in the left panel, or click any of the **Jump to** buttons to snap onto roots, extrema, or inflection points.`,
+The tool opens with $f(x) = x^2$ at $x_0 = 1$: the tangent has slope $2$, and the curve of $f'(x) = 2x$ is at height $2$ there.`,
       before: ``,
       after: ``,
       link: '',
@@ -562,25 +558,13 @@ To explore quickly, drag the **point x₀** slider in the left panel, or click a
 
     obj2: {
       title: `The Function Families`,
-      content: `Seven families are organized into two groups in the left panel.
+      content: `The **Function** menu lists seven functions, each with its exact derivative:
 
-**Polynomial:**
+**Polynomial:** the identity $x$ (slope $1$ everywhere), $x^2$ (derivative $2x$) and $x^3$ (derivative $3x^2$).
 
-• **Identity** — $f(x) = x$, $f'(x) = 1$. The constant derivative is the baseline case.
+**Transcendental:** $\\sin x$ and $\\cos x$, whose derivatives are $\\cos x$ and $-\\sin x$; $e^x$, which is its own derivative; and $\\ln x$, with derivative $1/x$ on $x > 0$ only.
 
-• **Quadratic** — $f(x) = x^2$, $f'(x) = 2x$. The derivative is the line through the origin with slope $2$.
-
-• **Cubic** — $f(x) = x^3$, $f'(x) = 3x^2$. The derivative is a parabola; the origin is an inflection point of $f$.
-
-**Transcendental:**
-
-• **Sine** — $f(x) = \\sin x$, $f'(x) = \\cos x$. Two waves locked a quarter-period out of phase.
-
-• **Cosine** — $f(x) = \\cos x$, $f'(x) = -\\sin x$. Same shape, shifted the other way.
-
-• **Exponential** — $f(x) = e^x$, $f'(x) = e^x$. The function and its derivative are the same curve.
-
-• **Logarithm** — $f(x) = \\ln x$, $f'(x) = 1/x$. Only defined for $x > 0$.`,
+The explanation gives both formulas and the **points to try** for each function — where $f'$ is zero, where $f$ is steepest, and so on.`,
       before: ``,
       after: ``,
       link: '',
@@ -588,71 +572,47 @@ To explore quickly, drag the **point x₀** slider in the left panel, or click a
 
     obj3: {
       title: `The x₀ Slider`,
-      content: `The **point x₀** slider sweeps the probing point from $-5$ to $+5$ in steps of $0.05$. As you drag:
+      content: `The slider $x_0$ sweeps the point from $-5$ to $5$ in steps of $0.05$. As you drag it, the tangent turns to follow the curve, the navy dot rides along the curve of $f'$, and the dashed line between them shows that the height of $f'$ **is** the slope of $f$. Press ▶ to let it run by itself.
 
-• The tangent line moves along $f$, always touching at the new $x_0$.
-
-• The dashed vertical link line follows.
-
-• The marker dot on $f$ at $(x_0, f(x_0))$ slides along with it.
-
-• The marker dot on $f'$ at $(x_0, f'(x_0))$ slides with it too — at the same height as the tangent slope.
-
-• The three numeric cards below update live.
-
-The whole point of the slider is to make the connection between the tangent slope and the height of $f'$ feel concrete. Pick a steep part of $f$ — the tangent tilts hard, and $f'$ flies far from zero. Pick a flat part — the tangent goes horizontal, and $f'$ touches zero.
-
-The **Reset** button next to the **Parameters** label returns $x_0$ to the family&apos;s default starting position.`,
+The explanation says in words what the slope means: $f'(x_0) > 0$, $f$ is rising; $f'(x_0) < 0$, $f$ is falling; $f'(x_0) = 0$, the tangent is level and $f'$ crosses or touches the axis — a candidate for a maximum or minimum.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj4: {
-      title: `Jump-to Points of Interest`,
-      content: `Below the graph is a row of buttons grouped into three categories — the three kinds of special points worth visiting:
+      title: `Points to Try`,
+      content: `Each function comes with a short list of **points to try** in the explanation — the places where $f$ and $f'$ tell the clearest story:
 
-• **Roots of f** — where $f(x) = 0$. The curve of $f$ crosses the x-axis here. For $x^2$ that&apos;s only $x = 0$; for $\\sin x$ it&apos;s every multiple of $\\pi$.
+• For $x^2$: $x_0 = 0$, the bottom of the parabola, where $f'$ crosses zero.
+• For $x^3$: $x_0 = 0$, a level tangent that is not a maximum or minimum.
+• For $\\sin x$: $x_0 = 1.57$, a top of $f$ with $f' = 0$, and $x_0 = 0$, the steepest point of $f$ and the top of $f'$.
+• For $e^x$: any point — $f'$ lies right on $f$.
 
-• **Extrema of f** — where $f'(x) = 0$. The tangent goes horizontal; $f$ has a local max or min. For $x^2$ that&apos;s $x = 0$ (the minimum at the origin).
-
-• **Inflections** — where $f''(x) = 0$, equivalently extrema of $f'$. The concavity of $f$ flips, and $f'$ is at its own local max or min. For $x^3$ that&apos;s $x = 0$.
-
-Clicking any button snaps $x_0$ to that exact location, so you can hop between landmarks without fighting the slider for a clean number.`,
+Drag $x_0$ to each and read the slope label.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj5: {
-      title: `Reading the At-The-Point Card`,
-      content: `The boxed card below the graph displays the three quantities at $x_0$ side by side:
+      title: `Reading the Numbers`,
+      content: `Two amber labels along the bottom of the graph give the numbers at the point:
 
-• **f(x₀)** — the height of the function at $x_0$. Where the function value lives.
+• $f(x_0)$ — the height of the curve, where the tangent touches it.
+• $f'(x_0)$ — the slope of the tangent, which is also the height of the navy dot on the curve of $f'$.
 
-• **f&apos;(x₀)** — the height of the derivative curve at the same $x_0$. The slope of $f$ there.
-
-• **Tangent slope** — the slope of the tangent line you see on the plot. Identical to $f'(x_0)$.
-
-The middle and right entries are always the same number. That repetition is the whole pedagogical point: the derivative, the height of $f'$, and the slope of the tangent are three pictures of one quantity.
-
-Skim across the row as you slide $x_0$. The left number tells you what $f$ is doing; the middle and right tell you, in stereo, how fast it&apos;s changing.`,
+The explanation repeats them in a sentence. Where $f$ or $f'$ is not defined — $\\ln x$ at a negative $x_0$ — the labels show a dash and the explanation says to move $x_0$ into the domain.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj6: {
-      title: `Display Toggles`,
-      content: `The **Display** section in the left panel lets you hide any of the three layers when one of them is in the way:
+      title: `The Switches and Zoom`,
+      content: `Two switches under the slider change what is drawn: **Curve of f′** hides or shows the dashed derivative, and **Tangent and points** hides or shows the tangent, the dots and the dashed link.
 
-• **f(x)** — toggles the solid curve of the original function. Off, you see just $f'$ and the tangent, which is sometimes useful when the function curve is busy.
-
-• **f&apos;(x)** — toggles the dashed derivative curve. Off, the picture reduces to the classical **tangent line at a point** without the derivative-as-function overlay.
-
-• **tangent** — toggles the tangent line at $x_0$. Off, you see just the two function curves and their link line.
-
-The toggles are independent — any combination is valid. The legend below the graph updates to show only the visible curves. The **Accent color** picker at the bottom recolors the active highlight throughout the tool.`,
+The buttons at the top right zoom in and out, return to the starting view, save the graph as a picture and open the tool full screen.`,
       before: ``,
       after: ``,
       link: '',
@@ -727,6 +687,8 @@ Sliding $x_0$ through the tool with both curves visible makes this dictionary vi
 [Continuity](!/calculus/visual-tools/continuity) — every differentiable function is continuous, though not the other way around. The absolute value function is continuous at $0$ but not differentiable there.
 
 **[Differentiation rules](!/calculus/derivatives/rules)** — power rule, product rule, quotient rule, chain rule. The mechanical toolkit for computing derivatives without going back to the limit definition.
+
+[Derivative Calculator](!/calculus/calculators/derivative-calculator) — type any function and get $f'(x)$, drawn together with $f$.
 
 **[Second derivative](!/calculus/derivatives/higher-order#2)** — the derivative of $f'$ itself, written $f''$. Measures [concavity](!/calculus/visual-tools/inflection-points) and acceleration.
 
@@ -824,12 +786,12 @@ That contrast is worth holding next to the [exponential](!#the-exponential), whi
       link: '',
     },
     obj18: {
-      title: `Plot Size, Applied Strip and Info Panel`,
-      content: `The **S**, **M**, **L** and **XL** buttons above the plot set its size, and the readout next to **Maximize** prints it: **S** is $500 \\times 400$, **M** $700 \\times 550$, **L** $900 \\times 850$ and **XL** $1100 \\times 850$. The page opens at $880 \\times 460$, which is none of the four. The plot never grows wider than its column, so on most screens the buttons mainly change its height. Both curves, the tangent and the markers are redrawn at the new size; the numbers below the plot do not change.
+      title: `The Concepts Tab`,
+      content: `Above the explanation, the **Concepts** tab holds a page that does not change with the controls:
 
-The **Applied** strip at the bottom of the middle column repeats the current value of $x_0$. Its last tag, **x₀ links f and f&apos;**, is a fixed reminder that one slider position is read on both curves; the numbers themselves are in [the at-the-point card](!#the-at-the-point-card) above it.
-
-The info panel on the right has two tabs. **Explanation** is the live one: the family&apos;s function and derivative, what $x_0$ controls, the current $f(x_0)$ and $f'(x_0)$ with the tangent slope they give, and a closing note that links to the section on that family. **Concepts** is fixed text: what a derivative is, the two ways the tool shows it, and what to look for at extrema and inflection points. For the definition, see [what is a derivative](!#what-is-a-derivative).`,
+• what a derivative is, and its two pictures — a slope at a point, and a function of its own;
+• what to look for: zeros of $f'$ at maxima and minima, steep stretches, inflection points at the extremes of $f'$;
+• exact formulas versus the central difference a calculator uses.`,
       before: ``,
       after: ``,
       link: '',
@@ -935,13 +897,12 @@ The info panel on the right has two tabs. **Explanation** is the live one: the f
         "priceCurrency": "USD"
       },
       "featureList": [
-        "Plot a function alongside its derivative and a tangent line at a movable probing point",
-        "Slide the probing point across the graph and watch f, f prime, and the tangent stay in sync",
-        "Choose from seven function families covering polynomial and transcendental cases",
-        "Snap to roots of f, extrema of f, and inflection points with one click",
-        "Numeric card displays f at the point, f prime at the point, and the tangent slope",
-        "Toggle the function curve, derivative curve, and tangent line independently",
-        "Closed-form derivatives for every built-in family, no numerical approximation needed"
+        "Plot a function alongside its derivative and a tangent line at a movable point",
+        "Slide the point across the graph and watch f, f prime and the tangent stay in step",
+        "Seven functions covering polynomial and transcendental cases, each with its exact derivative",
+        "Points to try for each function: zeros of the derivative, steepest points, level tangents",
+        "Labels for f at the point and f prime at the point, and the slope in words",
+        "Switches for the derivative curve and the tangent"
       ],
       "author": {
         "@type": "Organization",
@@ -997,141 +958,77 @@ The info panel on the right has two tabs. **Explanation** is the live one: the f
 
 
   const instructions = [
-    'The **Function** picker on the left lists seven families in two groups, **Polynomial** and **Transcendental**; tapping one loads $f$ with its derivative and puts $x_0$ back at $1$. [Learn more about the function families](!#the-function-families)',
-    'The **Display** checkboxes **f(x)**, **f\'(x)** and **tangent** each hide or show one layer, and the legend under the plot lists only the layers that are on; **Accent color** under **Appearance** recolours the highlights. [Learn more about the display toggles](!#display-toggles)',
-    'The **point x₀** slider under **Parameters** moves the probe from $-5$ to $5$ in steps of $0.05$; the tangent, both markers and the numbers follow it, and **Reset** returns $x_0$ to $1$. [Learn more about the x0 slider](!#the-x0-slider)',
-    'The plot draws $f$ as a solid curve, $f\'$ as a dashed curve and the tangent at $x_0$ as a light-blue line, with a vertical link line through both curves at $x_0$. [Learn more about getting started](!#getting-started)',
-    'The **Jump to** bar under the plot groups special points as **Roots of f**, **Extrema of f** and **Inflections**; tapping a value puts $x_0$ exactly there, and a family with none shows **none in view**. [Learn more about the jump-to points of interest](!#jump-to-points-of-interest)',
-    'The **At the point x₀** card shows **f(x₀)**, **f\'(x₀)** and **Tangent slope** side by side; the last two are always the same number. [Learn more about the at-the-point card](!#the-at-the-point-card)',
-    'The **S**, **M**, **L** and **XL** buttons set the plot size, the **Applied** strip repeats $x_0$, and the info panel tabs **Explanation** and **Concepts** give the live reading and the theory. [Learn more about the plot size, applied strip and info panel](!#plot-size-applied-strip-and-info-panel)',
+    'Pick a function in the **Function** menu at the top; its derivative is drawn dashed beside it. [Learn more about the seven functions](!#the-function-families)',
+    'Drag the slider $x_0$: the amber tangent follows $f$, and the navy dot on $f\'$ sits at the height of its slope. [Learn more about the slider](!#the-x-0-slider)',
+    'The explanation lists the points to try for each function. [Learn more about the points to try](!#points-to-try)',
+    'The labels give $f(x_0)$ and $f\'(x_0)$; the explanation says whether $f$ is rising, falling or level there. [Learn more about the numbers](!#reading-the-numbers)',
+    'The switches hide the curve of $f\'$ or the tangent; the **Concepts** tab explains derivatives in general. [Learn more about the Concepts tab](!#the-concepts-tab)',
   ]
 
-  /* Animated demos (ToolDemoPlayer v3) against the real FunctionDerivative tool
-     (opens on Quadratic, x0 = 1). One range input: 0 = point x0 (-5..5, step 0.05).
-     Picking a family resets x0 to 1. Jump to buttons are labelled with their
-     x value (ASCII hyphen), repeated across groups, so nth picks the group.
-     Checkboxes: 0 f(x), 1 f'(x), 2 tangent. Reset nth 0 = Parameters. */
+  /* Animated demos (ToolDemoPlayer v3) against the Concept tool (ConceptShell with
+     the derivative data). It opens on the Quadratic at x₀ = 1. One slider, x₀ (range 0).
+     The Function menu is a <select>, set by option value. */
   const demos = {
     'the-function-families': {
-      title: 'Picking a family',
+      title: 'Picking a function',
       script: [
-        { say: `TAP Identity
-f′(x) = 1: flat dashed line.
-Tangent = the line itself. Slope 1.` },
-        { click: { button: 'Identity' } },
-        { wait: 2600 },
-        { say: `TAP Cubic
-f′(x) = 3x²: dashed parabola.
-At x₀ = 1: f = 1, slope 3.` },
-        { click: { button: 'Cubic' } },
-        { wait: 2600 },
-        { say: `TAP Sine
-f′(x) = cos(x): wave a quarter turn ahead.
-At x₀ = 1: f = 0.8415, slope 0.5403.` },
-        { click: { button: 'Sine' } },
+        { say: `PICK Identity
+The slope is 1 everywhere:
+f′ is the flat line y = 1.` },
+        { set: 'select', value: 'identity' },
         { wait: 2800 },
-        { say: `TAP Exponential
-f′(x) = eˣ: one curve over the other.
-f = slope = 2.7183.` },
-        { click: { button: 'Exponential' } },
-        { wait: 2600 },
-        { say: `TAP Logarithm
-Only x > 0 drawn. f′(x) = 1/x.
-At x₀ = 1: f = 0, slope 1.` },
-        { click: { button: 'Logarithm' } },
-        { wait: 2800 },
+        { say: `PICK Exponential
+f′ lies exactly on f:
+the slope always equals the height.` },
+        { set: 'select', value: 'exponential' },
+        { wait: 3000 },
       ],
     },
-    'the-x0-slider': {
+    'the-x-0-slider': {
       title: 'Moving x₀',
       script: [
-        { say: `DRAG x₀ → −1.5
-Tangent tilts down.
-f = 2.25, f′ = slope = −3.` },
-        { slide: { range: 0 }, to: -1.5, ms: 1400 },
-        { wait: 2600 },
+        { say: `x² at x₀ = 1
+Slope 2, and f′ is at height 2.` },
+        { wait: 2400 },
         { say: `DRAG x₀ → 0
-Bottom of the parabola.
-Tangent flat. f′ = 0.` },
-        { slide: { range: 0 }, to: 0, ms: 1400 },
-        { wait: 2600 },
-        { say: `DRAG x₀ → 2
-Steeper climb.
-f = 4, f′ = slope = 4.` },
-        { slide: { range: 0 }, to: 2, ms: 1400 },
-        { wait: 2600 },
-        { say: `TAP Exponential, DRAG x₀ → −2
-Curve nearly flat on the left.
-f = slope = 0.1353.` },
-        { click: { button: 'Exponential' } },
-        { slide: { range: 0 }, to: -2, ms: 1200 },
+Level tangent, f′(0) = 0:
+the bottom of the parabola.` },
+        { slide: { range: 0 }, to: 0, ms: 1500 },
         { wait: 2800 },
-        { say: `TAP Reset
-x₀ back to 1.
-f = slope = 2.7183.` },
-        { click: { button: 'Reset', exact: true, nth: 0 } },
-        { wait: 2400 },
+        { say: `DRAG x₀ → −1
+Slope −2: f is falling here.` },
+        { slide: { range: 0 }, to: -1, ms: 1200 },
+        { wait: 2600 },
       ],
     },
-    'jump-to-points-of-interest': {
-      title: 'Jump to roots, extrema, inflections',
+    'points-to-try': {
+      title: 'Points to try on sine',
       script: [
-        { say: `TAP Sine
-Jump to bar fills: Roots of f,
-Extrema of f, Inflections.` },
-        { click: { button: 'Sine' } },
-        { wait: 2600 },
-        { say: `TAP 1.57 (Extrema of f)
-Top of the wave: f = 1.
-Tangent flat. f′ = 0.` },
-        { click: { button: '1.57', exact: true } },
-        { wait: 2600 },
-        { say: `TAP 0 (Roots of f)
-f = 0, crossing the axis.
-Slope 1: steepest climb.` },
-        { click: { button: '0', exact: true } },
-        { wait: 2600 },
-        { say: `TAP −3.14 (Inflections)
-f′ = −1: bottom of the dashed wave.
-Steepest descent of f.` },
-        { click: { button: '-3.14', exact: true, nth: 1 } },
-        { wait: 2800 },
-        { say: `TAP Cubic, TAP 0 (Inflections)
-Root and inflection at once.
-Tangent flat, f′ = 0.` },
-        { click: { button: 'Cubic' } },
-        { click: { button: '0', exact: true, nth: 1 } },
-        { wait: 2800 },
+        { say: `PICK Sine, DRAG x₀ → 1.55
+Near the top of the wave:
+f′ is almost 0.` },
+        { set: 'select', value: 'sine' },
+        { slide: { range: 0 }, to: 1.55, ms: 1500 },
+        { wait: 3000 },
+        { say: `DRAG x₀ → 0
+The steepest point of sin x,
+and the top of cos x: slope 1.` },
+        { slide: { range: 0 }, to: 0, ms: 1500 },
+        { wait: 3000 },
       ],
     },
-    'display-toggles': {
-      title: 'Display, plot size and tabs',
+    'the-switches-and-zoom': {
+      title: 'The switches and the Concepts tab',
       script: [
-        { say: `UNCHECK tangent
-Tangent line gone.
-Legend drops it. Cards unchanged.` },
-        { click: { css: 'input[type="checkbox"]', nth: 2 } },
-        { wait: 2600 },
-        { say: `UNCHECK f′(x)
-Dashed derivative curve gone.
-Only f and the link line left.` },
-        { click: { css: 'input[type="checkbox"]', nth: 1 } },
-        { wait: 2600 },
-        { say: `TAP M
-Plot 700 × 550.
-Same curve, taller.` },
-        { click: { button: 'M', exact: true } },
-        { wait: 2400 },
+        { say: `UNTICK Curve of f′
+Only f and its tangent are left.` },
+        { set: { css: 'input[type="checkbox"]', nth: 0 }, value: false },
+        { wait: 2200 },
         { say: `TAP Concepts
-Fixed text: what a derivative is,
-what to look for.` },
-        { click: { button: 'Concepts', exact: true } },
-        { wait: 2600 },
-        { say: `TAP Explanation
-Live reading: Quadratic, x₀ = 1.
-f = 1, f′ = 2, tangent slope 2.` },
-        { click: { button: 'Explanation', exact: true } },
-        { wait: 2600 },
+Two ways to see a derivative,
+and what to look for.` },
+        { click: { button: 'Concepts' } },
+        { wait: 3000 },
       ],
     },
   }
@@ -1171,10 +1068,9 @@ export default function DerivativeVisualizer({ instructions, demos,relatedTools,
       script={demos[id].script}
       title={demos[id].title}
       label={`Demo: ${demos[id].title}`}
-      scale={0.6}
       renderText={processContent}
     >
-      <FunctionDerivative explanations={explanations}/>
+      <ConceptShell concept={derivativeConcept} height={560} />
     </ToolDemoPlayer>
   )
   const withDemo = (row) => ({ ...row, content: [demo(row.id), ...row.content] })
@@ -1209,11 +1105,11 @@ export default function DerivativeVisualizer({ instructions, demos,relatedTools,
     stateRow('obj15', 'cosine', 'cosine'),
     stateRow('obj16', 'the-exponential', 'exponential'),
     stateRow('obj17', 'the-logarithm', 'logarithm'),
-    withDemo(plain('obj3', 'the-x0-slider')),
-    withDemo(plain('obj4', 'jump-to-points-of-interest')),
-    plain('obj5', 'the-at-the-point-card'),
-    withDemo(plain('obj6', 'display-toggles')),
-    plain('obj18', 'plot-size-applied-strip-and-info-panel'),
+    withDemo(plain('obj3', 'the-x-0-slider')),
+    withDemo(plain('obj4', 'points-to-try')),
+    plain('obj5', 'reading-the-numbers'),
+    withDemo(plain('obj6', 'the-switches-and-zoom')),
+    plain('obj18', 'the-concepts-tab'),
     plain('obj7', 'what-is-a-derivative'),
     plain('obj8', 'the-tangent-line'),
     plain('obj9', 'from-f-to-f-prime'),
@@ -1276,12 +1172,13 @@ export default function DerivativeVisualizer({ instructions, demos,relatedTools,
       <br/>
       <h1 className='title' style={{marginTop:'0px',marginBottom:'0px'}}>Derivative Visualizer & Tangent Line Tool</h1>
    <div style={{width:'80%', margin:'auto'}}>
-     <ExplanationDetails title='How to use' instructions={instructions} accent='#4F46E5' />
+     <ExplanationDetails title='How to use' instructions={instructions} accent='#2563EB' />
    </div>
    <br/>
       <br/>
-      <FunctionDerivative explanations={explanations}/>
-      <br/>
+      <div style={{ width: '94%', maxWidth: 1280, margin: '0 auto 300px' }}>
+        <ConceptShell concept={derivativeConcept} height={660} />
+      </div>
       <SectionTableOfContents sections={genericSections}
         showSecondaryNav={true}
         secondaryNavMode="siblings"

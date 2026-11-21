@@ -492,7 +492,9 @@ import SectionTableOfContents from '@/app/components/page-components/section/Sec
 import Head from 'next/head'
 import '@/pages/pages.css'
 import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
-import FunctionFTC from '../../../../app/components/functions/ftc/FunctionFTC'
+// the main tool of the page, and of its demos, is Graph Studio's Concept tool
+import ConceptShell from '@/app/components/graph-studio/shells/ConceptShell.jsx'
+import ftcConcept from '@/app/components/graph-studio/shells/concepts/ftc.js'
 import functionFTCDiagrams from '../../../../app/components/functions/ftc/functionFTCDiagrams'
 import demoUnitFrame from '@/app/components/demo-unit/demoUnitFrame'
 import RelatedTools from '@/app/components/related-tools/RelatedTools'
@@ -544,19 +546,11 @@ export async function getStaticProps(){
 
     obj1: {
       title: `Getting Started`,
-      content: `The page opens with the **Quadratic** family $f(t) = t^2$ loaded, the lower bound $a$ parked at $0$, and the upper bound $x$ at $2$. You see three things together on the graph:
+      content: `The tool has three parts. Across the top runs a bar with the **Integrand** menu and the buttons for zooming, the starting view, saving a picture and full screen. On the left is the graph. On the right is the explanation, with the controls under it.
 
-• The solid blue curve of $f$ (the integrand).
+The graph shows the integrand $f(t)$ in solid blue, the area under it from $a$ to $b$ shaded, and the accumulator $F(x) = \\int_a^x f(t)\\,dt$ as a dashed navy curve. At $x = b$, a navy dot sits on $F$ at the height of the shaded area, and the amber tangent to $F$ there has slope $f(b)$ — the height of the blue dot below it.
 
-• The dashed deep-blue curve of $F$ (the accumulator).
-
-• The shaded region between $f$ and the t-axis from $a$ to $x$.
-
-Two thin vertical lines mark $a$ and $x$ on the t-axis. Marker dots sit on $f$ and $F$ at the upper bound $x$.
-
-The boxed card below the graph displays three numbers: the shaded **area**, the height $F(x)$, and the value $f(x) = F'(x)$. The first two always match. The third is the slope of $F$ at $x$.
-
-To explore quickly, drag the **upper bound x** slider and watch every part of the picture update at once.`,
+The tool opens with $f(t) = t$, $a = 0$ and $b = 2$: the shaded triangle has area $2$, and $F(2) = 2$.`,
       before: ``,
       after: ``,
       link: '',
@@ -564,43 +558,26 @@ To explore quickly, drag the **upper bound x** slider and watch every part of th
 
     obj2: {
       title: `The Function Families`,
-      content: `Six families are organized into two groups in the left panel, each shipped with a closed-form antiderivative.
+      content: `The **Integrand** menu lists six functions, each with an exact antiderivative $G$:
 
-**Polynomial:**
+**Polynomial:** $t$ (with $G = t^2/2$), $t^2$ ($t^3/3$) and $t^3$ ($t^4/4$).
 
-• **Identity** — $f(t) = t$, $F(x) = x^2/2 - a^2/2$. The simplest case where signed area depends on whether $x > a$ or $x < a$.
+**Transcendental:** $\\sin t$ ($-\\cos t$), $\\cos t$ ($\\sin t$) and $e^t$ ($e^t$ itself).
 
-• **Quadratic** — $f(t) = t^2$, $F(x) = x^3/3 - a^3/3$. The power rule in its cleanest form.
-
-• **Cubic** — $f(t) = t^3$, $F(x) = x^4/4 - a^4/4$. Odd integrand; useful for seeing how negative regions cancel positive ones.
-
-**Transcendental:**
-
-• **Sine** — $f(t) = \\sin t$, $F(x) = -\\cos x + \\cos a$. Periodic accumulator with bounded swings.
-
-• **Cosine** — $f(t) = \\cos t$, $F(x) = \\sin x - \\sin a$. Same period; accumulator is a sine.
-
-• **Exponential** — $f(t) = e^t$, $F(x) = e^x - e^a$. The accumulator grows the same way the integrand does.`,
+The explanation writes the accumulator for each: $F(x) = G(x) - G(a)$. For $\\sin t$ from $0$ to $\\pi$ the area of one arch is exactly $2$, the top of $F$.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj3: {
-      title: `The a and x Sliders`,
-      content: `The **lower bound a** slider sets the fixed starting point of integration. By construction $F(a) = 0$ — the accumulator passes through zero exactly at $x = a$. Move $a$ and the whole $F$ curve shifts vertically; the integrand $f$ is unaffected.
+      title: `The a and b Sliders`,
+      content: `Two sliders set the limits of integration:
 
-The **upper bound x** slider sweeps the moving endpoint:
+• **lower bound** $a$ — the fixed starting point of the accumulator. Changing it shifts the whole curve of $F$ up or down by a constant, because $F(x) = G(x) - G(a)$; its shape and its slopes stay the same.
+• **upper bound** $b$ — the moving point. Drag it and the shaded area grows or shrinks, the navy dot rides along $F$, and the tangent turns.
 
-• The right edge of the shaded region tracks $x$ in real time.
-
-• The marker dots on both curves slide to the new $x$.
-
-• The numeric card updates with the new area, the new $F(x)$, and the new $f(x)$.
-
-Try setting $a = 0$ and dragging $x$ from $0$ rightward. The shaded area grows as $x$ grows, and the height of the $F$ curve climbs by exactly the same amount.
-
-The **Reset** button next to the **Parameters** label restores the family&apos;s default $a$ and $x$.`,
+(The graph's own variable is $x$, so the moving bound is called $b$ here; the accumulator is still $F(x)$.) Press ▶ beside a slider to let it run by itself.`,
       before: ``,
       after: ``,
       link: '',
@@ -608,57 +585,32 @@ The **Reset** button next to the **Parameters** label restores the family&apos;s
 
     obj4: {
       title: `The Shaded Area`,
-      content: `The shaded region between the integrand $f$ and the t-axis from $a$ to $x$ is the visual heart of the tool. Its signed area is what the definite integral $\\int_a^x f(t)\\, dt$ computes.
+      content: `The shaded region between $f$ and the axis from $a$ to $b$ is the definite integral $\\int_a^b f(t)\\,dt$, drawn as many thin strips. Where $f$ dips below the axis the strips hang down and count as negative, so the area is **signed**.
 
-A few things to notice as you slide $x$:
-
-• When $f > 0$ on the interval, the shaded area is positive and grows.
-
-• When $f < 0$, the shaded area is negative — the integrand sits below the t-axis, and the integral subtracts that contribution.
-
-• When the integrand crosses zero, the accumulator $F$ momentarily stops growing. A flat spot of $F$ — and a local maximum or minimum — sits exactly there.
-
-• When $a = x$, the shaded region collapses to a single point. Area is zero; $F(a) = 0$ by definition.
-
-• Sliding $x$ to the left of $a$ flips the orientation, and the area enters with the opposite sign.`,
+That is why $F$ can fall: moving $b$ over a stretch where $f < 0$ adds negative area. And when $b < a$ the integral changes sign altogether.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj5: {
-      title: `Reading the At-The-Point Card`,
-      content: `The boxed card below the graph displays the three quantities at the moving point $x$:
+      title: `Reading the Numbers`,
+      content: `Two amber labels along the bottom of the graph give the numbers at $x = b$:
 
-• **Area** — the signed area of the shaded region from $a$ to $x$. Computed directly as $\\int_a^x f(t)\\, dt$.
+• $\\int_a^b f$ — the signed shaded area, which is also the height $F(b)$ of the navy dot.
+• $f(b)$ — the height of the integrand at $b$, which is also the slope of the amber tangent to $F$.
 
-• **F(x)** — the height of the accumulator curve at $x$. Computed from the closed-form antiderivative.
-
-• **f(x) = F&apos;(x)** — the value of the integrand at $x$, equal to the slope of $F$ at $x$.
-
-The first two numbers are always equal by construction — that&apos;s how $F$ is defined.
-
-The third number is the punchline of Part 1 of the FTC: the slope of the accumulator at $x$ is exactly the integrand evaluated at $x$. Differentiation undoes integration.
-
-Read the row as you slide: left tells you the area piling up, middle tells you the same area as a height, right tells you how fast that pile is growing.`,
+The two tabs read them two ways. **Part 1: F′ = f** explains why the slope of $F$ is $f(b)$ and says whether $F$ is rising, falling or level. **Part 2: area = G(b) − G(a)** works out the area by subtraction with the actual numbers.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj6: {
-      title: `Display Toggles`,
-      content: `The **Display** section in the left panel hides individual layers when one is in the way:
+      title: `The Switches and Zoom`,
+      content: `Two switches under the sliders change what is drawn: **Accumulator F** hides or shows the dashed curve of $F$, and **Area and tangent** hides or shows the shading, the dots and the tangent.
 
-• **f(t)** — toggles the integrand curve. Off, you see just the accumulator and the shaded area outline.
-
-• **F(x)** — toggles the dashed accumulator curve. Off, the picture reduces to a classical **area under f** view without the FTC overlay.
-
-• **area** — toggles the shaded fill. Off, the two function curves remain but the area visualization is gone.
-
-The legend below the graph updates to show only the visible layers.
-
-The **Accent color** picker at the bottom recolors the highlight throughout — slider track, verdict border, key labels — useful for screenshots or personal preference.`,
+The buttons at the top right zoom in and out, return to the starting view, save the graph as a picture and open the tool full screen.`,
       before: ``,
       after: ``,
       link: '',
@@ -721,6 +673,8 @@ For deeper coverage of integration techniques and antiderivative tables, see the
     obj10: {
       title: `Related Concepts`,
       content: `**[Definite integrals](!/calculus/integrals/definite)** — the area under a curve between two specific bounds. The output of the FTC&apos;s Part 2 evaluation.
+
+[Definite Integral Calculator](!/calculus/calculators/definite-integral-calculator) — gives $\\int_a^b f(x)\\, dx$ for any function and limits, with the signed area shaded.
 
 **[Indefinite integrals](!/calculus/integrals/indefinite)** — the family of antiderivatives, written $\\int f(x)\\, dx = G(x) + C$. The constant $C$ disappears in any definite integral.
 
@@ -806,16 +760,13 @@ The negative readings also make the sign convention concrete. Between $\\pi/2$ a
       link: '',
     },
     obj17: {
-      title: `Plot Size and the Info Panel`,
-      content: `The row of buttons above the plot sets its size: **S** is $500 \\times 400$, **M** is $700 \\times 550$, **L** is $900 \\times 850$ and **XL** is $1100 \\times 850$ pixels. The page opens at $880 \\times 460$, and the current size is printed next to the buttons. A new size redraws the same curves, shading and marker dots; the numbers in the card do not change.
+      title: `The Concepts Tab`,
+      content: `Above the explanation, the **Concepts** tab holds a page that does not change with the controls:
 
-The info panel on the right has two tabs.
-
-• **Explanation** follows the controls. It names the function, gives the integrand $f(t)$ and the accumulator $F(x)$ as formulas, then under **Right now** lists the current $a$ and $x$, the shaded area, $F(x)$ and $f(x)$, and closes with the two halves of the theorem. A short note at the end links to the matching family section on this page. The tab rewrites itself whenever you pick a function or move a slider.
-
-• **Concepts** does not change with the controls. It explains the accumulator $F$, what $F'(x)$ is, why Part 2 lets you evaluate an integral with any antiderivative, and what the picture shows.
-
-For the three numbers in the card, see [the at-the-point card](!#the-at-the-point-card).`,
+• the accumulator $F(x) = \\int_a^x f(t)\\,dt$;
+• Part 1, $F'(x) = f(x)$, and the sliver-of-area argument behind it;
+• Part 2, the area as $G(b) - G(a)$ for any antiderivative $G$;
+• what the picture shows at each point.`,
       before: ``,
       after: ``,
       link: '',
@@ -930,13 +881,12 @@ It follows directly from $f' = f$. The only functions whose accumulated area mat
         "priceCurrency": "USD"
       },
       "featureList": [
-        "Plot an integrand alongside its accumulator F equal to the integral from a to x of f",
-        "Shaded region under the integrand updates in real time as the upper bound x moves",
-        "Separate sliders for the lower bound a and the moving upper bound x",
-        "Six function families with closed-form antiderivatives covering polynomial and transcendental cases",
-        "Numeric card showing the signed area, the value of F at x, and the slope F prime at x",
-        "Toggle the integrand, the accumulator, and the shaded area independently",
-        "Live demonstration that F prime of x equals f of x at every point"
+        "Plot an integrand alongside its accumulator F, the integral from a to x of f",
+        "Signed area under the integrand, shaded, updating as the upper bound moves",
+        "Separate sliders for the lower bound a and the moving upper bound b",
+        "Six functions with exact antiderivatives covering polynomial and transcendental cases",
+        "Labels for the signed area and for f at b, the slope of the tangent to F",
+        "Tabs for Part 1 (F prime equals f) and Part 2 (area equals G(b) minus G(a)) with the actual numbers"
       ],
       "author": {
         "@type": "Organization",
@@ -992,138 +942,72 @@ It follows directly from $f' = f$. The only functions whose accumulated area mat
 
 
   const instructions = [
-    'The **Function** picker on the left lists six functions in two groups, **Polynomial** and **Transcendental**; tapping one switches $f$ and its accumulator $F$ and resets $a$ to $0$ and $x$ to $2$. [Learn more about the function families](!#the-function-families)',
-    'The **Display** checkboxes **f(t)**, **F(x)** and **area** show or hide the solid integrand, the dashed accumulator and the shading; the legend under the plot lists only what is visible. [Learn more about the display toggles](!#display-toggles)',
-    'The **Parameters** sliders set **lower bound a** and **upper bound x**, the moving point, both from $-5$ to $5$; **Reset** puts them back at $a = 0$, $x = 2$. [Learn more about the a and x sliders](!#the-a-and-x-sliders)',
-    '**Accent color** under **Appearance** recolours the sliders, the card and the **Applied** chips; the **Reset** next to it returns to blue. [Learn more about the accent color](!#display-toggles)',
-    'The **S**, **M**, **L** and **XL** buttons above the plot set its size. [Learn more about plot size](!#plot-size-and-info-panel)',
-    'The shaded region runs under $f$ from $a$ to $x$; it counts negative where $f$ is below the t-axis and flips sign when $x$ is left of $a$. [Learn more about the shaded area](!#the-shaded-area)',
-    'The **At the moving point x** card shows **Area**, **F(x)** and **f(x) = F\'(x)**; the first two always match, and the third is the slope of $F$ at $x$. [Learn more about the at-the-point card](!#the-at-the-point-card)',
-    'The info panel has two tabs: **Explanation** gives the chosen function, its accumulator and the current values; **Concepts** walks through both parts of the theorem. [Learn more about the info panel](!#plot-size-and-info-panel)',
+    'Pick an integrand in the **Integrand** menu at the top; each comes with an exact antiderivative. [Learn more about the six functions](!#the-function-families)',
+    'Drag the **upper bound** $b$: the shaded area changes, and the dashed accumulator $F$ follows. **Lower bound** $a$ shifts $F$ up or down. [Learn more about the sliders](!#the-a-and-b-sliders)',
+    'The area is signed: below the axis it counts as negative. [Learn more about the shaded area](!#the-shaded-area)',
+    'The labels give the area $\\int_a^b f = F(b)$ and $f(b)$, the slope of the amber tangent to $F$. The tabs **Part 1** and **Part 2** read them as $F\' = f$ and as $G(b) - G(a)$. [Learn more about the numbers](!#reading-the-numbers)',
+    'The switches hide $F$ or the area and tangent; the **Concepts** tab explains the theorem in general. [Learn more about the Concepts tab](!#the-concepts-tab)',
   ]
 
-  /* Animated demos (ToolDemoPlayer v3) against the real FunctionFTC tool
-     (opens on Quadratic, a = 0, x = 2). Range inputs in DOM order:
-     0 = lower bound a, 1 = upper bound x. Checkboxes: 0 = f(t), 1 = F(x), 2 = area.
-     A new function resets a and x. Every value in a callout was read off the tool. */
+  /* Animated demos (ToolDemoPlayer v3) against the Concept tool (ConceptShell with
+     the FTC data). It opens on f(t) = t, a = 0, b = 2, tab Part 1. Range inputs:
+     tab Part 1 = 0 b, 1 a; tab Part 2 = 0 a, 1 b. The Integrand menu is a <select>. */
   const demos = {
     'the-function-families': {
       title: 'The function families',
       script: [
-        { say: `TAP Identity
-f(t) = t. Shaded triangle, area 2.
-F(2) = 2. f(2) = 2.` },
-        { click: { button: 'Identity', exact: true } },
-        { wait: 2600 },
-        { say: `TAP Cubic
-Area 4 = F(2). f(2) = 8.
-F(x) = x⁴/4: degree up by one.` },
-        { click: { button: 'Cubic', exact: true } },
-        { wait: 2600 },
-        { say: `TAP Sine
-Area 1.416 = F(2).
-f(2) = 0.909: F still climbing.` },
-        { click: { button: 'Sine', exact: true } },
-        { wait: 2600 },
-        { say: `TAP Cosine
-Area 0.909. f(2) = −0.416:
-integrand already negative.` },
-        { click: { button: 'Cosine', exact: true } },
-        { wait: 2600 },
-        { say: `TAP Exponential
-Area 6.389. f(2) = 7.389.
-Gap exactly 1: F(x) = eˣ − 1.` },
-        { click: { button: 'Exponential', exact: true } },
+        { say: `PICK Sine
+From 0 to 2: area 1 − cos 2 ≈ 1.416.` },
+        { set: 'select', value: 'sine' },
         { wait: 2800 },
+        { say: `PICK Exponential
+F(x) = eˣ − 1: the same shape as f,
+shifted down by e⁰ = 1.` },
+        { set: 'select', value: 'exponential' },
+        { wait: 3000 },
       ],
     },
-    'the-a-and-x-sliders': {
-      title: 'The a and x sliders',
+    'the-a-and-b-sliders': {
+      title: 'The a and b sliders',
       script: [
-        { say: `DRAG x → 1
-Shading shrinks with x.
-Area = F(1) = 0.333. f(1) = 1.` },
-        { slide: { range: 1 }, to: 1, ms: 1400 },
-        { wait: 2600 },
-        { say: `DRAG x → 0
-x = a. Region collapses.
-Area 0. F(a) = 0.` },
-        { slide: { range: 1 }, to: 0, ms: 1400 },
-        { wait: 2400 },
-        { say: `DRAG x → −2
-x left of a: sign flips.
-Area −2.667. f(−2) = 4.` },
-        { slide: { range: 1 }, to: -2, ms: 1600 },
-        { wait: 2600 },
+        { say: `PICK Sine, DRAG b → 3.15
+One arch: area 2, the top of F.
+f(b) ≈ 0, so F is level here.` },
+        { set: 'select', value: 'sine' },
+        { slide: { range: 0 }, to: 3.15, ms: 1600 },
+        { wait: 3000 },
+        { say: `DRAG b → 4
+Past π, sin t < 0: the new strips hang down,
+and F falls to 1.654.` },
+        { slide: { range: 0 }, to: 4, ms: 1400 },
+        { wait: 3000 },
+      ],
+    },
+    'reading-the-numbers': {
+      title: 'Part 2: the area by subtraction',
+      script: [
+        { say: `PICK Quadratic, TAP Part 2
+From 0 to 2: G(2) − G(0) = 8/3 − 0 ≈ 2.667.` },
+        { set: 'select', value: 'quadratic' },
+        { click: { button: 'Part 2' } },
+        { wait: 3000 },
         { say: `DRAG a → 1
-Dashed F shifts; solid f stays.
-Area −3. f(x) still 4.` },
+Now 8/3 − 1/3 = 7/3 ≈ 2.333.` },
         { slide: { range: 0 }, to: 1, ms: 1400 },
-        { wait: 2600 },
-        { say: `TAP Reset
-Back to a = 0, x = 2.
-Area 2.667.` },
-        { click: { button: 'Reset', exact: true, nth: 0 } },
-        { wait: 2400 },
+        { wait: 3000 },
       ],
     },
-    'the-at-the-point-card': {
-      title: 'Reading the card: area, F(x), slope',
+    'the-switches-and-zoom': {
+      title: 'The switches and the Concepts tab',
       script: [
-        { say: `TAP Sine
-Area = F(x) = 1.416.
-f(x) = 0.909 > 0: F rising.` },
-        { click: { button: 'Sine', exact: true } },
-        { wait: 2600 },
-        { say: `DRAG x → 3.15
-f(x) = −0.008, near zero.
-F flat at its top: area 2.` },
-        { slide: { range: 1 }, to: 3.15, ms: 1600 },
-        { wait: 2600 },
-        { say: `DRAG x → 5
-Shading below the axis subtracts.
-Area 0.716. f(x) = −0.959: F falling.` },
-        { slide: { range: 1 }, to: 5, ms: 1600 },
-        { wait: 2800 },
-        { say: `TAP Cosine
-x back to 2. Area 0.909 still positive,
-slope f(2) = −0.416 already negative.` },
-        { click: { button: 'Cosine', exact: true } },
-        { wait: 2800 },
-        { say: `DRAG x → 1.55
-f(x) = 0.021, near zero.
-F at its peak: area 1.` },
-        { slide: { range: 1 }, to: 1.55, ms: 1400 },
-        { wait: 2600 },
-      ],
-    },
-    'display-toggles': {
-      title: 'Display, plot size and info panel',
-      script: [
-        { say: `UNCHECK F(x)
-Dashed accumulator gone.
-Legend drops it. Plain area under f.` },
-        { click: { css: 'input[type="checkbox"]', nth: 1 } },
-        { wait: 2600 },
-        { say: `UNCHECK area
-Shading gone. Only f(t) left.
-Card numbers unchanged.` },
-        { click: { css: 'input[type="checkbox"]', nth: 2 } },
+        { say: `UNTICK Accumulator F
+Only the integrand and its area are left.` },
+        { set: { css: 'input[type="checkbox"]', nth: 0 }, value: false },
         { wait: 2400 },
-        { say: `TAP L
-Plot 900 × 850.` },
-        { click: { button: 'L', exact: true } },
-        { wait: 2200 },
         { say: `TAP Concepts
-Fixed text: the accumulator,
-what F'(x) is, Part 1 and Part 2.` },
-        { click: { button: 'Concepts', exact: true } },
-        { wait: 2600 },
-        { say: `TAP Explanation
-Right now: a, x, area,
-F(x) and f(x) for this setup.` },
-        { click: { button: 'Explanation', exact: true } },
-        { wait: 2600 },
+The accumulator, Part 1 and Part 2.` },
+        { click: { button: 'Concepts' } },
+        { wait: 3000 },
       ],
     },
   }
@@ -1163,10 +1047,9 @@ export default function FTCVisualizer({ instructions, demos,relatedTools, seoDat
       script={demos[id].script}
       title={demos[id].title}
       label={`Demo: ${demos[id].title}`}
-      scale={0.6}
       renderText={processContent}
     >
-      <FunctionFTC explanations={explanations}/>
+      <ConceptShell concept={ftcConcept} height={560} />
     </ToolDemoPlayer>
   )
   const withDemo = (row) => ({ ...row, content: [demo(row.id), ...row.content] })
@@ -1200,11 +1083,11 @@ export default function FTCVisualizer({ instructions, demos,relatedTools, seoDat
     stateRow('obj14', 'an-accumulator-that-turns-around', 'sine'),
     stateRow('obj15', 'where-the-curves-swap-roles', 'cosine'),
     stateRow('obj16', 'accumulator-and-integrand-coincide', 'exponential'),
-    withDemo(plain('obj3', 'the-a-and-x-sliders')),
+    withDemo(plain('obj3', 'the-a-and-b-sliders')),
     plain('obj4', 'the-shaded-area'),
-    withDemo(plain('obj5', 'the-at-the-point-card')),
-    withDemo(plain('obj6', 'display-toggles')),
-    plain('obj17', 'plot-size-and-info-panel'),
+    withDemo(plain('obj5', 'reading-the-numbers')),
+    withDemo(plain('obj6', 'the-switches-and-zoom')),
+    plain('obj17', 'the-concepts-tab'),
     plain('obj7', 'what-is-the-ftc'),
     plain('obj8', 'part-1-the-accumulator'),
     plain('obj9', 'part-2-evaluation'),
@@ -1267,12 +1150,13 @@ export default function FTCVisualizer({ instructions, demos,relatedTools, seoDat
       <br/>
       <h1 className='title' style={{marginTop:'-50px',marginBottom:'0px'}}>Fundamental Theorem of Calculus</h1>
    <div style={{width:'80%', margin:'auto'}}>
-     <ExplanationDetails title='How to use' instructions={instructions} accent='#4F46E5' />
+     <ExplanationDetails title='How to use' instructions={instructions} accent='#2563EB' />
    </div>
    <br/>
       <br/>
-      <FunctionFTC explanations={explanations}/>
-      <br/>
+      <div style={{ width: '94%', maxWidth: 1280, margin: '0 auto 300px' }}>
+        <ConceptShell concept={ftcConcept} height={660} />
+      </div>
       <SectionTableOfContents sections={genericSections}
         showSecondaryNav={true}
         secondaryNavMode="siblings"

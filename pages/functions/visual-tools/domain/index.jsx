@@ -9,7 +9,9 @@ import '@/pages/pages.css'
 import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
 // Canonical per-family explanations live in getStaticProps below (SSR/SEO-visible);
 // the component renders them as the info panel's "Family" tab.
-import FunctionDomain from '../../../../app/components/functions/domain/FunctionDomain'
+// the main tool of the page is Graph Studio's Concept tool; the demos below still drive the earlier tool
+import ConceptShell from '@/app/components/graph-studio/shells/ConceptShell.jsx'
+import domainConcept from '@/app/components/graph-studio/shells/concepts/domain.js'
 import domainDiagrams from '../../../../app/components/functions/domain/functionDomainDiagrams'
 import demoUnitFrame from '../../../../app/components/demo-unit/demoUnitFrame'
 import RelatedTools from '@/app/components/related-tools/RelatedTools'
@@ -43,13 +45,11 @@ export async function getStaticProps(){
 
     obj1: {
       title: `Getting Started with the Visualizer`,
-      content: `Open the page and three panels appear. On the left is the **function picker** with eleven base [functions](!/functions/basics#1) grouped by [domain](!/functions/domain#1) shape — those that accept every real number, and those with built-in domain restrictions. In the center is the **plot panel** with the function $g(x)$ in blue and a colored band drawn directly **on the x-axis** showing the domain. On the right is the **info panel** with three tabs — Explanation, Family and Concepts.
+      content: `The tool has three parts. Across the top runs a bar with the **Function** menu and the buttons for zooming, the starting view, saving a picture and full screen. On the left is the graph. On the right is the explanation, with the controls under it.
 
-Below the plot sits the **domain card** — a colored block displaying the domain in interval notation, the same domain drawn on a horizontal 1D number line, and a draggable **test point slider** that lets you check whether a specific x-value is in the domain and, if so, see the value $g(x)$ that the function produces there.
+The graph shows the base [function](!/functions/basics#1) $f(x)$ as a dashed gray curve and the transformed function $g(x) = a \\cdot f(b(x - h)) + k$ in blue. The [domain](!/functions/domain#1) of $g$ is drawn as a blue stretch **on the x-axis** itself, so you can see at once which inputs the curve has values at and which it leaves blank. A dashed vertical line marks the **test point**, with a dot on the axis that says whether that input is in the domain.
 
-The page launches with the logarithmic family. Its domain is $x > 0$ — the function is undefined for zero and negative inputs. The x-axis band starts just to the right of $0$ with an open endpoint and extends rightward; the test point at $x = 1$ shows $g(1) = 0$.
-
-The **S**, **M**, **L** and **XL** buttons above the plot set its height; the curves and readouts stay the same.`,
+The tool opens with the logarithm. Its domain is $x > 0$ — it is undefined for zero and negative inputs — so the blue stretch starts just to the right of $0$, with a hollow circle there, and runs off to the right. The test point at $x = 1$ is in the domain, and the amber label at the bottom of the graph gives $g(1) = 0$.`,
       before: ``,
       after: ``,
       link: '',
@@ -57,14 +57,14 @@ The **S**, **M**, **L** and **XL** buttons above the plot set its height; the cu
 
     obj2: {
       title: `Picking a Function`,
-      content: `The picker groups eleven base functions by the **shape of their domain**:
+      content: `The **Function** menu groups eleven base functions by the **shape of their domain**:
 
-• [Unrestricted](!#functions-defined-on-all-of-the-reals) ($\\mathbb{R}$) — [Identity](!#the-identity-function), [Linear (2x)](!#the-scaled-linear-function), [Quadratic](!#the-quadratic-function), [Cubic](!#the-cubic-function), [Exponential](!#the-exponential-function), [Sine](!#the-sine-function), [Cosine](!#the-cosine-function), [Absolute](!#the-absolute-value-function). All accept every real number as input.
 • [Restricted](!#the-restricted-families) — [Logarithmic](!#the-logarithm-and-its-open-boundary) (domain $x > 0$), [Square root](!#the-square-root-and-its-closed-boundary) (domain $x \\geq 0$), [Reciprocal](!#the-reciprocal-and-its-excluded-point) (domain $x \\neq 0$). Each has a built-in restriction baked into its definition.
+• [Unrestricted](!#functions-defined-on-all-of-the-reals) ($\\mathbb{R}$) — [Identity](!#the-identity-function), [Linear (2x)](!#the-scaled-linear-function), [Quadratic](!#the-quadratic-function), [Cubic](!#the-cubic-function), [Exponential](!#the-exponential-function), [Sine](!#the-sine-function), [Cosine](!#the-cosine-function), [Absolute](!#the-absolute-value-function). All accept every real number as input.
 
-The grouping is the pedagogical point. Most functions you encounter in pre-calculus accept any input; the three families that don't are the canonical cases worth studying — and the ones where [transformations](!/functions/transformations#2) actually move the domain boundary around. Picking an unrestricted family is useful for contrast: the colored band on the x-axis just extends from $-\\infty$ to $+\\infty$, and changing parameters doesn't move it.
+The grouping is the point. Most functions met before calculus accept any input; the three that don't are the cases worth studying — and the ones where [transformations](!/functions/transformations#2) actually move the domain boundary. Picking an unrestricted function is useful for contrast: the blue stretch covers the whole x-axis, and no slider moves it.
 
-Click any entry to switch. Transformation parameters reset to defaults on every switch.`,
+A new function keeps the slider values, so the same shift can be compared across functions.`,
       before: ``,
       after: ``,
       link: '',
@@ -72,32 +72,30 @@ Click any entry to switch. Transformation parameters reset to defaults on every 
 
     obj3: {
       title: `Why Only $b$ and $h$ Change the Domain`,
-      content: `Below the family list, four sliders apply the standard affine transformations:
+      content: `The four parameters of $g(x) = a \\cdot f(b(x - h)) + k$ are split between two tabs above the sliders:
 
-• $a$ — **vertical scale**. Multiplies the output by $a$.
-• $k$ — **vertical shift**. Adds $k$ to the output.
-• $b$ — **horizontal scale**. Multiplies the input by $b$.
-• $h$ — **horizontal shift**. Subtracts $h$ from the input.
+• **Input: b, h** — $b$, the **horizontal scale**, multiplies the input, and $h$, the **horizontal shift**, subtracts from it.
+• **Output: a, k** — $a$, the **vertical scale**, multiplies the output, and $k$, the **vertical shift**, adds to it.
 
-A small "**affects domain**" badge appears on the labels for $b$ and $h$ but not on $a$ or $k$. The reason is structural and the mirror image of the [range](!/functions/range#1) case. The transformed function is $g(x) = a \\cdot f(b(x - h)) + k$. The input that reaches the inner $f$ is $b(x - h)$ — only $b$ and $h$ appear there. After $f$ produces a value, $a$ and $k$ scale and shift it, but by then the legality of the input has already been decided.
+Both tabs also hold the test point slider. The split is the lesson, and the mirror image of the [range](!/functions/range#1) case. The input that reaches the inner $f$ is $b(x - h)$ — only $b$ and $h$ appear there. After $f$ produces a value, $a$ and $k$ scale and shift it, but by then the legality of the input has already been decided.
 
-Drag $a$ or $k$ as wildly as you want — the x-axis band does not move. Drag $b$ or $h$ and the band immediately rescales and shifts. The visualizer makes this asymmetry visible in real time.`,
+Drag $a$ or $k$ as far as you like — the curve changes, the blue stretch on the x-axis does not. Drag $b$ or $h$ and the stretch moves and turns at once.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj4: {
-      title: `Reading the X-Axis Highlight and Domain Bar`,
-      content: `The domain is shown in two coordinated places:
+      title: `Reading the Domain on the X-Axis`,
+      content: `The domain is drawn **on the x-axis of the graph**, in the same coordinates as the curve, as a blue stretch covering every legal input. The ends tell you what kind of boundary it is:
 
-• **On the x-axis of the main plot** — a colored band traces the interval of legal inputs directly on the axis, in the same coordinate system as the function. You can see which inputs the blue curve has values at and which it leaves blank. Open and closed endpoints render as hollow and filled circles; infinite extents render as arrows.
+• A **filled circle** — the boundary value is included, as for the square root at $x = 0$.
+• A **hollow circle** — the boundary value is left out, as for the logarithm at $x = 0$.
+• No circle and the stretch running off the edge — the domain goes on without end in that direction.
 
-• **On a horizontal number line below the plot** — the same domain interval is drawn flat, in the more familiar number-line orientation with tick marks and integer labels every two units. The number line view sits in its own colored card and is easier to read at a glance.
+For the reciprocal the stretch runs on both sides of $x = h$ with a hollow circle at $h$ itself: one value is missing from the domain, the hole where the function has no value.
 
-The two views always agree. The on-axis version makes the geometric relationship between input restrictions and the curve unmistakable; the number-line version is the canonical representation you would draw by hand.
-
-For excluded domains like the reciprocal, both views mark the excluded value with a red ×, showing the hole in the domain visually.`,
+The text on the right writes the same domain as an inequality, such as $x > 0$, $x \\geq 2$ or $x \\neq 1$, the form you would write by hand.`,
       before: ``,
       after: ``,
       link: '',
@@ -105,44 +103,38 @@ For excluded domains like the reciprocal, both views mark the excluded value wit
 
     obj5: {
       title: `Probing with the Test Point Slider`,
-      content: `Inside the domain card sits a **test point slider** labeled "x = ...". Drag it from $-10$ to $+10$ along the number line. As you move:
+      content: `The **test point** slider, $p$, sits in both tabs. Drag it from $-10$ to $10$. As you move it:
 
-• The slider's thumb on the number line jumps to that position, with a vertical marker and a filled circle.
-• A dashed vertical reference line appears in the main plot at the corresponding $x$ value — drawn in the highlight color when the input is in the domain, and red when it is not.
-• Below the slider, an "**in domain**" or "**outside domain**" badge updates with the result.
-• Next to the badge, the actual function value appears: $g(x) = \\ldots$ for legal inputs, or "$g(x)$ is undefined" for inputs outside the domain.
+• A dashed vertical line follows it on the graph.
+• A dot on the x-axis at $x = p$ is navy and labelled **in the domain** when $g$ has a value there, and red and labelled **outside** when it has not.
+• For an input in the domain, a second dot sits on the curve at $(p, g(p))$, and the amber label at the bottom of the graph gives $g(p)$.
+• The text on the right repeats the verdict: $x = p$ is in the domain, with the value of $g$, or outside it, where $g$ has no value.
 
-The function value display is the key difference from the range visualizer. Where the range tool only answers achievability, the domain tool tells you **what comes out** whenever the input is legal — so you can use it as both a domain checker and a quick function evaluator.`,
+The function value is the key difference from the range tool. Where that tool answers only whether an output is reached, this one tells you **what comes out** whenever the input is legal — so it is both a domain checker and a quick way to evaluate the function.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj6: {
-      title: `The Domain Card and Applied Chips`,
-      content: `At the top of the domain card, the **domain in interval notation** is displayed as a monospace string — e.g., $x > 0$, $x \\geq 0$, $x \\neq 0$, or "all real x" for unrestricted families. This is the same string you would write on a homework assignment.
+      title: `The Explanation and the Labels`,
+      content: `The text on the right follows the function and the sliders. It gives the **base function** and its **base domain**, then the **current domain** of $g$ as an inequality — for example $x > 0$, $x \\geq 2$, $x \\neq 1$ or all real numbers — and the verdict for the test point. A short note under **How parameters affect the domain** explains why only $b$ and $h$ matter.
 
-Below the plot, an **Applied** strip shows the four transformation parameter chips with their current values. The four chips are deliberately dimmed compared to other visualizers in the series; a separator and a "**b, h affect domain**" callout reinforce which parameters actually matter for this tool's question. Even though $a$ and $k$ appear in the strip, they are visually de-emphasized — a visual reminder that they could be at any value and the domain would still be the same.
+The special cases are spelled out too. A negative $b$ flips the direction of the inequality, and $b = 0$ sends the same input $0$ to $f$ for every $x$, so the domain becomes empty for the logarithm and the reciprocal and all real numbers for the square root.
 
-The card's border color, header text, and accent badges all derive from the chosen highlight color, so the entire domain UI reads as one coordinated block.`,
+Along the bottom of the graph, small labels show $b$, $h$, $a$, $k$ and $p$; a label turns blue once its value has moved from the start. The amber label gives $g(p)$.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj7: {
-      title: `Customizing the Highlight Color`,
-      content: `Under the family picker and parameter sliders, an **Appearance** section contains a color swatch labeled "Domain color". Click it to open a native color picker and choose any color you want for the domain highlight, the domain card chrome, the number-line band, and the dashed reference line.
+      title: `Switches, Zoom and the Concepts Tab`,
+      content: `Two switches under the sliders change what is drawn: **Original function f** hides or shows the dashed base curve, and **Domain and test point** hides or shows the blue stretch, the dashed line and the dots.
 
-The color cascades through several visual elements simultaneously:
+The buttons at the top right zoom in and out, return to the starting view, save the graph as a picture and open the tool full screen. ▶ beside a slider runs it by itself, **Speed** sets how fast, and **Reset** puts back the sliders of the current tab.
 
-• X-axis highlight band in the plot
-• Number-line fill below the plot
-• Dashed vertical reference line when the test point is in domain
-• Domain card border, header text, and "in domain" badge
-• "Affects domain" badges on the relevant parameter sliders
-
-Outside-domain elements (the red badge, the red reference line, the red × at excluded points) remain red regardless of the chosen highlight color — the contrast between "valid" and "invalid" is preserved.`,
+Above the explanation, the **Concepts** tab holds a page that does not change with the controls: what a domain is, how it is written, and why the input parameters move it while the output parameters do not.`,
       before: ``,
       after: ``,
       link: '',
@@ -343,7 +335,7 @@ Shift $h$ and the puncture follows to $x = h$. Every rational function's domain 
   const faqQuestions = {
     obj1: {
       question: "What does the Domain of a Function Visualizer do?",
-      answer: "It draws the set of legal inputs of a function — its domain — directly on the x-axis of the plot and as a horizontal number line below it. Pick a base function from eleven families grouped by domain shape, transform it with vertical scale, vertical shift, horizontal scale, and horizontal shift sliders, and the domain updates in real time. A test point slider lets you check whether a specific x-value is in the domain and see the function value there."
+      answer: "It draws the set of legal inputs of a function — its domain — directly on the x-axis of the graph. Pick a base function from eleven, grouped by domain shape, transform it with horizontal scale, horizontal shift, vertical scale and vertical shift sliders, and the domain updates as you drag. A test point slider checks whether a single input is in the domain and gives the function value there."
     },
     obj2: {
       question: "Why do only b and h change the domain?",
@@ -351,7 +343,7 @@ Shift $h$ and the puncture follows to $x = h$. Every rational function's domain 
     },
     obj3: {
       question: "What does the test point slider do?",
-      answer: "Drag it to pick any x-value between -10 and +10. The visualizer answers whether that value is in the domain of g and, if so, computes the function value g(x). A green in-domain badge appears with the value when legal, a red outside-domain badge appears with 'g(x) is undefined' when not. A dashed vertical reference line is drawn in the main plot at the chosen x, in highlight color or red depending on the answer."
+      answer: "Drag it to pick any x-value between -10 and 10. A dashed line follows it on the graph, and a dot on the x-axis says in the domain, in navy, or outside, in red. For an input in the domain a second dot sits on the curve and a label gives the value g(x); the explanation beside the graph repeats the verdict."
     },
     obj4: {
       question: "What is the difference between an open and closed endpoint?",
@@ -379,14 +371,13 @@ Shift $h$ and the puncture follows to $x = h$. Every rational function's domain 
         "priceCurrency": "USD"
       },
       "featureList": [
-        "Eleven base functions grouped by domain shape: unrestricted families and the three classic restricted families",
-        "Four transformation sliders with badges marking which ones affect the domain",
-        "Domain drawn directly on the x-axis of the main plot in the same coordinate system",
-        "Horizontal number line below the plot for an alternative view of the domain interval",
-        "Test point slider that checks domain membership and computes the function value for legal inputs",
-        "Open and closed endpoints rendered as hollow and filled circles",
-        "Excluded values marked with a red cross for domains with a single hole",
-        "Customizable highlight color cascading through all domain-related UI elements"
+        "Eleven base functions grouped by domain shape: the three classic restricted functions and eight unrestricted ones",
+        "Four transformation sliders split into an Input tab (b, h) that can move the domain and an Output tab (a, k) that cannot",
+        "Domain drawn directly on the x-axis of the graph in the same coordinate system",
+        "Test point slider that checks domain membership and gives the function value for legal inputs",
+        "Open and closed endpoints drawn as hollow and filled circles",
+        "An explanation that writes the current domain as an inequality, including the cases b < 0 and b = 0",
+        "A play button on every slider"
       ],
       "author": {
         "@type": "Organization",
@@ -511,134 +502,101 @@ Shift $h$ and the puncture follows to $x = h$. Every rational function's domain 
   };
 
   const instructions = [
-    'The picker on the left lists eleven functions: eight defined on all real numbers, then **Logarithmic**, **Square root** and **Reciprocal** with built-in restrictions. Tapping one switches the function and resets the parameters. [Learn more about picking a function](!#picking-a-function)',
-    'The four **Parameters** sliders set $a$, $k$, $b$ and $h$ in $g(x) = a \\cdot f(b(x - h)) + k$; only $b$ and $h$ carry the **affects domain** badge, and **Reset** restores the defaults. [Learn more about why only b and h change the domain](!#why-only-b-and-h-change-the-domain)',
-    'The **Appearance** swatch labelled **Domain color** recolours the band, the domain card and the in-domain marks; its **Reset** restores the default colour. [Learn more about the highlight color](!#customizing-the-highlight-color)',
-    'The **S**, **M**, **L** and **XL** buttons set the height of the plot. [Learn more about the plot panel](!#getting-started-with-the-visualizer)',
-    'The domain is drawn twice: as a band on the x-axis of the plot and as a bar on the number line below it, with open and closed endpoints and a red × at an excluded point. [Learn more about the x-axis highlight and domain bar](!#reading-the-x-axis-highlight-and-domain-bar)',
-    'The **Domain** card prints the current domain, such as $x > 0$ or all real x, and the **Applied** strip lists $a$, $k$, $b$, $h$ with the note **b, h affect domain**. [Learn more about the domain card and applied chips](!#the-domain-card-and-applied-chips)',
-    'The **Test point** slider moves $x$ from $-10$ to $10$; the card reports **in domain** with the value $g(x)$, or **outside domain** with $g(x)$ undefined, and its **Reset** returns $x$ to $1$. [Learn more about the test point slider](!#probing-with-the-test-point-slider)',
-    'The info panel has three tabs: **Explanation** gives the base and current domain, **Family** describes the chosen function, and **Concepts** explains what a domain is. [Learn more about the info panel](!#getting-started-with-the-visualizer)',
+    'Pick a function in the **Function** menu at the top: **Logarithmic**, **Square root** and **Reciprocal** have built-in restrictions, the other eight accept every real number. The slider values stay as they are. [Learn more about picking a function](!#picking-a-function)',
+    'The domain of $g(x) = a \\cdot f(b(x - h)) + k$ is the blue stretch on the x-axis, with filled or hollow circles at its ends. [Learn more about reading the domain](!#reading-the-domain-on-the-x-axis)',
+    'The tab **Input: b, h** holds the sliders that can move the domain; **Output: a, k** holds the ones that cannot. [Learn more about why only b and h change the domain](!#why-only-b-and-h-change-the-domain)',
+    'The **test point** slider moves $x$ from $-10$ to $10$; the dot on the axis says **in the domain** or **outside**, and the amber label gives $g(p)$. [Learn more about the test point](!#probing-with-the-test-point-slider)',
+    'The text on the right gives the base domain, the current domain as an inequality and the verdict for the test point. [Learn more about the explanation](!#the-explanation-and-the-labels)',
+    '▶ runs a slider by itself, **Reset** puts back the sliders of the current tab, and the switches hide the base curve or the domain marks. [Learn more about the switches and the Concepts tab](!#switches-zoom-and-the-concepts-tab)',
   ]
 
-  /* Animated demos (ToolDemoPlayer v3) against the real FunctionDomain tool
-     (opens on Logarithmic, test point x = 1). Range inputs in DOM order:
-     0 = a, 1 = k, 2 = b, 3 = h, 4 = test point. Reset buttons: nth 0 = Parameters,
-     nth 1 = Appearance, nth 2 = Test point. Picking a function resets a, k, b, h and x. */
+  /* Animated demos (ToolDemoPlayer v3) against the Concept tool (ConceptShell with
+     the domain data). It opens on Logarithmic, tab Input: b, h, test point p = 1.
+     Range inputs: tab Input = 0 b, 1 h, 2 p; tab Output = 0 a, 1 k, 2 p.
+     The Function menu is a <select>, set by option value. */
   const demos = {
+    'getting-started-with-the-visualizer': {
+      title: 'Getting started',
+      script: [
+        { say: `g(x) = ln(x)
+Domain x > 0: the blue stretch,
+hollow at 0. Test point x = 1: g(1) = 0.` },
+        { wait: 3000 },
+        { say: `DRAG the test point → −2
+Outside the domain: the dot turns red.
+ln(−2) has no value.` },
+        { slide: { range: 2 }, to: -2, ms: 1600 },
+        { wait: 2800 },
+        { say: `DRAG the test point → 3
+In the domain again:
+g(3) = ln 3 ≈ 1.099.` },
+        { slide: { range: 2 }, to: 3, ms: 1600 },
+        { wait: 2800 },
+      ],
+    },
     'picking-a-function': {
       title: 'Picking a function',
       script: [
-        { say: `TAP Square root
-Domain x ≥ 0.
-Closed endpoint: 0 is allowed.` },
-        { click: { button: 'Square root', exact: true } },
-        { wait: 2600 },
-        { say: `TAP Reciprocal
-Domain x ≠ 0.
-One excluded point, marked ×.` },
-        { click: { button: 'Reciprocal', exact: true } },
-        { wait: 2600 },
-        { say: `TAP Sine
-Domain: all real x.
-Band covers the whole axis.` },
-        { click: { button: 'Sine', exact: true } },
-        { wait: 2600 },
-        { say: `TAP Logarithmic
-Domain x > 0.
-Open endpoint: 0 itself refused.` },
-        { click: { button: 'Logarithmic', exact: true } },
-        { wait: 2600 },
+        { say: `PICK Square root
+Domain x ≥ 0: a filled circle at 0,
+because √0 = 0 is defined.` },
+        { set: 'select', value: 'sqrt' },
+        { wait: 3000 },
+        { say: `PICK Reciprocal
+Domain x ≠ 0: the stretch runs on both sides,
+hollow at 0.` },
+        { set: 'select', value: 'reciprocal' },
+        { wait: 3000 },
+        { say: `PICK Quadratic
+Every real number is allowed:
+the whole x-axis is blue.` },
+        { set: 'select', value: 'quadratic' },
+        { wait: 2800 },
       ],
     },
     'why-only-b-and-h-change-the-domain': {
-      title: 'Only b and h move the domain',
+      title: 'Input moves the domain, output does not',
       script: [
-        { say: `DRAG a → −2
-Curve flips and stretches.
-Domain stays x > 0.` },
-        { slide: { range: 0 }, to: -2, ms: 1400 },
-        { wait: 2600 },
-        { say: `DRAG k → 3
-Curve lifts 3 units.
-Domain still x > 0.` },
-        { slide: { range: 1 }, to: 3, ms: 1400 },
-        { wait: 2600 },
         { say: `DRAG h → 2
-Band shifts right: x > 2.
-Test point x = 1 now outside.` },
-        { slide: { range: 3 }, to: 2, ms: 1400 },
+ln(x − 2): the domain moves to x > 2.
+The test point x = 1 is now outside.` },
+        { slide: { range: 1 }, to: 2, ms: 1500 },
         { wait: 2800 },
-        { say: `DRAG b → −1
-Inequality flips: x < 2.
-x = 1 back inside.` },
-        { slide: { range: 2 }, to: -1, ms: 1400 },
-        { wait: 2800 },
-        { say: `TAP Reset
-a, k, b, h back to defaults.
-g(x) = ln(x), x > 0.` },
-        { click: { button: 'Reset', exact: true, nth: 0 } },
+        { say: `TAP Output: a, k
+DRAG a → 3
+The curve is three times as tall.` },
+        { click: { button: 'Output' } },
+        { wait: 500 },
+        { slide: { range: 0 }, to: 3, ms: 1400 },
         { wait: 2400 },
+        { say: `DRAG k → −2
+The curve drops by 2.
+The domain is still x > 2.` },
+        { slide: { range: 1 }, to: -2, ms: 1400 },
+        { wait: 2800 },
       ],
     },
     'probing-with-the-test-point-slider': {
-      title: 'Probing with the test point',
+      title: 'Probing the reciprocal',
       script: [
-        { say: `DRAG test point → −2
-✗ outside domain.
-g(−2) is undefined.` },
-        { slide: { range: 4 }, to: -2, ms: 1400 },
+        { say: `PICK Reciprocal
+g(x) = 1/x, test point x = 1:
+in the domain, g(1) = 1.` },
+        { set: 'select', value: 'reciprocal' },
         { wait: 2600 },
-        { say: `DRAG test point → 4
-✓ in domain.
-g(4) = 1.39.` },
-        { slide: { range: 4 }, to: 4, ms: 1400 },
+        { say: `DRAG the test point → 0
+Outside: 1/0 is not defined.` },
+        { slide: { range: 2 }, to: 0, ms: 1400 },
         { wait: 2600 },
-        { say: `TAP Reciprocal, DRAG x → 0
-Domain x ≠ 0.
-g(0) is undefined.` },
-        { click: { button: 'Reciprocal', exact: true } },
-        { slide: { range: 4 }, to: 0, ms: 1200 },
-        { wait: 2800 },
-        { say: `DRAG h → 2
-Hole moves to x = 2.
-x = 0 now in domain: g(0) = −0.5.` },
-        { slide: { range: 3 }, to: 2, ms: 1400 },
-        { wait: 2800 },
-        { say: `DRAG test point → 2
-Right on the hole.
-✗ outside domain. g(2) is undefined.` },
-        { slide: { range: 4 }, to: 2, ms: 1400 },
-        { wait: 2800 },
-      ],
-    },
-    'getting-started-with-the-visualizer': {
-      title: 'Plot size and info panel',
-      script: [
-        { say: `TAP L
-Taller plot.
-Same curve, same domain band.` },
-        { click: { button: 'L', exact: true } },
+        { say: `DRAG the test point → 0.5
+g(0.5) = 2.` },
+        { slide: { range: 2 }, to: 0.5, ms: 1200 },
         { wait: 2400 },
-        { say: `TAP S
-Compact plot.` },
-        { click: { button: 'S', exact: true } },
-        { wait: 2200 },
-        { say: `TAP Family
-Logarithm: domain (0, ∞),
-open boundary at 0.` },
-        { click: { button: 'Family', exact: true } },
+        { say: `DRAG h → 1
+The hole moves to x = 1.
+g(0.5) = 1/(0.5 − 1) = −2.` },
+        { slide: { range: 1 }, to: 1, ms: 1400 },
         { wait: 2800 },
-        { say: `TAP Concepts
-What the domain is.
-Which functions carry restrictions.` },
-        { click: { button: 'Concepts', exact: true } },
-        { wait: 2600 },
-        { say: `TAP Explanation
-Base domain, current domain,
-how b and h move it.` },
-        { click: { button: 'Explanation', exact: true } },
-        { wait: 2600 },
       ],
     },
   }
@@ -661,7 +619,7 @@ how b and h move it.` },
         url: "/functions/visual-tools/domain",
         svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="56" x2="74" y2="56" stroke="#B5D4F4" stroke-width="0.9"/><line x1="40" y1="12" x2="40" y2="62" stroke="#B5D4F4" stroke-width="0.9"/><path d="M 30 56 Q 44 34 70 26" fill="none" stroke="#85B7EB" stroke-width="1.9"/><rect x="30" y="53" width="40" height="6" rx="3" fill="#97C459" fill-opacity="0.6" stroke="#3B6D11" stroke-width="1"/><line x1="8" y1="68" x2="74" y2="68" stroke="#B5D4F4" stroke-width="0.9"/><line x1="30" y1="68" x2="70" y2="68" stroke="#97C459" stroke-width="3"/><circle cx="30" cy="68" r="2.6" fill="#97C459" stroke="#27500A" stroke-width="1"/><circle cx="50" cy="68" r="2.6" fill="#FAC775" stroke="#854F0B" stroke-width="1"/></svg>`,
         name: "Domain of a Function Visualizer",
-        hubDescription: "See the set of legal inputs of any function drawn directly on the x-axis as a colored band, with a horizontal number line below the plot and a draggable test point that checks domain membership and computes the function value for legal inputs. Pick from eleven base functions grouped by domain shape and watch the domain respond live to horizontal scale and shift — while vertical transformations leave it unchanged.",
+        hubDescription: "See the set of legal inputs of any function drawn directly on the x-axis as a blue stretch, with a draggable test point that checks domain membership and computes the function value for legal inputs. Pick from eleven base functions grouped by domain shape and watch the domain respond live to horizontal scale and shift — while vertical transformations leave it unchanged.",
         category: "Function Properties",
         subCategory: ""
       },
@@ -678,10 +636,9 @@ export default function DomainOfFunctionPage({ instructions, demos,relatedTools,
       script={demos[id].script}
       title={demos[id].title}
       label={`Demo: ${demos[id].title}`}
-      scale={0.6}
       renderText={processContent}
     >
-      <FunctionDomain explanations={explanations}/>
+      <ConceptShell concept={domainConcept} height={560} />
     </ToolDemoPlayer>
   )
   const withDemo = (row) => ({ ...row, content: [demo(row.id), ...row.content] })
@@ -693,10 +650,10 @@ export default function DomainOfFunctionPage({ instructions, demos,relatedTools,
     { id:'getting-started-with-the-visualizer',         title:sectionsContent.obj1.title,  link:sectionsContent.obj1.link,  content:[demo('getting-started-with-the-visualizer'), sectionsContent.obj1.content] },
     { id:'picking-a-function',                          title:sectionsContent.obj2.title,  link:sectionsContent.obj2.link,  content:[demo('picking-a-function'), sectionsContent.obj2.content] },
     { id:'why-only-b-and-h-change-the-domain',          title:sectionsContent.obj3.title,  link:sectionsContent.obj3.link,  content:[demo('why-only-b-and-h-change-the-domain'), sectionsContent.obj3.content] },
-    { id:'reading-the-x-axis-highlight-and-domain-bar', title:sectionsContent.obj4.title,  link:sectionsContent.obj4.link,  content:[sectionsContent.obj4.content] },
+    { id:'reading-the-domain-on-the-x-axis', title:sectionsContent.obj4.title,  link:sectionsContent.obj4.link,  content:[sectionsContent.obj4.content] },
     { id:'probing-with-the-test-point-slider',          title:sectionsContent.obj5.title,  link:sectionsContent.obj5.link,  content:[demo('probing-with-the-test-point-slider'), sectionsContent.obj5.content] },
-    { id:'the-domain-card-and-applied-chips',           title:sectionsContent.obj6.title,  link:sectionsContent.obj6.link,  content:[sectionsContent.obj6.content] },
-    { id:'customizing-the-highlight-color',             title:sectionsContent.obj7.title,  link:sectionsContent.obj7.link,  content:[sectionsContent.obj7.content] },
+    { id:'the-explanation-and-the-labels',              title:sectionsContent.obj6.title,  link:sectionsContent.obj6.link,  content:[sectionsContent.obj6.content] },
+    { id:'switches-zoom-and-the-concepts-tab',          title:sectionsContent.obj7.title,  link:sectionsContent.obj7.link,  content:[sectionsContent.obj7.content] },
     { id:'what-is-the-domain-of-a-function',            title:sectionsContent.obj8.title,  link:sectionsContent.obj8.link,  content:[sectionsContent.obj8.content] },
     { id:'open-vs-closed-endpoints-and-excluded-values', title:sectionsContent.obj9.title, link:sectionsContent.obj9.link,  content:[sectionsContent.obj9.content] },
     { id:'functions-defined-on-all-of-the-reals',       title:sectionsContent.obj11.title, link:sectionsContent.obj11.link, content:[sectionsContent.obj11.content] },
@@ -769,11 +726,13 @@ export default function DomainOfFunctionPage({ instructions, demos,relatedTools,
       <br/>
       <h1 className='title' style={{marginTop:'0px',marginBottom:'0px'}}>Domain of a Function</h1>
    <div style={{width:'80%', margin:'auto'}}>
-     <ExplanationDetails title='How to use' instructions={instructions} accent='#4F46E5' />
+     <ExplanationDetails title='How to use' instructions={instructions} accent='#2563EB' />
    </div>
    <br/>
       <br/>
-      <FunctionDomain explanations={explanations}/>
+      <div style={{ width: '94%', maxWidth: 1280, margin: '0 auto 300px' }}>
+        <ConceptShell concept={domainConcept} height={660} />
+      </div>
       <br/>
       <SectionTableOfContents sections={genericSections}
         showSecondaryNav={true}

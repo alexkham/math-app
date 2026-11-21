@@ -495,7 +495,9 @@ import '@/pages/pages.css'
 import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
 // Canonical per-reflection explanations live in getStaticProps below (SSR/SEO-visible);
 // the component's built-in REFLECTIONS bodies remain only as a legacy fallback.
-import FunctionReflections from '../../../../app/components/functions/reflections/FunctionReflections'
+// the main tool of the page, and of its demos, is Graph Studio's Concept tool
+import ConceptShell from '@/app/components/graph-studio/shells/ConceptShell.jsx'
+import reflectionsConcept from '@/app/components/graph-studio/shells/concepts/reflections.js'
 import reflectionsDiagrams from '../../../../app/components/functions/reflections/functionReflectionsDiagrams'
 import demoUnitFrame from '../../../../app/components/demo-unit/demoUnitFrame'
 import RelatedTools from '@/app/components/related-tools/RelatedTools'
@@ -550,11 +552,11 @@ export async function getStaticProps(){
 
     obj1: {
       title: `Getting Started`,
-      content: `The visualizer has three columns. On the left is the **base function picker** with ten families. In the center sits the **plot** with the original curve $f$ in slate gray and the reflected curve $g$ in blue. On the right are the **explanation panel** and the **reflection tab strip** with seven tabs.
+      content: `The tool has three parts. Across the top runs a bar with the **Function** menu and the buttons for zooming, the starting view, saving a picture and full screen. On the left is the graph. On the right is the explanation, with the controls under it.
 
-The page launches with the quadratic as base and the x-axis reflection active, so $g(x) = -x^2$ appears as the upside-down parabola.
+The graph shows the original function $f$ as a dashed gray curve and its reflection $g$ in blue; the legend in the corner writes both formulas. For the tabs that reflect in a line — $y = x$, $y = c$ and $x = c$ — the mirror line is drawn in dashed amber.
 
-To explore, click a different base in the left column or pick a different reflection tab on the right. Equation badges above the plot rewrite to match. Tabs whose reflection has no parameters apply instantly; the y = c and x = c tabs expose a slider for the line offset $c$, which you can drag, animate, or step through. The **S**, **M**, **L** and **XL** buttons above the plot set its size, and the **Reflecting** strip below it prints the pattern of the active reflection, for example $g(x) = -f(x)$ across the x-axis.`,
+The tool opens with the quadratic $f(x) = x^2$ and the **x-axis** tab, so $g(x) = -x^2$: the same parabola turned upside down. Pick another function in the menu or another tab under the explanation to explore.`,
       before: ``,
       after: ``,
       link: '',
@@ -562,11 +564,11 @@ To explore, click a different base in the left column or pick a different reflec
 
     obj2: {
       title: `Choosing a Base Function`,
-      content: `The left column lists ten common [function families](!/functions/visual-tools/types), with sine and cosine grouped under Trigonometric. Each entry shows a small glyph of the family&apos;s characteristic shape next to its name.
+      content: `The **Function** menu lists ten common [function families](!/functions/visual-tools/types), with sine and cosine grouped under Trigonometric: linear, quadratic, cubic, reciprocal, exponential, logarithmic, sine, cosine, absolute value and square root.
 
-Click any family to load it as the new $f$. The plot redraws with the original curve and the reflected curve, the equation badges update, and the explanation panel rewrites its "Applied to" section to describe what the current reflection does to this specific family.
+The choice matters because reflections interact with symmetry. An even function such as $x^2$ or $\\cos x$ looks the same after a reflection in the y-axis; an odd function such as $x^3$ or $\\sin x$ gives the same curve under both basic reflections; and a one-sided function such as $\\sqrt{x}$ or $\\ln x$ moves to the other side of the y-axis. The text on the right says which case you are looking at.
 
-Some families have **symmetry properties** that make certain reflections trivial — reflecting an even function across the y-axis leaves it unchanged, for example, and the explanation panel calls this out explicitly. Other families have **restricted domains** — the square root and the logarithm only exist for positive inputs — and reflections that flip the input swap the [domain](!/functions/visual-tools/domain) to the other side of the y-axis.`,
+A new function keeps the current tab and the value of $c$.`,
       before: ``,
       after: ``,
       link: '',
@@ -574,17 +576,17 @@ Some families have **symmetry properties** that make certain reflections trivial
 
     obj3: {
       title: `The Seven Reflection Tabs`,
-      content: `Seven tabs on the right control which reflection applies to the current base.
+      content: `Seven tabs under the explanation choose the reflection:
 
-- [x-axis](!#reflection-across-the-x-axis) ($g(x) = -f(x)$) — flips the curve upside down through the x-axis
-- [y-axis](!#reflection-across-the-y-axis) ($g(x) = f(-x)$) — mirrors the curve left to right across the y-axis
-- [y = x](!#reflection-across-the-line-y-x) — swaps $x$ and $y$ coordinates; produces the inverse function, or all branches if $f$ is not one-to-one
-- [y = c](!#reflection-across-a-horizontal-line) ($g(x) = 2c - f(x)$) — mirrors across a horizontal line; the slider controls $c$
-- [x = c](!#reflection-across-a-vertical-line) ($g(x) = f(2c - x)$) — mirrors across a vertical line; the slider controls $c$
-- [|f|](!#output-reflection-fx) ($g(x) = |f(x)|$) — partial reflection: flips only the parts of $f$ below the x-axis
-- [f(|x|)](!#input-reflection-fx) ($g(x) = f(|x|)$) — replaces the left half of $f$ with a mirror of the right half
+- **x-axis** — $g(x) = -f(x)$, every output changes sign.
+- **y-axis** — $g(x) = f(-x)$, left and right swap.
+- **y = x** — every point $(x, y)$ becomes $(y, x)$; the reflection is the graph of $x = f(y)$.
+- **y = c** — $g(x) = 2c - f(x)$, a mirror in a horizontal line.
+- **x = c** — $g(x) = f(2c - x)$, a mirror in a vertical line.
+- **|f|** — $g(x) = |f(x)|$, only the parts below the x-axis flip up.
+- **f(|x|)** — $g(x) = f(|x|)$, the right half is copied onto the left.
 
-Hover any tab to see its formula and a one-line description in a tooltip.`,
+Each tab shows its formula above the explanation, a general description, and a sentence about what it does to the chosen function.`,
       before: ``,
       after: ``,
       link: '',
@@ -592,29 +594,21 @@ Hover any tab to see its formula and a one-line description in a tooltip.`,
 
     obj4: {
       title: `The Parameter Tabs: y = c and x = c`,
-      content: `The y = c and x = c tabs each expose a slider controlling the line offset $c$. Values [range](!/functions/visual-tools/range) from $-6$ to $6$ in steps of $0.1$, with a default of $c = 1$.
+      content: `The **y = c** and **x = c** tabs each show one slider, the line offset $c$, which moves the amber mirror line. The same $c$ is used by both tabs.
 
-For **y = c**, the axis of reflection is the horizontal line $y = c$, drawn in orange on the plot. Each point $(x, y)$ of $f$ maps to $(x, 2c - y)$, the same vertical distance from the line but on the opposite side. When $c = 0$, the result coincides with the x-axis reflection.
+On **y = c**, a point at height $f(x)$ ends up at height $2c - f(x)$: the same distance from the line, on the other side. Points where the curve crosses the line do not move. With $c = 0$ this is the x-axis reflection.
 
-For **x = c**, the axis is the vertical line $x = c$, marked by an orange band on the plot. Each point $(x, y)$ maps to $(2c - x, y)$ — same height, mirrored left-right. When $c = 0$, the result coincides with the y-axis reflection.
-
-Slider values appear in a small monospace badge on the tab. A Reset button restores the default $c = 1$ for the active tab without disturbing the other.`,
+On **x = c**, a point at $x$ ends up at $2c - x$, at the same height. With $c = 0$ this is the y-axis reflection.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj5: {
-      title: `Manual vs Auto Mode`,
-      content: `The y = c and x = c tabs include a **Manual / Auto** toggle.
+      title: `Playing the Line Offset`,
+      content: `The slider for $c$ has a ▶ button on its left. Press it and $c$ runs back and forth across its range on its own, dragging the mirror line and the reflected curve with it; press ❚❚ to stop. Dragging the slider stops it too.
 
-In **Manual** mode (default), drag the slider yourself. Each drag updates the reflection in real time.
-
-In **Auto** mode, the slider becomes a playback target. A play/pause button starts the animation: $c$ sweeps from minimum to maximum and back, ping-ponging indefinitely. Step backward and step forward buttons let you advance one increment at a time.
-
-Below the play controls, a **Speed selector** offers four presets: $0.5\\times$, $1\\times$, $2\\times$, and $4\\times$. Slower speeds are best for inspecting how the reflected curve aligns with the axis at specific values of $c$; faster speeds let you sweep through the full [range](!/functions/range#1) quickly to see the global pattern.
-
-Auto mode is the fastest way to watch the line of reflection slide and see exactly how the reflected curve tracks the change.`,
+The **Speed** buttons (0.5×, 1×, 2×, 4×) set how fast it moves, and **Reset** puts $c$ back to $1$. Watching the line sweep is the quickest way to see that the reflected curve always stays the same shape, only mirrored in a different place.`,
       before: ``,
       after: ``,
       link: '',
@@ -834,11 +828,11 @@ Together with [|f(x)|](!#output-reflection-fx), it completes the partial-reflect
       "featureList": [
         "Ten base function families: linear, quadratic, cubic, reciprocal, exponential, logarithmic, sine, cosine, absolute value, and square root",
         "Seven reflection types selectable as tabs: across the x-axis, y-axis, line y = x, line y = c, line x = c, and the partial reflections |f(x)| and f(|x|)",
-        "Sliders with Manual and Auto modes for the parameterized line reflections, with play, pause, step controls and four speed presets (0.5x, 1x, 2x, 4x)",
-        "Multivalued y = x reflection rendering all geometric branches for non-one-to-one functions such as quadratic, absolute value, sine, and cosine",
-        "Original curve and reflected curve drawn together in contrasting colors with floating equation badges that update as parameters change",
-        "Orange reference line marking the axis of reflection for y = x, y = c, and x = c",
-        "Explanation panel adapting in real time to the active reflection and base, with notes on even, odd, one-to-one, and one-sided function cases"
+        "A slider for the line offset c with a play button and four speeds",
+        "Multivalued y = x reflection drawn as x = f(y), showing every branch for functions that are not one-to-one",
+        "Original curve and reflected curve drawn together, with both formulas in the legend",
+        "Dashed amber mirror line for y = x, y = c and x = c",
+        "An explanation that follows the tab and the function, with notes on even, odd, one-to-one and one-sided cases"
       ],
       "author": {
         "@type": "Organization",
@@ -965,140 +959,97 @@ Together with [|f(x)|](!#output-reflection-fx), it completes the partial-reflect
   };
 
   const instructions = [
-    'The left column lists ten base functions; click one to load it as $f$ (slate gray) and redraw its reflection $g$ (blue). [Learn more about choosing a base function](!#choosing-a-base-function)',
-    'The badges above the plot print $f(x)$ and the current $g(x)$; the **S**, **M**, **L** and **XL** buttons set the plot size, and the **Reflecting** strip under it names the active reflection. [Learn more about getting started](!#getting-started)',
-    'The **Explanation** panel describes the active reflection in general, then what it does to the chosen base under **Applied to**. [Learn more about the base-specific notes](!#choosing-a-base-function)',
-    'The seven reflection tabs (**x-axis**, **y-axis**, **y = x**, **y = c**, **x = c**, **|f|**, **f(|x|)**) pick the reflection; hover a tab for its formula. [Learn more about the seven tabs](!#the-seven-reflection-tabs)',
-    'On the **y = x** tab, one-to-one bases give the inverse; the others show every branch of the multivalued reflection. [Learn more about the y = x reflection](!#the-y-x-reflection-and-multivalued-inverses)',
-    '**|f|** flips only the parts of $f$ below the x-axis; **f(|x|)** mirrors the right half of $f$ onto the left. [Learn more about partial reflections](!#partial-reflections-fx-and-fx2)',
-    'The **y = c** and **x = c** tabs add a **line offset c** slider from $-6$ to $6$ (default $1$), an orange mirror line, and a **Reset** button. [Learn more about the parameter tabs](!#the-parameter-tabs-y-c-and-x-c)',
-    '**Manual** / **Auto**: Auto locks the slider and adds step back, play/pause and step forward buttons plus a **Speed** choice of 0.5×, 1×, 2× or 4×. [Learn more about Manual and Auto mode](!#manual-vs-auto-mode)',
+    'Pick a base function in the **Function** menu at the top; $f$ is drawn dashed gray and its reflection $g$ in blue. [Learn more about choosing a base function](!#choosing-a-base-function)',
+    'The seven tabs under the explanation choose the reflection: **x-axis**, **y-axis**, **y = x**, **y = c**, **x = c**, **|f|** and **f(|x|)**. [Learn more about the seven tabs](!#the-seven-reflection-tabs)',
+    'On **y = c** and **x = c** a slider moves the amber mirror line. [Learn more about the line tabs](!#the-parameter-tabs-y-c-and-x-c)',
+    '▶ beside the slider lets $c$ run by itself; **Speed** sets how fast and **Reset** puts it back. [Learn more about playing the slider](!#playing-the-line-offset)',
+    'The text on the right gives the formula, what the reflection does in general, and what it does to the chosen function — even, odd, one-sided or one-to-one. The switches hide the original curve or the mirror line.',
   ]
 
-  /* Animated demos (ToolDemoPlayer v3) against the real FunctionReflections tool
-     (opens on Quadratic with the x-axis tab). The only range input is the line offset c
-     on the y = c / x = c tabs. Those tab labels gain a value badge when c is not 1,
-     so they are matched by prefix. Play (auto sweep) is never pressed: it is time-based. */
+  /* Animated demos (ToolDemoPlayer v3) against the Concept tool (ConceptShell with
+     the reflections data). It opens on Quadratic, tab x-axis, c = 1. The tabs
+     y = c and x = c show one slider, c (range 0). The Function menu is a <select>. */
   const demos = {
     'choosing-a-base-function': {
       title: 'Choosing a base',
       script: [
         { say: `TAP y-axis
-g(x) = (−x)². Quadratic is even:
-the two curves sit on top of each other.` },
-        { click: { button: 'y-axis', exact: true } },
+x² is even: its mirror in the y-axis
+lies exactly on top of it.` },
+        { click: { button: 'y-axis' } },
         { wait: 2800 },
-        { say: `TAP Cubic
-g(x) = (−x)³. Odd function:
-same result as the x-axis flip.` },
-        { click: { button: 'Cubic', exact: true } },
-        { wait: 2800 },
-        { say: `TAP Square root
-g(x) = √(−x).
-Domain swaps to x ≤ 0: curve moves left.` },
-        { click: { button: 'Square root', exact: true } },
-        { wait: 2800 },
-        { say: `TAP Cosine
-Even again: g(x) = cos(−x)
-lies exactly on f.` },
-        { click: { button: 'Cosine', exact: true } },
-        { wait: 2600 },
-        { say: `TAP Exponential
-g(x) = e^(−x): the decay curve.
-Same shape, falling instead of rising.` },
-        { click: { button: 'Exponential', exact: true } },
-        { wait: 2800 },
+        { say: `PICK Exponential
+e^(−x): the classic decay curve,
+falling instead of rising.` },
+        { set: 'select', value: 'exponential' },
+        { wait: 3000 },
+        { say: `PICK Logarithmic
+ln(−x) lives on the left:
+the domain moved to the other side.` },
+        { set: 'select', value: 'logarithmic' },
+        { wait: 3000 },
       ],
     },
     'the-seven-reflection-tabs': {
       title: 'Reflection tabs on sine',
       script: [
-        { say: `TAP Sine
-x-axis tab: g(x) = −sin(x).
-Wave flipped upside down.` },
-        { click: { button: 'Sine', exact: true } },
+        { say: `PICK Sine, tab x-axis
+g(x) = −sin x: the wave turned over.` },
+        { set: 'select', value: 'sine' },
         { wait: 2600 },
         { say: `TAP y-axis
-g(x) = sin(−x).
-Sine is odd: same curve as the x-axis flip.` },
-        { click: { button: 'y-axis', exact: true } },
+sin(−x) = −sin x: the same curve again,
+because sine is odd.` },
+        { click: { button: 'y-axis' } },
         { wait: 2800 },
         { say: `TAP |f|
-g(x) = |sin(x)|.
-Arches below the axis flip up. Corners at the roots.` },
-        { click: { button: '|f|', exact: true } },
-        { wait: 3000 },
-        { say: `TAP f(|x|)
-g(x) = sin(|x|).
-Right half mirrored to the left: even.` },
-        { click: { button: 'f(|x|)', exact: true } },
+The parts below the axis flip up:
+corners where sine crosses 0.` },
+        { click: { button: '|f|' } },
         { wait: 2800 },
         { say: `TAP y = x
-Sine is not one-to-one.
-All branches drawn: arcsin(x) + 2πk, π − arcsin(x) + 2πk.` },
-        { click: { button: 'y = x', exact: true } },
-        { wait: 3200 },
+x = sin y: every branch of the mirror image.
+Sine is not one-to-one, so it is not a function.` },
+        { click: { button: 'y = x' } },
+        { wait: 3000 },
       ],
     },
     'the-parameter-tabs-y-c-and-x-c': {
       title: 'Line offset c',
       script: [
         { say: `TAP y = c
-Orange line y = 1.
-g(x) = 2 − (x)²: same distance, other side.` },
+g(x) = 2c − x², mirrored in y = 1.` },
         { click: { button: 'y = c' } },
-        { wait: 2800 },
-        { say: `DRAG c → 0
-g(x) = 0 − (x)².
-Same as the x-axis reflection. Tab badge: 0.` },
-        { slide: { range: 0 }, to: 0, ms: 1200 },
-        { wait: 2800 },
+        { wait: 2600 },
         { say: `DRAG c → 3
-g(x) = 6 − (x)².
-Mirror line up to y = 3.` },
-        { slide: { range: 0 }, to: 3, ms: 1400 },
+The mirror line rises; the reflection
+rises twice as far.` },
+        { slide: { range: 0 }, to: 3, ms: 1500 },
         { wait: 2600 },
         { say: `TAP x = c
-Vertical orange line x = 1.
-g(x) = (2 − x)². y = c keeps its 3.` },
+g(x) = (6 − x)²: x² mirrored in x = 3.` },
         { click: { button: 'x = c' } },
-        { wait: 2800 },
-        { say: `DRAG c → −2
-g(x) = (-4 − x)².
-Vertex mirrored to x = −4.` },
-        { slide: { range: 0 }, to: -2, ms: 1400 },
         { wait: 2800 },
       ],
     },
-    'manual-vs-auto-mode': {
-      title: 'Manual, Auto and Reset',
+    'playing-the-line-offset': {
+      title: 'Playing the line offset',
       script: [
-        { say: `TAP x = c
-Manual mode: drag the slider yourself.
-c = 1, g(x) = (2 − x)².` },
-        { click: { button: 'x = c' } },
-        { wait: 2600 },
-        { say: `TAP Auto
-Slider locked.
-Step back, play, step forward + Speed appear.` },
-        { click: { button: 'Auto', exact: true } },
-        { wait: 2800 },
-        { say: `TAP ⏭ twice
-c = 1.2, one 0.1 step per tap.
-g(x) = (2.4 − x)².` },
-        { click: { button: '⏭', exact: true } },
-        { wait: 500 },
-        { click: { button: '⏭', exact: true } },
-        { wait: 2600 },
-        { say: `TAP Reset
-c back to 1. g(x) = (2 − x)².` },
-        { click: { button: 'Reset', exact: true } },
-        { wait: 2400 },
-        { say: `TAP Manual
-Step and Speed controls gone.
-Slider free again.` },
-        { click: { button: 'Manual', exact: true } },
-        { wait: 2400 },
+        { say: `TAP y = c, PRESS ▶
+c runs by itself; the mirror line
+and the reflection follow.` },
+        { click: { button: 'y = c' } },
+        { wait: 400 },
+        { click: 'button[aria-label="Play c"]' },
+        { wait: 3600 },
+        { say: `PRESS ❚❚
+c stops where it is.` },
+        { click: 'button[aria-label="Pause c"]' },
+        { wait: 1600 },
+        { say: `PRESS Reset
+c goes back to 1.` },
+        { click: { button: 'Reset' } },
+        { wait: 1800 },
       ],
     },
   }
@@ -1137,10 +1088,9 @@ export default function FunctionReflectionsPage({ instructions, demos,relatedToo
       script={demos[id].script}
       title={demos[id].title}
       label={`Demo: ${demos[id].title}`}
-      scale={0.6}
       renderText={processContent}
     >
-      <FunctionReflections explanations={explanations}/>
+      <ConceptShell concept={reflectionsConcept} height={560} />
     </ToolDemoPlayer>
   )
   const withDemo = (row) => ({ ...row, content: [demo(row.id), ...row.content] })
@@ -1155,7 +1105,7 @@ export default function FunctionReflectionsPage({ instructions, demos,relatedToo
     { id:'choosing-a-base-function', title:sectionsContent.obj2.title, link:sectionsContent.obj2.link, content:[demo('choosing-a-base-function'), sectionsContent.obj2.content] },
     { id:'the-seven-reflection-tabs', title:sectionsContent.obj3.title, link:sectionsContent.obj3.link, content:[demo('the-seven-reflection-tabs'), sectionsContent.obj3.content] },
     { id:'the-parameter-tabs-y-c-and-x-c', title:sectionsContent.obj4.title, link:sectionsContent.obj4.link, content:[demo('the-parameter-tabs-y-c-and-x-c'), sectionsContent.obj4.content] },
-    { id:'manual-vs-auto-mode', title:sectionsContent.obj5.title, link:sectionsContent.obj5.link, content:[demo('manual-vs-auto-mode'), sectionsContent.obj5.content] },
+    { id:'playing-the-line-offset', title:sectionsContent.obj5.title, link:sectionsContent.obj5.link, content:[demo('playing-the-line-offset'), sectionsContent.obj5.content] },
     { id:'the-y-x-reflection-and-multivalued-inverses', title:sectionsContent.obj6.title, link:sectionsContent.obj6.link, content:[sectionsContent.obj6.content] },
     { id:'partial-reflections-fx-and-fx2', title:sectionsContent.obj7.title, link:sectionsContent.obj7.link, content:[sectionsContent.obj7.content] },
     { id:'what-is-a-reflection', title:sectionsContent.obj8.title, link:sectionsContent.obj8.link, content:[sectionsContent.obj8.content] },
@@ -1230,13 +1180,13 @@ export default function FunctionReflectionsPage({ instructions, demos,relatedToo
    <br/>
    <h1 className='title' style={{marginTop:'0px',marginBottom:'30px'}}>Function Reflections</h1>
    <div style={{width:'80%', margin:'auto'}}>
-     <ExplanationDetails title='How to use' instructions={instructions} accent='#4F46E5' />
+     <ExplanationDetails title='How to use' instructions={instructions} accent='#2563EB' />
    </div>
    <br/>
    <br/>
-   <div style={{transform:'scale(1.1)'}}>
-  <FunctionReflections explanations={explanations}/>
-  </div>
+   <div style={{ width: '94%', maxWidth: 1280, margin: '0 auto 300px' }}>
+     <ConceptShell concept={reflectionsConcept} height={660} />
+   </div>
    <br/>
    <SectionTableOfContents sections={genericSections}
     showSecondaryNav={true}

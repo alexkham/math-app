@@ -9,7 +9,9 @@ import '@/pages/pages.css'
 import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
 // Canonical per-family explanations live in getStaticProps below (SSR/SEO-visible);
 // the component renders them as the info panel's "Family" tab.
-import FunctionSymmetry from '../../../../app/components/functions/symmetry/FunctionSymmetry'
+// the main tool of the page, and of its demos, is Graph Studio's Concept tool
+import ConceptShell from '@/app/components/graph-studio/shells/ConceptShell.jsx'
+import symmetryConcept from '@/app/components/graph-studio/shells/concepts/symmetry.js'
 import symmetryDiagrams from '../../../../app/components/functions/symmetry/functionSymmetryDiagrams'
 import demoUnitFrame from '../../../../app/components/demo-unit/demoUnitFrame'
 import RelatedTools from '@/app/components/related-tools/RelatedTools'
@@ -43,17 +45,11 @@ export async function getStaticProps(){
 
     obj1: {
       title: `Getting Started with the Visualizer`,
-      content: `Open the page and three panels appear. On the left is the **function picker** with eleven base [functions](!/functions/basics#1) grouped by their natural symmetry — even, odd, or neither. In the center is the **plot panel** with three curves drawn on top of each other:
+      content: `The tool has three parts. Across the top runs a bar with the **Base function** menu and the buttons for zooming, the starting view, saving a picture and full screen. On the left is the graph. On the right is the explanation, with the controls under it.
 
-• $f(x)$ in **solid blue**
-• $f(-x)$ in **dashed amber** (the function reflected across the y-axis)
-• $-f(-x)$ in **dotted teal** (the function rotated 180° about the origin)
+The graph shows three curves at once: the function $f(x)$ in solid blue, its mirror in the y-axis $f(-x)$ in dashed amber, and its half turn about the origin $-f(-x)$ in dashed teal. Where two of them lie on top of each other, the dashes show through the solid line.
 
-Below the plot sits a **verdict card** that names the symmetry — Even, Odd, or Neither — followed by a step-by-step algebraic derivation. On the right is the **info panel** with three tabs — Explanation, Family and Concepts.
-
-The page launches with quadratic. Blue and amber overlap exactly: the dashes punch through the solid line. That visual coincidence is the proof that $f(-x) = f(x)$, so the function is even.
-
-The **S**, **M**, **L** and **XL** buttons above the plot set its height; the curves and readouts stay the same.`,
+The tool opens with the quadratic $p(x) = x^2$, and the explanation gives the verdict: **even**, because the blue curve and the amber mirror coincide.`,
       before: ``,
       after: ``,
       link: '',
@@ -61,15 +57,13 @@ The **S**, **M**, **L** and **XL** buttons above the plot set its height; the cu
 
     obj2: {
       title: `Picking a Function`,
-      content: `The picker groups eleven base functions by their natural symmetry — a deliberate teaching layout:
+      content: `The **Base function** menu groups eleven functions by their natural symmetry:
 
-• [Even](!#even-functions) ($f(-x) = f(x)$, y-axis mirror) — [Quadratic](!#symmetry-of-the-quadratic) $x^2$, [Absolute](!#symmetry-of-the-absolute-value) $|x|$, [Cosine](!#symmetry-of-cosine)
-• [Odd](!#odd-functions) ($f(-x) = -f(x)$, origin rotation) — [Identity](!#symmetry-of-the-identity) $x$, [Cubic](!#symmetry-of-the-cubic) $x^3$, [Sine](!#symmetry-of-sine), [Reciprocal](!#symmetry-of-the-reciprocal) $1/x$
-• [Neither](!#functions-with-neither-symmetry) — [Square root](!#symmetry-of-the-square-root), [Exponential](!#symmetry-of-the-exponential), [Logarithmic](!#symmetry-of-the-logarithm), [the mixed polynomial](!#symmetry-of-the-mixed-polynomial) $x^2 + x$
+• [Even](!#even-functions) — [Quadratic](!#symmetry-of-the-quadratic), [Absolute](!#symmetry-of-the-absolute-value), [Cosine](!#symmetry-of-cosine).
+• [Odd](!#odd-functions) — [Identity](!#symmetry-of-the-identity), [Cubic](!#symmetry-of-the-cubic), [Sine](!#symmetry-of-sine), [Reciprocal](!#symmetry-of-the-reciprocal).
+• [Neither](!#functions-with-neither-symmetry) — [Square root](!#symmetry-of-the-square-root), [Exponential](!#symmetry-of-the-exponential), [Logarithmic](!#symmetry-of-the-logarithm) and the [tilted parabola](!#symmetry-of-the-mixed-polynomial) $x^2 + x$.
 
-The Neither group is instructive on its own. Square root and logarithm fail the comparison because they are not defined for negative inputs; exponential because $e^{-x} = 1/e^x$ is neither equal to $e^x$ nor to $-e^x$; and $x^2 + x$ is the classic example of a polynomial with mixed-parity terms.
-
-Click any entry to switch. [Transformation](!/functions/transformations#2) parameters reset to defaults on every switch. The current verdict can differ from the group label once sliders are moved — that is the central point of the tool.`,
+The groups name the base function's symmetry; the verdict on the right is worked out on the transformed function at every move of a slider, so it can change.`,
       before: ``,
       after: ``,
       link: '',
@@ -77,61 +71,48 @@ Click any entry to switch. [Transformation](!/functions/transformations#2) param
 
     obj3: {
       title: `The Three Curves and What Overlaps Mean`,
-      content: `The visual proof rests on a simple idea: a function has a symmetry exactly when two of the three plotted curves coincide.
+      content: `A function has a symmetry exactly when it coincides with one of its transformed copies, so the tool draws two copies next to $f$:
 
-• $f(x)$ and $f(-x)$ **overlap** $\\iff$ $f(-x) = f(x)$ $\\iff$ **even**. The dashed amber line punches through the solid blue.
-• $f(x)$ and $-f(-x)$ **overlap** $\\iff$ $-f(-x) = f(x)$, equivalently $f(-x) = -f(x)$ $\\iff$ **odd**. The dotted teal punches through the solid blue.
-• **No overlaps** $\\iff$ **neither**.
+• **$f(-x)$, dashed amber** — the mirror image in the y-axis. If it lies on $f$, then $f(-x) = f(x)$ for every $x$: the function is **even**.
+• **$-f(-x)$, dashed teal** — the half turn about the origin. If it lies on $f$, then $-f(-x) = f(x)$, that is $f(-x) = -f(x)$: the function is **odd**.
 
-The three curves use deliberately distinct stroke patterns — solid, long-dash, fine-dot — so overlapping curves remain visually distinguishable as two separate lines rather than collapsing into one. Even when the geometric coincidence is exact, you can still see both curves at the overlap, which makes the visual evidence trustworthy.
-
-The **Curves** toggles in the sidebar let you switch any of the three curves off if you want to inspect them individually.`,
+If neither copy lies on $f$, the function is neither. The switches **Mirror f(−x)** and **Half turn −f(−x)** under the controls hide or show the two copies.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj4: {
-      title: `The Verdict Card`,
-      content: `Below the plot, a card displays the **verdict** — Even, Odd, or Neither — in large monospace, color-coded:
+      title: `The Verdict`,
+      content: `Under **For the current setup**, the explanation gives the verdict in words: **even**, **odd**, **neither** — or **both even and odd** for the zero function, which appears when $a = 0$ and $k = 0$.
 
-• **Even** in blue, with the blurb "symmetric across the y-axis"
-• **Odd** in teal, with "symmetric about the origin"
-• **Neither** in gray, with "no symmetry detected"
-
-The verdict is computed at runtime by sampling the function and checking whether $f(x) - f(-x) \\approx 0$ everywhere (even) or $f(x) + f(-x) \\approx 0$ everywhere (odd). It always reflects the current state — so if you transform an even base function with a nonzero horizontal shift, the verdict immediately changes to Neither, even though the base family is listed under Even in the picker.
-
-The card's border color, header text, and accent badges all derive from the current verdict color, so the entire card reads as one coordinated visual signal of the function's current symmetry status.`,
+The verdict is not looked up from the base function. The tool compares $f(x)$ with $f(-x)$ and with $-f(-x)$ at sixty points across the graph every time a slider moves, so shifting $x^2$ sideways turns the verdict from even to neither at once.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj5: {
-      title: `The Derivation Block`,
-      content: `Inside the verdict card, a three-step algebraic derivation walks through the symmetry test for the base function:
+      title: `The Algebra for Each Function`,
+      content: `Above the verdict, three lines work through the algebra for the chosen base function $p$:
 
-1. **State** $f(x)$ — the canonical form, e.g., $f(x) = x^2$
-2. **Substitute** $-x$ — perform the substitution and simplify, e.g., $f(-x) = (-x)^2 = x^2$
-3. **Compare** — state the conclusion in plain algebra, e.g., $f(-x) = x^2 = f(x)$, so $f$ is even
+• **Base function** — the formula of $p$.
+• **Put in $-x$** — $p(-x)$, simplified.
+• **So** — the comparison with $p(x)$ and $-p(x)$, and the conclusion.
 
-This is the same hand-derivation a student would do on paper, written in monospace so the substitution steps line up neatly. Each family in the picker comes with its own per-step strings, so the derivation is specific to the function you have selected rather than generic.
-
-When you transform the function with sliders and the verdict changes from the base symmetry, a small note appears at the bottom of the derivation block: "The base function is **odd**, but the transformation broke the symmetry. The runtime verdict on $g(x)$ is **neither**." The derivation always describes the base; the verdict always describes the current state.`,
+For $x^2$: $(-x)^2 = x^2 = p(x)$, so even. For $\\sin x$: $\\sin(-x) = -\\sin x = -p(x)$, so odd. For $\\sqrt{x}$: $\\sqrt{-x}$ is not defined for $x > 0$, so there is nothing to compare, and the function is neither.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj6: {
-      title: `Intersection Markers`,
-      content: `Purple dots in the plot mark the points where $f(x)$ and $f(-x)$ cross. Their meaning depends on the verdict:
+      title: `Switches, Zoom and the Concepts Tab`,
+      content: `Under the sliders, **Mirror f(−x)** and **Half turn −f(−x)** hide or show the two copies of the graph, which helps when the curves crowd each other.
 
-• **Even** — the curves coincide everywhere, so the "intersection" is the entire curve. No dots appear; the visual evidence is the dashed line covering the solid line.
-• **Odd** — $f(x) = f(-x)$ together with $f(-x) = -f(x)$ forces $f(x) = 0$ wherever the two curves cross. The purple dots therefore mark the **zeros** of $f$ — a beautiful, non-obvious consequence of odd symmetry.
-• **Neither** — the dots simply mark wherever the function and its y-mirror happen to meet, without any deeper structural meaning.
+The buttons at the top right zoom in and out, return to the starting view, save the graph as a picture and open the tool full screen. ▶ beside a slider runs it by itself, **Speed** sets how fast, and **Reset** puts back the sliders of the current tab.
 
-Below the verdict card, a small strip lists the intersection points with their coordinates. For [odd functions](!/functions/properties#1) like $x^3$ or $\\sin x$, this strip becomes a list of zeros — a useful by-product of the symmetry visualization.`,
+Above the explanation, the **Concepts** tab holds a page that does not change with the controls: what even and odd mean, how the picture proves them, and why shifts break symmetry.`,
       before: ``,
       after: ``,
       link: '',
@@ -139,16 +120,12 @@ Below the verdict card, a small strip lists the intersection points with their c
 
     obj7: {
       title: `Transforming and Breaking Symmetry`,
-      content: `Below the family picker, four sliders apply the affine transformations:
+      content: `The sliders transform the base function into $f(x) = a \\cdot p(b(x - h)) + k$. They sit in two tabs:
 
-• $a$ — **vertical scale** (preserves both even and odd symmetry)
-• $k$ — **vertical shift** (breaks odd symmetry; preserves even)
-• $b$ — **horizontal scale** (preserves both)
-• $h$ — **horizontal shift** (breaks even symmetry; preserves odd only if it didn't have any)
+• **Shifts: h, k** — $h$ moves the graph sideways and $k$ moves it up or down. A sideways shift moves the mirror line off the y-axis, so an even function stops being even; a vertical shift moves the centre of the half turn off the origin, so an odd function stops being odd.
+• **Scales: a, b** — $a$ stretches or flips vertically and $b$ horizontally. They do not move the axes, so on their own they keep the symmetry: an even function stays even and an odd one stays odd.
 
-Watch what happens. Start on the even quadratic with default parameters — blue and amber overlap, verdict reads Even. Drag $h$ to $+1$ — the parabola shifts right, the mirror [axis of symmetry](!/functions/families#5) slides off the y-axis to $x = 1$, but $f(-x)$ still mirrors across $x = 0$. The two curves no longer coincide. The verdict immediately flips to Neither.
-
-Now switch to the odd cubic. Drag $k$ to $+2$ — the curve lifts vertically. The 180° rotation now centers on $(0, 2)$ instead of the origin, so it no longer matches the origin-centered $-f(-x)$. Verdict flips to Neither. Set $k = 0$, then drag $a$ to $-1$ — odd symmetry is preserved because flipping odd produces another odd function. The verdict stays Odd.`,
+Watch the verdict as you drag: the amber or teal copy peels away from the blue curve the moment the symmetry is lost.`,
       before: ``,
       after: ``,
       link: '',
@@ -216,7 +193,7 @@ The runtime verdict captures all of this automatically. You can use the sliders 
 
     obj11: {
       title: `Even Functions`,
-      content: `Three picker families satisfy $f(-x) = f(x)$ for every input: the [quadratic](!#symmetry-of-the-quadratic), the [absolute value](!#symmetry-of-the-absolute-value), and [cosine](!#symmetry-of-cosine). Their graphs are mirror-symmetric across the y-axis — fold the plane along the vertical axis and each curve lands on itself.
+      content: `Three functions in the menu satisfy $f(-x) = f(x)$ for every input: the [quadratic](!#symmetry-of-the-quadratic), the [absolute value](!#symmetry-of-the-absolute-value), and [cosine](!#symmetry-of-cosine). Their graphs are mirror-symmetric across the y-axis — fold the plane along the vertical axis and each curve lands on itself.
 
 In the three-curve view this reads as a coincidence: the amber $f(-x)$ curve disappears underneath the blue $f$, while the teal $-f(x)$ hangs separate below. One overlap, one outsider — the even signature.`,
       before: ``, after: ``, link: '',
@@ -256,7 +233,7 @@ Its partner [sine](!#symmetry-of-sine) carries the opposite parity — together 
       title: `Odd Functions`,
       content: `Four families satisfy $f(-x) = -f(x)$: the [identity](!#symmetry-of-the-identity), the [cubic](!#symmetry-of-the-cubic), [sine](!#symmetry-of-sine), and the [reciprocal](!#symmetry-of-the-reciprocal). Their symmetry is rotational — spin the graph $180°$ about the origin and it lands on itself.
 
-The three-curve view shows the odd signature: amber $f(-x)$ and teal $-f(x)$ coincide with **each other**, leaving the blue curve to match them as a rotated copy of itself. A different overlap than the even case — and the tool's verdict card reads the difference automatically.`,
+The three-curve view shows the odd signature: amber $f(-x)$ and teal $-f(x)$ coincide with **each other**, leaving the blue curve to match them as a rotated copy of itself. A different overlap than the even case — and the tool's verdict reads the difference automatically.`,
       before: ``, after: ``, link: '',
     },
     obj16: {
@@ -334,7 +311,7 @@ Its even and odd parts have names — $\\cosh$ and $\\sinh$ — the standard dec
       before: ``,
       after: `The frozen picture makes "neither" look like territory: blue climbs on the right, amber (the mirror $\\ln(-x)$) occupies the left half-plane, teal dives on the right — no two curves share a domain, let alone coincide.
 
-The derivation block simply reports "undefined for $x > 0$" — the honest verdict when the comparison cannot be evaluated.
+The algebra line simply reports "undefined for $x > 0$" — the honest verdict when the comparison cannot be evaluated.
 
 Interestingly, the amber curve $\\ln(-x)$ **is** a legitimate function — it is the [y-axis reflection](!#symmetry-of-the-square-root) of the logarithm — it just is not equal to the original, which is what evenness would demand.`,
       link: '',
@@ -363,7 +340,7 @@ The example generalizes into the decomposition theorem: every function splits un
   const faqQuestions = {
     obj1: {
       question: "What does the Function Symmetry Visualizer do?",
-      answer: "It plots three curves on one graph — the function f(x), its y-axis reflection f(-x), and its origin rotation -f(-x) — and detects whether any of them coincide. When f(x) overlaps with f(-x), the function is even. When f(x) overlaps with -f(-x), the function is odd. When none overlap, the function is neither. A verdict card below the plot states the result and walks through the algebraic derivation."
+      answer: "It draws a function together with its mirror image in the y-axis, f(-x), and its half turn about the origin, -f(-x). When the function lies on its mirror it is even; when it lies on its half turn it is odd. The verdict is worked out on the transformed function every time a slider moves, so you can watch shifts break the symmetry."
     },
     obj2: {
       question: "What is an even function?",
@@ -378,8 +355,8 @@ The example generalizes into the decomposition theorem: every function splits un
       answer: "Vertical and horizontal scaling preserve whatever symmetry the base function had. Horizontal shifts h break even symmetry because they move the mirror axis off the y-axis. Vertical shifts k break odd symmetry because they move the rotation center off the origin. The visualizer detects the symmetry of the transformed function at runtime, so the verdict can disagree with the family group when sliders break the symmetry."
     },
     obj5: {
-      question: "What do the purple dots in the plot mean?",
-      answer: "They mark the points where f(x) and f(-x) cross. For odd functions these are the zeros of f — because if f(x) = f(-x) at a point and also f(-x) = -f(x), then f(x) = 0 there. For even functions the entire curve coincides and no dots appear. For neither functions the dots simply mark wherever the function and its y-mirror happen to meet."
+      question: "Why does the tool draw two copies of the graph?",
+      answer: "Because each symmetry is a coincidence with one copy. The mirror f(-x), dashed amber, lies on the graph exactly when the function is even; the half turn -f(-x), dashed teal, lies on it exactly when the function is odd. If neither does, the function is neither. Each copy can be hidden with its switch."
     },
   }
 
@@ -400,13 +377,12 @@ The example generalizes into the decomposition theorem: every function splits un
       },
       "featureList": [
         "Eleven base functions grouped by natural symmetry: even, odd, and neither",
-        "Three coordinated curves: f(x), f(-x), and -f(-x) with distinct stroke patterns",
-        "Color-coded verdict card showing even, odd, or neither in real time",
-        "Step-by-step algebraic derivation specific to each base function",
-        "Runtime symmetry detection on the transformed function, not just the base",
-        "Purple intersection markers showing where f(x) and f(-x) cross",
-        "Four transformation sliders illustrating how shifts break symmetry",
-        "Side info panel with state explanation and general parity theory"
+        "Three curves on one graph: f(x), its mirror f(-x) and its half turn -f(-x)",
+        "A verdict — even, odd, neither or both — worked out on the transformed function at every change",
+        "The algebra for each base function: substitute -x, simplify, compare",
+        "Shift sliders that break symmetry and scale sliders that keep it, in separate tabs",
+        "A play button on every slider",
+        "A Concepts tab on even and odd functions and why transformations break symmetry"
       ],
       "author": {
         "@type": "Organization",
@@ -533,137 +509,84 @@ The example generalizes into the decomposition theorem: every function splits un
   };
 
   const instructions = [
-    'The picker on the left lists eleven functions in three groups: **Even**, **Odd** and **Neither**. Tapping one switches the function and resets the parameters. [Learn more about picking a function](!#picking-a-function)',
-    'The **Curves** checkboxes show or hide $f(x)$ in solid blue, $f(-x)$ in dashed amber and $-f(-x)$ in dotted teal; blue under amber means even, blue under teal means odd. [Learn more about the three curves](!#the-three-curves-and-what-overlaps-mean)',
-    'The four **Parameters** sliders set $a$, $k$, $b$ and $h$ in $g(x) = a \\cdot f(b(x - h)) + k$, and **Reset** restores the defaults; a shift can break the symmetry of the base function. [Learn more about transforming and breaking symmetry](!#transforming-and-breaking-symmetry)',
-    'The **S**, **M**, **L** and **XL** buttons set the height of the plot. [Learn more about the plot panel](!#getting-started-with-the-visualizer)',
-    'The **Verdict** card under the plot names the current symmetry: even, odd or neither. [Learn more about the verdict card](!#the-verdict-card)',
-    'Inside the card, three steps state $f(x)$, substitute $-x$ and compare; when a transformation breaks the base symmetry, a note says so. [Learn more about the derivation block](!#the-derivation-block)',
-    'Where $f(x)$ and $f(-x)$ cross, purple dots mark the points and a strip under the card lists their coordinates. [Learn more about intersection markers](!#intersection-markers)',
-    'The info panel has three tabs: **Explanation** repeats the derivation for the base function, **Family** describes the chosen function, and **Concepts** explains even and odd symmetry. [Learn more about the info panel](!#getting-started-with-the-visualizer)',
+    'Pick a function in the **Base function** menu at the top; the groups **Even**, **Odd** and **Neither** name its natural symmetry. [Learn more about picking a function](!#picking-a-function)',
+    'The graph shows $f(x)$ in blue, its mirror $f(-x)$ in dashed amber and its half turn $-f(-x)$ in dashed teal: blue and amber together mean even, blue and teal together mean odd. [Learn more about the three curves](!#the-three-curves-and-what-overlaps-mean)',
+    'The explanation gives the verdict — even, odd, neither, or both — worked out on the transformed function. [Learn more about the verdict](!#the-verdict)',
+    'The tabs **Shifts: h, k** and **Scales: a, b** hold the sliders of $f(x) = a \\cdot p(b(x - h)) + k$: shifts break symmetry, scales keep it. [Learn more about transforming](!#transforming-and-breaking-symmetry)',
+    '▶ runs a slider by itself and **Reset** puts back the sliders of the tab; the switches hide either copy of the graph. [Learn more about the switches and the Concepts tab](!#switches-zoom-and-the-concepts-tab)',
   ]
 
-  /* Animated demos (ToolDemoPlayer v3) against the real FunctionSymmetry tool
-     (opens on Quadratic). Range inputs in DOM order: 0 = a, 1 = k, 2 = b, 3 = h.
-     Curves checkboxes in DOM order: 0 = f(x), 1 = f(−x), 2 = −f(−x).
-     Picking a function resets a, k, b, h (not the Curves checkboxes). */
+  /* Animated demos (ToolDemoPlayer v3) against the Concept tool (ConceptShell with
+     the symmetry data). It opens on Quadratic, tab Shifts: h, k. Range inputs:
+     tab Shifts = 0 h, 1 k; tab Scales = 0 a, 1 b. The Base function menu is a <select>. */
   const demos = {
     'picking-a-function': {
       title: 'Picking a function',
       script: [
-        { say: `TAP Cosine
-Verdict: even.
-Amber dashes lie on the blue curve.` },
-        { click: { button: 'Cosine', exact: true } },
-        { wait: 2600 },
-        { say: `TAP Cubic
-Verdict: odd.
-Teal dots lie on the blue curve.` },
-        { click: { button: 'Cubic', exact: true } },
-        { wait: 2600 },
-        { say: `TAP Reciprocal
-Odd: f(−x) = −1/x = −f(x).
-Two branches, rotation about the origin.` },
-        { click: { button: 'Reciprocal', exact: true } },
+        { say: `PICK Cosine
+Even: the amber mirror lies
+right on the blue curve.` },
+        { set: 'select', value: 'cosine' },
         { wait: 2800 },
-        { say: `TAP x² + x
-Verdict: neither.
-f(−x) = x² − x. No curve overlaps.` },
-        { click: { button: 'x² + x', exact: true } },
+        { say: `PICK Sine
+Odd: now the teal half turn
+lies on the blue curve.` },
+        { set: 'select', value: 'sine' },
         { wait: 2800 },
-        { say: `TAP Exponential
-Neither: f(−x) = 1/eˣ,
-not f(x), not −f(x).` },
-        { click: { button: 'Exponential', exact: true } },
+        { say: `PICK Exponential
+Neither: both copies
+land somewhere else.` },
+        { set: 'select', value: 'exponential' },
         { wait: 2800 },
       ],
     },
     'the-three-curves-and-what-overlaps-mean': {
       title: 'The three curves',
       script: [
-        { say: `TAP Absolute, UNCHECK f(x)
-Blue hidden. Amber dashes still
-draw the V: f(−x) = f(x). Even.` },
-        { click: { button: 'Absolute', exact: true } },
-        { click: { css: 'input[type=checkbox]', nth: 0 } },
-        { wait: 2800 },
-        { say: `TAP Cubic
-Teal dots draw the cubic:
-−f(−x) = f(x). Odd.` },
-        { click: { button: 'Cubic', exact: true } },
-        { wait: 2600 },
-        { say: `TAP x² + x, CHECK f(x)
-Blue back. Amber and teal
-both leave it. Neither.` },
-        { click: { button: 'x² + x', exact: true } },
-        { click: { css: 'input[type=checkbox]', nth: 0 } },
-        { wait: 2800 },
-        { say: `TAP Sine, UNCHECK f(−x)
-Amber hidden.
-Teal dots on blue: odd.` },
-        { click: { button: 'Sine', exact: true } },
-        { click: { css: 'input[type=checkbox]', nth: 1 } },
+        { say: `PICK Cubic
+x³ is odd: blue and teal coincide,
+the amber mirror does not.` },
+        { set: 'select', value: 'cubic' },
+        { wait: 3000 },
+        { say: `UNTICK Half turn −f(−x)
+Only f and its mirror are left:
+they are clearly different.` },
+        { set: { css: 'input[type="checkbox"]', nth: 1 }, value: false },
         { wait: 2800 },
       ],
     },
-    'the-verdict-card': {
-      title: 'Verdict, derivation, intersections',
+    'the-verdict': {
+      title: 'Verdict and algebra',
       script: [
-        { say: `TAP Sine
-Verdict odd, in teal.
-sin(−x) = −sin(x). Strip: 4 zeros.` },
-        { click: { button: 'Sine', exact: true } },
-        { wait: 2800 },
-        { say: `TAP Cosine
-Verdict even, in blue.
-cos(−x) = cos(x). No intersection strip.` },
-        { click: { button: 'Cosine', exact: true } },
-        { wait: 2800 },
-        { say: `DRAG b → 2
-f(x) = cos(2x). Still even.
-Derivation still describes the base.` },
-        { slide: { range: 2 }, to: 2, ms: 1400 },
-        { wait: 2600 },
-        { say: `DRAG h → 1.5
-Verdict: neither, in grey.
-Note: base even, transformation broke it.` },
-        { slide: { range: 3 }, to: 1.5, ms: 1400 },
-        { wait: 3000 },
-        { say: `TAP x² + x
-Neither from the start.
-f(−x) ≠ f(x) and ≠ −f(x).` },
-        { click: { button: 'x² + x', exact: true } },
+        { say: `PICK x² + x
+(−x)² + (−x) = x² − x:
+neither x² + x nor −x² − x.` },
+        { set: 'select', value: 'tilted' },
+        { wait: 3200 },
+        { say: `PICK Absolute
+|−x| = |x|: even.` },
+        { set: 'select', value: 'absolute' },
         { wait: 2800 },
       ],
     },
     'transforming-and-breaking-symmetry': {
       title: 'Transforming and breaking symmetry',
       script: [
-        { say: `DRAG h → 1
-Parabola shifts right.
-Blue and amber split. Verdict: neither.` },
-        { slide: { range: 3 }, to: 1, ms: 1400 },
+        { say: `DRAG h → 1.5
+(x − 1.5)²: the mirror line moves to x = 1.5.
+Verdict: neither.` },
+        { slide: { range: 0 }, to: 1.5, ms: 1500 },
         { wait: 2800 },
-        { say: `TAP Reset
-h back to 0.
-Overlap returns. Verdict: even.` },
-        { click: { button: 'Reset', exact: true } },
+        { say: `DRAG h → 0
+Back on the y-axis: even again.` },
+        { slide: { range: 0 }, to: 0, ms: 1200 },
         { wait: 2400 },
-        { say: `TAP Cubic, DRAG k → 2
-Curve lifts 2 units.
-Odd symmetry broken: neither.` },
-        { click: { button: 'Cubic', exact: true } },
-        { slide: { range: 1 }, to: 2, ms: 1200 },
-        { wait: 2800 },
-        { say: `DRAG k → 0
-Back through the origin.
-Verdict: odd.` },
-        { slide: { range: 1 }, to: 0, ms: 1200 },
-        { wait: 2400 },
-        { say: `DRAG a → −1
-f(x) = −x³. Flipped odd is still odd.
-Verdict stays odd.` },
-        { slide: { range: 0 }, to: -1, ms: 1400 },
+        { say: `TAP Scales: a, b
+DRAG a → −2
+Stretched and flipped: still even.` },
+        { click: { button: 'Scales' } },
+        { wait: 500 },
+        { slide: { range: 0 }, to: -2, ms: 1500 },
         { wait: 2800 },
       ],
     },
@@ -687,7 +610,7 @@ Verdict stays odd.` },
         url: "/functions/visual-tools/symmetry",
         svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="56" x2="74" y2="56" stroke="#B5D4F4" stroke-width="0.9"/><line x1="40" y1="10" x2="40" y2="64" stroke="#B5D4F4" stroke-width="1.1" stroke-dasharray="3,2.5"/><path d="M 14 20 Q 27 41 40 41" fill="none" stroke="#97C459" stroke-width="2"/><path d="M 40 41 Q 53 41 66 20" fill="none" stroke="#FAC775" stroke-width="2"/><path d="M 24 16 L 20 16 L 22 13 M 20 16 L 22 19" fill="none" stroke="#B5D4F4" stroke-width="1"/><path d="M 56 16 L 60 16 L 58 13 M 60 16 L 58 19" fill="none" stroke="#B5D4F4" stroke-width="1"/><line x1="20" y1="16" x2="60" y2="16" stroke="#B5D4F4" stroke-width="0.9" stroke-dasharray="2.5,2"/><text x="40" y="72" font-family="Georgia,serif" font-size="8" fill="#E6F1FB" text-anchor="middle" font-style="italic">even</text></svg>`,
         name: "Function Symmetry Visualizer",
-        hubDescription: "See whether any function is even, odd, or neither by plotting f(x) alongside its y-axis reflection f(-x) and its origin rotation -f(-x) on one graph. Overlapping curves prove the symmetry visually, a color-coded verdict card states the result, and a step-by-step algebraic derivation walks through the test. Transformation sliders let you watch shifts break even or odd symmetry in real time.",
+        hubDescription: "See whether any function is even, odd, or neither by plotting f(x) alongside its y-axis reflection f(-x) and its origin rotation -f(-x) on one graph. Overlapping curves prove the symmetry visually, a verdict states the result, and the algebra for each base function walks through the test. Transformation sliders let you watch shifts break even or odd symmetry in real time.",
         category: "Function Properties",
         subCategory: ""
       },
@@ -704,10 +627,9 @@ export default function FunctionSymmetryPage({ instructions, demos,relatedTools,
       script={demos[id].script}
       title={demos[id].title}
       label={`Demo: ${demos[id].title}`}
-      scale={0.6}
       renderText={processContent}
     >
-      <FunctionSymmetry explanations={explanations}/>
+      <ConceptShell concept={symmetryConcept} height={560} />
     </ToolDemoPlayer>
   )
   const withDemo = (row) => ({ ...row, content: [demo(row.id), ...row.content] })
@@ -719,9 +641,9 @@ export default function FunctionSymmetryPage({ instructions, demos,relatedTools,
     { id:'getting-started-with-the-visualizer', title:sectionsContent.obj1.title, link:sectionsContent.obj1.link, content:[sectionsContent.obj1.content] },
     { id:'picking-a-function', title:sectionsContent.obj2.title, link:sectionsContent.obj2.link, content:[demo('picking-a-function'), sectionsContent.obj2.content] },
     { id:'the-three-curves-and-what-overlaps-mean', title:sectionsContent.obj3.title, link:sectionsContent.obj3.link, content:[demo('the-three-curves-and-what-overlaps-mean'), sectionsContent.obj3.content] },
-    { id:'the-verdict-card', title:sectionsContent.obj4.title, link:sectionsContent.obj4.link, content:[demo('the-verdict-card'), sectionsContent.obj4.content] },
-    { id:'the-derivation-block', title:sectionsContent.obj5.title, link:sectionsContent.obj5.link, content:[sectionsContent.obj5.content] },
-    { id:'intersection-markers', title:sectionsContent.obj6.title, link:sectionsContent.obj6.link, content:[sectionsContent.obj6.content] },
+    { id:'the-verdict', title:sectionsContent.obj4.title, link:sectionsContent.obj4.link, content:[demo('the-verdict'), sectionsContent.obj4.content] },
+    { id:'the-algebra-for-each-function', title:sectionsContent.obj5.title, link:sectionsContent.obj5.link, content:[sectionsContent.obj5.content] },
+    { id:'switches-zoom-and-the-concepts-tab', title:sectionsContent.obj6.title, link:sectionsContent.obj6.link, content:[sectionsContent.obj6.content] },
     { id:'transforming-and-breaking-symmetry', title:sectionsContent.obj7.title, link:sectionsContent.obj7.link, content:[demo('transforming-and-breaking-symmetry'), sectionsContent.obj7.content] },
     { id:'what-even-and-odd-mean', title:sectionsContent.obj8.title, link:sectionsContent.obj8.link, content:[sectionsContent.obj8.content] },
     { id:'why-transformations-break-symmetry', title:sectionsContent.obj9.title, link:sectionsContent.obj9.link, content:[sectionsContent.obj9.content] },
@@ -796,12 +718,13 @@ export default function FunctionSymmetryPage({ instructions, demos,relatedTools,
       <br/>
       <h1 className='title' style={{marginTop:'0px',marginBottom:'0px'}}>Function Symmetry</h1>
    <div style={{width:'80%', margin:'auto'}}>
-     <ExplanationDetails title='How to use' instructions={instructions} accent='#4F46E5' />
+     <ExplanationDetails title='How to use' instructions={instructions} accent='#2563EB' />
    </div>
    <br/>
       <br/>
-      <FunctionSymmetry explanations={explanations}/>
-      <br/>
+      <div style={{ width: '94%', maxWidth: 1280, margin: '0 auto 300px' }}>
+        <ConceptShell concept={symmetryConcept} height={660} />
+      </div>
       <SectionTableOfContents sections={genericSections}
         showSecondaryNav={true}
         secondaryNavMode="siblings"

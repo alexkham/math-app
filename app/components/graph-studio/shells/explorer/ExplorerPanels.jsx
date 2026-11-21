@@ -9,6 +9,7 @@ import {
   SignChart, MonotonicityStrip, ParentOverlay,
 } from './ExplorerAtoms.jsx';
 import { Tex } from '../parts/MathText.jsx';
+import { resolveSiteLink } from './siteLinks.js';
 
 // A formula is shown typeset when its LaTeX is known, as text otherwise.
 const math = (tex, fallback) => (tex ? <Tex tex={tex} /> : fallback);
@@ -419,20 +420,24 @@ export function TangentApproxPanel({ data, cursor }) {
 export function TheoryReadingList({ data }) {
   const { routes } = useContext(ExplorerContext);
   const items = [
-    { kind: 'theory', title: `${data.family} functions — foundations`,     href: `${routes.theoryBase}/${slug(data.family)}`,      meta: `${routes.theoryBase}/${slug(data.family)} · 8 min read` },
-    { kind: 'theory', title: 'Domain, range, and restrictions',                  href: `${routes.theoryBase}/domain-range`,               meta: `${routes.theoryBase}/domain-range · 6 min read` },
-    { kind: 'theory', title: 'Reading a graph: extrema, concavity, asymptotes',  href: `${routes.theoryBase}/graph-reading`,              meta: `${routes.theoryBase}/graph-reading · 7 min read` },
+    { kind: 'theory', title: `${data.family} functions — foundations`,     href: `${routes.theoryBase}/${slug(data.family)}`,      meta: `${routes.theoryBase}/${slug(data.family)}` },
+    { kind: 'theory', title: 'Domain, range, and restrictions',                  href: `${routes.theoryBase}/domain-range`,               meta: `${routes.theoryBase}/domain-range` },
+    { kind: 'theory', title: 'Reading a graph: extrema, concavity, asymptotes',  href: `${routes.theoryBase}/graph-reading`,              meta: `${routes.theoryBase}/graph-reading` },
     { kind: 'vt',     title: 'Transformations explorer',                         href: `${routes.toolsBase}/transformations`,             meta: `${routes.toolsBase}/transformations` },
     { kind: 'vt',     title: 'Symmetry visual tool',                             href: `${routes.toolsBase}/symmetry`,                    meta: `${routes.toolsBase}/symmetry` },
     { kind: 'calc',   title: 'Root finder calculator',                           href: `${routes.calculatorBase}/root-finder`,            meta: 'niche-site dedicated calculator', ext: true },
     { kind: 'calc',   title: 'Extrema finder calculator',                        href: `${routes.calculatorBase}/extrema-finder`,         meta: 'niche-site dedicated calculator', ext: true },
     { kind: 'calc',   title: 'Derivative calculator',                            href: `${routes.calculatorBase}/derivative-calculator`,  meta: 'niche-site dedicated calculator', ext: true },
     { kind: 'cls',    title: 'Differentiating polynomials',                      href: `${routes.calculusBase}/power-rule`,               meta: `${routes.calculusBase}/power-rule` },
-    { kind: 'cls',    title: 'Critical points &amp; the first derivative test',  href: `${routes.calculusBase}/critical-points`,          meta: `${routes.calculusBase}/critical-points` },
+    { kind: 'cls',    title: 'Critical points & the first derivative test',  href: `${routes.calculusBase}/critical-points`,          meta: `${routes.calculusBase}/critical-points` },
   ];
   return (
     <div>
-      {items.map((it, i) => <ReadRow key={i} item={it} />)}
+      {items
+        .map(it => ({ ...it, href: resolveSiteLink(it.href), planned: it.href }))
+        .filter((it, i, all) => it.href && all.findIndex(o => o.href === it.href) === i)
+        .map(it => (it.href === it.planned ? it : { ...it, ext: false, meta: it.href }))
+        .map((it, i) => <ReadRow key={i} item={it} />)}
     </div>
   );
 }

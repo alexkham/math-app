@@ -492,7 +492,9 @@ import SectionTableOfContents from '@/app/components/page-components/section/Sec
 import Head from 'next/head'
 import '@/pages/pages.css'
 import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
-import FunctionNewtonMethod from '../../../../app/components/calculus/visualizers/FunctionNewtonMethod'
+// the main tool of the page, and of its demos, is Graph Studio's Concept tool
+import ConceptShell from '@/app/components/graph-studio/shells/ConceptShell.jsx'
+import newtonConcept from '@/app/components/graph-studio/shells/concepts/newton.js'
 import functionNewtonMethodDiagrams from '../../../../app/components/calculus/visualizers/functionNewtonMethodDiagrams'
 import demoUnitFrame from '@/app/components/demo-unit/demoUnitFrame'
 import RelatedTools from '@/app/components/related-tools/RelatedTools'
@@ -544,92 +546,67 @@ export async function getStaticProps(){
 
     obj1: {
       title: `Getting Started with the Visualizer`,
-      content: `The visualizer shows the cubic function $f(x) = x^3 - 2x - 5$ together with its single real root $\\alpha \\approx 2.0946$, marked by a small triangle below the x-axis.
+      content: `The tool has three parts. Across the top runs a bar with the **Function** menu and the buttons for zooming, the starting view, saving a picture and full screen. On the left is the graph. On the right is the explanation, with the controls under it.
 
-The interface has two parts. The left panel holds the graph, three scenario buttons, the **Step** and **Reset** controls, and a row of numeric readouts. The right panel is a tabbed sidebar with three views: **Computation**, **Meaning**, and **Theory**.
-
-There are three ways to drive the tool:
-
-- **Pick a scenario** to animate a preset starting point through a sequence of Newton iterations.
-- **Drag $x_0$** along the x-axis to place your own starting guess.
-- **Click Step** to advance one Newton iteration at a time from your custom $x_0$.
-
-The four readouts under the graph — current iteration index $n$, current iterate $x_n$, function value $f(x_n)$, and the absolute error $|x_n - \\alpha|$ — update live as the animation progresses.`,
+It opens with $f(x) = x^3 - 2x - 5$, whose root is about $2.0945515$, and a starting guess $x_0 = 3$ marked on the x-axis. Two sliders drive the method: **steps** $n$, from $0$ to $6$, and the **starting guess** $x_0$. Two amber labels at the bottom give the current guess $x_n$ and how far $f$ is from zero there, $|f(x_n)|$.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj2: {
-      title: `Choosing a Preset Scenario`,
-      content: `Three buttons sit below the graph, each pinned to a starting value and a label describing what happens next.
+      title: `Starts to Try`,
+      content: `For each function the explanation lists starting values worth trying. On $x^3 - 2x - 5$ they are the three cases of the classic picture:
 
-- **Direct hit** ($x_0 = 3$) — starts on the right side of the root in the smooth basin. Each tangent step pulls the guess sharply toward $\\alpha$ and the error collapses within a few iterations.
-- **Crosses over** ($x_0 = -1$) — starts on the wrong side of the curve. The first tangent crosses zero and the iterate lands in positive territory, after which the method converges normally.
-- **Stalls** ($x_0 = 0.85$) — starts very close to a critical point at $x = \\sqrt{2/3} \\approx 0.816$ where $f'$ is tiny. The tangent comes out nearly horizontal, the correction $f / f'$ blows up, and $x_1$ flies off the chart.
+- **$x_0 = 3$ — a direct hit.** The guesses fall straight down onto the root: after four steps $x_4 = 2.094552$.
+- **$x_0 = -1$ — crossing over.** The first tangent throws the guess to $x_1 = 3$, past the root, and from there it settles.
+- **$x_0 = 0.85$ — a stall.** The tangent there is nearly flat, $f'(0.85) \\approx 0.17$, so the first step lands far away at about $37$.
 
-The third scenario is the failure mode worth studying carefully. Click **Reset** at any time to clear the current scenario and return $x_0$ to its default position for free dragging.`,
+The other functions are $x^2 - 2$, whose root is $\\sqrt{2}$ (the Babylonian method), and $\\cos x - x$, with its single root near $0.739$.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj3: {
-      title: `Stepping Manually from a Custom Start`,
-      content: `To run Newton's method from your own starting point, click **Reset** first if a preset scenario is active.
+      title: `Stepping Through`,
+      content: `Set the **starting guess** $x_0$ anywhere from $-2$ to $4$, then raise **steps** $n$ one at a time. Each step adds an amber tangent segment from the current point on the curve down to the x-axis, a gray drop back up to the curve, and a navy dot for the new guess. Press ▶ beside $n$ to let the steps run by themselves.
 
-Then:
-
-- **Drag the blue dot on the x-axis** to move $x_0$ wherever you want it. The drop line shows the corresponding point $(x_0, f(x_0))$ on the curve.
-- **Click Step** to play one full Newton iteration. The animation marks the current point, draws the tangent, slides down to the new x-intercept, and lifts back to the curve.
-- **Click Step again** to run the next iteration from the updated guess. Each click advances exactly one step, so the convergence (or divergence) unfolds at your own pace.
-
-After every step the History table in the Computation tab grows by one row and the live readouts update. The Step button is only available when no preset scenario is running.`,
+Move $x_0$ while $n$ is above $0$ and the whole path redraws at once, so you can see how the starting point decides where the method goes.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj4: {
-      title: `Reading the Animation`,
-      content: `Every Newton iteration is broken into five visible phases. A banner at the top of the graph names the current phase, so the geometry on screen lines up with the algebra in the side panel.
+      title: `Reading the Steps`,
+      content: `Each step of the method is one triangle on the graph:
 
-- **Mark** — the current guess $P_n$ on the curve pulses briefly to draw attention.
-- **Tangent** — the blue tangent line at $P_n$ extends across the canvas.
-- **To axis** — a marker slides along the tangent down to where it meets the x-axis, locating the next iterate $x_{n+1}$.
-- **To curve** — a dashed line lifts from $x_{n+1}$ up to the curve, locating $P_{n+1}$.
-- **Settle** — a brief pause before the next iteration begins.
+1. From the guess $x_k$ on the axis, a gray line rises to the curve at $(x_k, f(x_k))$.
+2. The tangent there, in amber, runs down to the axis.
+3. Where it meets the axis is the next guess, $x_{k+1} = x_k - \\dfrac{f(x_k)}{f'(x_k)}$, a navy dot labelled $x_1, x_2, \\ldots$
 
-Past iterations fade so the latest step stays prominent. The triangle below the axis marks the true root $\\alpha$, giving you a visual target to compare each iterate against. If the animation halts with a red banner, the iteration has hit a failure mode and an arrow indicates where the off-chart iterate landed.`,
+Near the root the triangles shrink so fast that after a few steps they are too small to see: the error is roughly squared at each step.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj5: {
-      title: `Reading the Computation Tab`,
-      content: `The Computation tab is the numeric companion to the animation. It has three sections that update together with the geometry.
+      title: `The List of Guesses`,
+      content: `Under **Now**, the explanation lists every guess so far, $x_0, x_1, \\ldots, x_n$, each with $|f(x_k)|$ — how far $f$ still is from zero there. Watch the column of $|f|$: near a simple root the number of zeros after the decimal point roughly doubles at each step.
 
-- **Iteration formula** — the Newton step $x_{n+1} = x_n - f(x_n) / f'(x_n)$, shown once as the algorithm's definition.
-- **Current step** — the live values for the running iteration: $f(x_n)$, $f'(x_n)$, the correction $f / f'$, and the resulting $x_{n+1}$. The two outputs are highlighted in blue.
-- **History** — a compact table with one row per iteration so far, showing $n$, $x_n$, $f(x_n)$, and $|x_n - \\alpha|$. The active row is highlighted; failed rows appear in red.
-
-The History table is where quadratic convergence becomes obvious: when the method succeeds, the error column drops by a factor that itself grows at every step.`,
+The labels at the bottom of the graph repeat the last guess $x_n$ and its $|f(x_n)|$.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj6: {
-      title: `Reading the Meaning and Theory Tabs`,
-      content: `The **Meaning** tab opens automatically once an iteration sequence finishes. It shows a colored verdict card explaining what happened.
+      title: `The Verdict and the Concepts Tab`,
+      content: `After the list, the explanation gives a verdict: **converged** once $|f(x_n)|$ is below $0.00001$, **not there yet** otherwise, a warning when the tangent at $x_0$ is **nearly flat**, and **diverged** if the guesses run off.
 
-- **Converged** (blue) — the iteration reached the root. The card explains quadratic convergence and quotes the final error.
-- **Stalls** (red) — the iteration failed. The card identifies the value of $f'(x_0)$ as the culprit and shows where $x_1$ landed.
-
-A second card underneath gives the underlying reason — for success, the asymptotic error formula; for failure, why a small [derivative](!/calculus/derivatives#1) makes the correction blow up.
-
-The **Theory** tab is always available and holds five reference blocks: the definition, the geometric derivation of the Newton step from the tangent equation, the quadratic-convergence statement near a simple root, three common failure modes (flat tangent, cycles, divergence), and a summary of what each statement looks like for the specific cubic on screen.`,
+Above it, the **Concepts** tab holds the theory: the idea of replacing the curve by its tangent, why convergence is quadratic, and the ways the method can fail. The switch **Steps** under the sliders hides or shows the triangles.`,
       before: ``,
       after: ``,
       link: '',
@@ -667,7 +644,7 @@ This explains the dramatic drop in the History table's error column when Newton 
       title: `When Newton's Method Fails`,
       content: `Newton's method can break down in three common ways.
 
-- **Flat tangent** — if $f'(x_n)$ is small relative to $f(x_n)$, the correction $f / f'$ blows up and the next iterate lands far from the root. The Stalls scenario shows this directly: at $x_0 = 0.85$ the derivative $f'(x_0) \\approx 0.167$ is too small, and $x_1$ is sent off the chart.
+- **Flat tangent** — if $f'(x_n)$ is small relative to $f(x_n)$, the correction $f / f'$ blows up and the next iterate lands far from the root. The start $x_0 = 0.85$ shows this directly: at $x_0 = 0.85$ the derivative $f'(x_0) \\approx 0.167$ is too small, and $x_1$ is sent off the chart.
 - **Cycles** — for certain functions and starting points the iteration becomes periodic. A classic example is $f(x) = x^3 - 2x + 2$ with $x_0 = 0$, which oscillates between $0$ and $1$ forever.
 - **Divergence** — for slowly growing functions like $\\arctan(x)$, starting too far from the root makes $|x_n|$ grow without bound rather than converge.
 
@@ -700,7 +677,7 @@ Production root finders defend against these failures by bracketing the root wit
 
     obj11: {
       title: `Direct Hit: Four Steps from x₀ = 3`,
-      content: `The Direct hit scenario starts at $x_0 = 3$, to the right of the root and well inside the smooth basin where $f' $ is large. Four iterations are enough to reach the root to four decimal places.
+      content: `The direct hit starts at $x_0 = 3$, to the right of the root and well inside the smooth basin where $f' $ is large. Four iterations are enough to reach the root to four decimal places.
 
 - $x_0 = 3$ — $f = 16$, $f' = 25$, error $9.1 \\times 10^{-1}$
 - $x_1 = 2.36$ — $f = 3.4243$, $f' = 14.709$, error $2.6 \\times 10^{-1}$
@@ -711,12 +688,12 @@ Read the error figures downward: roughly $10^{-1}$, then $10^{-1}$, then $10^{-2
       before: ``,
       after: `Geometrically the run is uneventful, and that is the point. Every tangent in the picture is steep — $f'$ never drops below 11 after the first step — so each correction $f / f'$ is small and lands the next guess close by. The faded trail shows the iterates bunching up near $\\alpha$ rather than spreading out.
 
-The next step, had the animation continued, would put the error near $10^{-7}$. That is the practical shape of the [quadratic convergence](!#quadratic-convergence) result: a handful of steps from a decent starting guess, and no benefit in asking for more.`,
+The next step, had one more step been taken, would put the error near $10^{-7}$. That is the practical shape of the [quadratic convergence](!#quadratic-convergence) result: a handful of steps from a decent starting guess, and no benefit in asking for more.`,
       link: '',
     },
     obj12: {
       title: `Crosses Over: One Tangent Throws the Guess Across the Root`,
-      content: `The Crosses over scenario starts at $x_0 = -1$, on the far side of the curve where $f(-1) = -4$ and $f'(-1) = 1$. That slope is shallow compared with the function value, so the correction is large:
+      content: `The crossover starts at $x_0 = -1$, on the far side of the curve where $f(-1) = -4$ and $f'(-1) = 1$. That slope is shallow compared with the function value, so the correction is large:
 
 $x_1 = -1 - \\frac{-4}{1} = 3$
 
@@ -724,12 +701,12 @@ The first tangent hurls the guess from $-1$ all the way to $3$, straight past th
       before: ``,
       after: `The overshoot is not a failure. Newton has no notion of which side of the root it is on; it only follows the tangent to the axis. Landing on the opposite side is common and usually harmless, as here, where the crossover happens to deposit the guess in the good basin.
 
-What makes the difference is the ratio $f / f'$, not the sign of anything. At $x_0 = -1$ that ratio is $-4$, large enough to jump the root but not large enough to escape the region. Push the start a little further left and the same mechanism throws the iterate somewhere far less convenient — which is exactly what the [stalling scenario](!#stalls-near-a-critical-point) does with a shallow slope instead of a distant start.`,
+What makes the difference is the ratio $f / f'$, not the sign of anything. At $x_0 = -1$ that ratio is $-4$, large enough to jump the root but not large enough to escape the region. Push the start a little further left and the same mechanism throws the iterate somewhere far less convenient — which is exactly what the [stalling start](!#stalls-near-a-critical-point) does with a shallow slope instead of a distant start.`,
       link: '',
     },
     obj13: {
       title: `Stalls: What Happens Near a Critical Point`,
-      content: `The Stalls scenario starts at $x_0 = 0.85$, deliberately close to the critical point $x = \\sqrt{2/3} \\approx 0.8165$ where $f'$ vanishes. The numbers there are lopsided:
+      content: `The stall starts at $x_0 = 0.85$, deliberately close to the critical point $x = \\sqrt{2/3} \\approx 0.8165$ where $f'$ vanishes. The numbers there are lopsided:
 
 $f(0.85) = -6.0859$, $f'(0.85) = 0.1675$
 
@@ -810,14 +787,14 @@ The practical rule follows directly: **starting points near critical points of $
           `For a simple root &alpha;, e<sub>n+1</sub> &asymp; |f&Prime;(&alpha;) / (2f&prime;(&alpha;))| &middot; e<sub>n</sub><sup>2</sup>. ` +
           `Each correct digit roughly produces two more on the next step &mdash; far faster than bisection&apos;s linear halving. ` +
           `Learn more about ${LNK('direct-hit', 'the direct hit')} and ${LNK('crosses-over', 'the crossover start')} ` +
-          `&middot; ${LNK('preset-scenarios', 'all three scenarios')}`,
+          `&middot; ${LNK('starts-to-try', 'all three scenarios')}`,
       },
       fail: {
         note:
           `The correction f / f&prime; blows up whenever f&prime; is small relative to f. ` +
           `Starts near ${STR('critical points')} of f (where f&prime; &asymp; 0) are unsafe for Newton. ` +
           `Learn more about ${LNK('stalls-near-a-critical-point', 'the stall')} ` +
-          `&middot; ${LNK('preset-scenarios', 'all three scenarios')}`,
+          `&middot; ${LNK('starts-to-try', 'all three scenarios')}`,
       },
     },
   }
@@ -852,7 +829,7 @@ The practical rule follows directly: **starting points near critical points of $
       "@context": "https://schema.org",
       "@type": "WebApplication",
       "name": "Newton's Method Visualizer",
-      "description": "Step through Newton's method on f(x) = x^3 - 2x - 5. Drag x0, run scenarios for fast convergence, crossover, or a stalling failure near a critical point.",
+      "description": "Step through Newton's method on f(x) = x^3 - 2x - 5. Drag x0, try starts for fast convergence, crossover, or a stalling failure near a critical point.",
       "url": "https://www.learnmathclass.com/calculus/visual-tools/newtons-method",
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "Any",
@@ -862,13 +839,12 @@ The practical rule follows directly: **starting points near critical points of $
         "priceCurrency": "USD"
       },
       "featureList": [
-        "Drag the initial guess x_0 along the x-axis to set any starting point for Newton's method",
-        "Step button advances exactly one Newton iteration so the user controls the pace",
-        "Three preset scenarios: a direct hit, a slow crossover, and a stalling failure caused by a near-horizontal tangent",
-        "Five-phase animation per iteration: mark the current guess, draw the tangent, slide to the x-axis, lift back to the curve, settle",
-        "Computation tab shows the live values of f, f-prime, the correction, and the next iterate, plus a growing history table with the error column",
-        "Meaning tab gives a verdict card explaining quadratic convergence on success or diagnosing the failure mode on failure",
-        "Theory tab presents the definition, the geometric derivation, quadratic convergence, common failure modes, and the specific cubic on screen"
+        "Run Newton's method step by step from any starting guess, up to six steps",
+        "Each step drawn as a tangent down to the x-axis and a drop back to the curve",
+        "Three functions: x^3 - 2x - 5 with three classic starting values, x^2 - 2, and cos x - x",
+        "A list of every guess with its distance of f from zero",
+        "A verdict: converged, not there yet, nearly flat tangent, or diverged",
+        "A Concepts tab on quadratic convergence and the ways the method fails"
       ],
       "author": {
         "@type": "Organization",
@@ -930,105 +906,65 @@ The practical rule follows directly: **starting points near critical points of $
 
 
   const instructions = [
-    'Drag the blue dot on the x-axis to place your own starting guess $x_0$; the dashed drop line marks the point $(x_0, f(x_0))$ on the curve. [Learn more about stepping from a custom start](!#manual-stepping)',
-    'The three scenario buttons under the graph, **Direct hit** ($x_0 = 3$), **Crosses over** ($x_0 = -1$) and **Stalls** ($x_0 = 0.85$), animate a preset run: the first two converge to the root, **Stalls** is sent off the chart. [Learn more about the preset scenarios](!#preset-scenarios)',
-    '**Step ▶** plays one Newton iteration from your own $x_0$ and is disabled while a scenario is loaded; **Reset** clears the run and puts $x_0$ back at $3$. [Learn more about manual stepping](!#manual-stepping)',
-    'Each iteration plays in five phases, named in the banner at the top of the graph: mark the guess, draw the tangent, follow it to the x-axis, lift back to the curve, settle. A red banner means the run failed. [Learn more about reading the animation](!#reading-the-animation)',
-    'The readouts under the graph show $n$, $x_n$, $f(x_n)$ and the error $|x_n - \\alpha|$. [Learn more about the readouts](!#getting-started)',
-    'The **Computation** tab gives the Newton step, the current values of $f(x_n)$, $f\'(x_n)$, the correction and $x_{n+1}$, and a **History** table with one row per iteration. [Learn more about the Computation tab](!#the-computation-tab)',
-    'The **Meaning** tab opens by itself when a run ends, with a blue **Converged** or red **Stalls** verdict; **Theory** holds the definition, the derivation, quadratic convergence, failure modes and the numbers for this cubic. [Learn more about the Meaning and Theory tabs](!#the-meaning-and-theory-tabs)',
+    'Pick a function in the **Function** menu at the top; the explanation lists starting values worth trying. [Learn more about the starts to try](!#starts-to-try)',
+    'Set the **starting guess** $x_0$ and raise **steps** $n$ one at a time; each step follows the tangent down to the axis. [Learn more about stepping through](!#stepping-through)',
+    'Each step is a triangle: a gray rise to the curve, an amber tangent down to the axis, a navy dot for the new guess. [Learn more about reading the steps](!#reading-the-steps)',
+    'The explanation lists every guess with $|f(x_k)|$ and gives a verdict; the **Concepts** tab holds the theory. [Learn more about the list](!#the-list-of-guesses) · [the verdict](!#the-verdict-and-the-concepts-tab)',
   ]
 
-  /* Animated demos (ToolDemoPlayer v3) against the real FunctionNewtonMethod tool
-     (opens idle at x0 = 3 on the Computation tab). The tool times its own runs
-     (about 2.36 s per iteration) and opens Meaning by itself when a run ends, so
-     each scenario step waits the run out, clicks Reset first when a run may still
-     be animating (instant replay), and tab steps after a Stalls run glide to the
-     tab for 2.2 s. Every value in a callout was read off the tool. */
+  /* Animated demos (ToolDemoPlayer v3) against the Concept tool (ConceptShell with
+     the Newton data). It opens on x³ − 2x − 5, x₀ = 3, n = 0. Range inputs: 0 = n
+     (steps), 1 = x₀ (starting guess). The Function menu is a <select>. */
   const demos = {
-    'preset-scenarios': {
-      title: 'The three scenarios',
+    'starts-to-try': {
+      title: 'Three starts',
       script: [
-        { at: 'tl', say: `TAP Direct hit · x₀ = 3
-Four tangents walk down to α.
-Meaning opens: CONVERGED, error 1.9e-7.` },
-        { click: { button: '→Direct hit' } },
-        { wait: 10000 },
-        { at: 'tl', say: `TAP Stalls · x₀ = 0.85
-Tangent nearly flat. Red banner:
-x₁ ≈ 37.2, off the chart. STALLS.` },
-        { move: { button: '⚠Stalls' }, ms: 400 },
-        { click: { button: 'Reset', exact: true } },
-        { click: { button: '⚠Stalls' } },
+        { say: `x₀ = 3, DRAG steps → 4
+A direct hit: x₄ = 2.094552,
+|f| about 0.000002.` },
+        { slide: { range: 0 }, to: 4, ms: 1600 },
         { wait: 3000 },
-        { at: 'tl', say: `TAP Crosses over · x₀ = −1
-First tangent throws x₁ to 3,
-then converges. 5 iterations.` },
-        { move: { button: '↻Crosses over' }, ms: 400 },
-        { click: { button: 'Reset', exact: true } },
-        { click: { button: '↻Crosses over' } },
-        { wait: 12200 },
-        { at: 'tl', say: `TAP Reset
-Back to x₀ = 3, n = 0.
-Free start. Computation tab.` },
-        { click: { button: 'Reset', exact: true } },
-        { wait: 2400 },
+        { say: `DRAG x₀ → −1
+Crosses over: the first tangent throws
+the guess to 3, then it settles.` },
+        { slide: { range: 1 }, to: -1, ms: 1500 },
+        { wait: 3200 },
+        { say: `DRAG x₀ → 0.85
+A nearly flat tangent: the first step
+lands near 37; after four it is still at 11.` },
+        { slide: { range: 1 }, to: 0.85, ms: 1500 },
+        { wait: 3200 },
       ],
     },
-    'the-computation-tab': {
-      title: 'Reading the Computation tab',
+    'the-list-of-guesses': {
+      title: 'The list of guesses',
       script: [
-        { at: 'tl', say: `TAP Stalls · x₀ = 0.85
-Run stops after one tangent.
-Meaning tab opens by itself.` },
-        { click: { button: '⚠Stalls' } },
-        { wait: 3000 },
-        { at: 'tl', say: `TAP Computation
-f′(xₙ) = 0.167: tiny.
-correction = −36.334, xₙ₊₁ = 37.184.` },
-        { move: { text: 'Computation' }, ms: 2200 },
-        { click: { text: 'Computation' } },
-        { wait: 2800 },
-        { at: 'tl', say: `TAP Reset
-x₀ = 3: f′ = 25.000, correction 0.640,
-xₙ₊₁ = 2.360. History: one row.` },
-        { click: { button: 'Reset', exact: true } },
-        { wait: 2800 },
-        { at: 'tl', say: `TAP Direct hit, then Computation
-History |err|: 0.905 → 0.265 → 0.033 → 0.001.
-Correct digits roughly double.` },
-        { click: { button: '→Direct hit' } },
-        { wait: 9800 },
-        { click: { text: 'Computation' } },
+        { say: `PICK x² − 2, x₀ = 1
+The Babylonian method for √2.` },
+        { set: 'select', value: 'sqrt2' },
+        { slide: { range: 1 }, to: 1, ms: 800 },
         { wait: 2400 },
+        { say: `DRAG steps → 4
+1.5, 1.416667, 1.414216, 1.414214:
+the correct digits roughly double.` },
+        { slide: { range: 0 }, to: 4, ms: 1600 },
+        { wait: 3200 },
       ],
     },
-    'the-meaning-and-theory-tabs': {
-      title: 'Meaning and Theory tabs',
+    'the-verdict-and-the-concepts-tab': {
+      title: 'Verdict and Concepts',
       script: [
-        { at: 'tl', say: `TAP Theory
-Five blocks: definition, derivation,
-quadratic convergence, failure modes, this cubic.` },
-        { click: { text: 'Theory' } },
-        { wait: 2800 },
-        { at: 'tl', say: `TAP Stalls · x₀ = 0.85
-Meaning opens by itself. Red card:
-f′(x₀) = 0.167, x₁ ≈ 37.2.` },
-        { click: { button: '⚠Stalls' } },
+        { say: `PICK cos x − x, x₀ = 1, steps → 3
+Converged: f is within 0.00001 of zero.` },
+        { set: 'select', value: 'cos' },
+        { slide: { range: 1 }, to: 1, ms: 800 },
+        { slide: { range: 0 }, to: 3, ms: 1200 },
         { wait: 3000 },
-        { at: 'tl', say: `TAP Theory
-Failure modes: flat tangent first.
-Critical points at ±0.816.` },
-        { move: { text: 'Theory' }, ms: 2200 },
-        { click: { text: 'Theory' } },
-        { wait: 2800 },
-        { at: 'tl', say: `TAP Direct hit · x₀ = 3
-Meaning card turns blue: CONVERGED.
-4 iterations, error 1.9e-7.` },
-        { move: { button: '→Direct hit' }, ms: 400 },
-        { click: { button: 'Reset', exact: true } },
-        { click: { button: '→Direct hit' } },
-        { wait: 10000 },
+        { say: `TAP Concepts
+The idea, quadratic convergence,
+and how the method can fail.` },
+        { click: { button: 'Concepts' } },
+        { wait: 3000 },
       ],
     },
   }
@@ -1045,11 +981,11 @@ Meaning card turns blue: CONVERGED.
          schemas,
          seoData: {
            title: "Newton's Method Visualizer | Learn Math Class",
-           description: "Step through Newton's method on f(x) = x^3 - 2x - 5. Drag x0, run scenarios for fast convergence, crossover, or a stalling failure near a critical point.",
+           description: "Step through Newton's method on f(x) = x^3 - 2x - 5. Drag x0, try starts for fast convergence, crossover, or a stalling failure near a critical point.",
            keywords: keyWords.join(", "),
            url: "/calculus/visual-tools/newtons-method",
            name: `Newtons Method Visualizer`,
-           hubDescription: "Drag a starting guess x₀ along the x-axis for f(x) = x³ − 2x − 5 and watch each Newton step draw its tangent, drop to the x-axis, and lift back to the curve. Three preset scenarios show a direct hit, a slow crossover, and a stalling failure when x₀ lands near a critical point where the tangent goes nearly horizontal.",
+           hubDescription: "Drag a starting guess x₀ along the x-axis for f(x) = x³ − 2x − 5 and watch each Newton step draw its tangent, drop to the x-axis, and lift back to the curve. Three starting values show a direct hit, a slow crossover, and a stalling failure when x₀ lands near a critical point where the tangent goes nearly horizontal.",
            category: "Calculus",
            subCategory: "Derivatives",
            svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="56" x2="76" y2="56" stroke="#B5D4F4" stroke-width="0.9"/><line x1="64" y1="56" x2="64" y2="36.8" stroke="#B5D4F4" stroke-width="0.9" stroke-dasharray="2.5,2"/><line x1="44" y1="56" x2="44" y2="51.2" stroke="#B5D4F4" stroke-width="0.9" stroke-dasharray="2.5,2"/><path d="M 24 56 Q 47 56 70 30.6" fill="none" stroke="#85B7EB" stroke-width="1.8"/><line x1="64" y1="36.8" x2="44" y2="56" stroke="#FAC775" stroke-width="1.6"/><line x1="44" y1="51.2" x2="34" y2="56" stroke="#EF9F27" stroke-width="1.6"/><circle cx="64" cy="36.8" r="2.8" fill="#FAC775" stroke="#854F0B" stroke-width="1"/><circle cx="44" cy="51.2" r="2.6" fill="#EF9F27" stroke="#854F0B" stroke-width="1"/><circle cx="24" cy="56" r="3" fill="#97C459" stroke="#27500A" stroke-width="1.2"/><text x="64" y="66" font-family="Georgia,serif" font-size="7" fill="#E6F1FB" text-anchor="middle" font-style="italic">x&#8320;</text><text x="44" y="66" font-family="Georgia,serif" font-size="7" fill="#E6F1FB" text-anchor="middle" font-style="italic">x&#8321;</text></svg>`
@@ -1066,10 +1002,9 @@ export default function NewtonsMethodVisualizer({ instructions, demos,relatedToo
       script={demos[id].script}
       title={demos[id].title}
       label={`Demo: ${demos[id].title}`}
-      scale={0.6}
       renderText={processContent}
     >
-      <FunctionNewtonMethod explanations={explanations}/>
+      <ConceptShell concept={newtonConcept} height={560} />
     </ToolDemoPlayer>
   )
   const withDemo = (row) => ({ ...row, content: [demo(row.id), ...row.content] })
@@ -1096,14 +1031,14 @@ export default function NewtonsMethodVisualizer({ instructions, demos,relatedToo
   const genericSections=[
     plain('obj0', 'key-terms'),
     plain('obj1', 'getting-started'),
-    withDemo(plain('obj2', 'preset-scenarios')),
+    withDemo(plain('obj2', 'starts-to-try')),
     stateRow('obj11', 'direct-hit', 'fast'),
     stateRow('obj12', 'crosses-over', 'cross'),
     stateRow('obj13', 'stalls-near-a-critical-point', 'flat'),
-    stateRow('obj3', 'manual-stepping', 'idle'),
-    plain('obj4', 'reading-the-animation'),
-    withDemo(plain('obj5', 'the-computation-tab')),
-    withDemo(plain('obj6', 'the-meaning-and-theory-tabs')),
+    stateRow('obj3', 'stepping-through', 'idle'),
+    plain('obj4', 'reading-the-steps'),
+    withDemo(plain('obj5', 'the-list-of-guesses')),
+    withDemo(plain('obj6', 'the-verdict-and-the-concepts-tab')),
     plain('obj7', 'what-is-newtons-method'),
     plain('obj8', 'quadratic-convergence'),
     plain('obj9', 'when-newtons-method-fails'),
@@ -1172,13 +1107,12 @@ export default function NewtonsMethodVisualizer({ instructions, demos,relatedToo
    <br/>
    <h1 className='title' style={{marginTop:'0px',marginBottom:'-30px'}}>Newton&apos;s Method</h1>
    <div style={{width:'80%', margin:'auto'}}>
-     <ExplanationDetails title='How to use' instructions={instructions} accent='#4F46E5' />
+     <ExplanationDetails title='How to use' instructions={instructions} accent='#2563EB' />
    </div>
    <br/>
    <br/>
-   {/* zoom, not transform: scale keeps the full layout height and leaves empty space above and below the tool */}
-   <div style={{ zoom: 0.9,width:'80%',margin:'auto'}}>
-   <FunctionNewtonMethod explanations={explanations}/>
+   <div style={{ width: '94%', maxWidth: 1280, margin: '0 auto 300px' }}>
+     <ConceptShell concept={newtonConcept} height={660} />
    </div>
    <br/>
    <SectionTableOfContents sections={genericSections}

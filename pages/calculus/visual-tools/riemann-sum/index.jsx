@@ -490,7 +490,9 @@ import SectionTableOfContents from '@/app/components/page-components/section/Sec
 import Head from 'next/head'
 import '@/pages/pages.css'
 import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
-import FunctionRiemann from '../../../../app/components/functions/riemann/FunctionRiemann'
+// the main tool of the page is Graph Studio's Concept tool; the demos below still drive the earlier tool
+import ConceptShell from '@/app/components/graph-studio/shells/ConceptShell.jsx'
+import riemannConcept from '@/app/components/graph-studio/shells/concepts/riemann.js'
 import functionRiemannDiagrams from '../../../../app/components/functions/riemann/functionRiemannDiagrams'
 import demoUnitFrame from '@/app/components/demo-unit/demoUnitFrame'
 import RelatedTools from '@/app/components/related-tools/RelatedTools'
@@ -546,17 +548,17 @@ export async function getStaticProps(){
 
     obj1: {
       title: `Getting Started`,
-      content: `The page opens with the **Quadratic** family $f(x) = x^2$ loaded, integrating from $a = 0$ to $b = 3$ with $n = 8$ partitions using the **Left** rule. You see:
+      content: `The tool opens with $f(x) = x^2$, integrating from $a = 0$ to $b = 3$ with $n = 8$ strips by the **Left** rule. You see:
 
-• The deep-blue curve of $f$ across the integration window.
+• The blue curve of $f$.
 
-• Eight light-blue rectangles, each with its left edge touching the curve.
+• Eight amber strips, each as tall as the curve at its left edge.
 
 • Dashed gray vertical lines at $a$ and $b$ marking the bounds.
 
-Below the graph, the result card shows three numbers side by side: the approximation $S_n$, the true integral, and the error. A small tag below the error labels the result as **overshoots**, **undershoots**, or **exact**.
+Along the bottom of the graph, small labels give $a$, $b$ and $n$, and three amber labels give the sum $S_n$, the true integral $\\int_a^b f$ and the error. The text on the right works through the current setup and says whether the sum overshoots or undershoots.
 
-To explore, switch between **Left**, **Right**, **Midpoint**, and **Trapezoid** in the **Method** section, drag the **partitions n** slider, or pick a different function family in the left panel.`,
+To explore, choose **Left**, **Right**, **Midpoint** or **Trapezoid** in the tabs on the right, drag the sliders for $a$, $b$ and $n$, or pick another function in the **Function** menu at the top.`,
       before: ``,
       after: ``,
       link: '',
@@ -564,7 +566,7 @@ To explore, switch between **Left**, **Right**, **Midpoint**, and **Trapezoid** 
 
     obj2: {
       title: `The Four Methods`,
-      content: `The **Method** section in the left panel offers four ways to build the approximation. Each samples the function at a different point on each strip:
+      content: `The four tabs above the sliders offer four ways to build the approximation. Each samples the function at a different point of each strip:
 
 • **Left** — sample at the left endpoint. On an increasing function every rectangle sits **below** the curve; on a decreasing function every rectangle sits **above**. Convergence order $O(1/n)$.
 
@@ -574,7 +576,7 @@ To explore, switch between **Left**, **Right**, **Midpoint**, and **Trapezoid** 
 
 • **Trapezoid** — connect the left and right endpoint heights with a straight line. Errors also mostly cancel, opposite in sign to midpoint. Same $O(1/n^2)$ order.
 
-Switching methods changes the picture immediately.`,
+Switching tabs changes the strips, the numbers and the explanation at once; $a$, $b$ and $n$ stay as they are.`,
       before: ``,
       after: ``,
       link: '',
@@ -582,7 +584,7 @@ Switching methods changes the picture immediately.`,
 
     obj3: {
       title: `The Function Families`,
-      content: `Eight families are organized into three groups in the left panel.
+      content: `The **Function** menu at the top lists eight functions in three groups.
 
 **Polynomial** (closed-form [antiderivative](!/calculus/integrals/indefinite#1)):
 
@@ -606,7 +608,7 @@ Switching methods changes the picture immediately.`,
 
 • **Sinc** $f(x) = \\sin(x)/x$ — appears in signal processing.
 
-For the third group the "true" integral is computed numerically with a $4000$-strip trapezoid.`,
+A new function keeps $a$, $b$, $n$ and the rule, and moves the view to fit the curve. The true integral is always worked out numerically, to far more accuracy than the four decimals shown, so it is the same for every family whether or not a formula exists.`,
       before: ``,
       after: ``,
       link: '',
@@ -614,47 +616,47 @@ For the third group the "true" integral is computed numerically with a $4000$-st
 
     obj4: {
       title: `The a, b, and n Sliders`,
-      content: `Three sliders in the **Parameters** section control the integration setup:
+      content: `Three sliders under the tabs control the setup:
 
-• **lower bound a** and **upper bound b** — the endpoints of the integration interval. The dashed gray lines at $a$ and $b$ on the graph follow the sliders. Setting $b < a$ flips the sign of the integral; everything else still works.
+• **lower bound** $a$ and **upper bound** $b$, from $-8$ to $8$ — the endpoints of the interval. The dashed gray lines on the graph follow them. Setting $b < a$ flips the sign of the integral; everything else still works.
 
-• **partitions n** — the number of subintervals (and rectangles or trapezoids). Ranges from $1$ to $80$. As $n$ grows, the rectangles get thinner, fill the area under the curve more tightly, and the error shrinks.
+• **number of strips** $n$, from $1$ to $80$. As $n$ grows the strips get thinner, fill the area under the curve more tightly, and the error shrinks.
 
-The most instructive experiment: fix a method, then slide $n$ from low to high. Watch the error tag in the result card. With the left or right rule, doubling $n$ roughly halves the error. With midpoint or trapezoid, doubling $n$ shrinks the error by about a factor of four.
+Each slider has a ▶ button that runs it back and forth by itself, and the **Speed** buttons set how fast. **Reset** puts $a$, $b$ and $n$ back to $0$, $3$ and $8$.
 
-The **Reset** button next to **Parameters** restores the family defaults.`,
+The most instructive experiment: fix a rule, then move $n$ from low to high and watch the error label. With the left or right rule, doubling $n$ roughly halves the error. With midpoint or trapezoid, doubling $n$ shrinks the error by about a factor of four.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj5: {
-      title: `Reading the Result Card`,
-      content: `The boxed card below the graph displays the three numerical results:
+      title: `Reading the Numbers on the Graph`,
+      content: `Three amber labels along the bottom of the graph give the results:
 
-• **Approximation Sₙ** — the value of the Riemann sum at the current $n$ and method.
+• $S_n$ — the value of the Riemann sum for the current rule and $n$.
 
-• **True integral** — the exact value of $\\int_a^b f(x)\\, dx$. For polynomial and transcendental families this comes from a closed-form antiderivative. For numerical-only families it comes from a high-resolution trapezoid sum and is labeled accordingly.
+• $\\int_a^b f$ — the true value of the integral, the number the sums are closing in on.
 
-• **Error** — the signed difference $S_n - I$. Positive means the Riemann sum is too high (overshoots); negative means too low (undershoots); near zero means the approximation has converged.
+• **error** — the signed difference $S_n - \\int_a^b f$. Positive means the sum is too high (overshoots); negative means too low (undershoots); near zero means the approximation has converged.
 
-The header line above shows the method&apos;s formula symbolically, the current value of $\\Delta x$, and which rule is active. Use the three numbers together: the approximation is what you computed, the true integral is what you wanted, and the error is the gap to close.`,
+Beside them, white or blue labels repeat $a$, $b$ and $n$; a label turns blue once its value has moved from the start. The same three numbers, with $\\Delta x$, open the text on the right. Use them together: the sum is what you computed, the integral is what you wanted, and the error is the gap to close.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj6: {
-      title: `The Error Tag`,
-      content: `Below the error number is a colored tag with one of three values:
+      title: `Overshoots or Undershoots`,
+      content: `Under **Why the sum lands where it does**, the text on the right says in words how the sum compares with the true integral:
 
-• **overshoots** (red) — the Riemann sum is larger than the true integral. The error is positive. Common for the left rule on a decreasing function, or the right rule on an increasing function.
+• **overshoots** — the sum is larger than the integral, by the amount it gives. Common for the left rule on a decreasing function, or the right rule on an increasing function.
 
-• **undershoots** — the Riemann sum is smaller than the true integral. The error is negative. Common for the left rule on an increasing function, or the right rule on a decreasing function.
+• **undershoots** — the sum is smaller. Common for the left rule on an increasing function, or the right rule on a decreasing function.
 
-• **exact** (green) — the absolute error is below the display threshold. Either you found a closed match (the trapezoid rule on a linear function is exact, for example) or $n$ is large enough that the approximation has fully converged.
+• **is essentially exact** — the two differ by less than $0.0001$. Either the rule is exact for this function (the trapezoid rule on a linear function, for example) or $n$ is large enough that the sum has converged.
 
-The endpoint rules (left, right) have predictable signs based on monotonicity. Midpoint and trapezoid usually err in opposite directions, which is why averaging them gives Simpson&apos;s rule — a more advanced technique.`,
+The endpoint rules (left, right) have predictable signs based on monotonicity. Midpoint and trapezoid usually err in opposite directions, which is why combining them gives Simpson&apos;s rule — a more advanced technique.`,
       before: ``,
       after: ``,
       link: '',
@@ -721,6 +723,8 @@ Two other sign conventions are also handled correctly:
     obj10: {
       title: `Related Concepts`,
       content: `**[Definite integrals](!/calculus/integrals/definite)** — the limit of Riemann sums as $n \\to \\infty$. The exact area the approximations are converging to.
+
+[Definite Integral Calculator](!/calculus/calculators/definite-integral-calculator) — the value of that limit for any function and limits, with the signed area shaded.
 
 [Fundamental Theorem of Calculus](!/calculus/visual-tools/fundamental-theorem) — the shortcut for computing definite integrals: find an antiderivative, evaluate at the endpoints, subtract. See the **FTC visualizer**.
 
@@ -793,18 +797,18 @@ They also err in a fixed ratio — the trapezoid error runs about twice the midp
       link: '',
     },
     obj16: {
-      title: `Plot Size, Appearance and the Info Panel`,
-      content: `The row of buttons above the plot sets its size: **S** is $500 \\times 400$, **M** is $700 \\times 550$, **L** is $900 \\times 850$ and **XL** is $1100 \\times 850$ pixels. The current size is printed next to the buttons, and the page opens at $880 \\times 460$. A new size redraws the same curve, strips and dashed lines; nothing about the sum changes.
+      title: `Zoom, Pictures and the Concepts Tab`,
+      content: `The buttons at the top right zoom in and out, return to the starting view, save the graph as a picture and open the tool full screen. Zooming never changes the sum.
 
-**Appearance**, at the bottom of the left panel, holds one control: **Strip color**. The colour you pick fills the strips and tints the result card, the **partitions n** slider, the active **Method** button and the $n$ and rule chips in the **Applied** strip. The **Reset** button next to **Appearance** returns to the default blue.
+The switch **Strips and bounds** under the sliders hides or shows the strips and the dashed lines, leaving the curve alone.
 
-The info panel on the right has two tabs.
+The text on the right has two tabs.
 
-• **Explanation** follows the current setup. It gives the rule and its formula, then $f$, $a$, $b$, $n$ and $\\Delta x$, the values of $S_n$, the true integral and the error, a short paragraph on why the rule over- or undershoots here, and the rule's convergence order. It rewrites itself whenever you change the function, the method or a slider.
+• **Explanation** follows the current setup. It gives the rule and its formula, then $a$, $b$, $n$ and $\\Delta x$, the values of $S_n$, the true integral and the error, a short paragraph on why the rule over- or undershoots here, and the rule's convergence order. It rewrites itself whenever you change the function, the rule or a slider.
 
 • **Concepts** does not change with the controls: what a Riemann sum is, the four rules, convergence order, signed areas, and what happens when there is no closed-form integral.
 
-For the three numbers themselves, see [the result card](!#the-result-card).`,
+For the three numbers themselves, see [the numbers on the graph](!#the-numbers-on-the-graph).`,
       before: ``,
       after: ``,
       link: '',
@@ -909,9 +913,9 @@ For the three numbers themselves, see [the result card](!#the-result-card).`,
         "Adjustable integration bounds a and b plus partition count n from 1 to 80",
         "Eight function families covering polynomial, transcendental, and numerical-only cases",
         "Live display of the Riemann sum, the true integral, and the signed error",
-        "Error tag classifies the approximation as overshoots, undershoots, or exact",
-        "Closed-form antiderivatives where available, high-resolution numerical truth elsewhere",
-        "Accent color picker for the rectangle fill"
+        "An explanation that says whether the sum overshoots, undershoots, or is essentially exact",
+        "A play button on each slider and four speeds",
+        "A Concepts tab on the four rules, convergence order and signed area"
       ],
       "author": {
         "@type": "Organization",
@@ -967,132 +971,102 @@ For the three numbers themselves, see [the result card](!#the-result-card).`,
 
 
   const instructions = [
-    'The **Function** picker on the left lists eight functions in three groups: **Polynomial**, **Transcendental** and **Numerical only**. Tapping one switches the curve and resets $a$, $b$ and $n$ to $0$, $3$ and $8$; the chosen method stays. [Learn more about the function families](!#the-function-families)',
-    'The four **Method** buttons, **Left**, **Right**, **Midpoint** and **Trapezoid**, choose where each strip samples $f$; the shaded strips, the result card and the Explanation tab change at once. [Learn more about the four methods](!#the-four-methods)',
-    'The **Parameters** sliders set **lower bound a** and **upper bound b** (from $-8$ to $8$) and **partitions n** (from $1$ to $80$); the dashed grey lines follow $a$ and $b$, sliding $b$ below $a$ flips the sign of the sum, and **Reset** restores $a = 0$, $b = 3$, $n = 8$. [Learn more about the a, b, and n sliders](!#the-a-b-and-n-sliders)',
-    'The **S**, **M**, **L** and **XL** buttons set the plot size, and **Strip color** under **Appearance** recolours the strips and the result card. [Learn more about plot size and appearance](!#plot-size-appearance-and-info-panel)',
-    'The **Riemann sum** card under the plot shows **Approximation Sₙ**, **True integral** (closed form, or numeric for the two Numerical only functions) and **Error** $= S_n - I$; the **Applied** strip below repeats $a$, $b$, $n$ and the rule. [Learn more about reading the result card](!#the-result-card)',
-    'The tag under the error reads **overshoots** (red), **undershoots** or **exact** (green). [Learn more about the error tag](!#the-error-tag)',
-    'The info panel has two tabs: **Explanation** works through the current setup and why the rule over- or undershoots, **Concepts** covers the four rules and convergence order. [Learn more about the info panel](!#plot-size-appearance-and-info-panel)',
+    'The **Function** menu at the top lists eight functions in three groups: **Polynomial**, **Transcendental** and **Numerical only**. A new function keeps $a$, $b$, $n$ and the rule. [Learn more about the function families](!#the-function-families)',
+    'The tabs **Left**, **Right**, **Midpoint** and **Trapezoid** choose where each strip samples $f$; the strips, the numbers and the explanation change at once. [Learn more about the four methods](!#the-four-methods)',
+    'The sliders set the **lower bound** $a$ and **upper bound** $b$ (from $-8$ to $8$) and the **number of strips** $n$ (from $1$ to $80$); ▶ runs a slider by itself, **Speed** sets how fast, and **Reset** restores $a = 0$, $b = 3$, $n = 8$. [Learn more about the sliders](!#the-a-b-and-n-sliders)',
+    'The amber labels along the bottom of the graph give $S_n$, the true integral and the error $S_n - \\int_a^b f$. [Learn more about the numbers](!#the-numbers-on-the-graph)',
+    'The text on the right says whether the sum **overshoots**, **undershoots** or **is essentially exact**. [Learn more about overshooting and undershooting](!#overshoots-or-undershoots)',
+    'Its two tabs: **Explanation** works through the current setup, **Concepts** covers the four rules and convergence order. The buttons at the top zoom, save a picture and open full screen. [Learn more about the Concepts tab](!#zoom-pictures-and-the-concepts-tab)',
   ]
 
-  /* Animated demos (ToolDemoPlayer v3) against the real FunctionRiemann tool
-     (opens on Quadratic, Left, a = 0, b = 3, n = 8). Range inputs in DOM order:
-     0 = lower bound a, 1 = upper bound b, 2 = partitions n. Every value in a
-     callout was read off the tool. A new function resets a, b, n; the method stays. */
+  /* Animated demos (ToolDemoPlayer v3) against the Concept tool (ConceptShell with
+     the Riemann data). It opens on Quadratic, Left, a = 0, b = 3, n = 8. Range inputs in
+     order: 0 = a, 1 = b, 2 = n. The Function menu is a <select>, set by option value.
+     Every number in a callout was read off the tool. */
   const demos = {
     'the-four-methods': {
       title: 'The four methods',
       script: [
+        { say: `LEFT, n = 8
+Every strip is short of the curve.
+S₈ = 7.3828, error −1.6172.` },
+        { wait: 2600 },
         { say: `TAP Right
 Each top meets the curve at its right edge.
-S₈ = 10.7578. Error +1.7578: OVERSHOOTS.` },
-        { click: { button: 'Right', exact: true } },
-        { wait: 2600 },
-        { say: `TAP Midpoint
-Tops cross the curve mid-strip.
-S₈ = 8.9648. Error −0.0352.` },
-        { click: { button: 'Midpoint', exact: true } },
-        { wait: 2600 },
-        { say: `TAP Trapezoid
-Slanted caps: chord between strip edges.
-S₈ = 9.0703. Error +0.0703, opposite sign.` },
-        { click: { button: 'Trapezoid', exact: true } },
+S₈ = 10.7578, error +1.7578: overshoots.` },
+        { click: { button: 'Right' } },
         { wait: 2800 },
-        { say: `TAP Left
-Every top under the rising curve.
-S₈ = 7.3828. Error −1.6172: UNDERSHOOTS.` },
-        { click: { button: 'Left', exact: true } },
+        { say: `TAP Midpoint
+Errors cancel inside each strip.
+S₈ = 8.9648, error only −0.0352.` },
+        { click: { button: 'Midpoint' } },
+        { wait: 2800 },
+        { say: `TAP Trapezoid
+Slanted tops; the error flips sign:
+S₈ = 9.0703, error +0.0703.` },
+        { click: { button: 'Trapezoid' } },
         { wait: 2800 },
       ],
     },
     'the-function-families': {
-      title: 'Function families and the error tag',
+      title: 'Other functions',
       script: [
-        { say: `TAP Cosine
-cos x falls on [0, 3]. Left tops sit above.
-S₈ = 0.5126 vs 0.1411. OVERSHOOTS, red.` },
-        { click: { button: 'Cosine', exact: true } },
-        { wait: 2800 },
-        { say: `TAP Right
-Right edge now the low side.
-S₈ = −0.2337. Error −0.3748: UNDERSHOOTS.` },
-        { click: { button: 'Right', exact: true } },
+        { say: `PICK Sine
+a, b and n stay: 0 to 3, 8 strips.
+True integral 1 − cos 3 ≈ 1.99.` },
+        { set: 'select', value: 'sine' },
+        { wait: 3000 },
+        { say: `PICK Gaussian bump
+No formula for its integral.
+The true value, worked out numerically: 1.2499.` },
+        { set: 'select', value: 'bump' },
+        { wait: 3200 },
+        { say: `TAP Midpoint
+Already within 0.0002 of it.` },
+        { click: { button: 'Midpoint' } },
         { wait: 2600 },
-        { say: `TAP Identity
-f(x) = x. True integral 4.5, closed form.
-Right rule: +0.5625, OVERSHOOTS.` },
-        { click: { button: 'Identity', exact: true } },
-        { wait: 2600 },
-        { say: `TAP Trapezoid
-Chords lie on the line.
-S₈ = 4.5. Tag turns green: EXACT.` },
-        { click: { button: 'Trapezoid', exact: true } },
-        { wait: 2600 },
-        { say: `TAP Gaussian bump
-No closed form. True integral 1.2499
-from numeric (n=4000 trap).` },
-        { click: { button: 'Gaussian bump', exact: true } },
-        { wait: 2800 },
       ],
     },
     'the-a-b-and-n-sliders': {
-      title: 'The a, b and n sliders',
+      title: 'More strips, smaller error',
       script: [
         { say: `DRAG n → 16
-Strips half as wide: Δx = 0.1875.
-Left error −1.6172 → −0.8262. Halved.` },
+Left rule: S₁₆ = 8.1738.
+Error −0.8262, about half of before.` },
         { slide: { range: 2 }, to: 16, ms: 1400 },
-        { wait: 2800 },
+        { wait: 2600 },
         { say: `DRAG n → 32
-Halved again: error −0.4175.
-Left rule is O(1/n).` },
+S₃₂ = 8.5825, error −0.4175.
+Halved again.` },
         { slide: { range: 2 }, to: 32, ms: 1400 },
         { wait: 2600 },
-        { say: `DRAG b → −3
-b below a: Δx negative, signs flip.
-True integral −9. S₃₂ = −8.5825.` },
-        { slide: { range: 1 }, to: -3, ms: 1600 },
+        { say: `DRAG b → 2
+The interval shrinks to [0, 2].
+True integral 8/3 ≈ 2.6667.` },
+        { slide: { range: 1 }, to: 2, ms: 1400 },
         { wait: 2800 },
-        { say: `DRAG a → −3
-a = b: every strip has zero width.
-S₃₂ = 0. Tag: EXACT.` },
-        { slide: { range: 0 }, to: -3, ms: 1600 },
-        { wait: 2600 },
-        { say: `TAP Reset
-Back to a = 0, b = 3, n = 8.
-S₈ = 7.3828.` },
-        { click: { button: 'Reset', exact: true, nth: 0 } },
-        { wait: 2400 },
+        { say: `PRESS Reset
+Back to a = 0, b = 3, n = 8.` },
+        { click: { button: 'Reset' } },
+        { wait: 1800 },
       ],
     },
-    'plot-size-appearance-and-info-panel': {
-      title: 'Plot size and info panel',
+    'zoom-pictures-and-the-concepts-tab': {
+      title: 'The Concepts tab',
       script: [
-        { say: `TAP L
-Plot 900 × 850.
-Same curve, same strips.` },
-        { click: { button: 'L', exact: true } },
-        { wait: 2400 },
-        { say: `TAP S
-Compact plot, 500 × 400.` },
-        { click: { button: 'S', exact: true } },
-        { wait: 2200 },
         { say: `TAP Concepts
-Fixed text: the four rules,
+What a Riemann sum is, the four rules,
 convergence order, signed areas.` },
-        { click: { button: 'Concepts', exact: true } },
-        { wait: 2600 },
+        { click: { button: 'Concepts' } },
+        { wait: 3200 },
         { say: `TAP Explanation
-Current setup: f, a, b, n, Δx,
-S₈, true integral, error.` },
-        { click: { button: 'Explanation', exact: true } },
-        { wait: 2600 },
-        { say: `TAP Midpoint
-Explanation rewrites for the new rule:
-Midpoint Riemann sum, O(1/n²).` },
-        { click: { button: 'Midpoint', exact: true } },
-        { wait: 2800 },
+Back to the current setup.` },
+        { click: { button: 'Explanation' } },
+        { wait: 2200 },
+        { say: `UNTICK Strips and bounds
+Only the curve is left.` },
+        { set: 'input[type="checkbox"]', value: false },
+        { wait: 2200 },
       ],
     },
   }
@@ -1132,10 +1106,9 @@ export default function RiemannSumVisualizer({ instructions, demos,relatedTools,
       script={demos[id].script}
       title={demos[id].title}
       label={`Demo: ${demos[id].title}`}
-      scale={0.6}
       renderText={processContent}
     >
-      <FunctionRiemann explanations={explanations}/>
+      <ConceptShell concept={riemannConcept} height={560} />
     </ToolDemoPlayer>
   )
   const withDemo = (row) => ({ ...row, content: [demo(row.id), ...row.content] })
@@ -1169,9 +1142,9 @@ export default function RiemannSumVisualizer({ instructions, demos,relatedTools,
     stateRow('obj14', 'trapezoid-rule', 'trap'),
     withDemo(plain('obj3', 'the-function-families')),
     withDemo(plain('obj4', 'the-a-b-and-n-sliders')),
-    plain('obj5', 'the-result-card'),
-    plain('obj6', 'the-error-tag'),
-    withDemo(plain('obj16', 'plot-size-appearance-and-info-panel')),
+    plain('obj5', 'the-numbers-on-the-graph'),
+    plain('obj6', 'overshoots-or-undershoots'),
+    withDemo(plain('obj16', 'zoom-pictures-and-the-concepts-tab')),
     plain('obj7', 'what-is-a-riemann-sum'),
     plain('obj8', 'convergence-and-error'),
     plain('obj9', 'signed-area'),
@@ -1234,11 +1207,13 @@ export default function RiemannSumVisualizer({ instructions, demos,relatedTools,
       <br/>
       <h1 className='title' style={{marginTop:'0px',marginBottom:'0px'}}>Riemann Sum</h1>
    <div style={{width:'80%', margin:'auto'}}>
-     <ExplanationDetails title='How to use' instructions={instructions} accent='#4F46E5' />
+     <ExplanationDetails title='How to use' instructions={instructions} accent='#2563EB' />
    </div>
    <br/>
       <br/>
-      <FunctionRiemann explanations={explanations}/>
+      <div style={{ width: '94%', maxWidth: 1280, margin: '0 auto 300px' }}>
+        <ConceptShell concept={riemannConcept} height={660} />
+      </div>
       <br/>
       <SectionTableOfContents sections={genericSections}
         showSecondaryNav={true}

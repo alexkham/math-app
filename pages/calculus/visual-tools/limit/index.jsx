@@ -492,7 +492,9 @@ import SectionTableOfContents from '@/app/components/page-components/section/Sec
 import Head from 'next/head'
 import '@/pages/pages.css'
 import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
-import FunctionLimit from '../../../../app/components/functions/limit/FunctionLimit'
+// the main tool of the page, and of its demos, is Graph Studio's Concept tool
+import ConceptShell from '@/app/components/graph-studio/shells/ConceptShell.jsx'
+import limitConcept from '@/app/components/graph-studio/shells/concepts/limit.js'
 import functionLimitDiagrams from '../../../../app/components/functions/limit/functionLimitDiagrams'
 import demoUnitFrame from '@/app/components/demo-unit/demoUnitFrame'
 import RelatedTools from '@/app/components/related-tools/RelatedTools'
@@ -546,19 +548,11 @@ export async function getStaticProps(){
 
     obj1: {
       title: `Getting Started`,
-      content: `The page opens with the **Hole** family $f(x) = (x^2 - 1)/(x - 1)$ already loaded, centered at $c = 1$. You see:
+      content: `The tool has three parts. Across the top runs a bar with the **Function** menu and the buttons for zooming, the starting view, saving a picture and full screen. On the left is the graph. On the right is the explanation, with the controls under it.
 
-• The blue curve of $f$, with a gap at the hole.
+The graph shows the function in blue and a dashed vertical line at the point $x = c$ being studied. Two amber dots are the **probes** at $c - \\varepsilon$ and $c + \\varepsilon$; light blue dashed lines mark the one-sided limits $L^-$ and $L^+$ when they are finite, with hollow dots at $(c, L^\\pm)$, and a navy dot marks $f(c)$ when it exists.
 
-• A dashed light-blue horizontal line at $L^{-} = L^{+} = 2$.
-
-• A dashed gray vertical line at $x = c$.
-
-• Two dots at $(c - \\varepsilon, f(c - \\varepsilon))$ and $(c + \\varepsilon, f(c + \\varepsilon))$ that move when you drag the $\\varepsilon$ slider.
-
-Below the graph, the **From the left** and **From the right** cards report the numerical values approaching $L^{-}$ and $L^{+}$ as $\\varepsilon$ shrinks. The card below that gives the two-sided limit verdict and the continuity classification.
-
-To explore quickly, switch families in the left panel — the discontinuity zoo covers every canonical case you&apos;d meet in a first calculus course.`,
+The tool opens with the quadratic $x^2$ at $c = 1$: everything agrees, and the verdict is **continuous**. Pick another function to meet the other cases.`,
       before: ``,
       after: ``,
       link: '',
@@ -566,33 +560,19 @@ To explore quickly, switch families in the left panel — the discontinuity zoo 
 
     obj2: {
       title: `The Discontinuity Zoo`,
-      content: `Seven function families are organized into six groups:
+      content: `The **Function** menu holds seven functions, one for each behaviour at a point:
 
-**Continuous (control):**
+**Continuous:** the quadratic $x^2$ at $c = 1$ — the control case.
 
-• **Quadratic** — $f(x) = x^2$ at $c = 1$. Everything agrees; the baseline.
+**Removable:** the hole $\\dfrac{x^2 - 1}{x - 1}$ at $c = 1$ — both sides approach $2$, but $f(1)$ is not defined.
 
-**Removable:**
+**Jump:** the step $x$ for $x < 0$, $x + 1$ for $x \\geq 0$ — the sides approach $0$ and $1$.
 
-• **Hole** — $(x^2 - 1)/(x - 1)$ at $c = 1$. Limit exists; $f(c)$ is undefined.
+**Infinite:** $\\dfrac{1}{x^2}$ (both sides to $+\\infty$) and $\\dfrac{1}{x}$ (opposite signs) at $c = 0$.
 
-**Jump:**
+**Oscillating:** $\\sin(1/x)$ at $0$ — no one-sided limit at all.
 
-• **Step** — piecewise $x$ on the left and $x + 1$ on the right of $c = 0$. Finite one-sided limits, different values.
-
-**Infinite:**
-
-• **1/x²** — both one-sided limits go to $+\\infty$ at $c = 0$.
-
-• **1/x** — left limit goes to $-\\infty$, right to $+\\infty$ at $c = 0$.
-
-**Oscillating:**
-
-• **sin(1/x)** — neither one-sided limit exists at $c = 0$. The function bounces infinitely fast.
-
-**One-sided:**
-
-• **Square root** — $\\sqrt{x}$ at $c = 0$. Only defined on the right; the left limit is undefined.`,
+**One-sided:** $\\sqrt{x}$ at $0$ — only the right side exists.`,
       before: ``,
       after: ``,
       link: '',
@@ -600,113 +580,62 @@ To explore quickly, switch families in the left panel — the discontinuity zoo 
 
     obj3: {
       title: `The Epsilon Slider`,
-      content: `The **distance ε** slider controls how close to $c$ we probe. As you drag $\\varepsilon$ toward zero:
+      content: `The slider $d$ sets the distance of the probes from $c$ as $\\varepsilon = 10^d$: from $10^{0.3} \\approx 2$ down to $10^{-3} = 0.001$. A power of ten makes very small distances easy to reach — each step left on the slider shrinks $\\varepsilon$ by the same factor.
 
-• The two approach dots move toward the vertical line at $c$.
-
-• The numbers in the **From the left** and **From the right** cards march toward $L^{-}$ and $L^{+}$.
-
-• The marker positions on the graph close in on the limit lines.
-
-The slider is on a **logarithmic scale**, ranging from about $\\varepsilon = 2$ (the top of the slider is $10^{0.3}$) down to $\\varepsilon = 10^{-3}$. Each tick is roughly an order of magnitude, so very small values of $\\varepsilon$ are easy to reach precisely.
-
-This mirrors the formal definition of a limit: for the limit to equal $L$, the value $f(x)$ must get **arbitrarily close** to $L$ when $x$ gets sufficiently close to $c$. Shrinking $\\varepsilon$ is the visual equivalent of "as close as you like".
-
-The **Reset** button next to **Parameters** restores the default $\\varepsilon = 0.5$.`,
+As you drag $d$ down, the two amber probes close in on $x = c$ from both sides, and their heights $f(c - \\varepsilon)$ and $f(c + \\varepsilon)$ head for $L^-$ and $L^+$. That is what a limit means: getting as close as you like. Press ▶ to let $d$ run by itself.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj4: {
-      title: `The Approach Bar`,
-      content: `Two cards below the graph track the numerical approach side by side.
+      title: `The Numbers on the Graph`,
+      content: `Three amber labels along the bottom of the graph give the current numbers:
 
-**From the left** ($x \\to c^{-}$) shows:
+• $\\varepsilon$ — the distance of the probes from $c$.
+• $f(c - \\varepsilon)$ — the height of the left probe.
+• $f(c + \\varepsilon)$ — the height of the right probe.
 
-• $x = c - \\varepsilon$, the current probing position on the left.
-
-• $f(x)$ at that position.
-
-• $L^{-}$, the left limit value (the target).
-
-**From the right** ($x \\to c^{+}$) shows the same triple for the right side.
-
-The middle "$\\downarrow$ as $\\varepsilon \\to 0$" arrow is a reminder that the $f(x)$ row is the dynamic quantity converging to the $L$ row below it. Watch the digits stabilize as $\\varepsilon$ shrinks.
-
-This is the calculator-style version of the geometric picture above. When the limit exists, both $f(x)$ rows converge to the same number. When one of them fails to settle (oscillating family) or runs off to infinity, the limit does not exist.`,
+For the hole at $\\varepsilon = 0.01$ they read $1.99$ and $2.01$, closing in on $2$ from both sides; for $1/x$ they read $-100$ and $100$, running off in opposite directions. Where the function is not defined — the left of $\\sqrt{x}$ — the label shows a dash.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj5: {
-      title: `The Three Limit Cards`,
-      content: `The boxed card below the approach bar displays the analytic limit values for the current family:
+      title: `The One-Sided Limits`,
+      content: `Under **For this function**, the explanation states the exact one-sided limits and the value at $c$:
 
-• **Left limit L⁻** — the analytic value of $\\lim_{x \\to c^{-}} f(x)$. May be a finite number, $+\\infty$, $-\\infty$, or DNE.
+• $L^-$ — the limit from the left, a number, $+\\infty$, $-\\infty$, or "does not exist".
+• $L^+$ — the limit from the right, likewise.
+• $f(c)$ — the value at the point, or "not defined".
 
-• **Right limit L⁺** — same for $\\lim_{x \\to c^{+}} f(x)$.
-
-• **Two-sided limit** — the common value when $L^{-}$ and $L^{+}$ agree and are finite, otherwise DNE.
-
-Reading the row tells you exactly which kind of behavior is happening at $c$:
-
-• Both finite, equal → limit exists.
-
-• Both finite, different → jump discontinuity.
-
-• Either infinite → infinite discontinuity.
-
-• Either DNE (analytical, not numerical) → oscillation or undefined-on-a-side.
-
-These are the analytic values the approach bar should be converging to as $\\varepsilon$ shrinks.`,
+These are the targets the probes head for. On the graph, a finite $L^-$ or $L^+$ is a light blue dashed line with a hollow dot at $x = c$; $f(c)$, when it exists, is the filled navy dot.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj6: {
-      title: `The Two Verdict Rows`,
-      content: `Below the three cards are two verdict rows that compress the analysis into plain language.
+      title: `The Verdict`,
+      content: `Below the one-sided limits, the **verdict** names what happens at $c$:
 
-**Limit verdict** — names the limit&apos;s status with a tag:
-
-• **limit exists** — both one-sided limits agree on a finite value.
-
-• **DNE (jump)** — finite but different one-sided limits.
-
-• **DNE (infinite)** — at least one limit is $\\pm\\infty$.
-
-• **DNE (oscillating)** — neither one-sided limit settles, like $\\sin(1/x)$ near $0$.
-
-• **DNE (one-sided only)** — function only defined on one side of $c$.
-
-**Continuity verdict** — names the discontinuity at $c$:
-
-• **continuous** — limit exists, $f(c)$ defined, and they agree.
-
-• **removable** — limit exists but $f(c)$ doesn&apos;t match (or is undefined). Patching $f(c)$ fixes it.
-
-• **jump**, **infinite**, **essential** — the unpatchable cases. No single value of $f(c)$ can repair the discontinuity.`,
+• **Continuous** — $L^- = L^+ = f(c)$.
+• **Removable** — the limit exists, but $f(c)$ is missing or different; defining it would fill the hole.
+• **Jump** — $L^-$ and $L^+$ are finite but differ: no two-sided limit.
+• **Infinite** — a side goes to $\\pm\\infty$: a vertical asymptote.
+• **Oscillating** — no one-sided limit, because the function never settles.
+• **One-sided** — only one side exists.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj7: {
-      title: `Display Toggles`,
-      content: `The **Display** section in the left panel lets you hide layers when one gets in the way:
+      title: `The Switch and Zoom`,
+      content: `The switch **Limits and probes** under the slider hides or shows the dashed lines, the probes and the dots, leaving the curve alone.
 
-• **f(x)** — toggles the function curve. Off, just the limit lines and approach markers remain.
-
-• **L⁻, L⁺** — toggles the horizontal limit reference lines and the hollow circles at $(c, L^{\\pm})$. Off, the picture loses its analytic target.
-
-• **x = c** — toggles the dashed vertical line at $c$. Off, the location of $c$ is implied only by the markers and the family info.
-
-• **approach** — toggles the two moving probe dots at $(c \\pm \\varepsilon, f(c \\pm \\varepsilon))$. Off, the picture is static; the slider still controls the approach card numbers.
-
-The **Accent color** picker at the bottom recolors the active highlight throughout the tool — useful for screenshots or personal preference.`,
+The buttons at the top right zoom in and out, return to the starting view, save the graph as a picture and open the tool full screen. Zooming in around $c$ while shrinking $\\varepsilon$ is the clearest way to watch the probes close in.`,
       before: ``,
       after: ``,
       link: '',
@@ -801,7 +730,7 @@ At $\\varepsilon = 0.5$: $f(0.5) = 1.5$, $f(1.5) = 2.5$. Both one-sided limits a
       before: ``,
       after: `This family makes the sharpest point in the whole tool: **the limit does not care what happens at $c$**. Its definition only involves $x$ near $c$ with $x \\neq c$, so the missing value is irrelevant to it. The limit is $2$ regardless.
 
-That is why the verdict rows split the way they do. The limit row passes; the continuity row fails. Filling the hole with $f(1) = 2$ would repair continuity without changing the limit at all.`,
+That is why the verdict says removable: the limit exists, but continuity fails. Filling the hole with $f(1) = 2$ would repair continuity without changing the limit at all.`,
       link: '',
     },
     obj13: {
@@ -860,17 +789,18 @@ That is why one-sided limits are worth having as their own notion. $\\lim_{x \\t
       link: '',
     },
     obj18: {
-      title: `Plot Size, Applied Strip and Info Panel`,
-      content: `The **S**, **M**, **L** and **XL** buttons above the plot set its size, and the readout next to **Maximize** prints it: **S** is $500 \\times 400$, **M** $700 \\times 550$, **L** $900 \\times 850$ and **XL** $1100 \\times 850$. The page opens at $880 \\times 460$, which is none of the four. The plot never grows wider than its column, so on most screens the buttons mainly change its height. The curve, the limit lines and the markers are redrawn at the new size; the numbers below the plot do not change.
+      title: `The Concepts Tab`,
+      content: `Above the explanation, the **Concepts** tab holds a page that does not change with the controls:
 
-The **Applied** strip at the bottom of the middle column repeats the two values the picture depends on: $c$, fixed by the family, and $\\varepsilon$, set by the slider. Its last tag, **L⁻ = L⁺ ⇒ limit exists**, is the rule itself and reads the same for every family; the verdict for the current family is in [the two verdict rows](!#the-two-verdict-rows) above it.
+• one-sided and two-sided limits, and when the two-sided limit exists;
+• the four kinds of discontinuity — removable, jump, infinite, oscillating;
+• why $f(c)$ does not decide the limit.
 
-The info panel on the right has two tabs. **Explanation** is the live one: the family&apos;s description, its equation and $c$, the current samples $f(c - \\varepsilon)$ and $f(c + \\varepsilon)$, both one-sided limits, the verdict, and a closing note that links to the section on that family. **Concepts** is fixed text on one-sided and two-sided limits. For the definition behind both, see [what is a limit](!#what-is-a-limit).`,
+Switch back to **Explanation** for the current function.`,
       before: ``,
       after: ``,
       link: '',
     }
-
   }
 
 
@@ -971,13 +901,12 @@ The info panel on the right has two tabs. **Explanation** is the live one: the f
         "priceCurrency": "USD"
       },
       "featureList": [
-        "Plot a function with horizontal reference lines for the left and right limit values",
-        "Slide epsilon on a logarithmic scale to watch f at c minus epsilon and c plus epsilon approach the one-sided limits",
-        "Seven function families covering every canonical discontinuity pattern",
-        "Numeric approach cards showing the converging values from the left and from the right",
-        "Live verdict for both the two-sided limit and the type of discontinuity at c",
-        "Toggle the function curve, limit lines, vertical reference, and approach markers independently",
-        "Accent color picker for the live highlight"
+        "Seven functions covering every standard behaviour at a point: continuous, removable, jump, infinite, oscillating, one-sided",
+        "An epsilon slider on a power-of-ten scale, with probes at c minus epsilon and c plus epsilon",
+        "Labels giving epsilon and both probe values",
+        "Light blue lines and hollow dots for the one-sided limits, a filled dot for f(c)",
+        "The exact one-sided limits and a verdict for each function",
+        "A Concepts tab on one-sided limits and the kinds of discontinuity"
       ],
       "author": {
         "@type": "Organization",
@@ -1033,142 +962,78 @@ The info panel on the right has two tabs. **Explanation** is the live one: the f
 
 
   const instructions = [
-    'The **Function** picker on the left lists seven families under six headings, from **Continuous (control)** to **One-sided**; tapping one loads it with its own $c$ and resets $\\varepsilon$ to $0.5$. [Learn more about the discontinuity zoo](!#the-discontinuity-zoo)',
-    'The **Display** checkboxes **f(x)**, **L⁻, L⁺**, **x = c** and **approach** each hide or show one layer, and the legend under the plot lists only the layers that are on; **Accent color** under **Appearance** recolours the highlights. [Learn more about the display toggles](!#display-toggles)',
-    'The **distance ε** slider under **Parameters** sets how far from $c$ the two samples are taken, on a logarithmic scale down to $\\varepsilon = 0.001$; **Reset** returns it to $0.5$. [Learn more about the epsilon slider](!#the-epsilon-slider)',
-    'The plot draws $f$ as a solid blue curve, the limit values as dashed light-blue lines, $x = c$ as a dashed grey line, and the two samples as dots at $c - \\varepsilon$ and $c + \\varepsilon$. [Learn more about getting started](!#getting-started)',
-    'The **From the left** and **From the right** cards print $x$, $f(x)$ and the target $L^-$ or $L^+$; shrink $\\varepsilon$ and the $f(x)$ row closes in on the target. [Learn more about the approach bar](!#the-approach-bar)',
-    'The **Limit at x = c** box shows three cards, **Left limit L⁻**, **Right limit L⁺** and **Two-sided limit**, each holding a number, $+\\infty$, $-\\infty$ or DNE. [Learn more about the three limit cards](!#the-three-limit-cards)',
-    'Under the cards, the first verdict row tags the limit, for example **limit exists** or **DNE (jump)**, and the second gives $f(c)$ and tags the point, for example **continuous** or **removable**. [Learn more about the two verdict rows](!#the-two-verdict-rows)',
-    'The **S**, **M**, **L** and **XL** buttons set the plot size, the **Applied** strip repeats $c$ and $\\varepsilon$, and the info panel tabs **Explanation** and **Concepts** give the live reading and the theory. [Learn more about the plot size, applied strip and info panel](!#plot-size-applied-strip-and-info-panel)',
+    'Pick a function in the **Function** menu at the top: continuous, a hole, a jump, two infinite cases, an oscillation, a one-sided function. [Learn more about the seven functions](!#the-discontinuity-zoo)',
+    'Drag the slider $d$ down to shrink the distance $\\varepsilon = 10^d$; the two amber probes close in on $c$. [Learn more about the epsilon slider](!#the-epsilon-slider)',
+    'The labels on the graph give $\\varepsilon$, $f(c - \\varepsilon)$ and $f(c + \\varepsilon)$. [Learn more about the numbers](!#the-numbers-on-the-graph)',
+    'The explanation states $L^-$, $L^+$ and $f(c)$, and the verdict at $c$. [Learn more about the one-sided limits](!#the-one-sided-limits) · [the verdict](!#the-verdict)',
+    'The switch hides the limit lines and probes; the **Concepts** tab explains limits in general. [Learn more about the Concepts tab](!#the-concepts-tab)',
   ]
 
-  /* Animated demos (ToolDemoPlayer v3) against the real FunctionLimit tool
-     (opens on Hole, c = 1, eps = 0.5). One range input: 0 = distance eps, on a
-     log10 scale (-1 = 0.1, -2 = 0.01). Picking a family resets eps to 0.5.
-     Checkboxes in DOM order: 0 f(x), 1 L lines, 2 x = c, 3 approach.
-     Reset buttons: nth 0 = Parameters, nth 1 = Appearance. */
+  /* Animated demos (ToolDemoPlayer v3) against the Concept tool (ConceptShell with
+     the limit data). It opens on the Quadratic at c = 1, d = −0.3 (ε ≈ 0.5).
+     One slider, d (range 0). The Function menu is a <select>, set by option value. */
   const demos = {
     'the-discontinuity-zoo': {
-      title: 'Picking a family',
+      title: 'Picking a function',
       script: [
-        { say: `TAP Quadratic
-One dashed L line at height 1.
-Curve runs straight through it. c = 1.` },
-        { click: { button: 'Quadratic' } },
-        { wait: 2600 },
-        { say: `TAP Step
-Two dashed L lines: 0 and 1.
-Curve breaks at c = 0.` },
-        { click: { button: 'Step' } },
-        { wait: 2600 },
-        { say: `TAP 1/x²
-No L lines: no finite height.
-Both branches climb at c = 0.` },
-        { click: { button: '1/x²' } },
-        { wait: 2600 },
-        { say: `TAP 1/x
-Branches split: down left, up right.
-Sample dots at −2 and 2.` },
-        { click: { button: '1/xc=0', exact: true } },
-        { wait: 2600 },
-        { say: `TAP Square root
-Nothing left of c = 0.
-One sample dot: f(0.5) = 0.707.` },
-        { click: { button: 'Square root' } },
+        { say: `PICK Hole
+(x² − 1)/(x − 1): both sides head for 2,
+but f(1) is not defined. Removable.` },
+        { set: 'select', value: 'hole' },
+        { wait: 3000 },
+        { say: `PICK Step
+Left side → 0, right side → 1:
+a jump.` },
+        { set: 'select', value: 'jump' },
+        { wait: 2800 },
+        { say: `PICK 1/x
+−∞ on the left, +∞ on the right.` },
+        { set: 'select', value: 'reciprocal' },
         { wait: 2800 },
       ],
     },
     'the-epsilon-slider': {
       title: 'Shrinking ε',
       script: [
-        { say: `DRAG ε → 0.1
-Dots slide in toward x = 1.
-f(0.9) = 1.9, f(1.1) = 2.1.` },
+        { say: `PICK Hole
+ε ≈ 0.5: the probes read 1.5 and 2.5.` },
+        { set: 'select', value: 'hole' },
+        { wait: 2600 },
+        { say: `DRAG d → −2
+ε = 0.01: the probes read 1.99 and 2.01,
+closing in on 2.` },
+        { slide: { range: 0 }, to: -2, ms: 1800 },
+        { wait: 2800 },
+      ],
+    },
+    'the-one-sided-limits': {
+      title: 'Limits and verdict',
+      script: [
+        { say: `PICK sin(1/x), DRAG d → −1
+The probes land anywhere between −1 and 1:
+neither one-sided limit exists.` },
+        { set: 'select', value: 'oscillating' },
         { slide: { range: 0 }, to: -1, ms: 1400 },
-        { wait: 2600 },
-        { say: `DRAG ε → 0.01
-f(0.99) = 1.99, f(1.01) = 2.01.
-Both closing on L = 2.` },
-        { slide: { range: 0 }, to: -2, ms: 1400 },
-        { wait: 2600 },
-        { say: `TAP Step, DRAG ε → 0.1
-Left f(−0.1) = −0.1, heading to L⁻ = 0.
-Right f(0.1) = 1.1, heading to L⁺ = 1.` },
-        { click: { button: 'Step' } },
-        { slide: { range: 0 }, to: -1, ms: 1200 },
-        { wait: 2800 },
-        { say: `TAP 1/x², DRAG ε → 0.1
-Both sides read 100.
-No finite target: L⁻ = L⁺ = +∞.` },
-        { click: { button: '1/x²' } },
-        { slide: { range: 0 }, to: -1, ms: 1200 },
-        { wait: 2800 },
-        { say: `TAP Reset
-ε back to 0.5.
-Both sides read 4.` },
-        { click: { button: 'Reset', exact: true, nth: 0 } },
-        { wait: 2400 },
+        { wait: 3200 },
+        { say: `PICK Square root
+Nothing on the left; on the right
+the limit is 0 = f(0). One-sided.` },
+        { set: 'select', value: 'one-sided' },
+        { wait: 3000 },
       ],
     },
-    'the-three-limit-cards': {
-      title: 'Limit cards and verdicts',
+    'the-switch-and-zoom': {
+      title: 'The switch and the Concepts tab',
       script: [
-        { say: `TAP Quadratic
-Cards: L⁻ 1 | L⁺ 1 | two-sided 1.
-LIMIT EXISTS. f(c) = 1: CONTINUOUS.` },
-        { click: { button: 'Quadratic' } },
-        { wait: 2800 },
-        { say: `TAP Hole
-Cards: 2 | 2 | 2. LIMIT EXISTS.
-f(c) undefined: REMOVABLE.` },
-        { click: { button: 'Hole' } },
-        { wait: 2800 },
-        { say: `TAP Step
-Cards: 0 | 1 | DNE. DNE (JUMP).
-f(c) = 1: JUMP.` },
-        { click: { button: 'Step' } },
-        { wait: 2800 },
-        { say: `TAP 1/x
-Cards: −∞ | +∞ | DNE. DNE (INFINITE).
-Vertical asymptote at c.` },
-        { click: { button: '1/xc=0', exact: true } },
-        { wait: 2800 },
-        { say: `TAP sin(1/x)
-Cards: DNE | DNE | DNE.
-DNE (OSCILLATING). ESSENTIAL.` },
-        { click: { button: 'sin(1/x)' } },
-        { wait: 2800 },
-      ],
-    },
-    'display-toggles': {
-      title: 'Display, plot size and tabs',
-      script: [
-        { say: `UNCHECK approach
-Both sample dots gone.
-Legend drops approach. Cards unchanged.` },
-        { click: { css: 'input[type="checkbox"]', nth: 3 } },
-        { wait: 2600 },
-        { say: `UNCHECK L⁻, L⁺
-Dashed L line at 2 and its circle gone.
-Curve and x = c remain.` },
-        { click: { css: 'input[type="checkbox"]', nth: 1 } },
-        { wait: 2600 },
-        { say: `TAP M
-Plot 700 × 550.
-Same curve, taller.` },
-        { click: { button: 'M', exact: true } },
-        { wait: 2400 },
+        { say: `UNTICK Limits and probes
+Only the curve is left.` },
+        { set: 'input[type="checkbox"]', value: false },
+        { wait: 2200 },
         { say: `TAP Concepts
-Fixed text: one-sided and
-two-sided limits.` },
-        { click: { button: 'Concepts', exact: true } },
-        { wait: 2600 },
-        { say: `TAP Explanation
-Live reading: Hole, c = 1,
-samples 1.5 and 2.5, verdict.` },
-        { click: { button: 'Explanation', exact: true } },
-        { wait: 2600 },
+One-sided limits, the kinds of discontinuity,
+and why f(c) does not decide the limit.` },
+        { click: { button: 'Concepts' } },
+        { wait: 3000 },
       ],
     },
   }
@@ -1208,10 +1073,9 @@ export default function LimitExplorer({ instructions, demos,relatedTools, seoDat
       script={demos[id].script}
       title={demos[id].title}
       label={`Demo: ${demos[id].title}`}
-      scale={0.6}
       renderText={processContent}
     >
-      <FunctionLimit explanations={explanations}/>
+      <ConceptShell concept={limitConcept} height={560} />
     </ToolDemoPlayer>
   )
   const withDemo = (row) => ({ ...row, content: [demo(row.id), ...row.content] })
@@ -1247,11 +1111,11 @@ export default function LimitExplorer({ instructions, demos,relatedTools, seoDat
     stateRow('obj16', 'oscillation-without-a-limit', 'oscillating'),
     stateRow('obj17', 'a-limit-from-one-side', 'onesided'),
     withDemo(plain('obj3', 'the-epsilon-slider')),
-    plain('obj4', 'the-approach-bar'),
-    withDemo(plain('obj5', 'the-three-limit-cards')),
-    plain('obj6', 'the-two-verdict-rows'),
-    withDemo(plain('obj7', 'display-toggles')),
-    plain('obj18', 'plot-size-applied-strip-and-info-panel'),
+    plain('obj4', 'the-numbers-on-the-graph'),
+    withDemo(plain('obj5', 'the-one-sided-limits')),
+    plain('obj6', 'the-verdict'),
+    withDemo(plain('obj7', 'the-switch-and-zoom')),
+    plain('obj18', 'the-concepts-tab'),
     plain('obj8', 'what-is-a-limit'),
     plain('obj9', 'one-sided-vs-two-sided'),
     plain('obj10', 'related-concepts'),
@@ -1313,12 +1177,13 @@ export default function LimitExplorer({ instructions, demos,relatedTools, seoDat
       <br/>
       <h1 className='title' style={{marginTop:'0px',marginBottom:'0px'}}>Limit Explorer - Interactive Visualizer</h1>
    <div style={{width:'80%', margin:'auto'}}>
-     <ExplanationDetails title='How to use' instructions={instructions} accent='#4F46E5' />
+     <ExplanationDetails title='How to use' instructions={instructions} accent='#2563EB' />
    </div>
    <br/>
       <br/>
-      <FunctionLimit explanations={explanations}/>
-      <br/>
+      <div style={{ width: '94%', maxWidth: 1280, margin: '0 auto 300px' }}>
+        <ConceptShell concept={limitConcept} height={660} />
+      </div>
       <SectionTableOfContents sections={genericSections}
         showSecondaryNav={true}
         secondaryNavMode="siblings"

@@ -772,7 +772,9 @@ The Mean Value Theorem, Rolle's Theorem, and L'Hôpital's rule are the three the
 
 This summary gives each rule or theorem a row of its own, in three columns: its name with a line on what it does and a link to its section, the formula, and the condition or note that governs its use. The rows follow the same order as the split described above.
 
-The seven algebraic rules come first. The constant, constant multiple and power rules handle single terms, the sum and difference rule splits a sum, and the product, quotient and chain rules deal with functions built from two others. The three theorems close the list: the Mean Value Theorem, Rolle's Theorem as its special case, and L'Hôpital's Rule for limits of indeterminate quotients.`,
+The seven algebraic rules come first. The constant, constant multiple and power rules handle single terms, the sum and difference rule splits a sum, and the product, quotient and chain rules deal with functions built from two others. The three theorems close the list: the Mean Value Theorem, Rolle's Theorem as its special case, and L'Hôpital's Rule for limits of indeterminate quotients.
+
+To check a derivative worked out with these rules, type the function into the [Derivative Calculator](!/calculus/calculators/derivative-calculator): it gives $f'(x)$ and draws $f$ and $f'$ together.`,
     formulaSheetAfter: `The algebraic rules are used together: the chain rule peels a composition layer by layer while the product and quotient rules take each layer apart. The theorems work differently, saying something about a whole interval, so their conditions in the note column must be checked first.`,
     before: ``,
     after: ``,

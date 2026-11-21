@@ -2749,7 +2749,7 @@ $$-z = -a - bi \\quad \\text{for} \\;\\; z = a + bi$$
             source="/complex-numbers/additive-inverse"
             related={false}
           >
-            <ConceptCompare data={negativeVsConjugate} variant="versus" theme={negativeVsConjugateTheme} />
+            <ConceptCompare data={negativeVsConjugate} variant="table" theme={negativeVsConjugateTheme} />
           </DiagramFrame>,
           `The picture below draws the conjugate's reflection on one point of the plane.`,
                   <div key={'unit-vsConj'} dangerouslySetInnerHTML={{ __html: demoUnits.vsConj }} />,

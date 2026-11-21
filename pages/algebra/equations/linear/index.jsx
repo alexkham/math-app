@@ -16,6 +16,22 @@ import equationVisualizerDiagrams from '@/app/components/algebra/equations/visua
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
+import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
+
+// FormulaSheet (card) 2026-11-19: replaces the table obj3Table (multi-step linear equations: step, action, example); actions and examples taken from the table.
+const linearEquationStepsCard = {
+  columns: [
+    { key: 'name', label: 'Step', kind: 'name' },
+    { key: 'formula', label: 'Example', kind: 'formula' },
+  ],
+  rows: [
+    { name: '1. Clear parentheses (distribute)', formula: '$3(x - 2) \\;\\to\\; 3x - 6$' },
+    { name: '2. Clear fractions or decimals (multiply by LCD or power of 10)', formula: '$\\frac{x}{3} + 1 = 5 \\;\\to\\; \\times 3 \\;\\to\\; x + 3 = 15$' },
+    { name: '3. Gather variable terms on one side', formula: '$4x - 7 = 2x + 11 \\;\\to\\; 2x - 7 = 11$' },
+    { name: '4. Gather constants on the other side', formula: '$2x - 7 = 11 \\;\\to\\; 2x = 18$' },
+    { name: '5. Isolate the variable', formula: '$2x = 18 \\;\\to\\; x = 9$' },
+  ],
+}
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary of Linear Equation Forms"); converted from the table's own cells.
@@ -868,11 +884,15 @@ $$ax + b = 0$$]@`,
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
-          <div
-            key={'obj3-table'}
-            style={tableWrapStyle}
-            dangerouslySetInnerHTML={{ __html: obj3Table }}
-          />,
+          <DiagramFrame
+            key={'formula-sheet-linear-equation-five-steps'}
+            id="linear-equation-five-steps"
+            title="Solving a Linear Equation in Five Steps"
+            source="/algebra/equations/linear"
+            related={false}
+          >
+            <FormulaSheet data={linearEquationStepsCard} variant="card" />
+          </DiagramFrame>,
           <DiagramFrame key={'obj3-procedure'} id="multi-step-equation-steps" title="The stages on one equation"
             source="/algebra/equations/linear" related={false}
             before={"The multi-step equation of this section, one stage at a time. Press Next to carry out each stage."}>

@@ -2211,7 +2211,9 @@ Undoing "multiply by $3$, then subtract $7$" in that order gives $\\frac{x}{3} +
 
 Step 3 carries the real work of finding an inverse. The equation from Step 2 shows every operation that $f$ applies to its input: in $x = 3y - 7$, the input $y$ is multiplied by $3$, and then $7$ is subtracted. Solving for $y$ removes these operations one at a time until $y$ stands alone. In the second example the same idea needs one extra move, collecting both $y$-terms on one side before factoring $y$ out.
 
-@academic[punchline:To invert a function, solve for its input: undo its operations in reverse order until the input stands alone.]@`,
+@academic[punchline:To invert a function, solve for its input: undo its operations in reverse order until the input stands alone.]@
+
+For step-by-step results on your own function, use the [inverse function calculator](https://functionsexplorer.com/calculators/inverse) on Functions Explorer.`,
     before: ``,
     after: ``,
     link: '',
@@ -3213,7 +3215,7 @@ $$f(a) = b \\iff f^{-1}(b) = a$$
             source="/functions/inverse"
             related={false}
           >
-            <ConceptCompare data={featuresUnderInversion} variant="versus" theme={compareTheme} />
+            <ConceptCompare data={featuresUnderInversion} variant="table" theme={compareTheme} />
           </DiagramFrame>,
         ]
     },

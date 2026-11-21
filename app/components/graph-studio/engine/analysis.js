@@ -23,7 +23,7 @@
 //
 // Pure JavaScript: no React, no DOM.
 
-import { derivative } from 'mathjs';
+import { derivative, ConstantNode, OperatorNode } from 'mathjs';
 import { sliderRange } from './scene.js';
 import { classify, compileNode, nodeToTex, freeSymbols, scanDefinitions, CONSTANTS, RESERVED_VARS } from './language.js';
 
@@ -833,6 +833,43 @@ function fromMathjs(node) {
 
 // For showing only: long decimals such as 0.6931471805599453 are cut
 // to six significant digits. The compiled function keeps full precision.
+// How a derivative is shown (its value is not touched): the number in
+// front (x^2 * 3 / 4 → 3/4 x^2), a minus instead of + − (… + −3/2 → … − 3/2),
+// one fraction instead of a fraction divided again (1 / 2 / √x → 1 / (2√x)).
+const isNum = n => n && n.type === 'ConstantNode' && typeof n.value === 'number';
+const numOf = n => (isNum(n) ? n.value : n && n.type === 'OperatorNode' && n.fn === 'unaryMinus' && isNum(n.args[0]) ? -n.args[0].value : null);
+const op = (o, fn, args, implicit = false) => new OperatorNode(o, fn, args, implicit);
+const num = v => new ConstantNode(v);
+function negativeOf(n) {
+  // a term that is written with a leading minus: −3, −3/2, (−3)·x
+  const v = numOf(n);
+  if (v !== null && v < 0) return num(-v);
+  if (n.type === 'OperatorNode' && n.fn === 'divide') { const t = negativeOf(n.args[0]); if (t) return op('/', 'divide', [t, n.args[1]]); }
+  if (n.type === 'OperatorNode' && n.fn === 'multiply') { const t = negativeOf(n.args[0]); if (t) return numOf(t) === 1 ? n.args[1] : op('*', 'multiply', [t, n.args[1]], n.implicit); }
+  if (n.type === 'OperatorNode' && n.fn === 'unaryMinus') return n.args[0];
+  return null;
+}
+function tidyForDisplay(node) {
+  return mapTree(node, n => {
+    if (n.type !== 'OperatorNode') return n;
+    const [a, b] = n.args;
+    // A * c / d with numbers c, d  →  (c/d) A
+    if (n.fn === 'divide' && isNum(b) && a.type === 'OperatorNode' && a.fn === 'multiply' && isNum(a.args[1]) && !isNum(a.args[0])) {
+      return op('*', 'multiply', [op('/', 'divide', [a.args[1], b]), a.args[0]], true);
+    }
+    // A * c  →  c A
+    if (n.fn === 'multiply' && isNum(b) && !isNum(a)) return op('*', 'multiply', [b, a], true);
+    // a / b / c  →  a / (b c)
+    if (n.fn === 'divide' && a.type === 'OperatorNode' && a.fn === 'divide') {
+      return op('/', 'divide', [a.args[0], op('*', 'multiply', [a.args[1], b], true)]);
+    }
+    // A + (−B)  →  A − B ;  A − (−B)  →  A + B
+    if (n.fn === 'add' && b) { const t = negativeOf(b); if (t) return op('-', 'subtract', [a, t]); }
+    if (n.fn === 'subtract' && b) { const t = negativeOf(b); if (t) return op('+', 'add', [a, t]); }
+    return n;
+  });
+}
+
 function roundedForDisplay(node) {
   return mapTree(node, n => {
     if (n.type !== 'ConstantNode' || typeof n.value !== 'number' || Number.isInteger(n.value)) return n;
@@ -848,7 +885,8 @@ function differentiate(node, env) {
     const d = fromMathjs(derivative(toMathjs(node), 'x'));
     const f = compileNode(d, ['x'], env);
     let tex = null;
-    const shown = roundedForDisplay(d);
+    let shown = roundedForDisplay(d);
+    try { shown = tidyForDisplay(shown); } catch { /* keep it as it is */ }
     try { tex = nodeToTex(shown); } catch { tex = null; }
     return { node: d, f, tex, text: shown.toString() };
   } catch {

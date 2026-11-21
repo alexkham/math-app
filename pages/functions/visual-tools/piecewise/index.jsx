@@ -494,7 +494,9 @@ import '@/pages/pages.css'
 import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
 // Canonical per-preset explanations live in getStaticProps below (SSR/SEO-visible);
 // the component renders them as the info panel's "Preset" tab.
-import FunctionPiecewise from '../../../../app/components/functions/piecewise/FunctionPiecewise'
+// the main tool of the page, and of its demos, is Graph Studio's Concept tool
+import ConceptShell from '@/app/components/graph-studio/shells/ConceptShell.jsx'
+import piecewiseConcept from '@/app/components/graph-studio/shells/concepts/piecewise.js'
 import piecewiseDiagrams from '../../../../app/components/functions/piecewise/functionPiecewiseDiagrams'
 import demoUnitFrame from '../../../../app/components/demo-unit/demoUnitFrame'
 import RelatedTools from '@/app/components/related-tools/RelatedTools'
@@ -530,7 +532,7 @@ export async function getStaticProps(){
       title: `Key Terms`,
       content: `[Piecewise function](!/functions/definitions#piecewise_function) — a single function defined by several formulas, each applied on its own interval of the [domain](!/functions/domain#1).
 
-**Piece** — one formula together with the interval on which it acts. Each piece is a function from a small catalog (linear, quadratic, $|x|$, $\\sqrt{x}$, $1/x$, $\\sin x$, $\\cos x$, $e^x$, etc.) restricted to $[a, b]$.
+**Piece** — one formula together with the interval on which it acts. Each piece is an ordinary formula (linear, quadratic, $|x|$, $\\sqrt{x}$, $1/x$, $\\sin x$, $\\cos x$, $e^x$, and so on) restricted to $[a, b]$.
 
 **Endpoint kind** — each interval boundary is either **closed** (the endpoint belongs to that piece, drawn as a filled dot) or **open** (the endpoint does not belong to that piece, drawn as an empty circle).
 
@@ -544,53 +546,41 @@ export async function getStaticProps(){
 
     obj1: {
       title: `Getting Started`,
-      content: `The page opens with the **absolute value** preset already loaded — two pieces, $-x$ for $x \\in [-5, 0)$ and $x$ for $x \\in [0, 5]$, joining at the origin to form $|x|$. The graph shows both pieces with open and closed endpoint markers honoring the interval kinds.
+      content: `The tool glues two formulas together at a **break point** $x = k$: the left piece $L(x)$ for $x < k$ and the right piece $R(x) + c$ beyond it. Across the top runs a bar with the **Pieces** menu and the buttons for zooming, the starting view, saving a picture and full screen; the graph is on the left, the explanation and the controls on the right.
 
-To explore quickly:
+It opens with the absolute value: $-x$ on the left, $x$ on the right, glued at $k = 0$. The two ends meet, so the explanation says **continuous** — a curve without a break, though with a corner.
 
-• Open the **Presets** dropdown in the left panel and pick a different shape — **Heaviside step**, **Sign function**, **Sawtooth**, **Removable hole**, or **Jump discontinuity**.
-
-• Each preset loads a complete set of pieces that demonstrates a specific behavior. Switching presets replaces the current definition entirely.
-
-• Use **Empty (start over)** to clear all pieces and build from scratch.
-
-• The **Reset** button next to the Pieces label reloads whichever preset was active when the page opened.
-
-The graph viewport is fixed at $x \\in [-5, 5]$; the vertical [range](!/functions/range#1) adjusts automatically to fit the pieces currently in use.`,
+At the break, a dashed vertical line marks $x = k$, a **filled dot** marks the value $f(k)$ and a **hollow dot** marks where the other piece stops just short of it.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj2: {
-      title: `Editing Individual Pieces`,
-      content: `Each piece in the editor has its own row with three controls:
+      title: `Choosing the Pieces`,
+      content: `The **Pieces** menu loads six pairs of formulas:
 
-• **Function selector** — the dropdown showing the current shape (for example, $x$, $x^2$, $|x|$, $\\sin x$). Change it to swap the formula on this piece without touching its interval.
+• **Absolute value** — $-x$ and $x$: they meet, with a corner.
+• **Step** — $0$ and $1$: the Heaviside step, a jump of $1$.
+• **Sign** — $-1$ and $1$, with $\\operatorname{sgn}(0) = 0$ set on the second tab.
+• **Removable hole** — the same line on both sides, for punching a hole on the second tab.
+• **Jump** — $x + 1$ and $x - 1$: a jump of $2$ at every break.
+• **Parabola and line** — $x^2$ and $2x - 1$: they meet only at $x = 1$, and there they have the same slope, so the join is smooth.
 
-• **Interval bounds** — two numeric inputs for the left and right endpoint of the piece, with $0.5$-step increments. Type any decimal value within the viewport.
-
-• **Endpoint toggle buttons** — the bracket buttons on either side of the bounds. Click $[$ to make the left endpoint **closed**, $($ to make it **open**. Same for $]$ and $)$ on the right.
-
-The small numbered circle at the start of each row tells you which piece this is — pieces are numbered $1, 2, 3, \\dots$ from top to bottom in the editor, matching the labels in the boundary report.
-
-Remove a piece with the $\\times$ button on the right side of its row.`,
+A new pair keeps the slider values.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj3: {
-      title: `Adding New Pieces`,
-      content: `The **Add piece** section at the bottom of the left panel adds a new piece to the end of the list:
+      title: `Moving the Break and Lifting a Piece`,
+      content: `On the first tab, **Glue the pieces**, two sliders set up the seam:
 
-• Pick a function shape from the **f(x) =** dropdown.
+• **break point** $k$ — where the left piece hands over to the right one. Move it along the axis and the explanation updates the one-sided values $\\lim_{x \\to k^-} f(x) = L(k)$ and $f(k) = R(k) + c$.
+• **lift of the right piece** $c$ — moves the right piece up or down. When there is a jump, the explanation says exactly how much $c$ must change to close it.
 
-• Click **+ Add**. The new piece appears below the existing ones with an interval that starts where the last piece ended and extends $2$ units to the right (clipped to the viewport).
-
-• The new piece&apos;s left endpoint is set to **open** if the previous piece&apos;s right endpoint was closed, and vice versa — a sensible default that avoids immediate overlap. Adjust the kinds afterward if you want a gap or an explicit overlap to see how the tool reacts.
-
-You can build a definition with as many pieces as the viewport will fit. There&apos;s no upper limit imposed by the tool itself.`,
+For the parabola and line, sliding $k$ to $1$ makes the pieces meet; for the jump, lifting the right piece by $c = 2$ does.`,
       before: ``,
       after: ``,
       link: '',
@@ -598,75 +588,46 @@ You can build a definition with as many pieces as the viewport will fit. There&a
 
     obj4: {
       title: `Open vs Closed Endpoints`,
-      content: `At every boundary between two pieces, exactly one of them should own the boundary point. That&apos;s how the brackets in interval notation work, and that&apos;s how the tool tracks ownership.
+      content: `At a break exactly one piece should **own** the point $x = k$, so that $f(k)$ has one value:
 
-**Filled dot (closed endpoint)** — the piece owns this $x$ value. The interval is written with a square bracket: $[a, b]$ or $[a, b)$.
+• On the first tab the right piece owns it: its end is a **filled** dot, while the left piece stops just short with a **hollow** dot. That is the definition $L(x)$ for $x < k$, $R(x) + c$ for $x \\geq k$.
+• On the second tab neither piece owns it — both ends are hollow — and the value $f(k) = v$ is set on its own, shown as a navy filled dot.
 
-**Empty circle (open endpoint)** — the piece does not own this $x$ value. The interval is written with a parenthesis: $(a, b)$ or $(a, b]$.
-
-**Rule of thumb at a shared boundary $x = k$:** if piece A ends at $k$ and piece B begins at $k$, one side should close and the other should open. Two closed endpoints at the same $x$ create an **overlap** — two pieces claiming the same value. Two open endpoints create a **gap** — neither piece covers that $x$. The tool flags both as red rows.`,
+When the two ends meet, the hollow and filled dots sit on top of each other and the curve has no break.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj5: {
-      title: `The Verdict Panel`,
-      content: `Below the graph, the boxed verdict panel summarizes the current definition with a single classification:
+      title: `The Verdict`,
+      content: `Under **For the current setup** the explanation gives the values at the break and a verdict:
 
-• **Continuous on viewport** — pieces tile cleanly and agree at every boundary.
+• **Continuous** — both one-sided limits and the value agree.
+• **Jump** — the one-sided limits differ, so $\\lim_{x \\to k} f(x)$ does not exist; the size of the jump is given.
+• **Removable** (second tab) — the limits agree but $f(k) = v$ is different: a hole with a stray dot.
 
-• **Well-defined, with jumps** — pieces tile cleanly but the values disagree at one or more boundaries.
-
-• **Well-defined, with removable points** — limits agree but the assigned value at the boundary is different.
-
-• **Not fully defined** — at least one $x$ in the viewport has no piece covering it (a gap).
-
-• **Not well-defined** — at least one $x$ is claimed by two different pieces (an overlap). This is not a function at all.
-
-A green check means the definition does qualify as a function; a red cross means it doesn&apos;t. The tag on the right (continuous, has jumps, has gaps, overlap) gives a one-word summary you can scan at a glance.`,
+These are the three outcomes at a seam described in [continuity at a boundary](!#continuity-at-a-boundary).`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj6: {
-      title: `Reading the Boundary Report`,
-      content: `Underneath the verdict, every interior boundary of the current definition gets its own row with a label and a brief explanation:
+      title: `The Value at the Break`,
+      content: `The second tab, **Value at the break**, separates the value at $x = k$ from both pieces. Its slider **value at the break** $v$ places $f(k)$ anywhere on the dashed line.
 
-• **continuous** (blue) — the left limit, right limit, and the assigned value all match. The function passes smoothly through the seam.
-
-• **removable** (deep blue) — the left and right limits agree but $f(k)$ is something different. The discontinuity could be removed by reassigning the value at that single point.
-
-• **jump** (red) — the left limit and the right limit are different numbers. No single value of $f(k)$ can patch this.
-
-• **overlap** (red) — two pieces both close at the same $x$. Not a function — undefined.
-
-• **gap** (red) — adjacent pieces are both open at the same $x$, or some interior interval has no piece. The function isn&apos;t defined there.
-
-Each row lists the $x$ value of the boundary and the actual one-sided values that produced the classification.`,
+With the removable-hole pair, the two pieces meet, so any $v$ off the line punches a hole and leaves a stray dot: a **removable** discontinuity, fixed by setting $v$ back to the limit. With the sign pair, the pieces never meet at $0$, so no value of $v$ helps — that is a **jump**, and $v = 0$ simply gives $\\operatorname{sgn}(0) = 0$.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj17: {
-      title: `The Plot, Info Panel and Appearance`,
-      content: `The center panel is headed **Piecewise builder** and counts the pieces in use, for example f(x) = piecewise (2 pieces). The **S**, **M**, **L** and **XL** buttons above the plot set its size. The horizontal window stays at $[-5, 5]$ whatever the size.
+      title: `Zoom, Pictures and the Concepts Tab`,
+      content: `The buttons at the top right zoom in and out, return to the starting view, save the graph as a picture and open the tool full screen. ▶ beside a slider runs it by itself, **Speed** sets how fast, and **Reset** puts back the sliders of the current tab. The switch **Break point and ends** hides or shows the dashed line and the dots.
 
-The legend under the plot names the three marks: the piece line, numbered at its left endpoint; the filled **closed endpoint** dot; and the empty **open endpoint** circle. How the two dots decide who owns a boundary is covered in [Open vs Closed Endpoints](!#open-vs-closed-endpoints).
-
-The **Applied** strip at the bottom of the center panel shows how many pieces the definition has right now.
-
-The info panel on the right has up to three tabs:
-
-• **Explanation** — the current definition written piece by piece with its interval brackets, a count of pieces and boundaries by kind, and a short list of things to try.
-
-• **Preset** — a note on the last preset loaded, with a link to its section on this page. It is not shown after **Empty (start over)**.
-
-• **Concepts** — what makes a piecewise function well-defined: no overlaps, no gaps, and how boundaries are classified. The theory is in [Continuity at a Boundary](!#continuity-at-a-boundary).
-
-The **Appearance** block at the bottom of the left panel has an **Accent color** picker. It tints the boundary report box and the Applied strip; its **Reset** button restores the default blue.`,
+Above the explanation, the **Concepts** tab holds a page that does not change with the controls: what makes a piecewise function a function, continuity at a break, and why continuous is not the same as smooth.`,
       before: ``,
       after: ``,
       link: '',
@@ -706,7 +667,7 @@ For the full theory of limits and continuity, see the **continuity** page.`,
 
     obj9: {
       title: `Common Piecewise Patterns`,
-      content: `Several standard functions are defined piecewise even when their name suggests a single formula. The presets in this tool walk through the canonical examples:
+      content: `Several standard functions are defined piecewise even when their name suggests a single formula. The pairs in this tool's menu, and a few more, walk through the canonical examples:
 
 • [Absolute value](!#the-absolute-value-preset) $|x|$ — two linear pieces meeting at the origin, $-x$ on the left and $x$ on the right. Continuous everywhere, not differentiable at $0$.
 
@@ -748,7 +709,7 @@ For the full theory of limits and continuity, see the **continuity** page.`,
       title: `The Absolute Value Preset`,
       content: `The gallery's opening preset builds $|x|$ from two linear pieces: $-x$ on $[-5, 0)$ and $x$ on $[0, 5]$ — the standard first example of a piecewise definition.`,
       before: ``,
-      after: `The seam at $x = 0$ is where the [verdict panel](!#the-verdict-panel) earns its keep: the left piece approaches $0$, the right piece starts at $0$, and the value belongs to the right piece — left limit, right limit, and value all agree, so the verdict is **continuous**. A filled dot swallows the open circle at the joint.
+      after: `The seam at $x = 0$ is where the [verdict](!#the-verdict) earns its keep: the left piece approaches $0$, the right piece starts at $0$, and the value belongs to the right piece — left limit, right limit, and value all agree, so the verdict is **continuous**. A filled dot swallows the open circle at the joint.
 
 The result is a function smoother in definition than in geometry: perfectly continuous, yet with a corner where the slope snaps from $-1$ to $+1$. Continuity and differentiability part ways exactly here.
 
@@ -759,7 +720,7 @@ Rebuilding a familiar function from pieces is the preset's real lesson: many "si
       title: `The Heaviside Step`,
       content: `The Heaviside preset is the minimal jump: $-1$ on $[-5, 0)$, then $1$ on $[0, 5]$ — one boundary, two constant pieces, and no way to bridge them.`,
       before: ``,
-      after: `At $x = 0$ the left limit is $-1$, the right limit (and value) is $1$: a **jump discontinuity**, flagged by the verdict panel with both one-sided limits spelled out. The open circle at $(0, -1)$ against the filled dot at $(0, 1)$ is the whole story in two markers.
+      after: `At $x = 0$ the left limit is $-1$, the right limit (and value) is $1$: a **jump discontinuity**, flagged by the verdict with both one-sided limits spelled out. The open circle at $(0, -1)$ against the filled dot at $(0, 1)$ is the whole story in two markers.
 
 No repair is possible — redefining the value at one point cannot close a gap between two different limits. Contrast the [removable hole](!#the-removable-hole), where a one-point fix genuinely works.
 
@@ -781,7 +742,7 @@ The [Heaviside step](!#the-heaviside-step) is sign's two-piece sibling; sign add
       title: `The Sawtooth`,
       content: `The sawtooth chains three parallel lines — $x + 2$, $x$, $x - 2$ — each resetting where the previous one leaves off, producing the repeating ramp of signal generators.`,
       before: ``,
-      after: `Every seam is the same event: the outgoing piece climbs to an open circle, the incoming piece restarts $2$ lower with a filled dot. Two jump discontinuities in one window, each reported separately in the [boundary report](!#reading-the-boundary-report).
+      after: `Every seam is the same event: the outgoing piece climbs to an open circle, the incoming piece restarts $2$ lower with a filled dot. Two jump discontinuities in one window, each a seam of its own.
 
 All three pieces share slope $1$ — the discontinuity is entirely in the values, not the direction. A sawtooth is a linear function that keeps getting interrupted.
 
@@ -792,7 +753,7 @@ Periodic resets like this are how oscilloscopes sweep and how modular arithmetic
       title: `The Removable Hole`,
       content: `The hole preset splits the line $y = x$ at $x = 1$ into $[-5, 1)$ and $(1, 5]$ — both pieces open at the seam, so the point $x = 1$ belongs to no piece at all.`,
       before: ``,
-      after: `Both one-sided limits equal $1$; only the value is missing. The verdict panel classifies the seam as a **gap** — the function is simply undefined there — and the plot shows the cleanest possible puncture: one open circle on an otherwise unbroken line.
+      after: `Both one-sided limits equal $1$; only the value is missing. The seam is a **gap** — the function is simply undefined there — and the picture shows the cleanest possible puncture: one open circle on an otherwise unbroken line.
 
 The fix is one click: close either endpoint and the hole fills, the verdict flipping to continuous. That repairability is what "removable" means — and precisely what the [jump](!#the-jump-discontinuity) lacks, where no single value can reconcile two different limits.
 
@@ -805,7 +766,7 @@ Removable singularities are the piecewise picture of the rational-function situa
       before: ``,
       after: `Left limit $1$, right limit $-1$, value $-1$: the verdict reads **well-defined, with jumps** — every input has exactly one output, so this is a legitimate function; it just is not continuous. Well-definedness and continuity are separate certificates, and this preset holds one without the other.
 
-The jump height ($2$ here) is the gap between the one-sided limits — the quantity the [boundary report](!#reading-the-boundary-report) states as "left = 1, right = −1".
+The jump height ($2$ here) is the gap between the one-sided limits — the size of the jump the [verdict](!#the-verdict) states.
 
 Together with the [hole](!#the-removable-hole), this preset completes the discontinuity taxonomy the tool can produce: value missing (gap), value wrong (removable), limits disagreeing (jump).`,
       link: '',
@@ -860,13 +821,12 @@ Together with the [hole](!#the-removable-hole), this preset completes the discon
         "priceCurrency": "USD"
       },
       "featureList": [
-        "Build piecewise functions piece by piece from a catalog of common shapes",
-        "Adjust interval bounds and toggle open or closed endpoints per piece",
-        "Load preset definitions including absolute value, Heaviside step, sign, sawtooth, and removable hole",
-        "Automatic detection of overlaps and gaps in the domain",
-        "Boundary classification as continuous, removable, or jump discontinuity",
-        "Real-time well-definedness verdict with detailed boundary report",
-        "Auto-fit viewport that adjusts vertical range to the active pieces"
+        "Two formulas glued at a break point, with six preset pairs: absolute value, step, sign, removable hole, jump, parabola and line",
+        "A break-point slider and a lift for the right piece, with the change of lift that closes a jump",
+        "Filled and hollow dots showing which piece owns the break point",
+        "A second tab that sets the value at the break on its own",
+        "A verdict at the break: continuous, jump with its size, or removable",
+        "A Concepts tab on well-defined piecewise functions, continuity at a break, and smoothness"
       ],
       "author": {
         "@type": "Organization",
@@ -962,136 +922,80 @@ Together with the [hole](!#the-removable-hole), this preset completes the discon
   };
 
   const instructions = [
-    'The **Presets** menu loads a complete definition (Absolute value, Heaviside step, Sign function, Sawtooth, Removable hole, Jump discontinuity, or Empty); **Reset** next to Pieces reloads the absolute value. [Learn more about getting started](!#getting-started)',
-    'Each piece row has a function menu, two number boxes for its interval, and a **✕** button that removes the piece. [Learn more about editing pieces](!#editing-individual-pieces)',
-    'The bracket buttons on either side of the bounds switch each endpoint between closed (filled dot) and open (empty circle). [Learn more about open and closed endpoints](!#open-vs-closed-endpoints)',
-    'Under **Add piece**, pick a shape in the **f(x) =** menu and tap **+ Add**; the new piece starts where the last one ends and runs 2 units to the right. [Learn more about adding pieces](!#adding-new-pieces)',
-    'The plot draws every piece on its interval with its endpoint marks; the **S**, **M**, **L** and **XL** buttons set its size, and the **Applied** strip counts the pieces. [Learn more about the plot](!#the-plot-info-panel-and-appearance)',
-    'The verdict line in the report box says whether the definition is a function: continuous, with jumps, with removable points, not fully defined, or not well-defined. [Learn more about the verdict panel](!#the-verdict-panel)',
-    'Under the verdict, each boundary gets a row tagged continuous, removable, jump, overlap or gap, with the one-sided values. [Learn more about the boundary report](!#reading-the-boundary-report)',
-    'The info panel\'s **Explanation**, **Preset** and **Concepts** tabs write out the current definition, describe the loaded preset, and explain well-definedness; **Accent color** under Appearance tints the report box. [Learn more about the info panel](!#the-plot-info-panel-and-appearance)',
+    'Pick a pair of formulas in the **Pieces** menu at the top: absolute value, step, sign, a removable hole, a jump, or a parabola and a line. [Learn more about the pieces](!#choosing-the-pieces)',
+    'On **Glue the pieces**, move the **break point** $k$ and **lift** the right piece by $c$; the explanation says whether the ends meet. [Learn more about moving the break](!#moving-the-break-and-lifting-a-piece)',
+    'A filled dot owns the break point, a hollow dot stops just short of it. [Learn more about open and closed ends](!#open-vs-closed-endpoints)',
+    'The verdict reads **continuous**, **jump** (with its size), or on the second tab **removable**. [Learn more about the verdict](!#the-verdict)',
+    'On **Value at the break**, the slider $v$ sets $f(k)$ on its own. [Learn more about the value at the break](!#the-value-at-the-break)',
+    '▶ runs a slider by itself and **Reset** puts back the sliders of the tab; the **Concepts** tab explains piecewise functions in general. [Learn more about zoom and the Concepts tab](!#zoom-pictures-and-the-concepts-tab)',
   ]
 
-  /* Animated demos (ToolDemoPlayer v3) against the real FunctionPiecewise tool
-     (opens on the Absolute value preset: -x on [-5, 0), x on [0, 5]).
-     Selects in DOM order: 0 = presets, 1..n = piece rows, last = Add piece.
-     Number inputs: 2 per piece row (start, end). Bracket buttons are matched by their current label. */
+  /* Animated demos (ToolDemoPlayer v3) against the Concept tool (ConceptShell with
+     the piecewise data). It opens on Absolute value, tab Glue the pieces, k = 0.
+     Range inputs: tab Glue = 0 k, 1 c; tab Value at the break = 0 k, 1 v, 2 c.
+     The Pieces menu is a <select>, set by option value. */
   const demos = {
     'getting-started': {
-      title: 'Presets and Reset',
+      title: 'Getting started',
       script: [
-        { say: `SELECT Heaviside step
-Two constants: −1, then 1.
-JUMP at x = 0: left −1, right 1.` },
-        { set: { css: 'select', nth: 0 }, value: 'heaviside' },
+        { say: `−x on the left, x on the right
+They meet at k = 0: continuous,
+with a corner.` },
         { wait: 2800 },
-        { say: `TAP Preset
-Note on the loaded preset:
-the minimal jump. Link to its section.` },
-        { click: { button: 'Preset', exact: true } },
-        { wait: 2600 },
-        { say: `SELECT Sawtooth (3 pieces)
-Three parallel ramps.
-Two jumps: x = −3 and x = 1.` },
-        { set: { css: 'select', nth: 0 }, value: 'sawtooth' },
+        { say: `DRAG the break point → 1
+Left end −1, right end 1:
+a jump of 2.` },
+        { slide: { range: 0 }, to: 1, ms: 1500 },
         { wait: 2800 },
-        { say: `SELECT Empty (start over)
-No pieces. Verdict: ✕ No pieces.
-Preset tab gone.` },
-        { set: { css: 'select', nth: 0 }, value: 'empty' },
-        { wait: 2600 },
-        { say: `TAP Reset
-Absolute value back: −x, then x.
-CONTINUOUS at x = 0.` },
-        { click: { button: 'Reset', exact: true, nth: 0 } },
-        { wait: 2600 },
       ],
     },
-    'editing-individual-pieces': {
-      title: 'Editing a piece',
+    'choosing-the-pieces': {
+      title: 'Choosing the pieces',
       script: [
-        { say: `SELECT piece 2 → x + 1
-JUMP at x = 0: left 0, right 1.
-Still well-defined.` },
-        { set: { css: 'select', nth: 2 }, value: 'xp1' },
+        { say: `PICK Step
+0 on the left, 1 on the right:
+a jump of 1.` },
+        { set: 'select', value: 'step' },
         { wait: 2800 },
-        { say: `SELECT piece 1 → x + 1
-Same line on both sides.
-CONTINUOUS at x = 0, f = 1.` },
-        { set: { css: 'select', nth: 1 }, value: 'xp1' },
+        { say: `PICK Parabola and line
+x² and 2x − 1 meet only at x = 1.` },
+        { set: 'select', value: 'smooth' },
         { wait: 2600 },
-        { say: `TYPE piece 2 start → 1
-✕ Not fully defined.
-GAP: no piece covers (0, 1).` },
-        { set: { css: 'input[type="number"]', nth: 2 }, value: '1' },
+        { say: `DRAG the break point → 1
+They meet, and with the same slope:
+a smooth join.` },
+        { slide: { range: 0 }, to: 1, ms: 1500 },
         { wait: 2800 },
-        { say: `TYPE piece 1 end → 1
-Pieces meet again at x = 1.
-CONTINUOUS, f = 2.` },
-        { set: { css: 'input[type="number"]', nth: 1 }, value: '1' },
+      ],
+    },
+    'moving-the-break-and-lifting-a-piece': {
+      title: 'Closing a jump',
+      script: [
+        { say: `PICK Jump
+x + 1 and x − 1: a jump of 2.` },
+        { set: 'select', value: 'jump' },
         { wait: 2600 },
-        { say: `TAP ✕ on piece 2
-One piece left: [−5, 1).
-GAP: no piece covers (1, 5).` },
-        { click: { button: '✕', exact: true, nth: 1 } },
-        { wait: 2600 },
+        { say: `DRAG the lift c → 2
+The right piece rises by 2
+and the ends meet: continuous.` },
+        { slide: { range: 1 }, to: 2, ms: 1600 },
+        { wait: 2800 },
       ],
     },
     'open-vs-closed-endpoints': {
-      title: 'Open and closed endpoints',
+      title: 'A removable hole',
       script: [
-        { say: `SELECT Heaviside step
-Piece 1 ends open: empty circle at (0, −1).
-Piece 2 starts closed: filled dot at (0, 1).` },
-        { set: { css: 'select', nth: 0 }, value: 'heaviside' },
-        { wait: 3000 },
-        { say: `TAP ) → ] on piece 1
-Both pieces closed at x = 0.
-✕ OVERLAP: pieces 1 & 2 both claim x = 0.` },
-        { click: { button: ')', exact: true, nth: 0 } },
-        { wait: 3000 },
-        { say: `TAP [ → ( on piece 2
-x = 0 now belongs to piece 1: f(0) = −1.
-✓ Well-defined, with jumps.` },
-        { click: { button: '[', exact: true, nth: 1 } },
-        { wait: 3000 },
-        { say: `TAP ] → ) on piece 1
-Both open at x = 0.
-✕ GAP: no piece owns x = 0.` },
-        { click: { button: ']', exact: true, nth: 0 } },
+        { say: `PICK Removable hole
+TAP Value at the break
+The same line on both sides; f(k) set apart.` },
+        { set: 'select', value: 'hole' },
+        { click: { button: 'Value at' } },
         { wait: 2800 },
-      ],
-    },
-    'adding-new-pieces': {
-      title: 'Adding pieces',
-      script: [
-        { say: `TYPE piece 2 end → 3
-✕ Not fully defined.
-GAP: no piece covers (3, 5).` },
-        { set: { css: 'input[type="number"]', nth: 3 }, value: '3' },
-        { wait: 2600 },
-        { say: `PICK f(x) = 2, TAP + Add
-Piece 3 = 2 on (3, 5]: opens where piece 2 closes.
-JUMP at x = 3: left 3, right 2.` },
-        { set: { css: 'select', nth: 3 }, value: 'c2' },
-        { click: { button: '+ Add', exact: true } },
-        { move: { css: 'select', nth: 3 }, ms: 600 },
-        { wait: 3000 },
-        { say: `SELECT piece 3 → x
-CONTINUOUS at x = 3.
-✓ Continuous on viewport.` },
-        { set: { css: 'select', nth: 3 }, value: 'x' },
-        { wait: 2600 },
-        { say: `TAP + Add again
-Piece 4 = (5, 5]: no room left in [−5, 5].
-✕ Invalid piece.` },
-        { click: { button: '+ Add', exact: true } },
+        { say: `DRAG v → 2
+The point jumps off the line:
+a hole and a stray dot — removable.` },
+        { slide: { range: 1 }, to: 2, ms: 1500 },
         { wait: 2800 },
-        { say: `TAP ✕ on piece 4
-Back to 3 pieces.
-✓ Continuous on viewport.` },
-        { click: { button: '✕', exact: true, nth: 3 } },
-        { wait: 2400 },
       ],
     },
   }
@@ -1114,7 +1018,7 @@ Back to 3 pieces.
         url: "/functions/visual-tools/piecewise",
         name: "Piecewise Function Builder",
         svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="60" x2="74" y2="60" stroke="#B5D4F4" stroke-width="0.9"/><line x1="12" y1="10" x2="12" y2="68" stroke="#B5D4F4" stroke-width="0.9"/><line x1="14" y1="50" x2="30" y2="38" stroke="#85B7EB" stroke-width="2"/><line x1="30" y1="26" x2="48" y2="26" stroke="#FAC775" stroke-width="2"/><path d="M 48 44 Q 58 52 70 30" fill="none" stroke="#97C459" stroke-width="2"/><circle cx="14" cy="50" r="2.6" fill="#85B7EB" stroke="#0C447C" stroke-width="1.1"/><circle cx="30" cy="38" r="2.6" fill="none" stroke="#0C447C" stroke-width="1.4"/><circle cx="30" cy="26" r="2.6" fill="#FAC775" stroke="#854F0B" stroke-width="1.1"/><circle cx="48" cy="26" r="2.6" fill="#FAC775" stroke="#854F0B" stroke-width="1.1"/><circle cx="48" cy="44" r="2.6" fill="none" stroke="#27500A" stroke-width="1.4"/></svg>`,
-        hubDescription: "Build piecewise functions piece by piece — pick a shape from a catalog, set each piece's interval and open or closed endpoints, and watch the tool flag overlaps, gaps, jumps, and removable discontinuities in real time at every boundary."
+        hubDescription: "Glue two formulas together at a break point, move the break and lift one piece, and watch the tool decide at the seam: continuous, a jump, or a removable hole."
       },
 
     }
@@ -1129,10 +1033,9 @@ export default function PiecewiseFunctionBuilder({ instructions, demos,relatedTo
       script={demos[id].script}
       title={demos[id].title}
       label={`Demo: ${demos[id].title}`}
-      scale={0.6}
       renderText={processContent}
     >
-      <FunctionPiecewise explanations={explanations}/>
+      <ConceptShell concept={piecewiseConcept} height={560} />
     </ToolDemoPlayer>
   )
   const withDemo = (row) => ({ ...row, content: [demo(row.id), ...row.content] })
@@ -1144,12 +1047,12 @@ export default function PiecewiseFunctionBuilder({ instructions, demos,relatedTo
   const genericSections = [
     { id:'key-terms', title:sectionsContent.obj0.title, link:sectionsContent.obj0.link, content:[sectionsContent.obj0.content] },
     { id:'getting-started', title:sectionsContent.obj1.title, link:sectionsContent.obj1.link, content:[demo('getting-started'), sectionsContent.obj1.content] },
-    { id:'editing-individual-pieces', title:sectionsContent.obj2.title, link:sectionsContent.obj2.link, content:[demo('editing-individual-pieces'), sectionsContent.obj2.content] },
-    { id:'adding-new-pieces', title:sectionsContent.obj3.title, link:sectionsContent.obj3.link, content:[demo('adding-new-pieces'), sectionsContent.obj3.content] },
+    { id:'choosing-the-pieces', title:sectionsContent.obj2.title, link:sectionsContent.obj2.link, content:[demo('choosing-the-pieces'), sectionsContent.obj2.content] },
+    { id:'moving-the-break-and-lifting-a-piece', title:sectionsContent.obj3.title, link:sectionsContent.obj3.link, content:[demo('moving-the-break-and-lifting-a-piece'), sectionsContent.obj3.content] },
     { id:'open-vs-closed-endpoints', title:sectionsContent.obj4.title, link:sectionsContent.obj4.link, content:[demo('open-vs-closed-endpoints'), sectionsContent.obj4.content] },
-    { id:'the-verdict-panel', title:sectionsContent.obj5.title, link:sectionsContent.obj5.link, content:[sectionsContent.obj5.content] },
-    { id:'reading-the-boundary-report', title:sectionsContent.obj6.title, link:sectionsContent.obj6.link, content:[sectionsContent.obj6.content] },
-    { id:'the-plot-info-panel-and-appearance', title:sectionsContent.obj17.title, link:sectionsContent.obj17.link, content:[sectionsContent.obj17.content] },
+    { id:'the-verdict', title:sectionsContent.obj5.title, link:sectionsContent.obj5.link, content:[sectionsContent.obj5.content] },
+    { id:'the-value-at-the-break', title:sectionsContent.obj6.title, link:sectionsContent.obj6.link, content:[sectionsContent.obj6.content] },
+    { id:'zoom-pictures-and-the-concepts-tab', title:sectionsContent.obj17.title, link:sectionsContent.obj17.link, content:[sectionsContent.obj17.content] },
     { id:'what-is-a-piecewise-function', title:sectionsContent.obj7.title, link:sectionsContent.obj7.link, content:[sectionsContent.obj7.content] },
     { id:'continuity-at-a-boundary', title:sectionsContent.obj8.title, link:sectionsContent.obj8.link, content:[sectionsContent.obj8.content] },
     { id:'common-piecewise-patterns', title:sectionsContent.obj9.title, link:sectionsContent.obj9.link, content:[sectionsContent.obj9.content] },
@@ -1216,12 +1119,13 @@ export default function PiecewiseFunctionBuilder({ instructions, demos,relatedTo
       <br/>
       <h1 className='title' style={{marginTop:'0px',marginBottom:'0px'}}>Piecewise Function Builder & Visualizer</h1>
    <div style={{width:'80%', margin:'auto'}}>
-     <ExplanationDetails title='How to use' instructions={instructions} accent='#4F46E5' />
+     <ExplanationDetails title='How to use' instructions={instructions} accent='#2563EB' />
    </div>
    <br/>
       <br/>
-      <FunctionPiecewise explanations={explanations}/>
-      <br/>
+      <div style={{ width: '94%', maxWidth: 1280, margin: '0 auto 300px' }}>
+        <ConceptShell concept={piecewiseConcept} height={660} />
+      </div>
       <SectionTableOfContents sections={genericSections}
         showSecondaryNav={true}
         secondaryNavMode="siblings"

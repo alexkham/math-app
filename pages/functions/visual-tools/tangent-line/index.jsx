@@ -8,7 +8,9 @@ import '@/pages/pages.css'
 import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
 // Canonical per-family explanations live in getStaticProps below (SSR/SEO-visible);
 // the component renders them as the info panel's "Family" tab.
-import TangentLine from '../../../../app/components/functions/tangent/TangentLine'
+// the main tool of the page, and of its demos, is Graph Studio's Concept tool
+import ConceptShell from '@/app/components/graph-studio/shells/ConceptShell.jsx'
+import tangentConcept from '@/app/components/graph-studio/shells/concepts/tangent.js'
 import tangentDiagrams from '../../../../app/components/functions/tangent/tangentLineDiagrams'
 import demoUnitFrame from '../../../../app/components/demo-unit/demoUnitFrame'
 import RelatedTools from '@/app/components/related-tools/RelatedTools'
@@ -41,11 +43,11 @@ export async function getStaticProps(){
 
     obj1: {
       title: `Getting Started with the Visualizer`,
-      content: `Open the page and three panels appear. On the left is the **function picker** with ten base [function](!/functions/basics#1) families. In the center sits the **plot panel**, with the chosen function $f(x)$ drawn in blue and its **tangent line** at the chosen point drawn in amber. On the right is the **info panel** with three tabs — a live explanation of the current state, a Family tab on the chosen function's tangents, and a general theory tab about tangents.
+      content: `The tool has three parts. Across the top runs a bar with the **Base function** menu and the buttons for zooming, the starting view, saving a picture and full screen. On the left is the graph. On the right is the explanation, with the controls under it.
 
-Below the plot, the centerpiece of the tool is the **tangent point card**: an amber-bordered block containing the $x_0$ slider, the current values of $x_0$, $y_0$, and slope $m$, and the tangent equation written in both point-slope and slope-intercept forms.
+The graph shows $f(x) = a \\cdot p(b(x - h)) + k$ in blue, a navy dot at the tangent point $(x_0, f(x_0))$, and the tangent line through it in amber. Along the bottom, labels give $x_0$ and the slope $f'(x_0)$.
 
-The page launches with the quadratic family and $x_0 = 1$. Drag the $x_0$ slider and the tangent line slides along the curve in real time, the equations recalculate, and the info panel updates with the new slope and intercept.`,
+The tool opens with the quadratic $p(x) = x^2$ and $x_0 = 1$: the tangent $y = 2x - 1$, slope $2$.`,
       before: ``,
       after: ``,
       link: '',
@@ -53,14 +55,11 @@ The page launches with the quadratic family and $x_0 = 1$. Drag the $x_0$ slider
 
     obj2: {
       title: `Picking a Base Function`,
-      content: `The picker on the left lists ten base functions, with sine and cosine grouped under "Trigonometric". Each entry shows a small shape glyph and the family name:
+      content: `The **Base function** menu lists eleven functions in three groups: polynomials (identity, $2x$, $x^2$, $x^3$), others (reciprocal, exponential, logarithm, square root, absolute value) and trigonometric (sine, cosine). Each comes with its exact derivative, which the explanation shows next to it.
 
-• Polynomial: [Identity](!#tangent-to-the-identity) ($x$), [Linear (2x)](!#tangent-to-the-scaled-linear), [Quadratic](!#tangent-to-the-quadratic) ($x^2$), [Cubic](!#tangent-to-the-cubic) ($x^3$)
-• Algebraic: [Reciprocal](!#tangent-to-the-reciprocal) ($1/x$), [Square root](!#tangent-to-the-square-root) ($\\sqrt{x}$), [Absolute](!#tangent-to-the-absolute-value) ($|x|$)
-• Transcendental: [Exponential](!#tangent-to-the-exponential) ($e^x$), [Logarithmic](!#tangent-to-the-logarithm) ($\\ln x$)
-• Trigonometric: [Sine](!#tangent-to-sine), [Cosine](!#tangent-to-cosine)
+Some are chosen for a lesson: a line is its own tangent everywhere, $x^3$ has a level tangent at $0$ that crosses the curve, $e^x$ has slope equal to its height, $\\sqrt{x}$ has a vertical tangent at $0$, and $|x|$ has a corner where no tangent exists.
 
-Click any entry to switch. The [transformation](!/functions/transformations#2) parameters $a$, $k$, $b$, $h$ reset to defaults and $x_0$ returns to its default value, so you always start each family from a clean slate. The picker covers the most pedagogically important functions for studying derivatives — including deliberately tricky ones (absolute value's corner, square root's vertical tangent) that demonstrate when the tangent fails to exist.`,
+A new function keeps $x_0$ and the slider values.`,
       before: ``,
       after: ``,
       link: '',
@@ -68,16 +67,11 @@ Click any entry to switch. The [transformation](!/functions/transformations#2) p
 
     obj3: {
       title: `Transforming the Base Function`,
-      content: `Below the function picker, four sliders apply the standard affine transformations to the chosen base $f(x)$:
+      content: `The tab **Transform f: a, k, b, h** holds four sliders that turn the base function into $f(x) = a \\cdot p(b(x - h)) + k$. By the chain rule the slope becomes
 
-• $a$ — **vertical scale** (stretches, compresses, or reflects across the $x$-axis)
-• $k$ — **vertical shift**
-• $b$ — **horizontal scale**
-• $h$ — **horizontal shift**
+$$f'(x) = a \\cdot b \\cdot p'\\big(b(x - h)\\big),$$
 
-The transformed function is $g(x) = a \\cdot f(b(x - h)) + k$. Its derivative — and therefore the slope $m$ of the tangent at any $x_0$ — follows the chain rule: $g'(x) = a \\cdot b \\cdot f'(b(x - h))$.
-
-Transformations are most useful here for two reasons. First, they let you keep the same function family while moving features around — drag the parabola's vertex to wherever you want it, then study tangents near that vertex. Second, they let you build a function whose tangent at the default $x_0 = 1$ is something specific you want to see.`,
+so $a$ and $b$ multiply every slope, $h$ carries the slopes sideways with the curve, and $k$ lifts the curve without changing any slope. The tangent at the same $x_0$ follows each change, and the explanation recomputes its equation.`,
       before: ``,
       after: ``,
       link: '',
@@ -85,60 +79,42 @@ Transformations are most useful here for two reasons. First, they let you keep t
 
     obj4: {
       title: `Dragging $x_0$ — the Tangent Point`,
-      content: `The $x_0$ slider lives at the top of the **tangent point card** below the plot, and it is the tool's primary interaction. Drag it to move the point of tangency along the curve from $-10$ to $+10$.
+      content: `The tab **Tangent point x₀** holds one slider, $x_0$, from $-10$ to $10$. Drag it and the navy dot slides along the curve while the amber tangent turns to follow; press ▶ to let it run by itself.
 
-As you drag, four things change at once in real time:
-
-• The point of tangency slides along the blue curve
-• The amber tangent line pivots to match the new slope
-• The tangent equations rewrite themselves with the new $x_0$, $y_0$, and $m$
-• The info panel's "Explanation" tab updates with the new numerical values
-
-A green "**critical point**" badge appears next to the function name whenever the slope $m$ is effectively zero — flagging local extrema as you sweep across them. A red "**tangent undefined**" badge appears whenever $x_0$ lands at a corner, vertical tangent, or outside the function's [domain](!/functions/domain#1).`,
+Watch the slope label: it changes sign at the highest and lowest points, where the tangent is level, and grows where the curve is steep. Where the slope is not a finite number — the corner of $|x|$, the vertical tangent of $\\sqrt{x}$ at $0$, or a point outside the domain of $\\ln x$ — the tangent disappears, a dashed red line marks the place, and the explanation says why.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj5: {
-      title: `Reading the Tangent Equation Card`,
-      content: `The lower half of the tangent point card displays the tangent line in two equivalent forms:
+      title: `Reading the Tangent Equation`,
+      content: `Under **For the current setup**, the explanation gives the point and the slope, then the tangent in two forms:
 
-$$\\text{Point-slope:} \\quad y = m(x - x_0) + y_0$$
+• **Point-slope** — $y = y_0 + m\\,(x - x_0)$, with the numbers filled in.
+• **Slope-intercept** — $y = mx + b$, the tidied form.
 
-$$\\text{Slope-intercept:} \\quad y = mx + (y_0 - m \\cdot x_0)$$
-
-Both forms are computed automatically from the current $x_0$, $y_0$, and $m$. Point-slope form makes the connection to the derivative obvious: this is the line through $(x_0, y_0)$ with slope $f'(x_0)$. Slope-intercept form is what you would simplify to in a homework problem and what graphing software typically expects.
-
-The slope $m$ appears in the card header, and special cases are handled cleanly. When $m = 0$, both forms collapse to $y = y_0$ — the horizontal tangent at a critical point. When $x_0 = 0$, the parenthesized $(x - x_0)$ in point-slope form simplifies to just $x$.`,
+The signs are folded in, so a negative slope or point reads naturally. When the slope is $0$, the tangent is written $y = y_0$, a horizontal line, and a note flags a **critical point**: a candidate for a maximum or minimum.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj6: {
-      title: `The Applied Chip Strip and Visibility Toggles`,
-      content: `Below the tangent equation card sit two horizontal strips.
+      title: `The Labels and the Switches`,
+      content: `Along the bottom of the graph, labels show $x_0$, $a$, $k$, $b$, $h$ and the slope $f'(x_0)$; a slider label turns blue once its value has moved from the start.
 
-The **Applied** strip shows seven chips: four for the transformation parameters $a$, $k$, $b$, $h$, and three for the tangent-specific values $x_0$, $y_0$, $m$. Active (non-default) parameters glow blue; the tangent values are color-coded amber for the $x$-axis quantities and blue for $y_0$. The chip strip is a scannable summary of the entire current state — useful for screenshots, classroom display, and step-back verification when sliders have been dragged far from defaults.
-
-The **Show** strip below has two toggle buttons, one each for the function $f$ and the tangent line. Click a button to hide that curve from the plot. Hiding $f$ leaves the tangent line alone in the plot window, useful for verifying that the equation in the card is in fact the line drawn. Hiding the tangent leaves only the function, useful for cleanly observing where you want to place $x_0$ next.`,
+Under the sliders, **Base function p** switches on the untransformed base as a dashed gray curve, for comparison, and **Tangent line** hides or shows the tangent and the point. **Speed** sets how fast a playing slider moves, and **Reset** puts back the sliders of the current tab.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj7: {
-      title: `The Info Panel`,
-      content: `The side info panel has three tabs:
+      title: `The Explanation and the Concepts Tab`,
+      content: `The text on the right follows the function and the sliders: the base function and its derivative, the point and slope, the two forms of the tangent, and the notes for critical points and for points with no tangent.
 
-• **Explanation** — reads the current state. Shows the symbolic forms of $f(x)$ and $f'(x)$, the numerical values of $x_0$, $y_0$, $m$, and the $y$-intercept of the tangent, and renders the tangent equation in both forms. When $x_0$ is at a critical point ($m \\approx 0$), an extra note explains that this is a candidate for a local extremum. When the tangent is undefined, a different note explains why and suggests sliding $x_0$ to a smooth part of the curve.
-
-• **Family** — describes how tangents behave on the chosen function.
-
-• **Concepts** — general theory of tangent lines independent of the current state. Covers the secant-to-tangent limit definition, the relationship between the slope of the tangent and the derivative, the two equivalent forms of the equation, and the three ways the tangent can fail to exist (corners, vertical tangents, points outside the domain).
-
-The Explanation tab is the right place to look when you want to know **what is happening right now**; the Concepts tab is the right place for **why it works that way in general**.`,
+Above it, the **Concepts** tab holds a page that does not change with the controls: what a tangent line means, how secants turn into tangents, the two forms of the equation, and the three ways a tangent can fail to exist.`,
       before: ``,
       after: ``,
       link: '',
@@ -164,13 +140,13 @@ This is the definition of the derivative. Every tangent line you see in the visu
 
     obj9: {
       title: `When the Tangent Fails to Exist`,
-      content: `Not every point on every curve has a tangent. The visualizer flags three failure modes with a red "tangent undefined" badge:
+      content: `Not every point on every curve has a tangent. The tool marks three failure modes with a dashed red line, and the tangent disappears:
 
 • **Corners** — the [absolute value function](!/functions/families#12) $|x|$ at $x = 0$ has a sharp V; the slope jumps from $-1$ to $+1$ with no single line that fits both sides. The left and right derivatives exist but disagree.
 • **Vertical tangents** — the square root function $\\sqrt{x}$ at $x = 0$ has a tangent whose slope is infinite. A vertical line cannot be written in the form $y = mx + b$, so the equation forms break down even though the geometric line exists.
 • **Outside the domain** — the logarithm $\\ln x$ has no values at $x \\leq 0$, so there is no curve there to be tangent to. The reciprocal $1/x$ similarly has no value at $x = 0$.
 
-In all three cases the derivative does not exist at the affected point. Sliding $x_0$ across one of these points lets you watch the badge appear and the equation card reset — a concrete tour of the differentiability failures discussed in introductory calculus.`,
+In all three cases the derivative does not exist at the affected point. Sliding $x_0$ across one of these points lets you watch the tangent vanish and the explanation say why — a concrete tour of the differentiability failures discussed in introductory calculus.`,
       before: ``,
       after: ``,
       link: '',
@@ -187,6 +163,8 @@ In all three cases the derivative does not exist at the affected point. Sliding 
 **[Differentiability](!/calculus/derivatives/differentiability)** — the property of having a well-defined derivative at a point. The visualizer's three "tangent undefined" cases are the three standard failures.
 
 **[Linear Approximation](!/calculus/derivatives/differentials#4)** — using the tangent line as a substitute for the function near $x_0$, the basis of Newton's method and Taylor series.
+
+[Tangent Line Calculator](!/calculus/calculators/tangent-line-calculator) — the tangent line's equation for any function you type, not only the base functions here.
 
 [Function Transformations](!/functions/visual-tools/transformations) — the companion visualizer for $a$, $k$, $b$, $h$ alone, without the tangent overlay.
 
@@ -228,7 +206,7 @@ The pair of line families anchors the derivative scale: slope $1$ and slope $2$,
 
 The parabola also keeps a geometric secret: the tangent at $x_0$ crosses the x-axis exactly at $x_0/2$, halfway to the origin — a fact worth verifying with the draggable point.
 
-The tangent equation card assembles $y = f(x_0) + f'(x_0)(x - x_0)$ live; the quadratic is the cleanest place to watch each ingredient move.`,
+The explanation assembles $y = f(x_0) + f'(x_0)(x - x_0)$ live; the quadratic is the cleanest place to watch each ingredient move.`,
       link: '',
     },
     obj14: {
@@ -257,7 +235,7 @@ Approach the singularity and the tangent tilts toward vertical while sliding off
       before: ``,
       after: `At the frozen $x_0 = 1$: height $e$, slope $e$. Drag anywhere and the equality holds — the only function (up to scaling) whose steepness is its own value.
 
-A consequence worth checking with the equation card: every tangent to $e^x$ crosses the x-axis exactly at $x_0 - 1$, one unit to the left of the tangent point, at every position. The subtangent has constant length $1$.
+A consequence worth checking with the explanation: every tangent to $e^x$ crosses the x-axis exactly at $x_0 - 1$, one unit to the left of the tangent point, at every position. The subtangent has constant length $1$.
 
 Its inverse partner the [logarithm](!#tangent-to-the-logarithm) flips the relationship: slope equal to the reciprocal of position.`,
       link: '',
@@ -336,15 +314,15 @@ Together with [sine](!#tangent-to-sine), this pair is the reason simple harmonic
     },
     obj3: {
       question: "How is the slope of the tangent related to the derivative?",
-      answer: "They are the same thing. The slope of the tangent line to f at x₀ is by definition the value of the derivative f'(x₀). The visualizer computes the slope directly from the symbolic derivative of the transformed function and shows it as m in the tangent point card."
+      answer: "They are the same thing. The slope of the tangent line to f at x₀ is by definition the value of the derivative f'(x₀). The visualizer computes the slope directly from the symbolic derivative of the transformed function and shows it as the slope label on the graph."
     },
     obj4: {
-      question: "Why does the visualizer say tangent undefined sometimes?",
+      question: "Why does the tangent sometimes disappear?",
       answer: "Three situations produce no well-defined tangent: corners like the absolute value at x = 0 where the slope jumps discontinuously; vertical tangents like the square root at x = 0 where the slope is infinite; and points outside the domain like the logarithm at x ≤ 0 where the function itself has no value. In all three cases the derivative does not exist and the equation forms break down."
     },
     obj5: {
       question: "What is a critical point?",
-      answer: "A critical point is an x value where the derivative is zero or undefined. The visualizer flags zero-slope points with a green badge as you slide x₀ across local maxima or minima of the curve. Critical points are the candidate locations for local extrema, and identifying them is the first step in optimization problems."
+      answer: "A critical point is an x value where the derivative is zero or undefined. The visualizer flags zero-slope points in its explanation as you slide x₀ across local maxima or minima of the curve. Critical points are the candidate locations for local extrema, and identifying them is the first step in optimization problems."
     },
   }
 
@@ -364,14 +342,13 @@ Together with [sine](!#tangent-to-sine), this pair is the reason simple harmonic
         "priceCurrency": "USD"
       },
       "featureList": [
-        "Ten base functions including identity, polynomial, reciprocal, exponential, logarithmic, square root, absolute value, sine, and cosine",
-        "Affine transformation sliders for vertical scale, vertical shift, horizontal scale, and horizontal shift",
-        "Draggable x₀ slider that moves the point of tangency along the curve in real time",
-        "Tangent line equation displayed in both point-slope and slope-intercept forms",
-        "Live readouts of x₀, y₀, slope m, and y-intercept",
-        "Critical point badge that highlights candidate extrema as you sweep x₀",
-        "Tangent undefined badge for corners, vertical tangents, and points outside the domain",
-        "Side info panel with state-specific explanation tab and general theory concepts tab"
+        "Eleven base functions including identity, polynomials, reciprocal, exponential, logarithmic, square root, absolute value, sine, and cosine, each with its exact derivative",
+        "Transformation sliders for vertical scale, vertical shift, horizontal scale, and horizontal shift, with the slope from the chain rule",
+        "An x₀ slider that moves the point of tangency along the curve",
+        "Tangent line equation in point-slope and slope-intercept form, with the signs tidied",
+        "Labels for x₀ and the slope on the graph",
+        "Notes for critical points and for corners, vertical tangents and points outside the domain",
+        "A Concepts tab on secants, tangents and when a tangent fails to exist"
       ],
       "author": {
         "@type": "Organization",
@@ -498,144 +475,81 @@ Together with [sine](!#tangent-to-sine), this pair is the reason simple harmonic
   };
 
   const instructions = [
-    'The picker on the left lists ten base functions, from **Identity** to **Cosine**; picking one resets $a$, $k$, $b$, $h$ and moves $x_0$ back to 1. [Learn more about picking a base function](!#picking-a-base-function)',
-    'The four **Parameters** sliders under the picker set $a$, $k$, $b$, $h$ in $a \\cdot f(b(x - h)) + k$; their **Reset** button returns all four to the defaults. [Learn more about transforming the base function](!#transforming-the-base-function)',
-    'The plot draws $f$ in blue and its tangent line in amber; the **S**, **M**, **L** and **XL** buttons set the plot size. [Learn more about the plot panel](!#getting-started-with-the-visualizer)',
-    'Drag the $x_0$ slider in the **Tangent point** card from $-10$ to $10$; a green **critical point** badge marks slope 0, a red **tangent undefined** badge marks corners, vertical tangents and points outside the domain. [Learn more about dragging the tangent point](!#dragging-x0-the-tangent-point)',
-    'The **Tangent line** card prints the slope $m$ and the tangent equation in point-slope and slope-intercept form. [Learn more about the tangent equation card](!#reading-the-tangent-equation-card)',
-    'The **Applied** strip lists $a$, $k$, $b$, $h$, $x_0$, $y_0$ and $m$ in one row. [Learn more about the Applied strip](!#the-applied-chip-strip-and-visibility-toggles)',
-    'The **Show** strip hides or shows $f$ and the tangent line. [Learn more about the visibility toggles](!#the-applied-chip-strip-and-visibility-toggles)',
-    'The info panel has three tabs: **Explanation** reads the current point, **Family** describes the chosen function\'s tangents, **Concepts** covers the theory. [Learn more about the info panel](!#the-info-panel)',
+    'Pick a base function in the **Base function** menu at the top; its derivative is shown in the explanation. [Learn more about picking a base function](!#picking-a-base-function)',
+    'On the tab **Tangent point x₀**, drag $x_0$ to slide the point along the curve; the amber tangent follows. [Learn more about dragging x₀](!#dragging-x0-the-tangent-point)',
+    'On the tab **Transform f**, the sliders $a$, $k$, $b$, $h$ change the curve; the tangent at the same $x_0$ follows by the chain rule. [Learn more about transforming](!#transforming-the-base-function)',
+    'The explanation gives the tangent in point-slope and slope-intercept form, and flags critical points and points with no tangent. [Learn more about the equation](!#reading-the-tangent-equation)',
+    'The switches show the base function or hide the tangent; ▶ runs a slider by itself and **Reset** puts back the sliders of the tab. [Learn more about the switches](!#the-labels-and-the-switches)',
   ]
 
-  /* Animated demos (ToolDemoPlayer v3) against the real TangentLine tool
-     (opens on Quadratic, x₀ = 1). Ranges in DOM order: 0 a, 1 k, 2 b, 3 h, 4 x₀.
-     Reset nth 0 = Parameters reset, nth 1 = x₀ reset. Picking a family resets a, k, b, h and x₀. */
+  /* Animated demos (ToolDemoPlayer v3) against the Concept tool (ConceptShell with
+     the tangent data). It opens on Quadratic, tab Tangent point x₀, x₀ = 1.
+     Range inputs: tab Tangent point = 0 x₀; tab Transform = 0 a, 1 k, 2 b, 3 h.
+     The Base function menu is a <select>, set by option value. */
   const demos = {
     'picking-a-base-function': {
       title: 'Picking a base function',
       script: [
-        { say: `TAP Cubic
-f = x³. Parameters reset, x₀ = 1.
-m = 3. Tangent y = 3x − 2.` },
-        { click: { button: 'Cubic', exact: true } },
+        { say: `x² at x₀ = 1
+Tangent y = 2x − 1, slope 2.` },
         { wait: 2600 },
-        { say: `TAP Sine
-y₀ = 0.84, m = 0.54.
-Tangent y = 0.54x + 0.3.` },
-        { click: { button: 'Sine', exact: true } },
-        { wait: 2600 },
-        { say: `TAP Logarithmic
-y₀ = 0, m = 1.
-Tangent y = x − 1.` },
-        { click: { button: 'Logarithmic', exact: true } },
-        { wait: 2400 },
-        { say: `TAP Square root, DRAG x₀ → 0
-Endpoint of the domain. Vertical tangent.
-Red badge: tangent undefined.` },
-        { click: { button: 'Square root', exact: true } },
-        { wait: 500 },
-        { slide: { range: 4 }, to: 0, ms: 1200 },
-        { wait: 2800 },
-        { say: `TAP Absolute, DRAG x₀ → 0
-Corner. Left slope −1, right slope 1.
-Red badge: tangent undefined.` },
-        { click: { button: 'Absolute', exact: true } },
-        { wait: 500 },
-        { slide: { range: 4 }, to: 0, ms: 1200 },
+        { say: `PICK Exponential
+The slope equals the height:
+at x₀ = 1 both are e ≈ 2.718.` },
+        { set: 'select', value: 'exponential' },
+        { wait: 3000 },
+        { say: `PICK Absolute, DRAG x₀ → 0
+The corner of the V: no tangent here.` },
+        { set: 'select', value: 'absolute' },
+        { slide: { range: 0 }, to: 0, ms: 1400 },
         { wait: 2800 },
       ],
     },
     'transforming-the-base-function': {
       title: 'Parameters a, k, b, h',
       script: [
+        { say: `PICK Sine, TAP Transform f
+At x₀ = 1 the slope is cos 1 ≈ 0.54.` },
+        { set: 'select', value: 'sine' },
+        { click: { button: 'Transform' } },
+        { wait: 2600 },
         { say: `DRAG a → 2
-f = 2x². Curve twice as tall.
-At x₀ = 1: y₀ = 2, m = 4.` },
-        { slide: { range: 0 }, to: 2, ms: 1300 },
+Twice as tall: every slope doubles,
+now about 1.08.` },
+        { slide: { range: 0 }, to: 2, ms: 1400 },
         { wait: 2600 },
-        { say: `DRAG k → 3
-Curve up 3. y₀ = 5.
-Slope unchanged: m = 4.` },
-        { slide: { range: 1 }, to: 3, ms: 1300 },
+        { say: `DRAG k → 1
+The curve lifts; the slope stays the same.` },
+        { slide: { range: 1 }, to: 1, ms: 1400 },
         { wait: 2600 },
-        { say: `DRAG b → 0.5
-Curve twice as wide.
-y₀ = 3.5, m = 1.` },
-        { slide: { range: 2 }, to: 0.5, ms: 1300 },
-        { wait: 2600 },
-        { say: `DRAG h → 1
-Vertex moves to x = 1.
-m = 0. Green badge: critical point.` },
-        { slide: { range: 3 }, to: 1, ms: 1300 },
-        { wait: 2800 },
-        { say: `TAP Reset (Parameters)
-a, k, b, h back to defaults.
-f = x² again. m = 2.` },
-        { click: { button: 'Reset', exact: true, nth: 0 } },
-        { wait: 2400 },
       ],
     },
     'dragging-x0-the-tangent-point': {
       title: 'Dragging x₀',
       script: [
+        { say: `DRAG x₀ → −1.5
+The tangent tilts down: slope −3.` },
+        { slide: { range: 0 }, to: -1.5, ms: 1500 },
+        { wait: 2600 },
         { say: `DRAG x₀ → 0
-Point at the vertex. m = 0.
-Green badge: critical point. Tangent y = 0.` },
-        { slide: { range: 4 }, to: 0, ms: 1400 },
+Level tangent y = 0: a critical point,
+the bottom of the parabola.` },
+        { slide: { range: 0 }, to: 0, ms: 1400 },
         { wait: 2800 },
-        { say: `DRAG x₀ → −2
-Tangent tilts down. m = −4.
-y = −4x − 4.` },
-        { slide: { range: 4 }, to: -2, ms: 1400 },
-        { wait: 2600 },
-        { say: `DRAG x₀ → 3
-y₀ = 9, m = 6. Slope = 2x₀.
-y = 6x − 9.` },
-        { slide: { range: 4 }, to: 3, ms: 1600 },
-        { wait: 2600 },
-        { say: `DRAG x₀ → 0.5
-y₀ = 0.25, m = 1.
-y = x − 0.25.` },
-        { slide: { range: 4 }, to: 0.5, ms: 1400 },
-        { wait: 2600 },
-        { say: `TAP Reset (x₀)
-x₀ back to 1. m = 2.
-Tangent y = 2x − 1.` },
-        { click: { button: 'Reset', exact: true, nth: 1 } },
-        { wait: 2400 },
       ],
     },
-    'the-applied-chip-strip-and-visibility-toggles': {
-      title: 'Show strip and info panel',
+    'the-labels-and-the-switches': {
+      title: 'The base function and the Concepts tab',
       script: [
-        { say: `TAP tangent (Show strip)
-Amber line hidden.
-Blue parabola alone.` },
-        { click: { button: 'tangent' } },
+        { say: `TICK Base function p
+The untransformed base appears, dashed.` },
+        { set: { css: 'input[type="checkbox"]', nth: 0 }, value: true },
         { wait: 2400 },
-        { say: `TAP tangent, TAP f
-Tangent back, parabola hidden.
-Amber y = 2x − 1 alone.` },
-        { click: { button: 'tangent' } },
-        { wait: 500 },
-        { click: { button: 'f' } },
-        { wait: 2600 },
-        { say: `TAP Family
-Quadratic: derivative 2x.
-Horizontal rest at the vertex.` },
-        { click: { button: 'Family', exact: true } },
-        { wait: 2600 },
         { say: `TAP Concepts
-Theory: secant to tangent,
-the two equation forms, when it fails.` },
-        { click: { button: 'Concepts', exact: true } },
-        { wait: 2600 },
-        { say: `TAP Explanation
-Live numbers at x₀ = 1:
-y₀ = 1, m = 2, intercept −1.` },
-        { click: { button: 'Explanation', exact: true } },
-        { wait: 2600 },
+Secants to tangents, the two forms,
+and when there is no tangent.` },
+        { click: { button: 'Concepts' } },
+        { wait: 3000 },
       ],
     },
   }
@@ -675,10 +589,9 @@ export default function TangentLineVisualizerPage({ instructions, demos,relatedT
       script={demos[id].script}
       title={demos[id].title}
       label={`Demo: ${demos[id].title}`}
-      scale={0.6}
       renderText={processContent}
     >
-      <TangentLine explanations={explanations}/>
+      <ConceptShell concept={tangentConcept} height={560} />
     </ToolDemoPlayer>
   )
   const withDemo = (row) => ({ ...row, content: [demo(row.id), ...row.content] })
@@ -691,9 +604,9 @@ export default function TangentLineVisualizerPage({ instructions, demos,relatedT
     { id:'picking-a-base-function', title:sectionsContent.obj2.title, link:sectionsContent.obj2.link, content:[demo('picking-a-base-function'), sectionsContent.obj2.content] },
     { id:'transforming-the-base-function', title:sectionsContent.obj3.title, link:sectionsContent.obj3.link, content:[demo('transforming-the-base-function'), sectionsContent.obj3.content] },
     { id:'dragging-x0-the-tangent-point', title:sectionsContent.obj4.title, link:sectionsContent.obj4.link, content:[demo('dragging-x0-the-tangent-point'), sectionsContent.obj4.content] },
-    { id:'reading-the-tangent-equation-card', title:sectionsContent.obj5.title, link:sectionsContent.obj5.link, content:[sectionsContent.obj5.content] },
-    { id:'the-applied-chip-strip-and-visibility-toggles', title:sectionsContent.obj6.title, link:sectionsContent.obj6.link, content:[demo('the-applied-chip-strip-and-visibility-toggles'), sectionsContent.obj6.content] },
-    { id:'the-info-panel', title:sectionsContent.obj7.title, link:sectionsContent.obj7.link, content:[sectionsContent.obj7.content] },
+    { id:'reading-the-tangent-equation', title:sectionsContent.obj5.title, link:sectionsContent.obj5.link, content:[sectionsContent.obj5.content] },
+    { id:'the-labels-and-the-switches', title:sectionsContent.obj6.title, link:sectionsContent.obj6.link, content:[demo('the-labels-and-the-switches'), sectionsContent.obj6.content] },
+    { id:'the-explanation-and-the-concepts-tab', title:sectionsContent.obj7.title, link:sectionsContent.obj7.link, content:[sectionsContent.obj7.content] },
     { id:'what-the-tangent-line-is', title:sectionsContent.obj8.title, link:sectionsContent.obj8.link, content:[sectionsContent.obj8.content] },
     { id:'when-the-tangent-fails-to-exist', title:sectionsContent.obj9.title, link:sectionsContent.obj9.link, content:[sectionsContent.obj9.content] },
     { id:'tangent-to-the-identity', title:sectionsContent.obj11.title, link:sectionsContent.obj11.link, content:[sectionsContent.obj11.content, unit('identity'), sectionsContent.obj11.after] },
@@ -764,12 +677,13 @@ export default function TangentLineVisualizerPage({ instructions, demos,relatedT
       <br/>
       <h1 className='title' style={{marginTop:'0px',marginBottom:'0px'}}>Tangent Line Visualizer</h1>
    <div style={{width:'80%', margin:'auto'}}>
-     <ExplanationDetails title='How to use' instructions={instructions} accent='#4F46E5' />
+     <ExplanationDetails title='How to use' instructions={instructions} accent='#2563EB' />
    </div>
    <br/>
       <br/>
-      <TangentLine explanations={explanations}/>
-      <br/>
+      <div style={{ width: '94%', maxWidth: 1280, margin: '0 auto 300px' }}>
+        <ConceptShell concept={tangentConcept} height={660} />
+      </div>
       <SectionTableOfContents sections={genericSections}
         showSecondaryNav={true}
         secondaryNavMode="siblings"

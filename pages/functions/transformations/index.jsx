@@ -2563,7 +2563,9 @@ Reflect across the $x$-axis (negative coefficient)
 
 Shift up $5$ units
 
-The vertex moves from $(0, 0)$ to $(-3, 5)$, and the parabola opens downward.]@`,
+The vertex moves from $(0, 0)$ to $(-3, 5)$, and the parabola opens downward.]@
+
+To break your own formula into its transformations step by step, use the [transformations calculator](https://functionsexplorer.com/calculators/transformations) on Functions Explorer.`,
     before: ``,
     after: ``,
     link: '',

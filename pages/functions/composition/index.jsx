@@ -2726,7 +2726,9 @@ The two composite functions are different, confirming that composition is not co
 Expanding $2(x^2 - 4) + 1$ as $2x^2 - 4 + 1$ doubles only the first term and gives $2x^2 - 3$. The $2$ multiplies all of $f(x)$: $2x^2 - 8 + 1 = 2x^2 - 7$, and indeed $g(f(0)) = g(-4) = -7$.
 [Read more](!#pitfall-distributing-to-the-first-term-only)]@
 
-In both directions the inner formula goes in as a single unit. The outer function acts on all of it at once — $f$ squares the whole of $2x + 1$ before subtracting $4$, and $g$ doubles the whole of $x^2 - 4$ before adding $1$. The substitution is therefore written with brackets first and expanded only afterwards, and the expanded result is a new function of $x$.`,
+In both directions the inner formula goes in as a single unit. The outer function acts on all of it at once — $f$ squares the whole of $2x + 1$ before subtracting $4$, and $g$ doubles the whole of $x^2 - 4$ before adding $1$. The substitution is therefore written with brackets first and expanded only afterwards, and the expanded result is a new function of $x$.
+
+For step-by-step results on your own pair of functions, use the [composition calculator](https://functionsexplorer.com/calculators/composition) on Functions Explorer.`,
     before: ``,
     after: ``,
     link: '',

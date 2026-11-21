@@ -1,0 +1,39 @@
+[
+  {
+    "id": "ln-domain",
+    "title": "The natural logarithm takes only positive inputs",
+    "subject": "functions",
+    "concept": "domain of ln",
+    "tool": "explorer",
+    "scene": {
+      "expressions": [
+        {
+          "id": "f",
+          "text": "y = ln(x)",
+          "color": "#2563EB"
+        }
+      ],
+      "view": {
+        "cx": 2,
+        "cy": 0,
+        "ux": 0.025,
+        "uy": 0.025
+      }
+    },
+    "annotations": [
+      {
+        "type": "axisX",
+        "from": 0,
+        "to": "Infinity",
+        "openFrom": true,
+        "color": "rgba(37, 99, 235, 0.55)"
+      }
+    ],
+    "usedOn": [
+      {
+        "page": "/test52",
+        "section": "third"
+      }
+    ]
+  }
+]

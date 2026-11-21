@@ -8,7 +8,9 @@ import '@/pages/pages.css'
 import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
 // Canonical per-family explanations live in getStaticProps below (SSR/SEO-visible);
 // the component renders them as the info panel's "Family" tab.
-import FunctionInverse from '../../../../app/components/functions/inverse/FunctionInverse'
+// the main tool of the page, and of its demos, is Graph Studio's Concept tool
+import ConceptShell from '@/app/components/graph-studio/shells/ConceptShell.jsx'
+import inverseConcept from '@/app/components/graph-studio/shells/concepts/inverse.js'
 import inverseDiagrams from '../../../../app/components/functions/inverse/functionInverseDiagrams'
 import demoUnitFrame from '../../../../app/components/demo-unit/demoUnitFrame'
 import RelatedTools from '@/app/components/related-tools/RelatedTools'
@@ -42,11 +44,11 @@ export async function getStaticProps(){
 
     obj1: {
       title: `Getting Started with the Visualizer`,
-      content: `Open the page and three panels appear. On the left is the **function picker** with eleven base [functions](!/functions/basics#1). In the center is the **plot panel** with three curves: the function $g(x)$ in blue, its inverse $g^{-1}(x)$ in amber, and a dashed gray line $y = x$ that acts as the mirror across which $g$ and $g^{-1}$ reflect. On the right is the **info panel** with three tabs.
+      content: `The tool has three parts. Across the top runs a bar with the **Function** menu and the buttons for zooming, the starting view, saving a picture and full screen. On the left is the graph. On the right is the explanation, with the controls under it.
 
-Below the picker sit four parameter sliders ($a$, $k$, $b$, $h$) that transform the base function. The page launches on the quadratic family — a classic example of a function that requires a restricted [domain](!/functions/domain#1) to be invertible.
+The graph shows the transformed function $g(x) = a \\cdot f(b(x - h)) + k$ in blue and its inverse $g^{-1}$ in amber, with the mirror line $y = x$ dashed gray between them: the two curves are mirror images in that line.
 
-Two header badges flag the current state. A yellow "**domain restricted**" badge appears for functions like quadratic, absolute value, sine, and cosine. A green "**self-inverse (at defaults)**" badge appears for functions like identity and reciprocal, which equal their own inverses when no [transformation](!/functions/transformations#2) is applied.`,
+The tool opens with the exponential $e^x$ and its inverse $\\ln x$. The explanation gives the base pair $f$ and $f^{-1}$, their domains, and the inverse of the transformed function.`,
       before: ``,
       after: ``,
       link: '',
@@ -54,16 +56,12 @@ Two header badges flag the current state. A yellow "**domain restricted**" badge
 
     obj2: {
       title: `Picking a Base Function`,
-      content: `The picker lists eleven families, with sine and cosine grouped under "Trigonometric":
+      content: `The **Function** menu has two groups:
 
-• Polynomial: [Identity](!#the-identity-and-its-inverse) ($x$), [Linear (2x)](!#the-scaled-linear-function-and-its-inverse), [Cubic](!#the-cubic-and-the-cube-root) ($x^3$), [Quadratic](!#the-quadratic-and-the-square-root) ($x^2$)
-• Algebraic: [Reciprocal](!#the-reciprocal-and-its-inverse) ($1/x$), [Square root](!#the-square-root-and-its-inverse) ($\\sqrt{x}$), [Absolute](!#the-absolute-value-and-its-inverse) ($|x|$)
-• Transcendental: [Exponential](!#the-exponential-and-the-logarithm) ($e^x$), [Logarithmic](!#the-logarithm-and-the-exponential) ($\\ln x$)
-• Trigonometric: [Sine](!#sine-and-the-arcsine), [Cosine](!#cosine-and-the-arccosine)
+• **One-to-one** — identity, linear $2x$, cubic, reciprocal, exponential, logarithmic and square root. Each passes the horizontal line test, so its inverse is a function on the whole domain.
+• **Needs a branch** — quadratic, absolute value, sine and cosine. They fail the test, so the tool keeps the usual branch where they only rise or only fall ($x \\geq 0$, $[-\\pi/2, \\pi/2]$, $[0, \\pi]$) and fades the rest of the curve. The inverse — $\\sqrt{x}$, $x$, $\\arcsin x$, $\\arccos x$ — belongs to that branch.
 
-Functions marked with a small **R** badge in the picker are **restricted** — they fail the horizontal line test in their natural domain and need to be restricted to an invertible branch before the inverse can be defined. The visualizer shows both the full curve (faded) and the chosen branch (bold) for restricted families. The bottom of the picker spells out what R means.
-
-Click any family to switch. Parameters reset to defaults on every switch, so you always start fresh.`,
+The identity and the reciprocal are their own inverses: at the start the two curves coincide. A new function keeps the slider values.`,
       before: ``,
       after: ``,
       link: '',
@@ -71,16 +69,12 @@ Click any family to switch. Parameters reset to defaults on every switch, so you
 
     obj3: {
       title: `Transforming the Function`,
-      content: `The four sliders below the picker apply the standard affine transformations to the base function:
+      content: `The sliders transform the base function into $g(x) = a \\cdot f(b(x - h)) + k$, in two tabs whose names say what they change on $g$:
 
-• $a$ — **vertical scale and reflection**
-• $k$ — **vertical shift**
-• $b$ — **horizontal scale and reflection**
-• $h$ — **horizontal shift**
+• **Input of g: b, h** — a horizontal shift $h$ of $g$ becomes a **vertical** shift of $g^{-1}$, and squeezing $g$ sideways by $b$ squeezes $g^{-1}$ vertically.
+• **Output of g: a, k** — a vertical shift $k$ of $g$ becomes a **horizontal** shift of $g^{-1}$, and stretching $g$ vertically by $a$ stretches $g^{-1}$ sideways.
 
-The transformed function is $g(x) = a \\cdot f(b(x - h)) + k$. The visualizer **re-derives the inverse symbolically** every time you move a slider, so $g^{-1}(x) = h + f^{-1}((x - k) / a) / b$ updates in real time. Both equations are displayed as monospace badges in the plot header. The **Reset** button beside the Parameters heading returns all four sliders to their defaults without changing the function.
-
-The most important thing this slider strip teaches: transforming $f$ does not just move the inverse on the screen, it changes **which** transformations the inverse carries. A vertical scale of $f$ becomes a horizontal scale of $f^{-1}$. Vertical shifts on $f$ become horizontal shifts on $f^{-1}$. The Parameters tab in the info panel makes this explicit.`,
+Input and output trade places, which is exactly what the formula $g^{-1}(x) = h + \\frac{1}{b} f^{-1}\\!\\left(\\frac{x - k}{a}\\right)$ says. For a function that needs a branch, the branch moves with the sliders too. With $a = 0$ or $b = 0$, $g$ is constant and has no inverse; the explanation says so.`,
       before: ``,
       after: ``,
       link: '',
@@ -88,46 +82,39 @@ The most important thing this slider strip teaches: transforming $f$ does not ju
 
     obj4: {
       title: `Reading the Plot`,
-      content: `Up to four curves can appear in the plot at once:
+      content: `Up to four things appear on the graph:
 
-• **Gray dashed line** $y = x$ — the mirror line. Every point on $g$ has a mirror point on $g^{-1}$ across this line; their graphs are reflections of each other.
-• **Blue solid curve** — $g(x)$. The transformed function.
-• **Amber solid curve** — $g^{-1}(x)$. The inverse, drawn only where it is defined.
-• **Faded blue dashed curve** — $g$ **full** (restricted families only). Shows the full base curve, with the bold blue curve highlighting the invertible branch.
+• **Dashed gray line** $y = x$ — the mirror. Every point $(p, q)$ on $g$ has its partner $(q, p)$ on $g^{-1}$.
+• **Blue curve** — $g$, or for a function that needs a branch, the branch that is inverted.
+• **Faded curve** — the part of $g$ left out of the branch.
+• **Amber curve** — $g^{-1}$.
 
-For unrestricted families like cubic or exponential, only the three solid curves appear. For restricted families like quadratic, you see all four — the faded full parabola alongside the bold branch on $x \\geq 0$, plus the inverse $\\sqrt{x}$ in amber.
-
-Crosshair and curve tooltips work the same as in other visualizers in the series — mouse over any curve to read off coordinates. The **S**, **M**, **L** and **XL** buttons above the plot set its size; the curves and equations stay the same.`,
+Where the blue curve crosses the mirror line, $g(x) = x$, and the inverse passes through the same point.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj5: {
-      title: `The Applied Chip Strip and Show Toggles`,
-      content: `Two horizontal strips sit below the plot.
+      title: `The Switches and the Labels`,
+      content: `Two switches under the sliders change what is drawn: **Part left out of the branch** hides or shows the faded piece, and **Mirror line y = x** hides or shows the dashed diagonal.
 
-The **Applied** strip shows four chips, one per transformation parameter. Active (non-default) parameters glow blue with their current value. At a glance, you can tell which transformations are currently changing $g$ — and therefore which mirrored transformations are affecting $g^{-1}$.
-
-The **Show** strip below has one toggle button per curve in the plot. Click a button to hide that curve. Hiding $y = x$ removes visual clutter; hiding $g^{-1}$ lets you focus on the function alone; hiding the full faded curve focuses you on just the invertible branch. The buttons preview the curve's color and line style (solid versus dashed) and show the curve's equation in monospace.
-
-For self-[inverse functions](!/functions/inverse#1) at default parameters, $g$ and $g^{-1}$ are the same curve and overlap exactly. Toggling either off shows that they were on top of each other.`,
+Along the bottom of the graph, small labels show $b$, $h$, $a$ and $k$; a label turns blue once its value has moved from the start. ▶ beside a slider runs it by itself, **Speed** sets how fast, and **Reset** puts back the sliders of the current tab.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj6: {
-      title: `The Info Panel — Four Tabs`,
-      content: `The side info panel has four tabs:
+      title: `The Explanation and the Concepts Tab`,
+      content: `The text on the right follows the function and the sliders:
 
-• **Explanation** — reads the current state. Shows the base function and its inverse, the transformed equations, and special notes for the current family (self-inverse identity, restriction explanation for restricted families). Closes with the inverse-check identity $g(g^{-1}(x)) = x$.
+• **Base** — $f$ and $f^{-1}$, and their domains.
+• **The inverse** — the formula $g^{-1}(x) = h + \\frac{1}{b} f^{-1}\\!\\left(\\frac{x - k}{a}\\right)$ with the current values.
+• **The branch** — for a function that needs one, why it is needed and which part is kept.
+• **Its own inverse** — for $x$ and $1/x$ at the start.
 
-• **Parameters** — explains the rule by which transformations of $f$ become transformations of $f^{-1}$. Includes a table showing each correspondence (vertical scale on $f$ becomes horizontal scale on $f^{-1}$, vertical shift becomes horizontal shift, and so on), then describes the current parameter values one by one. The most useful tab for understanding **why** the inverse changes the way it does.
-
-• **Family** — a short note on the chosen function and its inverse, with a link to that pair's section further down this page.
-
-• **Concepts** — general theory: reflection across $y = x$, the horizontal line test, restricted branches, the mirror identity. Independent of the current state.`,
+The **Concepts** tab beside it holds a page that does not change with the controls: the inverse as a mirror image, the horizontal line test, restricted branches, and the check $g(g^{-1}(x)) = x$.`,
       before: ``,
       after: ``,
       link: '',
@@ -179,7 +166,7 @@ Reading the formula, each transformation on $f$ has a **mirrored** counterpart o
 • Horizontal scale $b$ on $f$ becomes vertical scale $1/b$ on $f^{-1}$
 • Horizontal shift $h$ on $f$ becomes vertical shift $h$ on $f^{-1}$
 
-This is the same as the geometric fact that reflecting across $y = x$ swaps horizontal and vertical directions. The visualizer's Parameters tab describes the active correspondences in plain English as you move the sliders, and the equation badges in the plot header show the consequence symbolically.`,
+This is the same as the geometric fact that reflecting across $y = x$ swaps horizontal and vertical directions. In the tool, the tabs Input of g and Output of g make this correspondence visible: drag a slider of one and watch the inverse move in the other direction.`,
       before: ``,
       after: ``,
       link: '',
@@ -213,7 +200,7 @@ This is the same as the geometric fact that reflecting across $y = x$ swaps hori
 
     obj11: {
       title: `Functions That Are Their Own Inverse`,
-      content: `Two picker families answer the inversion question with "already done": the [identity](!#the-identity-and-its-inverse) and the [reciprocal](!#the-reciprocal-and-its-inverse) are **self-inverse** — applying them twice returns the input, so $f^{-1} = f$.
+      content: `Two functions in the menu answer the inversion question with "already done": the [identity](!#the-identity-and-its-inverse) and the [reciprocal](!#the-reciprocal-and-its-inverse) are **self-inverse** — applying them twice returns the input, so $f^{-1} = f$.
 
 Geometrically, self-inverse means the graph is its own mirror image across $y = x$. The identity lies **on** the mirror; the reciprocal straddles it symmetrically. In the plots for both, the amber inverse curve lands exactly on the blue one — the visualizer dashes the amber so the coincidence stays visible.`,
       before: ``, after: ``, link: '',
@@ -229,7 +216,7 @@ Every [self-inverse function](!#functions-that-are-their-own-inverse) has a grap
     },
     obj13: {
       title: `The Scaled Linear Function and Its Inverse`,
-      content: `Doubling is undone by halving: $f(x) = 2x$ has the inverse $f^{-1}(x) = x/2$, the cleanest nontrivial inverse pair in the picker.`,
+      content: `Doubling is undone by halving: $f(x) = 2x$ has the inverse $f^{-1}(x) = x/2$, the cleanest nontrivial inverse pair in the menu.`,
       before: ``,
       after: `The two lines reflect across the mirror with slopes $2$ and $\\tfrac{1}{2}$ — reciprocal slopes, which is the general rule for linear inverses: reflection across $y = x$ swaps rise with run.
 
@@ -247,7 +234,7 @@ Compare the [quadratic](!#the-quadratic-and-the-square-root), one degree lower: 
     },
     obj15: {
       title: `The Reciprocal and Its Inverse`,
-      content: `The reciprocal undoes itself: if $y = 1/x$, then $x = 1/y$ — the same formula read backwards, making $1/x$ the picker's second [self-inverse](!#functions-that-are-their-own-inverse) function.`,
+      content: `The reciprocal undoes itself: if $y = 1/x$, then $x = 1/y$ — the same formula read backwards, making $1/x$ the menu's second [self-inverse](!#functions-that-are-their-own-inverse) function.`,
       before: ``,
       after: `Both hyperbola branches are symmetric across the mirror line, each mapping onto itself under reflection. The dashed amber curve traces the blue one exactly.
 
@@ -320,7 +307,7 @@ Every other period of the faded wave could have been chosen; the standardized br
 
 The two arc functions are tied by $\\arccos(x) = \\pi/2 - \\arcsin(x)$: complementary branches of complementary functions.
 
-Together with [sine](!#sine-and-the-arcsine), this closes the picker's tour of restriction strategies: same disease (periodicity), same cure (one monotone sweep), different incision points.`,
+Together with [sine](!#sine-and-the-arcsine), this closes the menu's tour of restriction strategies: same disease (periodicity), same cure (one monotone sweep), different incision points.`,
       link: '',
     },
   }
@@ -336,7 +323,7 @@ Together with [sine](!#sine-and-the-arcsine), this closes the picker's tour of r
   const faqQuestions = {
     obj1: {
       question: "What does the Inverse Function Visualizer show?",
-      answer: "It plots a function alongside its inverse, reflected across the line y = x. Pick a base function from eleven families, transform it with vertical scale, vertical shift, horizontal scale, and horizontal shift sliders, and the inverse is re-derived symbolically in real time. For functions that need a domain restriction to be invertible — quadratic, absolute value, sine, cosine — the visualizer shows the discarded portion as a faded curve and the kept invertible branch in bold."
+      answer: "It draws a function and its inverse together with the mirror line y = x, so you can see that the inverse is the reflection of the function in that line. Pick one of eleven base functions — those that need a domain restriction are cut to their usual branch — and transform it with four sliders; the explanation gives the inverse formula with the current values."
     },
     obj2: {
       question: "What is the relationship between a function and its inverse on a graph?",
@@ -373,12 +360,12 @@ Together with [sine](!#sine-and-the-arcsine), this closes the picker's tour of r
       },
       "featureList": [
         "Eleven base function families including polynomials, exponential, logarithmic, square root, absolute value, and trigonometric",
-        "Transformation sliders for vertical scale, vertical shift, horizontal scale, and horizontal shift",
-        "Inverse equation re-derived symbolically in real time as parameters change",
-        "Dashed y = x mirror line drawn behind every plot for direct visualization of the reflection",
-        "Restricted families show both faded full curve and bold invertible branch",
-        "Domain restricted and self-inverse badges flag the current state",
-        "Side info panel with state explanation, parameter mapping table, and general inverse function theory"
+        "Transformation sliders split into the input and the output of g, showing that they trade places in the inverse",
+        "The inverse formula with the current values of a, k, b and h",
+        "Dashed y = x mirror line drawn between the function and its inverse",
+        "Functions that need a branch show the kept branch in blue and the rest faded",
+        "Notes for self-inverse functions, branches, and the cases a = 0 and b = 0",
+        "A Concepts tab on the horizontal line test, branches and inverse theory"
       ],
       "author": {
         "@type": "Organization",
@@ -505,136 +492,79 @@ Together with [sine](!#sine-and-the-arcsine), this closes the picker's tour of r
   };
 
   const instructions = [
-    'The **Function** list on the left holds eleven base functions; an **R** badge marks the ones that need a domain restriction to be invertible. [Learn more about picking a base function](!#picking-a-base-function)',
-    'The four **Parameters** sliders (vertical scale $a$, vertical shift $k$, horizontal scale $b$, horizontal shift $h$) transform $g$, and $g^{-1}$ is re-derived on every move; **Reset** returns them to defaults. [Learn more about transforming the function](!#transforming-the-function)',
-    'The header above the plot names the function, shows the **domain restricted** or **self-inverse (at defaults)** badge, and prints $g(x)$ and $g^{-1}(x)$. [Learn more about getting started](!#getting-started-with-the-visualizer)',
-    'The plot draws $g$ in blue, $g^{-1}$ in amber and the mirror line $y = x$ in dashed gray; restricted functions add the faded full curve. [Learn more about reading the plot](!#reading-the-plot)',
-    'The **S**, **M**, **L** and **XL** buttons set the size of the plot. [Learn more about the plot](!#reading-the-plot)',
-    'The **Applied** strip under the plot shows $a$, $k$, $b$ and $h$; changed values are highlighted in blue. [Learn more about the Applied strip](!#the-applied-chip-strip-and-show-toggles)',
-    'The **Show** buttons hide or show each curve and print its equation. [Learn more about the Show toggles](!#the-applied-chip-strip-and-show-toggles)',
-    'The info panel has four tabs: **Explanation** reads the current state, **Parameters** shows how each transformation of $f$ becomes one of $f^{-1}$, **Family** describes the chosen pair, and **Concepts** covers the theory. [Learn more about the info panel](!#the-info-panel-three-tabs)',
+    'Pick a base function in the **Function** menu at the top: **One-to-one** functions invert as they are, the ones that **Need a branch** are cut to their usual branch. [Learn more about picking a base function](!#picking-a-base-function)',
+    'The graph shows $g$ in blue, its inverse in amber and the mirror line $y = x$ dashed gray; a faded curve is the part left out of the branch. [Learn more about reading the plot](!#reading-the-plot)',
+    'The tabs **Input of g: b, h** and **Output of g: a, k** hold the sliders; what moves the input of $g$ moves the output of $g^{-1}$, and the other way round. [Learn more about transforming](!#transforming-the-function)',
+    'The switches hide the faded part or the mirror line; ▶ runs a slider by itself and **Reset** puts back the sliders of the tab. [Learn more about the switches](!#the-switches-and-the-labels)',
+    'The explanation gives $f$ and $f^{-1}$, the inverse of $g$ with the current values, and why a branch is needed; the **Concepts** tab explains inverses in general. [Learn more about the explanation](!#the-explanation-and-the-concepts-tab)',
   ]
 
-  /* Animated demos (ToolDemoPlayer v3) against the real FunctionInverse tool
-     (opens on Quadratic, all sliders at defaults). Ranges: 0 = a, 1 = k, 2 = b, 3 = h.
-     Show chips: button text = label + formula, so they are matched by prefix. */
+  /* Animated demos (ToolDemoPlayer v3) against the Concept tool (ConceptShell with
+     the inverse data). It opens on Exponential, tab Input of g: b, h. Range inputs:
+     tab Input = 0 b, 1 h; tab Output = 0 a, 1 k. The Function menu is a <select>. */
   const demos = {
     'picking-a-base-function': {
       title: 'Picking a base function',
       script: [
-        { say: `TAP Cubic
-No R badge: one-to-one.
-g⁻¹(x) = ∛(x). No faded curve.` },
-        { click: { button: 'Cubic', exact: true } },
+        { say: `eˣ and ln x
+Mirror images in the dashed line y = x.` },
         { wait: 2600 },
-        { say: `TAP Exponential
-g⁻¹(x) = ln(x).
-Amber = blue mirrored across y = x.` },
-        { click: { button: 'Exponential', exact: true } },
-        { wait: 2600 },
-        { say: `TAP Sine (R)
-Badge: domain restricted.
-Faded dashed = full wave. Bold = branch.
-g⁻¹(x) = arcsin(x).` },
-        { click: { button: 'SineR', exact: true } },
+        { say: `PICK Quadratic
+x² fails the horizontal line test:
+only x ≥ 0 is kept, the rest is faded.
+Its inverse is √x.` },
+        { set: 'select', value: 'quadratic' },
+        { wait: 3200 },
+        { say: `PICK Reciprocal
+1/x is its own inverse:
+the two curves coincide.` },
+        { set: 'select', value: 'reciprocal' },
         { wait: 3000 },
-        { say: `TAP Reciprocal
-Badge: self-inverse (at defaults).
-g = g⁻¹ = 1/(x). Curves coincide.` },
-        { click: { button: 'Reciprocal', exact: true } },
-        { wait: 2800 },
-        { say: `TAP Identity
-g = g⁻¹ = x.
-Both lie on the mirror y = x.` },
-        { click: { button: 'Identity', exact: true } },
-        { wait: 2600 },
       ],
     },
     'transforming-the-function': {
-      title: 'Sliders and Reset',
+      title: 'Input and output trade places',
       script: [
-        { say: `DRAG a → 2
-g(x) = 2·(x)². Narrower parabola.
-g⁻¹(x) = √(x/2).
-Vertical scale on g = horizontal on g⁻¹.` },
-        { slide: { range: 0 }, to: 2, ms: 1400 },
-        { wait: 3000 },
-        { say: `DRAG k → 1
-g(x) = 2·(x)² + 1: up 1.
-g⁻¹(x) = √((x − 1)/2): right 1.` },
-        { slide: { range: 1 }, to: 1, ms: 1200 },
-        { wait: 2800 },
         { say: `DRAG h → 2
-g(x) = 2·(x − 2)² + 1: right 2.
-g⁻¹(x) = 2 + √((x − 1)/2): up 2.` },
-        { slide: { range: 3 }, to: 2, ms: 1200 },
+g moves 2 to the right;
+its inverse moves 2 up.` },
+        { slide: { range: 1 }, to: 2, ms: 1500 },
         { wait: 2800 },
-        { say: `TAP Parameters
-Rule table: vertical and horizontal swap.
-Current a, k, h read out one by one.` },
-        { click: { button: 'Parameters', exact: true } },
+        { say: `TAP Output of g: a, k
+DRAG k → −2
+g moves down; its inverse moves left.` },
+        { click: { button: 'Output' } },
+        { wait: 500 },
+        { slide: { range: 1 }, to: -2, ms: 1500 },
         { wait: 2800 },
-        { say: `TAP Reset
-a = 1, k = 0, b = 1, h = 0.
-Back to (x)² and √(x).` },
-        { click: { button: 'Reset', exact: true } },
+      ],
+    },
+    'the-switches-and-the-labels': {
+      title: 'The branch of sine',
+      script: [
+        { say: `PICK Sine
+Only [−π/2, π/2] is kept; the waves
+outside it are faded. Its inverse: arcsin x.` },
+        { set: 'select', value: 'sine' },
+        { wait: 3200 },
+        { say: `UNTICK Part left out of the branch
+Only the branch and its mirror image remain.` },
+        { set: { css: 'input[type="checkbox"]', nth: 0 }, value: false },
         { wait: 2600 },
       ],
     },
-    'the-applied-chip-strip-and-show-toggles': {
-      title: 'Applied and Show strips',
+    'the-explanation-and-the-concepts-tab': {
+      title: 'Explanation and Concepts',
       script: [
-        { say: `TAP Reciprocal
-g = g⁻¹ = 1/(x).
-Applied: a, k, b, h at defaults, grey.` },
-        { click: { button: 'Reciprocal', exact: true } },
-        { wait: 2600 },
-        { say: `TAP Show g⁻¹
-Amber hidden. Blue unchanged:
-the two curves were on top of each other.` },
-        { click: { button: 'g⁻¹' } },
-        { wait: 2800 },
-        { say: `DRAG k → 2
-Applied chip k = 2 turns blue.
-Self-inverse badge gone.
-g(x) = 1/(x) + 2.` },
-        { slide: { range: 1 }, to: 2, ms: 1400 },
+        { say: `READ the explanation
+f and its inverse, their domains,
+and the inverse of g with the values.` },
         { wait: 3000 },
-        { say: `TAP Show g⁻¹
-Amber back: g⁻¹(x) = 1/(x − 2).
-Now a separate curve.` },
-        { click: { button: 'g⁻¹' } },
-        { wait: 2600 },
-        { say: `TAP Show y = x
-Mirror line hidden.
-Only g and g⁻¹ left.` },
-        { click: { button: 'y = x' } },
-        { wait: 2400 },
-      ],
-    },
-    'the-info-panel-three-tabs': {
-      title: 'Info panel tabs',
-      script: [
-        { say: `TAP Family
-Quadratic restricted to x ≥ 0.
-Link to the quadratic pair section.` },
-        { click: { button: 'Family', exact: true } },
-        { wait: 2600 },
         { say: `TAP Concepts
-Theory: reflection across y = x,
-horizontal line test, restricted branches.` },
-        { click: { button: 'Concepts', exact: true } },
-        { wait: 2800 },
-        { say: `TAP Parameters
-Rule: g⁻¹(x) = h + f⁻¹((x − k)/a)/b.
-Sliders at defaults here.` },
-        { click: { button: 'Parameters', exact: true } },
-        { wait: 2800 },
-        { say: `TAP Explanation
-Current state: f and f⁻¹, g and g⁻¹,
-domain restriction note, the check.` },
-        { click: { button: 'Explanation', exact: true } },
-        { wait: 2800 },
+The horizontal line test,
+branches, and the check g(g⁻¹(x)) = x.` },
+        { click: { button: 'Concepts' } },
+        { wait: 3200 },
       ],
     },
   }
@@ -674,10 +604,9 @@ export default function InverseFunctionVisualizerPage({ instructions, demos,rela
       script={demos[id].script}
       title={demos[id].title}
       label={`Demo: ${demos[id].title}`}
-      scale={0.6}
       renderText={processContent}
     >
-      <FunctionInverse explanations={explanations}/>
+      <ConceptShell concept={inverseConcept} height={560} />
     </ToolDemoPlayer>
   )
   const withDemo = (row) => ({ ...row, content: [demo(row.id), ...row.content] })
@@ -690,8 +619,8 @@ export default function InverseFunctionVisualizerPage({ instructions, demos,rela
     { id:'picking-a-base-function',                           title:sectionsContent.obj2.title,  link:sectionsContent.obj2.link,  content:[demo('picking-a-base-function'), sectionsContent.obj2.content] },
     { id:'transforming-the-function',                         title:sectionsContent.obj3.title,  link:sectionsContent.obj3.link,  content:[demo('transforming-the-function'), sectionsContent.obj3.content] },
     { id:'reading-the-plot',                                  title:sectionsContent.obj4.title,  link:sectionsContent.obj4.link,  content:[sectionsContent.obj4.content] },
-    { id:'the-applied-chip-strip-and-show-toggles',           title:sectionsContent.obj5.title,  link:sectionsContent.obj5.link,  content:[demo('the-applied-chip-strip-and-show-toggles'), sectionsContent.obj5.content] },
-    { id:'the-info-panel-three-tabs',                         title:sectionsContent.obj6.title,  link:sectionsContent.obj6.link,  content:[demo('the-info-panel-three-tabs'), sectionsContent.obj6.content] },
+    { id:'the-switches-and-the-labels',           title:sectionsContent.obj5.title,  link:sectionsContent.obj5.link,  content:[demo('the-switches-and-the-labels'), sectionsContent.obj5.content] },
+    { id:'the-explanation-and-the-concepts-tab',                         title:sectionsContent.obj6.title,  link:sectionsContent.obj6.link,  content:[demo('the-explanation-and-the-concepts-tab'), sectionsContent.obj6.content] },
     { id:'what-is-an-inverse-function',                       title:sectionsContent.obj7.title,  link:sectionsContent.obj7.link,  content:[sectionsContent.obj7.content] },
     { id:'the-horizontal-line-test-and-restricted-branches',  title:sectionsContent.obj8.title,  link:sectionsContent.obj8.link,  content:[sectionsContent.obj8.content] },
     { id:'how-transformations-of-f-become-transformations-of-f-1', title:sectionsContent.obj9.title, link:sectionsContent.obj9.link, content:[sectionsContent.obj9.content] },
@@ -764,12 +693,13 @@ export default function InverseFunctionVisualizerPage({ instructions, demos,rela
       <br/>
       <h1 className='title' style={{marginTop:'0px',marginBottom:'0px'}}>Inverse Functions Visualizer/Explorer</h1>
    <div style={{width:'80%', margin:'auto'}}>
-     <ExplanationDetails title='How to use' instructions={instructions} accent='#4F46E5' />
+     <ExplanationDetails title='How to use' instructions={instructions} accent='#2563EB' />
    </div>
    <br/>
       <br/>
-      <FunctionInverse explanations={explanations}/>
-      <br/>
+      <div style={{ width: '94%', maxWidth: 1280, margin: '0 auto 300px' }}>
+        <ConceptShell concept={inverseConcept} height={660} />
+      </div>
       <SectionTableOfContents sections={genericSections}
         showSecondaryNav={true}
         secondaryNavMode="siblings"

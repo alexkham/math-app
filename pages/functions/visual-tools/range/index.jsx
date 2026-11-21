@@ -10,7 +10,9 @@ import '@/pages/pages.css'
 import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
 // Canonical per-family explanations live in getStaticProps below (SSR/SEO-visible);
 // the component renders them as the info panel's "Family" tab.
-import FunctionRange from '../../../../app/components/functions/range/FunctionRange'
+// the main tool of the page, and of its demos, is Graph Studio's Concept tool
+import ConceptShell from '@/app/components/graph-studio/shells/ConceptShell.jsx'
+import rangeConcept from '@/app/components/graph-studio/shells/concepts/range.js'
 import rangeDiagrams from '../../../../app/components/functions/range/functionRangeDiagrams'
 import demoUnitFrame from '../../../../app/components/demo-unit/demoUnitFrame'
 import RelatedTools from '@/app/components/related-tools/RelatedTools'
@@ -44,13 +46,11 @@ export async function getStaticProps(){
 
     obj1: {
       title: `Getting Started with the Visualizer`,
-      content: `Open the page and three panels appear. On the left is the **function picker** with eleven base [functions](!/functions/basics#1) grouped by the shape of their [range](!/functions/range#1) — all real numbers, bounded below, bounded between $-1$ and $1$, or all reals with one excluded value. In the center is the **plot panel** with the function $g(x)$ in blue and a colored band drawn directly **on the y-axis** showing the range. On the right is the **info panel** with three tabs — Explanation, Family and Concepts.
+      content: `The tool has three parts. Across the top runs a bar with the **Function** menu and the buttons for zooming, the starting view, saving a picture and full screen. On the left is the graph. On the right is the explanation, with the controls under it.
 
-Below the plot sits the **range card** — a colored block displaying the range in interval notation, the same range drawn on a horizontal 1D number line, and a draggable **test point slider** that lets you check whether a specific y-value is achievable as an output of $g$.
+The graph shows the base [function](!/functions/basics#1) $f(x)$ as a dashed gray curve and the transformed function $g(x) = a \\cdot f(b(x - h)) + k$ in blue. The [range](!/functions/range#1) of $g$ is drawn as a blue stretch **on the y-axis** itself, so you can see at once which outputs the curve reaches. A dashed horizontal line marks the **test level** $y = q$, with a dot on the y-axis that says whether that output is reached.
 
-The page launches with the quadratic family. Its range is $y \\geq 0$ — the parabola never produces negative values. The y-axis band starts at $y = 0$ and extends upward; the test point at $y = 1$ shows a green "achievable" badge.
-
-The **S**, **M**, **L** and **XL** buttons above the plot set its height; the curves and readouts stay the same.`,
+The tool opens with the quadratic $f(x) = x^2$. Its range is $y \\geq 0$, so the blue stretch starts at $0$ with a filled circle and runs upward. The test level $y = 1$ is in the range: the parabola reaches it.`,
       before: ``,
       after: ``,
       link: '',
@@ -58,16 +58,16 @@ The **S**, **M**, **L** and **XL** buttons above the plot set its height; the cu
 
     obj2: {
       title: `Picking a Function`,
-      content: `The picker groups eleven base functions by the **shape of their range** rather than by algebraic type — a deliberate choice that makes the visualizer act as a reference for range classification:
+      content: `The **Function** menu groups eleven base functions by the **shape of their range**:
 
-• [Unrestricted](!#ranges-covering-all-of-the-reals) ($\\mathbb{R}$) — [Identity](!#the-identity-function), [Linear (2x)](!#the-scaled-linear-function), [Cubic](!#the-cubic-function), [Logarithmic](!#the-logarithmic-function). All reach every real number as an output.
-• [Bounded below](!#ranges-bounded-below) — [Quadratic](!#the-quadratic-function), [Absolute](!#the-absolute-value-function), [Square root](!#the-square-root-function) (range $[0, \\infty)$), [Exponential](!#the-exponential-function) (range $(0, \\infty)$). Their outputs have a floor.
-• [Bounded](!#ranges-bounded-on-both-sides) $[-1, 1]$ — [Sine](!#the-sine-function), [Cosine](!#the-cosine-function). Periodic functions with a hard ceiling and floor.
-• **Excluded point** — [Reciprocal](!#the-reciprocal-and-its-missing-output). Reaches every real number except $0$ — its horizontal [asymptote](!/functions/properties#13).
+• [Unrestricted](!#ranges-covering-all-of-the-reals) ($\\mathbb{R}$) — [Identity](!#the-identity-function), [Linear (2x)](!#the-scaled-linear-function), [Cubic](!#the-cubic-function), [Logarithmic](!#the-logarithmic-function). Every real number is an output.
+• [Bounded below](!#ranges-bounded-below) — [Quadratic](!#the-quadratic-function), [Absolute](!#the-absolute-value-function), [Square root](!#the-square-root-function) (range $y \\geq 0$) and [Exponential](!#the-exponential-function) (range $y > 0$).
+• [Bounded between $-1$ and $1$](!#ranges-bounded-on-both-sides) — [Sine](!#the-sine-function) and [Cosine](!#the-cosine-function).
+• One value left out — the [Reciprocal](!#the-reciprocal-and-its-missing-output), whose range is $y \\neq 0$.
 
-Notice that logarithmic appears here under "Unrestricted" even though its **domain** is restricted to positive numbers. [Domain](!/functions/domain#1) and range are independent: a function can have a restricted domain and still produce every real number as output.
+Comparing the groups is the point: a floor, a ceiling and a missing value are the three ways a range can be smaller than $\\mathbb{R}$, and [transformations](!/functions/transformations#2) move each of them in a predictable way.
 
-Click any entry to switch. [Transformation](!/functions/transformations#2) parameters reset to defaults on every switch.`,
+A new function keeps the slider values, so the same stretch or shift can be compared across functions.`,
       before: ``,
       after: ``,
       link: '',
@@ -75,76 +75,68 @@ Click any entry to switch. [Transformation](!/functions/transformations#2) param
 
     obj3: {
       title: `Why Only $a$ and $k$ Change the Range`,
-      content: `Below the family list, four sliders apply the standard affine transformations:
+      content: `The four parameters of $g(x) = a \\cdot f(b(x - h)) + k$ are split between two tabs above the sliders:
 
-• $a$ — **vertical scale**. Multiplies every output by $a$.
-• $k$ — **vertical shift**. Adds $k$ to every output.
-• $b$ — **horizontal scale**. Multiplies the input by $b$.
-• $h$ — **horizontal shift**. Subtracts $h$ from the input.
+• **Output: a, k** — $a$, the **vertical scale**, multiplies every output, and $k$, the **vertical shift**, adds to it.
+• **Input: b, h** — $b$, the **horizontal scale**, and $h$, the **horizontal shift**, change which input reaches $f$.
 
-A small "**affects range**" badge appears on the labels for $a$ and $k$ but not on $b$ or $h$. The reason is structural. The transformed function is $g(x) = a \\cdot f(b(x - h)) + k$. Reading right to left along the formula: $b$ and $h$ act on the input **before** $f$ runs, so they change **which** x produces each output — but the set of outputs $f$ can produce stays the same. Then $a$ scales those outputs and $k$ shifts them.
+Both tabs also hold the test level slider. The split is the lesson, and the mirror image of the [domain](!/functions/domain#1) case. $b$ and $h$ act before $f$ runs: they relabel the inputs, but the outputs $f$ can produce stay the same. Only $a$ and $k$ act on the outputs, so only they move the range: a floor at $0$ becomes a floor at $k$, a negative $a$ turns it into a ceiling, and $a = 0$ squeezes the range to the single value $k$.
 
-Drag $b$ or $h$ as wildly as you want — the y-axis band does not move. Drag $a$ or $k$ and the band immediately rescales and shifts. The visualizer makes this asymmetry visible in real time.`,
+Drag $b$ or $h$ as far as you like — the curve changes, the blue stretch on the y-axis does not. Drag $a$ or $k$ and it moves at once.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj4: {
-      title: `Reading the Y-Axis Highlight and Range Bar`,
-      content: `The range is shown in two coordinated places:
+      title: `Reading the Range on the Y-Axis`,
+      content: `The range is drawn **on the y-axis of the graph**, in the same coordinates as the curve, as a blue stretch covering every output the function reaches. The ends tell you what kind of boundary it is:
 
-• **On the y-axis of the main plot** — a colored band traces the interval of achievable outputs directly on the axis, in the same coordinate system as the function. You can see which heights the blue curve actually reaches and which it skips. Open and closed endpoints render as hollow and filled circles, respectively; infinite extents render as arrows.
+• A **filled circle** — the boundary value is reached, as $y = 0$ for the square root.
+• A **hollow circle** — the boundary is approached but never reached, as $y = 0$ for the exponential.
+• No circle and the stretch running off the edge — the outputs go on without end in that direction.
 
-• **On a horizontal number line below the plot** — the same range interval is drawn flat, like a one-dimensional version of the y-axis. This rotates the y-axis 90 degrees so it sits in the more familiar number-line orientation and gives it more room for tick marks and labels.
+For the reciprocal the stretch covers the whole y-axis except a hollow circle at $y = k$: the one output the function never produces, the level of its horizontal asymptote.
 
-The two views always agree. The number-line version is easier to read at a glance and easier to compare across screenshots; the y-axis version makes the geometric relationship between the function and its range unmistakable.
-
-For excluded ranges like the reciprocal, both views mark the excluded value with a red ×, showing the hole in the range visually.`,
+The text on the right writes the same range as an inequality, such as $y \\geq 0$, $-1 \\leq y \\leq 3$ or $y \\neq 2$.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj5: {
-      title: `Probing with the Test Point Slider`,
-      content: `Inside the range card sits a **test point slider** labeled "x = ..." (despite the label, it represents a y-value being tested as a potential output). Drag it from $-10$ to $+10$ along the range bar. As you move:
+      title: `Probing with the Test Level Slider`,
+      content: `The **test level** slider, $q$, sits in both tabs. Drag it from $-10$ to $10$. As you move it:
 
-• The slider's thumb on the number line jumps to that position, with a vertical marker and a filled circle.
-• A horizontal dashed reference line appears in the main plot at the corresponding $y$ value, drawn in the highlight color when the value is achievable and in red when it is not.
-• Below the slider, an "**achievable**" or "**not achievable**" badge updates with the result: green for in-range, red for out-of-range.
+• A dashed horizontal line follows it across the graph.
+• A dot on the y-axis at $y = q$ is navy and labelled **in the range** when some input gives that output, and red and labelled **outside** when none does.
+• The text on the right repeats the verdict.
 
-The achievability check answers the question that defines the range itself: *does there exist any input $x$ such that $g(x)$ equals this $y$?* When the test point sits inside the colored band, the answer is yes — and the dashed line will cross the curve somewhere. Drag it outside the band, and the dashed line never touches the curve.`,
+The dashed line makes the question visible: an output is in the range exactly when the horizontal line $y = q$ meets the curve. That is the horizontal line picture of the range, the partner of the vertical line picture of the [domain](!/functions/visual-tools/domain).`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj6: {
-      title: `The Range Card and Applied Chips`,
-      content: `At the top of the range card, the **range in interval notation** is displayed as a monospace string — e.g., $y \\geq 0$, $-1 \\leq y \\leq 1$, $y \\neq 0$. This is the same string you would write on a homework assignment.
+      title: `The Explanation and the Labels`,
+      content: `The text on the right follows the function and the sliders. It gives the **base function** and its **base range**, then the **current range** of $g$ as an inequality, and the verdict for the test level. A short note under **How parameters affect the range** explains why only $a$ and $k$ matter.
 
-Below the plot, an **Applied** strip shows the four transformation parameter chips with their current values. The four chips are deliberately dimmed compared to other visualizers in the series; a separator and an "**a, k affect range**" callout to the right reinforce which parameters actually matter for this tool's question. Even though $b$ and $h$ are shown, they are visually de-emphasized — a visual reminder that they could be at any value and the range would still be the same.
+The special cases are spelled out: a negative $a$ flips the range across the line $y = k$, turning a floor into a ceiling, and $a = 0$ makes $g$ the constant $k$, so the range shrinks to that one value.
 
-The card's border color, header text, and accent badges all derive from the chosen highlight color, so the entire range UI reads as one coordinated block.`,
+Along the bottom of the graph, small labels show $a$, $k$, $b$, $h$ and $q$; a label turns blue once its value has moved from the start.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj7: {
-      title: `Customizing the Highlight Color`,
-      content: `Under the family picker and parameter sliders, an **Appearance** section contains a single color swatch labeled "Range color". Click it to open a native color picker and choose any color you want for the range highlight, the range card chrome, the number-line band, and the dashed reference line.
+      title: `Switches, Zoom and the Concepts Tab`,
+      content: `Two switches under the sliders change what is drawn: **Original function f** hides or shows the dashed base curve, and **Range and test level** hides or shows the blue stretch, the dashed line and the dot.
 
-The color cascades through several visual elements simultaneously:
+The buttons at the top right zoom in and out, return to the starting view, save the graph as a picture and open the tool full screen. ▶ beside a slider runs it by itself, **Speed** sets how fast, and **Reset** puts back the sliders of the current tab.
 
-• Y-axis highlight band in the plot
-• Number-line fill below the plot
-• Dashed horizontal reference line when the test point is achievable
-• Range card border, header text, and "achievable" badge
-• "Affects range" badges on the relevant parameter sliders
-
-Changing the color is useful for matching the visualizer to a presentation slide deck or a printed worksheet, or simply for personal preference. The Reset button next to the section header returns the color to the default blue.`,
+Above the explanation, the **Concepts** tab holds a page that does not change with the controls: what a range is, open and closed ends, excluded values, and why the input parameters cannot move it.`,
       before: ``,
       after: ``,
       link: '',
@@ -351,7 +343,7 @@ Shift $k$ and the puncture rides to $y = k$: every transformed reciprocal misses
   const faqQuestions = {
     obj1: {
       question: "What does the Range of a Function Visualizer do?",
-      answer: "It draws the set of achievable outputs of a function — its range — directly on the y-axis of the plot and as a horizontal number line below it. Pick a base function from eleven families grouped by range shape, transform it with vertical scale, vertical shift, horizontal scale, and horizontal shift sliders, and the range updates in real time. A test point slider lets you check whether any specific y-value is achievable as an output."
+      answer: "It draws the set of achievable outputs of a function — its range — directly on the y-axis of the graph. Pick a base function from eleven, grouped by the shape of their range, transform it with vertical scale, vertical shift, horizontal scale and horizontal shift sliders, and the range updates as you drag. A test level slider checks whether a single output is reached."
     },
     obj2: {
       question: "Why do only a and k change the range?",
@@ -359,7 +351,7 @@ Shift $k$ and the puncture rides to $y = k$: every transformed reciprocal misses
     },
     obj3: {
       question: "What does the test point slider do?",
-      answer: "Drag it to pick any y-value between -10 and +10. The visualizer answers whether that value is achievable as an output of g — that is, whether some input x produces g(x) equal to that y. A green achievable badge appears when yes, a red not-achievable badge appears when no. A horizontal dashed reference line is drawn in the main plot at the chosen y, showing whether it crosses the function curve."
+      answer: "It moves a dashed horizontal line y = q between -10 and 10. A dot on the y-axis says whether that output is in the range, in navy, or outside, in red: an output is reached exactly when the line meets the curve. The explanation beside the graph repeats the verdict."
     },
     obj4: {
       question: "What is the difference between an open and closed endpoint?",
@@ -377,7 +369,7 @@ Shift $k$ and the puncture rides to $y = k$: every transformed reciprocal misses
       "@context": "https://schema.org",
       "@type": "WebApplication",
       "name": "Range of a Function Visualizer",
-      "description": "Interactive visualizer for the range of a function. Pick a base function, transform it, and see the set of achievable outputs drawn directly on the y-axis and as a number line.",
+      "description": "Interactive visualizer for the range of a function. Pick a base function, transform it, and see the set of achievable outputs drawn directly on the y-axis.",
       "url": "https://www.learnmathclass.com/functions/visual-tools/range",
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "Any",
@@ -387,14 +379,13 @@ Shift $k$ and the puncture rides to $y = k$: every transformed reciprocal misses
         "priceCurrency": "USD"
       },
       "featureList": [
-        "Eleven base functions grouped by range shape: unrestricted, bounded below, bounded between -1 and 1, and excluded point",
-        "Four transformation sliders with badges marking which ones affect the range",
-        "Range drawn directly on the y-axis of the main plot in the same coordinate system",
-        "Horizontal number line below the plot for an alternative view of the range interval",
-        "Test point slider that checks whether any chosen y-value is achievable as an output",
-        "Open and closed endpoints rendered as hollow and filled circles",
-        "Excluded values marked with a red cross for ranges with a single hole",
-        "Customizable highlight color cascading through all range-related UI elements"
+        "Eleven base functions grouped by range shape: unrestricted, bounded below, bounded between -1 and 1, and one value left out",
+        "Four transformation sliders split into an Output tab (a, k) that can move the range and an Input tab (b, h) that cannot",
+        "Range drawn directly on the y-axis of the graph in the same coordinate system",
+        "Test level slider that checks whether a chosen output is reached",
+        "Open and closed endpoints drawn as hollow and filled circles",
+        "An explanation that writes the current range as an inequality, including the cases a < 0 and a = 0",
+        "A play button on every slider"
       ],
       "author": {
         "@type": "Organization",
@@ -521,142 +512,95 @@ Shift $k$ and the puncture rides to $y = k$: every transformed reciprocal misses
   };
 
   const instructions = [
-    'The picker on the left lists eleven functions grouped by the shape of their range: all reals, bounded below, bounded between $-1$ and $1$, and the **Reciprocal** with one missing output. Tapping one switches the function and resets the parameters. [Learn more about picking a function](!#picking-a-function)',
-    'The four **Parameters** sliders set $a$, $k$, $b$ and $h$ in $g(x) = a \\cdot f(b(x - h)) + k$; only $a$ and $k$ carry the **affects range** badge, and **Reset** restores the defaults. [Learn more about why only a and k change the range](!#why-only-a-and-k-change-the-range)',
-    'The **Appearance** swatch labelled **Range color** recolours the band, the range card and the achievable marks; its **Reset** restores the default colour. [Learn more about the highlight color](!#customizing-the-highlight-color)',
-    'The **S**, **M**, **L** and **XL** buttons set the height of the plot. [Learn more about the plot panel](!#getting-started-with-the-visualizer)',
-    'The range is drawn twice: as a band on the y-axis of the plot and as a bar on the number line below it, with open and closed endpoints and a red × at a missing output. [Learn more about the y-axis highlight and range bar](!#reading-the-y-axis-highlight-and-range-bar)',
-    'The **Range** card prints the current range in interval form, and the **Applied** strip lists $a$, $k$, $b$, $h$ with the note **a, k affect range**. [Learn more about the range card and applied chips](!#the-range-card-and-applied-chips)',
-    'The **Test point** slider moves a candidate output from $-10$ to $10$; the card reports **achievable** or **not achievable**, and its **Reset** returns the value to $1$. [Learn more about the test point slider](!#probing-with-the-test-point-slider)',
-    'The info panel has three tabs: **Explanation** gives the base and current range, **Family** describes the chosen function, and **Concepts** explains what a range is. [Learn more about the info panel](!#getting-started-with-the-visualizer)',
+    'Pick a function in the **Function** menu at the top; the four groups are the four shapes a range can take here. The slider values stay as they are. [Learn more about picking a function](!#picking-a-function)',
+    'The range of $g(x) = a \\cdot f(b(x - h)) + k$ is the blue stretch on the y-axis, with filled or hollow circles at its ends. [Learn more about reading the range](!#reading-the-range-on-the-y-axis)',
+    'The tab **Output: a, k** holds the sliders that can move the range; **Input: b, h** holds the ones that cannot. [Learn more about why only a and k change the range](!#why-only-a-and-k-change-the-range)',
+    'The **test level** slider moves the dashed line $y = q$ from $-10$ to $10$; the dot on the y-axis says **in the range** or **outside**. [Learn more about the test level](!#probing-with-the-test-level-slider)',
+    'The text on the right gives the base range, the current range as an inequality and the verdict for the test level. [Learn more about the explanation](!#the-explanation-and-the-labels)',
+    '▶ runs a slider by itself, **Reset** puts back the sliders of the current tab, and the switches hide the base curve or the range marks. [Learn more about the switches and the Concepts tab](!#switches-zoom-and-the-concepts-tab)',
   ]
 
-  /* Animated demos (ToolDemoPlayer v3) against the real FunctionRange tool
-     (opens on Quadratic, test point 1). Range inputs in DOM order:
-     0 = a, 1 = k, 2 = b, 3 = h, 4 = test point. Reset buttons: nth 0 = Parameters,
-     nth 1 = Appearance, nth 2 = Test point. Picking a function resets a, k, b, h and
-     the test point. The range card labels its variable x (reported); the callouts
-     speak of outputs instead. */
+  /* Animated demos (ToolDemoPlayer v3) against the Concept tool (ConceptShell with
+     the range data). It opens on Quadratic, tab Output: a, k, test level q = 1.
+     Range inputs: tab Output = 0 a, 1 k, 2 q; tab Input = 0 b, 1 h, 2 q.
+     The Function menu is a <select>, set by option value. */
   const demos = {
+    'getting-started-with-the-visualizer': {
+      title: 'Getting started',
+      script: [
+        { say: `g(x) = x²
+Range y ≥ 0: the blue stretch on the y-axis,
+filled at 0. Test level y = 1: reached.` },
+        { wait: 3000 },
+        { say: `DRAG the test level → −2
+No input gives −2: the dot turns red.` },
+        { slide: { range: 2 }, to: -2, ms: 1600 },
+        { wait: 2600 },
+        { say: `DRAG the test level → 4
+Reached again: x = ±2 give 4.` },
+        { slide: { range: 2 }, to: 4, ms: 1600 },
+        { wait: 2600 },
+      ],
+    },
     'picking-a-function': {
       title: 'Picking a function',
       script: [
-        { say: `TAP Sine
-Outputs from −1 to 1.
-Band capped at both ends.` },
-        { click: { button: 'Sine', exact: true } },
-        { wait: 2600 },
-        { say: `TAP Exponential
-Outputs > 0.
-Open floor: 0 never reached.` },
-        { click: { button: 'Exponential', exact: true } },
-        { wait: 2600 },
-        { say: `TAP Reciprocal
-Every output except 0.
-Red × marks the missing value.` },
-        { click: { button: 'Reciprocal', exact: true } },
-        { wait: 2600 },
-        { say: `TAP Logarithmic
-Range: all reals.
-Domain is restricted, range is not.` },
-        { click: { button: 'Logarithmic', exact: true } },
-        { wait: 2800 },
-        { say: `TAP Absolute
-Outputs ≥ 0.
-Floor reached at the corner.` },
-        { click: { button: 'Absolute', exact: true } },
-        { wait: 2600 },
+        { say: `PICK Exponential
+Range y > 0: a hollow circle at 0,
+because eˣ never reaches 0.` },
+        { set: 'select', value: 'exponential' },
+        { wait: 3000 },
+        { say: `PICK Sine
+Range −1 ≤ y ≤ 1:
+a stretch with a ceiling and a floor.` },
+        { set: 'select', value: 'sine' },
+        { wait: 3000 },
+        { say: `PICK Reciprocal
+Every output except 0:
+the whole y-axis, hollow at 0.` },
+        { set: 'select', value: 'reciprocal' },
+        { wait: 3000 },
       ],
     },
     'why-only-a-and-k-change-the-range': {
-      title: 'Only a and k move the range',
+      title: 'Output moves the range, input does not',
       script: [
-        { say: `DRAG h → 2
-Parabola slides right.
-Range unchanged: outputs ≥ 0.` },
-        { slide: { range: 3 }, to: 2, ms: 1400 },
-        { wait: 2600 },
-        { say: `DRAG b → −2
-Narrower, mirrored.
-Range still ≥ 0.` },
-        { slide: { range: 2 }, to: -2, ms: 1400 },
-        { wait: 2600 },
-        { say: `DRAG k → −3
-Floor drops 3 units.
-Outputs ≥ −3.` },
-        { slide: { range: 1 }, to: -3, ms: 1400 },
+        { say: `DRAG k → 3
+x² + 3: the floor rises to 3.
+Range y ≥ 3.` },
+        { slide: { range: 1 }, to: 3, ms: 1500 },
         { wait: 2600 },
         { say: `DRAG a → −1
-Flips across the k line.
-Outputs ≤ −3. Test value 1 not achievable.` },
-        { slide: { range: 0 }, to: -1, ms: 1400 },
+The parabola flips: the floor becomes a ceiling.
+Range y ≤ 3.` },
+        { slide: { range: 0 }, to: -1, ms: 1500 },
         { wait: 2800 },
-        { say: `TAP Reset
-a, k, b, h back to defaults.
-g(x) = x², outputs ≥ 0.` },
-        { click: { button: 'Reset', exact: true, nth: 0 } },
-        { wait: 2400 },
+        { say: `TAP Input: b, h
+DRAG h → 2
+The curve moves sideways; the range stays y ≤ 3.` },
+        { click: { button: 'Input' } },
+        { wait: 500 },
+        { slide: { range: 1 }, to: 2, ms: 1500 },
+        { wait: 2800 },
       ],
     },
-    'probing-with-the-test-point-slider': {
-      title: 'Probing with the test point',
+    'probing-with-the-test-level-slider': {
+      title: 'Probing with the test level',
       script: [
-        { say: `DRAG test point → −2
-✗ not achievable.
-No x gives g(x) = −2.` },
-        { slide: { range: 4 }, to: -2, ms: 1400 },
-        { wait: 2600 },
-        { say: `DRAG test point → 4
-✓ achievable.
-Dashed line crosses the parabola.` },
-        { slide: { range: 4 }, to: 4, ms: 1400 },
-        { wait: 2600 },
-        { say: `TAP Sine, DRAG test point → 2
-✗ not achievable.
-Sine tops out at 1.` },
-        { click: { button: 'Sine', exact: true } },
-        { slide: { range: 4 }, to: 2, ms: 1200 },
+        { say: `PICK Sine
+Range −1 ≤ y ≤ 1. Test level 1:
+reached, at the top of each wave.` },
+        { set: 'select', value: 'sine' },
         { wait: 2800 },
+        { say: `DRAG the test level → 1.5
+Above the ceiling: outside.` },
+        { slide: { range: 2 }, to: 1.5, ms: 1400 },
+        { wait: 2600 },
         { say: `DRAG a → 2
-Outputs now −2 to 2.
-Test value 2 achievable.` },
+The wave doubles in height:
+range −2 ≤ y ≤ 2, and 1.5 is reached.` },
         { slide: { range: 0 }, to: 2, ms: 1400 },
-        { wait: 2600 },
-        { say: `TAP Reciprocal, DRAG test point → 0
-✗ not achievable.
-0 is the one missing output.` },
-        { click: { button: 'Reciprocal', exact: true } },
-        { slide: { range: 4 }, to: 0, ms: 1200 },
         { wait: 2800 },
-      ],
-    },
-    'getting-started-with-the-visualizer': {
-      title: 'Plot size and info panel',
-      script: [
-        { say: `TAP L
-Taller plot.
-Same curve, same range band.` },
-        { click: { button: 'L', exact: true } },
-        { wait: 2400 },
-        { say: `TAP S
-Compact plot.` },
-        { click: { button: 'S', exact: true } },
-        { wait: 2200 },
-        { say: `TAP Family
-Quadratic: range [0, ∞),
-0 attained at the vertex.` },
-        { click: { button: 'Family', exact: true } },
-        { wait: 2800 },
-        { say: `TAP Concepts
-What the range is.
-Which functions are bounded.` },
-        { click: { button: 'Concepts', exact: true } },
-        { wait: 2600 },
-        { say: `TAP Explanation
-Base range, current range,
-how a and k move it.` },
-        { click: { button: 'Explanation', exact: true } },
-        { wait: 2600 },
       ],
     },
   }
@@ -679,7 +623,7 @@ how a and k move it.` },
         url: "/functions/visual-tools/range",
         svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="16" y1="56" x2="74" y2="56" stroke="#B5D4F4" stroke-width="0.9"/><line x1="40" y1="10" x2="40" y2="68" stroke="#B5D4F4" stroke-width="0.9"/><path d="M 18 26 Q 40 62 66 26" fill="none" stroke="#85B7EB" stroke-width="1.9"/><rect x="37" y="14" width="6" height="30" rx="3" fill="#AFA9EC" fill-opacity="0.6" stroke="#3C3489" stroke-width="1"/><line x1="10" y1="10" x2="10" y2="68" stroke="#B5D4F4" stroke-width="0.9"/><line x1="10" y1="14" x2="10" y2="44" stroke="#AFA9EC" stroke-width="3"/><circle cx="10" cy="44" r="2.6" fill="#AFA9EC" stroke="#3C3489" stroke-width="1"/><circle cx="10" cy="28" r="2.6" fill="#FAC775" stroke="#854F0B" stroke-width="1"/></svg>`,
         name: "Range of a Function Visualizer",
-        hubDescription: "See the set of achievable outputs of any function drawn directly on the y-axis as a colored band, with a horizontal number line below the plot and a draggable test point that checks whether any specific y-value is reached. Pick from eleven base functions grouped by range shape and watch the range respond live to vertical scale and shift — while horizontal transformations leave it unchanged.",
+        hubDescription: "See the set of achievable outputs of any function drawn directly on the y-axis as a blue stretch, with a draggable test level that checks whether any specific y-value is reached. Pick from eleven base functions grouped by range shape and watch the range respond live to vertical scale and shift — while horizontal transformations leave it unchanged.",
         category: "Function Properties",
         subCategory: ""
       },
@@ -696,10 +640,9 @@ export default function RangeOfFunctionPage({ instructions, demos,relatedTools, 
       script={demos[id].script}
       title={demos[id].title}
       label={`Demo: ${demos[id].title}`}
-      scale={0.6}
       renderText={processContent}
     >
-      <FunctionRange explanations={explanations}/>
+      <ConceptShell concept={rangeConcept} height={560} />
     </ToolDemoPlayer>
   )
   const withDemo = (row) => ({ ...row, content: [demo(row.id), ...row.content] })
@@ -711,10 +654,10 @@ export default function RangeOfFunctionPage({ instructions, demos,relatedTools, 
     { id:'getting-started-with-the-visualizer',          title:sectionsContent.obj1.title,  link:sectionsContent.obj1.link,  content:[demo('getting-started-with-the-visualizer'), sectionsContent.obj1.content] },
     { id:'picking-a-function',                           title:sectionsContent.obj2.title,  link:sectionsContent.obj2.link,  content:[demo('picking-a-function'), sectionsContent.obj2.content] },
     { id:'why-only-a-and-k-change-the-range',            title:sectionsContent.obj3.title,  link:sectionsContent.obj3.link,  content:[demo('why-only-a-and-k-change-the-range'), sectionsContent.obj3.content] },
-    { id:'reading-the-y-axis-highlight-and-range-bar',   title:sectionsContent.obj4.title,  link:sectionsContent.obj4.link,  content:[sectionsContent.obj4.content] },
-    { id:'probing-with-the-test-point-slider',           title:sectionsContent.obj5.title,  link:sectionsContent.obj5.link,  content:[demo('probing-with-the-test-point-slider'), sectionsContent.obj5.content] },
-    { id:'the-range-card-and-applied-chips',             title:sectionsContent.obj6.title,  link:sectionsContent.obj6.link,  content:[sectionsContent.obj6.content] },
-    { id:'customizing-the-highlight-color',              title:sectionsContent.obj7.title,  link:sectionsContent.obj7.link,  content:[sectionsContent.obj7.content] },
+    { id:'reading-the-range-on-the-y-axis',   title:sectionsContent.obj4.title,  link:sectionsContent.obj4.link,  content:[sectionsContent.obj4.content] },
+    { id:'probing-with-the-test-level-slider',           title:sectionsContent.obj5.title,  link:sectionsContent.obj5.link,  content:[demo('probing-with-the-test-level-slider'), sectionsContent.obj5.content] },
+    { id:'the-explanation-and-the-labels',             title:sectionsContent.obj6.title,  link:sectionsContent.obj6.link,  content:[sectionsContent.obj6.content] },
+    { id:'switches-zoom-and-the-concepts-tab',              title:sectionsContent.obj7.title,  link:sectionsContent.obj7.link,  content:[sectionsContent.obj7.content] },
     { id:'what-is-the-range-of-a-function',              title:sectionsContent.obj8.title,  link:sectionsContent.obj8.link,  content:[sectionsContent.obj8.content] },
     { id:'open-vs-closed-endpoints-and-excluded-values', title:sectionsContent.obj9.title,  link:sectionsContent.obj9.link,  content:[sectionsContent.obj9.content] },
     { id:'ranges-covering-all-of-the-reals',             title:sectionsContent.obj11.title, link:sectionsContent.obj11.link, content:[sectionsContent.obj11.content] },
@@ -788,12 +731,13 @@ export default function RangeOfFunctionPage({ instructions, demos,relatedTools, 
       <br/>
       <h1 className='title' style={{marginTop:'0px',marginBottom:'0px'}}>Range of a Function</h1>
    <div style={{width:'80%', margin:'auto'}}>
-     <ExplanationDetails title='How to use' instructions={instructions} accent='#4F46E5' />
+     <ExplanationDetails title='How to use' instructions={instructions} accent='#2563EB' />
    </div>
    <br/>
       <br/>
-      <FunctionRange explanations={explanations}/>
-      <br/>
+      <div style={{ width: '94%', maxWidth: 1280, margin: '0 auto 300px' }}>
+        <ConceptShell concept={rangeConcept} height={660} />
+      </div>
       <SectionTableOfContents sections={genericSections}
         showSecondaryNav={true}
         secondaryNavMode="siblings"

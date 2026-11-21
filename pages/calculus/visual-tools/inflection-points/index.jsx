@@ -492,7 +492,9 @@ import SectionTableOfContents from '@/app/components/page-components/section/Sec
 import Head from 'next/head'
 import '@/pages/pages.css'
 import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
-import FunctionConcavity from '../../../../app/components/calculus/visualizers/FunctionConcavity'
+// the main tool of the page, and of its demos, is Graph Studio's Concept tool
+import ConceptShell from '@/app/components/graph-studio/shells/ConceptShell.jsx'
+import concavityConcept from '@/app/components/graph-studio/shells/concepts/concavity.js'
 import functionConcavityDiagrams from '../../../../app/components/calculus/visualizers/functionConcavityDiagrams'
 import demoUnitFrame from '@/app/components/demo-unit/demoUnitFrame'
 import RelatedTools from '@/app/components/related-tools/RelatedTools'
@@ -545,65 +547,46 @@ This widget uses the cubic $f(x) = \\frac{1}{3}x^3 - x$, whose second derivative
 
     obj1: {
       title: `Getting Started`,
-      content: `The visualizer shows the cubic $f(x) = \\frac{1}{3}x^3 - x$ with a draggable point $c$ on the x-axis. $P = (c, f(c))$ lifts vertically from $c$ to the curve, and the tangent line at $P$ is drawn alongside it.
+      content: `The tool has three parts. Across the top runs a bar with the **Function** menu and the buttons for zooming, the starting view, saving a picture and full screen. On the left is the graph. On the right is the explanation, with the controls under it.
 
-Drag $c$ left or right to move the point along the x-axis. The dashed drop line and the highlighted $P$ update in real time, along with the live readouts below the canvas: $c$, $f(c)$, $f'(c)$, and the key value $f''(c) = 2c$.
+The graph shows the function in blue, a point $P = (c, f(c))$ with its tangent in navy, and the **gap** between the curve and the tangent shaded on both sides of $c$: blue where the curve lies above the tangent, amber where it lies below. The label at the bottom gives $f''(c)$.
 
-For a guided walkthrough, click one of the three scenario buttons at the bottom: Concave up, Concave down, or Inflection. Each runs a seven-step animation explaining what the chosen value of $c$ reveals about the curve.
-
-The Reset button clears the active scenario and returns the visualizer to a neutral state with $c$ restored to its default position.`,
+The tool opens with $f(x) = \\frac{1}{3}x^3 - x$ at $c = -0.5$: $f''(c) = -1 < 0$, the curve bends down, and the tangent lies above it.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj2: {
-      title: `Drag Mode vs Scenario Mode`,
-      content: `Two interaction styles share the same canvas.
-
-**Free drag** — Grab the $c$ marker on the x-axis and slide it anywhere in the visible range. The tangent line, point $P$, and the $f''(c)$ value all track your cursor. This is the fastest way to feel how concavity shifts: drag from negative $x$ into positive $x$ and watch the second derivative cross zero exactly at the inflection point.
-
-**Scenario animation** — Click any of the three scenario buttons to lock $c$ to a specific value and play the seven-step explanation. The full color theme of the visualizer changes to match: blue for concave up, red for concave down, amber for inflection.
-
-Starting a scenario interrupts dragging. Once an animation completes, you can still drag $c$ again — doing so clears the scenario tint and returns the visualizer to neutral.`,
+      title: `One Slider, Every Case`,
+      content: `There is a single slider, **the point c**, from $-2.5$ to $2.5$. Every case is a position of it: on $\\frac{1}{3}x^3 - x$, $c = 1.3$ is concave up, $c = -1.3$ concave down, and $c = 0$ the inflection point. Press ▶ to let $c$ sweep the curve by itself and watch the gap change colour as it crosses $0$.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj3: {
-      title: `Running the Three Scenarios`,
-      content: `**Concave up** sets $c = 1.3$, where $f''(1.3) = 2.6 > 0$. The curve cups upward around $P$, and the tangent line at $P$ sits beneath the curve in the surrounding window. The blue gap shading shows the curve curling away above the tangent.
+      title: `Choosing a Function`,
+      content: `The **Function** menu lists four functions, each with its exact second derivative:
 
-**Concave down** sets $c = -1.3$, where $f''(-1.3) = -2.6 < 0$. The curve caps downward around $P$, and the tangent line lies above the curve. The red gap shading shows the curve falling below the tangent on both sides.
-
-**Inflection** sets $c = 0$, where $f''(0) = 0$ and the sign of $f''$ flips from negative to positive as $x$ crosses zero. The tangent line at $P$ crosses the curve rather than staying on one side. The gap shading splits at $c$ — red on the concave-down left side, blue on the concave-up right side.
-
-Each scenario takes a few seconds to play out across the seven animation phases.`,
+- **⅓x³ − x** — concave down for $x < 0$, up for $x > 0$, inflection at the origin; $f''(\\pm 1) = \\pm 2$ also confirms the maximum at $-1$ and the minimum at $1$.
+- **x⁴** — $f''(0) = 0$, but $f''$ is never negative: no inflection point. The standard counterexample.
+- **sin x** — inflection points at every multiple of $\\pi$.
+- **e^(−x²)** — two inflection points, at $\\pm\\frac{1}{\\sqrt{2}} \\approx \\pm 0.707$.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj4: {
-      title: `Following the 7-Step Animation`,
-      content: `Each scenario plays the same seven phases, labeled in a banner at the top of the canvas:
+      title: `Sliding c Across the Curve`,
+      content: `As you drag $c$, the tangent rolls along the curve and the shading follows. Three things to watch:
 
-Step 1 — Identify the region of interest. A shaded band highlights the interval around $c$ that the analysis covers.
+1. **The colour of the gap** — all blue means concave up, all amber concave down.
+2. **The label $f''(c)$** — positive, negative, or zero.
+3. **The tangent at an inflection point** — it crosses the curve, and the gap is blue on one side and amber on the other.
 
-Step 2 — Mark the point $c$ on the x-axis. The marker animates into position from wherever it was previously.
-
-Step 3 — Lift to $P = (c, f(c))$. A dashed drop line connects $c$ on the axis to $P$ on the curve.
-
-Step 4 — Draw the tangent at $P$. The tangent line expands outward from $P$ with slope $f'(c)$.
-
-Step 5 — Evaluate $f''(c) = 2c$. A floating badge appears near $P$ showing the computed value.
-
-Step 6 — Concavity gap: curve vs tangent. Color-coded shading fills the region between the curve and the tangent.
-
-Step 7 — Read off concave up, concave down, or inflection. The verdict pill summarizes the result.
-
-When the animation finishes, the right-side panel switches automatically to the Meaning tab.`,
+Because the slider moves in steps of $0.05$, it cannot land exactly on $0.707$; the tool still calls it an inflection point when $f''$ changes sign within $0.05$ of $c$.`,
       before: ``,
       after: ``,
       link: '',
@@ -611,31 +594,22 @@ When the animation finishes, the right-side panel switches automatically to the 
 
     obj5: {
       title: `Reading the Concavity Gap`,
-      content: `The colored shading between the curve and the tangent line is the **concavity gap**. Its meaning depends on the scenario.
+      content: `The shading between the curve and the tangent line is the **concavity gap**, drawn over a stretch of $0.8$ on each side of $c$ as thin strips:
 
-For **concave up**, the gap fills the wedge with the curve forming the upper boundary and the tangent forming the lower boundary. The blue shading visualizes the inequality "curve above tangent" that defines concave up.
+- **Blue** strips — the curve is above the tangent there: it bends up, away from the line.
+- **Amber** strips — the curve is below the tangent: it bends down.
 
-For **concave down**, the same geometry flips: the curve forms the lower boundary, the tangent the upper, and red shading fills the wedge. The curve sits below the tangent on both sides of $c$.
-
-For an **inflection point**, the gap splits at $c$ into two colors. To the left of $c$, the gap is red (concave down: curve below tangent). To the right, the gap is blue (curve above tangent). The visible color flip at $c$ is the geometric signature of the concavity change.
-
-The size of the gap also indicates the strength of bending — wider gap, sharper curvature.`,
+Near a point that is concave up, every strip is blue; concave down, every strip is amber. At an inflection point the colours split at $c$: the curve crosses its own tangent. The width of the gap grows with $|f''(c)|$ — a sharper bend pulls the curve away from the line faster.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj6: {
-      title: `Using the Three Info Panel Tabs`,
-      content: `The right-side panel offers three views of the same scene.
+      title: `The Explanation and the Concepts Tab`,
+      content: `Under **For this function**, the explanation gives $f''(c)$ and the verdict: **concave up**, **concave down**, **inflection point**, or — for $x^4$ at $0$ — "$f''(c) = 0$ but its sign does not change, so no inflection point".
 
-**Computation** walks through the algebra step by step. It shows the current values of $c$, $f(c)$, and $f'(c)$, then computes $f''(c) = 2c$ with the numerical substitution, and finally reads off the verdict from the sign of $f''(c)$. The active step is highlighted with the scenario color.
-
-**Meaning** explains what the verdict means geometrically. A colored verdict card summarizes the result with a badge, headline, and explanation. A "why" note clarifies the connection between $f''$ and concavity in plain language. The Meaning tab opens automatically when a scenario animation finishes.
-
-**Theory** provides the formal background: the definition of concavity in terms of tangent lines, the [second derivative test](!/calculus/derivatives/graph-analysis#6) for concavity, the necessary-but-not-sufficient condition for inflection points, the second derivative test for extrema, and a worked breakdown of the specific function $f(x) = \\frac{1}{3}x^3 - x$.
-
-Switch tabs at any time without interrupting the canvas.`,
+The switch **f″** draws the second derivative as a dashed gray curve, so you can see its sign under every point; **Tangent and gap** hides the tangent and the shading. The **Concepts** tab holds the theory: the definition of concavity, the second-derivative tests for concavity and for extrema, and why $f''(c) = 0$ is necessary but not sufficient.`,
       before: ``,
       after: ``,
       link: '',
@@ -681,7 +655,7 @@ See the **first derivative test page** for an alternative classification method.
 
 The classic counterexample is $f(x) = x^4$. Here $f''(x) = 12x^2$, so $f''(0) = 0$ — the necessary condition holds. But $f''(x) \\geq 0$ for every $x$, so the sign never changes. There is no inflection point at $x = 0$; the curve is concave up everywhere.
 
-This is exactly why the visualizer&apos;s Inflection scenario emphasizes the sign flip in its gap shading.`,
+This is exactly why the tool checks the sign of the second derivative on both sides of $c$, and why its gap shading changes colour only at a true inflection point.`,
       before: ``,
       after: ``,
       link: '',
@@ -713,7 +687,7 @@ This is exactly why the visualizer&apos;s Inflection scenario emphasizes the sig
 
     obj11: {
       title: `Concave Up: the Slope Is Increasing`,
-      content: `The Concave up scenario locks $c = 1.3$ and shades the window from $0.3$ to $2.3$. There $f''(1.3) = 2(1.3) = 2.6$, comfortably positive, and the tangent at $P$ runs underneath the curve on both sides.
+      content: `The picture below fixes $c = 1.3$ and shades the window from $0.3$ to $2.3$. There $f''(1.3) = 2(1.3) = 2.6$, comfortably positive, and the tangent at $P$ runs underneath the curve on both sides.
 
 The second derivative is the derivative of the slope, so reading $f'' > 0$ as "the slope is increasing" is the most useful translation. Sample $f'(x) = x^2 - 1$ across the shaded window and the slopes climb steadily:
 
@@ -729,7 +703,7 @@ That is also why the shaded gap never closes on either side of $P$. The tangent 
 
     obj12: {
       title: `Concave Down: the Slope Is Decreasing`,
-      content: `The Concave down scenario locks $c = -1.3$ and shades the window from $-2.3$ to $-0.3$. There $f''(-1.3) = -2.6 < 0$, and the tangent at $P$ now lies above the curve on both sides.
+      content: `The picture below fixes $c = -1.3$ and shades the window from $-2.3$ to $-0.3$. There $f''(-1.3) = -2.6 < 0$, and the tangent at $P$ now lies above the curve on both sides.
 
 The same reading applies with the sign reversed: $f'' < 0$ means the slope is decreasing. Across the shaded window $f'(x) = x^2 - 1$ falls the whole way:
 
@@ -745,13 +719,13 @@ For this cubic the split is clean and total: every $x < 0$ is concave down, ever
 
     obj13: {
       title: `The Inflection Point at c = 0`,
-      content: `The Inflection scenario locks $c = 0$, the single place where $f''(x) = 2x$ vanishes. Solving $2x = 0$ gives $x = 0$ and nothing else, so this cubic has exactly one inflection point.
+      content: `The picture below fixes $c = 0$, the single place where $f''(x) = 2x$ vanishes. Solving $2x = 0$ gives $x = 0$ and nothing else, so this cubic has exactly one inflection point.
 
 Two things happen there at once, and both matter. The second derivative equals zero, and its sign **flips** — negative for every $x < 0$, positive for every $x > 0$. The picture shows the consequence: the tangent at $P$ crosses the curve instead of resting on one side of it, and the shading changes color as it passes $c$.`,
       before: ``,
       after: `The zero on its own proves nothing, which is the point of the "necessary vs sufficient" distinction covered [further down](!#necessary-vs-sufficient). For $f(x) = x^4$ the second derivative $12x^2$ is zero at the origin but never negative, so the concavity never changes and there is no inflection there.
 
-One more detail this scenario makes visible: the tangent at $c = 0$ is **not** horizontal. Here $f'(0) = -1$, a distinctly slanted line. An inflection point has nothing to do with a critical point — the first derivative is free to be anything. The two coincide only in the special case of a saddle, like $f(x) = x^3$ at the origin.`,
+One more detail this picture makes visible: the tangent at $c = 0$ is **not** horizontal. Here $f'(0) = -1$, a distinctly slanted line. An inflection point has nothing to do with a critical point — the first derivative is free to be anything. The two coincide only in the special case of a saddle, like $f(x) = x^3$ at the origin.`,
       link: '',
     },
 
@@ -809,7 +783,7 @@ One more detail this scenario makes visible: the tangent at $c = 0$ is **not** h
       idle: {
         note: `f&Prime;(c) measures how the slope is changing. Positive: slope is increasing → curve bends up. ` +
           `Negative: slope decreasing → curve bends down. Zero with a sign flip: inflection.` +
-          MORE('drag-and-scenario-modes', 'dragging c freely'),
+          MORE('one-slider-every-case', 'dragging c freely'),
       },
       up: {
         note: `Concave up ⇔ f&prime; is ${STR('increasing')} on the interval ⇔ ${STR('f&Prime;(x) &gt; 0')}. ` +
@@ -866,7 +840,7 @@ One more detail this scenario makes visible: the tangent at $c = 0$ is **not** h
       "@context": "https://schema.org",
       "@type": "WebApplication",
       "name": "Inflection Points and Concavity Visualizer",
-      "description": "Drag c along f(x) = (1/3)x^3 - x to see how f''(c) decides concavity. Concave up, concave down, and inflection scenarios animate step by step with theory.",
+      "description": "Drag c along f(x) = (1/3)x^3 - x to see how f''(c) decides concavity. The tangent and the shaded gap show concave up, concave down and inflection points, with theory.",
       "url": "https://www.learnmathclass.com/calculus/visual-tools/inflection-points",
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "Any",
@@ -876,13 +850,12 @@ One more detail this scenario makes visible: the tangent at $c = 0$ is **not** h
         "priceCurrency": "USD"
       },
       "featureList": [
-        "Draggable point c on the x-axis with live readouts of c, f(c), f-prime(c), and f-double-prime(c)",
-        "Three animated scenarios — Concave up, Concave down, and Inflection — each running a seven-step sequence from region selection to verdict",
-        "Color-coded concavity gap shading between the curve and the tangent line, with dual-color split at inflection points",
-        "Computation panel showing the step-by-step evaluation of f-double-prime(c) = 2c and the resulting sign verdict",
-        "Meaning panel with a scenario-specific verdict card, color-themed for concave up (blue), concave down (red), or inflection (amber)",
-        "Theory panel covering the definition of concavity, the second derivative test, the necessary-but-not-sufficient inflection condition, and the second derivative test for extrema",
-        "Built-in counterexample explaining why f(x) = x^4 has f-double-prime(0) = 0 but no inflection point at the origin"
+        "A point c on the curve with its tangent and a label for the second derivative at c",
+        "Colour-coded concavity gap between the curve and the tangent, splitting in two at inflection points",
+        "Four functions: a cubic, x^4, sine and a bell curve, each with its exact second derivative",
+        "A verdict at every position: concave up, concave down, inflection point, or a zero second derivative without one",
+        "The second derivative drawn on demand",
+        "A Concepts tab with the definition of concavity, the second-derivative tests, and the necessary-but-not-sufficient condition"
       ],
       "author": {
         "@type": "Organization",
@@ -944,105 +917,65 @@ One more detail this scenario makes visible: the tangent at $c = 0$ is **not** h
 
 
   const instructions = [
-    'Drag the $c$ marker along the x-axis of the plot; the point $P = (c, f(c))$, its tangent line and the value $f\'\'(c)$ follow. [Learn more about dragging c](!#drag-and-scenario-modes)',
-    'The plot draws $f(x) = \\frac{1}{3}x^3 - x$ in dark blue, the tangent at $P$ in the scenario colour and a dashed drop line from $c$ up to $P$. [Learn more about the plot](!#getting-started)',
-    'The three scenario buttons, **Concave up**, **Concave down** and **Inflection**, move $c$ to $1.3$, $-1.3$ or $0$, play the animation and tint the tool blue, red or amber. [Learn more about the three scenarios](!#the-three-scenarios)',
-    'While a scenario runs, the banner at the top of the plot counts **Step 1 / 7** to **Step 7 / 7** and names each step. [Learn more about the seven-step animation](!#the-seven-step-animation)',
-    'The shading between the curve and the tangent is the concavity gap: blue where the curve lies above the tangent, red where it lies below, split at $c$ for the inflection point. [Learn more about the concavity gap](!#reading-the-concavity-gap)',
-    'The readout strip under the buttons shows $c$, $f(c)$, $f\'(c)$ and $f\'\'(c)$. [Learn more about the readouts](!#getting-started)',
-    '**Reset** stops any scenario and returns $c$ to $-0.50$. [Learn more about Reset](!#getting-started)',
-    'The info panel has three tabs: **Computation** evaluates $f\'\'(c) = 2c$ and reads the concavity off its sign, **Meaning** gives the verdict, and **Theory** holds the background; Meaning opens by itself when a scenario finishes. [Learn more about the info panel tabs](!#the-info-panel-tabs)',
+    'Pick a function in the **Function** menu at the top: the cubic, $x^4$, $\\sin x$ or $e^{-x^2}$. [Learn more about the functions](!#choosing-a-function)',
+    'Drag **the point c**; the navy tangent rolls along the curve and the label gives $f\'\'(c)$. [Learn more about sliding c](!#sliding-c-across-the-curve)',
+    'The gap between curve and tangent is blue where the curve bends up and amber where it bends down; at an inflection point it changes colour at $c$. [Learn more about the gap](!#reading-the-concavity-gap)',
+    'The explanation gives the verdict; the switch **f″** draws the second derivative, and the **Concepts** tab holds the theory. [Learn more about the explanation](!#the-explanation-and-the-concepts-tab)',
   ]
 
-  /* Animated demos (ToolDemoPlayer v3) against the real FunctionConcavity tool.
-     Controls driven: the three scenario buttons, Reset, and the Computation /
-     Meaning / Theory tabs (divs, targeted by text). A scenario runs a ~5 s
-     seven-step animation and ignores clicks while it runs, so every scenario
-     after the first in a demo is preceded by Reset (which cancels it); a
-     scenario is never followed by a tab step. The c handle is dragged on the
-     canvas with { drag, at, to } (fractions of the canvas: x from -2.6 to 2.6,
-     the axis at half height); the player sends mouse events too. */
+  /* Animated demos (ToolDemoPlayer v3) against the Concept tool (ConceptShell with
+     the concavity data). It opens on ⅓x³ − x at c = −0.5. One slider, c (range 0).
+     The Function menu is a <select>, set by option value. */
   const demos = {
     'getting-started': {
-      title: 'Readout strip and Reset',
+      title: 'Up, down and the inflection',
       script: [
-        { say: `TAP Concave down
-c = −1.30, f(c) = 0.57, f′(c) = 0.69.
-f″(c) = −2.60 < 0.` },
-        { click: { button: '⌒Concave down' } },
-        { wait: 5900 },
-        { say: `TAP Reset
-Back to c = −0.50.
-f′(c) = −0.75, f″(c) = −1.00.` },
-        { click: { button: 'Reset', exact: true } },
-        { wait: 2400 },
-        { say: `TAP Inflection
-c = 0.00, f(c) = 0.00, f′(c) = −1.00.
-f″(c) = 0.00.` },
-        { click: { button: '⟿Inflection' } },
-        { wait: 5900 },
-        { say: `TAP Reset
-c = −0.50 again. Tint cleared.
-Computation tab back on top.` },
-        { click: { button: 'Reset', exact: true } },
-        { wait: 2400 },
-        { say: `DRAG c to about 1
-f″(c) ≈ 2 > 0: concave up.
-The curve bends above its tangent.` },
-        { drag: 'canvas', at: [0.4038, 0.5], to: [0.6932, 0.5], ms: 1600 },
-        { wait: 2400 },
+        { say: `c = −0.5: f″(c) = −1 < 0
+Concave down: the amber gap,
+the tangent above the curve.` },
+        { wait: 3000 },
+        { say: `DRAG c → 1.3
+f″(1.3) = 2.6 > 0: concave up,
+the gap turns blue.` },
+        { slide: { range: 0 }, to: 1.3, ms: 1500 },
+        { wait: 2800 },
+        { say: `DRAG c → 0
+f″(0) = 0 and its sign flips:
+an inflection point. The tangent crosses.` },
+        { slide: { range: 0 }, to: 0, ms: 1500 },
+        { wait: 3000 },
       ],
     },
-    'the-three-scenarios': {
-      title: 'Three scenarios, three gaps',
+    'choosing-a-function': {
+      title: 'x⁴ and the bell curve',
       script: [
-        { say: `TAP Concave up
-Blue. c = 1.30, f″(c) = 2.60 > 0.
-Blue gap: curve above tangent.` },
-        { click: { button: '⌣Concave up' } },
-        { wait: 5900 },
-        { say: `TAP Reset, then Concave down
-Red. c = −1.30, f″(c) = −2.60 < 0.
-Red gap: curve below tangent.` },
-        { click: { button: 'Reset', exact: true } },
-        { click: { button: '⌒Concave down' } },
-        { wait: 5900 },
-        { say: `TAP Reset, then Inflection
-Amber. c = 0, f″(c) = 0.
-Tangent crosses the curve. Gap splits at c.` },
-        { click: { button: 'Reset', exact: true } },
-        { click: { button: '⟿Inflection' } },
-        { wait: 5900 },
-        { say: `TAP Reset
-Gap gone. c = −0.50.
-Scenario cleared.` },
-        { click: { button: 'Reset', exact: true } },
-        { wait: 2400 },
+        { say: `PICK x⁴, c = 0
+f″(0) = 0 but f″ never goes negative:
+no inflection point.` },
+        { set: 'select', value: 'quartic' },
+        { slide: { range: 0 }, to: 0, ms: 600 },
+        { wait: 3200 },
+        { say: `PICK e^(−x²), DRAG c → 0.7
+f″ changes sign right here:
+an inflection point at about 0.707.` },
+        { set: 'select', value: 'bell' },
+        { slide: { range: 0 }, to: 0.7, ms: 1500 },
+        { wait: 3200 },
       ],
     },
-    'the-info-panel-tabs': {
-      title: 'Computation, Meaning, Theory',
+    'the-explanation-and-the-concepts-tab': {
+      title: 'f″ and the Concepts tab',
       script: [
-        { say: `TAP Theory
-Definition, test for concavity,
-inflection points, test for extrema, this function.` },
-        { click: { text: 'Theory' } },
-        { wait: 2800 },
-        { say: `TAP Meaning
-Verdict: The curve at c.
-Note: f″(c) measures how the slope changes.` },
-        { click: { text: 'Meaning' } },
-        { wait: 2600 },
-        { say: `TAP Computation
-c = −0.50. f″(c) = 2 · (−0.50) = −1.000.
-f″(c) < 0 ⇒ concave down.` },
-        { click: { text: 'Computation' } },
-        { wait: 2800 },
-        { say: `TAP Inflection
-Seven steps; blocks light in turn.
-Ends on Meaning: inflection point.` },
-        { click: { button: '⟿Inflection' } },
-        { wait: 5900 },
+        { say: `TICK f″
+The second derivative, dashed gray:
+negative left of 0, positive right of it.` },
+        { set: { css: 'input[type="checkbox"]', nth: 0 }, value: true },
+        { wait: 3000 },
+        { say: `TAP Concepts
+Definition, the two second-derivative tests,
+necessary versus sufficient.` },
+        { click: { button: 'Concepts' } },
+        { wait: 3000 },
       ],
     },
   }
@@ -1060,11 +993,11 @@ Ends on Meaning: inflection point.` },
          schemas,
          seoData: {
            title: "Inflection Points & Concavity Visualizer | Learn Math Class",
-           description: "Drag c along f(x) = (1/3)x^3 - x to see how f''(c) decides concavity. Concave up, concave down, and inflection scenarios animate step by step with theory.",
+           description: "Drag c along f(x) = (1/3)x^3 - x to see how f''(c) decides concavity. The tangent and the shaded gap show concave up, concave down and inflection points, with theory.",
            keywords: keyWords.join(", "),
            url: "/calculus/visual-tools/inflection-points",
            name: "Inflection Points and Concavity Visualizer",
-           hubDescription: "Drag point c along the cubic f(x) = (1/3)x^3 - x to see how the sign of f''(c) decides whether the curve is concave up, concave down, or inflecting. Three pre-built scenarios animate the seven analysis steps from picking a region to evaluating f''(c) and shading the concavity gap between curve and tangent.",
+           hubDescription: "Drag point c along the cubic f(x) = (1/3)x^3 - x to see how the sign of f''(c) decides whether the curve is concave up, concave down, or inflecting. Slide c along four functions and watch the shaded gap between curve and tangent change colour, with a verdict at every point.",
            category: "Calculus",
            subCategory: "Derivatives",
            svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="10" y1="66" x2="76" y2="66" stroke="#B5D4F4" stroke-width="0.9"/><line x1="42" y1="37" x2="42" y2="66" stroke="#B5D4F4" stroke-width="0.9" stroke-dasharray="2.5,2"/><path d="M 14 58 Q 30 58 42 37 Q 54 16 70 16" fill="none" stroke="#85B7EB" stroke-width="1.8"/><path d="M 22 47 Q 26 41 30 47" fill="none" stroke="#ED93B1" stroke-width="1.4"/><path d="M 52 27 Q 56 33 60 27" fill="none" stroke="#C0DD97" stroke-width="1.4"/><circle cx="42" cy="37" r="3.4" fill="#FAC775" stroke="#854F0B" stroke-width="1.3"/><text x="42" y="75" font-family="Georgia,serif" font-size="7.5" fill="#E6F1FB" text-anchor="middle" font-style="italic">f&#8243; = 0</text></svg>`
@@ -1081,10 +1014,9 @@ export default function InflectionPointsVisualizer({ instructions, demos,related
       script={demos[id].script}
       title={demos[id].title}
       label={`Demo: ${demos[id].title}`}
-      scale={0.6}
       renderText={processContent}
     >
-      <FunctionConcavity explanations={explanations}/>
+      <ConceptShell concept={concavityConcept} height={560} />
     </ToolDemoPlayer>
   )
   const withDemo = (row) => ({ ...row, content: [demo(row.id), ...row.content] })
@@ -1111,14 +1043,14 @@ export default function InflectionPointsVisualizer({ instructions, demos,related
   const genericSections=[
     plain('obj0', 'key-terms'),
     withDemo(plain('obj1', 'getting-started')),
-    stateRow('obj2', 'drag-and-scenario-modes', 'idle'),
-    withDemo(plain('obj3', 'the-three-scenarios')),
+    stateRow('obj2', 'one-slider-every-case', 'idle'),
+    withDemo(plain('obj3', 'choosing-a-function')),
     stateRow('obj11', 'concave-up', 'up'),
     stateRow('obj12', 'concave-down', 'down'),
     stateRow('obj13', 'inflection-point', 'infl'),
-    plain('obj4', 'the-seven-step-animation'),
+    plain('obj4', 'sliding-c-across-the-curve'),
     plain('obj5', 'reading-the-concavity-gap'),
-    withDemo(plain('obj6', 'the-info-panel-tabs')),
+    withDemo(plain('obj6', 'the-explanation-and-the-concepts-tab')),
     plain('obj7', 'what-is-concavity'),
     plain('obj8', 'the-second-derivative-test'),
     plain('obj9', 'necessary-vs-sufficient'),
@@ -1187,13 +1119,12 @@ export default function InflectionPointsVisualizer({ instructions, demos,related
    <br/>
    <h1 className='title' style={{marginTop:'0px',marginBottom:'-30px'}}>Inflection Points</h1>
    <div style={{width:'80%', margin:'auto'}}>
-     <ExplanationDetails title='How to use' instructions={instructions} accent='#4F46E5' />
+     <ExplanationDetails title='How to use' instructions={instructions} accent='#2563EB' />
    </div>
    <br/>
    <br/>
-  {/* zoom, not transform: scale keeps the full layout height and leaves empty space above and below the tool */}
-  <div style={{ zoom: 0.9,width:'80%',margin:'auto'}}>
-   <FunctionConcavity explanations={explanations}/>
+   <div style={{ width: '94%', maxWidth: 1280, margin: '0 auto 300px' }}>
+     <ConceptShell concept={concavityConcept} height={660} />
    </div>
    <br/>
    <SectionTableOfContents sections={genericSections}

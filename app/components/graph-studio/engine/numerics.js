@@ -160,7 +160,90 @@ export function sampleCurve(evalScreen, t0, t1, opts) {
   return { paths: kept, evals };
 }
 
+// ------------------------------------------------------------
+// Curves that swing faster than a pixel
+// ------------------------------------------------------------
+// sin(1000x), or tan(x) seen from far away, turn many times inside one
+// pixel column. Points along the curve then say nothing true: the
+// honest picture is, in each column, the whole stretch of values the
+// curve takes there. A quick probe (7 points in every second column,
+// unevenly spaced so that a period cannot hide between them)
+// counts the turns; when a quarter of the columns turn at least twice,
+// the curve is drawn column by column as that stretch. A column with a
+// pole in it (tan) runs from the top of the picture to the bottom.
+function turnsIn(vals) {
+  let turns = 0, dir = 0;
+  for (let i = 1; i < vals.length; i++) {
+    const a = vals[i - 1], b = vals[i];
+    if (Number.isFinite(a) !== Number.isFinite(b)) { turns++; continue; }
+    if (!Number.isFinite(a)) continue;
+    const d = Math.sign(b - a);
+    if (d && dir && d !== dir) turns++;
+    if (d) dir = d;
+  }
+  return turns;
+}
+
+const PROBE = [0, 0.137, 0.291, 0.463, 0.618, 0.779, 0.931];
+export function swingsFasterThanPixels(f, bounds, W) {
+  const dx = (bounds.xMax - bounds.xMin) / W;
+  let dense = 0, probed = 0, evals = 0;
+  for (let c = 0; c < W; c += 2) {
+    const vals = [];
+    for (const k of PROBE) { vals.push(f(bounds.xMin + (c + k) * dx)); evals++; }
+    probed++;
+    if (turnsIn(vals) >= 3) dense++;
+  }
+  return { dense: probed > 0 && dense / probed >= 0.25, evals };
+}
+
+export function columnBands(f, bounds, W, H) {
+  const T = makeTransform(bounds, W, H);
+  const dx = (bounds.xMax - bounds.xMin) / W;
+  const paths = [];
+  const poles = [];
+  let evals = 0;
+  const top = -4, bottom = H + 4;
+  for (let c = 0; c < W; c++) {
+    const x0 = bounds.xMin + c * dx;
+    let lo = Infinity, hi = -Infinity, pole = false, tests = 0, prev = NaN, prevX = x0;
+    for (let k = 0; k <= 64; k++) {
+      const x = x0 + ((k + 0.5 * Math.sin(k * 12.9898)) / 64) * dx;   // uneven, for the same reason
+      const v = f(x); evals++;
+      if (Number.isFinite(v)) {
+        if (v < lo) lo = v;
+        if (v > hi) hi = v;
+        // a change of sign: a root or a pole? up to six are bisected to see
+        if (!pole && tests < 6 && Number.isFinite(prev) && prev * v < 0) {
+          tests++;
+          let a = prevX, b = x, fa = prev;
+          for (let i = 0; i < 40; i++) {
+            const m = (a + b) / 2, fm = f(m); evals++;
+            if (!Number.isFinite(fm)) break;
+            if (fm * fa < 0) b = m; else { a = m; fa = fm; }
+          }
+          const end = Math.abs(f((a + b) / 2)); evals++;
+          if (end > 1e3 * Math.max(Math.abs(prev), Math.abs(v), 1)) pole = true;
+        }
+      }
+      prev = v; prevX = x;
+    }
+    poles.push(pole);
+    if (pole) { paths.push([c + 0.5, top, c + 0.5, bottom]); continue; }
+    if (lo > hi) continue;
+    const y0 = Math.min(bottom, Math.max(top, T.sy(hi))), y1 = Math.min(bottom, Math.max(top, T.sy(lo)));
+    if (y1 <= top || y0 >= bottom) continue;
+    paths.push([c + 0.5, y0, c + 0.5, Math.max(y1, y0 + 0.5)]);
+  }
+  // a column whose neighbours both hold a pole, but whose own tests all
+  // met roots, holds one too as far as the eye can tell
+  for (let c = 1; c < W - 1; c++) if (!poles[c] && poles[c - 1] && poles[c + 1]) paths.push([c + 0.5, top, c + 0.5, bottom]);
+  return { paths, evals, bands: true };
+}
+
 export function sampleExplicitX(f, bounds, W, H) {
+  const probe = swingsFasterThanPixels(f, bounds, W);
+  if (probe.dense) { const r = columnBands(f, bounds, W, H); r.evals += probe.evals; return r; }
   const T = makeTransform(bounds, W, H);
   const pad = (bounds.xMax - bounds.xMin) * 0.01;
   return sampleCurve(
@@ -208,7 +291,7 @@ const SQUARE_TABLE = {
   11: [['T', 'R']], 12: [['L', 'R']], 13: [['B', 'R']], 14: [['L', 'B']]
 };
 
-export function contour(F, bounds, W, H, cell = 4) {
+export function contour(F, bounds, W, H, cell = 4, touching = true) {
   const T = makeTransform(bounds, W, H);
   const nx = Math.ceil(W / cell) + 1, ny = Math.ceil(H / cell) + 1;
   const vals = new Float64Array(nx * ny);
@@ -264,7 +347,39 @@ export function contour(F, bounds, W, H, cell = 4) {
       }
     }
   }
-  return segs;
+  if (!touching) return segs;
+  // F never below 0 (or never above): it can only touch zero
+  let neg = false, pos = false;
+  for (const v of vals) { if (v < 0) neg = true; else if (v > 0) pos = true; if (neg && pos) return segs; }
+  const t = touchingContour(F, vals, bounds, W, H, cell);
+  return t.length ? t : segs;
+}
+
+// A curve where F only touches zero and does not change sign, such as
+// (x² + y² − 1)² = 0: F has its smallest value, 0, all along the curve.
+// There F stops falling, so its slopes ∂F/∂x and ∂F/∂y are zero there.
+// Those zero sets are traced as ordinary curves, and only the pieces
+// where F itself is zero are kept. Run only when F never changes sign
+// on screen but comes close to 0, so other curves cost nothing extra.
+function touchingContour(F, vals, bounds, W, H, cell) {
+  let min = Infinity, sum = 0, n = 0;
+  for (const v of vals) if (Number.isFinite(v)) { const a = Math.abs(v); if (a < min) min = a; sum += a; n++; }
+  if (!n) return [];
+  const scale = Math.max(sum / n, 1e-12);
+  if (min > 0.02 * scale) return [];
+  const T = makeTransform(bounds, W, H);
+  const hx = (bounds.xMax - bounds.xMin) / W * 0.05, hy = (bounds.yMax - bounds.yMin) / H * 0.05;
+  const Fx = (x, y) => (F(x + hx, y) - F(x - hx, y)) / (2 * hx);
+  const Fy = (x, y) => (F(x, y + hy) - F(x, y - hy)) / (2 * hy);
+  const out = [];
+  const zeroAt = (sx, sy) => Math.abs(F(T.wx(sx), T.wy(sy))) < 1e-4 * scale;
+  for (const G of [Fx, Fy]) {
+    const segs = contour(G, bounds, W, H, cell, false);
+    for (let i = 0; i < segs.length; i += 4) {
+      if (zeroAt(segs[i], segs[i + 1]) && zeroAt(segs[i + 2], segs[i + 3])) out.push(segs[i], segs[i + 1], segs[i + 2], segs[i + 3]);
+    }
+  }
+  return out;
 }
 
 // ------------------------------------------------------------
@@ -338,7 +453,9 @@ function signChanges(h, bounds, W) {
         // the value must really shrink to zero: a jump through zero
         // (sign(x)) and a pole (1/x) both change sign without a root
         const r = bisectRoot(h, xa, xb, ha);
-        if (r !== null && Math.abs(h(r)) <= 1e-4 * Math.min(Math.abs(ha), Math.abs(hb))) out.push(r);
+        // (when one end is itself almost exactly zero, almost zero is enough)
+        const hr = r === null ? NaN : Math.abs(h(r));
+        if (hr <= 1e-4 * Math.min(Math.abs(ha), Math.abs(hb)) || hr <= 1e-12 * Math.max(1, Math.abs(ha), Math.abs(hb))) out.push(r);
       }
     }
     hPrev = ha; xa = xb; ha = hb;
@@ -388,4 +505,67 @@ export function explicitSpecialPoints(f, bounds, W) {
 
 export function intersectionsX(f, g, bounds, W) {
   return signChanges(x => f(x) - g(x), bounds, W).map(x => ({ x, y: f(x), kind: 'intersection' }));
+}
+
+// ------------------------------------------------------------
+// Special points of the other kinds of curve
+// ------------------------------------------------------------
+const swapBounds = b => ({ xMin: b.yMin, xMax: b.yMax, yMin: b.xMin, yMax: b.xMax });
+
+// x = g(y): the same search with the axes swapped. Where g is 0 the curve
+// meets the y-axis; g at y = 0 is where it meets the x-axis; a largest or
+// smallest g is the curve's rightmost or leftmost point.
+export function specialPointsY(g, bounds, H) {
+  const kindOf = { root: 'y-intercept', 'y-intercept': 'root', max: 'max', min: 'min' };
+  return explicitSpecialPoints(g, swapBounds(bounds), H).map(p => ({ x: p.y, y: p.x, kind: kindOf[p.kind] }));
+}
+
+// (x(t), y(t)) and polar curves: crossings of the axes, and the highest
+// and lowest points, found along t.
+export function specialPointsParam(xy, t0, t1, W) {
+  const n = Math.max(400, Math.ceil(2 * W));
+  const pts = [];
+  const at = t => { const p = xy(t); return p && Number.isFinite(p[0]) && Number.isFinite(p[1]) ? p : null; };
+  const comp = k => t => { const p = at(t); return p ? p[k] : NaN; };
+  const tb = { xMin: t0, xMax: t1, yMin: 0, yMax: 0 };
+  for (const t of signChanges(comp(1), tb, n)) { const p = at(t); if (p) pts.push({ x: p[0], y: 0, kind: 'root' }); }
+  for (const t of signChanges(comp(0), tb, n)) { const p = at(t); if (p) pts.push({ x: 0, y: p[1], kind: 'y-intercept' }); }
+  const dt = (t1 - t0) / n;
+  const y = comp(1);
+  for (let i = 1; i < n; i++) {
+    const a = y(t0 + (i - 1) * dt), b = y(t0 + i * dt), c = y(t0 + (i + 1) * dt);
+    if (!Number.isFinite(a) || !Number.isFinite(b) || !Number.isFinite(c)) continue;
+    const isMax = b > a && b >= c, isMin = b < a && b <= c;
+    if (!isMax && !isMin) continue;
+    const t = golden(y, t0 + (i - 1) * dt, t0 + (i + 1) * dt, isMax ? 1 : -1);
+    const p = at(t);
+    if (p) pts.push({ x: p[0], y: p[1], kind: isMax ? 'max' : 'min' });
+  }
+  // a closed curve gives its start twice
+  return pts.filter((p, i) => !pts.slice(0, i).some(q => q.kind === p.kind && Math.hypot(q.x - p.x, q.y - p.y) < 1e-7 * (1 + Math.abs(p.x) + Math.abs(p.y))));
+}
+
+// F(x, y) = 0: where the curve crosses the two axes.
+export function specialPointsImplicit(F, bounds, W, H) {
+  const pts = [];
+  if (bounds.yMin < 0 && bounds.yMax > 0) for (const x of signChanges(x => F(x, 0), bounds, W)) pts.push({ x, y: 0, kind: 'root' });
+  if (bounds.xMin < 0 && bounds.xMax > 0) for (const y of signChanges(y => F(0, y), swapBounds(bounds), H)) pts.push({ x: 0, y, kind: 'y-intercept' });
+  return pts;
+}
+
+// Where an explicit curve y = f(x) meets another curve of any kind.
+export function intersectionsWith(f, other, bounds, W, H) {
+  if (other.type === 'curveX') return intersectionsX(f, other.f, bounds, W);
+  if (other.type === 'implicit') return signChanges(x => other.F(x, f(x)), bounds, W).map(x => ({ x, y: f(x), kind: 'intersection' }));
+  if (other.type === 'curveY') {
+    // x = g(y) and y = f(x) meet where g(f(x)) = x
+    return signChanges(x => other.g(f(x)) - x, bounds, W).map(x => ({ x, y: f(x), kind: 'intersection' }));
+  }
+  if (other.type === 'param') {
+    const n = Math.max(400, Math.ceil(2 * W));
+    const h = t => { const p = other.xy(t); return p && Number.isFinite(p[0]) && Number.isFinite(p[1]) ? p[1] - f(p[0]) : NaN; };
+    return signChanges(h, { xMin: other.t0, xMax: other.t1, yMin: 0, yMax: 0 }, n)
+      .map(t => other.xy(t)).filter(Boolean).map(p => ({ x: p[0], y: p[1], kind: 'intersection' }));
+  }
+  return [];
 }

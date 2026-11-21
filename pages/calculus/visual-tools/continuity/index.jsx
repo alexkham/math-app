@@ -492,7 +492,9 @@ import SectionTableOfContents from '@/app/components/page-components/section/Sec
 import Head from 'next/head'
 import '@/pages/pages.css'
 import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
-import FunctionContinuity from '../../../../app/components/functions/continuity/FunctionContinuity'
+// the main tool of the page, and of its demos, is Graph Studio's Concept tool
+import ConceptShell from '@/app/components/graph-studio/shells/ConceptShell.jsx'
+import continuityConcept from '@/app/components/graph-studio/shells/concepts/continuity.js'
 import functionContinuityDiagrams from '../../../../app/components/functions/continuity/functionContinuityDiagrams'
 import demoUnitFrame from '@/app/components/demo-unit/demoUnitFrame'
 import RelatedTools from '@/app/components/related-tools/RelatedTools'
@@ -544,17 +546,11 @@ export async function getStaticProps(){
 
     obj1: {
       title: `Getting Started`,
-      content: `The page opens with the **Hole at x = 1** family pre-loaded, with the probing point $c$ already parked at the discontinuity. The three-condition checklist below the graph shows two passes and one fail at $c = 1$, classifying the point as a **removable** discontinuity.
+      content: `The tool has three parts. Across the top runs a bar with the **Function** menu and the buttons for zooming, the starting view, saving a picture and full screen. On the left is the graph. On the right is the explanation, with the controls under it.
 
-To explore quickly:
+The graph shows the function in blue and a dashed vertical line at the point $x = c$ you are checking. A navy dot marks $f(c)$ when it exists; when the function is not continuous there, hollow dots mark where the curve heads from the left and from the right.
 
-• Pick a different function family from the left panel — **Smooth**, **Hole**, **Jump**, **Wrong value**, **Asymptote**, or **Staircase**. Each demonstrates a specific way continuity can pass or fail.
-
-• Drag the **point c** slider to move the probing position through the graph. The dashed vertical line on the plot follows $c$, and the three checklist rows update live.
-
-• Use the **Jump to** buttons (when present) to land directly on the family&apos;s known points of interest — the few values of $c$ where the checklist actually has something to fail.
-
-• The verdict box at the bottom of the checklist gives the one-word classification: continuous, removable, jump, or infinite.`,
+The tool opens with the smooth $x^2$ at $c = 0.5$, where the three-condition checklist passes. Pick another function and move $c$ onto its special points to watch a condition fail.`,
       before: ``,
       after: ``,
       link: '',
@@ -562,19 +558,14 @@ To explore quickly:
 
     obj2: {
       title: `The Function Families`,
-      content: `Each family in the left panel is chosen to isolate one continuity behavior:
+      content: `The **Function** menu holds six functions, each chosen to show one behaviour:
 
-• **Smooth (x²)** — a polynomial, continuous everywhere. The checklist passes at every $c$. Useful as a baseline.
-
-• **Hole at x = 1** — the rational function $(x^2 - 1)/(x - 1)$, which simplifies algebraically to $x + 1$ but is undefined at $x = 1$. The limit exists; the value does not.
-
-• **Jump at x = 0** — a piecewise function whose two pieces produce different one-sided limits at the seam. The two-sided limit fails to exist.
-
-• **Wrong value at x = 1** — the line $x + 1$ everywhere except $f(1) = 0$. The limit exists, the value exists, but they disagree.
-
-• **Asymptote at x = 0** — the function $1/x^2$, with both one-sided limits going to $+\\infty$. Not removable.
-
-• **Staircase** — $\\lfloor x \\rfloor + 0.5$. A jump at every integer; continuous between them.`,
+• **Smooth (x²)** — continuous everywhere: the checklist passes at every $c$.
+• **Hole at x = 1** — $\\dfrac{x^2 - 1}{x - 1}$: removable, because $f(1)$ is not defined.
+• **Jump at x = 0** — $x$ for $x < 0$, $x + 1$ for $x \\geq 0$: a jump.
+• **Wrong value at x = 1** — the line $x + 1$ with $f(1)$ set to $0$: removable, the value is defined but wrong.
+• **Asymptote at x = 0** — $\\dfrac{1}{x^2}$: infinite.
+• **Staircase** — $\\lfloor x \\rfloor + 0.5$: a jump at every whole number, continuous in between.`,
       before: ``,
       after: ``,
       link: '',
@@ -582,33 +573,19 @@ To explore quickly:
 
     obj3: {
       title: `Probing With the c Slider`,
-      content: `The **point c** slider sweeps the probing position from $-3$ to $+3$ in steps of $0.05$. As you drag:
+      content: `The slider **the point c** sweeps the probe from $-4$ to $4$ in steps of $0.05$, so it lands exactly on the special points. As you drag it, the dashed line and the dots follow, and the checklist is worked out again at every position.
 
-• The dashed vertical line on the graph moves to the current $c$.
-
-• The horizontal dashed lines for $L^{-}$ and $L^{+}$ relocate to the current one-sided limit values.
-
-• Dots appear on the graph at $(c, L^{-})$, $(c, L^{+})$, and $(c, f(c))$ — so you can see when the three quantities coincide and when they don&apos;t.
-
-• Each of the three checklist rows updates with the current numerical value and a pass or fail mark.
-
-For most values of $c$ the checklist passes — every function in the tool is continuous **almost everywhere**. The interesting points are the isolated values where something fails. The slider is for sweeping past them and watching the checklist flip; the jump-to buttons are for landing on them exactly.`,
+Most positions are continuous for every function here — discontinuities sit at single points. Sweep slowly across $x = 1$ for the hole, or across a whole number for the staircase, and watch the verdict flip and flip back. Press ▶ to let $c$ run by itself.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj4: {
-      title: `Jump-to Buttons`,
-      content: `Each family ships with its known points of interest as **Jump to** buttons beneath the $c$ slider. Clicking one snaps $c$ to that exact value, so you don&apos;t have to fight the slider to land precisely on a discontinuity.
+      title: `Points to Try`,
+      content: `Under **For this function**, the explanation lists the **points to try** for the chosen function — the places where something breaks: $c = 1$ for the hole and the wrong value, $c = 0$ for the jump and the asymptote, $c = -2, -1, 0, 1, 2$ for the staircase.
 
-• Most families have one or two points of interest — the spot where the limit fails, the spot where $f(c)$ is mis-set, or the asymptote.
-
-• The Staircase family has five — one at each integer in the visible window — so you can walk through a regular sequence of jump discontinuities.
-
-• When $c$ is currently on a point of interest, that button is highlighted; click any other to move.
-
-The **Reset** button next to the **Parameters** label returns $c$ to the family&apos;s first point of interest (or to zero if the family has none).`,
+Drag $c$ onto one of them; because the slider moves in steps of $0.05$ it stops exactly there. **Reset** puts $c$ back to $0.5$.`,
       before: ``,
       after: ``,
       link: '',
@@ -616,31 +593,23 @@ The **Reset** button next to the **Parameters** label returns $c$ to the family&
 
     obj5: {
       title: `Reading the Three-Condition Checklist`,
-      content: `The boxed panel below the graph lists the three conditions for continuity at $c$, each with a green check or a red cross:
+      content: `The explanation checks the three conditions for continuity at $c$, one line each:
 
-• **Condition 1: f(c) is defined.** Shown with the numerical value when it passes; with the phrase **undefined** when it fails. Polynomials always pass; rational functions fail wherever the denominator is zero.
+1. **$f(c)$ is defined** — passes with its value, or fails when $f$ has no value at $c$.
+2. **The limit exists** — passes when both sides approach the same finite value, fails with the two one-sided values or "grows without bound".
+3. **Value equals limit** — passes, fails with both numbers, or cannot pass because 1 or 2 already failed.
 
-• **Condition 2: the limit exists.** Passes when $L^{-} = L^{+}$ and both are finite. Fails for jumps (finite but unequal) and infinite discontinuities (at least one limit is not finite).
-
-• **Condition 3: f(c) equals the limit.** Can only be checked when conditions 1 and 2 both pass. When 1 or 2 has already failed, this row defers to the prior failure.
-
-The final verdict line summarizes the result: **continuous** when all three pass, otherwise **removable**, **jump**, or **infinite** depending on which condition failed and how.`,
+Then the **verdict**: continuous, removable (with the value that would fix it), jump, or infinite. The limit is worked out from the function just left and right of $c$, and $f(c)$ from the function at $c$ itself, so a hole stays a hole.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj6: {
-      title: `Display Toggles`,
-      content: `The **Display** section in the left panel controls which visual elements show on the graph:
+      title: `The Switch and Zoom`,
+      content: `The switch **Point c and its values** under the slider hides or shows the dashed line and the dots, leaving the curve alone.
 
-• **f(x)** — toggles the function curves themselves. Off by mistake on first try, but useful when you want to focus on just the limit lines.
-
-• **L⁻, L⁺** — toggles the dashed horizontal limit lines and their markers at the point $(c, L^{\\pm})$. Turn off when probing a continuous region where everything coincides.
-
-• **x = c** — toggles the dashed vertical line that follows the slider. Off, the visible state is cleaner but you lose the visual anchor for $c$.
-
-The **Accent color** picker at the bottom recolors the live highlight throughout — slider track, point marker, callout label, and the verdict border — useful for distinguishing screenshots or for personal preference.`,
+The buttons at the top right zoom in and out, return to the starting view, save the graph as a picture and open the tool full screen. Zooming in around a special point makes the hollow and filled dots easy to tell apart.`,
       before: ``,
       after: ``,
       link: '',
@@ -732,7 +701,7 @@ For a tool focused on the limit step alone — including an $\\varepsilon$ slide
 
     obj11: {
       title: `Smooth: All Three Conditions Pass`,
-      content: `The Smooth family is $f(x) = x^2$, a polynomial, and polynomials are continuous on the whole real line. There is no point of interest to jump to because there is nothing to find — the checklist passes at every $c$ you can slide to.
+      content: `The Smooth family is $f(x) = x^2$, a polynomial, and polynomials are continuous on the whole real line. There is no point worth trying because there is nothing to find — the checklist passes at every $c$ you can slide to.
 
 At $c = 0$ the readings are $f(c) = 0$, $L^- = 0$, $L^+ = 0$. All three rows turn green: the value exists, the two one-sided limits agree, and their common value matches $f(c)$.`,
       before: ``,
@@ -789,7 +758,7 @@ Worth noticing: "$L^- = L^+ = +\\infty$" is a statement about how the function b
       title: `Staircase: Discontinuous at Every Integer`,
       content: `The Staircase family is $f(x) = \\lfloor x \\rfloor + 0.5$, the floor function lifted by a half. It is flat on each interval between consecutive integers and steps up by exactly $1$ at each integer.
 
-The point of interest the tool jumps to first is $c = -2$, where $L^- = -2.5$, $L^+ = -1.5$, and $f(c) = -1.5$. That is a **jump** discontinuity, structurally identical to the jump family — except that here it repeats at every integer, and the jump-to buttons walk through five of them.`,
+The point of interest the tool jumps to first is $c = -2$, where $L^- = -2.5$, $L^+ = -1.5$, and $f(c) = -1.5$. That is a **jump** discontinuity, structurally identical to the jump family — except that here it repeats at every integer, and the points to try walk through five of them.`,
       before: ``,
       after: `This family is the useful counterweight to the tidy examples. The others each have one broken point and are continuous everywhere else; this one has infinitely many, one per integer, and is still continuous on every interval strictly between them.
 
@@ -797,12 +766,14 @@ That combination is entirely ordinary. "Continuous" is a statement about a singl
       link: '',
     },
     obj17: {
-      title: `Plot Size, Applied Strip and Info Panel`,
-      content: `The **S**, **M**, **L** and **XL** buttons above the plot set its size, and the readout next to **Maximize** prints it: **S** is $500 \\times 400$, **M** $700 \\times 550$, **L** $900 \\times 850$ and **XL** $1100 \\times 850$. The page opens at $880 \\times 460$, which is none of the four. The plot never grows wider than its column, so on most screens the buttons mainly change its height. The curve, the limit lines and the markers are redrawn at the new size; the checklist does not change.
+      title: `The Concepts Tab`,
+      content: `Above the explanation, the **Concepts** tab holds a page that does not change with the controls:
 
-The **Applied** strip at the bottom of the middle column repeats the current value of $c$. Its last tag, **All 3 pass ⇒ continuous**, is the rule itself and reads the same at every point; the verdict for the current $c$ is the last line of [the three-condition checklist](!#the-three-condition-checklist) above it.
+• the three conditions for continuity at a point;
+• how the way a condition fails names the discontinuity — removable, jump or infinite;
+• continuity on an interval, and where discontinuities usually sit.
 
-The info panel on the right has two tabs. **Explanation** is the live one: the family and the current $c$, a short description, the equation, the current $f(c)$, $L^-$ and $L^+$, which conditions fail, what the slider does, and a closing note that links to the section on that family. **Concepts** is fixed text on the three-part definition and on continuity over an interval. For the definition itself, see [what is continuity](!#what-is-continuity).`,
+Switch back to **Explanation** for the checklist at the current $c$.`,
       before: ``,
       after: ``,
       link: '',
@@ -876,7 +847,7 @@ The info panel on the right has two tabs. **Explanation** is the live one: the f
     },
     obj4: {
       question: "How do you check continuity using this tool?",
-      answer: "Pick a function family from the left panel, then slide the c slider or click a Jump-to button to set the probing point. The checklist below the graph evaluates each of the three conditions live and displays a green check or red cross. The final verdict line names the result as continuous, removable, jump, or infinite."
+      answer: "Pick a function and drag the point c along the graph. At every position the tool checks the three conditions — f(c) is defined, the limit exists, and they are equal — and gives the verdict: continuous, removable (with the value that would fix it), jump, or infinite. The explanation lists the points worth trying for each function."
     },
     obj5: {
       question: "Which common functions are continuous everywhere?",
@@ -900,13 +871,12 @@ The info panel on the right has two tabs. **Explanation** is the live one: the f
         "priceCurrency": "USD"
       },
       "featureList": [
-        "Slide the probing point c across the graph and watch the three-condition checklist update live",
-        "Pick from six function families covering smooth, hole, jump, wrong-value, asymptote, and staircase cases",
-        "Jump-to buttons that snap c directly to known points of discontinuity",
+        "Slide the point c across the graph and watch the three-condition checklist update at every position",
+        "Six functions covering smooth, hole, jump, wrong-value, asymptote, and staircase cases",
+        "A list of points to try for each function, which the slider lands on exactly",
         "Automatic classification of the result as continuous, removable, jump, or infinite",
-        "Visual markers for the left limit, right limit, and f(c) value at the current point",
-        "Toggle the function curve, one-sided limit lines, and probing line independently",
-        "Accent color picker for the live highlight"
+        "Markers for the one-sided values and for f(c) at the current point",
+        "A Concepts tab on the three conditions and the kinds of discontinuity"
       ],
       "author": {
         "@type": "Organization",
@@ -962,140 +932,82 @@ The info panel on the right has two tabs. **Explanation** is the live one: the f
 
 
   const instructions = [
-    'The **Function** picker on the left lists six families, from **Smooth (x²)** to **Staircase**; tapping one loads it and parks $c$ on its first point of interest, or at $0$ for **Smooth (x²)**. [Learn more about the function families](!#the-function-families)',
-    'The **Display** checkboxes **f(x)**, **L⁻, L⁺** and **x = c** each hide or show one layer, and the legend under the plot lists only the layers that are on; **Accent color** under **Appearance** recolours the highlights. [Learn more about the display toggles](!#display-toggles)',
-    'The **point c** slider under **Parameters** moves the probe from $-3$ to $3$ in steps of $0.05$, and the checklist is re-run at every position. [Learn more about the c slider](!#the-c-slider)',
-    'The **Jump to** buttons under the slider put $c$ exactly on the family\'s points of interest, one for most families and five for **Staircase**; **Reset** returns $c$ to the first of them. [Learn more about the jump-to buttons](!#jump-to-buttons)',
-    'The plot draws $f$ as a solid curve, the one-sided limits as dashed horizontal lines with markers at $(c, L^-)$ and $(c, L^+)$, and $x = c$ as a dashed vertical line that follows the slider. [Learn more about probing with the c slider](!#the-c-slider)',
-    'The **Three-condition checklist** marks each condition ✓ or ✕, $f(c)$ is defined, the limit exists, $f(c)$ equals the limit, and its last row tags the point **continuous**, **removable**, **jump** or **infinite**. [Learn more about the three-condition checklist](!#the-three-condition-checklist)',
-    'The **S**, **M**, **L** and **XL** buttons set the plot size, the **Applied** strip repeats $c$, and the info panel tabs **Explanation** and **Concepts** give the live reading and the theory. [Learn more about the plot size, applied strip and info panel](!#plot-size-applied-strip-and-info-panel)',
+    'Pick a function in the **Function** menu at the top: smooth, a hole, a jump, a wrong value, an asymptote, or a staircase. [Learn more about the six functions](!#the-function-families)',
+    'Drag **the point c** along the graph; the dashed line and the dots follow. [Learn more about the c slider](!#probing-with-the-c-slider)',
+    'The explanation lists the points to try for the chosen function. [Learn more about the points to try](!#points-to-try)',
+    'The checklist tests the three conditions at $c$ and gives the verdict: continuous, removable, jump or infinite. [Learn more about the checklist](!#reading-the-three-condition-checklist)',
+    'The switch hides the point and its values; the **Concepts** tab explains continuity in general. [Learn more about the Concepts tab](!#the-concepts-tab)',
   ]
 
-  /* Animated demos (ToolDemoPlayer v3) against the real FunctionContinuity tool
-     (opens on Hole at x=1, c = 1). One range input: 0 = point c (-3..3, step 0.05).
-     Picking a family moves c to its first point of interest (Smooth: 0).
-     Jump to buttons are labelled with their c value. Checkboxes: 0 f(x),
-     1 L lines, 2 x = c. Reset buttons: nth 0 = Parameters, nth 1 = Appearance. */
+  /* Animated demos (ToolDemoPlayer v3) against the Concept tool (ConceptShell with
+     the continuity data). It opens on Smooth (x²), c = 0.5. One slider, c (range 0).
+     The Function menu is a <select>, set by option value. */
   const demos = {
     'the-function-families': {
       title: 'Picking a family',
       script: [
-        { say: `TAP Smooth (x²)
-c = 0. Three ✓. CONTINUOUS.
-No Jump to buttons: nothing to find.` },
-        { click: { button: 'Smooth' } },
-        { wait: 2600 },
-        { say: `TAP Jump at x=0
-L⁻ = 0 ≠ L⁺ = 1.
-Condition 2 ✕. JUMP.` },
-        { click: { button: 'Jump at' } },
-        { wait: 2600 },
-        { say: `TAP Wrong value at x=1
-f(1) = 0 ≠ lim = 2.
-Condition 3 ✕. REMOVABLE.` },
-        { click: { button: 'Wrong value' } },
-        { wait: 2600 },
-        { say: `TAP Asymptote at x=0
-L⁻ = L⁺ = +∞. f(0) undefined.
-Three ✕. INFINITE.` },
-        { click: { button: 'Asymptote' } },
-        { wait: 2600 },
-        { say: `TAP Staircase
-c = −2. L⁻ = −2.5 ≠ L⁺ = −1.5. JUMP.
-Five Jump to buttons: −2 to 2.` },
-        { click: { button: 'Staircase' } },
-        { wait: 2800 },
+        { say: `x² at c = 0.5
+All three conditions pass: continuous.` },
+        { wait: 2400 },
+        { say: `PICK Wrong value at x = 1, DRAG c → 1
+The limit is 2, but f(1) = 0.
+Removable: the value is wrong.` },
+        { set: 'select', value: 'wrong' },
+        { slide: { range: 0 }, to: 1, ms: 1500 },
+        { wait: 3200 },
+        { say: `PICK Asymptote at x = 0, DRAG c → 0
+f is not defined and grows without bound.
+Infinite.` },
+        { set: 'select', value: 'asymptote' },
+        { slide: { range: 0 }, to: 0, ms: 1500 },
+        { wait: 3000 },
       ],
     },
-    'the-c-slider': {
+    'probing-with-the-c-slider': {
       title: 'Probing with the c slider',
       script: [
-        { say: `DRAG c → 1.5
-Off the hole: f(1.5) = 2.5 = lim.
-Three ✓. CONTINUOUS.` },
-        { slide: { range: 0 }, to: 1.5, ms: 1400 },
-        { wait: 2600 },
+        { say: `PICK Hole at x = 1
+At c = 0.5 everything passes.` },
+        { set: 'select', value: 'hole' },
+        { wait: 2400 },
         { say: `DRAG c → 1
-On the hole: f(1) undefined.
-Limit still 2. REMOVABLE.` },
-        { slide: { range: 0 }, to: 1, ms: 1400 },
+f(1) is not defined, but both sides head for 2:
+removable. Defining f(1) = 2 would fix it.` },
+        { slide: { range: 0 }, to: 1, ms: 1500 },
+        { wait: 3200 },
+        { say: `DRAG c → 1.5
+Continuous again: the break is at one point only.` },
+        { slide: { range: 0 }, to: 1.5, ms: 1200 },
         { wait: 2600 },
-        { say: `TAP Jump at x=0, DRAG c → 0.5
-Inside one piece: f(0.5) = 1.5.
-Three ✓. CONTINUOUS.` },
-        { click: { button: 'Jump at' } },
-        { slide: { range: 0 }, to: 0.5, ms: 1200 },
-        { wait: 2800 },
-        { say: `DRAG c → 0
-On the seam: L⁻ = 0 ≠ L⁺ = 1.
-Condition 2 ✕. JUMP.` },
-        { slide: { range: 0 }, to: 0, ms: 1400 },
-        { wait: 2600 },
-        { say: `TAP Asymptote at x=0, DRAG c → 1
-Away from 0: f(1) = 1 = lim.
-Three ✓. CONTINUOUS.` },
-        { click: { button: 'Asymptote' } },
-        { slide: { range: 0 }, to: 1, ms: 1200 },
-        { wait: 2800 },
       ],
     },
-    'jump-to-buttons': {
-      title: 'Jump to and Reset',
+    'points-to-try': {
+      title: 'The staircase',
       script: [
-        { say: `TAP Staircase
-c lands on −2, the first button.
-L⁻ = −2.5 ≠ L⁺ = −1.5. JUMP.` },
-        { click: { button: 'Staircase' } },
-        { wait: 2600 },
-        { say: `TAP 0
-c = 0 exactly. Button 0 lit.
-L⁻ = −0.5 ≠ L⁺ = 0.5. JUMP.` },
-        { click: { button: '0', exact: true } },
-        { wait: 2600 },
-        { say: `DRAG c → 0.5
-Between steps: f(0.5) = 0.5 = lim.
-Three ✓. No button lit.` },
-        { slide: { range: 0 }, to: 0.5, ms: 1400 },
-        { wait: 2600 },
-        { say: `TAP 2
-c = 2. L⁻ = 1.5 ≠ L⁺ = 2.5.
-Same jump, one step higher.` },
-        { click: { button: '2', exact: true } },
-        { wait: 2600 },
-        { say: `TAP Reset
-c back to −2, the first point of interest.` },
-        { click: { button: 'Reset', exact: true, nth: 0 } },
+        { say: `PICK Staircase, DRAG c → 2
+From the left 1.5, from the right 2.5:
+a jump.` },
+        { set: 'select', value: 'staircase' },
+        { slide: { range: 0 }, to: 2, ms: 1500 },
+        { wait: 3000 },
+        { say: `DRAG c → 2.5
+On a step: continuous.` },
+        { slide: { range: 0 }, to: 2.5, ms: 1000 },
         { wait: 2400 },
       ],
     },
-    'display-toggles': {
-      title: 'Display, plot size and tabs',
+    'the-switch-and-zoom': {
+      title: 'The switch and the Concepts tab',
       script: [
-        { say: `UNCHECK L⁻, L⁺
-Dashed L line at 2 and its marker gone.
-Legend drops the L entry.` },
-        { click: { css: 'input[type="checkbox"]', nth: 1 } },
-        { wait: 2600 },
-        { say: `UNCHECK x = c
-Dashed vertical at c = 1 gone.
-Checklist unchanged.` },
-        { click: { css: 'input[type="checkbox"]', nth: 2 } },
-        { wait: 2600 },
-        { say: `TAP S
-Plot 500 × 400.
-Same curve, shorter.` },
-        { click: { button: 'S', exact: true } },
-        { wait: 2400 },
+        { say: `UNTICK Point c and its values
+Only the curve is left.` },
+        { set: 'input[type="checkbox"]', value: false },
+        { wait: 2200 },
         { say: `TAP Concepts
-Fixed text: the three-part definition,
-continuity on an interval.` },
-        { click: { button: 'Concepts', exact: true } },
-        { wait: 2600 },
-        { say: `TAP Explanation
-Live reading: Hole at x=1, c = 1.
-f(c) undefined, L⁻ = L⁺ = 2.` },
-        { click: { button: 'Explanation', exact: true } },
-        { wait: 2600 },
+The three conditions, the kinds of
+discontinuity, continuity on an interval.` },
+        { click: { button: 'Concepts' } },
+        { wait: 3000 },
       ],
     },
   }
@@ -1135,10 +1047,9 @@ export default function ContinuityChecker({ instructions, demos,relatedTools, se
       script={demos[id].script}
       title={demos[id].title}
       label={`Demo: ${demos[id].title}`}
-      scale={0.6}
       renderText={processContent}
     >
-      <FunctionContinuity explanations={explanations}/>
+      <ConceptShell concept={continuityConcept} height={560} />
     </ToolDemoPlayer>
   )
   const withDemo = (row) => ({ ...row, content: [demo(row.id), ...row.content] })
@@ -1172,11 +1083,11 @@ export default function ContinuityChecker({ instructions, demos,relatedTools, se
     stateRow('obj14', 'wrong-value-at-a-point', 'wrongvalue'),
     stateRow('obj15', 'infinite-discontinuity', 'asymptote'),
     stateRow('obj16', 'the-staircase', 'staircase'),
-    withDemo(plain('obj3', 'the-c-slider')),
-    withDemo(plain('obj4', 'jump-to-buttons')),
-    plain('obj5', 'the-three-condition-checklist'),
-    withDemo(plain('obj6', 'display-toggles')),
-    plain('obj17', 'plot-size-applied-strip-and-info-panel'),
+    withDemo(plain('obj3', 'probing-with-the-c-slider')),
+    withDemo(plain('obj4', 'points-to-try')),
+    plain('obj5', 'reading-the-three-condition-checklist'),
+    withDemo(plain('obj6', 'the-switch-and-zoom')),
+    plain('obj17', 'the-concepts-tab'),
     plain('obj7', 'what-is-continuity'),
     plain('obj8', 'types-of-discontinuities'),
     plain('obj9', 'continuity-and-limits'),
@@ -1239,12 +1150,13 @@ export default function ContinuityChecker({ instructions, demos,relatedTools, se
       <br/>
       <h1 className='title' style={{marginTop:'0px',marginBottom:'0px'}}>Continuity Checker - Interactive Visualizer</h1>
    <div style={{width:'80%', margin:'auto'}}>
-     <ExplanationDetails title='How to use' instructions={instructions} accent='#4F46E5' />
+     <ExplanationDetails title='How to use' instructions={instructions} accent='#2563EB' />
    </div>
    <br/>
       <br/>
-      <FunctionContinuity explanations={explanations}/>
-      <br/>
+      <div style={{ width: '94%', maxWidth: 1280, margin: '0 auto 300px' }}>
+        <ConceptShell concept={continuityConcept} height={660} />
+      </div>
       <SectionTableOfContents sections={genericSections}
         showSecondaryNav={true}
         secondaryNavMode="siblings"

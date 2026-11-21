@@ -17,7 +17,8 @@
 //                general: [lines], notes: [{ when, text }] }]
 //   choices      things to choose between (parent functions, say):
 //                [{ id, label, group, rows: { f: 'f(x) = x^2' },
-//                   notes: { a: [{ when, text }, …] }, marks: […] }]
+//                   notes: { a: [{ when, text }, …] }, marks: […],
+//                   says: [{ when, text }] }]   (says: lines for the state shown)
 //   toggles      [{ id, label, rows: [ids], marks: true, on }] switches
 //                that show and hide rows or marks
 //   marks        teaching marks on the graph, placed by the sliders:
@@ -28,8 +29,12 @@
 //                count }, { name, integral: 'f', from, to }]
 //   readouts     [{ tex, value, decimals }] numbers shown on the graph
 //   about        { label, lines } a second page of text beside the explanation
-// A section may carry `constants` ({ p: 0 }) for the rules to use; a
+// A section may carry `constants` ({ p: 0 }) for the rules to use, and
+// `rows` ({ g: 'g(x) = -f(x)' }) that replace rows while it is open; a
 // choice may carry its own `view`.
+// A second menu (composition: outer f and inner g) is `choices2`, with
+// `choice2Label` and `startChoice2`; its choices bring rows, says and marks
+// the same way, and the two names are joined by `choiceJoin` (' · ').
 //
 // Texts: $…$ is math, **…** is bold, a line starting with "- " is a list
 // item, {{…}} is a value worked out from the sliders. A rule (`when`) is
@@ -42,7 +47,8 @@ import Graph from '../graph/Graph.jsx';
 import GraphToolbar, { toolbarButtonStyle } from './parts/GraphToolbar.jsx';
 import FullscreenFrame, { useFullscreen } from './parts/FullscreenFrame.jsx';
 import ExportModal from './parts/ExportModal.jsx';
-import MathText, { Tex } from './parts/MathText.jsx';
+import { Tex } from './parts/MathText.jsx';
+import RichText, { Heading } from './parts/RichText.jsx';
 import { createScene, compileScene, sliderRange, rowToTex, scanDefinitions, conceptText, conceptCase, conceptMarks, conceptNumber, conceptScope } from '../engine/index.js';
 import { getTheme } from '../themes/themes.js';
 
@@ -55,34 +61,6 @@ const SPEEDS = [0.5, 1, 2, 4];
 const STILL = { dragPoints: false, select: false };
 const NO_SPECIALS = { specialPoints: 'none' };
 const TOOLBAR = { zoom: true, home: true, equalScale: false, grid: false, axes: false, theme: false, fullscreen: true, export: true };
-
-// ---------- text with math, bold and lists ----------
-function Inline({ text }) {
-  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) => (
-    part.startsWith('**') && part.endsWith('**') && part.length > 4
-      ? <strong key={i} style={{ color: LOOK.navy }}><MathText text={part.slice(2, -2)} /></strong>
-      : <MathText key={i} text={part} />
-  ));
-}
-function RichText({ lines }) {
-  const blocks = [];
-  for (const line of lines) {
-    if (!line) continue;
-    if (line.startsWith('### ')) blocks.push({ h: line.slice(4) });
-    else if (line.startsWith('- ')) {
-      const last = blocks[blocks.length - 1];
-      if (last && last.list) last.list.push(line.slice(2)); else blocks.push({ list: [line.slice(2)] });
-    } else blocks.push({ p: line });
-  }
-  return blocks.map((b, i) => (b.h
-    ? <Heading key={i}>{b.h}</Heading>
-    : b.list
-    ? <ul key={i} style={{ margin: '4px 0 8px', paddingLeft: 20 }}>{b.list.map((t, j) => <li key={j} style={{ margin: '3px 0' }}><Inline text={t} /></li>)}</ul>
-    : <p key={i} style={{ margin: '0 0 8px' }}><Inline text={b.p} /></p>));
-}
-const Heading = ({ children }) => (
-  <div style={{ margin: '14px 0 6px', fontSize: 11, fontWeight: 700, letterSpacing: '0.07em', textTransform: 'uppercase', color: LOOK.muted }}>{children}</div>
-);
 
 function roundTo(v, step) {
   if (!(step > 0)) return Number(v.toFixed(4));
@@ -116,6 +94,8 @@ export default function ConceptShell(props) {
   const choices = concept.choices || [];
   const sections = concept.sections || [];
   const [choiceId, setChoiceId] = useState(concept.startChoice || (choices[0] && choices[0].id) || null);
+  const choices2 = concept.choices2 || [];
+  const [choice2Id, setChoice2Id] = useState(concept.startChoice2 || (choices2[0] && choices2[0].id) || null);
   const [sectionId, setSectionId] = useState(sections[0] ? sections[0].id : null);
   const [values, setValues] = useState(() => Object.fromEntries(sliderNames.map(n => [n, startOf(n)])));
   const [toggles, setToggles] = useState(() => Object.fromEntries((concept.toggles || []).map(t => [t.id, t.on !== false])));
@@ -126,6 +106,7 @@ export default function ConceptShell(props) {
   const [page, setPage] = useState('explanation');     // or 'about'
 
   const choice = choices.find(c => c.id === choiceId) || null;
+  const choice2 = choices2.find(c => c.id === choice2Id) || null;
   const section = sections.find(s => s.id === sectionId) || sections[0] || null;
   const shownSliders = section ? section.sliders || [] : sliderNames;
 
@@ -139,10 +120,12 @@ export default function ConceptShell(props) {
       let row = e;
       if (rowOf[e.id]) row = { ...row, text: `${rowOf[e.id]} = ${conceptNumber(values[rowOf[e.id]], 6)}` };
       if (choice && choice.rows && choice.rows[e.id] !== undefined) row = { ...row, text: choice.rows[e.id] };
+      if (choice2 && choice2.rows && choice2.rows[e.id] !== undefined) row = { ...row, text: choice2.rows[e.id] };
+      if (section && section.rows && section.rows[e.id] !== undefined) row = { ...row, text: section.rows[e.id] };
       if (hiddenRows.has(e.id)) row = { ...row, hidden: true };
       return row;
     });
-  }, [base, concept, toggles, sliderNames, ranges, values, choice]);
+  }, [base, concept, toggles, sliderNames, ranges, values, choice, choice2, section]);
   const doc = useMemo(() => ({ ...base, expressions, view }), [base, expressions, view]);
   const onSceneChange = useCallback(next => setView(next.view), []);
 
@@ -165,9 +148,9 @@ export default function ConceptShell(props) {
   const marksOn = (concept.toggles || []).every(t => !t.marks || toggles[t.id]);
   const marks = useMemo(() => {
     if (!marksOn) return [];
-    return conceptMarks([...(concept.marks || []), ...((choice && choice.marks) || [])], scope)
-      .map(m => ({ color: LOOK.amber, width: m.type === 'point' ? 2 : 1.25, ...m }));
-  }, [marksOn, concept, choice, scope]);
+    return conceptMarks([...(concept.marks || []), ...((choice && choice.marks) || []), ...((choice2 && choice2.marks) || [])], scope)
+      .map(m => (m.type === 'axisX' || m.type === 'axisY' ? { color: LOOK.blue, ...m } : { color: LOOK.amber, width: m.type === 'point' ? 2 : 1.25, ...m }));
+  }, [marksOn, concept, choice, choice2, scope]);
 
   // ---------- legend ----------
   const legend = useMemo(() => {
@@ -225,7 +208,7 @@ export default function ConceptShell(props) {
   }, [sectionId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ---------- the explanation for the state shown ----------
-  const choiceName = choice ? choice.label : '';
+  const choiceName = [choice, choice2].filter(Boolean).map(c => c.label).join(concept.choiceJoin || ' · ');
   const idle = text => (text || '').replace('{choice}', choiceName);
   const ownSection = n => sections.find(s => (s.sliders || []).length === 1 && s.sliders[0] === n);
   const applied = useMemo(() => {
@@ -245,19 +228,18 @@ export default function ConceptShell(props) {
         out.push({ title: own ? own.title : (concept.sliders[n] && concept.sliders[n].label) || n, value: `${n} = ${conceptNumber(values[n])}`, text: noteFor(n) || '' });
       }
     }
-    for (const rule of section.notes || []) {
+    for (const rule of [...((choice && choice.says) || []), ...((choice2 && choice2.says) || []), ...(section.notes || [])]) {
       const t = conceptCase([rule], scope);
       if (t) out.push({ text: t });
     }
     return out.filter(o => o.text || o.title);
-  }, [section, shownSliders, choice, values, scope, concept, startOf]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [section, shownSliders, choice, choice2, values, scope, concept, startOf]); // eslint-disable-line react-hooks/exhaustive-deps
   const appliedHeading = concept.appliedHeading
     ? concept.appliedHeading.replace('{choice}', choiceName)
     : choiceName ? `Applied to ${choiceName.toLowerCase()}` : 'Now';
 
   const full = fs.isFull;
   const btn = on => toolbarButtonStyle(ui, on);
-  const groups = [...new Set(choices.map(c => c.group || ''))];
 
   return (
     <FullscreenFrame fs={fs} theme="lesson">
@@ -267,17 +249,17 @@ export default function ConceptShell(props) {
         {/* ---------- top: name, the choice, graph controls ---------- */}
         <div className="gs-concept-top" style={{ borderBottom: `1px solid ${LOOK.border}`, background: LOOK.soft }}>
           <div style={{ fontSize: 15, fontWeight: 700, color: LOOK.navy, whiteSpace: 'nowrap' }}>{concept.title}</div>
-          {choices.length > 0 && (
-            <label style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 12.5, color: LOOK.muted, margin: 0 }}>
-              {concept.choiceLabel || 'Example'}
-              <select value={choiceId || ''} onChange={ev => pickChoice(ev.target.value)}
+          {[[choices, choiceId, pickChoice, concept.choiceLabel || 'Example'], [choices2, choice2Id, setChoice2Id, concept.choice2Label || 'Second']].map(([list, value, pick, label], i) => list.length > 0 && (
+            <label key={i} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 12.5, color: LOOK.muted, margin: 0 }}>
+              {label}
+              <select value={value || ''} onChange={ev => pick(ev.target.value)} aria-label={label}
                 style={{ padding: '5px 8px', fontSize: 13, fontFamily: LOOK.font, color: LOOK.text, background: LOOK.white, border: `1px solid ${LOOK.border}`, borderRadius: 6 }}>
-                {groups.map(g => (g
-                  ? <optgroup key={g} label={g}>{choices.filter(c => c.group === g).map(c => <option key={c.id} value={c.id}>{c.label}</option>)}</optgroup>
-                  : choices.filter(c => !c.group).map(c => <option key={c.id} value={c.id}>{c.label}</option>)))}
+                {[...new Set(list.map(c => c.group || ''))].map(g => (g
+                  ? <optgroup key={g} label={g}>{list.filter(c => c.group === g).map(c => <option key={c.id} value={c.id}>{c.label}</option>)}</optgroup>
+                  : list.filter(c => !c.group).map(c => <option key={c.id} value={c.id}>{c.label}</option>)))}
               </select>
             </label>
-          )}
+          ))}
           <GraphToolbar graphRef={graphRef} scene={doc} onSceneChange={onSceneChange} homeView={base.view} theme="lesson"
             controls={TOOLBAR} fullscreen={fs} onExport={() => setExportOpen(true)}
             style={{ marginLeft: 'auto', padding: 0, border: 'none', background: 'none', flexWrap: 'nowrap' }} />

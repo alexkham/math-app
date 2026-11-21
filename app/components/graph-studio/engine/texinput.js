@@ -22,7 +22,8 @@ const FUNCTIONS = new Set([
 const NAMES = { theta: 'theta', pi: 'pi', tau: 'tau', exponentialE: 'e', imaginaryI: 'i', differentialD: 'd' };
 const SIGNS = {
   cdot: '*', times: '*', ast: '*', div: '/',
-  le: '<=', leq: '<=', leqslant: '<=', ge: '>=', geq: '>=', geqslant: '>=', lt: '<', gt: '>'
+  le: '<=', leq: '<=', leqslant: '<=', ge: '>=', geq: '>=', geqslant: '>=', lt: '<', gt: '>',
+  ne: '!=', neq: '!=', infty: 'Infinity', prime: "'", doubleprime: "''"
 };
 const SPACES = new Set([',', ';', ':', '!', ' ', 'quad', 'qquad', 'enspace', 'thinspace']);
 const WRAPPERS = new Set(['operatorname', 'mathrm', 'mathit', 'text', 'mathbf', 'mathord', 'mathop']);
@@ -129,7 +130,8 @@ function convert(s) {
     if (c === '^' || c === '_') {
       const [arg, j] = readArgument(s, i + 1);
       const t = convert(arg);
-      if (c === '^') out += t ? `^${wrap(t)}` : '^';
+      if (c === '^' && /^'+$/.test(t.trim())) out += t.trim();      // f^{\prime} is f'
+      else if (c === '^') out += t ? `^${wrap(t)}` : '^';
       else out += `_${t.replace(/\s+/g, '')}`;
       i = j; continue;
     }

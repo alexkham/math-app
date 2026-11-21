@@ -126,3 +126,33 @@ export function readSceneHash(hash, param = 'scene') {
   }
   return null;
 }
+
+// ---------- a saved scene by its id: ?scene=parabola-vertex ----------
+// savedScenes: the records of app/api/db/repositories/saved-scenes (a list).
+export function readSavedScene(search, savedScenes, param = 'scene') {
+  if (typeof search !== 'string' || !search || !Array.isArray(savedScenes)) return null;
+  let id = null;
+  try { id = new URLSearchParams(search.startsWith('?') ? search.slice(1) : search).get(param); } catch { id = null; }
+  if (!id) return null;
+  const record = savedScenes.find(r => r && r.id === id);
+  if (!record || !record.scene) return null;
+  try { return createScene({ ...record.scene, authoring: { title: record.title || '' } }); } catch { return null; }
+}
+
+// The scene a tool was opened with: a scene packed after the #, or a
+// saved scene named in ?scene=<id>. Also says which address to show
+// once the link has been used, so that a reload does not bring it back.
+export function readSceneLink(loc, savedScenes, param = 'scene') {
+  if (!loc) return null;
+  const packed = readSceneHash(loc.hash, param);
+  const saved = packed ? null : readSavedScene(loc.search, savedScenes, param);
+  const scene = packed || saved;
+  if (!scene) return null;
+  let search = loc.search || '';
+  if (saved) {
+    const q = new URLSearchParams(search.slice(1));
+    q.delete(param);
+    search = q.toString() ? '?' + q.toString() : '';
+  }
+  return { scene, from: packed ? 'link' : 'saved', address: loc.pathname + search };
+}

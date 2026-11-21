@@ -70,8 +70,15 @@ export const RUNTIME = {
 export const CONSTANTS = {
   pi: Math.PI,
   tau: 2 * Math.PI,
-  e: Math.E
+  e: Math.E,
+  Infinity,                 // typed as ∞, for restrictions such as {x < ∞}
+  infinity: Infinity
 };
+
+// f'(x) and f''(x): the first and second derivative of a function f of
+// the scene. The text f' is read as the name f_prime, f'' as f_dprime;
+// the scene works their values out from f (see compileScene).
+export const PRIME = '_prime', PRIME2 = '_dprime';   // no digit at the end: a name followed by a digit reads as sin2x does
 
 export const FUNCTION_NAMES = Object.keys(RUNTIME);
 
@@ -90,7 +97,7 @@ export function scanDefinitions(texts) {
     // A name is one letter with an optional subscript: a, k, a_1, x_0.
     // So "xy = 1" is x times y, not a variable called xy.
     const fm = s.match(/^\s*([A-Za-z](?:_[A-Za-z0-9]+)?)\s*\(\s*(?:[A-Za-z](?:_[A-Za-z0-9]+)?|theta)\s*\)\s*=/);
-    if (fm) { if (!(fm[1] in CONSTANTS)) funcs.add(fm[1]); continue; }
+    if (fm) { if (!(fm[1] in CONSTANTS)) { funcs.add(fm[1]); funcs.add(fm[1] + PRIME); funcs.add(fm[1] + PRIME2); } continue; }
     const vm = s.match(/^\s*([A-Za-z](?:_[A-Za-z0-9]+)?)\s*=(?!=)/);
     if (vm && !RESERVED_VARS.includes(vm[1]) && !(vm[1] in CONSTANTS)) vars.add(vm[1]);
   }
@@ -109,7 +116,45 @@ export function normalizeChars(s) {
     .replace(/[·×]/g, '*')
     .replace(/[−–]/g, '-')
     .replace(/²/g, '^2')
-    .replace(/³/g, '^3');
+    .replace(/³/g, '^3')
+    .replace(/∞/g, 'Infinity')
+    .replace(/≠/g, '!=')
+    .replace(/′′|″/g, "''")
+    .replace(/′/g, "'")
+    .replace(/([A-Za-z])''(?!')/g, `$1${PRIME2}`)
+    .replace(/([A-Za-z])'/g, `$1${PRIME}`);
+}
+
+// sin^2 x → (sin(x))^2 and sin^2(x) → (sin(x))^2, as written in books;
+// sin^-1 x → arcsin(x) (and the same for cos and tan).
+const INVERSE = { sin: 'arcsin', cos: 'arccos', tan: 'arctan' };
+function functionPowers(s, funcSet) {
+  const names = [...funcSet].filter(n => n.length > 1).sort((a, b) => b.length - a.length);
+  if (!names.length) return s;
+  const head = new RegExp(`(?<![A-Za-z_])(${names.join('|')})\\s*\\^\\s*(\\(\\s*-?\\s*[0-9.]+\\s*\\)|-?[0-9.]+)`, 'g');
+  let out = '', last = 0, m;
+  while ((m = head.exec(s)) !== null) {
+    const fn = m[1];
+    const exp = m[2].replace(/[()\s]/g, '');
+    let i = m.index + m[0].length;
+    while (s[i] === ' ') i++;
+    let arg = null, end = i;
+    if (s[i] === '(') {
+      let depth = 0, k = i;
+      for (; k < s.length; k++) { if (s[k] === '(') depth++; else if (s[k] === ')') { depth--; if (depth === 0) break; } }
+      if (k >= s.length) continue;
+      arg = s.slice(i + 1, k); end = k + 1;
+    } else {
+      const a = /^([0-9.]+\s*)?[A-Za-z]+(?:_[A-Za-z0-9]+)?/.exec(s.slice(i));
+      if (!a) continue;
+      arg = a[0]; end = i + a[0].length;
+    }
+    out += s.slice(last, m.index);
+    out += exp === '-1' && INVERSE[fn] ? `${INVERSE[fn]}(${arg})` : `(${fn}(${arg}))^(${exp})`;
+    last = end;
+    head.lastIndex = end;
+  }
+  return out + s.slice(last);
 }
 
 // |x| → abs(x). Bars are paired left to right, so nested bars are not
@@ -181,7 +226,8 @@ function splitIdentifiers(src, known, funcSet) {
 
   const fnAlt = [...funcSet].filter(n => n.length > 1).sort((a, b) => b.length - a.length).join('|');
   if (fnAlt) {
-    const reFn = new RegExp(`(?<![A-Za-z_])(${fnAlt})(?![A-Za-z_(])\\s*(?!\\()([0-9.]+(?:\\s*[A-Za-z](?:_[A-Za-z0-9]+)?)?|[A-Za-z](?:_[A-Za-z0-9]+)?)`, 'g');
+    // the argument keeps its power: sin x^2 is sin(x^2), as Desmos reads it (owner's choice 2026-11-20)
+    const reFn = new RegExp(`(?<![A-Za-z_])(${fnAlt})(?![A-Za-z_(])\\s*(?!\\()((?:[0-9.]+(?:\\s*[A-Za-z](?:_[A-Za-z0-9]+)?)?|[A-Za-z](?:_[A-Za-z0-9]+)?)(?:\\s*\\^\\s*(?:\\([^()]*\\)|[0-9.]+|[A-Za-z]))?)`, 'g');
     out = out.replace(reFn, '$1($2)');
   }
   return out;
@@ -202,6 +248,8 @@ function scanTop(s) {
       else if (c === '<' || c === '>') {
         if (s[i + 1] === '=') { rels.push({ idx: i, op: c + '=', len: 2 }); i++; }
         else rels.push({ idx: i, op: c, len: 1 });
+      } else if (c === '=' && s[i - 1] === '!') {
+        rels.push({ idx: i - 1, op: '!=', len: 2 });
       } else if (c === '=') {
         rels.push({ idx: i, op: '=', len: 1 });
       }
@@ -374,6 +422,7 @@ export function classify(raw, names) {
   let s = normalizeChars(raw || '').trim();
   if (!s) return { kind: 'empty' };
   s = absBars(s);
+  s = functionPowers(s, funcSet);
 
   const { body: rawBody, conds: rawConds } = extractRestrictions(s);
   const body = splitIdentifiers(rawBody, known, funcSet);
@@ -414,6 +463,7 @@ export function classify(raw, names) {
   if (bad) return { kind: 'error', error: bad.error };
   const nodes = parsed.map(p => p.node);
   const ops = rels.map(r => r.op);
+  if (ops.includes('!=')) return { kind: 'error', error: '≠ can be used inside a restriction, such as {x ≠ 0}' };
 
   if (ops.length === 1 && ops[0] === '=') {
     const lhs = parts[0].trim();
@@ -444,13 +494,15 @@ const TEX_FUNCTIONS = {
   exp: '\\exp', ln: '\\ln', log: '\\log', min: '\\min', max: '\\max',
   sign: '\\operatorname{sign}', round: '\\operatorname{round}'
 };
-const TEX_SYMBOLS = { theta: '\\theta', pi: '\\pi', tau: '\\tau' };
+const TEX_SYMBOLS = { theta: '\\theta', pi: '\\pi', tau: '\\tau', Infinity: '\\infty', infinity: '\\infty' };
 const TEX_RELATIONS = {
   smaller: '<', larger: '>', smallerEq: '\\le', largerEq: '\\ge', equal: '=', unequal: '\\ne',
   '<': '<', '>': '>', '<=': '\\le', '>=': '\\ge', '=': '='
 };
 
 function texNumber(v) {
+  if (v === Infinity) return '\\infty';
+  if (v === -Infinity) return '-\\infty';
   const s = String(v);
   const m = s.match(/^(-?[\d.]+)e([+-]?\d+)$/);
   if (!m) return s;
@@ -459,6 +511,8 @@ function texNumber(v) {
 
 function texSymbol(name) {
   if (TEX_SYMBOLS[name]) return TEX_SYMBOLS[name];
+  if (name.endsWith(PRIME2)) return texSymbol(name.slice(0, -PRIME2.length)) + "''";
+  if (name.endsWith(PRIME)) return texSymbol(name.slice(0, -PRIME.length)) + "'";
   const us = name.indexOf('_');
   return us > 0 ? `${name.slice(0, us)}_{${name.slice(us + 1)}}` : name;
 }
@@ -501,6 +555,11 @@ export function nodeToTex(node) {
         case 'divide': return `\\frac{${nodeToTex(unwrap(a[0]))}}{${nodeToTex(unwrap(a[1]))}}`;
         case 'pow': {
           const base = a[0];
+          // (sin(x))^2 is shown as sin²(x), the way it is written in books
+          const inner = unwrap(base);
+          if (base.type === 'ParenthesisNode' && inner.type === 'FunctionNode' && TEX_FUNCTIONS[inner.fn.name] && inner.args.length === 1) {
+            return `${TEX_FUNCTIONS[inner.fn.name]}^{${nodeToTex(unwrap(a[1]))}}\\left(${nodeToTex(unwrap(inner.args[0]))}\\right)`;
+          }
           const needs = base.type === 'OperatorNode' || (base.type === 'ConstantNode' && base.value < 0);
           const b = needs ? `\\left(${nodeToTex(base)}\\right)` : nodeToTex(base);
           return `{${b}}^{${nodeToTex(unwrap(a[1]))}}`;

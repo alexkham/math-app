@@ -665,7 +665,7 @@ $$\\frac{d}{dx}[e^x] = e^x \\qquad \\frac{d}{dx}[a^x] = a^x \\ln a$$]@
 @academic[formula_callout:Summary of Common Derivatives
 $$\\frac{d}{dx}[\\ln x] = \\frac{1}{x} \\qquad \\frac{d}{dx}[\\log_a x] = \\frac{1}{x \\ln a}$$]@
 
-These twelve formulas, combined with the [differentiation rules](!/calculus/derivatives/rules), handle every explicit function built from powers, trigonometric functions, exponentials, and logarithms. Functions involving inverse trigonometric, hyperbolic, or piecewise definitions require the additional formulas collected in [derivatives of special functions](!/calculus/derivatives/special).
+These twelve formulas, combined with the [differentiation rules](!/calculus/derivatives/rules), handle every explicit function built from powers, trigonometric functions, exponentials, and logarithms. Functions involving inverse trigonometric, hyperbolic, or piecewise definitions require the additional formulas collected in [derivatives of special functions](!/calculus/derivatives/special). To check a derivative built from these formulas, type the function into the [Derivative Calculator](!/calculus/calculators/derivative-calculator).
 
 The summary sorts the twelve formulas into four families, two formulas to a line, and the buttons above the cards show one family at a time. Each formula has a line on where it comes from or what to watch for, with a link to the section that derives it, and the conditions on the base or the variable are stated beside the formula they belong to.
 

@@ -26,6 +26,8 @@ export { default as useSceneHistory } from './shells/parts/useSceneHistory.js';
 export { default as MathInput } from './shells/parts/MathInput.jsx';
 export { default as ExplorerShell } from './shells/ExplorerShell.jsx';
 export { default as ConceptShell } from './shells/ConceptShell.jsx';
+export { default as ScenarioShell } from './shells/ScenarioShell.jsx';
+export { default as CalculatorGraphShell } from './shells/CalculatorGraphShell.jsx';
 export { LAB_CASES } from './shells/labCases.js';
 
 export { getTheme, registerTheme, themeNames, rowColor } from './themes/themes.js';

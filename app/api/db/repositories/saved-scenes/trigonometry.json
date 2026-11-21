@@ -1,0 +1,44 @@
+[
+  {
+    "id": "sine-cosine-shift",
+    "title": "Cosine is sine moved a quarter period",
+    "subject": "trigonometry",
+    "concept": "phase shift",
+    "tool": "calculator",
+    "scene": {
+      "expressions": [
+        {
+          "id": "s",
+          "text": "y = sin(x)",
+          "color": "#2563EB"
+        },
+        {
+          "id": "c",
+          "text": "y = cos(x)",
+          "color": "#B45309"
+        }
+      ],
+      "view": {
+        "cx": 1.5,
+        "cy": 0,
+        "ux": 0.025,
+        "uy": 0.025
+      }
+    },
+    "annotations": [
+      {
+        "type": "vline",
+        "x": 1.5707963267948966,
+        "dashed": true,
+        "color": "#94a3b8",
+        "width": 1
+      }
+    ],
+    "usedOn": [
+      {
+        "page": "/test52",
+        "section": "second"
+      }
+    ]
+  }
+]

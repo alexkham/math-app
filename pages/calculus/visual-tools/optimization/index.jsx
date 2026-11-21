@@ -492,7 +492,9 @@ import SectionTableOfContents from '@/app/components/page-components/section/Sec
 import Head from 'next/head'
 import '@/pages/pages.css'
 import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
-import FunctionOptimization from '../../../../app/components/functions/optimization/FunctionOptimization'
+// the main tool of the page, and of its demos, is Graph Studio's Concept tool
+import ConceptShell from '@/app/components/graph-studio/shells/ConceptShell.jsx'
+import optimizationConcept from '@/app/components/graph-studio/shells/concepts/optimization.js'
 import functionOptimizationDiagrams from '../../../../app/components/functions/optimization/functionOptimizationDiagrams'
 import demoUnitFrame from '@/app/components/demo-unit/demoUnitFrame'
 import RelatedTools from '@/app/components/related-tools/RelatedTools'
@@ -546,19 +548,11 @@ export async function getStaticProps(){
 
     obj1: {
       title: `Getting Started`,
-      content: `The page opens with the **x³ − 3x** family loaded on the interval $[-3, 3]$. You see:
+      content: `The tool has three parts. Across the top runs a bar with the **Function** menu and the buttons for zooming, the starting view, saving a picture and full screen. On the left is the graph. On the right is the explanation, with the controls under it.
 
-• The solid blue curve of $f(x) = x^3 - 3x$.
+The graph shows $f$ in blue and its derivative $f'$ dashed navy, over a lightly shaded **search interval** $[a, b]$. Every critical point inside the interval is marked: **navy** for a local maximum, **amber** for a local minimum, **gray** for a level point that is neither, each max and min with a dashed level line through it.
 
-• The dashed deep-blue curve of $f'(x) = 3x^2 - 3$.
-
-• A faint blue band over $[a, b]$ marking the search window.
-
-• Two colored markers on $f$ at the critical points: one deep-blue for the local max at $x = -1$ and one bright-blue for the local min at $x = 1$.
-
-Below the graph, the critical-point table lists each critical point with its coordinates, the value of $f''$ at the point, the second-derivative test verdict, and a final classification tag.
-
-To explore, drag the **left endpoint a** and **right endpoint b** sliders to change the search window, or switch families in the left panel to see different patterns of extrema and inflection points.`,
+The tool opens with $f(x) = x^3 - 3x$ on $[-3, 3]$: one maximum at $-1$ and one minimum at $1$.`,
       before: ``,
       after: ``,
       link: '',
@@ -566,23 +560,14 @@ To explore, drag the **left endpoint a** and **right endpoint b** sliders to cha
 
     obj2: {
       title: `The Function Families`,
-      content: `Six families are organized into two groups in the left panel, each tagged with its characteristic extrema count.
+      content: `The **Function** menu lists six functions, each with its exact first and second derivative:
 
-**Polynomial:**
-
-• **Quadratic** $f(x) = x^2$ — exactly one local minimum at the origin. The simplest non-trivial optimization.
-
-• **x³ − 3x** — a cubic with a local max and a local min. The canonical **both kinds at once** example.
-
-• **x³** — a critical point at the origin where $f'$ touches zero but doesn&apos;t change sign. The second-derivative test fails; first-derivative test reveals an inflection.
-
-• **x⁴ − 4x²** — a **W shape** with two local minima and a local maximum. Multiple extrema of mixed kinds.
-
-**Transcendental:**
-
-• **sin(x)** — periodic, with infinitely many extrema. On $[-2\\pi, 2\\pi]$ you get four.
-
-• **e^(-x²)** — the Gaussian bell curve. A single global maximum at the origin, flanked by two inflection points.`,
+• **Quadratic** $x^2$ — one minimum at $0$.
+• **x³ − 3x** — a maximum at $-1$ and a minimum at $1$.
+• **x³** — a level tangent at $0$ that is neither a maximum nor a minimum.
+• **x⁴ − 4x²** — a W: two minima at $\\pm\\sqrt{2}$ and a maximum at $0$.
+• **sin(x)** — maxima and minima repeating every $2\\pi$.
+• **e^(−x²)** — one maximum at $0$, with inflection points at $\\pm\\frac{1}{\\sqrt{2}}$.`,
       before: ``,
       after: ``,
       link: '',
@@ -590,103 +575,54 @@ To explore, drag the **left endpoint a** and **right endpoint b** sliders to cha
 
     obj3: {
       title: `The a and b Sliders`,
-      content: `The **left endpoint a** and **right endpoint b** sliders set the search window. As you drag:
+      content: `The sliders **left end** $a$ and **right end** $b$ set the search interval, each from $-5$ to $5$. Only critical points inside $[a, b]$ are found and counted, so narrowing the interval drops them one by one — try $[0, 3]$ on $x^3 - 3x$ and only the minimum remains.
 
-• The faint blue band over $[a, b]$ resizes.
-
-• The critical-point finder re-runs and rebuilds the table.
-
-• Critical points that fall outside the new window disappear; ones that fall inside appear.
-
-• Markers, drop lines, and table rows update together.
-
-If you set $a > b$, the tool silently swaps them — only the interval matters. If the interval shrinks below a tiny threshold, the table reports **interval too narrow** until you give it a real interval.
-
-This is useful for two reasons: you can zoom in on a single critical point to study it in isolation, or you can widen the window to see how many extrema a family produces over a long range.
-
-The **Reset** button next to **Parameters** returns the interval to the family&apos;s default.`,
+When the interval holds no critical point, the explanation says that $f$ only rises or only falls there, so its largest and smallest values sit at the ends. Press ▶ beside a slider to let it run by itself.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj4: {
-      title: `Reading the Critical-Point Table`,
-      content: `The boxed table below the graph has one row per critical point. Each row reports:
+      title: `Reading the Count`,
+      content: `Under **For this function**, the explanation counts what the interval holds: how many **local maxima** (navy), **local minima** (amber) and **level points that are neither** (gray). The dots on the graph are the same points, so you can match each number to its place.
 
-• **#** — a numbered marker matching the colored dot on the graph.
-
-• **x** — the location of the critical point.
-
-• **f(x)** — the function value at that point.
-
-• **f&apos;&apos;(x)** — the value of the second derivative, the key input to the classification test.
-
-• **Second-derivative test** — a short phrase explaining the verdict, including the rare cases where the test fails and the tool falls back to the first-derivative test.
-
-• **Verdict** — a colored tag: **local max** (deep blue), **local min** (bright blue), or **inflection** (light blue).
-
-When the table is empty, the cause appears in italics — either no critical points exist in the interval, or the interval is too narrow.`,
+The points are found from the exact $f'$: the interval is cut into 400 pieces, and a piece where $f'$ changes sign — or touches zero — holds a critical point.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj5: {
-      title: `Classification - Max, Min, Inflection`,
-      content: `Every smooth critical point has $f'(c) = 0$. The sign of $f''(c)$ tells you which kind:
+      title: `Classification - Max, Min, Neither`,
+      content: `Every smooth critical point has $f'(c) = 0$. The two tabs classify it two ways:
 
-• **f&apos;&apos;(c) > 0** — concave up at $c$, so the curve cups upward and $c$ is a **local minimum**.
+• **First-derivative test** — the sign of $f'$ on either side: $+$ to $-$ is a **maximum**, $-$ to $+$ a **minimum**, no change of sign **neither**. This always gives an answer.
+• **Second-derivative test** — the sign of $f''(c)$: positive (bending up) is a **minimum**, negative (bending down) a **maximum**, zero **no verdict**. Switch on $f''$ under the controls to check its sign under each dot.
 
-• **f&apos;&apos;(c) < 0** — concave down at $c$, so the curve cups downward and $c$ is a **local maximum**.
-
-• **f&apos;&apos;(c) ≈ 0** — the test is inconclusive. The tool falls back to the first-derivative test: look at the sign of $f'$ on each side of $c$:
-
-  – Negative-then-positive: local minimum.
-
-  – Positive-then-negative: local maximum.
-
-  – No sign change: **inflection with horizontal tangent**, as in $f(x) = x^3$ at $x = 0$.
-
-The fallback test handles the cases where the second derivative is too gentle to give a clean verdict, but the first derivative still reveals what&apos;s happening at the critical point.`,
+$x^3$ at $0$ shows the difference: $f''(0) = 0$ leaves the second test silent, while the first shows $f'$ never changes sign, so the point is neither.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj6: {
-      title: `Display Toggles`,
-      content: `The **Display** section in the left panel hides individual layers when one is in the way:
+      title: `The Switches and Zoom`,
+      content: `Three switches under the sliders change what is drawn: **f′** and **f″** show or hide the two derivative curves ($f''$ starts hidden), and **Interval and critical points** hides or shows the shading, the dots and the level lines.
 
-• **f(x)** — toggles the function curve.
-
-• **f&apos;(x)** — toggles the dashed derivative curve. Useful for verifying that $f'$ crosses zero at every marked critical point.
-
-• **f&apos;&apos;(x)** — toggles the dotted second-derivative curve. Off by default to avoid clutter; turn on when working through the second-derivative test in detail.
-
-• **critical points** — toggles the markers and drop lines for every critical point in the interval.
-
-Any combination is valid. The legend below the graph updates to show only the visible layers.
-
-The **Accent color** picker at the bottom recolors the live highlight throughout the tool.`,
+The buttons at the top right zoom in and out, return to the starting view, save the graph as a picture and open the tool full screen.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj17: {
-      title: `The Plot, Legend and Info Panel`,
-      content: `The center panel is headed by the family name, with its formula in a chip beside it, for example $f(x) = x^3 - 3x$. The **S**, **M**, **L** and **XL** buttons above the plot set its size, and the readout next to them shows it in pixels: 500 × 400, 700 × 550, 900 × 850 or 1100 × 850. The page opens at 880 × 460. The horizontal window stays at $[-5, 5]$ whatever the size; the faint blue band inside it is the search window $[a, b]$ from [The a and b Sliders](!#the-a-and-b-sliders).
+      title: `The Concepts Tab`,
+      content: `Above the explanation, the **Concepts** tab holds a page that does not change with the controls:
 
-The legend under the plot names only the layers that are switched on: the solid $f(x)$, the dashed $f'(x)$, the dotted $f''(x)$ and the numbered critical points. Which layers show is set in [Display Toggles](!#display-toggles).
-
-The **Applied** strip at the bottom of the center panel repeats the current $a$ and $b$.
-
-The info panel on the right has two tabs:
-
-• **Explanation** — the family&apos;s derivatives, a **Right now** line listing every critical point found in $[a, b]$ with its verdict, a note on reading the picture, and a short note on where the family leads, with a link to its section on this page.
-
-• **Concepts** — the first-derivative test, the second-derivative test, inflection points and why optimization matters. The full treatment is in [The Second-Derivative Test](!#the-second-derivative-test).`,
+• why maxima and minima of a smooth function have a level tangent;
+• how to find the largest and smallest values on a closed interval — the critical points **and the two ends**;
+• inflection points, and why optimization matters.`,
       before: ``,
       after: ``,
       link: '',
@@ -940,13 +876,12 @@ But neither is a critical point, and the tool marks neither, because $f'$ is now
         "priceCurrency": "USD"
       },
       "featureList": [
-        "Plot f alongside its first and second derivatives with independent visibility toggles",
-        "Numerical critical-point finder that locates every interior point where f prime equals zero",
-        "Automatic classification of each critical point using the second-derivative test",
-        "First-derivative test fallback when the second-derivative test is inconclusive",
-        "Adjustable search interval with independent sliders for the endpoints",
-        "Six function families illustrating single extrema, w-shapes, and touch zeros",
-        "Critical-point table with location, function value, second-derivative value, test text, and verdict"
+        "Plot f alongside its first and second derivatives with switches for each",
+        "Every interior critical point in the search interval found from the exact derivative and marked",
+        "Each point classified: maximum, minimum, or a level point that is neither",
+        "Tabs for the first-derivative test and the second-derivative test",
+        "Adjustable search interval with independent sliders for the ends",
+        "Six functions illustrating single extrema, a W shape, and a level point that is not an extremum"
       ],
       "author": {
         "@type": "Organization",
@@ -1002,131 +937,71 @@ But neither is a critical point, and the tool marks neither, because $f'$ is now
 
 
   const instructions = [
-    'The **Function** picker on the left lists six families in two groups, **Polynomial** and **Transcendental**, each tagged with what it produces; tapping one loads it with its default search window. [Learn more about the function families](!#the-function-families)',
-    'The **Display** checkboxes switch the $f(x)$ curve, the dashed $f\'(x)$, the dotted $f\'\'(x)$ and the critical-point markers on and off. [Learn more about the display toggles](!#display-toggles)',
-    'The **left endpoint a** and **right endpoint b** sliders set the search window $[a, b]$; the band, the markers and the table follow, and **Reset** next to **Parameters** restores the family default. [Learn more about the a and b sliders](!#the-a-and-b-sliders)',
-    'The **Accent color** picker under **Appearance** recolors the table edge and the slider thumbs; its **Reset** restores the default blue. [Learn more about the accent color](!#display-toggles)',
-    'The **S**, **M**, **L** and **XL** buttons set the plot size, and the legend under the plot names the layers that are switched on. [Learn more about the plot and legend](!#the-plot-legend-and-info-panel)',
-    'The table under the plot has one row per critical point in $[a, b]$: its number, $x$, $f(x)$, $f\'\'(x)$, the second-derivative test and the verdict. [Learn more about the critical-point table](!#the-critical-point-table)',
-    'The verdict tag reads **local max**, **local min** or **inflection**; when $f\'\'(c)$ is about zero, the tool falls back to the sign of $f\'$ on each side. [Learn more about the classification](!#classification)',
-    'The info panel has two tabs: **Explanation** lists the critical points found right now with a note on the family, and **Concepts** covers the first- and second-derivative tests. [Learn more about the info panel](!#the-plot-legend-and-info-panel)',
+    'Pick a function in the **Function** menu at the top; $f$ is blue and $f\'$ dashed navy. [Learn more about the six functions](!#the-function-families)',
+    'Move the **left end** $a$ and **right end** $b$ to set the shaded search interval. [Learn more about the sliders](!#the-a-and-b-sliders)',
+    'Critical points inside it are marked: navy maximum, amber minimum, gray neither; the explanation counts them. [Learn more about the count](!#reading-the-count)',
+    'The tabs **First-derivative test** and **Second-derivative test** explain the two ways to classify a point. [Learn more about classification](!#classification)',
+    'The switches show or hide $f\'$, $f\'\'$ and the marks; the **Concepts** tab explains optimization in general. [Learn more about the Concepts tab](!#the-concepts-tab)',
   ]
 
-  /* Animated demos (ToolDemoPlayer v3) against the real FunctionOptimization tool
-     (opens on x³ − 3x, [a, b] = [-3, 3]). Range inputs in DOM order: 0 = a, 1 = b.
-     Checkboxes in DOM order: 0 = f(x), 1 = f'(x), 2 = f''(x), 3 = critical points.
-     Reset nth 0 = Parameters, nth 1 = Appearance. Export / Maximize never used. */
+  /* Animated demos (ToolDemoPlayer v3) against the Concept tool (ConceptShell with
+     the optimization data). It opens on x³ − 3x, a = −3, b = 3, tab First-derivative
+     test. Range inputs in both tabs: 0 = a, 1 = b. The Function menu is a <select>. */
   const demos = {
     'the-function-families': {
-      title: 'Six families',
+      title: 'Six functions',
       script: [
-        { say: `TAP Quadratic
-One row: x = 0, f″ = 2.
-LOCAL MIN.` },
-        { click: { button: 'Quadratic' } },
-        { wait: 2400 },
-        { say: `TAP x³
-One row at 0, f″ = 0.
-f′ does not change sign: INFLECTION (TOUCH).` },
-        { click: { button: 'x³inflection', exact: true } },
+        { say: `x³ − 3x on [−3, 3]
+A maximum at −1 (navy),
+a minimum at 1 (amber).` },
         { wait: 2800 },
-        { say: `TAP x⁴ − 4x²
-Three rows: min at −1.414, max at 0, min at 1.414.
-Both minima at f = −4.` },
-        { click: { button: 'x⁴' } },
+        { say: `PICK x⁴ − 4x²
+A W: two minima, one maximum.` },
+        { set: 'select', value: 'quartic' },
         { wait: 2800 },
-        { say: `TAP sin(x)
-Window jumps to [−6.28, 6.28].
-Four rows: max, min, max, min.` },
-        { click: { button: 'sin(x)' } },
-        { wait: 2600 },
-        { say: `TAP e⁻ˣ²
-Window back to [−3, 3].
-One row: x = 0, f = 1, LOCAL MAX.` },
-        { click: { button: 'e⁻ˣ²' } },
-        { wait: 2600 },
+        { say: `PICK x³
+A level point at 0 that is neither (gray).` },
+        { set: 'select', value: 'cubic' },
+        { wait: 2800 },
       ],
     },
     'the-a-and-b-sliders': {
       title: 'Search window a and b',
       script: [
         { say: `DRAG a → 0
-[a, b] = [0, 3]. Max at −1 drops out.
-One row left: min at x = 1.` },
-        { slide: { range: 0 }, to: 0, ms: 1400 },
-        { wait: 2400 },
-        { say: `DRAG b → 0.5
-[a, b] = [0, 0.5].
-No critical points in this interval.` },
-        { slide: { range: 1 }, to: 0.5, ms: 1400 },
-        { wait: 2400 },
-        { say: `DRAG a → 2
-a > b: tool swaps them.
-[a, b] = [0.5, 2]. Min at 1 is back.` },
-        { slide: { range: 0 }, to: 2, ms: 1400 },
-        { wait: 2600 },
-        { say: `DRAG b → 2
-[a, b] = [2, 2].
-Interval too narrow.` },
-        { slide: { range: 1 }, to: 2, ms: 1200 },
-        { wait: 2400 },
-        { say: `TAP Reset
-[a, b] = [−3, 3] again.
-Two rows: max at −1, min at 1.` },
-        { click: { button: 'Reset', exact: true, nth: 0 } },
-        { wait: 2400 },
-      ],
-    },
-    'display-toggles': {
-      title: 'Display toggles and accent color',
-      script: [
-        { say: `TICK f''(x)
-Dotted f″ curve on.
-Legend adds f′′(x).` },
-        { click: { css: 'input[type="checkbox"]', nth: 2 } },
-        { wait: 2400 },
-        { say: `UNTICK f'(x)
-Dashed f′ curve off.
-Legend drops f′(x).` },
-        { click: { css: 'input[type="checkbox"]', nth: 1 } },
-        { wait: 2400 },
-        { say: `UNTICK critical points
-Markers and drop lines gone.
-Table keeps both rows.` },
-        { click: { css: 'input[type="checkbox"]', nth: 3 } },
-        { wait: 2400 },
-        { say: `SET Accent color → #d97706
-Table edge and slider thumbs turn amber.` },
-        { set: 'input[type="color"]', value: '#d97706' },
-        { wait: 2400 },
-        { say: `TAP Reset (Appearance)
-Accent back to #3b82f6.` },
-        { click: { button: 'Reset', exact: true, nth: 1 } },
-        { wait: 2200 },
-      ],
-    },
-    'the-plot-legend-and-info-panel': {
-      title: 'Plot size and info panel',
-      script: [
-        { say: `TAP S
-Plot 500 × 400.
-Same curves, same table.` },
-        { click: { button: 'S', exact: true } },
-        { wait: 2200 },
-        { say: `TAP XL
-Plot 1100 × 850.` },
-        { click: { button: 'XL', exact: true } },
-        { wait: 2200 },
-        { say: `TAP Concepts
-First- and second-derivative tests,
-inflection points, why it matters.` },
-        { click: { button: 'Concepts', exact: true } },
-        { wait: 2600 },
-        { say: `TAP Explanation
-Right now: 2 critical points in [−3, 3].
-x = −1 local max, x = 1 local min.` },
-        { click: { button: 'Explanation', exact: true } },
+x³ − 3x on [0, 3]:
+the maximum at −1 is outside now.` },
+        { slide: { range: 0 }, to: 0, ms: 1500 },
         { wait: 2800 },
+        { say: `DRAG b → 0.8
+[0, 0.8]: no critical points.
+f only falls here; its extremes sit at the ends.` },
+        { slide: { range: 1 }, to: 0.8, ms: 1500 },
+        { wait: 3000 },
+      ],
+    },
+    'the-switches-and-zoom': {
+      title: 'The second-derivative test',
+      script: [
+        { say: `TAP Second-derivative test
+TICK f″
+Its sign under each dot gives the verdict.` },
+        { click: { button: 'Second' } },
+        { set: { css: 'input[type="checkbox"]', nth: 1 }, value: true },
+        { wait: 3000 },
+        { say: `f″(−1) = −6 < 0: a maximum.
+f″(1) = 6 > 0: a minimum.` },
+        { wait: 3000 },
+      ],
+    },
+    'the-concepts-tab': {
+      title: 'The Concepts tab',
+      script: [
+        { say: `TAP Concepts
+Level tangents, closed intervals,
+inflection points.` },
+        { click: { button: 'Concepts' } },
+        { wait: 3000 },
       ],
     },
   }
@@ -1166,10 +1041,9 @@ export default function OptimizationVisualizer({ instructions, demos,relatedTool
       script={demos[id].script}
       title={demos[id].title}
       label={`Demo: ${demos[id].title}`}
-      scale={0.6}
       renderText={processContent}
     >
-      <FunctionOptimization explanations={explanations}/>
+      <ConceptShell concept={optimizationConcept} height={560} />
     </ToolDemoPlayer>
   )
   const withDemo = (row) => ({ ...row, content: [demo(row.id), ...row.content] })
@@ -1204,10 +1078,10 @@ export default function OptimizationVisualizer({ instructions, demos,relatedTool
     stateRow('obj15', 'four-critical-points', 'sine'),
     stateRow('obj16', 'one-maximum-two-inflections', 'gaussian'),
     withDemo(plain('obj3', 'the-a-and-b-sliders')),
-    plain('obj4', 'the-critical-point-table'),
+    plain('obj4', 'reading-the-count'),
     plain('obj5', 'classification'),
-    withDemo(plain('obj6', 'display-toggles')),
-    withDemo(plain('obj17', 'the-plot-legend-and-info-panel')),
+    withDemo(plain('obj6', 'the-switches-and-zoom')),
+    withDemo(plain('obj17', 'the-concepts-tab')),
     plain('obj7', 'what-is-optimization'),
     plain('obj8', 'the-first-derivative-test'),
     plain('obj9', 'the-second-derivative-test'),
@@ -1270,12 +1144,13 @@ export default function OptimizationVisualizer({ instructions, demos,relatedTool
       <br/>
       <h1 className='title' style={{marginTop:'0px',marginBottom:'0px'}}>Optimization Visualizer - Critical Points</h1>
    <div style={{width:'80%', margin:'auto'}}>
-     <ExplanationDetails title='How to use' instructions={instructions} accent='#4F46E5' />
+     <ExplanationDetails title='How to use' instructions={instructions} accent='#2563EB' />
    </div>
    <br/>
       <br/>
-      <FunctionOptimization explanations={explanations}/>
-      <br/>
+      <div style={{ width: '94%', maxWidth: 1280, margin: '0 auto 300px' }}>
+        <ConceptShell concept={optimizationConcept} height={660} />
+      </div>
       <SectionTableOfContents sections={genericSections}
         showSecondaryNav={true}
         secondaryNavMode="siblings"

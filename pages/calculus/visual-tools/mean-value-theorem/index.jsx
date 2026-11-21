@@ -491,7 +491,9 @@ import SectionTableOfContents from '@/app/components/page-components/section/Sec
 import Head from 'next/head'
 import '@/pages/pages.css'
 import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
-import FunctionMVT from '../../../../app/components/functions/mvt/FunctionMVT'
+// the main tool of the page, and of its demos, is Graph Studio's Concept tool
+import ConceptShell from '@/app/components/graph-studio/shells/ConceptShell.jsx'
+import mvtConcept from '@/app/components/graph-studio/shells/concepts/mvt.js'
 import functionMVTDiagrams from '../../../../app/components/functions/mvt/functionMVTDiagrams'
 import demoUnitFrame from '@/app/components/demo-unit/demoUnitFrame'
 import RelatedTools from '@/app/components/related-tools/RelatedTools'
@@ -543,17 +545,11 @@ export async function getStaticProps(){
 
     obj1: {
       title: `Getting Started`,
-      content: `The page opens with the **Quadratic** family $f(x) = x^2$ loaded on the interval $[-2, 2]$. You see three things on the graph:
+      content: `The tool has three parts. Across the top runs a bar with the **Function** menu and the buttons for zooming, the starting view, saving a picture and full screen. On the left is the graph. On the right is the explanation, with the controls under it.
 
-• The solid blue curve of $f$.
+The graph shows the function in blue, dashed gray lines at the ends $a$ and $b$, and the **secant** in navy through $(a, f(a))$ and $(b, f(b))$. Every point $c$ between them where the curve's slope equals the secant's is marked with an amber dot, and the dashed amber tangent there runs parallel to the secant.
 
-• A deep-blue secant line connecting $(-2, 4)$ to $(2, 4)$. Its slope is $0$.
-
-• A light-blue tangent at $c = 0$, parallel to the secant (also slope $0$). The midpoint of the interval, exactly as the theorem predicts for a parabola.
-
-Dashed vertical gray lines mark $a$ and $b$. The boxed card below the graph reports the secant slope, the number of $c$ values found, and the value of $f'$ at each $c$.
-
-To explore, drag the **left endpoint a** and **right endpoint b** sliders to set any interval, or switch families in the left panel to see how the number of $c$ values can change.`,
+The tool opens with $f(x) = x^3$ on $[-1, 2]$: the secant slope is $3$, and one point $c$ has $f'(c) = 3$.`,
       before: ``,
       after: ``,
       link: '',
@@ -561,23 +557,13 @@ To explore, drag the **left endpoint a** and **right endpoint b** sliders to set
 
     obj2: {
       title: `The Function Families`,
-      content: `Six families are organized into two groups in the left panel, each tagged with the typical number of $c$ values you can expect.
+      content: `The **Function** menu lists six smooth functions — continuous and differentiable everywhere, so the theorem always applies:
 
-**Polynomial:**
-
-• **Identity** $f(x) = x$ — every point is a $c$. The function is its own secant.
-
-• **Quadratic** $f(x) = x^2$ — exactly one $c$, always at the midpoint $(a + b)/2$.
-
-• **Cubic** $f(x) = x^3$ — up to two $c$ values, depending on whether the interval crosses the [inflection point](!/calculus/visual-tools/inflection-points).
-
-**Transcendental:**
-
-• **Sine** $f(x) = \\sin x$ — multiple $c$ values on a long enough interval. Defaults to $[0, 2\\pi]$.
-
-• **Cosine** $f(x) = \\cos x$ — similar; defaults to $[0, \\pi]$.
-
-• **Exponential** $f(x) = e^x$ — exactly one $c$. Because $f' = f = e^x$ is strictly increasing, $f'(c) = m$ has a unique solution.`,
+• **Identity** — a line: every $c$ works.
+• **Quadratic** — $c$ is always the midpoint $\\frac{a + b}{2}$.
+• **Cubic** — on $[-2, 2]$ there are two points, $c = \\pm\\frac{2}{\\sqrt{3}} \\approx \\pm 1.155$.
+• **Sine** and **Cosine** — over a wide interval several points appear; cosine on $[-3, 3]$ shows Rolle's theorem.
+• **Exponential** — always exactly one point, $c = \\ln\\frac{e^b - e^a}{b - a}$.`,
       before: ``,
       after: ``,
       link: '',
@@ -585,93 +571,52 @@ To explore, drag the **left endpoint a** and **right endpoint b** sliders to set
 
     obj3: {
       title: `The a and b Sliders`,
-      content: `The **left endpoint a** and **right endpoint b** sliders set the interval. As you drag either:
+      content: `The sliders **left end** $a$ and **right end** $b$ set the interval, each from $-5$ to $5$. As you move them, the secant turns, its slope changes, and the points $c$ appear, move and disappear: the tool finds every one between $a$ and $b$ at each move.
 
-• The dashed vertical lines at $a$ and $b$ follow.
-
-• The dark markers at $(a, f(a))$ and $(b, f(b))$ snap to the new endpoints.
-
-• The secant line rotates to match the new endpoints.
-
-• The $c$ finder re-runs, redrawing every interior tangent parallel to the new secant.
-
-• The numeric cards update.
-
-If you set $a > b$, the tool transparently swaps them — only the interval matters, not the order. If the interval shrinks below a tiny threshold, the tool waits until you give it a real interval to work with.
-
-The **Reset** button next to **Parameters** returns the interval to the family&apos;s default.`,
+Set $a$ and $b$ to the same value and there is no secant; the explanation asks you to pull them apart. Press ▶ beside a slider to let it run by itself.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj4: {
-      title: `Reading the Three Result Cards`,
-      content: `The boxed card below the graph displays three quantities side by side:
+      title: `Reading the Secant Slope`,
+      content: `The amber label at the bottom of the graph gives the **secant slope**, $\\dfrac{f(b) - f(a)}{b - a}$, the average rate of change over $[a, b]$.
 
-• **Secant slope** — the value $(f(b) - f(a)) / (b - a)$, the average rate of change on $[a, b]$. This is the target slope every interior tangent must match.
-
-• **c values found** — the count of $c$ values in $(a, b)$ where $f'(c)$ equals the secant slope, with their numeric values listed below.
-
-• **f&apos;(c) at each c** — the derivative evaluated at each $c$. These numbers should all equal the secant slope above (modulo numerical rounding).
-
-The MVT guarantees the count is at least one. Depending on the function and interval, you may see exactly one (parabola, exponential) or several (sine on a wide interval, cubic crossing its [inflection point](!/calculus/derivatives/graph-analysis#8)). The cubic on a symmetric interval $[-2, 2]$ produces two $c$ values, mirrored around the origin.`,
+The explanation writes the same fraction with the actual numbers, and then says how many points $c$ in the interval have $f'(c)$ equal to it: one, several (the theorem promises at least one), or every point when the function is a straight line.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj5: {
-      title: `The Per-c Detail Rows`,
-      content: `When there is more than one $c$, the tool lists each in its own row below the cards. Each row shows:
+      title: `The Points c`,
+      content: `Each point $c$ is an amber dot on the curve labelled **c**, with a dashed amber tangent through it parallel to the navy secant. Parallel lines have equal slopes, so the picture is the theorem: $f'(c) = \\dfrac{f(b) - f(a)}{b - a}$.
 
-• A small label tag — **c**, or **c₁**, **c₂**, **c₃** when numbered.
-
-• The numerical value of $c$.
-
-• The value of $f'(c)$ at that $c$.
-
-• A reminder of the secant slope, for direct comparison.
-
-The reason these rows matter: the MVT only guarantees at least one $c$, but the actual count depends on how oscillatory or curved the function is on the interval. A cubic on $[-2, 2]$ yields two; a sine on $[0, 2\\pi]$ can yield two as well. Each tangent is drawn on the plot in the same light-blue color, all parallel to the secant — a family of parallel lines that visually confirms the theorem.`,
+The points are found without solving an equation: the interval is cut into 400 pieces and each piece where $f'(x)$ minus the secant slope changes sign holds one. When $f(a) = f(b)$, the secant is level and the explanation names **Rolle's theorem**: the tangent at each $c$ is horizontal.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj6: {
-      title: `Display Toggles`,
-      content: `The **Display** section in the left panel lets you hide individual layers:
+      title: `The Switch and Zoom`,
+      content: `The switch **Secant and tangents** under the sliders hides or shows the secant, the points $c$ and their tangents, leaving the curve and the end lines.
 
-• **f(x)** — toggles the function curve.
-
-• **secant** — toggles the deep-blue secant line.
-
-• **tangent at c** — toggles every light-blue [tangent line](!/calculus/derivatives/graph-analysis#2) at each $c$. Useful when there are several and you want to focus on just the secant.
-
-• **a, b lines** — toggles the dashed vertical reference lines at the interval endpoints.
-
-Any combination is valid. The legend below the graph updates to show only the visible layers.
-
-The **Accent color** picker at the bottom recolors the highlight throughout the tool — useful for screenshots or personal preference.`,
+The buttons at the top right zoom in and out, return to the starting view, save the graph as a picture and open the tool full screen.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj17: {
-      title: `The Plot, Legend and Info Panel`,
-      content: `The center panel is headed by the family name, with its formula in a chip beside it, for example $f(x) = x^2$. The **S**, **M**, **L** and **XL** buttons above the plot set its size, and the readout next to them shows it in pixels: 500 × 400, 700 × 550, 900 × 850 or 1100 × 850. The page opens at 880 × 460. The curve, the secant, the tangents and the endpoint lines are redrawn at the new size; nothing else changes.
+      title: `The Concepts Tab`,
+      content: `Above the explanation, the **Concepts** tab holds a page that does not change with the controls:
 
-The legend under the plot names only the layers that are switched on: the curve $f(x)$, the secant from $(a, f(a))$ to $(b, f(b))$, the tangent at $c$, parallel to the secant, and the lines $x = a$ and $x = b$. Which layers show is set in [Display Toggles](!#display-toggles).
-
-The **Applied** strip at the bottom of the center panel repeats the current $a$ and $b$.
-
-The info panel on the right has two tabs:
-
-• **Explanation** — the current function, a **Right now** line with the interval, the secant slope and every $c$ found, a note on how $c$ is found, and a short note on where the family leads, with a link to its section on this page.
-
-• **Concepts** — the statement of the theorem, what it really says, why differentiability matters, Rolle&apos;s theorem as a special case, and what the theorem powers. The full treatment is in [What Is the MVT](!#what-is-the-mvt).`,
+• the statement of the Mean Value Theorem and its hypotheses;
+• the speedometer picture of what it says;
+• why differentiability matters;
+• Rolle's theorem, and what the theorem is used for.`,
       before: ``,
       after: ``,
       link: '',
@@ -924,13 +869,12 @@ The value $\\ln(e - 1)$ also has a neat reading: it is the point where the heigh
         "priceCurrency": "USD"
       },
       "featureList": [
-        "Plot a smooth function with a secant from a to b and tangent at every interior c that satisfies the MVT",
-        "Set the interval endpoints a and b with independent sliders",
-        "Numerical c-finder that locates every interior solution of f prime of c equals the secant slope",
-        "Six function families covering polynomial and transcendental smooth functions",
-        "Per-c detail rows showing c, f prime of c, and the matching secant slope",
-        "Toggle the function curve, secant, tangents, and endpoint reference lines independently",
-        "Accent color picker for the live highlight"
+        "Plot a smooth function with a secant from a to b and a tangent at every interior c that satisfies the theorem",
+        "Set the interval ends a and b with independent sliders",
+        "Every interior solution of f prime of c equals the secant slope found and marked",
+        "Six functions covering polynomial and transcendental smooth functions",
+        "The secant slope worked out with the actual numbers, and the count of points c",
+        "Rolle's theorem named when f(a) equals f(b)"
       ],
       "author": {
         "@type": "Organization",
@@ -986,131 +930,68 @@ The value $\\ln(e - 1)$ also has a neat reading: it is the point where the heigh
 
 
   const instructions = [
-    'The **Function** picker on the left lists six families in two groups, **Polynomial** and **Transcendental**, each tagged with how many $c$ values to expect; tapping one loads it with its default interval. [Learn more about the function families](!#the-function-families)',
-    'The **Display** checkboxes switch the curve, the secant, the tangent at $c$ and the dashed lines at $a$ and $b$ on and off. [Learn more about the display toggles](!#display-toggles)',
-    'The **left endpoint a** and **right endpoint b** sliders set the interval; the secant, the tangents and the cards follow, and **Reset** next to **Parameters** restores the family default. [Learn more about the a and b sliders](!#the-a-and-b-sliders)',
-    'The **Accent color** picker under **Appearance** recolors the result box and the slider thumbs; its **Reset** restores the default blue. [Learn more about the accent color](!#display-toggles)',
-    'The **S**, **M**, **L** and **XL** buttons set the plot size, and the legend under the plot names the layers that are switched on. [Learn more about the plot and legend](!#the-plot-legend-and-info-panel)',
-    'The three cards under the plot give the secant slope, the number of $c$ values found and $f\'(c)$ at each $c$. [Learn more about the result cards](!#the-three-result-cards)',
-    'Under the cards, one row per $c$ shows its value, $f\'(c)$ and the secant slope it matches. [Learn more about the per-c rows](!#the-per-c-detail-rows)',
-    'The info panel has two tabs: **Explanation** gives the interval, the secant slope and the $c$ values right now, and **Concepts** covers the theorem and Rolle\'s theorem. [Learn more about the info panel](!#the-plot-legend-and-info-panel)',
+    'Pick a function in the **Function** menu at the top; all six are smooth, so the theorem applies. [Learn more about the functions](!#the-function-families)',
+    'Move the **left end** $a$ and **right end** $b$; the navy secant joins $(a, f(a))$ and $(b, f(b))$. [Learn more about the sliders](!#the-a-and-b-sliders)',
+    'The label gives the secant slope; the explanation works it out and counts the points $c$. [Learn more about the secant slope](!#reading-the-secant-slope)',
+    'Every $c$ with $f\'(c)$ equal to the secant slope is an amber dot with a tangent parallel to the secant. [Learn more about the points c](!#the-points-c)',
+    'The switch hides the secant and tangents; the **Concepts** tab explains the theorem in general. [Learn more about the Concepts tab](!#the-concepts-tab)',
   ]
 
-  /* Animated demos (ToolDemoPlayer v3) against the real FunctionMVT tool
-     (opens on Quadratic, [a, b] = [-2, 2]). Range inputs in DOM order: 0 = a, 1 = b.
-     Checkboxes in DOM order: 0 = f(x), 1 = secant, 2 = tangent at c, 3 = a, b lines.
-     Reset nth 0 = Parameters, nth 1 = Appearance. Identity is left out: the finder
-     lists hundreds of c values for it. Export / Maximize never used. */
+  /* Animated demos (ToolDemoPlayer v3) against the Concept tool (ConceptShell with
+     the MVT data). It opens on the Cubic, a = −1, b = 2. Range inputs: 0 = a, 1 = b.
+     The Function menu is a <select>, set by option value. */
   const demos = {
     'the-function-families': {
-      title: 'Families and their c values',
+      title: 'Functions and their c values',
       script: [
-        { say: `TAP Cubic
-Secant slope 4.
-Two c: −1.155 and 1.155. Rows c₁, c₂.` },
-        { click: { button: 'Cubic' } },
-        { wait: 2600 },
-        { say: `TAP Sine
-[a, b] = [0, 6.28]. Secant slope 0.
-Two c: 1.571 and 4.712.` },
-        { click: { button: 'Sine' } },
-        { wait: 2600 },
-        { say: `TAP Cosine
-[a, b] = [0, 3.14]. Secant slope −0.637.
-Two c: 0.69 and 2.451.` },
-        { click: { button: 'Cosine' } },
-        { wait: 2600 },
-        { say: `TAP Exponential
-[a, b] = [0, 1]. Secant slope 1.718.
-One c: 0.541.` },
-        { click: { button: 'Exponential' } },
-        { wait: 2600 },
-        { say: `TAP Quadratic
-[a, b] = [−2, 2]. Secant slope 0.
-One c: 0, the midpoint.` },
-        { click: { button: 'Quadratic' } },
-        { wait: 2600 },
+        { say: `x³ on [−1, 2]
+Secant slope 3; one point c has f′(c) = 3.` },
+        { wait: 2800 },
+        { say: `PICK Quadratic
+For a parabola, c is always
+the midpoint of [a, b].` },
+        { set: 'select', value: 'quadratic' },
+        { wait: 2800 },
+        { say: `PICK Identity
+A line: every c works.` },
+        { set: 'select', value: 'identity' },
+        { wait: 2400 },
       ],
     },
     'the-a-and-b-sliders': {
       title: 'Interval a and b',
       script: [
-        { say: `DRAG b → 1
-[a, b] = [−2, 1]. Secant slope −1.
-c = −0.5: the midpoint.` },
-        { slide: { range: 1 }, to: 1, ms: 1400 },
-        { wait: 2400 },
-        { say: `DRAG a → 0
-[a, b] = [0, 1]. Secant slope 1.
-c = 0.5.` },
-        { slide: { range: 0 }, to: 0, ms: 1400 },
-        { wait: 2400 },
-        { say: `DRAG a → 3
-a > b: tool swaps them.
-[a, b] = [1, 3]. Slope 4, c = 2.` },
-        { slide: { range: 0 }, to: 3, ms: 1400 },
-        { wait: 2600 },
-        { say: `DRAG b → 3
-[a, b] = [3, 3].
-c values found: none. Interval too narrow.` },
+        { say: `DRAG a → −2
+x³ on [−2, 2]: secant slope 4,
+and now two points c, at ±1.155.` },
+        { slide: { range: 0 }, to: -2, ms: 1500 },
+        { wait: 3000 },
+      ],
+    },
+    'the-switch-and-zoom': {
+      title: "Rolle's theorem",
+      script: [
+        { say: `PICK Cosine, a → −3, b → 3
+f(a) = f(b): the secant is level.
+Rolle's theorem: a level tangent at c = 0.` },
+        { set: 'select', value: 'cosine' },
+        { slide: { range: 0 }, to: -3, ms: 1200 },
         { slide: { range: 1 }, to: 3, ms: 1200 },
-        { wait: 2400 },
-        { say: `TAP Reset
-[a, b] = [−2, 2] again.
-Slope 0, c = 0.` },
-        { click: { button: 'Reset', exact: true, nth: 0 } },
-        { wait: 2400 },
-      ],
-    },
-    'display-toggles': {
-      title: 'Display toggles and accent color',
-      script: [
-        { say: `UNTICK a, b lines
-Dashed verticals at a and b gone.
-Legend drops x = a, x = b.` },
-        { click: { css: 'input[type="checkbox"]', nth: 3 } },
-        { wait: 2400 },
-        { say: `UNTICK secant
-Secant line off.
-Legend drops it. Cards unchanged.` },
-        { click: { css: 'input[type="checkbox"]', nth: 1 } },
-        { wait: 2400 },
-        { say: `UNTICK tangent at c
-Tangent off. Only the curve left.` },
-        { click: { css: 'input[type="checkbox"]', nth: 2 } },
-        { wait: 2400 },
-        { say: `SET Accent color → #d97706
-Result box edge and slider thumbs turn amber.` },
-        { set: 'input[type="color"]', value: '#d97706' },
-        { wait: 2400 },
-        { say: `TAP Reset (Appearance)
-Accent back to #3b82f6.` },
-        { click: { button: 'Reset', exact: true, nth: 1 } },
+        { wait: 3200 },
+        { say: `UNTICK Secant and tangents
+Only the curve and the ends are left.` },
+        { set: 'input[type="checkbox"]', value: false },
         { wait: 2200 },
       ],
     },
-    'the-plot-legend-and-info-panel': {
-      title: 'Plot size and info panel',
+    'the-concepts-tab': {
+      title: 'The Concepts tab',
       script: [
-        { say: `TAP S
-Plot 500 × 400.
-Same secant, same tangent.` },
-        { click: { button: 'S', exact: true } },
-        { wait: 2200 },
-        { say: `TAP XL
-Plot 1100 × 850.` },
-        { click: { button: 'XL', exact: true } },
-        { wait: 2200 },
         { say: `TAP Concepts
-The theorem, what it says,
-Rolle's theorem, what it powers.` },
-        { click: { button: 'Concepts', exact: true } },
-        { wait: 2600 },
-        { say: `TAP Explanation
-Right now: [−2, 2], secant slope 0.
-1 value of c: 0.` },
-        { click: { button: 'Explanation', exact: true } },
-        { wait: 2800 },
+The theorem, the speedometer,
+and Rolle's theorem.` },
+        { click: { button: 'Concepts' } },
+        { wait: 3000 },
       ],
     },
   }
@@ -1150,10 +1031,9 @@ export default function MeanValueTheoremVisualizer({ instructions, demos,related
       script={demos[id].script}
       title={demos[id].title}
       label={`Demo: ${demos[id].title}`}
-      scale={0.6}
       renderText={processContent}
     >
-      <FunctionMVT explanations={explanations}/>
+      <ConceptShell concept={mvtConcept} height={560} />
     </ToolDemoPlayer>
   )
   const withDemo = (row) => ({ ...row, content: [demo(row.id), ...row.content] })
@@ -1188,10 +1068,10 @@ export default function MeanValueTheoremVisualizer({ instructions, demos,related
     stateRow('obj15', 'a-secant-that-is-not-flat', 'cosine'),
     stateRow('obj16', 'where-the-average-rate-is-attained', 'exponential'),
     withDemo(plain('obj3', 'the-a-and-b-sliders')),
-    plain('obj4', 'the-three-result-cards'),
-    plain('obj5', 'the-per-c-detail-rows'),
-    withDemo(plain('obj6', 'display-toggles')),
-    withDemo(plain('obj17', 'the-plot-legend-and-info-panel')),
+    plain('obj4', 'reading-the-secant-slope'),
+    plain('obj5', 'the-points-c'),
+    withDemo(plain('obj6', 'the-switch-and-zoom')),
+    withDemo(plain('obj17', 'the-concepts-tab')),
     plain('obj7', 'what-is-the-mvt'),
     plain('obj8', 'the-speedometer-intuition'),
     plain('obj9', 'rolles-theorem'),
@@ -1254,12 +1134,13 @@ export default function MeanValueTheoremVisualizer({ instructions, demos,related
       <br/>
       <h1 className='title' style={{marginTop:'0px',marginBottom:'0px'}}>Mean Value Theorem Visualizer</h1>
    <div style={{width:'80%', margin:'auto'}}>
-     <ExplanationDetails title='How to use' instructions={instructions} accent='#4F46E5' />
+     <ExplanationDetails title='How to use' instructions={instructions} accent='#2563EB' />
    </div>
    <br/>
       <br/>
-      <FunctionMVT explanations={explanations}/>
-      <br/>
+      <div style={{ width: '94%', maxWidth: 1280, margin: '0 auto 300px' }}>
+        <ConceptShell concept={mvtConcept} height={660} />
+      </div>
       <SectionTableOfContents sections={genericSections}
         showSecondaryNav={true}
         secondaryNavMode="siblings"

@@ -11,7 +11,9 @@ import '@/pages/pages.css'
 import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
 // Canonical per-family explanations live in getStaticProps below (SSR/SEO-visible);
 // the component renders them as the info panel's "Families" tab.
-import FunctionComposition from '../../../../app/components/functions/compositions/FunctionCompositions'
+// the main tool of the page, and of its demos, is Graph Studio's Concept tool
+import ConceptShell from '@/app/components/graph-studio/shells/ConceptShell.jsx'
+import compositionConcept from '@/app/components/graph-studio/shells/concepts/composition.js'
 import compDiagrams from '../../../../app/components/functions/compositions/functionCompositionDiagrams'
 import demoUnitFrame from '../../../../app/components/demo-unit/demoUnitFrame'
 import RelatedTools from '@/app/components/related-tools/RelatedTools'
@@ -45,18 +47,11 @@ export async function getStaticProps(){
 
     obj1: {
       title: `Getting Started with the Visualizer`,
-      content: `Open the page and three panels appear. On the left, the **picker** is split into two halves: **Outer ($f$)** at the top and **Inner ($g$)** below. Each lists ten base [functions](!/functions/basics#1). In the center, the **plot panel** shows up to four curves:
+      content: `The tool has three parts. Across the top runs a bar with two menus, **Outer f** and **Inner g**, and the buttons for zooming, the starting view, saving a picture and full screen. On the left is the graph. On the right is the explanation, with the controls under it.
 
-• $f \\circ g$ in solid blue — the composition $f(g(x))$
-• $g \\circ f$ in solid amber — the composition $g(f(x))$
-• $f$ in dashed gray (off by default) — outer alone, for reference
-• $g$ in dashed teal (off by default) — inner alone, for reference
+The graph shows both compositions: $f(g(x))$ in solid blue and $g(f(x))$ in solid amber. A dashed line at $x = p$ traces one input through the two steps, with a dot for the first step and a dot for the answer.
 
-A **legend chip strip** below the plot lets you toggle any curve. By default only the two compositions are shown, so the asymmetry between $f \\circ g$ and $g \\circ f$ is the visual focus. On the right, the **info panel** shows the symbolic forms of both compositions and explains why the order matters for this specific pair.
-
-The page launches with the [quadratic](!#composing-with-the-quadratic) $f(x) = x^2$ and [sine](!#composing-with-sine) $g(x) = \\sin(x)$. You see $f(g(x)) = \\sin^2(x)$ in blue and $g(f(x)) = \\sin(x^2)$ in amber — clearly two different curves built from the same two ingredients.
-
-The **S**, **M**, **L** and **XL** buttons above the plot set its height; the curves and readouts stay the same.`,
+The tool opens with $f(x) = x^2$ outside and $g(x) = \\sin x$ inside: the blue curve $(\\sin x)^2$ stays between $0$ and $1$, while the amber curve $\\sin(x^2)$ swings faster and faster.`,
       before: ``,
       after: ``,
       link: '',
@@ -64,33 +59,24 @@ The **S**, **M**, **L** and **XL** buttons above the plot set its height; the cu
 
     obj2: {
       title: `Picking Outer and Inner Functions`,
-      content: `Two independent pickers control the composition:
+      content: `Two menus set the pair:
 
-• **Outer** ($f$) — the function applied **second**. Highlighted in **gray** when active. This is the function you eventually feed the result into.
-• **Inner** ($g$) — the function applied **first**. Highlighted in **teal** when active. This is what processes $x$ before $f$ sees it.
+• **Outer f** — the function applied **second**.
+• **Inner g** — the function applied **first**.
 
-Ten functions are available on each side: the [identity](!#composing-with-the-identity), [quadratic](!#composing-with-the-quadratic) $x^2$, [cubic](!#composing-with-the-cubic) $x^3$, [reciprocal](!#composing-with-the-reciprocal) $1/x$, [exponential](!#composing-with-the-exponential) $e^x$, [logarithm](!#composing-with-the-logarithm) $\\ln(x)$, [sine](!#composing-with-sine), [cosine](!#composing-with-cosine), [absolute value](!#composing-with-the-absolute-value) $|x|$, and [square root](!#composing-with-the-square-root) $\\sqrt{x}$.
-
-You can pick [the same function for both sides](!#composing-a-function-with-itself), in which case $f \\circ g = g \\circ f$ trivially and you see one curve doubled. Most pairs produce two distinctly different curves — that's the point. The picker uses **color** to signal which side you're choosing for: gray dot = outer, teal dot = inner.`,
+Each lists the same ten functions: identity, quadratic, cubic, reciprocal, exponential, logarithmic, sine, cosine, absolute value and square root. Any outer can be paired with any inner, a hundred pairs in all, and the explanation gives the composite in terms of both: with $f(x) = x^2$ and $g(x) = \\sin x$, $f(g(x)) = f(\\sin x)$ and $g(f(x)) = g(x^2)$.`,
       before: ``,
       after: ``,
       link: '',
     },
 
     obj3: {
-      title: `The Legend Chips`,
-      content: `Below the plot, four colored chips correspond to the four available curves:
+      title: `Tracing an Input and the Switches`,
+      content: `The two tabs **Trace f ∘ g** and **Trace g ∘ f** follow one input $x = p$ through the composition in the chosen order. Drag $p$ (or press its ▶) and the explanation reads out each step: for $f \\circ g$, first $g(p)$, then $f$ of that. The first step is a small dot, the answer a larger one on the composite.
 
-• $f$ — gray chip showing $f$'s equation. Off by default.
-• $g$ — teal chip showing $g$'s equation. Off by default.
-• $f \\circ g$ — blue chip showing the composed expression $f(g(x))$. On by default.
-• $g \\circ f$ — amber chip showing $g(f(x))$. On by default.
+When a step falls outside a domain — $\\ln(\\sin x)$ at a point where $\\sin x < 0$, say — the trace says so: that input is outside the domain of the composition.
 
-Click any chip to toggle that curve's visibility. The chip dims and the curve disappears.
-
-The chip text updates live with the symbolic expression. With outer = $\\sqrt{x}$ and inner = $x^2$, the $f \\circ g$ chip reads "$\\sqrt{(x)^2}$" and the $g \\circ f$ chip reads "$(\\sqrt{x})^2$" — visibly different expressions even though they look similar at a glance. Algebraically the first simplifies to $|x|$ and the second to $x$ (for $x \\geq 0$), which the plot then confirms.
-
-Toggling the underlying functions $f$ and $g$ on lets you see directly how each composed curve relates to its ingredients.`,
+Under the sliders, **f and g alone** switches on the two parts as dashed curves (gray $f$, teal $g$), and **Traced input** hides or shows the trace.`,
       before: ``,
       after: ``,
       link: '',
@@ -115,17 +101,12 @@ The plot makes this asymmetry the **main visual story**: by hiding $f$ and $g$ b
 
     obj5: {
       title: `Special Cases the Tool Highlights`,
-      content: `The info panel watches the current pair and surfaces noteworthy combinations:
+      content: `The explanation watches the current pair and adds a note when it is a notable one:
 
-• [Same function on both sides](!#composing-a-function-with-itself) — $f \\circ g = g \\circ f$ trivially. The blue and amber curves coincide exactly.
-
-• [Identity as outer](!#composing-with-the-identity) — $f(g(x)) = g(x)$. The composition is just $g$ unchanged. Useful to see that the identity function $f(x) = x$ acts as the neutral element for composition.
-
-• **Identity as inner** — $g(f(x)) = f(x)$. Symmetric to the above.
-
-• [Exponential and logarithm](!#the-inverse-pair-exponential-and-logarithm) — these are **inverse** functions. The info panel flags this: $e^{\\ln x} = x$ for $x > 0$, and $\\ln(e^x) = x$ for all real $x$. Both compositions collapse to (a restricted) identity. The plot shows two straight lines along $y = x$ — the visual signature of an inverse pair.
-
-• [Square root and quadratic](!#the-square-and-the-square-root) — a classic asymmetric pair: $\\sqrt{x^2} = |x|$ (defined for all $x$, V-shaped), while $(\\sqrt{x})^2 = x$ (defined only for $x \\geq 0$). The two compositions are different graphs, illustrating that even when one composition simplifies cleanly, the reverse may not.`,
+• **The same function twice** — $f \\circ g = g \\circ f$, and the two curves coincide.
+• **The identity** — inside or outside, it changes nothing, so both orders give the other function.
+• **$\\sqrt{x}$ with $x^2$** — $\\sqrt{x^2} = |x|$ for every $x$, but $(\\sqrt{x})^2 = x$ only for $x \\geq 0$: a V against half a line.
+• **$e^x$ with $\\ln x$** — inverses: both orders collapse to the line $y = x$, one of them only for $x > 0$.`,
       before: ``,
       after: ``,
       link: '',
@@ -156,9 +137,9 @@ These domain effects often determine whether the two composition orders look any
 • **Function-of-function**: $f(g(x))$ — read "$f$ of $g$ of $x$". The outermost function is the last to act; you evaluate inside-out.
 • **Circle notation**: $(f \\circ g)(x)$ — read "$f$ composed with $g$ of $x$" or "$f$ ring $g$". Same meaning. The $\\circ$ symbol is the **composition operator**.
 
-The order in $f \\circ g$ is read **right-to-left as inputs flow left-to-right**: $g$ is applied first (it sits next to the $x$), then $f$ wraps around. Many students initially read this backwards. The picker labels "Outer ($f$)" and "Inner ($g$)" reinforce the correct mental model: outer = applied second, inner = applied first.
+The order in $f \\circ g$ is read **right-to-left as inputs flow left-to-right**: $g$ is applied first (it sits next to the $x$), then $f$ wraps around. Many students initially read this backwards. The menu labels "Outer f" and "Inner g" reinforce the correct mental model: outer = applied second, inner = applied first.
 
-In the chip strip, both forms appear: the chip label uses circle notation ($f \\circ g$) while the formula uses the equivalent function-of-function form built from the actual expressions.`,
+In the tool, both forms appear: the legend writes $(f \\circ g)(x) = f(g(x))$, and the explanation fills in the actual expressions.`,
       before: ``,
       after: ``,
       link: '',
@@ -202,9 +183,9 @@ Beyond these, composition is the algebraic backbone of category theory, group th
 
 [Function Transformations](!/functions/visual-tools/transformations) — visualizer for the affine composition pattern $a \\cdot f(b(x-h)) + k$. Composition with $bx - bh$ on the inside and $ay + k$ on the outside.
 
-**[Chain Rule](!/calculus/derivatives/rules#7)** — calculus theory for differentiating compositions. Reads directly from the inner-outer structure the picker exposes.
+**[Chain Rule](!/calculus/derivatives/rules#7)** — calculus theory for differentiating compositions. Reads directly from the inner-outer structure the two menus expose.
 
-**[Function Types](!/functions/families)** — the catalog of base [function families](!/functions/visual-tools/types) used as building blocks. Every entry in the picker comes from this catalog.
+**[Function Types](!/functions/families)** — the catalog of base [function families](!/functions/visual-tools/types) used as building blocks. Every entry in the menus comes from this catalog.
 
 [Domain of a Function](!/functions/visual-tools/domain) — composed functions often have restricted domains that neither original function had. The Domain visualizer helps reason about these restrictions.
 
@@ -230,7 +211,7 @@ Beyond these, composition is the algebraic backbone of category theory, group th
 
 That neutrality is what makes the identity the reference point for [inverse functions](!#the-inverse-pair-exponential-and-logarithm): a pair of functions are inverses precisely when their composition collapses to this do-nothing map.
 
-In the picker, choosing identity for either role is the fastest sanity check that you have the outer/inner reading right — whichever curve survives unchanged is the other function.`,
+In the menus, choosing identity for either role is the fastest sanity check that you have the outer/inner reading right — whichever curve survives unchanged is the other function.`,
       link: '',
     },
     obj12: {
@@ -279,7 +260,7 @@ Its inverse partnership with the [logarithm](!#composing-with-the-logarithm) col
     },
     obj16: {
       title: `Composing with the Logarithm`,
-      content: `The logarithm is the fussiest function in the picker — it demands positive input, so its compositions live or die by what the inner function delivers.`,
+      content: `The logarithm is the fussiest function in the menus — it demands positive input, so its compositions live or die by what the inner function delivers.`,
       before: ``,
       after: `As outer, $\\ln(x^2)$ survives everywhere except $x = 0$: the squaring feeds it positive values on both sides, doubling the log's usual half-line domain into two mirrored branches. This is the domain-**expansion** trick — the composed domain is bigger than the log's own.
 
@@ -323,7 +304,7 @@ Like the [quadratic](!#composing-with-the-quadratic), an inner $|x|$ forces even
     },
     obj20: {
       title: `Composing with the Square Root`,
-      content: `The square root brings the sharpest domain scissors in the picker: whatever the inner function sends below zero is simply cut away.`,
+      content: `The square root brings the sharpest domain scissors in the menus: whatever the inner function sends below zero is simply cut away.`,
       before: ``,
       after: `As outer, $\\sqrt{\\sin x}$ exists only where $\\sin x \\geq 0$ — the positive arches survive as rounded humps and the negative dips vanish entirely, leaving a curve that lives on alternating intervals $[2k\\pi, (2k{+}1)\\pi]$. As inner, $\\sin(\\sqrt{x})$ exists only for $x \\geq 0$ and oscillates ever more **slowly**, since $\\sqrt{x}$ feeds sine a decelerating input — the mirror image of the accelerating $\\sin(x^2)$.
 
@@ -378,7 +359,7 @@ Note the coinciding curves in the scene: the blue and amber graphs are identical
   const faqQuestions = {
     obj1: {
       question: "What does the Function Composition Visualizer do?",
-      answer: "It plots both compositions of two chosen functions on the same graph — f composed with g in blue and g composed with f in amber — so you can see how the order changes the result. Ten base functions are available for each role, the outer f and the inner g, and the info panel shows the symbolic forms of both compositions side by side."
+      answer: "It draws both orders of composing two functions, f(g(x)) in blue and g(f(x)) in amber, so you can see that they usually differ. Pick the outer and the inner function from two menus of ten, trace a single input through both steps, and read notes on notable pairs such as inverses or the identity."
     },
     obj2: {
       question: "What is function composition?",
@@ -390,11 +371,11 @@ Note the coinciding curves in the scene: the blue and amber graphs are identical
     },
     obj4: {
       question: "How do I read f of g of x correctly?",
-      answer: "Read it inside-out: g acts on x first, producing g of x; then f acts on that result. In the circle notation f circle g, the function next to the x — that is g — is applied first, and f wraps around the outside. The picker labels Outer and Inner reinforce this: outer is applied second, inner is applied first."
+      answer: "Read it inside-out: g acts on x first, producing g of x; then f acts on that result. In the circle notation f circle g, the function next to the x — that is g — is applied first, and f wraps around the outside. The menu labels Outer f and Inner g reinforce this: outer is applied second, inner is applied first."
     },
     obj5: {
       question: "When does composition simplify?",
-      answer: "Composition simplifies dramatically for inverse pairs — for example exponential and logarithm collapse to the identity. With the identity function on either side, the composition equals the other function. Same function on both sides makes the two compositions equal trivially. The visualizer flags these special cases automatically in the info panel."
+      answer: "Composition simplifies dramatically for inverse pairs — for example exponential and logarithm collapse to the identity. With the identity function on either side, the composition equals the other function. Same function on both sides makes the two compositions equal trivially. The visualizer flags these special cases automatically in its explanation."
     },
   }
 
@@ -414,12 +395,12 @@ Note the coinciding curves in the scene: the blue and amber graphs are identical
         "priceCurrency": "USD"
       },
       "featureList": [
-        "Two independent pickers for outer f and inner g, each with ten base functions",
-        "Four curves available: f, g, f composed with g, and g composed with f",
-        "Toggleable legend chips for each curve",
-        "Live symbolic expressions of both compositions",
-        "Automatic notes for special pairs: identity, inverses, same-function cases",
-        "Side info panel with explanation and reading guide for composition notation"
+        "Two menus for the outer f and the inner g, each with ten base functions",
+        "Both compositions drawn at once: f(g(x)) in blue and g(f(x)) in amber",
+        "A traced input that follows one value through both steps, and says when it falls outside the domain",
+        "f and g alone available as dashed curves",
+        "Automatic notes for special pairs: identity, inverses, the same function twice, square root with square",
+        "A Concepts tab on composition, reading the graph, and the domain of a composite"
       ],
       "author": {
         "@type": "Organization",
@@ -547,99 +528,69 @@ Note the coinciding curves in the scene: the blue and amber graphs are identical
   };
 
   const instructions = [
-    'The picker on the left has two lists of ten functions: **Outer** ($f$, applied second) and **Inner** ($g$, applied first). [Learn more about picking the functions](!#picking-outer-and-inner-functions)',
-    'The plot shows $f \\circ g$ in solid blue and $g \\circ f$ in solid amber; $f$ and $g$ alone can be added as dashed reference curves. [Learn more about getting started](!#getting-started-with-the-visualizer)',
-    'The **legend chips** under the plot show or hide each of the four curves and print its current formula. [Learn more about the legend chips](!#the-legend-chips)',
-    'The **S**, **M**, **L** and **XL** buttons set the height of the plot. [Learn more about the plot panel](!#getting-started-with-the-visualizer)',
-    'The info panel has three tabs: **Explanation** writes out both compositions, **Families** describes the two chosen functions, and **Guide** explains how to read the graph. [Learn more about the info panel](!#getting-started-with-the-visualizer)',
-    'Some pairs are flagged in the info panel: the same function on both sides, the identity, and inverse pairs such as $e^x$ and $\\ln x$. [Learn more about the special cases](!#special-cases-the-tool-highlights)',
+    'Pick the **Outer f** (applied second) and the **Inner g** (applied first) in the two menus at the top. [Learn more about picking the pair](!#picking-outer-and-inner-functions)',
+    'The graph shows $f(g(x))$ in blue and $g(f(x))$ in amber; usually they differ, because the order matters. [Learn more about why order matters](!#why-order-matters)',
+    'The tabs **Trace f ∘ g** and **Trace g ∘ f** follow one input $p$ through both steps; the switch **f and g alone** draws the two parts. [Learn more about tracing](!#tracing-an-input-and-the-switches)',
+    'The explanation gives both composites and flags notable pairs — the same function twice, the identity, inverses. [Learn more about the special cases](!#special-cases-the-tool-highlights)',
   ]
 
-  /* Animated demos (ToolDemoPlayer v3) against the real FunctionComposition tool
-     (opens on Quadratic ∘ Sine). Picker buttons repeat per side:
-     nth 0 = Outer (f), nth 1 = Inner (g). Legend chips: button text = label + formula. */
+  /* Animated demos (ToolDemoPlayer v3) against the Concept tool (ConceptShell with
+     the composition data). It opens on Outer x², Inner sin, tab Trace f ∘ g, p = 1.
+     The two menus are <select>s: Outer f is the first, Inner g the second. */
+  const OUTER = { css: 'select', nth: 0 }, INNER = { css: 'select', nth: 1 }
   const demos = {
+    'getting-started-with-the-visualizer': {
+      title: 'Tracing one input',
+      script: [
+        { say: `f(g(x)) = (sin x)², blue
+g(f(x)) = sin(x²), amber.
+Two different curves.` },
+        { wait: 2800 },
+        { say: `DRAG p → 2
+First g(2) = 0.91, then f(0.91) = 0.83:
+the blue dot is the answer.` },
+        { slide: { range: 0 }, to: 2, ms: 1500 },
+        { wait: 2800 },
+        { say: `TAP Trace g ∘ f
+The other order: f(2) = 4, then g(4) = −0.76.` },
+        { click: { button: 'Trace g' } },
+        { wait: 2800 },
+      ],
+    },
     'picking-outer-and-inner-functions': {
       title: 'Outer, inner, order',
       script: [
-        { say: `TAP Outer: Square root
-f∘g = √(sin x).
-Defined only where sin x ≥ 0.` },
-        { click: { button: 'Square root', exact: true, nth: 0 } },
-        { wait: 2600 },
-        { say: `TAP Inner: Quadratic
-f∘g = √(x²) = |x|. V shape.
-g∘f = (√x)² = x, only for x ≥ 0.` },
-        { click: { button: 'Quadratic', exact: true, nth: 1 } },
-        { wait: 3000 },
-        { say: `TAP Outer: Exponential
-f∘g = e^(x²). g∘f = (eˣ)².
-Order changes the curve.` },
-        { click: { button: 'Exponential', exact: true, nth: 0 } },
-        { wait: 2800 },
-        { say: `TAP Inner: Logarithmic
-Inverse pair. e^(ln x) = x, ln(eˣ) = x.
-Both curves on y = x.` },
-        { click: { button: 'Logarithmic', exact: true, nth: 1 } },
-        { wait: 3000 },
-        { say: `TAP Inner: Exponential
-Same function both sides.
-f∘g = g∘f. Curves coincide.` },
-        { click: { button: 'Exponential', exact: true, nth: 1 } },
-        { wait: 2800 },
+        { say: `PICK Outer √x, Inner x²
+√(x²) = |x|: the blue V.
+(√x)² = x only for x ≥ 0: amber half line.` },
+        { set: OUTER, value: 'sqrt' },
+        { set: INNER, value: 'quadratic' },
+        { wait: 3400 },
+        { say: `PICK Outer eˣ, Inner ln x
+Inverses: both orders give the line y = x,
+one of them only for x > 0.` },
+        { set: OUTER, value: 'exponential' },
+        { set: INNER, value: 'logarithmic' },
+        { wait: 3400 },
       ],
     },
-    'the-legend-chips': {
-      title: 'Legend chips',
+    'tracing-an-input-and-the-switches': {
+      title: 'Outside the domain',
       script: [
-        { say: `TAP chip f
-Dashed gray: x² alone.` },
-        { click: { button: 'fx²', exact: true } },
-        { wait: 2400 },
-        { say: `TAP chip g
-Dashed teal: sin x alone.
-Inputs to both compositions.` },
-        { click: { button: 'gsin(x)', exact: true } },
-        { wait: 2600 },
-        { say: `TAP chip f∘g
-Blue (sin x)² hidden.
-Chip dims.` },
-        { click: { button: 'f∘g', nth: 0 } },
-        { wait: 2400 },
-        { say: `TAP chip g∘f
-Amber sin(x²) hidden.
-f and g only.` },
-        { click: { button: 'g∘f', nth: 0 } },
-        { wait: 2400 },
-      ],
-    },
-    'getting-started-with-the-visualizer': {
-      title: 'Plot size and info panel',
-      script: [
-        { say: `TAP L
-Taller plot.
-Same curves, more room.` },
-        { click: { button: 'L', exact: true } },
-        { wait: 2400 },
-        { say: `TAP S
-Compact plot.` },
-        { click: { button: 'S', exact: true } },
-        { wait: 2200 },
-        { say: `TAP Families
-One line per chosen function:
-its role as outer and as inner.` },
-        { click: { button: 'Families', exact: true } },
+        { say: `PICK Outer ln x, Inner sin x
+ln(sin x) exists only where sin x > 0.` },
+        { set: OUTER, value: 'logarithmic' },
+        { set: INNER, value: 'sine' },
         { wait: 2800 },
-        { say: `TAP Guide
-How to read the four curves
-and the chips.` },
-        { click: { button: 'Guide', exact: true } },
-        { wait: 2600 },
-        { say: `TAP Explanation
-Both compositions written out.
-Why the order matters.` },
-        { click: { button: 'Explanation', exact: true } },
-        { wait: 2600 },
+        { say: `DRAG p → −1
+sin(−1) = −0.84, and ln is not defined there:
+−1 is outside the domain of f ∘ g.` },
+        { slide: { range: 0 }, to: -1, ms: 1500 },
+        { wait: 3000 },
+        { say: `TICK f and g alone
+The two parts appear, dashed.` },
+        { set: { css: 'input[type="checkbox"]', nth: 0 }, value: true },
+        { wait: 2400 },
       ],
     },
   }
@@ -679,10 +630,9 @@ export default function FunctionCompositionPage({ instructions, demos,relatedToo
       script={demos[id].script}
       title={demos[id].title}
       label={`Demo: ${demos[id].title}`}
-      scale={0.6}
       renderText={processContent}
     >
-      <FunctionComposition explanations={explanations}/>
+      <ConceptShell concept={compositionConcept} height={560} />
     </ToolDemoPlayer>
   )
   const withDemo = (row) => ({ ...row, content: [demo(row.id), ...row.content] })
@@ -693,7 +643,7 @@ export default function FunctionCompositionPage({ instructions, demos,relatedToo
   const genericSections = [
     { id:'getting-started-with-the-visualizer',      title:sectionsContent.obj1.title,  link:sectionsContent.obj1.link,  content:[demo('getting-started-with-the-visualizer'), sectionsContent.obj1.content] },
     { id:'picking-outer-and-inner-functions',        title:sectionsContent.obj2.title,  link:sectionsContent.obj2.link,  content:[demo('picking-outer-and-inner-functions'), sectionsContent.obj2.content] },
-    { id:'the-legend-chips',                         title:sectionsContent.obj3.title,  link:sectionsContent.obj3.link,  content:[demo('the-legend-chips'), sectionsContent.obj3.content] },
+    { id:'tracing-an-input-and-the-switches',                         title:sectionsContent.obj3.title,  link:sectionsContent.obj3.link,  content:[demo('tracing-an-input-and-the-switches'), sectionsContent.obj3.content] },
     { id:'why-order-matters',                        title:sectionsContent.obj4.title,  link:sectionsContent.obj4.link,  content:[sectionsContent.obj4.content] },
     { id:'special-cases-the-tool-highlights',        title:sectionsContent.obj5.title,  link:sectionsContent.obj5.link,  content:[sectionsContent.obj5.content] },
     { id:'domain-restrictions-in-composition',       title:sectionsContent.obj6.title,  link:sectionsContent.obj6.link,  content:[sectionsContent.obj6.content] },
@@ -770,12 +720,13 @@ export default function FunctionCompositionPage({ instructions, demos,relatedToo
       <br/>
       <h1 className='title' style={{marginTop:'0px',marginBottom:'0px'}}>Composition of Functions</h1>
    <div style={{width:'80%', margin:'auto'}}>
-     <ExplanationDetails title='How to use' instructions={instructions} accent='#4F46E5' />
+     <ExplanationDetails title='How to use' instructions={instructions} accent='#2563EB' />
    </div>
    <br/>
       <br/>
-      <FunctionComposition explanations={explanations}/>
-      <br/>
+      <div style={{ width: '94%', maxWidth: 1280, margin: '0 auto 300px' }}>
+        <ConceptShell concept={compositionConcept} height={660} />
+      </div>
       <SectionTableOfContents sections={genericSections}
         showSecondaryNav={true}
         secondaryNavMode="siblings"

@@ -2995,7 +2995,7 @@ $$z^{-1} = \\frac{3 - 4i}{25} = \\frac{3}{25} - \\frac{4}{25}i$$]@`,
             source="/complex-numbers/multiplicative-inverse"
             related={false}
           >
-            <ConceptCompare data={conjugateVsInverse} variant="versus" theme={conjugateVsInverseTheme} />
+            <ConceptCompare data={conjugateVsInverse} variant="table" theme={conjugateVsInverseTheme} />
           </DiagramFrame>,
           `@academic[punchline:The inverse and the conjugate always point the same way; they differ only in length, and agree only on the unit circle.]@`,
         ]

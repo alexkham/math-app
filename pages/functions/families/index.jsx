@@ -2563,7 +2563,9 @@ Zeros (if real) are found by factoring, completing the square, or the quadratic 
 
 @academic[rule_plain:The discriminant $b^2 - 4ac$ determines whether there are two, one, or no real zeros.]@
 
-The parent quadratic function is $f(x) = x^2$ — vertex at the origin, opening upward.`,
+The parent quadratic function is $f(x) = x^2$ — vertex at the origin, opening upward.
+
+To move the coefficients and watch the parabola respond, try the [quadratic explorer](https://functionsexplorer.com/explore/quadratic); for the vertex of your own quadratic, use the [vertex calculator](https://functionsexplorer.com/calculators/vertex). Both are on Functions Explorer.`,
     before: ``,
     after: ``,
     link: '',
@@ -2831,7 +2833,9 @@ The natural exponential $f(x) = e^x$ uses base $e \\approx 2.718$. It is ubiquit
 
 Exponential functions $b^x$ (with $a = 1$) are [inverses](!/functions/inverse) of logarithmic functions with the same base. This connection makes logarithms essential for solving exponential equations.
 
-Detailed treatment appears in the algebra section on exponential functions.`,
+Detailed treatment appears in the algebra section on exponential functions.
+
+To change the base and the shifts and watch the curve respond, try the [exponential explorer](https://functionsexplorer.com/explore/exponential) on Functions Explorer.`,
     before: ``,
     after: ``,
     link: '',
@@ -2866,7 +2870,9 @@ The rule turns one multiplication into one addition. For example, $\\log(1000) =
 
 This property underlies their historical use in computation and their modern role in scaling (decibels, pH, Richter scale).
 
-Detailed treatment appears in the algebra section on logarithms.`,
+Detailed treatment appears in the algebra section on logarithms.
+
+To change the base and the shifts and watch the curve respond, try the [logarithmic explorer](https://functionsexplorer.com/explore/logarithmic) on Functions Explorer.`,
     before: ``,
     after: ``,
     link: '',
@@ -2900,7 +2906,9 @@ All trigonometric functions are periodic, repeating their values at regular inte
 
 [Inverse trigonometric functions](!/functions/inverse) exist on restricted domains where the original functions are one-to-one.
 
-Detailed treatment appears in the trigonometry section.`,
+Detailed treatment appears in the trigonometry section.
+
+To see amplitude, period and phase shift change the graph, try the [sine and cosine explorer](https://functionsexplorer.com/explore/sine-cosine) and the [tangent explorer](https://functionsexplorer.com/explore/tangent); the [inverse trigonometric explorer](https://functionsexplorer.com/explore/inverse-trigonometric) shows the restricted pieces and their inverses. All three are on Functions Explorer.`,
     before: ``,
     after: ``,
     link: '',
@@ -2933,7 +2941,9 @@ Periodicity:
 
 Each family has its natural applications. Linear for constant rates. Quadratic for projectile motion. Exponential for growth and decay. Trigonometric for cycles. Choosing the right family is the first step in mathematical modeling.
 
-The table below puts the growth ranking in compact form with representative examples — handy when comparing how fast different families ultimately grow.`,
+The table below puts the growth ranking in compact form with representative examples — handy when comparing how fast different families ultimately grow.
+
+To put two families side by side on your own inputs, use the [function comparison tool](https://functionsexplorer.com/compare) on Functions Explorer.`,
     before: ``,
     after: ``,
     link: '',

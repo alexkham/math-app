@@ -9,6 +9,7 @@ import {
   renderSVG, analyzeFunction, valueAt, markersIn, antiderivative, integrate, texToText,
   sceneHash, readSceneHash, unpackScene, pickFunction, functionRows, numberText
 } from '../index.js';
+import { makeTransform, viewBounds } from '../index.js';
 import { getTheme } from '../../themes/themes.js';
 import { LAB_CASES } from '../../shells/labCases.js';
 
@@ -277,14 +278,20 @@ const wy = sy => VIEW.cy - (sy - H / 2) * VIEW.uy;
     check('tan zoomed in 1000×: two branches, nothing joins them', L.paths.length === 2 && longestVisiblePiece(L) < 20, `paths ${L.paths.length}, longest ${longestVisiblePiece(L).toFixed(1)}`);
   }
   {
-    // KNOWN GAP, reported not checked. 1000× out there are about 8
-    // branches of tan per pixel. An honest picture is a dense set of
-    // near-vertical strokes; the point sampler sees only values near 0
-    // and draws an almost flat line. Fixing it needs interval
-    // arithmetic (Part 2, phase 12) or an oscillation test.
+    // 1000× out there are about 8 branches of tan per pixel: the honest
+    // picture is every column filled from top to bottom.
     const view = { cx: 0, cy: 0, ux: 25, uy: 25 };
     const g = computeGeometry(compileScene(createScene({ expressions: ['y = tan(x)'], view })), view, W, H);
-    console.log(`known gap: tan zoomed out 1000× gives ${g.layers[0].paths.length} paths from ${g.stats.evals} evaluations (an honest picture needs thousands of strokes)`);
+    const full = g.layers[0].paths.filter(p => p.length === 4 && p[1] < 0 && p[3] > H).length;
+    check('tan zoomed out 1000×: every pixel column is filled top to bottom', full >= W - 2, `${full} of ${W} columns`);
+    const v2 = { cx: 0, cy: 0, ux: 0.025, uy: 0.025 };
+    const s1000 = computeGeometry(compileScene(createScene({ expressions: ['y = sin(1000x)'], view: v2 })), v2, W, H).layers[0];
+    let lo = Infinity, hi = -Infinity;
+    for (const p of s1000.paths) { lo = Math.min(lo, p[1], p[3]); hi = Math.max(hi, p[1], p[3]); }
+    const T = makeTransform(viewBounds(v2, W, H), W, H);
+    check('sin(1000x): a band from −1 to 1 in every column', s1000.paths.length >= W - 2 && Math.abs(T.wy(lo) - 1) < 0.02 && Math.abs(T.wy(hi) + 1) < 0.02, `${s1000.paths.length} columns, ${T.wy(hi).toFixed(3)} to ${T.wy(lo).toFixed(3)}`);
+    const plain = computeGeometry(compileScene(createScene({ expressions: ['y = sin(x)'], view: v2 })), v2, W, H).layers[0];
+    check('an ordinary curve is still one line, not a band', plain.paths.length === 1 && !plain.bands);
   }
   {
     const view = { cx: 0, cy: 0, ux: 25, uy: 25 };
@@ -562,11 +569,145 @@ const wy = sy => VIEW.cy - (sy - H / 2) * VIEW.uy;
   const strips = conceptMarks([{ type: 'polygon', repeat: { index: 'j', count: 'n' }, points: [{ x: 'a + j dx', y: 0 }, { x: 'a + j dx', y: 'f(a + (j + p) dx)' }, { x: 'a + (j + 1) dx', y: 'f(a + (j + q) dx)' }, { x: 'a + (j + 1) dx', y: 0 }] }], left);
   check('concept: a mark made once per strip', strips.length === 6 && strips[2].points[1][0] === 1 && strips[2].points[1][1] === 1 && strips[2].points[2][0] === 1.5, JSON.stringify(strips[2]));
   check('concept: decimals asked for in a sentence', conceptText('S = {{S | 4}}, about {{S}}, dx {{dx | 0}}', left) === 'S = 6.875, about 6.88, dx 1' || conceptText('S = {{S | 4}}, about {{S}}', left) === 'S = 6.875, about 6.88', conceptText('S = {{S | 4}}, about {{S}}, dx {{dx | 0}}', left));
+  {
+    const lesson = getTheme('lesson');
+    const plain = sceneToSVG({ expressions: ['y = ln(x)'], view: VIEW }, lesson, { width: 400, height: 300 });
+    const marked = sceneToSVG({ expressions: ['y = ln(x)'], view: VIEW }, lesson, { width: 400, height: 300, annotations: [{ type: 'axisX', from: 0, to: Infinity, openFrom: true, color: '#2563EB' }] });
+    const count = (svg, tag) => (svg.match(new RegExp('<' + tag, 'g')) || []).length;
+    check('a stretch of the x-axis is drawn thick with one end mark', count(marked, 'line') + count(marked, 'path') > count(plain, 'line') + count(plain, 'path') && count(marked, 'circle') === count(plain, 'circle') + 1 && marked.includes('stroke-width="6"'), count(marked, 'circle') + ' / ' + count(plain, 'circle'));
+    const dom = compileScene(createScene({ expressions: ['a = 1', 'k = 0', 'b = -1', 'h = 2', 'p = 3', 'f(x) = ln(x)', 'g(x) = a f(b (x - h)) + k'] }));
+    const sc = conceptScope({ values: { a: 1, k: 0, b: -1, h: 2, p: 3 }, functions: dom.F, derived: [{ name: 'inside', value: 'abs(g(p)) < 1e300 ? 1 : 0' }] });
+    const sc2 = conceptScope({ values: { a: 1, k: 0, b: -1, h: 2, p: 1 }, functions: dom.F, derived: [{ name: 'inside', value: 'abs(g(p)) < 1e300 ? 1 : 0' }] });
+    check('concept: a test point outside and inside a domain', sc.inside === 0 && sc2.inside === 1, sc.inside + ' ' + sc2.inside);
+  }
   const styled = compileScene(createScene({ expressions: [{ text: 'y = x', dashed: true, width: 1.5 }] }));
   check('a row can say how its line is drawn', styled.items[0].dashed === true && styled.items[0].width === 1.5);
   const tf = compileScene(createScene({ expressions: ['a = 2', 'b = 1', 'h = 1', 'k = 3', 'f(x) = x^2', 'g(x) = a f(b (x - h)) + k'] }));
   const g = tf.items.find(it => it.type === 'curveX' && Math.abs(it.f(2) - 5) < 1e-9);
   check('concept: g(x) = a f(b (x - h)) + k is read as a transformation of f', !!g, JSON.stringify(Object.values(tf.rows).map(r => r.kind + (r.error ? ': ' + r.error : ''))));
+}
+
+// ── scenario: steps that add up ──
+{
+  const { scenarioState, scenarioTiming, scenarioFrame } = await import('../index.js');
+  const sc = {
+    scene: { expressions: [{ id: 'h', text: 'h = 2' }, { id: 'f', text: 'f(x) = x^2/2' }, { id: 'sec', text: 'y = x', hidden: true }], view: { cx: 0, cy: 0, ux: 0.03, uy: 0.03 } },
+    steps: [
+      { title: 'one' },
+      { title: 'two', show: ['sec'], rows: { sec: 'y = 2x' }, marks: [{ type: 'point', x: 1, y: 1 }] },
+      { title: 'three', animate: { h: { to: 0.5, seconds: 4 } } },
+      { title: 'four', view: { cx: 1, ux: 0.003, uy: 0.003 }, set: { h: 0.1 }, hold: 2 }
+    ]
+  };
+  const s0 = scenarioState(sc, 0), s1 = scenarioState(sc, 1), s2 = scenarioState(sc, 2), s3 = scenarioState(sc, 3);
+  check('scenario: a row hidden at the start appears at its step, rewritten', s0.expressions[2].hidden === true && s1.expressions[2].hidden === false && s1.expressions[2].text === 'y = 2x');
+  check('scenario: marks stay from the step that set them', s0.marks.length === 0 && s1.marks.length === 1 && s3.marks.length === 1);
+  check('scenario: values and view add up over the steps', s2.values.h === 0.5 && s3.values.h === 0.1 && s3.view.cx === 1 && s3.view.cy === 0 && s2.view.ux === 0.03);
+  check('scenario: going back is the same as never having gone on', JSON.stringify(scenarioState(sc, 1).expressions) === JSON.stringify(s1.expressions) && scenarioState(sc, 99).index === 3 && scenarioState(sc, -5).index === 0);
+  const t2 = scenarioTiming(sc, 2), t3 = scenarioTiming(sc, 3), t0 = scenarioTiming(sc, 0);
+  check('scenario: how long a step moves and stays', t2.moving === 4 && t2.stay === 5 && t0.moving === 0 && t0.stay === 4 && t3.stay === 2 && t3.moving > 0, JSON.stringify([t0, t2, t3]));
+  const from = { values: { h: 2 }, view: s1.view };
+  const mid = scenarioFrame(s2, from, 2), end = scenarioFrame(s2, from, Infinity), start = scenarioFrame(s2, from, 0);
+  check('scenario: a slider moves from where it was to where the step sends it', start.values.h === 2 && Math.abs(mid.values.h - 1.25) < 1e-9 && end.values.h === 0.5 && end.scene.expressions[0].text === 'h = 0.5' && mid.scene.expressions[0].text === 'h = 1.25', JSON.stringify([start.values, mid.values, end.scene.expressions[0].text]));
+  const zoom = scenarioFrame(s3, { values: { h: 0.5 }, view: s2.view }, 0.4);
+  check('scenario: the view glides to its new place', zoom.view.cx > 0 && zoom.view.cx < 1 && zoom.view.ux < 0.03 && zoom.view.ux > 0.003 && scenarioFrame(s3, { view: s2.view }, 5).view.ux === 0.003, JSON.stringify(zoom.view));
+  const drawn = compileScene(end.scene);
+  check('scenario: the frame is a scene that can be drawn', drawn.items.length === 2 && Math.abs(drawn.S.h - 0.5) < 1e-12, String(drawn.items.length));
+}
+
+// ── calculator with graph: computing tasks ──
+{
+  const { computeTask } = await import('../index.js');
+  const drawable = r => { const c = compileScene(createScene({ expressions: r.rows })); return Object.values(c.rows).every(x => x.kind !== 'error'); };
+  const d = computeTask('derivative', { f: 'x^3 - 3x' });
+  check('compute: derivative, as a row that can be drawn', d.ok && d.rows.length === 1 && drawable(d) && /3/.test(d.result[0].tex), JSON.stringify(d.rows));
+  const t = computeTask('tangent', { f: 'x^2/2', x0: 1 });
+  check('compute: tangent of x^2/2 at 1 is y = x - 0.5', t.ok && t.result[0].tex === 'y = x - 0.5' && drawable(t) && t.marks.length === 1, t.result[0] && t.result[0].tex);
+  const r = computeTask('roots', { f: 'x^2 - 2' });
+  check('compute: roots of x^2 - 2', r.ok && r.marks.length === 2 && r.result[0].tex.includes('1.4142'), r.result[0] && r.result[0].tex);
+  const i = computeTask('integral', { f: 'x^2', a: 0, b: 3 });
+  check('compute: integral of x^2 from 0 to 3 is 9', i.ok && /approx 9$/.test(i.result[0].tex), i.result[0] && i.result[0].tex);
+  check('compute: an integral across a pole is refused', !computeTask('integral', { f: '1/x', a: -1, b: 1 }).ok);
+  const a = computeTask('area', { f: 'x^2', g: 'x + 2', a: -3, b: 3 });
+  check('compute: area between x^2 and x + 2 on -3..3 is 15, crossings -1 and 2', a.ok && /approx 15$/.test(a.result[0].tex) && a.result[1].tex.includes('x = -1') && drawable(a), JSON.stringify(a.result));
+  check('compute: a formula that cannot be read is an error, not a crash', computeTask('derivative', { f: 'x +' }).ok === false);
+}
+
+// ── illustrations: saved scenes to lesson pictures ──
+{
+  const { illustration, illustrationFrame, checkIllustrations, whereUsed } = await import('../../illustration-build.js');
+  const { readFileSync, readdirSync } = await import('node:fs');
+  const dir = new URL('../../../../api/db/repositories/saved-scenes/', import.meta.url);
+  const examples = readdirSync(dir).filter(f => f.endsWith('.json')).flatMap(f => JSON.parse(readFileSync(new URL(f, dir), 'utf8')));
+  check('illustrations: the saved scenes in repositories/saved-scenes have no problems', checkIllustrations(examples).length === 0, checkIllustrations(examples).join('; '));
+  const a = illustration(examples[0]), b = illustration(JSON.parse(JSON.stringify(examples[0])));
+  check('illustrations: the same saved scene gives the same picture, character for character', a.svg === b.svg && a.svg.length > 1000);
+  check('illustrations: drawn at 440 x 300 with larger labels', a.svg.includes('viewBox="0 0 440 300"') && a.svg.includes('font-size="13"'), a.svg.slice(0, 220));
+  const html = illustrationFrame(examples[0], { text: 'Look:', tools: { calculator: '/calc' } });
+  check('illustrations: placed in the site frame with one picture and a link naming the saved scene', (html.match(/<svg[ >]/g) || []).length === 1 && html.includes('href="/calc?scene=parabola-vertex"') && html.includes('data-scene-id="parabola-vertex"') && html.includes('Open in Calculator'));
+  check('illustrations: link: packed carries the whole scene instead', illustrationFrame(examples[0], { tools: { calculator: '/calc' }, link: 'packed' }).includes('href="/calc#scene='));
+  const { readSavedScene, readSceneLink, sceneHash: hashOf } = await import('../index.js');
+  const opened = readSavedScene('?scene=parabola-vertex', examples);
+  check('a saved scene opens by its id', !!opened && opened.expressions[0].text === examples[0].scene.expressions[0].text && opened.view.cy === examples[0].scene.view.cy);
+  check('an unknown id opens nothing', readSavedScene('?scene=nothing-here', examples) === null && readSavedScene('', examples) === null);
+  const byId = readSceneLink({ pathname: '/calc', search: '?a=1&scene=ln-domain', hash: '' }, examples);
+  check('after opening by id the address keeps its other parts', byId && byId.from === 'saved' && byId.address === '/calc?a=1', JSON.stringify(byId && byId.address));
+  const packed = readSceneLink({ pathname: '/calc', search: '?scene=ln-domain', hash: hashOf({ expressions: ['y = x'] }) }, examples);
+  check('a scene packed in the link wins over an id', packed && packed.from === 'link' && packed.scene.expressions[0].text === 'y = x');
+  check('illustrations: where a saved scene is used', whereUsed(examples, 'ln-domain')[0] === '/test52#third');
+  const bad = checkIllustrations([{ id: 'x', title: 't', subject: 's', concept: 'c', scene: { expressions: ['y = x +'] }, usedOn: [] }, { id: 'x', title: 't', subject: 's', concept: 'c', scene: { expressions: ['y = x'] }, usedOn: [{ page: '/p' }] }]);
+  check('illustrations: problems are found (bad row, empty usedOn, repeated id)', bad.some(p => /cannot be read/.test(p)) && bad.some(p => /usedOn/.test(p)) && bad.some(p => /used twice/.test(p)), bad.join('; '));
+}
+
+// ── typing gaps closed: sin²x, f', ∞, ≠ ──
+{
+  const valueOf = (rows, x) => { const c = compileScene(createScene({ expressions: rows })); const it = c.items[c.items.length - 1]; return it && it.f ? it.f(x) : NaN; };
+  const near = (a, b) => Math.abs(a - b) < 1e-6;
+  check('sin x^2 is sin(x^2), as in Desmos', near(valueOf(['y = sin x^2'], 1.5), Math.sin(2.25)) && near(valueOf(['y = sin 2x^2'], 1), Math.sin(2)) && near(valueOf(['y = cos x^(1/2)'], 4), Math.cos(2)) && near(valueOf(['y = sin x'], 1), Math.sin(1)) && near(valueOf(['y = (sin x)^2'], 1), Math.sin(1) ** 2));
+  check('sin^2 x is (sin x)^2', near(valueOf(['y = sin^2 x'], 1), Math.sin(1) ** 2) && near(valueOf(['y = 3sin^2(2x) + 1'], 1), 3 * Math.sin(2) ** 2 + 1));
+  check('sin^-1 x is arcsin x', near(valueOf(['y = sin^-1 x'], 0.5), Math.asin(0.5)) && near(valueOf(['y = cos^(-1)(x)'], 0.5), Math.acos(0.5)));
+  check("f'(x) and f''(x) of a scene function", near(valueOf(['f(x) = x^3', "y = f'(x)"], 2), 12) && Math.abs(valueOf(['f(x) = x^3', "y = f''(x)"], 2) - 12) < 1e-4 && near(valueOf(['f(x) = x^3', 'y = f′(x)'], 1), 3));
+  check('∞ in a restriction', valueOf(['y = x {0 < x < ∞}'], 3) === 3 && Number.isNaN(valueOf(['y = x {0 < x < ∞}'], -3)));
+  check('≠ in a restriction', valueOf(['y = x^2 {x ≠ 1}'], 2) === 4 && Number.isNaN(valueOf(['y = x^2 {x ≠ 1}'], 1)));
+  const neq = compileScene(createScene({ expressions: ['y ≠ x'] }));
+  check('≠ outside a restriction says so', Object.values(neq.rows)[0].kind === 'error' && /restriction/.test(Object.values(neq.rows)[0].error));
+  check('typeset: sin², primes, ∞, ≠', rowToTex('y = sin^2 x') === 'y=\\sin^{2}\\left(x\\right)' && rowToTex("y = f''(x)", scanDefinitions(['f(x) = x'])).includes("f''") && rowToTex('y = x {0 < x < ∞}').includes('\\infty') && rowToTex('y = x {x ≠ 1}').includes('\\ne'), rowToTex('y = sin^2 x'));
+  const { texToText } = await import('../texinput.js');
+  check('from the editor: primes, ≠, ∞, sin^2', texToText('f^{\\prime}\\left(x\\right)') === "f'(x)" && texToText('x\\ne 1') === 'x!= 1' && texToText('x<\\infty') === 'x<Infinity' && texToText('\\sin^{2}x') === 'sin^2x', [texToText('f^{\\prime}\\left(x\\right)'), texToText('x\\ne 1')].join(' | '));
+}
+
+// ── implicit curves that only touch zero ──
+{
+  const V = { cx: 0, cy: 0, ux: 0.01, uy: 0.01 };
+  const segsOf = text => { const g = computeGeometry(compileScene(createScene({ expressions: [text], view: V })), V, 600, 400); return (g.layers[0] && g.layers[0].segs) || []; };
+
+  const T = makeTransform(viewBounds(V, 600, 400), 600, 400);
+  const sq = segsOf('(x^2 + y^2 - 1)^2 = 0');
+  let off = 0, angles = new Set();
+  for (let i = 0; i < sq.length; i += 2) { const x = T.wx(sq[i]), y = T.wy(sq[i + 1]); if (Math.abs(Math.hypot(x, y) - 1) > 0.01) off++; angles.add(Math.round((Math.atan2(y, x) + Math.PI) * 10)); }
+  check('(x² + y² − 1)² = 0 is drawn as the whole circle', sq.length > 400 && off === 0 && angles.size >= 60, `${sq.length} numbers, ${off} off the circle, ${angles.size} of 63 directions`);
+  const line = segsOf('(x - y)^2 = 0');
+  let offLine = 0; for (let i = 0; i < line.length; i += 2) if (Math.abs(T.wx(line[i]) - T.wy(line[i + 1])) > 0.01) offLine++;
+  check('(x − y)² = 0 is drawn as the line y = x', line.length > 100 && offLine === 0);
+  check('an equation with no solution still draws nothing', segsOf('(x^2 + y^2)^2 + 1 = 0').length === 0);
+}
+
+// ── special points of every kind of curve ──
+{
+  const V = { cx: 0, cy: 0, ux: 0.02, uy: 0.02 };
+  const specialsOf = rows => computeGeometry(compileScene(createScene({ expressions: rows.map((t, i) => ({ id: 'r' + i, text: t })), view: V })), V, 600, 400, { selectedId: 'r0' }).specials;
+  const has = (ps, kind, x, y) => ps.some(p => p.kind === kind && Math.abs(p.x - x) < 1e-6 && Math.abs(p.y - y) < 1e-6);
+  const xg = specialsOf(['x = y^2 - 1']);
+  check('special points of x = g(y): axis crossings', has(xg, 'y-intercept', 0, 1) && has(xg, 'y-intercept', 0, -1) && has(xg, 'root', -1, 0), JSON.stringify(xg));
+  const circle = specialsOf(['x^2 + y^2 = 4']);
+  check('special points of an implicit curve: axis crossings', [[-2, 0, 'root'], [2, 0, 'root'], [0, 2, 'y-intercept'], [0, -2, 'y-intercept']].every(([x, y, k]) => has(circle, k, x, y)), JSON.stringify(circle));
+  const ell = specialsOf(['(cos(t), sin(t)/2)']);
+  check('special points of a parametric curve: crossings, top and bottom', has(ell, 'root', 1, 0) && has(ell, 'root', -1, 0) && has(ell, 'y-intercept', 0, 0.5) && ell.some(p => p.kind === 'max' && Math.abs(p.y - 0.5) < 1e-9), JSON.stringify(ell));
+  const card = specialsOf(['r = 1 + cos(theta)']);
+  check('special points of a polar curve: the top of a cardioid', card.some(p => p.kind === 'max' && Math.abs(p.x - 0.75) < 1e-4 && Math.abs(p.y - 1.299038) < 1e-4), JSON.stringify(card));
+  const r2 = Math.SQRT2;
+  check('a line meets a circle', has(specialsOf(['y = x', 'x^2 + y^2 = 4']), 'intersection', r2, r2) && has(specialsOf(['x^2 + y^2 = 4', 'y = x']), 'intersection', -r2, -r2));
+  check('a line meets x = g(y) and a parametric circle', specialsOf(['y = x/2', 'x = y^2 - 1']).filter(p => p.kind === 'intersection').length === 2 && has(specialsOf(['y = 0.5', '(cos(t), sin(t))']), 'intersection', Math.sqrt(3) / 2, 0.5));
 }
 
 // ── lesson figures (build-time helper) ──

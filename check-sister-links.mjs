@@ -1,6 +1,6 @@
 // check-sister-links.mjs
 //
-// Checks every link from this site to linearalgebranotes.com and calculatematrix.com
+// Checks every link from this site to linearalgebranotes.com, calculatematrix.com and functionsexplorer.com
 // against a snapshot of their pages and anchors (app/api/db/external/sister-sites.json).
 // Run: npm run check-links
 //
@@ -20,8 +20,8 @@ import { fileURLToPath } from 'url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const SNAPSHOT = path.join(ROOT, 'app/api/db/external/sister-sites.json');
-const HOSTS = ['linearalgebranotes.com', 'calculatematrix.com'];
-const URL_RE = /https?:\/\/(?:www\.)?(?:linearalgebranotes|calculatematrix)\.com[^\s)"'`<>\]]*/g;
+const HOSTS = ['linearalgebranotes.com', 'calculatematrix.com', 'functionsexplorer.com'];
+const URL_RE = /https?:\/\/(?:www\.)?(?:linearalgebranotes|calculatematrix|functionsexplorer)\.com[^\s)"'`<>\]]*/g;
 
 const snapshot = JSON.parse(fs.readFileSync(SNAPSHOT, 'utf8'));
 const pages = {};
@@ -65,7 +65,7 @@ for (const file of files) {
   });
 }
 
-console.log(`check-sister-links: ${total} link(s) to linearalgebranotes.com and calculatematrix.com in ${files.length} files.`);
+console.log(`check-sister-links: ${total} link(s) to linearalgebranotes.com, calculatematrix.com and functionsexplorer.com in ${files.length} files.`);
 if (errors.length) {
   console.error(`\n${errors.length} broken link(s):`);
   errors.forEach((e) => console.error(`  ${e}`));

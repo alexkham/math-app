@@ -17,7 +17,9 @@
 //     onViewport={bounds => …}   the visible rectangle, whenever it changes
 //     theme="default" | "dark" | "lesson" | "projector" | { …overrides }
 //     style={{ width: '100%', height: 420 }}
-//     onStats={({ ms, evals }) => …}
+//     onStats={({ ms, evals, offThread }) => …}
+//     offThread="auto" | "never" | "always"   heavy scenes are worked out in a
+//                background thread (auto: once one takes longer than 12 ms)
 //     ref={graphRef}     getSVG(), getPNG(), getView(), setView(), getScene(), getGeometryStats()
 //   />
 //
@@ -28,6 +30,7 @@ import {
   ensureScene, compileScene, computeGeometry, drawCanvas, renderSVG, setVariables, viewBounds
 } from '../engine/index.js';
 import { getTheme, rowColor } from '../themes/themes.js';
+import { useGeometry } from './useGeometry.js';
 
 const DEFAULT_INTERACTION = { pan: true, zoom: true, dragPoints: true, trace: true, select: true };
 const DEFAULT_OVERLAYS = { specialPoints: 'selected' };
@@ -56,7 +59,8 @@ const Graph = forwardRef(function Graph(props, ref) {
     style,
     className,
     onStats,
-    ariaLabel
+    ariaLabel,
+    offThread = 'auto'
   } = props;
 
   // ---------- the document: controlled or kept here ----------
@@ -125,10 +129,7 @@ const Graph = forwardRef(function Graph(props, ref) {
 
   const view = doc.view;
   const ready = size.W > 0 && size.H > 0;
-  const geometry = useMemo(
-    () => (ready ? computeGeometry(compiled, view, size.W, size.H, { selectedId, specialPoints: overlays.specialPoints, extraItems }) : null),
-    [ready, compiled, view, size, selectedId, overlays.specialPoints, extraItems]
-  );
+  const geometry = useGeometry({ compiled, doc, view, size, selectedId, specialPoints: overlays.specialPoints, extraItems, offThread });
   const geometryRef = useRef(geometry);
   geometryRef.current = geometry;
 
