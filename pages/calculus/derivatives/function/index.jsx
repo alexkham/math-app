@@ -26,6 +26,9 @@ import TheoremCard from '@/app/components/infographics/TheoremCard/TheoremCard'
 // FeatureMatrix 2026-11-14: replaces the table obj6Table ("The Derivative as Rate of Change"); converted from the table's own cells.
 const fm_obj6Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Context","features":[{"id":"c1","name":"Quantity f","type":"text"},{"id":"c2","name":"Derivative f'","type":"text"},{"id":"c3","name":"What f' reveals","type":"text"}],"items":[{"id":"r1","name":"General","values":{"c1":"quantity as a function of x","c2":"instantaneous rate of change at each x","c3":"where the quantity accelerates, plateaus, or reverses"}},{"id":"r2","name":"Kinematics","values":{"c1":"position s(t)","c2":"velocity s'(t)","c3":"stops (zeros), reversals (sign changes), maximum speed (extrema)"}},{"id":"r3","name":"Economics","values":{"c1":"total cost C(x)","c2":"marginal cost C'(x)","c3":"whether production costs are accelerating or stabilizing"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
+import { GraphSteps } from '@/app/components/graph-studio/lesson'
+import { sceneSteps } from '@/app/components/graph-studio/lesson-build'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary: How f and f' Correspond"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Behavior of f","features":[{"id":"c1","name":"Corresponding behavior of f'","type":"text"},{"id":"c2","name":"Note","type":"text"}],"items":[{"id":"r1","name":"f is increasing","values":{"c1":"f'(x) ≥ 0","c2":"graph of f' lies on or above the x-axis"}},{"id":"r2","name":"f is decreasing","values":{"c1":"f'(x) ≤ 0","c2":"graph of f' lies on or below the x-axis"}},{"id":"r3","name":"f has a local extremum at a","values":{"c1":"f'(a) = 0, or f' undefined at a","c2":"horizontal tangent on f when f'(a) = 0 (corner or cusp when f' is undefined)"}},{"id":"r4","name":"f has a local maximum","values":{"c1":"f' changes sign + → − (sufficient, not necessary)","c2":"f' crosses zero from above, or jumps from + to − at a corner or cusp"}},{"id":"r5","name":"f has a local minimum","values":{"c1":"f' changes sign − → + (sufficient, not necessary)","c2":"f' crosses zero from below, or jumps from − to + at a corner or cusp"}},{"id":"r6","name":"f is steep at a","values":{"c1":"|f'(a)| is large","c2":"f' graph far from the x-axis"}},{"id":"r7","name":"f is nearly flat at a","values":{"c1":"f'(a) ≈ 0","c2":"f' graph near the x-axis"}},{"id":"r8","name":"f is linear on an interval","values":{"c1":"f' is constant on that interval","c2":"horizontal segment on the graph of f'"}},{"id":"r9","name":"f is concave up","values":{"c1":"f' is increasing","c2":"slope of f is rising"}},{"id":"r10","name":"f is concave down","values":{"c1":"f' is decreasing","c2":"slope of f is falling"}},{"id":"r11","name":"f has an inflection point at a","values":{"c1":"f' has a local extremum at a","c2":"concavity of f flips"}},{"id":"r12","name":"f shifted vertically by C","values":{"c1":"f' is unchanged","c2":"vertical translation is invisible to the derivative"}}]};
@@ -833,8 +836,26 @@ const schemas = {
     conclusion: { text: "$f'(x) = 2x$", say: 'Input $x$, output the slope of the parabola at that $x$.' },
   };
 
+  // a small step-by-step graph for the section "Graphing f' from f" (Graph Studio lesson figure)
+  const gsFigures = {
+    slopeSteps: sceneSteps(
+      { expressions: [{ text: 'y = x^3 - 3x', color: '#2563EB', width: 2.5 }, { text: 'y = 3x^2 - 3', color: '#B45309', width: 2.25 }], view: { cx: 0, cy: 0, ux: 0.0125, uy: 0.025 } },
+      [
+        { text: 'Start with $f(x) = x^3 - 3x$ (blue). It rises, falls between $x = -1$ and $x = 1$, then rises again.', show: [0],
+          annotations: [{ type: 'point', x: -1, y: 2, style: 'solid', color: '#06357A', label: 'top' }, { type: 'point', x: 1, y: -2, style: 'solid', color: '#06357A', label: 'bottom' }] },
+        { text: 'Add $f\'(x) = 3x^2 - 3$ (amber). Where $f$ falls, between $-1$ and $1$, the graph of $f\'$ is below the axis; where $f$ rises, it is above.',
+          annotations: [{ type: 'xBand', from: -1, to: 1, color: '#B45309', opacity: 0.08 }] },
+        { text: 'At the top and at the bottom of $f$ the slope is $0$, so $f\'$ crosses the axis exactly there: at $x = -1$ and $x = 1$.',
+          annotations: [{ type: 'vline', x: -1, dashed: true, color: '#94a3b8', width: 1 }, { type: 'vline', x: 1, dashed: true, color: '#94a3b8', width: 1 }, { type: 'point', x: -1, y: 2, style: 'solid', color: '#06357A' }, { type: 'point', x: 1, y: -2, style: 'solid', color: '#06357A' }, { type: 'point', x: -1, y: 0, style: 'solid', color: '#B45309', label: 'slope 0' }, { type: 'point', x: 1, y: 0, style: 'solid', color: '#B45309', label: 'slope 0' }] },
+        { text: 'At $x = 0$ the bending of $f$ changes direction. There $f\'$ reaches its lowest point: the steepest fall of $f$.',
+          annotations: [{ type: 'vline', x: 0, dashed: true, color: '#94a3b8', width: 1 }, { type: 'point', x: 0, y: 0, style: 'solid', color: '#06357A', label: 'inflection' }, { type: 'point', x: 0, y: -3, style: 'solid', color: '#B45309', label: 'lowest slope' }] },
+      ],
+      { width: 560, height: 320 }
+    ),
+  }
   return {
   props: {
+    gsFigures,
     proofStepsData,
     pitfallData,
       darbouxConverse,
@@ -861,7 +882,7 @@ const schemas = {
 
 const theoremTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' }
 
-export default function PageTemplate({ proofStepsData, pitfallData,darbouxConverse, smoothNest, seoData, sectionsContent, introContent, obj6Table, obj7Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+export default function PageTemplate({ gsFigures, proofStepsData, pitfallData,darbouxConverse, smoothNest, seoData, sectionsContent, introContent, obj6Table, obj7Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -996,6 +1017,7 @@ $$f'(x) = \\lim_{h \\to 0} \\frac{f(x + h) - f(x)}{h} = \\lim_{t \\to x} \\frac{
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <GraphSteps key={'gs-slope-steps'} steps={gsFigures.slopeSteps} caption="Reading $f'$ from the graph of $f$, one feature at a time." explorerHref="/functions/visual-tools/function-explorer" />,
         ]
     },
     {
@@ -1182,6 +1204,7 @@ $$f'(x) = \\lim_{h \\to 0} \\frac{f(x + h) - f(x)}{h} = \\lim_{t \\to x} \\frac{
          secondaryNavTitle="More in this Section"
    
    />
+   <LessonLinks url="/calculus/derivatives/function" />
    <br/>
    <br/>
    <br/>

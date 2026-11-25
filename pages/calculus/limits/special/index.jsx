@@ -21,6 +21,7 @@ import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaShee
 import BeforeAfter from '@/app/components/infographics/BeforeAfter/BeforeAfter'
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table obj9Table ("Growth Rate Comparisons"); converted from the table's own cells.
 const fm_obj9Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Pair","features":[{"id":"c1","name":"Slower grower","type":"text"},{"id":"c2","name":"Faster grower","type":"text"},{"id":"c3","name":"Limit (x → ∞)","type":"text"}],"items":[{"id":"r1","name":"Logarithmic vs polynomial","values":{"c1":"ln x","c2":"xⁿ, any n > 0","c3":"ln x / xⁿ → 0"}},{"id":"r2","name":"Polynomial vs natural exponential","values":{"c1":"xⁿ, any n","c2":"eˣ","c3":"xⁿ / eˣ → 0"}},{"id":"r3","name":"Polynomial vs general exponential","values":{"c1":"xⁿ, any n","c2":"aˣ, any a > 1","c3":"xⁿ / aˣ → 0"}}]};
@@ -1538,6 +1539,7 @@ export default function SpecialPage({ proofStepsData2, proofStepsData, formulaSu
          secondaryNavTitle="More in this Section"
    
    />
+   <LessonLinks url="/calculus/limits/special" />
    <br/>
    <br/>
    <br/>

@@ -148,3 +148,13 @@ export function trackAssistant(name, params = {}) {
     /* ignore */
   }
 }
+
+/** GA4 event for learning paths (path_start, path_step_finish, path_checkpoint, path_return, path_off). Same gate as trackAssistant. */
+export function trackPath(name, params = {}) {
+  if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
+  try {
+    window.gtag('event', name, params);
+  } catch {
+    /* ignore */
+  }
+}

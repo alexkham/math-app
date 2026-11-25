@@ -770,6 +770,7 @@ const probabilityFunctionSummarySheet = {
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import probRandomVarsNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/probability-random-variables'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table useTable ("How We Use a Probability Function"); converted from the table's own cells.
 const fm_useTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Use","features":[{"id":"c1","name":"What it does","type":"text"},{"id":"c2","name":"How it works","type":"text"}],"items":[{"id":"r1","name":"Finding the probability of an event","values":{"c1":"gives a numerical chance to a specific outcome or range","c2":"sum p(x) over event values (discrete) or integrate f(x) over an interval (continuous)"}},{"id":"r2","name":"Understanding distribution shape","values":{"c1":"reveals where probability is concentrated, spread, or skewed","c2":"inspect peaks, clusters, and tails of the function"}},{"id":"r3","name":"Computing summary measures","values":{"c1":"quantifies long-run average and spread","c2":"[expected value](!/probability/expected-value) and [variance](!/probability/variance) are computed using p(x) or f(x)"}},{"id":"r4","name":"Predictions and decisions","values":{"c1":"models real processes; estimates risks and rare-event probabilities","c2":"use the PF in simulations, forecasting, and probability-based decisions"}}]};
@@ -1876,6 +1877,7 @@ export default function ProbabilityFunctionPage({ pitfallData,pmfPdfTree,
      showSecondaryNav={true}
          secondaryNavMode="siblings"  // or "siblings"
          secondaryNavTitle="More in Probability Section"/>
+   <LessonLinks url="/probability/probability-function" />
    <br/>
    <br/>
    <br/>

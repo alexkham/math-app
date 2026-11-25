@@ -49,6 +49,9 @@ import CaseGraph from '@/app/components/infographics/CaseGraph/CaseGraph'
 // FeatureMatrix 2026-11-14: replaces the table obj6Table ("Symmetry"); converted from the table's own cells.
 const fm_obj6Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Symmetry type","features":[{"id":"c1","name":"Algebraic condition","type":"text"},{"id":"c2","name":"Symmetric about","type":"text"},{"id":"c3","name":"Telltale in the polynomial","type":"text"},{"id":"c4","name":"Example","type":"text"}],"items":[{"id":"r1","name":"Even function","values":{"c1":"P(−x) = P(x)","c2":"the y-axis","c3":"only even powers of x (constant term allowed)","c4":"x⁴ − 3x² + 2"}},{"id":"r2","name":"Odd function","values":{"c1":"P(−x) = −P(x)","c2":"the origin","c3":"only odd powers of x (no constant term)","c4":"x³ − 5x"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
+import { GraphTry } from '@/app/components/graph-studio/lesson'
+import { scenePicture } from '@/app/components/graph-studio/lesson-build'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary: A Sketching Reference Card"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Feature","features":[{"id":"c1","name":"Where it comes from","type":"text"},{"id":"c2","name":"What it determines on the graph","type":"text"}],"items":[{"id":"r1","name":"End behavior","values":{"c1":"degree parity + sign of leading coefficient","c2":"direction of each end as x → ±∞"}},{"id":"r2","name":"y-intercept","values":{"c1":"constant term (= P(0))","c2":"one anchor point on the y-axis"}},{"id":"r3","name":"x-intercepts","values":{"c1":"real [roots](!/algebra/polynomials/roots) of P(x) = 0","c2":"where the graph meets the x-axis (at most n points)"}},{"id":"r4","name":"Behavior at each x-intercept","values":{"c1":"multiplicity of the root in the [factored form](!/algebra/polynomials/factoring)","c2":"crossing (odd) vs touching and turning (even)"}},{"id":"r5","name":"Turning points","values":{"c1":"calculus or test values between roots; bounded by n − 1","c2":"local maxima/minima — the bends of the curve"}},{"id":"r6","name":"Symmetry","values":{"c1":"parity of the exponents present","c2":"y-axis mirror (even) or 180° rotation about the origin (odd)"}}]};
@@ -889,8 +892,16 @@ const schemas = {
     },
   };
 
+  // a small graph with a formula box for the section "Intercepts" (Graph Studio lesson figure)
+  const gsFigures = {
+    intercepts: scenePicture(
+      { expressions: [{ text: 'y = 3x^4 - 2x^2 + 7', color: '#2563EB', width: 2.5 }], view: { cx: 0, cy: 3, ux: 0.0125, uy: 0.05 } },
+      { width: 560, height: 320, editable: 0, tries: ['y = x^2 + 1', 'y = x^3 - 4x', 'y = x^2 - 4x + 3'] }
+    ),
+  }
 return {
   props:{
+    gsFigures,
     sketchingSteps,
     pitfallData,
     linearPolyCases,
@@ -919,7 +930,7 @@ return {
 
 const figureTheme = { title: '#06357A', parentBg: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
-export default function GraphingPage({ sketchingSteps, pitfallData,linearPolyCases, seoData, sectionsContent, introContent, obj3Table, obj6Table, obj12Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+export default function GraphingPage({ gsFigures, sketchingSteps, pitfallData,linearPolyCases, seoData, sectionsContent, introContent, obj3Table, obj6Table, obj12Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1022,6 +1033,7 @@ export default function GraphingPage({ sketchingSteps, pitfallData,linearPolyCas
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <GraphTry key={'gs-intercepts'} picture={gsFigures.intercepts} caption="$P(x) = 3x^4 - 2x^2 + 7$ meets the $y$-axis at its constant term, $7$, and never meets the $x$-axis. Press a formula, or type your own polynomial, and count the $x$-intercepts." calculatorHref="/functions/calculators/graphing-calculator" explorerHref="/functions/visual-tools/function-explorer" />,
         ]
     },
 
@@ -1317,6 +1329,7 @@ export default function GraphingPage({ sketchingSteps, pitfallData,linearPolyCas
    <br/>
    <br/>
    <SectionTableOfContents sections={genericSections}/>
+   <LessonLinks url="/algebra/polynomials/graphing" />
    <br/>
    <br/>
    <br/>

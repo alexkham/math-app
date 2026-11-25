@@ -26,6 +26,7 @@ import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
 import PropertySheet from '@/app/components/infographics/PropertySheet/PropertySheet'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // PropertySheet (cards) 2026-11-15: replaces the table obj1Table (sample point choices for Riemann sums: choice, formula for the sample point, resulting sum); one card per row, wording from the table.
 const samplePointChoices = {
@@ -1232,6 +1233,7 @@ In the third century BC Archimedes proved that a parabolic segment has $\\frac{4
          secondaryNavTitle="More in this Section"
    
    />
+   <LessonLinks url="/calculus/integrals/definite" />
    <br/>
    <br/>
    <br/>

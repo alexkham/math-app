@@ -14,6 +14,7 @@ import ExplanationDetails from '@/app/components/ExplanationDetails'
 import ToolDemoPlayer from '@/app/components/demo-player/ToolDemoPlayer'
 import { processContent } from '@/app/utils/contentProcessor'
 import { getRelatedTools } from '@/app/utils/getRelatedTools'
+import ToolLinks from '@/app/components/graph-studio/pages/ToolLinks.jsx'
 
 
 export async function getStaticProps(){
@@ -978,6 +979,7 @@ export default function InequalityVisualExplorerPage({ instructions, demos,relat
       {/* zoom, not transform: scale keeps the full layout height and leaves empty space above and below the tool */}
       <div style={{ zoom: 0.95}}>
         <InequalityVisualizer explanations={explanations}/>
+        <ToolLinks url="/algebra/visual-tools/inequality" style={{ maxWidth: 1180, margin: '14px auto' }} />
       </div>
 
       <br/>

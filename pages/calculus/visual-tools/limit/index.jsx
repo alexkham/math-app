@@ -494,6 +494,7 @@ import '@/pages/pages.css'
 import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
 // the main tool of the page, and of its demos, is Graph Studio's Concept tool
 import ConceptShell from '@/app/components/graph-studio/shells/ConceptShell.jsx'
+import ToolLinks from '@/app/components/graph-studio/pages/ToolLinks.jsx'
 import limitConcept from '@/app/components/graph-studio/shells/concepts/limit.js'
 import functionLimitDiagrams from '../../../../app/components/functions/limit/functionLimitDiagrams'
 import demoUnitFrame from '@/app/components/demo-unit/demoUnitFrame'
@@ -1183,6 +1184,7 @@ export default function LimitExplorer({ instructions, demos,relatedTools, seoDat
       <br/>
       <div style={{ width: '94%', maxWidth: 1280, margin: '0 auto 300px' }}>
         <ConceptShell concept={limitConcept} height={660} />
+        <ToolLinks url="/calculus/visual-tools/limit" />
       </div>
       <SectionTableOfContents sections={genericSections}
         showSecondaryNav={true}

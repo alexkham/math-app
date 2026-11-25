@@ -886,6 +886,7 @@ import ComparisonTable2 from '@/app/components/infographics/comparison-table/Com
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import functionsNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/functions'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary of Methods for Finding Range"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Method","features":[{"id":"c1","name":"When to use it","type":"text"},{"id":"c2","name":"How it works","type":"text"},{"id":"c3","name":"Quick example","type":"text"}],"items":[{"id":"r1","name":"Algebraic inversion","values":{"c1":"rational, quadratic, or simple radical forms","c2":"solve y = f(x) for x; the y-values giving a real solution form the range","c3":"y = x² → x = ±√y, so y ≥ 0 → range [0, ∞)"}},{"id":"r2","name":"Behavior analysis","values":{"c1":"extrema, monotonicity, or end behavior is clear","c2":"find min/max; check end limits and asymptotes","c3":"continuous, strictly increasing on [a, b] → range [f(a), f(b)]"}},{"id":"r3","name":"Graphical reading","values":{"c1":"graph is given visually","c2":"trace the vertical extent; check solid vs open dots and asymptotes","c3":"curve reaches max y = 5 with a solid dot → 5 is included"}},{"id":"r4","name":"Family recognition","values":{"c1":"function matches a common parent","c2":"look up the family's typical range, then adjust for any transformations","c3":"aˣ has range (0, ∞); shifting up by k gives (k, ∞)"}},{"id":"r5","name":"Contextual constraint","values":{"c1":"applied or physical problems","c2":"constrain by physical meaning — height ≥ 0, probability in [0, 1], etc.","c3":"cost function with $500 startup → range begins at 500"}},{"id":"r6","name":"Inverse swap","values":{"c1":"the inverse is known or easy to identify","c2":"range of f equals domain of f⁻¹","c3":"f = eˣ has range = domain of ln = (0, ∞)"}}]};
@@ -2192,6 +2193,7 @@ export default function RangePage({ rangeAlgebraicSteps, pitfallData,rangeCodoma
          secondaryNavTitle="More in this Section"
 
    />
+   <LessonLinks url="/functions/range" />
    <br/>
    <br/>
    <br/>

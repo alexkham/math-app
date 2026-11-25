@@ -167,7 +167,10 @@ The calculator refuses to give a number across an asymptote rather than risk a w
     keywords: keyWords.join(', '),
     url: '/calculus/calculators/definite-integral-calculator',
     name: 'Definite Integral Calculator',
+    svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="60" x2="74" y2="60" stroke="#B5D4F4" stroke-width="0.9"/><line x1="12" y1="8" x2="12" y2="68" stroke="#B5D4F4" stroke-width="0.9"/><path d="M 26 60 L 26 24.5 Q 41.7 12 58 20.7 L 58 60 Z" fill="#97C459" stroke="none" stroke-width="0" fill-opacity="0.45"/><path d="M 12 40 Q 40 0 70 30" fill="none" stroke="#85B7EB" stroke-width="1.9"/><line x1="26" y1="24.5" x2="26" y2="60" stroke="#97C459" stroke-width="1.1"/><line x1="58" y1="20.7" x2="58" y2="60" stroke="#97C459" stroke-width="1.1"/><text x="26" y="70" font-family="Georgia,serif" font-size="8" fill="#E6F1FB" text-anchor="middle" font-style="italic">a</text><text x="58" y="70" font-family="Georgia,serif" font-size="8" fill="#E6F1FB" text-anchor="middle" font-style="italic">b</text></svg>`,
+    hubDescription: "Type any function and two limits and get the value of the definite integral. The signed area is shaded on the graph, with a short explanation of the result.",
     category: 'Integrals',
+    subCategory: '',
   }
 
   return { props: { seoData, instructions, sectionsContent, pictures, demos } }

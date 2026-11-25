@@ -498,6 +498,7 @@ import { useSearchParams } from 'next/navigation'
 import ExplanationDetails from '@/app/components/ExplanationDetails'
 import ToolDemoPlayer from '@/app/components/demo-player/ToolDemoPlayer'
 import { processContent } from '@/app/utils/contentProcessor'
+import ToolLinks from '@/app/components/graph-studio/pages/ToolLinks.jsx'
 
 
 /* calculators-mesh: finished 2026-10-16 with session-docs/methodology/linking/calculators-mesh/calculators-mesh-instructions-v1.md.
@@ -1280,6 +1281,7 @@ export default function PolynomialCalculatorPage({seoData, sectionsContent, intr
       <br/>
       <div style={{transform:'scale(0.9)'}}>
       <PolynomialCalculator initialOperation={op} explanations={polynomialExplanations || undefined} />
+      <ToolLinks url="/algebra/calculators/polynomial" />
       </div>
       <br/>
       <SectionTableOfContents sections={genericSections}

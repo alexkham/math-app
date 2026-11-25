@@ -22,6 +22,7 @@ import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMa
 // FeatureMatrix 2026-11-14: replaces the table obj7Table ("Degree Five and Beyond"); converted from the table's own cells.
 const fm_obj7Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Tool","features":[{"id":"c1","name":"Purpose","type":"text"},{"id":"c2","name":"When applicable","type":"text"},{"id":"c3","name":"Limit","type":"text"}],"items":[{"id":"r1","name":"Rational Root Theorem","values":{"c1":"enumerate candidate rational roots","c2":"integer (or rational) coefficients","c3":"finds only rational roots"}},{"id":"r2","name":"Synthetic / polynomial division","values":{"c1":"factor out (x − r) and reduce degree by 1","c2":"a confirmed root r is known","c3":"requires a root in advance"}},{"id":"r3","name":"[Quadratic formula](!/algebra/equations/quadratic)","values":{"c1":"solve the quadratic quotient exactly","c2":"degree has been reduced to 2","c3":"degree-2 only"}},{"id":"r4","name":"Numerical methods (Newton, bisection)","values":{"c1":"approximate real roots to any precision","c2":"algebraic tools have run out","c3":"approximate, not exact"}}]};
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary by Degree"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Degree","features":[{"id":"c1","name":"Name","type":"text"},{"id":"c2","name":"Closed-form formula?","type":"text"},{"id":"c3","name":"Max real roots","type":"text"},{"id":"c4","name":"Primary technique","type":"text"}],"items":[{"id":"r1","name":"1","values":{"c1":"[Linear](!/algebra/equations/linear)","c2":"✓","c3":"1","c4":"x = −b ⁄ a"}},{"id":"r2","name":"2","values":{"c1":"[Quadratic](!/algebra/equations/quadratic)","c2":"✓","c3":"2","c4":"quadratic formula / discriminant"}},{"id":"r3","name":"3","values":{"c1":"Cubic","c2":"✓ (Cardano)","c3":"3","c4":"RRT + division → quadratic in practice"}},{"id":"r4","name":"4","values":{"c1":"Quartic","c2":"✓ (Ferrari)","c3":"4","c4":"bi-quadratic substitution, RRT, or factoring into two quadratics"}},{"id":"r5","name":"≥ 5","values":{"c1":"Quintic and higher","c2":"✗ (Abel–Ruffini)","c3":"n","c4":"RRT + repeated division; numerical methods when no rational roots"}}]};
@@ -1362,6 +1363,7 @@ $$a_nx^n + a_{n-1}x^{n-1} + \\cdots + a_1x + a_0 = 0$$]@`,
      secondaryNavMode="siblings"
      secondaryNavTitle="More in this Section"
    />
+   <LessonLinks url="/algebra/equations/polynomial" />
    <br/>
    <br/>
    <br/>

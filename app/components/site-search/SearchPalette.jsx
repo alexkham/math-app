@@ -10,6 +10,7 @@ import ModeSwitch, { MODE_SWITCH_ATTR } from './ModeSwitch';
 import { PageChip, NewChatButton } from './AssistantHeader';
 import AskAiRow, { useIsMac, askShortcutLabel } from './AskAiRow';
 import AssistantView from './AssistantView';
+import PathsPaletteView from '../learning-paths/PathsPaletteView';
 import { navigateToUrl } from './navigate';
 import { currentPagePath, currentPageTitle } from './pageContext';
 import {
@@ -168,6 +169,7 @@ export default function SearchPalette({ fullPageNavigation = false }) {
   const isMobile = useMediaQuery(mediaQuery.tabletDown);
   const isMac = useIsMac();
   const isAssistant = mode === 'assistant';
+  const isPaths = mode === 'paths'; // Learning paths tab: its own filter input, body is PathsPaletteView
   const actionsRef = useRef({}); // AssistantView registers its composer actions here
   const pagePath = currentPagePath(currentPathname);
   // Page title comes from document.title, read again on every open and on every route change.
@@ -183,6 +185,8 @@ export default function SearchPalette({ fullPageNavigation = false }) {
   const [active, setActive] = useState(0);
 
   const inputRef = useRef(null);
+  const pathsInputRef = useRef(null);
+  const [pathsFilter, setPathsFilter] = useState('');
   const panelRef = useRef(null);
   const rowRefs = useRef(new Map());
   const abortRef = useRef(null);
@@ -332,7 +336,7 @@ export default function SearchPalette({ fullPageNavigation = false }) {
    * the actions AssistantView registers in actionsRef.
    */
   const keyStateRef = useRef({});
-  keyStateRef.current = { searching, selected, moveActive, cycleTab, open, clearQuery, isAssistant, actionsRef };
+  keyStateRef.current = { searching, selected, moveActive, cycleTab, open, clearQuery, isAssistant, actionsRef, isPaths, pathsInputRef, setPathsFilter };
 
   useEffect(() => {
     if (!isOpen || typeof document === 'undefined') return undefined;
@@ -342,6 +346,10 @@ export default function SearchPalette({ fullPageNavigation = false }) {
       if (state.isAssistant) {
         const actions = state.actionsRef.current;
         if (actions && actions.focusComposer) actions.focusComposer();
+        return;
+      }
+      if (state.isPaths) {
+        if (state.pathsInputRef.current) state.pathsInputRef.current.focus();
         return;
       }
       if (inputRef.current) inputRef.current.focus();
@@ -392,6 +400,15 @@ export default function SearchPalette({ fullPageNavigation = false }) {
         }
         event.stopPropagation();
         if (!inPanel && composer && key.length === 1) composer.focus();
+        return;
+      }
+
+      if (state.isPaths) {
+        // Learning paths tab: Escape clears the filter, Tab stays inside the dialog, buttons act natively.
+        if (key === 'Escape') { consume(); state.setPathsFilter(''); focusInput(); return; }
+        if (key === 'Tab') { trapTab(event, target, inPanel); return; }
+        event.stopPropagation();
+        if (!inPanel && key.length === 1) focusInput();
         return;
       }
 
@@ -498,7 +515,7 @@ export default function SearchPalette({ fullPageNavigation = false }) {
 
   const showTabs = !isAssistant;
   const showCounts = searching;
-  const showFooter = !isMobile && !isAssistant;
+  const showFooter = !isMobile && !isAssistant && !isPaths;
   const askQuery = query.replace(/\s+/g, ' ').trim();
   const goAsk = (carry, origin) => setMode('assistant', carry, origin);
   const newChat = () => {
@@ -574,6 +591,26 @@ export default function SearchPalette({ fullPageNavigation = false }) {
     </div>
   );
 
+  const pathsInput = (
+    <div style={{ flex: isMobile ? '1 1 100%' : 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: isMobile ? 10 : 14 }}>
+      <input
+        ref={pathsInputRef}
+        type="text"
+        value={pathsFilter}
+        onChange={(event) => setPathsFilter(event.target.value)}
+        placeholder={UI_TEXT.pathsFilterPlaceholder}
+        aria-label={UI_TEXT.pathsFilterPlaceholder}
+        autoComplete="off"
+        autoCorrect="off"
+        spellCheck={false}
+        style={{
+          flex: 1, minWidth: 0, height: 44, border: 0, background: 'transparent',
+          color: TOKENS.ink, font: 'inherit', fontSize: isMobile ? 18 : 21, fontWeight: 500, outline: 'none',
+        }}
+      />
+    </div>
+  );
+
   const pageChip = (
     <div style={{ flex: isMobile ? '1 1 100%' : 1, minWidth: 0, display: 'flex', alignItems: 'center' }}>
       <PageChip pageTitle={pageTitle} usePage={assistant.usePage} setUsePage={assistant.setUsePage} />
@@ -592,7 +629,7 @@ export default function SearchPalette({ fullPageNavigation = false }) {
       {isMobile && <span style={{ flex: 1 }} />}
       {isMobile && isAssistant && hasConversation && <NewChatButton onClick={newChat} iconOnly />}
       {isMobile && closeButton}
-      {isAssistant ? pageChip : searchInput}
+      {isAssistant ? pageChip : isPaths ? pathsInput : searchInput}
       {!isMobile && isAssistant && hasConversation && <NewChatButton onClick={newChat} />}
       {!isMobile && closeButton}
       {!isAssistant && (
@@ -610,7 +647,7 @@ export default function SearchPalette({ fullPageNavigation = false }) {
     </div>
   );
 
-  const tabStrip = showTabs && (
+  const tabStrip = showTabs && !isPaths && (
     <div role="tablist" aria-label="Result categories" style={{
       display: 'flex', alignItems: 'stretch', gap: 4, padding: '0 14px',
       borderBottom: `1px solid ${TOKENS.line}`, background: TOKENS.surface, flexShrink: 0, overflowX: 'auto',
@@ -866,7 +903,8 @@ export default function SearchPalette({ fullPageNavigation = false }) {
               onSearchInstead={(question) => setMode('search', question, 'search_instead')}
             />
           )}
-          {!isAssistant && (searching ? (
+          {isPaths && <PathsPaletteView filter={pathsFilter} isMobile={isMobile} />}
+          {!isAssistant && !isPaths && (searching ? (
             <>
               {resultsList}
               {previewPane}

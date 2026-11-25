@@ -24,6 +24,7 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 // FeatureMatrix 2026-11-14: replaces the table obj4Table ("Patterns in Inverse Trigonometric Derivatives"); converted from the table's own cells.
 const fm_obj4Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Algebraic form (magnitude)","features":[{"id":"c1","name":"Cofunction pair","type":"text"},{"id":"c2","name":"Why they share the same magnitude","type":"text"}],"items":[{"id":"r1","name":"1 ⁄ √(1 − x²)","values":{"c1":"arcsin x ↔ arccos x","c2":"arcsin x + arccos x = π ⁄ 2, so the two derivatives sum to zero"}},{"id":"r2","name":"1 ⁄ (1 + x²)","values":{"c1":"arctan x ↔ arccot x","c2":"arctan x + arccot x = π ⁄ 2, so the two derivatives sum to zero"}},{"id":"r3","name":"1 ⁄ (|x| √(x² − 1))","values":{"c1":"arcsec x ↔ arccsc x","c2":"arcsec x + arccsc x = π ⁄ 2, so the two derivatives sum to zero"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table obj7Table ("Piecewise Functions"); converted from the table's own cells.
 const fm_obj7Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Condition at boundary x = c","features":[{"id":"c1","name":"What it requires","type":"text"},{"id":"c2","name":"Failure mode if violated","type":"text"}],"items":[{"id":"r1","name":"Continuity at c","values":{"c1":"the two pieces meet: the left and right values both equal f(c)","c2":"jump discontinuity — no tangent line possible"}},{"id":"r2","name":"One-sided derivatives exist","values":{"c1":"both the left-hand and right-hand derivatives at c are finite","c2":"vertical tangent or cusp — slope is infinite or undefined on one side"}},{"id":"r3","name":"One-sided derivatives agree","values":{"c1":"left derivative at c equals right derivative at c","c2":"corner — e.g., |x| at 0, where the slopes are −1 and +1"}}]};
@@ -1481,6 +1482,7 @@ Writing $\\frac{1}{\\sqrt{1 - 4x^2}}$ for the derivative of $\\arcsin(2x)$ leave
          secondaryNavTitle="More in this Section"
    
    />
+   <LessonLinks url="/calculus/derivatives/special" />
    <br/>
    <br/>
    <br/>

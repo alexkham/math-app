@@ -23,6 +23,7 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import polyEqIneqNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/algebra-polynomials-equations-inequalities'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary: Root-Finding Methods at a Glance"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Method","features":[{"id":"c1","name":"When it applies","type":"text"},{"id":"c2","name":"What it produces","type":"text"},{"id":"c3","name":"Limitation","type":"text"}],"items":[{"id":"r1","name":"Factoring","values":{"c1":"polynomial factors cleanly over the integers","c2":"all roots directly readable from the factors","c3":"not every polynomial factors over the integers"}},{"id":"r2","name":"Quadratic formula","values":{"c1":"degree 2 polynomial (or a quadratic factor)","c2":"both roots exactly (real or complex)","c3":"degree 2 only"}},{"id":"r3","name":"Rational Root Theorem","values":{"c1":"polynomial with integer coefficients, any degree","c2":"finite candidate list ± p ⁄ q to test for rational roots","c3":"misses irrational and complex roots"}},{"id":"r4","name":"Synthetic division","values":{"c1":"testing a candidate root and reducing degree","c2":"remainder (= P(r)) and reduced quotient in one pass","c3":"requires a candidate; chains best with RRT"}}]};
@@ -1423,6 +1424,7 @@ Consider $P(x) = x^2 - 5x + 6$. Testing $x = 2$ gives $P(2) = 4 - 10 + 6 = 0$. T
    <br/>
    <br/>
    <SectionTableOfContents sections={genericSections}/>
+   <LessonLinks url="/algebra/polynomials/roots" />
    <br/>
    <br/>
    <br/>

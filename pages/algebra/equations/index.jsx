@@ -44,6 +44,7 @@ const caseGraphData = {
     },
   };
 import TheoremCard from '@/app/components/infographics/TheoremCard/TheoremCard'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary of Algebraic Equation Types"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Class","features":[{"id":"c1","name":"General form","type":"text"},{"id":"c2","name":"Max real solutions","type":"text"},{"id":"c3","name":"Primary technique","type":"text"}],"items":[{"id":"r1","name":"[Linear](!/algebra/equations/linear)","values":{"c1":"ax + b = 0","c2":"1","c3":"isolate the variable"}},{"id":"r2","name":"[Quadratic](!/algebra/equations/quadratic)","values":{"c1":"ax² + bx + c = 0","c2":"2","c3":"quadratic formula / discriminant"}},{"id":"r3","name":"[Polynomial (degree n)](!/algebra/equations/polynomial)","values":{"c1":"aₙxⁿ + ⋯ + a₀ = 0","c2":"n","c3":"rational roots + division"}},{"id":"r4","name":"[Rational](!/algebra/equations/rational)","values":{"c1":"fractions with variable denominators","c2":"degree-dependent","c3":"clear denominators, verify"}},{"id":"r5","name":"[Absolute value](!/algebra/equations/absolute-value)","values":{"c1":"|f(x)| = k","c2":"case-dependent","c3":"split into cases"}}]};
@@ -1404,6 +1405,7 @@ export default function EquationsPage({abelRuffiniConverse,  pitfallData,faqQues
      secondaryNavMode="children"
      secondaryNavTitle="More in this Section"
    />
+   <LessonLinks url="/algebra/equations" />
    <br/>
    <br/>
    <br/>

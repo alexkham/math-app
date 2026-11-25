@@ -23,6 +23,7 @@ import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 // FeatureMatrix 2026-11-14: replaces the table obj5Table ("Extraneous Solutions"); converted from the table's own cells.
 const fm_obj5Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Equation","features":[{"id":"c1","name":"Algebraic solutions","type":"text"},{"id":"c2","name":"Domain requirement","type":"text"},{"id":"c3","name":"Verdict after check","type":"text"}],"items":[{"id":"r1","name":"log₂(x) + log₂(x − 2) = 3","values":{"c1":"x = 4 or x = −2","c2":"x > 0 and x − 2 > 0 → x > 2","c3":"keep x = 4; reject x = −2 (extraneous)"}},{"id":"r2","name":"log(x) + log(x − 3) = 1","values":{"c1":"x = 5 or x = −2","c2":"x > 0 and x − 3 > 0 → x > 3","c3":"keep x = 5; reject x = −2"}},{"id":"r3","name":"log₃(x − 5) + log₃(x + 1) = 2","values":{"c1":"x = 2 ± 3√2 ≈ 6.24 or −2.24","c2":"x − 5 > 0 and x + 1 > 0 → x > 5","c3":"keep x = 2 + 3√2; reject the other"}},{"id":"r4","name":"ln(x²) = ln(9)","values":{"c1":"x = 3 or x = −3","c2":"x² > 0 → x ≠ 0 (both candidates fine)","c3":"keep both x = 3 and x = −3"}}]};
 import ScopeCard from '@/app/components/infographics/ScopeCard/ScopeCard'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary of Solving Methods"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Equation form","features":[{"id":"c1","name":"Method","type":"text"},{"id":"c2","name":"Worked example","type":"text"}],"items":[{"id":"r1","name":"logₐ(x) = k","values":{"c1":"convert to exponential form: x = aᵏ","c2":"log₂(x) = 5 → x = 32"}},{"id":"r2","name":"logₐ(M) = logₐ(N)","values":{"c1":"apply the one-to-one property: M = N","c2":"log₄(3x+2) = log₄(x+10) → x = 4"}},{"id":"r3","name":"Sum or difference of logs = k","values":{"c1":"condense with logarithm rules, then convert","c2":"log₂(x) + log₂(x−2) = 3 → x = 4"}},{"id":"r4","name":"Quadratic in logₐ(x)","values":{"c1":"substitute u = logₐ(x), solve, back-substitute","c2":"(log₂x)² − 5log₂x + 6 = 0 → x = 4 or 8"}},{"id":"r5","name":"aˣ = B (no matching bases)","values":{"c1":"take log or ln of both sides, then divide","c2":"3ˣ = 7 → x = log(7) ⁄ log(3) ≈ 1.771"}},{"id":"r6","name":"aᵐˣ⁺ⁿ = bᵖˣ⁺ʳ","values":{"c1":"take logs, expand, collect x terms, solve linear equation","c2":"2ˣ⁺³ = 5ˣ⁻¹ → x ≈ 4.026"}}]};
@@ -1209,6 +1210,7 @@ $$x = 13$$]@`,
          secondaryNavTitle="More in this Section"
    
    />
+   <LessonLinks url="/algebra/logarithms/equations" />
    <br/>
    <br/>
    <br/>

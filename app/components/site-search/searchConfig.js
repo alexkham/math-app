@@ -120,6 +120,8 @@ export const UI_TEXT = {
   // Ask AI mode (2026-10-05)
   modeSearch: 'Search',
   modeAsk: 'Ask AI',
+  modePaths: 'Learning paths',
+  pathsFilterPlaceholder: 'Filter learning paths',
   askRowTitle: 'Ask AI',
   askCardLabel: 'Want an explanation instead of links?',
   askCardSubtitle: 'Get a step-by-step answer built from Learn Math Class pages',

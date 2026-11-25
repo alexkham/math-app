@@ -163,7 +163,10 @@ For $\\frac{x^2}{2}$ at $(2, 2)$ the tangent has slope $2$, so the normal has sl
     keywords: keyWords.join(', '),
     url: '/calculus/calculators/tangent-line-calculator',
     name: 'Tangent Line Calculator',
+    svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="62" x2="74" y2="62" stroke="#B5D4F4" stroke-width="0.9"/><line x1="12" y1="8" x2="12" y2="70" stroke="#B5D4F4" stroke-width="0.9"/><path d="M 14 56 Q 44 54 68 10" fill="none" stroke="#85B7EB" stroke-width="1.9"/><line x1="28" y1="58.9" x2="68" y2="17.7" stroke="#FAC775" stroke-width="1.5"/><circle cx="47.8" cy="38.5" r="2.6" fill="#FAC775"/></svg>`,
+    hubDescription: "Type any function and a point and get the equation of the tangent line there, with the slope and the point of contact. The line is drawn on the graph next to the curve.",
     category: 'Derivatives',
+    subCategory: '',
   }
 
   return { props: { seoData, instructions, sectionsContent, pictures, demos } }

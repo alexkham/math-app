@@ -13,6 +13,7 @@ import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
 // the component renders them as the info panel's "About" tab.
 // the main tool of the page, and of its demos, is Graph Studio's Concept tool
 import ConceptShell from '@/app/components/graph-studio/shells/ConceptShell.jsx'
+import ToolLinks from '@/app/components/graph-studio/pages/ToolLinks.jsx'
 import transformationsConcept from '@/app/components/graph-studio/shells/concepts/transformations.js'
 import transformDiagrams from '../../../../app/components/functions/transformations/functionTransformationsDiagrams'
 import demoUnitFrame from '../../../../app/components/demo-unit/demoUnitFrame'
@@ -633,6 +634,7 @@ export default function FunctionTransformationsPage({ instructions, demos,relate
       <br/>
       <div style={{ width: '94%', maxWidth: 1280, margin: '0 auto 300px' }}>
         <ConceptShell concept={transformationsConcept} height={660} />
+        <ToolLinks url="/functions/visual-tools/transformations" />
       </div>
       <br/>
       <SectionTableOfContents sections={genericSections}

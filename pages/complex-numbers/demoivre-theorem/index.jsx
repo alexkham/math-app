@@ -1066,6 +1066,7 @@ import complexNotationSheet from '@/app/components/infographics/NotationCheatShe
 // FeatureMatrix 2026-11-14: replaces the table obj4Table ("Applying De Moivre's Theorem to Powers"); converted from the table's own cells.
 const fm_obj4Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"z","features":[{"id":"c1","name":"n","type":"text"},{"id":"c2","name":"r, θ","type":"text"},{"id":"c3","name":"rⁿ cis(nθ)","type":"text"},{"id":"c4","name":"Result","type":"text"}],"items":[{"id":"r1","name":"1 + i","values":{"c1":"10","c2":"√2, 45°","c3":"(√2)¹⁰ cis(450°) = 32 cis(90°)","c4":"32i"}},{"id":"r2","name":"√3 − i","values":{"c1":"6","c2":"2, −30°","c3":"2⁶ cis(−180°) = 64 · (−1)","c4":"−64"}},{"id":"r3","name":"2 cis(30°)","values":{"c1":"6","c2":"2, 30°","c3":"2⁶ cis(180°)","c4":"−64"}},{"id":"r4","name":"3 cis(60°)","values":{"c1":"−2","c2":"3, 60°","c3":"3⁻² cis(−120°) = (1⁄9) cis(−120°)","c4":"−1⁄18 − (√3⁄18) i"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary: Forward and Reverse Directions of De Moivre's Theorem"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Aspect","features":[{"id":"c1","name":"Forward direction (powers)","type":"text"},{"id":"c2","name":"Reverse direction (n-th roots)","type":"text"}],"items":[{"id":"r1","name":"Question","values":{"c1":"given z, what is zⁿ ?","c2":"given w, what are the z with zⁿ = w ?"}},{"id":"r2","name":"Formula","values":{"c1":"zⁿ = rⁿ cis(nθ)","c2":"zₖ = R$^{1/n}$ cis((φ + 360°k) ⁄ n), k = 0…n−1"}},{"id":"r3","name":"Modulus operation","values":{"c1":"r → rⁿ (raise to nth power)","c2":"R → R$^{1/n}$ (take positive nth root)"}},{"id":"r4","name":"Argument operation","values":{"c1":"θ → nθ (multiply by n)","c2":"φ → (φ + 360°k) ⁄ n (divide, then shift by k turns)"}},{"id":"r5","name":"Number of results","values":{"c1":"exactly 1 (a single value)","c2":"exactly n (distinct roots)"}},{"id":"r6","name":"Geometric picture","values":{"c1":"a single point at distance rⁿ from the origin","c2":"vertices of a regular n-gon (n ≥ 3) on the circle of radius R$^{1/n}$"}},{"id":"r7","name":"Worked example","values":{"c1":"(1 + i)¹⁰ = 32i (one answer)","c2":"z⁴ = −16: four roots √2(±1 ± i) (a square)"}}]};
@@ -2559,6 +2560,7 @@ In 1593 Adriaan van Roomen challenged the world's mathematicians with $x^{45} - 
    
    
    />
+   <LessonLinks url="/complex-numbers/demoivre-theorem" />
    <br/>
    <br/>
    <br/>

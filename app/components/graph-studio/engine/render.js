@@ -148,6 +148,10 @@ function placeAnnotations(annotations, geometry, T, theme) {
       if (!Number.isFinite(a.x) || !Number.isFinite(a.y) || !Number.isFinite(a.slope)) continue;
       const yAt = x => a.y + a.slope * (x - a.x);
       lines.push({ x0: 0, y0: T.sy(yAt(bounds.xMin)), x1: W, y1: T.sy(yAt(bounds.xMax)), color: a.color || theme.annotation.line, dashed: !!a.dashed, width: a.width || 1.5, label: null });
+    } else if (a.type === 'segment') {
+      // a straight stretch from (x, y) to (x2, y2)
+      if (![a.x, a.y, a.x2, a.y2].every(Number.isFinite)) continue;
+      lines.push({ x0: T.sx(a.x), y0: T.sy(a.y), x1: T.sx(a.x2), y1: T.sy(a.y2), color: a.color || theme.annotation.line, dashed: !!a.dashed, width: a.width || 1.5, label: null });
     } else if (a.type === 'axisX' || a.type === 'axisY') {
       // A stretch of an axis drawn thick, from `from` to `to` (either may be
       // -Infinity / Infinity): where a function takes its inputs (axisX) or

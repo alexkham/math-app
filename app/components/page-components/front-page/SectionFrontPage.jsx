@@ -1005,6 +1005,7 @@ import Image from 'next/image';
 import { processContent } from '@/app/utils/contentProcessor';
 import { getTheme } from './sectionFrontPageThemes';
 import MindMapHero from './MindMapHero';
+import PathEntranceLink from '@/app/components/learning-paths/PathEntranceLink';
 import { getAnchorScrollOffset, useNavbarHeight, TOPIC_STRIP_ID } from './scrollOffset';
 
 // SSR fallback only — live layout and anchor scrolling measure the real
@@ -1981,6 +1982,8 @@ const SectionFrontPage = ({
     <ThemeContext.Provider value={t}>
       <Sidebar sections={sections} subtopics={subtopics} brandName={meta.title} brandSub="Learn Math Class" open={sidebarOpen} onToggle={setSidebarOpen} />
       <div style={{ marginLeft: contentMargin, marginRight: rightOffset, marginTop: navH, minHeight: `calc(100vh - ${navH}px)`, transition: 'margin-left 0.3s cubic-bezier(0.4,0,0.2,1)' }}>
+        {/* Entrance to this subject's learning paths, first thing on the page; renders nothing when there are none */}
+        <PathEntranceLink paths={sectionData?.learningPaths} />
         <MindMapHero
           theme={theme}
           meta={meta}

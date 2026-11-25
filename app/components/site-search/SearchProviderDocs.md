@@ -49,3 +49,5 @@ import SearchPalette from '@/app/components/site-search/SearchPalette';
   <SearchPalette />
 </SearchProvider>
 ```
+
+> 2026-11-22: `mode` can also be `'paths'` (the Learning paths tab). `openPaths()` opens the dialog on it; `setMode('paths')` switches to it while open. Neither sends an analytics event; learning path events come from `LearningPathProvider` through `trackPath()`.

@@ -1330,6 +1330,7 @@ import ProofSteps from '@/app/components/infographics/ProofSteps/ProofSteps'
 const fm_obj5Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Property","features":[{"id":"c1","name":"Formula","type":"text"},{"id":"c2","name":"Meaning","type":"text"}],"items":[{"id":"r1","name":"Defining property","values":{"c1":"z + (−z) = 0","c2":"a number plus its inverse sums to zero"}},{"id":"r2","name":"Double negation","values":{"c1":"−(−z) = z","c2":"applying inversion twice returns the original"}},{"id":"r3","name":"Distribution over sum","values":{"c1":"−(z₁ + z₂) = −z₁ − z₂","c2":"inverse of a sum = sum of inverses"}},{"id":"r4","name":"Commutes with conjugation","values":{"c1":"−z̄ = −z","c2":"order of negation and conjugation doesn't matter"}},{"id":"r5","name":"Modulus preservation","values":{"c1":"|−z| = |z|","c2":"same distance from the origin"}},{"id":"r6","name":"Argument shift","values":{"c1":"arg(−z) = arg(z) + π","c2":"direction reverses — a 180° rotation about the origin"}}]};
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
 import ConceptCompare from '@/app/components/infographics/ConceptCompare/ConceptCompare'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // ConceptCompare (versus) 2026-11-18: replaces the table obj6Table (additive inverse and complex conjugate, feature by feature); cells taken from the table.
 const negativeVsConjugateTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' }
@@ -2941,6 +2942,7 @@ $$-z = -a - bi \\quad \\text{for} \\;\\; z = a + bi$$
          secondaryNavTitle="More in Complex Numbers"
    
    />
+   <LessonLinks url="/complex-numbers/additive-inverse" />
    <br/>
    <br/>
    <br/>

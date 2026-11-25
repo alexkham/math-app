@@ -892,6 +892,7 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 const fm_obj7Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Pitfall","features":[{"id":"c1","name":"Wrong","type":"text"},{"id":"c2","name":"Correct","type":"text"},{"id":"c3","name":"Why","type":"text"}],"items":[{"id":"r1","name":"Forgetting i² = −1","values":{"c1":"(2i)(3i) = 6i² = 6","c2":"(2i)(3i) = 6i² = −6","c3":"every i² must be replaced with −1"}},{"id":"r2","name":"Sign error in subtraction","values":{"c1":"(5 + 3i) − (2 − 4i) = 3 − i","c2":"(5 + 3i) − (2 − 4i) = 3 + 7i","c3":"distribute the minus across both real and imaginary parts"}},{"id":"r3","name":"Leaving a complex denominator","values":{"c1":"(3 + 2i) ⁄ (1 + i) as final answer","c2":"multiply by conjugate → 5⁄2 − (1⁄2)i","c3":"standard form a + bi requires a real denominator"}},{"id":"r4","name":"Confusing conjugate with negative","values":{"c1":"conjugate of 3 + 2i is −3 − 2i","c2":"conjugate of 3 + 2i is 3 − 2i","c3":"conjugation flips the imaginary sign only; negation flips both"}},{"id":"r5","name":"Dividing by zero","values":{"c1":"z ⁄ 0 treated as some value","c2":"z ⁄ 0 is undefined","c3":"0 has no multiplicative inverse in ℂ (or ℝ)"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import SkillsToLearn from '@/app/components/infographics/SkillsToLearn/SkillsToLearn'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // ProcedureV2 (worked) 2026-11-18: replaces the table obj3Table (multiplying complex numbers: step, action, worked example); steps and the example taken from the table, same form as the division frame on this page.
 const complexProductSteps = {
@@ -2078,6 +2079,7 @@ Leaving $-3i^2$ as $-3$ in the expansion of $(2 + 3i)(4 - i)$ gives $8 - 2i + 12
    
    
    />
+   <LessonLinks url="/complex-numbers/operations" />
    <br/>
    <br/>
    <br/>

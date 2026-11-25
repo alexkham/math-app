@@ -1218,6 +1218,7 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import complexNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/complex-numbers'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table obj3Table ("Equality of Complex Numbers"); converted from the table's own cells.
 const fm_obj3Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Complex equation (with z = x + yi)","features":[{"id":"c1","name":"Real-part equation","type":"text"},{"id":"c2","name":"Imaginary-part equation","type":"text"}],"items":[{"id":"r1","name":"a + bi = c + di (general rule)","values":{"c1":"a = c","c2":"b = d"}},{"id":"r2","name":"(x + yi)² = 3 + 4i","values":{"c1":"x² − y² = 3","c2":"2xy = 4"}},{"id":"r3","name":"(x + yi) + i = 2","values":{"c1":"x = 2","c2":"y + 1 = 0"}},{"id":"r4","name":"(x + yi)(1 + i) = 5","values":{"c1":"x − y = 5","c2":"x + y = 0"}}]};
@@ -2759,6 +2760,7 @@ Writing $3 + 2i$ as $5i$ adds a real number to an imaginary one and gives the po
    
    
    />
+   <LessonLinks url="/complex-numbers/algebraic-form" />
    <br/>
    <br/>
    <br/>

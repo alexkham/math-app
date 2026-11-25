@@ -159,6 +159,7 @@ const featureMatrixData = {
     ],
   };
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 
 // Skills list 2026-11-14: every skill links to its how-to page in the Methods tier.
@@ -2002,6 +2003,7 @@ export default function ContinuousDistributionsPage({ pitfallData,discreteContin
     secondaryNavMode="siblings"  // or "siblings"
     secondaryNavTitle="Other Pages in Probability Section" 
    />
+   <LessonLinks url="/probability/distributions/continuous" />
    <br/>
    <br/>
    <br/>

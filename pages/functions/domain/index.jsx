@@ -934,6 +934,7 @@ import functionsNotationSheet from '@/app/components/infographics/NotationCheatS
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import IntervalLine from '@/app/components/infographics/IntervalLine/IntervalLine'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Domain Rules at a Glance"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Function type","features":[{"id":"c1","name":"Restriction rule","type":"text"},{"id":"c2","name":"Example","type":"text"},{"id":"c3","name":"Resulting domain","type":"text"}],"items":[{"id":"r1","name":"Polynomial","values":{"c1":"none","c2":"f(x) = 2x + 5","c3":"(−∞, ∞)"}},{"id":"r2","name":"Rational","values":{"c1":"denominator ≠ 0","c2":"f(x) = 1 ⁄ (x − 2)","c3":"(−∞, 2) ∪ (2, ∞)"}},{"id":"r3","name":"Even radical","values":{"c1":"radicand ≥ 0","c2":"f(x) = √(x − 5)","c3":"[5, ∞)"}},{"id":"r4","name":"Odd radical","values":{"c1":"none","c2":"f(x) = ∛(x − 5)","c3":"(−∞, ∞)"}},{"id":"r5","name":"Logarithmic","values":{"c1":"argument > 0","c2":"f(x) = ln(x − 4)","c3":"(4, ∞)"}},{"id":"r6","name":"Trigonometric (tan, cot, sec, csc)","values":{"c1":"underlying sin or cos ≠ 0","c2":"tan(x)","c3":"x ≠ π⁄2 + nπ"}},{"id":"r7","name":"Combined","values":{"c1":"intersect every individual restriction","c2":"f(x) = √x ⁄ (x − 3)","c3":"[0, 3) ∪ (3, ∞)"}},{"id":"r8","name":"Contextual / modeled","values":{"c1":"constrained by physical meaning of the variable","c2":"h(t) = −16t² + 64t (projectile)","c3":"[0, 4]"}}]};
@@ -2295,6 +2296,7 @@ export default function DomainPage({ combinedDomainSteps, rationalDomainSteps, p
          secondaryNavTitle="More in this Section"
 
    />
+   <LessonLinks url="/functions/domain" />
    <br/>
    <br/>
    <br/>

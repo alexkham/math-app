@@ -1232,6 +1232,7 @@ import ConceptCompare from '@/app/components/infographics/ConceptCompare/Concept
 // FeatureMatrix 2026-11-14: replaces the table obj6Table ("Notation and Evaluation at a Point"); converted from the table's own cells.
 const fm_obj6Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Method","features":[{"id":"c1","name":"Procedure","type":"text"},{"id":"c2","name":"Best when","type":"text"}],"items":[{"id":"r1","name":"Method 1 — evaluate, then combine","values":{"c1":"compute f(a) and g(a) separately, then apply the operation","c2":"one-off evaluations; functions given as tables or [graphs](!/functions/graphs)"}},{"id":"r2","name":"Method 2 — combine, then evaluate","values":{"c1":"build the combined formula (f op g)(x) first, then substitute a","c2":"repeated evaluations or further analysis of the combined function"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table obj9Table ("Graphical Interpretation"); converted from the table's own cells.
 const fm_obj9Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Sign case","features":[{"id":"c1","name":"Sum f + g","type":"text"},{"id":"c2","name":"Product f · g","type":"text"}],"items":[{"id":"r1","name":"both positive","values":{"c1":"positive — higher than either alone","c2":"positive"}},{"id":"r2","name":"opposite signs","values":{"c1":"partial cancellation","c2":"negative"}},{"id":"r3","name":"both negative","values":{"c1":"negative — more negative than either alone","c2":"positive"}},{"id":"r4","name":"either function = 0","values":{"c1":"takes the value of the other function","c2":"zero — a zero of f or g becomes a zero of fg"}}]};
@@ -2925,6 +2926,7 @@ export default function ArithmeticPage({ formulaSummaryData, pitfallData,arithme
          secondaryNavTitle="More in this Section"
 
    />
+   <LessonLinks url="/functions/arithmetic" />
    <br/>
    <br/>
    <br/>

@@ -22,6 +22,7 @@ import IntervalLine from '@/app/components/infographics/IntervalLine/IntervalLin
 // FeatureMatrix 2026-11-14: replaces the table obj3Table ("Solving the Greater-Than Form"); converted from the table's own cells.
 const fm_obj3Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"k value","features":[{"id":"c1","name":"|f(x)| < k","type":"text"},{"id":"c2","name":"|f(x)| ≤ k","type":"text"},{"id":"c3","name":"|f(x)| > k","type":"text"},{"id":"c4","name":"|f(x)| ≥ k","type":"text"}],"items":[{"id":"r1","name":"k > 0","values":{"c1":"bounded open interval (−k < f < k)","c2":"bounded closed interval (−k ≤ f ≤ k)","c3":"two open rays (f < −k or f > k)","c4":"two closed rays (f ≤ −k or f ≥ k)"}},{"id":"r2","name":"k = 0","values":{"c1":"∅ (empty)","c2":"roots of f(x) = 0 only","c3":"all reals except roots of f(x) = 0","c4":"(−∞, ∞) all reals"}},{"id":"r3","name":"k < 0","values":{"c1":"∅","c2":"∅","c3":"(−∞, ∞)","c4":"(−∞, ∞)"}}]};
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary of Absolute Value Inequality Forms"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Form","features":[{"id":"c1","name":"Conversion","type":"text"},{"id":"c2","name":"Resulting inequality","type":"text"},{"id":"c3","name":"Solve as","type":"text"}],"items":[{"id":"r1","name":"|f(x)| < k (k > 0)","values":{"c1":"conjunction: −k < f(x) < k","c2":"double inequality of the same kind as f(x)","c3":"[linear](!/algebra/inequalities/linear) chain, or sign chart for higher-degree f"}},{"id":"r2","name":"|f(x)| > k (k > 0)","values":{"c1":"disjunction: f(x) < −k or f(x) > k","c2":"two inequalities of the same kind as f(x); union the solutions","c3":"linear, [quadratic](!/algebra/inequalities/quadratic), or higher-degree, depending on f"}},{"id":"r3","name":"|f(x)| compared to 0 or to a negative","values":{"c1":"no algebra — read off the table in Section 3","c2":"∅, (−∞, ∞), or the roots / non-roots of f","c3":"solve f(x) = 0 if needed"}},{"id":"r4","name":"|f(x)| compared to |g(x)|","values":{"c1":"squaring: (g − f)(g + f) compared to 0 (or case-split)","c2":"[polynomial inequality](!/algebra/inequalities/polynomial) in factored form","c3":"sign chart on the factored difference of squares"}}]};
@@ -1354,6 +1355,7 @@ $$f(x) < -k \\quad \\text{or} \\quad f(x) > k$$]@`,
          secondaryNavTitle="More in this Section"
    
    />
+   <LessonLinks url="/algebra/inequalities/absolute-value" />
    <br/>
    <br/>
    <br/>

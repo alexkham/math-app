@@ -13,6 +13,7 @@ import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
 // the component renders them as the info panel's "Families" tab.
 // the main tool of the page, and of its demos, is Graph Studio's Concept tool
 import ConceptShell from '@/app/components/graph-studio/shells/ConceptShell.jsx'
+import ToolLinks from '@/app/components/graph-studio/pages/ToolLinks.jsx'
 import compositionConcept from '@/app/components/graph-studio/shells/concepts/composition.js'
 import compDiagrams from '../../../../app/components/functions/compositions/functionCompositionDiagrams'
 import demoUnitFrame from '../../../../app/components/demo-unit/demoUnitFrame'
@@ -726,6 +727,7 @@ export default function FunctionCompositionPage({ instructions, demos,relatedToo
       <br/>
       <div style={{ width: '94%', maxWidth: 1280, margin: '0 auto 300px' }}>
         <ConceptShell concept={compositionConcept} height={660} />
+        <ToolLinks url="/functions/visual-tools/composition" />
       </div>
       <SectionTableOfContents sections={genericSections}
         showSecondaryNav={true}

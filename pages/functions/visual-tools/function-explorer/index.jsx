@@ -281,7 +281,10 @@ For $f(x) = \\frac{x^2}{2} - 2$ and $g(x) = x$, the curves meet where $\\frac{x^
     keywords: keyWords.join(', '),
     url: '/functions/visual-tools/function-explorer',
     name: 'Function Explorer',
-    category: 'Function Properties',
+    svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="62" x2="74" y2="62" stroke="#B5D4F4" stroke-width="0.9"/><line x1="12" y1="8" x2="12" y2="70" stroke="#B5D4F4" stroke-width="0.9"/><path d="M 12 50 Q 24 -6 40 32 Q 52 60 70 14" fill="none" stroke="#85B7EB" stroke-width="1.9"/><line x1="27.7" y1="16.6" x2="27.7" y2="62" stroke="#C0DD97" stroke-width="0.9" stroke-dasharray="2.5,2"/><line x1="49.9" y1="42.6" x2="49.9" y2="62" stroke="#C0DD97" stroke-width="0.9" stroke-dasharray="2.5,2"/><line x1="19.5" y1="16.6" x2="36" y2="16.6" stroke="#FAC775" stroke-width="1.3"/><circle cx="27.7" cy="16.6" r="2.6" fill="#FAC775"/><line x1="42" y1="42.6" x2="58" y2="42.6" stroke="#97C459" stroke-width="1.3"/><circle cx="49.9" cy="42.6" r="2.6" fill="#97C459"/><circle cx="40" cy="32" r="2.1" fill="#E6F1FB"/></svg>`,
+    hubDescription: "Type any function of x and read everything about it in one place: domain, range, roots, symmetry, asymptotes, where it rises and falls, concavity and derivatives. A second function can be added for comparison.",
+    category: 'All-in-One Tools',
+    subCategory: '',
   }
 
   return {

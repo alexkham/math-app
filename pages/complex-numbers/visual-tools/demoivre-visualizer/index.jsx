@@ -15,6 +15,7 @@ import ExplanationDetails from '@/app/components/ExplanationDetails'
 import ToolDemoPlayer from '@/app/components/demo-player/ToolDemoPlayer'
 import { processContent } from '@/app/utils/contentProcessor'
 import { getRelatedTools } from '@/app/utils/getRelatedTools'
+import ToolLinks from '@/app/components/graph-studio/pages/ToolLinks.jsx'
 
 export async function getStaticProps(){
 
@@ -742,6 +743,7 @@ export default function DeMoivreVisualizerPage({ instructions, demos,relatedTool
    <DeMoivreCalculator explanations={explanations}/>
    </SiblingsNav>
    <br/>
+   <ToolLinks url={seoData.url} style={{ maxWidth: 1180, margin: '14px auto 24px' }} />
    <SectionTableOfContents sections={genericSections}
     showSecondaryNav={true}
          secondaryNavMode="siblings"  // or "children"

@@ -519,6 +519,7 @@ import RadicalInequalitySolver from '@/app/components/algebra/solvers/inequaliti
 import ExponentialInequalitySolver from '@/app/components/algebra/solvers/inequalities/ExponentialInequalitySolver'
 import LogarithmicInequalitySolver from '@/app/components/algebra/solvers/inequalities/LogarithmicInequalitySolver'
 import AbsValueInequalitySolver from '@/app/components/algebra/solvers/inequalities/AbsValueInequalitySolver'
+import ToolLinks from '@/app/components/graph-studio/pages/ToolLinks.jsx'
 
 
 export async function getStaticPaths() {
@@ -546,6 +547,7 @@ export async function getStaticProps({ params }) {
       description: "Free, step-by-step solver for linear inequalities. Isolates the variable, tracks every direction flip, and reports the answer in interval notation.",
       name: "Linear Inequality Solver",
       url: "/algebra/calculators/inequalities/linear",
+      svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="14" font-family="Georgia,serif" font-size="8.5" fill="#E6F1FB" text-anchor="middle" font-style="italic">ax + b &gt; 0</text><line x1="8" y1="54" x2="74" y2="54" stroke="#B5D4F4" stroke-width="0.9"/><line x1="20" y1="22" x2="20" y2="70" stroke="#B5D4F4" stroke-width="0.9"/><path d="M 10 66 L 70 30" fill="none" stroke="#85B7EB" stroke-width="1.9"/><line x1="32.9" y1="54" x2="68" y2="54" stroke="#97C459" stroke-width="3"/><polygon points="75,54 68,50.4 68,57.6" fill="#97C459"/><circle cx="30" cy="54" r="2.9" fill="none" stroke="#97C459" stroke-width="1.6"/></svg>`,
       h1: "Linear Inequality Solver",
       category: 'Inequalities',
       subCategory: 'Solvers',
@@ -848,6 +850,7 @@ The related tools are the [linear equation solver](!/algebra/calculators/equatio
       description: "Free, step-by-step solver for quadratic inequalities. Finds roots, tests intervals on the parabola, and returns the solution in interval notation.",
       name: "Quadratic Inequality Solver",
       url: "/algebra/calculators/inequalities/quadratic",
+      svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="14" font-family="Georgia,serif" font-size="8" fill="#E6F1FB" text-anchor="middle" font-style="italic">ax² + bx + c &lt; 0</text><line x1="8" y1="54" x2="74" y2="54" stroke="#B5D4F4" stroke-width="0.9"/><line x1="20" y1="22" x2="20" y2="70" stroke="#B5D4F4" stroke-width="0.9"/><path d="M 22 26 Q 44 96 66 26" fill="none" stroke="#85B7EB" stroke-width="1.9"/><line x1="37.1" y1="54" x2="50.9" y2="54" stroke="#97C459" stroke-width="3"/><circle cx="34.2" cy="54" r="2.9" fill="none" stroke="#97C459" stroke-width="1.6"/><circle cx="53.8" cy="54" r="2.9" fill="none" stroke="#97C459" stroke-width="1.6"/></svg>`,
       h1: "Quadratic Inequality Solver",
       category: 'Inequalities',
       subCategory: 'Solvers',
@@ -1167,6 +1170,7 @@ The related tools are the [quadratic equation solver](!/algebra/calculators/equa
       description: "Free, step-by-step solver for rational inequalities using the sign chart method. Finds critical points, tests intervals, and reports interval notation.",
       name: "Rational Inequality Solver",
       url: "/algebra/calculators/inequalities/rational",
+      svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="14" font-family="Georgia,serif" font-size="8.5" fill="#E6F1FB" text-anchor="middle" font-style="italic">p / q ≥ 0</text><line x1="8" y1="54" x2="74" y2="54" stroke="#B5D4F4" stroke-width="0.9"/><line x1="20" y1="22" x2="20" y2="70" stroke="#B5D4F4" stroke-width="0.9"/><line x1="40" y1="22" x2="40" y2="70" stroke="#FAC775" stroke-width="1" stroke-dasharray="2.5,2"/><path d="M 10 50 Q 34 50 37 68" fill="none" stroke="#85B7EB" stroke-width="1.9"/><path d="M 43 22 Q 44 44 72 47" fill="none" stroke="#85B7EB" stroke-width="1.9"/><line x1="12" y1="54" x2="27.9" y2="54" stroke="#97C459" stroke-width="3"/><polygon points="5,54 12,50.4 12,57.6" fill="#97C459"/><circle cx="27.9" cy="54" r="3" fill="#97C459"/><line x1="42.9" y1="54" x2="68" y2="54" stroke="#97C459" stroke-width="3"/><polygon points="75,54 68,50.4 68,57.6" fill="#97C459"/><circle cx="40" cy="54" r="2.9" fill="none" stroke="#97C459" stroke-width="1.6"/></svg>`,
       h1: "Rational Inequality Solver",
       category: 'Inequalities',
       subCategory: 'Solvers',
@@ -1485,6 +1489,7 @@ The related tools are the [rational equation solver](!/algebra/calculators/equat
       description: "Free, step-by-step solver for radical inequalities. Handles domain restrictions, raises both sides to remove the radical, and intersects with the domain.",
       name: "Radical Inequality Solver",
       url: "/algebra/calculators/inequalities/radical",
+      svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="14" font-family="Georgia,serif" font-size="8.5" fill="#E6F1FB" text-anchor="middle" font-style="italic">√x &gt; a</text><line x1="8" y1="54" x2="74" y2="54" stroke="#B5D4F4" stroke-width="0.9"/><line x1="20" y1="22" x2="20" y2="70" stroke="#B5D4F4" stroke-width="0.9"/><path d="M 20 62 Q 24 44 72 34" fill="none" stroke="#85B7EB" stroke-width="1.9"/><line x1="27.2" y1="54" x2="68" y2="54" stroke="#97C459" stroke-width="3"/><polygon points="75,54 68,50.4 68,57.6" fill="#97C459"/><circle cx="24.3" cy="54" r="2.9" fill="none" stroke="#97C459" stroke-width="1.6"/></svg>`,
       h1: "Radical Inequality Solver",
       category: 'Inequalities',
       subCategory: 'Solvers',
@@ -1819,6 +1824,7 @@ The related tools are the [radical equation solver](!/algebra/calculators/equati
       description: "Free, step-by-step solver for exponential inequalities. Isolates the exponential, applies a logarithm with correct direction handling per base.",
       name: "Exponential Inequality Solver",
       url: "/algebra/calculators/inequalities/exponential",
+      svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="14" font-family="Georgia,serif" font-size="8.5" fill="#E6F1FB" text-anchor="middle" font-style="italic">aˣ &gt; c</text><line x1="8" y1="64" x2="74" y2="64" stroke="#B5D4F4" stroke-width="0.9"/><line x1="16" y1="22" x2="16" y2="70" stroke="#B5D4F4" stroke-width="0.9"/><line x1="8" y1="40" x2="74" y2="40" stroke="#C0DD97" stroke-width="0.9" stroke-dasharray="2.5,2"/><path d="M 10 60 Q 46 58 66 22" fill="none" stroke="#85B7EB" stroke-width="1.9"/><line x1="53.1" y1="40" x2="53.1" y2="64" stroke="#C0DD97" stroke-width="0.9" stroke-dasharray="2.5,2"/><line x1="56.0" y1="64" x2="68" y2="64" stroke="#97C459" stroke-width="3"/><polygon points="75,64 68,60.4 68,67.6" fill="#97C459"/><circle cx="53.1" cy="64" r="2.9" fill="none" stroke="#97C459" stroke-width="1.6"/></svg>`,
       h1: "Exponential Inequality Solver",
       category: 'Inequalities',
       subCategory: 'Solvers',
@@ -2132,6 +2138,7 @@ The related tools are the [exponential equation solver](!/algebra/calculators/eq
       description: "Free, step-by-step solver for logarithmic inequalities. Handles domain restrictions, base-direction logic, and converts to exponential form to solve.",
       name: "Logarithmic Inequality Solver",
       url: "/algebra/calculators/inequalities/logarithmic",
+      svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="14" font-family="Georgia,serif" font-size="8.5" fill="#E6F1FB" text-anchor="middle" font-style="italic">log x &lt; c</text><line x1="8" y1="64" x2="74" y2="64" stroke="#B5D4F4" stroke-width="0.9"/><line x1="20" y1="22" x2="20" y2="70" stroke="#B5D4F4" stroke-width="0.9"/><line x1="8" y1="40" x2="74" y2="40" stroke="#C0DD97" stroke-width="0.9" stroke-dasharray="2.5,2"/><path d="M 23 70 Q 26 36 72 26" fill="none" stroke="#85B7EB" stroke-width="1.9"/><line x1="39.1" y1="40" x2="39.1" y2="64" stroke="#C0DD97" stroke-width="0.9" stroke-dasharray="2.5,2"/><line x1="22.9" y1="64" x2="36.2" y2="64" stroke="#97C459" stroke-width="3"/><circle cx="20" cy="64" r="2.9" fill="none" stroke="#97C459" stroke-width="1.6"/><circle cx="39.1" cy="64" r="2.9" fill="none" stroke="#97C459" stroke-width="1.6"/></svg>`,
       h1: "Logarithmic Inequality Solver",
       category: 'Inequalities',
       subCategory: 'Solvers',
@@ -2465,6 +2472,7 @@ The related tools are the [logarithmic equation solver](!/algebra/calculators/eq
       description: "Free, step-by-step solver for absolute value inequalities. Splits into compound or union form, handles edge cases, returns interval notation.",
       name: "Absolute Value Inequality Solver",
       url: "/algebra/calculators/inequalities/absolute-value",
+      svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="14" font-family="Georgia,serif" font-size="8.5" fill="#E6F1FB" text-anchor="middle" font-style="italic">|x| &lt; c</text><line x1="8" y1="62" x2="74" y2="62" stroke="#B5D4F4" stroke-width="0.9"/><line x1="40" y1="22" x2="40" y2="70" stroke="#B5D4F4" stroke-width="0.9"/><line x1="8" y1="42" x2="74" y2="42" stroke="#C0DD97" stroke-width="0.9" stroke-dasharray="2.5,2"/><path d="M 14 30 L 40 62 L 66 30" fill="none" stroke="#85B7EB" stroke-width="1.9"/><line x1="23.75" y1="42" x2="23.75" y2="62" stroke="#C0DD97" stroke-width="0.9" stroke-dasharray="2.5,2"/><line x1="56.25" y1="42" x2="56.25" y2="62" stroke="#C0DD97" stroke-width="0.9" stroke-dasharray="2.5,2"/><line x1="26.65" y1="62" x2="53.35" y2="62" stroke="#97C459" stroke-width="3"/><circle cx="23.75" cy="62" r="2.9" fill="none" stroke="#97C459" stroke-width="1.6"/><circle cx="56.25" cy="62" r="2.9" fill="none" stroke="#97C459" stroke-width="1.6"/></svg>`,
       h1: "Absolute Value Inequality Solver",
       category: 'Inequalities',
       subCategory: 'Solvers',
@@ -3064,6 +3072,7 @@ export default function AlgebraInequalityViewPage({
       <br />
       {genericSections.length > 0 && (
         <>
+          <ToolLinks url={`/algebra/calculators/inequalities/${currentView}`} style={{ maxWidth: 1180, margin: "14px auto 24px" }} />
           <SectionTableOfContents sections={genericSections} />
           <br />
           <br />

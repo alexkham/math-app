@@ -19,6 +19,7 @@ import powersRootsLogsNotationSheet from '@/app/components/infographics/Notation
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary of Cases for f(x) = a^x"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Case","features":[{"id":"c1","name":"Example value of a","type":"text"},{"id":"c2","name":"Behavior of f(x) = aˣ","type":"text"},{"id":"c3","name":"Special note","type":"text"}],"items":[{"id":"r1","name":"Growth (a > 1)","values":{"c1":"2, 10, e","c2":"strictly increasing; asymptote y = 0 on the left","c3":"typical \"exponential growth\" curve"}},{"id":"r2","name":"Decay (0 < a < 1)","values":{"c1":"1⁄2, 1⁄3, 0.9","c2":"strictly decreasing; asymptote y = 0 on the right","c3":"mirror image of growth across the y-axis"}},{"id":"r3","name":"Natural exponential","values":{"c1":"a = e ≈ 2.718","c2":"growth with rate equal to value at every point","c3":"the privileged base in calculus and modeling"}},{"id":"r4","name":"Excluded: a = 1","values":{"c1":"a = 1","c2":"constant: f(x) = 1 for every x","c3":"not classified as an exponential function"}},{"id":"r5","name":"Excluded: a ≤ 0","values":{"c1":"a = 0, a < 0","c2":"no continuous definition for irrational x","c3":"see [irrational exponents](!/algebra/powers/irrational-exponents) for why a > 0 is required"}}]};
@@ -1198,6 +1199,7 @@ export default function ExponentialFunctionsPage({ pitfallData,seoData, sections
          secondaryNavTitle="More in this Section"
    
    />
+   <LessonLinks url="/algebra/powers/exponential-functions" />
    <br/>
    <br/>
    <br/>

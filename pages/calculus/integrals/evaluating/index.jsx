@@ -24,6 +24,7 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 const fm_obj6Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Structure in integrand","features":[{"id":"c1","name":"Recognize when…","type":"text"},{"id":"c2","name":"Strategy","type":"text"}],"items":[{"id":"r1","name":"Absolute value","values":{"c1":"|g(x)| appears in the integrand","c2":"split the interval where g(x) = 0; use the sign of g on each piece to drop the bars"}},{"id":"r2","name":"Piecewise function","values":{"c1":"different formulas govern different subintervals","c2":"split at the piece boundaries, integrate each subinterval, add via [additivity](!/calculus/integrals/rules)"}},{"id":"r3","name":"Even function on [−a, a]","values":{"c1":"f(−x) = f(x), symmetric interval","c2":"∫₋ₐ$^{a}$ f(x) dx = 2 ∫₀$^{a}$ f(x) dx — half the work"}},{"id":"r4","name":"Odd function on [−a, a]","values":{"c1":"f(−x) = −f(x), symmetric interval","c2":"∫₋ₐ$^{a}$ f(x) dx = 0 — answer is immediate"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import ProcedureV2 from '@/app/components/infographics/ProcedureV2/ProcedureV2'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // ProcedureV2 (stages) 2026-11-16: replaces the table summaryTable (evaluation strategy ladder: step, what to do, why this step, where to look); wording and links taken from the table.
 const evaluationLadderStages = {
@@ -1155,6 +1156,7 @@ Integrating $x^3 + 1$ and $x$ on their own gives $\\frac{x^4/4 + x}{x^2/2} = \\f
          secondaryNavTitle="More in this Section"
    
    />
+   <LessonLinks url="/calculus/integrals/evaluating" />
    <br/>
    <br/>
    <br/>

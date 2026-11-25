@@ -1033,6 +1033,7 @@ const tx_symmetryOfFunction = {
 
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Complete Analysis at a Glance"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Feature","features":[{"id":"c1","name":"Question to ask","type":"text"},{"id":"c2","name":"How to find it","type":"text"},{"id":"c3","name":"Example for f(x) = x² − 4","type":"text"}],"items":[{"id":"r1","name":"[Domain](!/functions/domain)","values":{"c1":"what inputs are valid?","c2":"check formula restrictions; read horizontal extent of the graph","c3":"(−∞, ∞)"}},{"id":"r2","name":"[Range](!/functions/range)","values":{"c1":"what outputs are achieved?","c2":"solve for y algebraically; read vertical extent of the graph","c3":"[−4, ∞)"}},{"id":"r3","name":"Intercepts","values":{"c1":"where does the graph cross the axes?","c2":"solve f(x) = 0 for x-intercepts; compute f(0) for the y-intercept","c3":"x-intercepts at ±2; y-intercept at −4"}},{"id":"r4","name":"Increasing / decreasing","values":{"c1":"where does the curve rise and fall?","c2":"trace the graph left-to-right; locate turning points","c3":"decreasing on (−∞, 0); increasing on (0, ∞)"}},{"id":"r5","name":"Sign (positive / negative)","values":{"c1":"where is the function above or below the x-axis?","c2":"find the zeros; test the sign on each subinterval","c3":"positive on (−∞, −2) ∪ (2, ∞); negative on (−2, 2)"}},{"id":"r6","name":"Extrema","values":{"c1":"where are the peaks and valleys?","c2":"locate turning points; also check endpoints on a restricted domain","c3":"absolute minimum −4 at x = 0; no maximum"}},{"id":"r7","name":"Symmetry","values":{"c1":"is the graph even, odd, or neither?","c2":"test f(−x) against f(x) and −f(x); or check graphical symmetry","c3":"even — symmetric about the y-axis"}},{"id":"r8","name":"Periodicity","values":{"c1":"does the pattern repeat at regular intervals?","c2":"look for cyclic repetition; measure the distance between matching points","c3":"not periodic"}},{"id":"r9","name":"End behavior","values":{"c1":"what happens as x → ±∞?","c2":"examine the leading term, or the far ends of the graph","c3":"f(x) → ∞ at both ends"}}]};
@@ -2425,6 +2426,7 @@ export default function AnalyzingFunctionsPage({ pitfallData,signProfile,
          secondaryNavTitle="More in this Section"
 
    />
+   <LessonLinks url="/functions/analyzing" />
    <br/>
    <br/>
    <br/>

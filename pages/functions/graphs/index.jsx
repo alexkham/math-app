@@ -984,6 +984,7 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 // FeatureMatrix 2026-11-14: replaces the table obj6Table ("Intercepts"); converted from the table's own cells.
 const fm_obj6Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Intercept","features":[{"id":"c1","name":"Algebraic method","type":"text"},{"id":"c2","name":"On the graph","type":"text"},{"id":"c3","name":"How many possible","type":"text"}],"items":[{"id":"r1","name":"y-intercept (0, f(0))","values":{"c1":"evaluate f(0)","c2":"point where the curve crosses the y-axis","c3":"at most 1 (none if 0 ∉ domain)"}},{"id":"r2","name":"x-intercepts (c, 0)","values":{"c1":"solve f(x) = 0","c2":"point(s) where the curve crosses the x-axis","c3":"0, 1, or many"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FunctionAnalysis 2026-11-15: replaces the table summaryTable ("What to Look For on a Graph"); every row keeps the table's own wording as its second line.
 const whatToLookForTheme = { title: '#06357A', curve: '#06357A', accent: '#2563EB', warm: '#0284C7', warmInk: '#0369A1' }
@@ -2321,6 +2322,7 @@ Because a function assigns exactly one output to each input, the graph has a def
          secondaryNavTitle="More in this Section"
 
    />
+   <LessonLinks url="/functions/graphs" />
    <br/>
    <br/>
    <br/>

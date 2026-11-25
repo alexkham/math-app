@@ -153,7 +153,10 @@ The calculator works with functions of $x$; for sideways regions, set up the int
     keywords: keyWords.join(', '),
     url: '/calculus/calculators/area-between-curves-calculator',
     name: 'Area Between Curves Calculator',
+    svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="6" y1="64" x2="76" y2="64" stroke="#B5D4F4" stroke-width="0.9"/><line x1="9" y1="8" x2="9" y2="70" stroke="#B5D4F4" stroke-width="0.9"/><path d="M 14 56 Q 42 -20 70 56 Q 42 34 14 56 Z" fill="#97C459" stroke="none" stroke-width="0" fill-opacity="0.45"/><path d="M 14 56 Q 42 -20 70 56" fill="none" stroke="#85B7EB" stroke-width="1.9"/><path d="M 14 56 Q 42 34 70 56" fill="none" stroke="#FAC775" stroke-width="1.9"/><circle cx="14" cy="56" r="2.3" fill="#E6F1FB"/><circle cx="70" cy="56" r="2.3" fill="#E6F1FB"/></svg>`,
+    hubDescription: "Type two functions and an interval and get the area enclosed between their graphs. The region is shaded, the points where the curves meet are listed, and the steps are written out.",
     category: 'Integrals',
+    subCategory: '',
   }
 
   return { props: { seoData, instructions, sectionsContent, pictures, demos } }

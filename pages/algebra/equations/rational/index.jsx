@@ -21,6 +21,7 @@ import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 // FeatureMatrix 2026-11-14: replaces the table obj8Table ("Equations Reducible to Rational Form"); converted from the table's own cells.
 const fm_obj8Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Original form","features":[{"id":"c1","name":"Rewrite as","type":"text"},{"id":"c2","name":"Notes","type":"text"}],"items":[{"id":"r1","name":"Negative exponents","values":{"c1":"x⁻¹ + x⁻² = 6 → 1/x + 1/x² = 6","c2":"direct conversion to fraction notation"}},{"id":"r2","name":"Symmetric: x + 1/x = k","values":{"c1":"clear x: x² − kx + 1 = 0","c2":"or substitute u = x + 1/x"}},{"id":"r3","name":"Reciprocals of linear expressions","values":{"c1":"standard rational form","c2":"find LCD across all denominators"}}]};
 import ScopeCard from '@/app/components/infographics/ScopeCard/ScopeCard'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary of Rational Equation Subtypes"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Subtype","features":[{"id":"c1","name":"Denominator structure","type":"text"},{"id":"c2","name":"LCD","type":"text"},{"id":"c3","name":"Watch for","type":"text"}],"items":[{"id":"r1","name":"Monomial","values":{"c1":"single term (x, x², 3x)","c2":"highest power of the variable","c3":"x = 0 excluded"}},{"id":"r2","name":"Polynomial","values":{"c1":"factorable polynomial","c2":"product of distinct factors at highest power","c3":"factor first to expose all restrictions"}},{"id":"r3","name":"Proportion (A/B = C/D)","values":{"c1":"exactly one fraction on each side","c2":"BD (cross-multiplication)","c3":"both B and D must be nonzero"}},{"id":"r4","name":"Reducible","values":{"c1":"not initially rational (neg exponents, x + 1/x, …)","c2":"determined after rewrite","c3":"identify the hidden form first"}}]};
@@ -1098,6 +1099,7 @@ $$\\frac{3}{x - 1} + \\frac{2}{x + 4} = 1$$]@`,
      secondaryNavMode="siblings"
      secondaryNavTitle="More in this Section"
    />
+   <LessonLinks url="/algebra/equations/rational" />
    <br/>
    <br/>
    <br/>

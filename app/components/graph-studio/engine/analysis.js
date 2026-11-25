@@ -23,7 +23,7 @@
 //
 // Pure JavaScript: no React, no DOM.
 
-import { derivative, ConstantNode, OperatorNode } from 'mathjs';
+import { derivative, ConstantNode, OperatorNode, ParenthesisNode } from 'mathjs';
 import { sliderRange } from './scene.js';
 import { classify, compileNode, nodeToTex, freeSymbols, scanDefinitions, CONSTANTS, RESERVED_VARS } from './language.js';
 
@@ -376,7 +376,21 @@ function periodHolds(fn, T, tol) {
     if (Math.abs(y1 - y2) > tol * (1 + Math.abs(y1))) return false;
     used++;
   }
-  return used >= 6;
+  return used >= 6 && denseHolds(fn, T, tol);
+}
+
+// The sixteen probes can all miss a single step: abs(x)/x repeats after any
+// small shift unless a probe sits just left of 0. A fine sweep (steps shorter
+// than the shortest period tried) always has a point beside every break.
+function denseHolds(fn, T, tol) {
+  for (let x = -6.007; x <= 6; x += 0.03) {
+    const y1 = safe(fn, x), y2 = safe(fn, x + T);
+    if (y1 === null && y2 === null) continue;
+    if (y1 === null || y2 === null) return false;
+    if (Math.abs(y1) > 1e5 || Math.abs(y2) > 1e5) continue;
+    if (Math.abs(y1 - y2) > tol * (1 + Math.abs(y1))) return false;
+  }
+  return true;
 }
 
 let PERIOD_CANDIDATES = null;
@@ -439,7 +453,8 @@ function periodicFamily(xsIn, T) {
 
 // ---------- pass 6: end behaviour ----------
 function analyzeEnd(fn, sign) {
-  const probes = [10, 100, 1000, 10000];
+  // out to a million: (x + 1)/(x - 1) is still 0.0002 from its level at 10 000
+  const probes = [10, 100, 1000, 10000, 100000, 1000000];
   const ys = [];
   for (const p of probes) {
     let y;
@@ -457,7 +472,11 @@ function analyzeEnd(fn, sign) {
   for (let i = 1; i < ys.length; i++) diffs.push(ys[i] - ys[i - 1]);
   const last = Math.abs(diffs[diffs.length - 1]);
   if (last < 1e-3 && last <= Math.abs(diffs[0]) * 0.5 + 1e-12) {
-    return { direction: 'converge', value: ys[ys.length - 1] };
+    // the level itself: one step of extrapolation when the steps shrink tenfold (as for 1/x)
+    const prev = Math.abs(diffs[diffs.length - 2] ?? 0);
+    const y = ys[ys.length - 1];
+    const tenfold = prev > 0 && Math.abs(last / prev - 0.1) < 0.02;
+    return { direction: 'converge', value: tenfold ? y + diffs[diffs.length - 1] / 9 : y };
   }
   const allUp = diffs.every((d) => d > 0);
   const allDown = diffs.every((d) => d < 0);
@@ -588,6 +607,30 @@ function domainString(sing, period, xMin, xMax) {
   return `${iv}${ptsStr}`;
 }
 
+// The same domain as data, for tools that draw it or write it their own way:
+//   { family: 'π/2 + kπ' | null,          a repeating set of left-out points
+//     segments: [{ from, to, lc, rc }],   where f is defined (±Infinity at open ends;
+//                                         lc / rc: the end itself belongs)
+//     removed: [{ x, kind }] }            single points left out: 'pole' | 'hole' | 'jump'
+function domainParts(sing, period) {
+  const pts = sing.points;
+  let family = null;
+  if (period.periodic && pts.length && !sing.gaps.length) family = periodicFamily(pts.map((p) => p.x), period.T);
+  let segs = [{ from: -Infinity, to: Infinity, lc: false, rc: false }];
+  for (const g of sing.gaps) {
+    const gFrom = g.fromEdge ? -Infinity : g.from;
+    const gTo = g.toEdge ? Infinity : g.to;
+    const next = [];
+    for (const s of segs) {
+      if (gTo <= s.from || gFrom >= s.to) { next.push(s); continue; }
+      if (gFrom > s.from) next.push({ ...s, to: gFrom, rc: !g.fromAsym && g.fromClosed });
+      if (gTo < s.to) next.push({ ...s, from: gTo, lc: !g.toAsym && g.toClosed });
+    }
+    segs = next;
+  }
+  return { family, segments: segs, removed: pts.map((p) => ({ x: p.x, kind: p.kind })) };
+}
+
 // ---------- intervals of sign / monotonicity / concavity ----------
 function intervalsBy(xMin, xMax, breaks, sing, classify) {
   const bs = dedupe([xMin, ...breaks.filter((b) => b > xMin && b < xMax), xMax], 1e-9);
@@ -596,7 +639,7 @@ function intervalsBy(xMin, xMax, breaks, sing, classify) {
     const a = bs[i], b = bs[i + 1];
     const mid = (a + b) / 2;
     if (sing.gaps.some((g) => mid > g.from && mid < g.to)) continue;
-    out.push({ from: a, to: b, ...classify(mid) });
+    out.push({ from: a, to: b, ...classify(mid, a, b) });
   }
   return out;
 }
@@ -622,16 +665,20 @@ function injectivity(fn, mono, pieces, period, grid, extrema, ends) {
 function detectFamily(node) {
   const s = node.toString();
   const has = (re) => re.test(s);
-  if (has(/\bsin\b|\bcos\b|\btan\b|\bcot\b|\bsec\b|\bcsc\b/)) return 'Trigonometric';
+  if (has(/\b(?:arc|a)?(?:sin|cos|tan|cot|sec|csc)\b/)) return 'Trigonometric';
   if (has(/\b(exp|e\s*\^)/) || exponentContainsX(node)) return 'Exponential';
   if (has(/\b(log|ln)\b/)) return 'Logarithmic';
-  if (has(/sqrt|\^\s*0?\.5|\^\s*\(\s*1\s*\/\s*2\s*\)/)) return 'Radical';
+  if (has(/sqrt|cbrt|\^\s*0?\.5|\^\s*\(\s*1\s*\/\s*[23]\s*\)/)) return 'Radical';
   const hasNegativeExp = detectNegativeExponent(node);
   if (hasNegativeExp) return 'Rational';
   if (has(/\//) && /x/.test(s)) {
     if (denominatorContainsX(node)) return 'Rational';
   }
   if (has(/\babs\b|\|/)) return 'Absolute value';
+  // any other named function (floor, sign, arcsin, …) is not a polynomial, whatever sits inside it
+  let named = false;
+  node.traverse(n => { if (n.type === 'FunctionNode') named = true; });
+  if (named) return 'General';
   const deg = polynomialDegree(node);
   if (deg === 1) return 'Linear';
   if (deg === 2) return 'Quadratic';
@@ -733,6 +780,30 @@ export function readFunction(text, values = {}) {
   } catch (e) {
     return { error: e.message || String(e) };
   }
+}
+
+// f with every x replaced by another expression of x: f(g(x)).
+//   substituteX('x^2 + 1', 'sin(x)')  →  { text: '(sin(x)) ^ 2 + 1', tex: '…' }
+// The text can be read again by readFunction / analyzeFunction and drawn as a row.
+export function substituteX(text, inner) {
+  const A = readFunction(text), B = readFunction(inner);
+  if (A.error) return { error: A.error, which: 'outer' };
+  if (B.error) return { error: B.error, which: 'inner' };
+  // only a sum, product, power, … needs brackets; a lone x, a number or sin(x) does not
+  const bare = B.node.type !== 'OperatorNode' && !(B.node.type === 'ConstantNode' && B.node.value < 0);
+  const node = mapTree(A.node, n => (n.type === 'SymbolNode' && n.name === 'x' ? (bare ? B.node : new ParenthesisNode(B.node)) : n));
+  let tex = null;
+  try { tex = nodeToTex(node); } catch { tex = null; }
+  return { text: node.toString(), tex, node };
+}
+
+// The family of a function given as text ('Trigonometric', 'Quadratic', …),
+// read from the formula alone, without studying the function. null when the
+// text cannot be read.
+export function functionFamily(text) {
+  const read = readFunction(text);
+  if (read.error) return null;
+  return detectFamily(mapTree(read.node, n => (n.type === 'ParenthesisNode' ? n.content : n)));
 }
 
 // A row that only gives a letter a number: "a = 2", "k = -0.5".
@@ -973,12 +1044,20 @@ export function analyzeFunction(expression, opts = {}) {
     const y = safe(fn, m);
     return { sign: y === null ? 'undef' : (y > 0 ? '+' : (y < 0 ? '-' : '0')) };
   });
-  const mono = intervalsBy(xMin, xMax, [...extrema.map(e => e.x), ...singX, ...gapX], sing, m => {
-    const v = d1(m);
+  // x^3 has slope 0 exactly in the middle of [-10, 10] and still rises on all of it
+  const off = (d, m, a, b) => {
+    let v = d(m);
+    if (isFinite(v) && Math.abs(v) < 1e-12 && a !== undefined) {
+      for (const t of [0.31, 0.73]) { const w = d(a + (b - a) * t); if (isFinite(w) && Math.abs(w) >= 1e-12) { v = w; break; } }
+    }
+    return v;
+  };
+  const mono = intervalsBy(xMin, xMax, [...extrema.map(e => e.x), ...singX, ...gapX], sing, (m, a, b) => {
+    const v = off(d1, m, a, b);
     return { dir: !isFinite(v) ? 'undef' : (Math.abs(v) < 1e-12 ? 'const' : (v > 0 ? 'inc' : 'dec')) };
   });
-  const concavity = intervalsBy(xMin, xMax, [...inflections.map(p => p.x), ...singX, ...gapX], sing, m => {
-    const v = d2(m);
+  const concavity = intervalsBy(xMin, xMax, [...inflections.map(p => p.x), ...singX, ...gapX], sing, (m, a, b) => {
+    const v = off(d2, m, a, b);
     return { kind: !isFinite(v) ? 'undef' : (Math.abs(v) < 1e-12 ? 'flat' : (v > 0 ? 'up' : 'down')) };
   });
 
@@ -1001,7 +1080,9 @@ export function analyzeFunction(expression, opts = {}) {
     fnPrime: d1, derivStr: s1 ? s1.text : 'numeric only', derivTex: s1 ? s1.tex : null,
     fnDoublePrime: d2, deriv2Str: s2 ? s2.text : 'numeric only', deriv2Tex: s2 ? s2.tex : null,
     domain: domainStr,
+    domainParts: domainParts(sing, period),
     range: rangeStr,
+    rangeParts: union,
     codomain: 'ℝ',
     parity,
     period,

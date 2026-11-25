@@ -494,6 +494,7 @@ import '@/pages/pages.css'
 import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
 // the main tool of the page, and of its demos, is Graph Studio's Concept tool
 import ConceptShell from '@/app/components/graph-studio/shells/ConceptShell.jsx'
+import ToolLinks from '@/app/components/graph-studio/pages/ToolLinks.jsx'
 import continuityConcept from '@/app/components/graph-studio/shells/concepts/continuity.js'
 import functionContinuityDiagrams from '../../../../app/components/functions/continuity/functionContinuityDiagrams'
 import demoUnitFrame from '@/app/components/demo-unit/demoUnitFrame'
@@ -1156,6 +1157,7 @@ export default function ContinuityChecker({ instructions, demos,relatedTools, se
       <br/>
       <div style={{ width: '94%', maxWidth: 1280, margin: '0 auto 300px' }}>
         <ConceptShell concept={continuityConcept} height={660} />
+        <ToolLinks url="/calculus/visual-tools/continuity" />
       </div>
       <SectionTableOfContents sections={genericSections}
         showSecondaryNav={true}

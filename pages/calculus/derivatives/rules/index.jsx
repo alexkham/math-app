@@ -24,6 +24,7 @@ import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaShee
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import TheoremCard from '@/app/components/infographics/TheoremCard/TheoremCard'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table theoremsTable ("L'Hôpital's Rule"); converted from the table's own cells.
 const fm_theoremsTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Theorem","features":[{"id":"c1","name":"Hypotheses","type":"text"},{"id":"c2","name":"Conclusion","type":"text"},{"id":"c3","name":"Primary use","type":"text"}],"items":[{"id":"r1","name":"Mean Value Theorem","values":{"c1":"f continuous on [a, b]; f differentiable on (a, b)","c2":"there is some c ∈ (a, b) with f'(c) = (f(b) − f(a)) ⁄ (b − a)","c3":"connecting instantaneous and average rates; foundation for many subsequent results"}},{"id":"r2","name":"Rolle's Theorem","values":{"c1":"f continuous on [a, b]; f differentiable on (a, b); f(a) = f(b)","c2":"there is some c ∈ (a, b) with f'(c) = 0","c3":"stepping stone in proofs (including MVT itself); counting roots via f'"}},{"id":"r3","name":"L'Hôpital's Rule","values":{"c1":"limit of f ⁄ g gives indeterminate form 0 ⁄ 0 or ∞ ⁄ ∞; limit of f' ⁄ g' exists (or is ±∞)","c2":"lim f ⁄ g = lim f' ⁄ g'","c3":"resolving indeterminate limits via differentiation"}}]};
@@ -1587,6 +1588,7 @@ Lowering $-2$ to $-1$ gives $\\frac{d}{dx}[x^{-2}] = -2x^{-1}$, which is $-1$ at
          secondaryNavTitle="More in this Section"
    
    />
+   <LessonLinks url="/calculus/derivatives/rules" />
    <br/>
    <br/>
    <br/>

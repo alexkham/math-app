@@ -150,7 +150,10 @@ A root that is a whole number is shown as one, so the roots of $x^2 - 4$ come ou
     keywords: keyWords.join(', '),
     url: '/functions/calculators/roots-of-a-function',
     name: 'Roots of a Function Calculator',
-    category: 'Solving',
+    svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="40" x2="74" y2="40" stroke="#B5D4F4" stroke-width="0.9"/><line x1="11" y1="8" x2="11" y2="72" stroke="#B5D4F4" stroke-width="0.9"/><path d="M 12 64 Q 22 4 34 40 Q 44 70 54 40 Q 60 22 70 10" fill="none" stroke="#85B7EB" stroke-width="1.9"/><circle cx="17.1" cy="40" r="2.6" fill="#FAC775"/><circle cx="34" cy="40" r="2.6" fill="#FAC775"/><circle cx="54" cy="40" r="2.6" fill="#FAC775"/></svg>`,
+    hubDescription: "Type any function and two numbers and get every root between them, each marked on the graph where the curve meets the x-axis, with a short account of how the roots were found.",
+    category: 'Roots and Zeros',
+    subCategory: '',
   }
 
   return { props: { seoData, instructions, sectionsContent, pictures, demos } }

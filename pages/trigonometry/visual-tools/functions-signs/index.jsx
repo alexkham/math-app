@@ -16,6 +16,7 @@ import ExplanationDetails from '@/app/components/ExplanationDetails'
 import ToolDemoPlayer from '@/app/components/demo-player/ToolDemoPlayer'
 import { processContent } from '@/app/utils/contentProcessor'
 import { getRelatedTools } from '@/app/utils/getRelatedTools'
+import ToolLinks from '@/app/components/graph-studio/pages/ToolLinks.jsx'
 
 
 
@@ -1185,6 +1186,7 @@ export default function FunctionsSignsPage({ instructions, demos,relatedTools, s
    {/* zoom, not transform: scale keeps the full layout height and leaves empty space above and below the tool */}
    <div style={{ zoom: 0.9}}>
    <Quadrants explanations={explanations}/>
+   <ToolLinks url="/trigonometry/visual-tools/functions-signs" />
    </div>
    </SiblingsNav>
    <br/>

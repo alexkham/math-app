@@ -1292,6 +1292,7 @@ import ConceptCompare from '@/app/components/infographics/ConceptCompare/Concept
 // FeatureMatrix 2026-11-14: replaces the table obj1Table ("Summary: What z̄ Tells You About z"); converted from the table's own cells.
 const fm_obj1Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"z","features":[{"id":"c1","name":"Category","type":"text"},{"id":"c2","name":"z̄","type":"text"},{"id":"c3","name":"Note","type":"text"}],"items":[{"id":"r1","name":"3 + 2i","values":{"c1":"general complex (Q1)","c2":"3 − 2i","c3":"imaginary part flips sign"}},{"id":"r2","name":"−1 − 4i","values":{"c1":"general complex (Q3)","c2":"−1 + 4i","c3":"negative imaginary becomes positive"}},{"id":"r3","name":"5","values":{"c1":"real","c2":"5","c3":"unchanged — z̄ = z for every real z"}},{"id":"r4","name":"7i","values":{"c1":"pure imaginary","c2":"−7i","c3":"z̄ = −z for every pure imaginary z"}},{"id":"r5","name":"0","values":{"c1":"zero (both real and pure imag.)","c2":"0","c3":"the unique fixed point of every reflection"}},{"id":"r6","name":"(1⁄2) + (√3⁄2)i","values":{"c1":"on the unit circle (|z| = 1)","c2":"(1⁄2) − (√3⁄2)i","c3":"here z̄ also equals z⁻¹"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table obj5Table ("Classification Theorems"); converted from the table's own cells.
 const fm_obj5Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Category of z","features":[{"id":"c1","name":"Algebraic test","type":"text"},{"id":"c2","name":"Geometric meaning","type":"text"},{"id":"c3","name":"Example","type":"text"}],"items":[{"id":"r1","name":"Real (b = 0)","values":{"c1":"z̄ = z","c2":"lies on the real axis — the mirror itself, fixed by reflection","c3":"z = 5: z̄ = 5 = z ✓"}},{"id":"r2","name":"Pure imaginary (a = 0)","values":{"c1":"z̄ = −z","c2":"lies on the imaginary axis — reflection sends to opposite point through origin","c3":"z = 4i: z̄ = −4i = −z ✓"}}]};
@@ -3075,6 +3076,7 @@ $$\\overline{z} = a - bi \\quad \\text{for} \\;\\; z = a + bi$$
    
    
    />
+   <LessonLinks url="/complex-numbers/complex-conjugate" />
    <br/>
    <br/>
    <br/>

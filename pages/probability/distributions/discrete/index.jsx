@@ -158,6 +158,7 @@ import FAQSection from '@/app/components/page-components/faq-component/FAQSectio
 // FeatureMatrix 2026-11-14: replaces the table occurenceMatrix ("Identifying the Distribution Type"); converted from the table's own cells.
 const fm_occurenceMatrix = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Distribution","features":[{"id":"c1","name":"Equal Probabilities","type":"verdict"},{"id":"c2","name":"Fixed n, Independent Trials","type":"verdict"},{"id":"c3","name":"Without Replacement","type":"verdict"},{"id":"c4","name":"Infinite Trials","type":"verdict"},{"id":"c5","name":"Until First Success","type":"verdict"},{"id":"c6","name":"Until r-th Success","type":"verdict"},{"id":"c7","name":"Constant Rate (λ)","type":"verdict"}],"items":[{"id":"r1","name":"Discrete Uniform","values":{"c1":"yes","c2":"no","c3":"no","c4":"no","c5":"no","c6":"no","c7":"no"}},{"id":"r2","name":"Binomial","values":{"c1":"no","c2":"yes","c3":"no","c4":"no","c5":"no","c6":"no","c7":"no"}},{"id":"r3","name":"Hypergeometric","values":{"c1":"no","c2":"no","c3":"yes","c4":"no","c5":"no","c6":"no","c7":"no"}},{"id":"r4","name":"Geometric","values":{"c1":"no","c2":"no","c3":"no","c4":"yes","c5":"yes","c6":"no","c7":"no"}},{"id":"r5","name":"Negative Binomial","values":{"c1":"no","c2":"no","c3":"no","c4":"yes","c5":"no","c6":"yes","c7":"no"}},{"id":"r6","name":"Poisson","values":{"c1":"no","c2":"no","c3":"no","c4":"yes","c5":"no","c6":"no","c7":"yes"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 
 // Skills list 2026-11-14: every skill links to its how-to page in the Methods tier.
@@ -2681,6 +2682,7 @@ List the fractions between $0$ and $1$ as $q_1, q_2, q_3, \\ldots$ and give $q_n
     secondaryNavMode="siblings"  // or "siblings"
     secondaryNavTitle="Other Pages in Probability Section" 
    />
+   <LessonLinks url="/probability/distributions/discrete" />
    <br/>
    <br/>
    <br/>

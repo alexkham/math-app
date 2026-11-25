@@ -14,6 +14,7 @@ import RelatedTools from '@/app/components/related-tools/RelatedTools'
 import { getRelatedTools } from '@/app/utils/getRelatedTools'
 import { processContent } from '@/app/utils/contentProcessor'
 import '@/pages/pages.css'
+import ToolLinks from '@/app/components/graph-studio/pages/ToolLinks.jsx'
 
 /* Steps 1-5 (visual-tool-page-creation-instructions v2).
    Route, component, how-to block, template shape, SEO and content.
@@ -922,6 +923,7 @@ export default function FunctionParametersPage({
 
       <div style={{ width: '90%', margin: 'auto', zoom: 0.9 }}>
         <SinusoidalParameterExplorer explanations={explanations} />
+        <ToolLinks url="/trigonometry/visual-tools/function-parameters" />
       </div>
 
       <br />

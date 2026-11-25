@@ -1241,6 +1241,7 @@ import derivativesNotationSheet from '@/app/components/infographics/NotationChea
 // FeatureMatrix 2026-11-14: replaces the table obj1Table ("Notation for Higher-Order Derivatives"); converted from the table's own cells.
 const fm_obj1Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Order","features":[{"id":"c1","name":"Lagrange notation","type":"text"},{"id":"c2","name":"Leibniz notation","type":"text"},{"id":"c3","name":"Read aloud","type":"text"}],"items":[{"id":"r1","name":"1","values":{"c1":"f'(x)","c2":"dy ⁄ dx","c3":"\"f prime\" ; \"d y, d x\""}},{"id":"r2","name":"2","values":{"c1":"f''(x)","c2":"d²y ⁄ dx²","c3":"\"f double prime\" ; \"d two y, d x squared\""}},{"id":"r3","name":"3","values":{"c1":"f'''(x)","c2":"d³y ⁄ dx³","c3":"\"f triple prime\""}},{"id":"r4","name":"4 and beyond","values":{"c1":"f⁽⁴⁾(x), f⁽⁵⁾(x)","c2":"d⁴y ⁄ dx⁴, d⁵y ⁄ dx⁵","c3":"parentheses distinguish derivative order from an exponent"}},{"id":"r5","name":"n (general)","values":{"c1":"f⁽ⁿ⁾(x)","c2":"dⁿy ⁄ dxⁿ","c3":"the nth derivative — a single operator applied n times"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table obj9Table ("Existence and Smoothness Classes"); converted from the table's own cells.
 const fm_obj9Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Class","features":[{"id":"c1","name":"What it requires","type":"text"},{"id":"c2","name":"Examples","type":"text"}],"items":[{"id":"r1","name":"C⁰","values":{"c1":"f is continuous (no derivatives required)","c2":"|x|; piecewise functions whose pieces match values at the boundary"}},{"id":"r2","name":"Cⁿ","values":{"c1":"f, f', f'', … , f⁽ⁿ⁾ all exist and are continuous","c2":"x|x| belongs to C¹ but not C²"}},{"id":"r3","name":"C$^{∞}$ (smooth)","values":{"c1":"derivatives of all orders exist and are continuous","c2":"polynomials, eˣ, sin x, cos x, and their compositions"}},{"id":"r4","name":"Analytic","values":{"c1":"C$^{∞}$, and the Taylor series at every point converges to f near that point","c2":"most elementary functions; counterexample f(x) = e$^{-1 ⁄ x²}$ (extended by f(0) = 0) is C$^{∞}$ but not analytic at 0"}}]};
@@ -2894,6 +2895,7 @@ $$f''(x) = \\frac{d}{dx}[f'(x)]$$]@`,
          secondaryNavTitle="More in this Section"
    
    />
+   <LessonLinks url="/calculus/derivatives/higher-order" />
    <br/>
    <br/>
    <br/>

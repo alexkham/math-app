@@ -20,6 +20,7 @@ import ExponentialEquationSolver from '@/app/components/algebra/solvers/equation
 import LogarithmicEquationSolver from '@/app/components/algebra/solvers/equations/LogarithmicEquationSolver'
 import AbsValueEquationSolver from '@/app/components/algebra/solvers/equations/AbsValueEquationSolver'
 import LiteralEquationSolver from '@/app/components/algebra/solvers/equations/LiteralEquationSolver'
+import ToolLinks from '@/app/components/graph-studio/pages/ToolLinks.jsx'
 
 
 export async function getStaticPaths() {
@@ -49,6 +50,7 @@ export async function getStaticProps({ params }) {
       description: "Step-by-step solver for linear equations of the form ax + b = cx + d. Expands brackets, combines like terms, isolates the variable, and flags identities and contradictions.",
       name: "Linear Equation Solver",
       url: "/algebra/calculators/equations/linear",
+      svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="14" font-family="Georgia,serif" font-size="8.5" fill="#E6F1FB" text-anchor="middle" font-style="italic">ax + b = 0</text><line x1="8" y1="54" x2="74" y2="54" stroke="#B5D4F4" stroke-width="0.9"/><line x1="20" y1="22" x2="20" y2="70" stroke="#B5D4F4" stroke-width="0.9"/><path d="M 10 66 L 70 30" fill="none" stroke="#85B7EB" stroke-width="1.9"/><circle cx="30" cy="54" r="2.6" fill="#FAC775"/></svg>`,
       h1: "Linear Equation Solver",
       category: 'Equations',
       subCategory: 'Solvers',
@@ -358,6 +360,7 @@ The related tools are the [linear inequality solver](!/algebra/calculators/inequ
       description: "Step-by-step solver for quadratic equations ax\u00B2 + bx + c = 0. Computes the discriminant, applies the quadratic formula, identifies vertex coordinates, and graphs the parabola.",
       name: "Quadratic Equation Solver",
       url: "/algebra/calculators/equations/quadratic",
+      svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="14" font-family="Georgia,serif" font-size="8" fill="#E6F1FB" text-anchor="middle" font-style="italic">ax² + bx + c = 0</text><line x1="8" y1="54" x2="74" y2="54" stroke="#B5D4F4" stroke-width="0.9"/><line x1="20" y1="22" x2="20" y2="70" stroke="#B5D4F4" stroke-width="0.9"/><path d="M 22 26 Q 44 96 66 26" fill="none" stroke="#85B7EB" stroke-width="1.9"/><circle cx="34.2" cy="54" r="2.6" fill="#FAC775"/><circle cx="53.8" cy="54" r="2.6" fill="#FAC775"/></svg>`,
       h1: "Quadratic Equation Solver",
       category: 'Equations',
       subCategory: 'Solvers',
@@ -653,6 +656,7 @@ The related tools are the [quadratic inequality solver](!/algebra/calculators/in
       description: "Step-by-step solver for polynomial equations up to degree 4. Uses the rational root theorem and synthetic division, with a Newton's-method fallback for irrational roots.",
       name: "Polynomial Equation Solver",
       url: "/algebra/calculators/equations/polynomial",
+      svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="14" font-family="Georgia,serif" font-size="8.5" fill="#E6F1FB" text-anchor="middle" font-style="italic">x³ + … = 0</text><line x1="8" y1="54" x2="74" y2="54" stroke="#B5D4F4" stroke-width="0.9"/><line x1="26" y1="22" x2="26" y2="70" stroke="#B5D4F4" stroke-width="0.9"/><path d="M 12 70 Q 22 22 34 54 Q 44 80 54 54 Q 60 38 70 28" fill="none" stroke="#85B7EB" stroke-width="1.9"/><circle cx="16.1" cy="54" r="2.6" fill="#FAC775"/><circle cx="34" cy="54" r="2.6" fill="#FAC775"/><circle cx="54" cy="54" r="2.6" fill="#FAC775"/></svg>`,
       h1: "Polynomial Equation Solver",
       category: 'Equations',
       subCategory: 'Solvers',
@@ -948,6 +952,7 @@ The related tools are the [linear equation solver](!/algebra/calculators/equatio
       description: "Step-by-step solver for rational equations with the variable in denominators. Identifies restricted values, clears fractions via the LCD, and flags extraneous solutions.",
       name: "Rational Equation Solver",
       url: "/algebra/calculators/equations/rational",
+      svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="14" font-family="Georgia,serif" font-size="8.5" fill="#E6F1FB" text-anchor="middle" font-style="italic">p / q = 0</text><line x1="8" y1="54" x2="74" y2="54" stroke="#B5D4F4" stroke-width="0.9"/><line x1="20" y1="22" x2="20" y2="70" stroke="#B5D4F4" stroke-width="0.9"/><line x1="40" y1="22" x2="40" y2="70" stroke="#FAC775" stroke-width="1" stroke-dasharray="2.5,2"/><path d="M 10 50 Q 34 50 37 68" fill="none" stroke="#85B7EB" stroke-width="1.9"/><path d="M 43 22 Q 44 44 72 47" fill="none" stroke="#85B7EB" stroke-width="1.9"/><circle cx="27.9" cy="54" r="2.6" fill="#FAC775"/></svg>`,
       h1: "Rational Equation Solver",
       category: 'Equations',
       subCategory: 'Solvers',
@@ -1244,6 +1249,7 @@ The related tools are the [polynomial equation solver](!/algebra/calculators/equ
       description: "Step-by-step solver for equations containing square roots, cube roots, and higher-index radicals. Isolates the radical, raises both sides to the appropriate power, and verifies every candidate.",
       name: "Radical Equation Solver",
       url: "/algebra/calculators/equations/radical",
+      svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="14" font-family="Georgia,serif" font-size="8.5" fill="#E6F1FB" text-anchor="middle" font-style="italic">√x = a</text><line x1="8" y1="54" x2="74" y2="54" stroke="#B5D4F4" stroke-width="0.9"/><line x1="20" y1="22" x2="20" y2="70" stroke="#B5D4F4" stroke-width="0.9"/><path d="M 20 62 Q 24 44 72 34" fill="none" stroke="#85B7EB" stroke-width="1.9"/><circle cx="24.3" cy="54" r="2.6" fill="#FAC775"/></svg>`,
       h1: "Radical Equation Solver",
       category: 'Equations',
       subCategory: 'Solvers',
@@ -1551,6 +1557,7 @@ The related tools are the [radical inequality solver](!/algebra/calculators/ineq
       description: "Step-by-step solver for exponential equations of the form a\u00B7b^f(x) = c. Attempts base-matching for exact solutions, falls back to natural logarithms when bases cannot be matched.",
       name: "Exponential Equation Solver",
       url: "/algebra/calculators/equations/exponential",
+      svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="14" font-family="Georgia,serif" font-size="8.5" fill="#E6F1FB" text-anchor="middle" font-style="italic">aˣ = c</text><line x1="8" y1="64" x2="74" y2="64" stroke="#B5D4F4" stroke-width="0.9"/><line x1="16" y1="22" x2="16" y2="70" stroke="#B5D4F4" stroke-width="0.9"/><line x1="8" y1="40" x2="74" y2="40" stroke="#C0DD97" stroke-width="0.9" stroke-dasharray="2.5,2"/><path d="M 10 60 Q 46 58 66 22" fill="none" stroke="#85B7EB" stroke-width="1.9"/><line x1="53.1" y1="40" x2="53.1" y2="64" stroke="#C0DD97" stroke-width="0.9" stroke-dasharray="2.5,2"/><circle cx="53.1" cy="40" r="2.6" fill="#FAC775"/></svg>`,
       h1: "Exponential Equation Solver",
       category: 'Equations',
       subCategory: 'Solvers',
@@ -1867,6 +1874,7 @@ The related tools are the [logarithmic equation solver](!/algebra/calculators/eq
       description: "Step-by-step solver for logarithmic equations. Recognizes the equal-logs property, isolates the log, converts to exponential form, and respects domain restrictions on log arguments.",
       name: "Logarithmic Equation Solver",
       url: "/algebra/calculators/equations/logarithmic",
+      svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="14" font-family="Georgia,serif" font-size="8.5" fill="#E6F1FB" text-anchor="middle" font-style="italic">log x = c</text><line x1="8" y1="64" x2="74" y2="64" stroke="#B5D4F4" stroke-width="0.9"/><line x1="20" y1="22" x2="20" y2="70" stroke="#B5D4F4" stroke-width="0.9"/><line x1="8" y1="40" x2="74" y2="40" stroke="#C0DD97" stroke-width="0.9" stroke-dasharray="2.5,2"/><path d="M 23 70 Q 26 36 72 26" fill="none" stroke="#85B7EB" stroke-width="1.9"/><line x1="39.1" y1="40" x2="39.1" y2="64" stroke="#C0DD97" stroke-width="0.9" stroke-dasharray="2.5,2"/><circle cx="39.1" cy="40" r="2.6" fill="#FAC775"/></svg>`,
       h1: "Logarithmic Equation Solver",
       category: 'Equations',
       subCategory: 'Solvers',
@@ -2188,6 +2196,7 @@ The related tools are the [exponential equation solver](!/algebra/calculators/eq
       description: "Step-by-step solver for absolute value equations |ax + b| = c. Isolates the absolute value, splits into interior-positive and interior-negative branches, and handles edge cases.",
       name: "Absolute Value Equation Solver",
       url: "/algebra/calculators/equations/absolute-value",
+      svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="14" font-family="Georgia,serif" font-size="8.5" fill="#E6F1FB" text-anchor="middle" font-style="italic">|x| = c</text><line x1="8" y1="62" x2="74" y2="62" stroke="#B5D4F4" stroke-width="0.9"/><line x1="40" y1="22" x2="40" y2="70" stroke="#B5D4F4" stroke-width="0.9"/><line x1="8" y1="42" x2="74" y2="42" stroke="#C0DD97" stroke-width="0.9" stroke-dasharray="2.5,2"/><path d="M 14 30 L 40 62 L 66 30" fill="none" stroke="#85B7EB" stroke-width="1.9"/><circle cx="23.75" cy="42" r="2.6" fill="#FAC775"/><circle cx="56.25" cy="42" r="2.6" fill="#FAC775"/></svg>`,
       h1: "Absolute Value Equation Solver",
       category: 'Equations',
       subCategory: 'Solvers',
@@ -2507,6 +2516,7 @@ The related tools are the [absolute value inequality solver](!/algebra/calculato
       description: "Step-by-step solver for literal equations: rearrange multi-variable formulas to solve for any chosen variable in terms of the others, returning a closed-form symbolic answer.",
       name: "Literal Equation Solver",
       url: "/algebra/calculators/equations/literal",
+      svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="26" font-family="Georgia,serif" font-size="12" fill="#E6F1FB" text-anchor="middle" font-style="italic">A = l · w</text><line x1="40" y1="34" x2="40" y2="46" stroke="#FAC775" stroke-width="1.5"/><polygon points="40,51 36.6,45 43.4,45" fill="#FAC775"/><text x="40" y="68" font-family="Georgia,serif" font-size="12" fill="#C0DD97" text-anchor="middle" font-style="italic">w = A / l</text></svg>`,
       h1: "Literal Equation Solver",
       category: 'Equations',
       subCategory: 'Solvers',
@@ -3142,6 +3152,7 @@ export default function AlgebraEquationViewPage({
       <br />
       {genericSections.length > 0 && (
         <>
+          <ToolLinks url={`/algebra/calculators/equations/${currentView}`} style={{ maxWidth: 1180, margin: "14px auto 24px" }} />
           <SectionTableOfContents sections={genericSections} />
           <br />
           <br />

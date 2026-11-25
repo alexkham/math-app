@@ -19,6 +19,7 @@ import VerticalButtonGroup from '@/app/components/vertical-buttons/VerticalButto
 import ExplanationDetails from '@/app/components/ExplanationDetails'
 import ToolDemoPlayer from '@/app/components/demo-player/ToolDemoPlayer'
 import { processContent } from '@/app/utils/contentProcessor'
+import ToolLinks from '@/app/components/graph-studio/pages/ToolLinks.jsx'
 
 // the six calculators of the frame (module scope, so the frame's tab state is not reset by a re-render of the page or of a demo)
 const DISTRIBUTION_COMPONENTS = [
@@ -941,6 +942,7 @@ export default function DistributionsCalculatorPage({seoData, sectionsContent, i
       </div>
       <br/>
       <br/>
+      <ToolLinks url={seoData.url} style={{ maxWidth: 1180, margin: '14px auto 24px' }} />
       <SectionTableOfContents sections={genericSections}/>
       <br/>
       <br/>

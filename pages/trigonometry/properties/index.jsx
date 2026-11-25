@@ -1213,6 +1213,7 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 // FeatureMatrix 2026-11-14: replaces the table obj8Table ("Identity of the Six Functions: Period, Parity, Range"); converted from the table's own cells.
 const fm_obj8Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Function","features":[{"id":"c1","name":"Period","type":"text"},{"id":"c2","name":"Parity","type":"text"},{"id":"c3","name":"Range","type":"text"}],"items":[{"id":"r1","name":"sin","values":{"c1":"2π","c2":"odd","c3":"[−1, 1]"}},{"id":"r2","name":"cos","values":{"c1":"2π","c2":"even","c3":"[−1, 1]"}},{"id":"r3","name":"tan","values":{"c1":"π","c2":"odd","c3":"(−∞, ∞)"}},{"id":"r4","name":"csc","values":{"c1":"2π","c2":"odd","c3":"(−∞, −1] ∪ [1, ∞)"}},{"id":"r5","name":"sec","values":{"c1":"2π","c2":"even","c3":"(−∞, −1] ∪ [1, ∞)"}},{"id":"r6","name":"cot","values":{"c1":"π","c2":"odd","c3":"(−∞, ∞)"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Critical-Point Landscape: Where Each Function Vanishes, Explodes, and Turns Around"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Function","features":[{"id":"c1","name":"Zeros","type":"text"},{"id":"c2","name":"Asymptotes","type":"text"},{"id":"c3","name":"Principal monotonic interval","type":"text"},{"id":"c4","name":"Extrema","type":"text"}],"items":[{"id":"r1","name":"sin","values":{"c1":"nπ","c2":"none","c3":"[−π/2, π/2] (increasing)","c4":"max 1 at π/2 + 2nπ; min −1 at 3π/2 + 2nπ"}},{"id":"r2","name":"cos","values":{"c1":"π/2 + nπ","c2":"none","c3":"[0, π] (decreasing)","c4":"max 1 at 2nπ; min −1 at π + 2nπ"}},{"id":"r3","name":"tan","values":{"c1":"nπ","c2":"π/2 + nπ","c3":"(−π/2, π/2) (increasing)","c4":"none (unbounded)"}},{"id":"r4","name":"csc","values":{"c1":"none","c2":"nπ","c3":"[−π/2, 0) ∪ (0, π/2] (decreasing on each piece)","c4":"local min 1 at π/2 + 2nπ; local max −1 at 3π/2 + 2nπ"}},{"id":"r5","name":"sec","values":{"c1":"none","c2":"π/2 + nπ","c3":"[0, π/2) ∪ (π/2, π] (increasing on each piece)","c4":"local min 1 at 2nπ; local max −1 at π + 2nπ"}},{"id":"r6","name":"cot","values":{"c1":"π/2 + nπ","c2":"nπ","c3":"(0, π) (decreasing)","c4":"none (unbounded)"}}]};
@@ -2787,6 +2788,7 @@ Writing the solutions of $\\tan x = 1$ as $x = \\frac{\\pi}{4} + 2n\\pi$ misses 
          secondaryNavTitle="More in this Section"
 
    />
+   <LessonLinks url="/trigonometry/properties" />
    <br/>
    <br/>
    <br/>

@@ -64,6 +64,7 @@ const viewConfig = {
     subCategory: 'Figurate numbers',
     icon: '△',
     url: '/algebra/calculators/sequences/triangular-numbers',
+    svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="40.0" cy="16" r="4.2" fill="#85B7EB"/><circle cx="32.5" cy="31" r="4.2" fill="#85B7EB"/><circle cx="47.5" cy="31" r="4.2" fill="#85B7EB"/><circle cx="25.0" cy="46" r="4.2" fill="#85B7EB"/><circle cx="40.0" cy="46" r="4.2" fill="#85B7EB"/><circle cx="55.0" cy="46" r="4.2" fill="#85B7EB"/><circle cx="17.5" cy="61" r="4.2" fill="#FAC775"/><circle cx="32.5" cy="61" r="4.2" fill="#FAC775"/><circle cx="47.5" cy="61" r="4.2" fill="#FAC775"/><circle cx="62.5" cy="61" r="4.2" fill="#FAC775"/></svg>`,
    faqQuestions: {
   obj1: {
     question: "What are triangular numbers?",
@@ -421,6 +422,7 @@ The panel on the right has two parts in every mode. **How it works** names the r
     subCategory: 'Figurate numbers',
     icon: '■',
     url: '/algebra/calculators/sequences/square-numbers',
+    svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="17.5" cy="17.5" r="4.2" fill="#85B7EB"/><circle cx="32.5" cy="17.5" r="4.2" fill="#85B7EB"/><circle cx="47.5" cy="17.5" r="4.2" fill="#85B7EB"/><circle cx="62.5" cy="17.5" r="4.2" fill="#FAC775"/><circle cx="17.5" cy="32.5" r="4.2" fill="#85B7EB"/><circle cx="32.5" cy="32.5" r="4.2" fill="#85B7EB"/><circle cx="47.5" cy="32.5" r="4.2" fill="#85B7EB"/><circle cx="62.5" cy="32.5" r="4.2" fill="#FAC775"/><circle cx="17.5" cy="47.5" r="4.2" fill="#85B7EB"/><circle cx="32.5" cy="47.5" r="4.2" fill="#85B7EB"/><circle cx="47.5" cy="47.5" r="4.2" fill="#85B7EB"/><circle cx="62.5" cy="47.5" r="4.2" fill="#FAC775"/><circle cx="17.5" cy="62.5" r="4.2" fill="#FAC775"/><circle cx="32.5" cy="62.5" r="4.2" fill="#FAC775"/><circle cx="47.5" cy="62.5" r="4.2" fill="#FAC775"/><circle cx="62.5" cy="62.5" r="4.2" fill="#FAC775"/></svg>`,
    faqQuestions: {
   obj1: {
     question: "What are square numbers?",
@@ -787,6 +789,7 @@ The panel on the right has two parts in every mode. **How it works** names the r
     subCategory: 'Figurate numbers',
     icon: '⬠',
     url: '/algebra/calculators/sequences/pentagonal-numbers',
+    svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><polygon points="40.0,14.0 66.6,33.3 56.5,64.7 23.5,64.7 13.4,33.3" fill="none" stroke="#B5D4F4" stroke-width="0.9"/><circle cx="40.0" cy="14.0" r="3" fill="#FAC775"/><circle cx="53.3" cy="23.7" r="2.4" fill="#85B7EB"/><circle cx="66.6" cy="33.3" r="3" fill="#FAC775"/><circle cx="61.5" cy="49.0" r="2.4" fill="#85B7EB"/><circle cx="56.5" cy="64.7" r="3" fill="#FAC775"/><circle cx="40.0" cy="64.7" r="2.4" fill="#85B7EB"/><circle cx="23.5" cy="64.7" r="3" fill="#FAC775"/><circle cx="18.5" cy="49.0" r="2.4" fill="#85B7EB"/><circle cx="13.4" cy="33.3" r="3" fill="#FAC775"/><circle cx="26.7" cy="23.7" r="2.4" fill="#85B7EB"/><polygon points="40.0,29.0 52.4,38.0 47.6,52.5 32.4,52.5 27.6,38.0" fill="none" stroke="#B5D4F4" stroke-width="0.9" stroke-opacity="0.6"/><circle cx="40.0" cy="29.0" r="2.4" fill="#85B7EB"/><circle cx="52.4" cy="38.0" r="2.4" fill="#85B7EB"/><circle cx="47.6" cy="52.5" r="2.4" fill="#85B7EB"/><circle cx="32.4" cy="52.5" r="2.4" fill="#85B7EB"/><circle cx="27.6" cy="38.0" r="2.4" fill="#85B7EB"/><circle cx="40" cy="42" r="2" fill="#E6F1FB"/></svg>`,
    faqQuestions: {
   obj1: {
     question: "What are pentagonal numbers?",
@@ -1148,6 +1151,7 @@ The panel on the right has two parts in every mode. **How it works** names the r
     subCategory: 'Figurate numbers',
     icon: '⬡',
     url: '/algebra/calculators/sequences/hexagonal-numbers',
+    svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><polygon points="40.0,14.0 64.2,28.0 64.2,56.0 40.0,70.0 15.8,56.0 15.8,28.0" fill="none" stroke="#B5D4F4" stroke-width="0.9"/><circle cx="40.0" cy="14.0" r="3" fill="#FAC775"/><circle cx="52.1" cy="21.0" r="2.4" fill="#85B7EB"/><circle cx="64.2" cy="28.0" r="3" fill="#FAC775"/><circle cx="64.2" cy="42.0" r="2.4" fill="#85B7EB"/><circle cx="64.2" cy="56.0" r="3" fill="#FAC775"/><circle cx="52.1" cy="63.0" r="2.4" fill="#85B7EB"/><circle cx="40.0" cy="70.0" r="3" fill="#FAC775"/><circle cx="27.9" cy="63.0" r="2.4" fill="#85B7EB"/><circle cx="15.8" cy="56.0" r="3" fill="#FAC775"/><circle cx="15.8" cy="42.0" r="2.4" fill="#85B7EB"/><circle cx="15.8" cy="28.0" r="3" fill="#FAC775"/><circle cx="27.9" cy="21.0" r="2.4" fill="#85B7EB"/><polygon points="40.0,29.0 51.3,35.5 51.3,48.5 40.0,55.0 28.7,48.5 28.7,35.5" fill="none" stroke="#B5D4F4" stroke-width="0.9" stroke-opacity="0.6"/><circle cx="40.0" cy="29.0" r="2.4" fill="#85B7EB"/><circle cx="51.3" cy="35.5" r="2.4" fill="#85B7EB"/><circle cx="51.3" cy="48.5" r="2.4" fill="#85B7EB"/><circle cx="40.0" cy="55.0" r="2.4" fill="#85B7EB"/><circle cx="28.7" cy="48.5" r="2.4" fill="#85B7EB"/><circle cx="28.7" cy="35.5" r="2.4" fill="#85B7EB"/><circle cx="40" cy="42" r="2" fill="#E6F1FB"/></svg>`,
   faqQuestions: {
   obj1: {
     question: "What are hexagonal numbers?",
@@ -1515,6 +1519,7 @@ The panel on the right has two parts in every mode. **How it works** names the r
     subCategory: 'Figurate numbers',
     icon: 'Hp',
     url: '/algebra/calculators/sequences/heptagonal-numbers',
+    svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><polygon points="40.0,14.0 61.9,24.5 67.3,48.2 52.1,67.2 27.9,67.2 12.7,48.2 18.1,24.5" fill="none" stroke="#B5D4F4" stroke-width="0.9"/><circle cx="40.0" cy="14.0" r="3" fill="#FAC775"/><circle cx="50.9" cy="19.3" r="2.4" fill="#85B7EB"/><circle cx="61.9" cy="24.5" r="3" fill="#FAC775"/><circle cx="64.6" cy="36.4" r="2.4" fill="#85B7EB"/><circle cx="67.3" cy="48.2" r="3" fill="#FAC775"/><circle cx="59.7" cy="57.7" r="2.4" fill="#85B7EB"/><circle cx="52.1" cy="67.2" r="3" fill="#FAC775"/><circle cx="40.0" cy="67.2" r="2.4" fill="#85B7EB"/><circle cx="27.9" cy="67.2" r="3" fill="#FAC775"/><circle cx="20.3" cy="57.7" r="2.4" fill="#85B7EB"/><circle cx="12.7" cy="48.2" r="3" fill="#FAC775"/><circle cx="15.4" cy="36.4" r="2.4" fill="#85B7EB"/><circle cx="18.1" cy="24.5" r="3" fill="#FAC775"/><circle cx="29.1" cy="19.3" r="2.4" fill="#85B7EB"/><polygon points="40.0,29.0 50.2,33.9 52.7,44.9 45.6,53.7 34.4,53.7 27.3,44.9 29.8,33.9" fill="none" stroke="#B5D4F4" stroke-width="0.9" stroke-opacity="0.6"/><circle cx="40.0" cy="29.0" r="2.4" fill="#85B7EB"/><circle cx="50.2" cy="33.9" r="2.4" fill="#85B7EB"/><circle cx="52.7" cy="44.9" r="2.4" fill="#85B7EB"/><circle cx="45.6" cy="53.7" r="2.4" fill="#85B7EB"/><circle cx="34.4" cy="53.7" r="2.4" fill="#85B7EB"/><circle cx="27.3" cy="44.9" r="2.4" fill="#85B7EB"/><circle cx="29.8" cy="33.9" r="2.4" fill="#85B7EB"/><circle cx="40" cy="42" r="2" fill="#E6F1FB"/></svg>`,
    faqQuestions: {
   obj1: {
     question: "What are heptagonal numbers?",
@@ -1876,6 +1881,7 @@ The panel on the right has two parts in every mode. **How it works** names the r
     subCategory: 'Figurate numbers',
     icon: 'O',
     url: '/algebra/calculators/sequences/octagonal-numbers',
+    svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><polygon points="40.0,14.0 59.8,22.2 68.0,42.0 59.8,61.8 40.0,70.0 20.2,61.8 12.0,42.0 20.2,22.2" fill="none" stroke="#B5D4F4" stroke-width="0.9"/><circle cx="40.0" cy="14.0" r="3" fill="#FAC775"/><circle cx="49.9" cy="18.1" r="2.4" fill="#85B7EB"/><circle cx="59.8" cy="22.2" r="3" fill="#FAC775"/><circle cx="63.9" cy="32.1" r="2.4" fill="#85B7EB"/><circle cx="68.0" cy="42.0" r="3" fill="#FAC775"/><circle cx="63.9" cy="51.9" r="2.4" fill="#85B7EB"/><circle cx="59.8" cy="61.8" r="3" fill="#FAC775"/><circle cx="49.9" cy="65.9" r="2.4" fill="#85B7EB"/><circle cx="40.0" cy="70.0" r="3" fill="#FAC775"/><circle cx="30.1" cy="65.9" r="2.4" fill="#85B7EB"/><circle cx="20.2" cy="61.8" r="3" fill="#FAC775"/><circle cx="16.1" cy="51.9" r="2.4" fill="#85B7EB"/><circle cx="12.0" cy="42.0" r="3" fill="#FAC775"/><circle cx="16.1" cy="32.1" r="2.4" fill="#85B7EB"/><circle cx="20.2" cy="22.2" r="3" fill="#FAC775"/><circle cx="30.1" cy="18.1" r="2.4" fill="#85B7EB"/><polygon points="40.0,29.0 49.2,32.8 53.0,42.0 49.2,51.2 40.0,55.0 30.8,51.2 27.0,42.0 30.8,32.8" fill="none" stroke="#B5D4F4" stroke-width="0.9" stroke-opacity="0.6"/><circle cx="40.0" cy="29.0" r="2.4" fill="#85B7EB"/><circle cx="49.2" cy="32.8" r="2.4" fill="#85B7EB"/><circle cx="53.0" cy="42.0" r="2.4" fill="#85B7EB"/><circle cx="49.2" cy="51.2" r="2.4" fill="#85B7EB"/><circle cx="40.0" cy="55.0" r="2.4" fill="#85B7EB"/><circle cx="30.8" cy="51.2" r="2.4" fill="#85B7EB"/><circle cx="27.0" cy="42.0" r="2.4" fill="#85B7EB"/><circle cx="30.8" cy="32.8" r="2.4" fill="#85B7EB"/><circle cx="40" cy="42" r="2" fill="#E6F1FB"/></svg>`,
    faqQuestions: {
   obj1: {
     question: "What are octagonal numbers?",
@@ -2249,6 +2255,7 @@ The panel on the right has two parts in every mode. **How it works** names the r
     subCategory: 'Figurate numbers',
     icon: '▲',
     url: '/algebra/calculators/sequences/tetrahedral-numbers',
+    svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="62" r="6.5" fill="#85B7EB"/><circle cx="40" cy="62" r="6.5" fill="#85B7EB"/><circle cx="60" cy="62" r="6.5" fill="#85B7EB"/><circle cx="30" cy="45" r="6.5" fill="#85B7EB"/><circle cx="50" cy="45" r="6.5" fill="#85B7EB"/><circle cx="40" cy="28" r="6.5" fill="#85B7EB"/><circle cx="30" cy="56" r="6" fill="#97C459" stroke="#06357A" stroke-width="1"/><circle cx="50" cy="56" r="6" fill="#97C459" stroke="#06357A" stroke-width="1"/><circle cx="40" cy="39" r="6" fill="#97C459" stroke="#06357A" stroke-width="1"/><circle cx="40" cy="50" r="5.5" fill="#FAC775" stroke="#06357A" stroke-width="1"/></svg>`,
    faqQuestions: {
   obj1: {
     question: "What are tetrahedral numbers?",
@@ -2632,6 +2639,7 @@ The panel on the right has two parts in every mode. **How it works** names the r
     subCategory: 'Famous sequences',
     icon: 'φ',
     url: '/algebra/calculators/sequences/fibonacci-sequence',
+    svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="16" y="25" width="30" height="30" fill="none" stroke="#B5D4F4" stroke-width="0.9"/><rect x="46" y="25" width="18" height="18" fill="none" stroke="#B5D4F4" stroke-width="0.9"/><rect x="52" y="43" width="12" height="12" fill="none" stroke="#B5D4F4" stroke-width="0.9"/><rect x="46" y="43" width="6" height="6" fill="none" stroke="#B5D4F4" stroke-width="0.9"/><rect x="46" y="49" width="6" height="6" fill="none" stroke="#B5D4F4" stroke-width="0.9"/><path d="M 16 55 A 30 30 0 0 1 46 25 A 18 18 0 0 1 64 43 A 12 12 0 0 1 52 55 A 6 6 0 0 1 46 49 A 6 6 0 0 1 52 43" fill="none" stroke="#FAC775" stroke-width="1.8"/><text x="40" y="16" font-family="Georgia,serif" font-size="9" fill="#E6F1FB" text-anchor="middle" font-style="italic">1, 1, 2, 3, 5, 8</text><text x="31" y="43" font-family="Georgia,serif" font-size="9" fill="#85B7EB" text-anchor="middle" font-style="italic">5</text><text x="55" y="37" font-family="Georgia,serif" font-size="8" fill="#85B7EB" text-anchor="middle" font-style="italic">3</text><text x="58" y="52" font-family="Georgia,serif" font-size="7" fill="#85B7EB" text-anchor="middle" font-style="italic">2</text></svg>`,
    faqQuestions: {
   obj1: {
     question: "What is the Fibonacci sequence?",
@@ -3023,6 +3031,7 @@ The panel on the right has two parts in every mode. **How it works** names the r
     subCategory: 'Famous sequences',
     icon: 'p',
     url: '/algebra/calculators/sequences/prime-numbers',
+    svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="14.0" cy="17" r="7" fill="none" stroke="#FAC775" stroke-width="1.4"/><text x="14.0" y="20.5" font-family="Georgia,serif" font-size="10" fill="#FAC775" text-anchor="middle">2</text><circle cx="31.5" cy="17" r="7" fill="none" stroke="#FAC775" stroke-width="1.4"/><text x="31.5" y="20.5" font-family="Georgia,serif" font-size="10" fill="#FAC775" text-anchor="middle">3</text><text x="49.0" y="20.5" font-family="Georgia,serif" font-size="10" fill="#B5D4F4" text-anchor="middle" fill-opacity="0.6">4</text><circle cx="66.5" cy="17" r="7" fill="none" stroke="#FAC775" stroke-width="1.4"/><text x="66.5" y="20.5" font-family="Georgia,serif" font-size="10" fill="#FAC775" text-anchor="middle">5</text><text x="14.0" y="42.5" font-family="Georgia,serif" font-size="10" fill="#B5D4F4" text-anchor="middle" fill-opacity="0.6">6</text><circle cx="31.5" cy="39" r="7" fill="none" stroke="#FAC775" stroke-width="1.4"/><text x="31.5" y="42.5" font-family="Georgia,serif" font-size="10" fill="#FAC775" text-anchor="middle">7</text><text x="49.0" y="42.5" font-family="Georgia,serif" font-size="10" fill="#B5D4F4" text-anchor="middle" fill-opacity="0.6">8</text><text x="66.5" y="42.5" font-family="Georgia,serif" font-size="10" fill="#B5D4F4" text-anchor="middle" fill-opacity="0.6">9</text><text x="14.0" y="64.5" font-family="Georgia,serif" font-size="10" fill="#B5D4F4" text-anchor="middle" fill-opacity="0.6">10</text><circle cx="31.5" cy="61" r="7" fill="none" stroke="#FAC775" stroke-width="1.4"/><text x="31.5" y="64.5" font-family="Georgia,serif" font-size="10" fill="#FAC775" text-anchor="middle">11</text><text x="49.0" y="64.5" font-family="Georgia,serif" font-size="10" fill="#B5D4F4" text-anchor="middle" fill-opacity="0.6">12</text><circle cx="66.5" cy="61" r="7" fill="none" stroke="#FAC775" stroke-width="1.4"/><text x="66.5" y="64.5" font-family="Georgia,serif" font-size="10" fill="#FAC775" text-anchor="middle">13</text></svg>`,
    faqQuestions: {
   obj1: {
     question: "What are prime numbers?",
@@ -3428,6 +3437,7 @@ The panel on the right has two parts in every mode. **How it works** names the r
     subCategory: 'Parametric sequences',
     icon: '→',
     url: '/algebra/calculators/sequences/arithmetic-sequence',
+    svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="66" x2="74" y2="66" stroke="#B5D4F4" stroke-width="0.9"/><rect x="12" y="54" width="9" height="12" rx="1.5" fill="#85B7EB" fill-opacity="0.75"/><rect x="27" y="42" width="9" height="24" rx="1.5" fill="#85B7EB" fill-opacity="0.75"/><rect x="42" y="30" width="9" height="36" rx="1.5" fill="#85B7EB" fill-opacity="0.75"/><rect x="57" y="18" width="9" height="48" rx="1.5" fill="#85B7EB" fill-opacity="0.75"/><line x1="10" y1="57.2" x2="70" y2="9.2" stroke="#C0DD97" stroke-width="1" stroke-dasharray="2.5,2"/><circle cx="16.5" cy="54" r="2.6" fill="#FAC775"/><circle cx="31.5" cy="42" r="2.6" fill="#FAC775"/><circle cx="46.5" cy="30" r="2.6" fill="#FAC775"/><circle cx="61.5" cy="18" r="2.6" fill="#FAC775"/><text x="22" y="16" font-family="Georgia,serif" font-size="10" fill="#C0DD97" text-anchor="middle" font-style="italic">+d</text></svg>`,
  faqQuestions: {
   obj1: {
     question: "What is an arithmetic sequence?",
@@ -3890,6 +3900,7 @@ With $a_1 = 2$, $d = 3$ and $n = 20$ the term is $a_{20} = 59$; with $a_n = 299$
     subCategory: 'Parametric sequences',
     icon: '×',
     url: '/algebra/calculators/sequences/geometric-sequence',
+    svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="66" x2="74" y2="66" stroke="#B5D4F4" stroke-width="0.9"/><rect x="12" y="60" width="9" height="6" rx="1.5" fill="#85B7EB" fill-opacity="0.75"/><rect x="27" y="54" width="9" height="12" rx="1.5" fill="#85B7EB" fill-opacity="0.75"/><rect x="42" y="42" width="9" height="24" rx="1.5" fill="#85B7EB" fill-opacity="0.75"/><rect x="57" y="18" width="9" height="48" rx="1.5" fill="#85B7EB" fill-opacity="0.75"/><path d="M 16.5 60 Q 50 58 61.5 18" fill="none" stroke="#C0DD97" stroke-width="1" stroke-dasharray="2.5,2"/><circle cx="16.5" cy="60" r="2.6" fill="#FAC775"/><circle cx="31.5" cy="54" r="2.6" fill="#FAC775"/><circle cx="46.5" cy="42" r="2.6" fill="#FAC775"/><circle cx="61.5" cy="18" r="2.6" fill="#FAC775"/><text x="22" y="16" font-family="Georgia,serif" font-size="10" fill="#C0DD97" text-anchor="middle" font-style="italic">×r</text></svg>`,
   faqQuestions: {
   obj1: {
     question: "What is a geometric sequence?",

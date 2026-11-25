@@ -40,6 +40,7 @@ const caseGraphData = {
   };
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import ProcedureV2 from '@/app/components/infographics/ProcedureV2/ProcedureV2'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // ProcedureV2 (stages) 2026-11-15: replaces the table obj3Table (the six-step sign chart: step, action, what it produces); steps and products taken from the table, run on the section's own example.
 const rationalSignChartStages = {
@@ -1303,6 +1304,7 @@ $$\\frac{x - 2}{x + 1} > 0$$]@`,
          secondaryNavTitle="More in this Section"
    
    />
+   <LessonLinks url="/algebra/inequalities/rational" />
    <br/>
    <br/>
    <br/>

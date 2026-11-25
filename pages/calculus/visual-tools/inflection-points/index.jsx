@@ -494,6 +494,7 @@ import '@/pages/pages.css'
 import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
 // the main tool of the page, and of its demos, is Graph Studio's Concept tool
 import ConceptShell from '@/app/components/graph-studio/shells/ConceptShell.jsx'
+import ToolLinks from '@/app/components/graph-studio/pages/ToolLinks.jsx'
 import concavityConcept from '@/app/components/graph-studio/shells/concepts/concavity.js'
 import functionConcavityDiagrams from '../../../../app/components/calculus/visualizers/functionConcavityDiagrams'
 import demoUnitFrame from '@/app/components/demo-unit/demoUnitFrame'
@@ -1125,6 +1126,7 @@ export default function InflectionPointsVisualizer({ instructions, demos,related
    <br/>
    <div style={{ width: '94%', maxWidth: 1280, margin: '0 auto 300px' }}>
      <ConceptShell concept={concavityConcept} height={660} />
+     <ToolLinks url="/calculus/visual-tools/inflection-points" />
    </div>
    <br/>
    <SectionTableOfContents sections={genericSections}

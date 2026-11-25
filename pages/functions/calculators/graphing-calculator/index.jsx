@@ -7,6 +7,7 @@ import ToolDemoPlayer from '@/app/components/demo-player/ToolDemoPlayer'
 import Head from 'next/head'
 import '@/pages/pages.css'
 import { CalculatorShell } from '@/app/components/graph-studio'
+import ToolLinks from '@/app/components/graph-studio/pages/ToolLinks.jsx'
 import { GraphPicture } from '@/app/components/graph-studio/lesson'
 import { scenePicture } from '@/app/components/graph-studio/lesson-build'
 import { savedScenesForTools } from '@/app/components/graph-studio/saved-scenes'
@@ -285,7 +286,10 @@ To study one function in depth — its domain, range, derivative and more — pr
     keywords: keyWords.join(', '),
     url: '/functions/calculators/graphing-calculator',
     name: 'Graphing Calculator',
-    category: 'Graphing',
+    svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="64" height="64" rx="6" fill="none" stroke="#B5D4F4" stroke-width="1"/><line x1="24" y1="8" x2="24" y2="72" stroke="#B5D4F4" stroke-width="0.6" stroke-opacity="0.35"/><line x1="8" y1="24" x2="72" y2="24" stroke="#B5D4F4" stroke-width="0.6" stroke-opacity="0.35"/><line x1="56" y1="8" x2="56" y2="72" stroke="#B5D4F4" stroke-width="0.6" stroke-opacity="0.35"/><line x1="8" y1="56" x2="72" y2="56" stroke="#B5D4F4" stroke-width="0.6" stroke-opacity="0.35"/><line x1="40" y1="8" x2="40" y2="72" stroke="#B5D4F4" stroke-width="0.9"/><line x1="8" y1="40" x2="72" y2="40" stroke="#B5D4F4" stroke-width="0.9"/><path d="M 16 14 Q 40 86 64 14" fill="none" stroke="#85B7EB" stroke-width="1.9"/><line x1="12" y1="60" x2="68" y2="22" stroke="#FAC775" stroke-width="1.7"/><circle cx="58" cy="29" r="2.6" fill="#97C459"/></svg>`,
+    hubDescription: "Draw any number of functions, equations, inequalities, points, parametric and polar curves on one graph. Sliders for parameters, special points marked on the curves, and a link that reopens the same graph.",
+    category: 'All-in-One Tools',
+    subCategory: '',
   }
 
   return {
@@ -373,6 +377,7 @@ export default function GraphingCalculatorPage({ seoData, instructions, sections
           explorerHref="/functions/visual-tools/function-explorer"
           savedScenes={savedScenes}
         />
+        <ToolLinks url="/functions/calculators/graphing-calculator" />
       </div>
       <SectionTableOfContents sections={sections} showSecondaryNav={true} secondaryNavMode="siblings" secondaryNavTitle="More in this Section" />
       <br/>

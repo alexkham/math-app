@@ -14,7 +14,8 @@
     "build-with-sitemap": "npm run build && npm run generate-sitemap --/test",
     "diagrams": "node build-diagrams.mjs",
     "diagrams:verify": "node build-diagrams.mjs --verify",
-    "check-links": "node check-sister-links.mjs"
+    "check-links": "node check-sister-links.mjs",
+    "check-paths": "node check-learning-paths.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^8.17.10",

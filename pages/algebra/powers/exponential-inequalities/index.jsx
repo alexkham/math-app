@@ -23,6 +23,7 @@ import CaseSplit from '@/app/components/infographics/CaseSplit/CaseSplit'
 // FeatureMatrix 2026-11-14: replaces the table obj3Table ("Inequalities Requiring Simplification"); converted from the table's own cells.
 const fm_obj3Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Inequality","features":[{"id":"c1","name":"Common-base rewrite","type":"text"},{"id":"c2","name":"Exponent inequality (base > 1: preserved)","type":"text"},{"id":"c3","name":"Solution","type":"text"}],"items":[{"id":"r1","name":"4ˣ < 32","values":{"c1":"2²ˣ < 2⁵","c2":"2x < 5","c3":"x < 5⁄2"}},{"id":"r2","name":"9ˣ⁺¹ ≥ 27ˣ","values":{"c1":"3$^{2x + 2}$ ≥ 3³ˣ","c2":"2x + 2 ≥ 3x","c3":"x ≤ 2"}},{"id":"r3","name":"(1/4)ˣ > (1/8)²","values":{"c1":"2⁻²ˣ > 2⁻⁶","c2":"−2x > −6","c3":"x < 3"}}]};
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary of Cases"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Type","features":[{"id":"c1","name":"How to recognize","type":"text"},{"id":"c2","name":"Solving move","type":"text"},{"id":"c3","name":"Example","type":"text"},{"id":"c4","name":"Solution","type":"text"}],"items":[{"id":"r1","name":"Basic","values":{"c1":"one or both sides already a power of a common base","c2":"match bases, then apply the base-direction rule","c3":"2ˣ > 8 → 2ˣ > 2³","c4":"x > 3"}},{"id":"r2","name":"Requires simplification","values":{"c1":"bases differ but share a common prime","c2":"use exponent laws to rewrite each side over a common base, then apply direction","c3":"4ˣ < 32 → 2²ˣ < 2⁵","c4":"x < 5⁄2"}},{"id":"r3","name":"Sign shortcut","values":{"c1":"aˣ compared to 0 or a negative number (a > 0)","c2":"recognize aˣ > 0 always; no computation needed","c3":"2ˣ > −5 / 2ˣ < −1","c4":"all real x / no solution"}},{"id":"r4","name":"Compound","values":{"c1":"exponential sandwiched between two bounds","c2":"rewrite both bounds in the common base, solve both halves with the direction rule","c3":"1⁄4 < 2ˣ < 16","c4":"−2 < x < 4"}}]};
@@ -1136,6 +1137,7 @@ When $0 < a < 1$, the function $a^x$ is decreasing — larger exponents produce 
          secondaryNavTitle="More in this Section"
    
    />
+   <LessonLinks url="/algebra/powers/exponential-inequalities" />
    <br/>
    <br/>
    <br/>

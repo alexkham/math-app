@@ -18,6 +18,7 @@ import SpecialCases from '@/app/components/infographics/SpecialCases/SpecialCase
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
 import PropertySheet from '@/app/components/infographics/PropertySheet/PropertySheet'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // PropertySheet 2026-11-15: replaces the table propertiesTable ("Properties of Absolute Value"); names, rules and examples taken from the table's own cells.
 const absoluteValuePropertyCards = {
@@ -928,6 +929,7 @@ export default function AbsoluteValuePage({ specialCasesData, formulaSummaryData
          secondaryNavMode="siblings"
          secondaryNavTitle="More in this Section"
    />
+   <LessonLinks url="/algebra/absolute-value" />
    <br/>
    <br/>
    <br/>

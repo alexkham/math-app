@@ -27,6 +27,7 @@ import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet
 import polyEqIneqNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/algebra-polynomials-equations-inequalities'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import SkillsToLearn from '@/app/components/infographics/SkillsToLearn/SkillsToLearn'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary of Solving Methods"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Method","features":[{"id":"c1","name":"When to use","type":"text"},{"id":"c2","name":"Universal?","type":"verdict"},{"id":"c3","name":"Notes","type":"text"}],"items":[{"id":"r1","name":"Factoring","values":{"c1":"when the quadratic factors over the rationals","c2":"no","c3":"fastest when applicable; uses the zero-product property"}},{"id":"r2","name":"Completing the square","values":{"c1":"always","c2":"yes","c3":"conceptual root; produces the quadratic formula in the general case"}},{"id":"r3","name":"[Quadratic formula](!/algebra/formulas#quadratic_formula)","values":{"c1":"always","c2":"yes","c3":"direct substitution; surfaces the discriminant explicitly"}},{"id":"r4","name":"Vieta's / inspection","values":{"c1":"when integer roots are visible from sum and product","c2":"no","c3":"guess two numbers with sum −b ⁄ a and product c ⁄ a; only practical when roots are simple"}}]};
@@ -1614,6 +1615,7 @@ $$ax^2 + bx + c = 0$$]@`,
      secondaryNavMode="siblings"
      secondaryNavTitle="More in this Section"
    />
+   <LessonLinks url="/algebra/equations/quadratic" />
    <br/>
    <br/>
    <br/>

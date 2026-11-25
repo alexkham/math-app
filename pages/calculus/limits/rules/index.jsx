@@ -24,6 +24,7 @@ import TheoremCard from '@/app/components/infographics/TheoremCard/TheoremCard'
 // FeatureMatrix 2026-11-14: replaces the table obj12Table ("Limits of Rational Functions"); converted from the table's own cells.
 const fm_obj12Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Function class at x = a","features":[{"id":"c1","name":"lim$_{x → a}$","type":"text"},{"id":"c2","name":"Status","type":"text"}],"items":[{"id":"r1","name":"Polynomial p(x)","values":{"c1":"p(a)","c2":"direct substitution always works (continuous everywhere)"}},{"id":"r2","name":"Rational p(x)/q(x), q(a) ≠ 0","values":{"c1":"p(a) / q(a)","c2":"direct substitution works"}},{"id":"r3","name":"Rational p(x)/q(x), q(a) = 0, p(a) ≠ 0","values":{"c1":"±∞","c2":"one-sided limits are infinite; analyze sign on each side of a to determine + or − (if the signs differ, the two-sided limit does not exist)"}},{"id":"r4","name":"Rational p(x)/q(x), p(a) = q(a) = 0","values":{"c1":"0 / 0 indeterminate","c2":"factor and cancel the common root, then re-evaluate — see [evaluating limits](!/calculus/limits/evaluating)"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table obj15Table ("When Rules Fail"); converted from the table's own cells.
 const fm_obj15Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Indeterminate form","features":[{"id":"c1","name":"Arising from","type":"text"},{"id":"c2","name":"Rule that fails","type":"text"}],"items":[{"id":"r1","name":"0 / 0","values":{"c1":"f → 0 divided by g → 0","c2":"quotient rule (denominator limit is 0)"}},{"id":"r2","name":"∞ / ∞","values":{"c1":"f → ∞ divided by g → ∞","c2":"quotient rule (neither side is finite)"}},{"id":"r3","name":"0 · ∞","values":{"c1":"f → 0 multiplied by g → ∞","c2":"product rule (one factor not finite)"}},{"id":"r4","name":"∞ − ∞","values":{"c1":"f → ∞ minus g → ∞","c2":"difference rule (both quantities not finite)"}},{"id":"r5","name":"0⁰","values":{"c1":"f → 0 raised to g → 0","c2":"power rule (subtle interaction between base and exponent)"}},{"id":"r6","name":"1$^{∞}$","values":{"c1":"f → 1 raised to g → ∞","c2":"power rule (the limit of 1 + 1/x to the x is e, not 1)"}},{"id":"r7","name":"∞⁰","values":{"c1":"f → ∞ raised to g → 0","c2":"power rule (subtle interaction between base and exponent)"}}]};
@@ -1497,6 +1498,7 @@ export default function RulesPage({ formulaSummaryData, pitfallData,squeezeCard,
          secondaryNavTitle="More in this Section"
    
    />
+   <LessonLinks url="/calculus/limits/rules" />
    <br/>
    <br/>
    <br/>

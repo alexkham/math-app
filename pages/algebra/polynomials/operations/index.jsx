@@ -21,6 +21,7 @@ import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMa
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary: The Four Operations at a Glance"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Operation","features":[{"id":"c1","name":"Core technique","type":"text"},{"id":"c2","name":"Effect on degree","type":"text"},{"id":"c3","name":"Watch out for","type":"text"}],"items":[{"id":"r1","name":"Addition","values":{"c1":"combine like terms","c2":"at most max(deg P, deg Q); less if leading terms cancel","c3":"aligning terms by matching exponent"}},{"id":"r2","name":"Subtraction","values":{"c1":"distribute the negative across every term, then combine","c2":"same as addition","c3":"negating ONLY the first term — the classic error"}},{"id":"r3","name":"Multiplication","values":{"c1":"every term × every term, then combine like terms (FOIL for binomial × binomial)","c2":"exactly deg P + deg Q","c3":"missing one of m × n products in big multiplications"}},{"id":"r4","name":"Division","values":{"c1":"long division (general) or synthetic division (linear divisors only)","c2":"deg quotient = deg P − deg Q; remainder has degree < deg Q","c3":"missing-power placeholders; remainder may be nonzero"}}]};
@@ -1513,6 +1514,7 @@ Given $(2x^2 + 3x - 1) + (x^2 - 5x + 4)$, group the terms by degree: the $x^2$ t
    <br/>
    <br/>
    <SectionTableOfContents sections={genericSections}/>
+   <LessonLinks url="/algebra/polynomials/operations" />
    <br/>
    <br/>
    <br/>

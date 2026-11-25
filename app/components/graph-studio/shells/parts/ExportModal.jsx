@@ -158,7 +158,7 @@ export default function ExportModal(props) {
 
         {tab === 'illustration' && (
           <>
-            <div style={{ fontSize: 12, color: ui.textMuted, marginBottom: 8 }}>A lesson picture of this graph is made from a saved scene. Fill in what it shows and where it goes, then copy the record into the subject's file in app/api/db/repositories/saved-scenes.</div>
+            <div style={{ fontSize: 12, color: ui.textMuted, marginBottom: 8 }}>A lesson picture of this graph is made from a saved scene. Fill in what it shows and where it goes, then copy the record into the subject&apos;s file in app/api/db/repositories/saved-scenes.</div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 8, marginBottom: 10 }}>
               {[['title', 'Title'], ['subject', 'Subject'], ['concept', 'Concept'], ['page', 'Page address'], ['section', 'Section']].map(([k, label]) => (
                 <label key={k} style={{ display: 'grid', gap: 3, fontSize: 12, color: ui.textMuted }}>{label}

@@ -24,3 +24,5 @@ The fixed "Ask AI" pill at the bottom right, stacked above `ScrollUpButton` (rig
 // pages/_app.js and app/layout.js, inside <SearchProvider> and <AssistantProvider>, after <ScrollUpButton/>
 <FloatingAskButton mode="assistant" />
 ```
+
+> Not rendered since 2026-11-22: `FloatingLauncher` (app/components/learning-paths) took its place. The file stays in the repo.

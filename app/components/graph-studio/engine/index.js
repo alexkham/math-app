@@ -16,11 +16,11 @@ export { texToText } from './texinput.js';
 
 export { packScene, unpackScene, sceneHash, readSceneHash, readSavedScene, readSceneLink } from './scenelink.js';
 
-export { pickFunction, functionRows, numberText } from './analysis.js';
+export { pickFunction, functionRows, numberText, functionFamily } from './analysis.js';
 export { conceptValue, conceptTest, conceptNumber, conceptText, conceptCase, conceptMarks, conceptScope } from './concept.js';
 export { scenarioState, scenarioTiming, scenarioFrame } from './scenario.js';
 export { computeTask, TASKS } from './compute.js';
-export { analyzeFunction, readFunction, valueAt, markersIn, antiderivative, areaPolygon, integrate, compareFunctions } from './analysis.js';
+export { analyzeFunction, readFunction, substituteX, valueAt, markersIn, antiderivative, areaPolygon, integrate, compareFunctions } from './analysis.js';
 
 export {
   SCENE_VERSION, DEFAULT_VIEW, DEFAULT_SETTINGS,

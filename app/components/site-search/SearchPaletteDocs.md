@@ -61,3 +61,5 @@ All shortcuts are handled by one `keydown` listener on `document`, registered in
 // pages/_app.js, inside <SearchProvider>
 <SearchPalette />
 ```
+
+> 2026-11-22: Learning paths mode (`mode === 'paths'`). The header shows the mode switch and a plain filter input (`UI_TEXT.pathsFilterPlaceholder`) kept in its own state, so typing there never starts a search. The body is `PathsPaletteView` from `app/components/learning-paths/`; the category tabs and the footer are hidden. Keys in this mode: Escape clears the filter (the dialog stays open), Tab cycles inside the dialog, buttons and links act natively.

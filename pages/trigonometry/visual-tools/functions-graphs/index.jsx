@@ -17,6 +17,7 @@ import ExplanationDetails from '@/app/components/ExplanationDetails'
 import ToolDemoPlayer from '@/app/components/demo-player/ToolDemoPlayer'
 import { processContent } from '@/app/utils/contentProcessor'
 import { getRelatedTools } from '@/app/utils/getRelatedTools'
+import ToolLinks from '@/app/components/graph-studio/pages/ToolLinks.jsx'
 
 
 
@@ -810,6 +811,7 @@ export default function TrigFunctionsGraphsPage({relatedTools, seoData, sections
       />
       <div style={{width:'90%',margin:'auto'}}>
    <TrigFunctionsExplorer explanations={explanations}/>
+   <ToolLinks url="/trigonometry/visual-tools/functions-graphs" />
    </div>
    {/* </SiblingsNav> */}
    <br/>

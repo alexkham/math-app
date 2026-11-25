@@ -11,6 +11,7 @@ import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
 // the component renders them as the info panel's "Family" tab.
 // the main tool of the page, and of its demos, is Graph Studio's Concept tool
 import ConceptShell from '@/app/components/graph-studio/shells/ConceptShell.jsx'
+import ToolLinks from '@/app/components/graph-studio/pages/ToolLinks.jsx'
 import symmetryConcept from '@/app/components/graph-studio/shells/concepts/symmetry.js'
 import symmetryDiagrams from '../../../../app/components/functions/symmetry/functionSymmetryDiagrams'
 import demoUnitFrame from '../../../../app/components/demo-unit/demoUnitFrame'
@@ -724,6 +725,7 @@ export default function FunctionSymmetryPage({ instructions, demos,relatedTools,
       <br/>
       <div style={{ width: '94%', maxWidth: 1280, margin: '0 auto 300px' }}>
         <ConceptShell concept={symmetryConcept} height={660} />
+        <ToolLinks url="/functions/visual-tools/symmetry" />
       </div>
       <SectionTableOfContents sections={genericSections}
         showSecondaryNav={true}

@@ -1,7 +1,8 @@
 // Graph Studio — the layout of a calculator page
 //
 // Every Graph Studio calculator page has the same frame: head tags,
-// sidebar, breadcrumb, title, "How to use", the calculator, then the
+// sidebar, breadcrumb, title, "How to use", the calculator, the links to
+// its partner tools (ToolLinks, read from toolLinks.js by the page url), then the
 // table of contents and the sections. The page file keeps its own
 // getStaticProps (with seoData, which the section hub reads) and passes
 // what it has here.
@@ -18,6 +19,7 @@ import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import Sections from '@/app/components/page-components/section/Sections'
 import SectionTableOfContents from '@/app/components/page-components/section/SectionTableofContents'
 import ExplanationDetails from '@/app/components/ExplanationDetails'
+import ToolLinks from './ToolLinks.jsx'
 
 export default function CalculatorPage({ seoData, title, instructions, sections, children }) {
   return (
@@ -63,6 +65,7 @@ export default function CalculatorPage({ seoData, title, instructions, sections,
       <br/>
       <div style={{ width: '94%', maxWidth: 1400, margin: '0 auto 300px' }}>
         {children}
+        <ToolLinks url={seoData.url} />
       </div>
       <SectionTableOfContents sections={sections} showSecondaryNav={true} secondaryNavMode="siblings" secondaryNavTitle="More in this Section" />
       <br/>

@@ -1139,6 +1139,7 @@ return {
       description: "Free factoring calculator finds prime factors and complete factors of any number instantly. Calculate factor pairs and break down numbers step-by-step online.",
       keywords: keyWords.join(", "),
       url: "/algebra/calculators/factoring",
+      svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="36" y1="21" x2="28" y2="31" stroke="#B5D4F4" stroke-width="0.9"/><line x1="44" y1="21" x2="52" y2="31" stroke="#B5D4F4" stroke-width="0.9"/><line x1="50" y1="46" x2="44" y2="54" stroke="#B5D4F4" stroke-width="0.9"/><line x1="58" y1="46" x2="64" y2="54" stroke="#B5D4F4" stroke-width="0.9"/><text x="40" y="18.8" font-family="Georgia,serif" font-size="11" fill="#E6F1FB" text-anchor="middle">12</text><circle cx="24" cy="38" r="8" fill="none" stroke="#FAC775" stroke-width="1.5"/><text x="24" y="41.8" font-family="Georgia,serif" font-size="11" fill="#FAC775" text-anchor="middle">2</text><text x="54" y="41.8" font-family="Georgia,serif" font-size="11" fill="#E6F1FB" text-anchor="middle">6</text><circle cx="40" cy="62" r="8" fill="none" stroke="#FAC775" stroke-width="1.5"/><text x="40" y="65.8" font-family="Georgia,serif" font-size="11" fill="#FAC775" text-anchor="middle">2</text><circle cx="68" cy="62" r="8" fill="none" stroke="#FAC775" stroke-width="1.5"/><text x="68" y="65.8" font-family="Georgia,serif" font-size="11" fill="#FAC775" text-anchor="middle">3</text></svg>`,
       name: "Factoring Calculator - Prime and Complete Factorization Tool"
     },
   },

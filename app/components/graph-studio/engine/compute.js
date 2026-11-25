@@ -3,6 +3,12 @@
 // computeTask(task, input) works out a result and says how to draw it:
 //
 //   task   'derivative' | 'tangent' | 'roots' | 'integral' | 'area'
+//          | 'domain' | 'range' | 'asymptotes' | 'symmetry' | 'inverse'
+//          | 'composition' | 'transformation' | 'piecewise'   (compute-functions.js)
+//          | 'limit' | 'continuity' | 'averagerate' | 'mvt' | 'concavity'
+//          | 'critical' | 'newton'                             (compute-calculus.js)
+//          | 'sinusoid' | 'trigvalues' | 'inversetrig'         (compute-trig.js)
+//          | 'topolar' | 'torect' | 'euler'                    (compute-complex.js)
 //   input  { f: 'x^2 - 2', g: 'x', a: 0, b: 2, x0: 1, xMin: -10, xMax: 10 }
 //
 // It returns
@@ -17,13 +23,28 @@
 // them can be saved, linked and opened in the Calculator like any other.
 
 import { analyzeFunction, integrate, compareFunctions, valueAt, numberText } from './analysis.js';
+import { FUNCTION_TASKS, functionTask } from './compute-functions.js';
+import { CALCULUS_TASKS, calculusTask } from './compute-calculus.js';
+import { TRIG_TASKS, trigTask } from './compute-trig.js';
+import { COMPLEX_TASKS, complexTask } from './compute-complex.js';
+import { COMPLEX_ARITHMETIC_TASKS, complexArithmeticTask } from './compute-complex-arithmetic.js';
 
 export const TASKS = [
   { id: 'derivative', label: 'Derivative', needs: ['f'] },
   { id: 'tangent', label: 'Tangent line', needs: ['f', 'x0'] },
   { id: 'roots', label: 'Roots', needs: ['f', 'a', 'b'] },
   { id: 'integral', label: 'Integral', needs: ['f', 'a', 'b'] },
-  { id: 'area', label: 'Area between curves', needs: ['f', 'g', 'a', 'b'] }
+  { id: 'area', label: 'Area between curves', needs: ['f', 'g', 'a', 'b'] },
+  // the function tasks (domain, range, asymptotes, …) live in compute-functions.js
+  ...FUNCTION_TASKS,
+  // the calculus tasks (limit, continuity, mean value theorem, …) live in compute-calculus.js
+  ...CALCULUS_TASKS,
+  // the trigonometry tasks (a wave's numbers, the functions of an angle, inverse values) live in compute-trig.js
+  ...TRIG_TASKS,
+  // the complex number tasks (polar form both ways, Euler's formula) live in compute-complex.js
+  ...COMPLEX_TASKS,
+  // arithmetic with complex numbers (sum, product, quotient, conjugate, powers, roots) lives in compute-complex-arithmetic.js
+  ...COMPLEX_ARITHMETIC_TASKS
 ];
 
 const GEN = { amber: '#B45309', navy: '#06357A', fill: '#2563EB' };
@@ -60,6 +81,12 @@ export function computeTask(task, input = {}) {
   const xMin = ranged ? Math.min(input.a, input.b) : input.xMin ?? -10, xMax = ranged ? Math.max(input.a, input.b) : input.xMax ?? 10;
   const out = { ok: false, error: null, result: [], steps: [], rows: [], marks: [] };
   const fail = e => ({ ...out, error: e });
+
+  // the trigonometry tasks read their own input (two of them take no function at all)
+  if (TRIG_TASKS.some(t => t.id === task)) return trigTask(task, input, { fail, out, GEN });
+  // the complex number tasks take no function either
+  if (COMPLEX_TASKS.some(t => t.id === task)) return complexTask(task, input, { fail, out, GEN });
+  if (COMPLEX_ARITHMETIC_TASKS.some(t => t.id === task)) return complexArithmeticTask(task, input, { fail, out, GEN });
 
   const f = analyzeFunction(input.f || '', { xMin, xMax });
   if (f.error) return fail(`f(x): ${f.error}`);
@@ -137,6 +164,10 @@ export function computeTask(task, input = {}) {
     out.rows.push({ id: 'gen-g', text: `g(x) = ${input.g}`, color: GEN.amber, width: 2.5, label: 'g(x)' });
     out.marks.push({ type: 'polygon', points: shape(x => f.fn(x), x => g.fn(x), lo, hi), color: GEN.fill, opacity: 0.2, stroke: 'rgba(37, 99, 235, 0.5)' });
     for (const c of cmp.crossings) out.marks.push({ type: 'point', x: c.x, y: c.y, style: 'solid', color: GEN.navy, radius: 4 });
+  } else if (FUNCTION_TASKS.some(t => t.id === task)) {
+    return functionTask(task, input, { f, F, num, fail, out, GEN });
+  } else if (CALCULUS_TASKS.some(t => t.id === task)) {
+    return calculusTask(task, input, { f, F, num, fail, out, GEN });
   } else return fail(`Unknown task "${task}".`);
 
   out.ok = true;

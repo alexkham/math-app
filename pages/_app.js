@@ -50,13 +50,18 @@ import MyNavbar3 from "@/app/components/nav-bar3/MyNavbar3";
 import RouteSync from "../app/components/dev/RouteSync";
 import { SearchProvider } from "@/app/components/site-search/SearchProvider";
 import SearchPalette from "@/app/components/site-search/SearchPalette";
-import FloatingAskButton from "@/app/components/site-search/FloatingAskButton";
 import { AssistantProvider } from "@/app/components/site-search/AssistantProvider";
+import { LearningPathProvider } from "@/app/components/learning-paths/LearningPathProvider";
+import PathGuide from "@/app/components/learning-paths/PathGuide";
+import PathSectionMarkers from "@/app/components/learning-paths/PathSectionMarkers";
+import PathUpNextCard from "@/app/components/learning-paths/PathUpNextCard";
+import FloatingLauncher from "@/app/components/learning-paths/FloatingLauncher";
 
 export default function App({ Component, pageProps }) {
   return (
     <SearchProvider>
     <AssistantProvider>
+    <LearningPathProvider>
       <RouteSync />
 
       {/* Google Analytics 4 */}
@@ -81,12 +86,20 @@ export default function App({ Component, pageProps }) {
   bottom={null}/>
 
       {/* Your actual page */}
-      <Component {...pageProps} />
+      {/* The learning path guide reserves room on the right through --lmc-path-dock (see PathGuide.jsx) */}
+      <div className="lmc-path-page" style={{ paddingRight: "var(--lmc-path-dock, 0px)", paddingBottom: "var(--lmc-path-bottom, 0px)", transition: "padding-right 0.22s cubic-bezier(0.2, 0.8, 0.2, 1)" }}>
+        <Component {...pageProps} />
+        <PathUpNextCard />
+        <Footer/>
+      </div>
 
       <ScrollUpButton/>
       <SearchPalette />
-      <FloatingAskButton mode="assistant" />
-      <Footer/>
+      {/* FloatingLauncher (Search · Ask AI · Learning path) replaced FloatingAskButton */}
+      <FloatingLauncher />
+      <PathGuide />
+      <PathSectionMarkers />
+    </LearningPathProvider>
     </AssistantProvider>
     </SearchProvider>
   );

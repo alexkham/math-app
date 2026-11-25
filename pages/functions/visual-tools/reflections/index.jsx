@@ -497,6 +497,7 @@ import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
 // the component's built-in REFLECTIONS bodies remain only as a legacy fallback.
 // the main tool of the page, and of its demos, is Graph Studio's Concept tool
 import ConceptShell from '@/app/components/graph-studio/shells/ConceptShell.jsx'
+import ToolLinks from '@/app/components/graph-studio/pages/ToolLinks.jsx'
 import reflectionsConcept from '@/app/components/graph-studio/shells/concepts/reflections.js'
 import reflectionsDiagrams from '../../../../app/components/functions/reflections/functionReflectionsDiagrams'
 import demoUnitFrame from '../../../../app/components/demo-unit/demoUnitFrame'
@@ -1186,6 +1187,7 @@ export default function FunctionReflectionsPage({ instructions, demos,relatedToo
    <br/>
    <div style={{ width: '94%', maxWidth: 1280, margin: '0 auto 300px' }}>
      <ConceptShell concept={reflectionsConcept} height={660} />
+     <ToolLinks url="/functions/visual-tools/reflections" />
    </div>
    <br/>
    <SectionTableOfContents sections={genericSections}

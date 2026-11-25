@@ -633,6 +633,64 @@ const wy = sy => VIEW.cy - (sy - H / 2) * VIEW.uy;
   check('compute: a formula that cannot be read is an error, not a crash', computeTask('derivative', { f: 'x +' }).ok === false);
 }
 
+// ── calculator with graph: the calculus tasks ──
+{
+  const { computeTask } = await import('../index.js');
+  const drawable = r => { const c = compileScene(createScene({ expressions: r.rows })); return Object.values(c.rows).every(x => x.kind !== 'error'); };
+  const tex = (t, inp, i = 0) => { const r = computeTask(t, inp); return r.ok ? r.result[i].tex : 'ERROR ' + r.error; };
+  check('limit: a hole, (x^2 - 4)/(x - 2) at 2 is 4', /= 4$/.test(tex('limit', { f: '(x^2-4)/(x-2)', x0: 2 })) && tex('limit', { f: '(x^2-4)/(x-2)', x0: 2 }, 3).includes('not defined'), tex('limit', { f: '(x^2-4)/(x-2)', x0: 2 }));
+  check('limit: (1 - cos x)/x^2 at 0 is 1/2, not the 0 that rounding gives', tex('limit', { f: '(1-cos(x))/x^2', x0: 0 }).endsWith('\\frac{1}{2}'), tex('limit', { f: '(1-cos(x))/x^2', x0: 0 }));
+  check('limit: (1 + x)^(1/x) at 0 is e', tex('limit', { f: '(1+x)^(1/x)', x0: 0 }).endsWith('= e'), tex('limit', { f: '(1+x)^(1/x)', x0: 0 }));
+  check('limit: abs(x)/x at 0 has -1 and 1 and no two-sided limit', tex('limit', { f: 'abs(x)/x', x0: 0 }).includes('does not exist') && tex('limit', { f: 'abs(x)/x', x0: 0 }, 1).endsWith('= -1') && tex('limit', { f: 'abs(x)/x', x0: 0 }, 2).endsWith('= 1'));
+  check('limit: sin(pi/x) at 0 does not exist (it is 0 at every power of ten)', tex('limit', { f: 'sin(pi/x)', x0: 0 }).includes('does not exist') && tex('limit', { f: 'sin(pi/x)', x0: 0 }, 1).includes('does not exist'));
+  check('limit: 1/x^2 at 0 is infinite, sqrt(x) at 0 is one-sided', tex('limit', { f: '1/x^2', x0: 0 }).endsWith('= \\infty') && tex('limit', { f: 'sqrt(x)', x0: 0 }).includes('from the right only'));
+  check('period: abs(x)/x is not periodic', tex('domain', { f: 'abs(x)/x' }) === '\\mathbb{R} \\setminus \\{0\\}', tex('domain', { f: 'abs(x)/x' }));
+  check('continuity: hole, jump, asymptote, end point', tex('continuity', { f: '(x^2-1)/(x-1)', x0: 1 }).includes('removable') && tex('continuity', { f: 'floor(x)', x0: 1 }).includes('jump') && tex('continuity', { f: '1/(x-2)', x0: 2 }).includes('infinite') && tex('continuity', { f: 'sqrt(x)', x0: 0 }).includes('from the right') && tex('continuity', { f: 'x^2', x0: 1 }) === '\\text{continuous}');
+  check('continuity: the steps of floor(x) are found as breaks', tex('continuity', { f: 'floor(x)', x0: 0.5 }, 1).includes('jumps'), tex('continuity', { f: 'floor(x)', x0: 0.5 }, 1));
+  const av = computeTask('averagerate', { f: 'x^2', a: 1, b: 3 });
+  check('average rate of x^2 on 1..3 is 4, secant y = 4x - 3', av.ok && av.result[0].tex.endsWith('= 4') && av.result[2].tex === 'y = 4x - 3' && drawable(av), JSON.stringify(av.result));
+  const mv = computeTask('mvt', { f: 'x^3 - 3x', a: -2, b: 2 });
+  check('mean value theorem: x^3 - 3x on -2..2 has c = ±1.1547', mv.ok && mv.result[1].tex.includes('-1.1547') && mv.result[1].tex.includes('c = 1.1547') && mv.result[2].tex.includes('yes') && mv.rows.length === 3 && drawable(mv), JSON.stringify(mv.result));
+  check('mean value theorem: a corner, an upright tangent and a break are noticed', tex('mvt', { f: 'abs(x)', a: -1, b: 2 }, 2).includes('not differentiable') && tex('mvt', { f: 'cbrt(x)', a: -1, b: 1 }, 2).includes('not differentiable') && tex('mvt', { f: '1/x', a: -1, b: 1 }, 2).includes('not continuous') && tex('mvt', { f: 'floor(x)', a: 0.5, b: 2.5 }, 2).includes('not continuous'));
+  check('mean value theorem: on a line every c works', tex('mvt', { f: '2x+1', a: 0, b: 3 }, 1).includes('every'));
+  check('concavity: x^4 - 4x^3 bends down on (0, 2), inflection points (0, 0) and (2, -16)', tex('concavity', { f: 'x^4 - 4x^3' }) === '(0,\\ 0),\\quad (2,\\ -16)' && tex('concavity', { f: 'x^4 - 4x^3' }, 2) === '(0,\\ 2)', tex('concavity', { f: 'x^4 - 4x^3' }));
+  check('concavity: x^4 has no inflection point; rounding noise on a line gives none either', tex('concavity', { f: 'x^4' }).includes('none') && tex('concavity', { f: '(x^2-1)/(x-1)' }).includes('none'));
+  const cr = computeTask('critical', { f: 'x^3 - 3x', a: -3, b: 3 });
+  check('critical points of x^3 - 3x on -3..3', cr.ok && cr.result[0].tex === 'x = -1,\\quad x = 1' && cr.result[1].tex === 'f(-1) = 2' && cr.result[3].tex.startsWith('18') && cr.result[4].tex.startsWith('-18'), JSON.stringify(cr.result));
+  check('critical points: a level point, a corner, an upright tangent', computeTask('critical', { f: 'x^3', a: -2, b: 2 }).steps.join(' ').includes('Neither') && computeTask('critical', { f: 'abs(x)', a: -2, b: 3 }).steps.join(' ').includes('corner') && tex('critical', { f: 'cbrt(x)', a: -1, b: 1 }) === 'x = 0');
+  const nw = computeTask('newton', { f: 'x^2 - 2', x0: 2, k: 5 });
+  check("Newton's method: sqrt(2) from 2 in five steps", nw.ok && nw.result[0].tex.includes('1.414214') && nw.result[2].tex.includes('settled') && nw.marks.filter(m => m.type === 'segment').length === 10, JSON.stringify(nw.result));
+  check("Newton's method: a level tangent, a lost domain and a runaway are said", tex('newton', { f: 'x^3 - 3x', x0: 1, k: 5 }, 2).includes('level') && tex('newton', { f: 'ln(x)', x0: 3, k: 5 }, 2).includes('not defined') && tex('newton', { f: 'cbrt(x)', x0: 1, k: 6 }, 2).includes('moving away'));
+}
+
+// ── calculator with graph: the trigonometry tasks ──
+{
+  const { computeTask } = await import('../index.js');
+  const tex = (t, inp, i = 0) => { const r = computeTask(t, inp); return r.ok ? r.result[i].tex : 'ERROR ' + r.error; };
+  const w = computeTask('sinusoid', { f: '3sin(2x) + 1' });
+  check('wave: 3sin(2x) + 1 has period π, amplitude 3, midline 1, range [-2, 4]', w.ok && w.result[0].tex === 'T = \\pi' && w.result[1].tex === 'A = 3' && w.result[3].tex.startsWith('y = 1') && w.result[3].tex.includes('[-2,\\ 4]'), JSON.stringify(w.result));
+  check('wave: the phase shift of sin(2x - π) is π/2, not π', tex('sinusoid', { f: 'sin(2x - pi)' }, 2).startsWith('\\frac{\\pi}{2} \\text{ to the right}'), tex('sinusoid', { f: 'sin(2x - pi)' }, 2));
+  check('wave: 2cos(x - π/3) read as a sine and as a cosine', tex('sinusoid', { f: '2cos(x - pi/3)' }, 4).includes('2\\sin\\left(x + \\frac{\\pi}{6}\\right)') && tex('sinusoid', { f: '2cos(x - pi/3)' }, 4).includes('2\\cos\\left(x - \\frac{\\pi}{3}\\right)'), tex('sinusoid', { f: '2cos(x - pi/3)' }, 4));
+  check('wave: a tangent has a period and no amplitude; x^2 is refused', tex('sinusoid', { f: 'tan(2x)' }) === 'T = \\frac{\\pi}{2}' && tex('sinusoid', { f: 'tan(2x)' }, 1).includes('none') && !computeTask('sinusoid', { f: 'x^2' }).ok);
+  check('wave: a sum of two sines is not written as one', computeTask('sinusoid', { f: 'sin(x) + sin(2x)' }).result.every(r => r.label !== 'The same wave, two ways'));
+  const a = computeTask('trigvalues', { x0: 150 * Math.PI / 180 });
+  check('angle: 150° is in quadrant II, reference 30°, sin 1/2, cos -√3/2', a.ok && a.result[1].tex.includes('quadrant II}') && a.result[1].tex.includes('30^\\circ') && a.result[2].tex.includes('\\sin\\theta = \\frac{1}{2}') && a.result[3].tex.includes('\\cos\\theta = -\\frac{\\sqrt{3}}{2}'), JSON.stringify(a.result));
+  check('angle: 90° lies on an axis, tangent undefined; 750° ends where 30° does', tex('trigvalues', { x0: Math.PI / 2 }, 1).includes('positive y-axis') && tex('trigvalues', { x0: Math.PI / 2 }, 4).includes('\\tan\\theta = \\text{undefined}') && tex('trigvalues', { x0: 750 * Math.PI / 180 }).includes('\\frac{25\\pi}{6}') && tex('trigvalues', { x0: 750 * Math.PI / 180 }, 2).includes('\\sin\\theta = \\frac{1}{2}'));
+  check('inverse trig: arcsin(0.5) = π/6, arccos(0.5) = π/3, every angle listed', tex('inversetrig', { x0: 0.5 }).includes('\\frac{\\pi}{6} = 30^\\circ') && tex('inversetrig', { x0: 0.5 }, 1).includes('\\frac{\\pi}{3}') && tex('inversetrig', { x0: 0.5 }, 3).includes('\\frac{5\\pi}{6} + 2\\pi k'));
+  check('inverse trig: 2 has an arctangent only', tex('inversetrig', { x0: 2 }).includes('not defined') && tex('inversetrig', { x0: 2 }, 2).includes('1.1071'));
+}
+
+// ── the home section of a family of functions ──
+{
+  const { functionFamily } = await import('../index.js');
+  const { familyHome, FAMILIES } = await import('../../pages/functionFamilies.js');
+  const home = t => { const h = familyHome(functionFamily(t)); return h ? h.id : null; };
+  check('family: sin, arcsin and 2cos(3x) are at home in Trigonometry', home('sin(x)') === 'trigonometric' && home('arcsin(x)') === 'trigonometric' && home('f(x) = 2 cos(3x)') === 'trigonometric');
+  check('family: each algebra family finds its own entry', home('2x + 1') === 'linear' && home('x^2 - 4') === 'quadratic' && home('x^3 - 3x') === 'polynomial' && home('x^5 - x') === 'polynomial' && home('1/(x - 2)') === 'rational' && home('sqrt(x)') === 'radical' && home('cbrt(x)') === 'radical' && home('2^x') === 'exponential' && home('ln(x)') === 'logarithmic' && home('abs(x - 1)') === 'absolute-value');
+  check('family: floor(x), a number and unreadable text have no home', home('floor(x)') === null && home('3') === null && home('x +') === null);
+  check('family: every entry has pages and a lesson', FAMILIES.every(f => f.tools.length + f.calculators.length > 0 && f.lesson && f.sectionHref));
+}
+
 // ── illustrations: saved scenes to lesson pictures ──
 {
   const { illustration, illustrationFrame, checkIllustrations, whereUsed } = await import('../../illustration-build.js');
@@ -739,6 +797,17 @@ const wy = sy => VIEW.cy - (sy - H / 2) * VIEW.uy;
   check('lesson steps: set moves a slider for that step only', readHash(st.steps[1].hash).expressions[0].text === 'a = -1' && readHash(st.steps[0].hash).expressions[0].text === 'a = 1');
   check('lesson steps: a step can have its own rows and marks', st.steps[2].svg.includes('origin') && readHash(st.steps[2].hash).expressions[0].text === 'y = sin(x)');
   check('lesson picture: title becomes the alt text', q.alt === 'One period of the sine curve', q.alt);
+}
+
+// ── calculator with graph: the complex number tasks ──
+{
+  const { computeTask } = await import('../index.js');
+  const tex = (task, input, i = 0) => { const r = computeTask(task, input); return r.ok ? r.result[i].tex : 'FAIL ' + r.error; };
+  check('to polar: 3 + 4i has modulus 5 and argument 53.13°', tex('topolar', { a: 3, b: 4 }) === '|z| = 5' && tex('topolar', { a: 3, b: 4 }, 1).includes('53.13^\\circ'));
+  check('to polar: -1 + i is √2 at 3π/4 (quadrant II), -2 - 2i is 2√2 at -3π/4', tex('topolar', { a: -1, b: 1 }).includes('\\sqrt{2}') && tex('topolar', { a: -1, b: 1 }, 1).includes('\\frac{3\\pi}{4} = 135^\\circ') && tex('topolar', { a: -2, b: -2 }).includes('2\\sqrt{2}') && tex('topolar', { a: -2, b: -2 }, 3).includes('e^{-i\\,3\\pi/4}'));
+  check('to polar: 0 has no argument; -2i lies on the negative imaginary axis', tex('topolar', { a: 0, b: 0 }, 1).includes('not defined') && tex('topolar', { a: 0, b: -2 }, 4).includes('negative imaginary axis'));
+  check('to rectangular: r = 2, θ = 60° gives 1 + 1.7321i; a negative modulus is refused', tex('torect', { h: 2, x0: Math.PI / 3 }) === 'z = 1 + 1.7321\\,i' && tex('torect', { h: -1, x0: 1 }).startsWith('FAIL') && tex('torect', { h: 5, x0: 1.5 * Math.PI }) === 'z = -5\\,i');
+  check('Euler: e^{iπ} = -1, e^{iπ/2} = i, e^{iπ/3} exact, e^{2i} in decimals', tex('euler', { x0: Math.PI }, 1) === 'e^{i\\,\\pi} = -1' && tex('euler', { x0: Math.PI / 2 }, 1) === 'e^{i\\,\\pi/2} = i' && tex('euler', { x0: Math.PI / 3 }, 1).includes('\\frac{1}{2} + \\frac{\\sqrt{3}}{2}\\,i') && tex('euler', { x0: 2 }, 1) === 'e^{2i} = -0.4161 + 0.9093\\,i');
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

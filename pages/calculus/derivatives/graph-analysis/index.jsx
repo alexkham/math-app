@@ -77,6 +77,7 @@ const caseGraphData = {
   };
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import ProcedureV2 from '@/app/components/infographics/ProcedureV2/ProcedureV2'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // ProcedureV2 (stages) 2026-11-15: replaces the table obj10Table (optimization workflow: step, action, why it matters); actions and reasons taken from the table, run on the function of the section's own figure.
 const optimizationStages = {
@@ -1792,6 +1793,7 @@ Solving only $f'(x) = 0$ for $f(x) = x^{2/3}$ finds nothing, since $f'(x) = \\fr
          secondaryNavTitle="More in this Section"
    
    />
+   <LessonLinks url="/calculus/derivatives/graph-analysis" />
    <br/>
    <br/>
    <br/>

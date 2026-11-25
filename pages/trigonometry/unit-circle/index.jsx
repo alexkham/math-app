@@ -1324,6 +1324,7 @@ const caseGraphData = {
     },
   };
 import ProofSteps from '@/app/components/infographics/ProofSteps/ProofSteps'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary: The Sixteen Standard Angles"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Angle (degrees)","features":[{"id":"c1","name":"Angle (radians)","type":"text"},{"id":"c2","name":"(cos θ, sin θ)","type":"text"},{"id":"c3","name":"Quadrant","type":"text"}],"items":[{"id":"r1","name":"0°","values":{"c1":"0","c2":"(1, 0)","c3":"axis (+x)"}},{"id":"r2","name":"30°","values":{"c1":"π/6","c2":"(√3/2, 1/2)","c3":"I"}},{"id":"r3","name":"45°","values":{"c1":"π/4","c2":"(√2/2, √2/2)","c3":"I"}},{"id":"r4","name":"60°","values":{"c1":"π/3","c2":"(1/2, √3/2)","c3":"I"}},{"id":"r5","name":"90°","values":{"c1":"π/2","c2":"(0, 1)","c3":"axis (+y)"}},{"id":"r6","name":"120°","values":{"c1":"2π/3","c2":"(−1/2, √3/2)","c3":"II"}},{"id":"r7","name":"135°","values":{"c1":"3π/4","c2":"(−√2/2, √2/2)","c3":"II"}},{"id":"r8","name":"150°","values":{"c1":"5π/6","c2":"(−√3/2, 1/2)","c3":"II"}},{"id":"r9","name":"180°","values":{"c1":"π","c2":"(−1, 0)","c3":"axis (−x)"}},{"id":"r10","name":"210°","values":{"c1":"7π/6","c2":"(−√3/2, −1/2)","c3":"III"}},{"id":"r11","name":"225°","values":{"c1":"5π/4","c2":"(−√2/2, −√2/2)","c3":"III"}},{"id":"r12","name":"240°","values":{"c1":"4π/3","c2":"(−1/2, −√3/2)","c3":"III"}},{"id":"r13","name":"270°","values":{"c1":"3π/2","c2":"(0, −1)","c3":"axis (−y)"}},{"id":"r14","name":"300°","values":{"c1":"5π/3","c2":"(1/2, −√3/2)","c3":"IV"}},{"id":"r15","name":"315°","values":{"c1":"7π/4","c2":"(√2/2, −√2/2)","c3":"IV"}},{"id":"r16","name":"330°","values":{"c1":"11π/6","c2":"(√3/2, −1/2)","c3":"IV"}}]};
@@ -2975,6 +2976,7 @@ $$x^2 + y^2 = 1$$]@`,
          secondaryNavTitle="More in this Section"
 
    />
+   <LessonLinks url="/trigonometry/unit-circle" />
    <br/>
    <br/>
    <br/>

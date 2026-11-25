@@ -23,6 +23,7 @@ import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
 import ProofSteps from '@/app/components/infographics/ProofSteps/ProofSteps'
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table obj7Table ("The Reverse Triangle Inequality"); converted from the table's own cells.
 const fm_obj7Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Inequality","features":[{"id":"c1","name":"Statement","type":"text"},{"id":"c2","name":"Geometric reading","type":"text"},{"id":"c3","name":"Equality holds when…","type":"text"}],"items":[{"id":"r1","name":"Triangle","values":{"c1":"|z₁ + z₂| ≤ |z₁| + |z₂|","c2":"a triangle's side never exceeds the sum of the other two","c3":"z₁, z₂ point in the same direction from the origin (one is a non-negative real multiple of the other)"}},{"id":"r2","name":"Triangle (n terms)","values":{"c1":"|z₁ + z₂ + … + zₙ| ≤ |z₁| + |z₂| + … + |zₙ|","c2":"iterated detour through every intermediate point","c3":"all zₖ point in the same direction from the origin"}},{"id":"r3","name":"Reverse triangle","values":{"c1":"||z₁| − |z₂|| ≤ |z₁ − z₂|","c2":"difference of radii never exceeds the distance between points","c3":"z₁, z₂ point in the same direction from the origin"}}]};
@@ -1634,6 +1635,7 @@ Squaring $4i$ instead of $4$ in $|3 + 4i|$ gives $\\sqrt{9 + (4i)^2} = \\sqrt{9 
    
    
    />
+   <LessonLinks url="/complex-numbers/absolute-value" />
    <br/>
    <br/>
    <br/>

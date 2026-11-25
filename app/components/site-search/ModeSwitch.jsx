@@ -1,14 +1,14 @@
 'use client';
 import React, { useRef } from 'react';
 import { TOKENS, UI_TEXT } from './searchConfig';
-import { SearchIcon, SparkIcon } from './searchIcons';
+import { RouteIcon, SearchIcon, SparkIcon } from './searchIcons';
 
 /**
- * ModeSwitch: the Search / Ask AI segmented control in the palette header.
+ * ModeSwitch: the Search / Ask AI / Learning paths segmented control in the palette header.
  *
  *   <ModeSwitch mode="search" onChange={(next) => setMode(next)} compact={isMobile} />
  *
- * role="tablist" with two role="tab" buttons; Left/Right arrows move between them (and switch).
+ * role="tablist" with three role="tab" buttons; Left/Right arrows move between them (and switch).
  * The palette's document-level key handler leaves arrow keys alone inside the element carrying
  * MODE_SWITCH_ATTR so this component can handle them itself.
  */
@@ -18,6 +18,7 @@ export const MODE_SWITCH_ATTR = 'data-lmc-mode-switch';
 const ITEMS = [
   { key: 'search', label: UI_TEXT.modeSearch, Icon: SearchIcon },
   { key: 'assistant', label: UI_TEXT.modeAsk, Icon: SparkIcon },
+  { key: 'paths', label: UI_TEXT.modePaths, Icon: RouteIcon },
 ];
 
 export default function ModeSwitch({ mode = 'search', onChange, compact = false }) {
@@ -58,12 +59,12 @@ export default function ModeSwitch({ mode = 'search', onChange, compact = false 
             onMouseEnter={(e) => { if (!on) e.currentTarget.style.color = TOKENS.ink; }}
             onMouseLeave={(e) => { if (!on) e.currentTarget.style.color = TOKENS.muted; }}
             style={{
-              display: 'flex', alignItems: 'center', gap: 6, height: 34, padding: compact ? '0 10px' : '0 12px',
+              display: 'flex', alignItems: 'center', gap: 6, height: 34, padding: compact ? '0 8px' : '0 12px',
               border: 0, borderRadius: 8,
               background: on ? TOKENS.white : 'transparent',
               color: on ? TOKENS.brand : TOKENS.muted,
               boxShadow: on ? TOKENS.segmentShadow : 'none',
-              font: 'inherit', fontSize: 14, fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap',
+              font: 'inherit', fontSize: compact ? 13 : 14, fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap',
             }}
           >
             <Icon size={15} />

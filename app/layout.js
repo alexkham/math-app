@@ -7,8 +7,11 @@ import './globals.css';
 import ScrollUpButton from './components/scroll-up-button/ScrollUpButton';
 import { SearchProvider } from './components/site-search/SearchProvider';
 import SearchPalette from './components/site-search/SearchPalette';
-import FloatingAskButton from './components/site-search/FloatingAskButton';
 import { AssistantProvider } from './components/site-search/AssistantProvider';
+import { LearningPathProvider } from './components/learning-paths/LearningPathProvider';
+import PathGuide from './components/learning-paths/PathGuide';
+import PathSectionMarkers from './components/learning-paths/PathSectionMarkers';
+import FloatingLauncher from './components/learning-paths/FloatingLauncher';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -50,10 +53,15 @@ export default function RootLayout({ children }) {
 
         <SearchProvider>
           <AssistantProvider>
-            <div>{children}</div>
+            <LearningPathProvider fullPageNavigation>
+            <div className="lmc-path-page" style={{ paddingRight: 'var(--lmc-path-dock, 0px)', paddingBottom: 'var(--lmc-path-bottom, 0px)' }}>{children}</div>
             <ScrollUpButton />
             <SearchPalette fullPageNavigation />
-            <FloatingAskButton mode="assistant" />
+            {/* FloatingLauncher (Search · Ask AI · Learning path) replaced FloatingAskButton */}
+            <FloatingLauncher />
+            <PathGuide />
+            <PathSectionMarkers />
+            </LearningPathProvider>
           </AssistantProvider>
         </SearchProvider>
       </body>

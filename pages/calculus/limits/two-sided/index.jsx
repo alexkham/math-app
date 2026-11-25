@@ -23,6 +23,7 @@ import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet
 import limitsNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/calculus-limits'
 import ScopeCard from '@/app/components/infographics/ScopeCard/ScopeCard'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary: Where Two-Sided Limits Appear in Calculus"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Setting","features":[{"id":"c1","name":"Two-sided limit involved","type":"text"},{"id":"c2","name":"Why agreement from both sides matters","type":"text"}],"items":[{"id":"r1","name":"The basic limit notation","values":{"c1":"lim$_{x → a}$ f(x) = L","c2":"the no-superscript form is the default, requiring both sides to reach the same L"}},{"id":"r2","name":"[Continuity at a point](!/calculus/limits/continuity)","values":{"c1":"lim$_{x → a}$ f(x) = f(a)","c2":"a function isn't continuous if it only matches f(a) from one direction"}},{"id":"r3","name":"[Derivative at a point](!/calculus/derivatives)","values":{"c1":"lim$_{h → 0}$ [f(a + h) − f(a)] / h","c2":"differentiability requires the same instantaneous slope from both sides; corners and cusps fail here"}},{"id":"r4","name":"Domain boundary (exception)","values":{"c1":"only a [one-sided limit](!/calculus/limits/one-sided) exists, e.g. lim$_{x → 0⁺}$ √x","c2":"when the function isn't defined on one side, two-sided isn't available — the one-sided limit takes over as the appropriate concept"}}]};
@@ -1163,6 +1164,7 @@ Thomae's function of 1875 is $\\frac{1}{q}$ at each fraction $\\frac{p}{q}$ in l
          secondaryNavTitle="More in this Section"
    
    />
+   <LessonLinks url="/calculus/limits/two-sided" />
    <br/>
    <br/>
    <br/>

@@ -44,6 +44,7 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import { tableHeaders } from '@/app/styles/theme'
 import TheoremCard from '@/app/components/infographics/TheoremCard/TheoremCard'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 
 // Skills list 2026-11-14: every skill links to its how-to page in the Methods tier.
@@ -1829,6 +1830,7 @@ Uniform [distribution](!/probability/distributions) on $[0, 0.5]$ has $f(x) = 2$
    <br/>
    <br/>
    <SectionTableOfContents sections={genericSections}/>
+   <LessonLinks url="/probability/probability-function/pdf" />
    <br/>
    <br/>
    <br/>

@@ -1557,6 +1557,7 @@ import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table obj6Table ("Special Angles on the Axes"); converted from the table's own cells.
 const fm_obj6Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Position","features":[{"id":"c1","name":"Example","type":"text"},{"id":"c2","name":"Argument (radians)","type":"text"},{"id":"c3","name":"Argument (degrees)","type":"text"}],"items":[{"id":"r1","name":"Positive real axis","values":{"c1":"z = a, a > 0","c2":"0","c3":"0°"}},{"id":"r2","name":"Positive imaginary axis","values":{"c1":"z = bi, b > 0","c2":"π ⁄ 2","c3":"90°"}},{"id":"r3","name":"Negative real axis","values":{"c1":"z = a, a < 0","c2":"π","c3":"180°"}},{"id":"r4","name":"Negative imaginary axis","values":{"c1":"z = bi, b < 0","c2":"−π ⁄ 2 (or 3π ⁄ 2)","c3":"−90° (or 270°)"}}]};
@@ -3460,6 +3461,7 @@ Reading $2\\left(\\cos\\frac{\\pi}{3} - i\\sin\\frac{\\pi}{3}\\right)$ as argume
          secondaryNavTitle="More in Complex Numbers"
    
    />
+   <LessonLinks url="/complex-numbers/trigonometric-form" />
    <br/>
    <br/>
    <br/>

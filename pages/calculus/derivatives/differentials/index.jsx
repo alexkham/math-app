@@ -929,6 +929,7 @@ import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMa
 // FeatureMatrix 2026-11-14: replaces the table obj3Table ("dy Versus Δy"); converted from the table's own cells.
 const fm_obj3Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Aspect","features":[{"id":"c1","name":"dy (tangent line)","type":"text"},{"id":"c2","name":"Δy (actual curve)","type":"text"}],"items":[{"id":"r1","name":"Definition","values":{"c1":"dy = f'(x) · dx","c2":"Δy = f(x + dx) − f(x)"}},{"id":"r2","name":"Geometric meaning","values":{"c1":"vertical change along the tangent line","c2":"vertical change along the curve itself"}},{"id":"r3","name":"Computation","values":{"c1":"one slope evaluation × increment","c2":"requires evaluating f at two points"}},{"id":"r4","name":"Small dx behavior","values":{"c1":"accurate estimate of Δy","c2":"nearly equal to dy; error shrinks faster than dx"}},{"id":"r5","name":"Large dx behavior","values":{"c1":"drifts away from Δy; error scales with f''(x)·(dx)²","c2":"diverges from dy as curvature accumulates"}},{"id":"r6","name":"Typical use","values":{"c1":"quick approximation, error propagation","c2":"exact change when both function values are known"}}]};
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table obj8Table ("Higher-Order Differentials"); converted from the table's own cells.
 const fm_obj8Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Notation","features":[{"id":"c1","name":"Meaning","type":"text"},{"id":"c2","name":"How it arises","type":"text"}],"items":[{"id":"r1","name":"d²y","values":{"c1":"second differential of y; equals f''(x)·(dx)²","c2":"applying the differential operator d twice with dx held constant"}},{"id":"r2","name":"dx²","values":{"c1":"(dx)² — the differential dx appearing as a factor twice","c2":"NOT d(x²); just (dx)² = dx·dx"}},{"id":"r3","name":"d²y / dx²","values":{"c1":"[second derivative](!/calculus/derivatives/higher-order) f''(x)","c2":"dividing d²y = f''(x)·(dx)² by (dx)²"}}]};
@@ -2195,6 +2196,7 @@ Writing $dy = 3x^2$ for $y = x^3$ leaves out $dx$ and gives $dy = 12$ at $x = 2$
          secondaryNavTitle="More in this Section"
    
    />
+   <LessonLinks url="/calculus/derivatives/differentials" />
    <br/>
    <br/>
    <br/>

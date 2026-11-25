@@ -36,3 +36,5 @@ The body of the palette in Ask AI mode: welcome screen, thread, composer, discla
 ## Styles
 
 Inline, except one `<style>` element with the caret keyframe, the `prefers-reduced-motion` rule and the rules for elements that `processContent` renders inside an answer (`.lmc-ask-answer a`, `strong`, `.katex-display`), which cannot take inline styles.
+
+> 2026-11-23: the composer is not focused on mount when the keyboard focus is on a mode switch tab (the visitor arrived with an arrow key). The focus stays on the tab so the arrows can go on to the next tab. Opening Ask AI from the launcher, by a mouse click on the tab or from the Ask AI row still focuses the composer.

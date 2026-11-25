@@ -691,6 +691,7 @@ const cm_cdfPath = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB"
 
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table overviewTable ("CDF Across the Three Cases"); converted from the table's own cells.
 const fm_overviewTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Variable type","features":[{"id":"c1","name":"CDF shape","type":"text"},{"id":"c2","name":"How it changes","type":"text"},{"id":"c3","name":"Companion function","type":"text"}],"items":[{"id":"r1","name":"[Discrete](!/probability/distributions/discrete)","values":{"c1":"step function — flat between values, jumps at possible values","c2":"increases only at the possible values of X","c3":"PMF — jump size at x equals p$_{X}$(x)"}},{"id":"r2","name":"[Continuous](!/probability/distributions/continuous)","values":{"c1":"smooth, continuously increasing curve, no jumps","c2":"increases continuously across the real line","c3":"PDF — slope of the CDF equals f$_{X}$(x)"}},{"id":"r3","name":"Mixed","values":{"c1":"combines flat regions, smooth segments, and isolated jumps","c2":"jumps at discrete masses and smooth growth over continuous parts","c3":"partial PMF (at the masses) and partial PDF (over the continuous parts)"}}]};
@@ -1968,6 +1969,7 @@ export default function PageTemplate({ formulaSummaryData, pitfallData,
     secondaryNavTitle="Other Pages in Probability Section" 
    
    />
+   <LessonLinks url="/probability/cdf" />
    <br/>
    <br/>
    <br/>

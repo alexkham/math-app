@@ -902,6 +902,7 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import functionsNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/functions'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("The Landscape of Function Topics"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Topic","features":[{"id":"c1","name":"What it covers","type":"text"},{"id":"c2","name":"Page","type":"text"}],"items":[{"id":"r1","name":"Domain","values":{"c1":"the set of allowed inputs","c2":"[Domain](!/functions/domain)"}},{"id":"r2","name":"Range","values":{"c1":"the set of outputs the function actually produces","c2":"[Range](!/functions/range)"}},{"id":"r3","name":"Graphs","values":{"c1":"visual representation of functions as curves","c2":"[Graphs](!/functions/graphs)"}},{"id":"r4","name":"Analyzing functions","values":{"c1":"where it increases, decreases, and reaches extreme values","c2":"[Analyzing Functions](!/functions/analyzing)"}},{"id":"r5","name":"Properties","values":{"c1":"symmetry, monotonicity, boundedness, continuity","c2":"[Properties](!/functions/properties)"}},{"id":"r6","name":"Arithmetic","values":{"c1":"combining functions through addition, subtraction, multiplication, division","c2":"[Arithmetic](!/functions/arithmetic)"}},{"id":"r7","name":"Transformations","values":{"c1":"shifts, stretches, compressions, reflections","c2":"[Transformations](!/functions/transformations)"}},{"id":"r8","name":"Composition","values":{"c1":"chaining one function's output into another as input","c2":"[Composition](!/functions/composition)"}},{"id":"r9","name":"Inverse functions","values":{"c1":"reversing the process — recovering input from output","c2":"[Inverse](!/functions/inverse)"}},{"id":"r10","name":"Piecewise functions","values":{"c1":"different rules on different intervals of the domain","c2":"[Piecewise](!/functions/piecewise)"}},{"id":"r11","name":"Function families","values":{"c1":"groups by shared structure — linear, quadratic, exponential, and more","c2":"[Families](!/functions/families)"}}]};
@@ -2125,6 +2126,7 @@ Formulas are finite strings of symbols, so they can be listed one by one; the fu
          secondaryNavTitle="More in this Section"
 
    />
+   <LessonLinks url="/functions/basics" />
    <br/>
    <br/>
    <br/>

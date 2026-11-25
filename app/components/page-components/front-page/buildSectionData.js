@@ -825,7 +825,33 @@ export async function buildSectionData(sectionRoute, options = {}) {
 
   applyCustomSections(sections, sectionData, customSections);
 
+  // Learning paths of this subject (2026-11-23). SectionFrontPage shows an entrance link for each;
+  // a subject without a path gets none. The key is not a section id, so nothing else reads it.
+  const subjectPaths = await learningPathsForSubject(parentSlug);
+  if (subjectPaths.length > 0) sectionData.learningPaths = subjectPaths;
+
   return { sections, sectionData };
+}
+
+/** Paths whose `subject` is this section's slug, reduced to what the entrance link shows. */
+async function learningPathsForSubject(subject) {
+  try {
+    const { paths, totalMinutes } = await import('../../../api/db/learning-paths/index');
+    return paths
+      .filter((learningPath) => learningPath.subject === subject)
+      .map((learningPath) => {
+        const coreSteps = learningPath.steps.filter((step) => step.track !== 'extended');
+        return {
+          id: learningPath.id,
+          title: learningPath.title,
+          intent: learningPath.intent,
+          totalMinutes: coreSteps.reduce((sum, step) => sum + (step.minutes || 0), 0) || totalMinutes(learningPath),
+          stepIds: coreSteps.map((step) => step.id),
+        };
+      });
+  } catch {
+    return [];
+  }
 }
 
 export default buildSectionData;

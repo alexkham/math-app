@@ -11,15 +11,18 @@
 //
 // Props:
 //   task / tasks     one task, or the ones to choose between (default: all)
-//   initial          starting input { f, g, a, b, x0 }
+//   initial          starting input { f, g, a, b, h, k, x0 }; a number may be text such as '2pi' or '1/3'
 //   calculatorHref   address of a Calculator page: adds "Open in Calculator"
 //   input            'math' (default) or 'text' (plain text boxes, for recorded demos)
 //   height
 //
+// An answer may carry `fit` (how far its picture reaches from the origin); the view then
+// zooms out in steps so that all of it is on screen.
+//
 // Like every shell it holds no math: the answers come from computeTask
 // (engine/compute.js).
 
-import React, { useState, useMemo, useRef, useCallback } from 'react';
+import React, { useState, useMemo, useRef, useCallback, useEffect } from 'react';
 import Graph from '../graph/Graph.jsx';
 import GraphToolbar from './parts/GraphToolbar.jsx';
 import FullscreenFrame, { useFullscreen } from './parts/FullscreenFrame.jsx';
@@ -35,12 +38,24 @@ const LOOK = {
   border: '#e2e8f0', soft: '#f8fafc', tint: '#eff6ff', white: '#ffffff', warn: '#b45309',
   font: '-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif'
 };
-const DEFAULT_INPUT = { f: 'x^3 - 3x', g: 'x', a: -1, b: 2, x0: 1 };
+const DEFAULT_INPUT = { f: 'x^3 - 3x', g: 'x', a: -1, b: 2, h: 0, k: 0, x0: 1 };
 const HOME = { cx: 0, cy: 0, ux: 0.025, uy: 0.025 };
 const NO_DRAG = { dragPoints: false, select: false };
 const NO_SPECIALS = { specialPoints: 'none' };
 const TOOLBAR = { zoom: true, home: true, equalScale: true, grid: false, axes: false, theme: false, fullscreen: true, export: true };
-const NUMBER_LABEL = { a: 'From a', b: 'To b', x0: 'At x₀' };
+const NUMBER_LABEL = { a: 'From a', b: 'To b', h: 'h', k: 'k', x0: 'At x₀' };
+const NUMBER_KEYS = ['a', 'b', 'h', 'k', 'x0'];
+// What a number box holds: 2.5, -3, 1/3, pi, 2pi, pi/2, -3pi/4, e, and an angle in degrees
+// (150deg, 150°), which is turned into radians. NaN when it cannot be read.
+function readNumber(text) {
+  let t = String(text).replace(/−/g, '-').replace(/π/g, 'pi').replace(/\s|\*/g, '').toLowerCase();
+  const degrees = /(deg|degrees|°)$/.exec(t);
+  if (degrees) { const v = readNumber(t.slice(0, -degrees[0].length)); return (v * Math.PI) / 180; }
+  const m = /^(-?)(\d*\.?\d*)(pi|e)?(?:\/(\d+\.?\d*))?$/.exec(t);
+  if (!m || (m[2] === '' && !m[3]) || m[2] === '.') return NaN;
+  const v = (m[2] === '' ? 1 : Number(m[2])) * (m[3] === 'pi' ? Math.PI : m[3] === 'e' ? Math.E : 1) / (m[4] === undefined ? 1 : Number(m[4]));
+  return (m[1] ? -1 : 1) * v;
+}
 
 export default function CalculatorGraphShell(props) {
   const { task: oneTask, tasks: taskList, initial, calculatorHref, linkParam = 'scene', height = 620, style, input: inputMode = 'math' } = props;
@@ -59,15 +74,17 @@ export default function CalculatorGraphShell(props) {
   }, [oneTask, taskList]);
   const [taskId, setTaskId] = useState(tasks[0] ? tasks[0].id : 'derivative');
   const task = tasks.find(t => t.id === taskId) || tasks[0];
-  const [input, setInput] = useState(() => ({ ...DEFAULT_INPUT, ...(initial || {}) }));
-  const [numText, setNumText] = useState(() => ({ a: String(input.a), b: String(input.b), x0: String(input.x0) }));
-  const [view, setView] = useState(HOME);
+  // a starting number may be given as text ('2pi'): the box shows it as written
+  const [input, setInput] = useState(() => { const o = { ...DEFAULT_INPUT, ...(initial || {}) }; for (const k of NUMBER_KEYS) if (typeof o[k] === 'string') o[k] = readNumber(o[k]); return o; });
+  const [numText, setNumText] = useState(() => Object.fromEntries(NUMBER_KEYS.map(k => [k, String((initial && initial[k]) ?? DEFAULT_INPUT[k])])));
+  const home = (task && task.view) || HOME;        // a task may bring its own starting view
+  const [view, setView] = useState(home);
   const [exportOpen, setExportOpen] = useState(false);
 
   const setText = useCallback((k, t) => {
     setNumText(p => ({ ...p, [k]: t }));
-    const v = Number(t.replace('−', '-'));
-    if (t.trim() !== '' && Number.isFinite(v)) setInput(p => ({ ...p, [k]: v }));
+    const v = readNumber(t);
+    if (Number.isFinite(v)) setInput(p => ({ ...p, [k]: v }));
   }, []);
 
   // ---------- the answer; while the input cannot be read the last good one stays ----------
@@ -76,17 +93,27 @@ export default function CalculatorGraphShell(props) {
   if (result.ok) lastGood.current[task.id] = result;
   const shown = result.ok ? result : lastGood.current[task.id] || null;
 
+  // an answer may say how large its picture is (`fit`, in units from the origin): the view is
+  // set so that all of it shows, zooming in for a small picture and out for a large one. The sizes go in steps, so the view does not twitch as numbers are typed.
+  const fitStep = shown && Number.isFinite(shown.fit) ? Math.max(-3, Math.ceil(Math.log2((shown.fit * 1.25) / 5.5))) : null;
+  useEffect(() => {
+    if (fitStep === null) return;
+    const u = 0.02 * Math.pow(2, fitStep);
+    setView({ cx: 0, cy: 0, ux: u, uy: u });
+  }, [fitStep, task.id]);
+
   // ---------- the scene: the reader's rows, then what the tool generated ----------
   const scene = useMemo(() => {
-    const rows = [{ id: 'f', text: `f(x) = ${input.f}`, color: LOOK.blue, width: 2.5 }];
+    // a task may ask for the reader's own curve to be drawn lightly, or not at all
+    const rows = task.noF ? [] : [{ id: 'f', text: `f(x) = ${input.f}`, color: LOOK.blue, width: 2.5, ...((shown && shown.base) || {}) }];
     for (const r of (shown && shown.rows) || []) rows.push({ ...r, lock: 'readonly' });
     return { ...createScene({ expressions: rows, settings: { theme: 'lesson' } }), view };
-  }, [input.f, shown, view]);
+  }, [input.f, shown, view, task]);
   const onSceneChange = useCallback(next => setView(next.view), []);
 
   const legend = useMemo(() => {
     const names = scanDefinitions(scene.expressions.map(e => e.text));
-    return scene.expressions.map(e => ({ id: e.id, color: e.color, generated: e.id !== 'f', tex: e.tex || rowToTex(e.text, names) }));
+    return scene.expressions.filter(e => !e.hidden).map(e => ({ id: e.id, color: e.color, generated: e.id !== 'f', tex: e.tex || rowToTex(e.text, names) }));
   }, [scene]);
 
   const calculatorLink = calculatorHref && shown
@@ -120,17 +147,19 @@ export default function CalculatorGraphShell(props) {
             )}
 
             <div style={{ display: 'grid', gap: 8, marginTop: 12 }}>
+              {!task.noF && (
               <label style={{ display: 'grid', gridTemplateColumns: '52px minmax(0, 1fr)', alignItems: 'center', gap: 8, margin: 0 }}>
-                <span style={{ fontSize: 14, color: LOOK.blue }}><Tex tex="f(x) =" /></span>
+                <span style={{ fontSize: 14, color: LOOK.blue }}><Tex tex={(task.fieldTex && task.fieldTex.f) || 'f(x) ='} /></span>
                 <div style={box(badF)}>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     {Field({ value: input.f, onChange: t => setInput(p => ({ ...p, f: t })), ariaLabel: 'The function f(x)', placeholder: 'type a function of x', accent: LOOK.blue })}
                   </div>
                 </div>
               </label>
+              )}
               {task.needs.includes('g') && (
                 <label style={{ display: 'grid', gridTemplateColumns: '52px minmax(0, 1fr)', alignItems: 'center', gap: 8, margin: 0 }}>
-                  <span style={{ fontSize: 14, color: LOOK.amber }}><Tex tex="g(x) =" /></span>
+                  <span style={{ fontSize: 14, color: LOOK.amber }}><Tex tex={(task.fieldTex && task.fieldTex.g) || 'g(x) ='} /></span>
                   <div style={box(badG)}>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       {Field({ value: input.g, onChange: t => setInput(p => ({ ...p, g: t })), ariaLabel: 'The second function g(x)', placeholder: 'type a second function of x', accent: LOOK.amber })}
@@ -138,13 +167,13 @@ export default function CalculatorGraphShell(props) {
                   </div>
                 </label>
               )}
-              {['a', 'b', 'x0'].filter(k => task.needs.includes(k)).length > 0 && (
+              {task.needs.filter(k => NUMBER_KEYS.includes(k)).length > 0 && (
                 <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-                  {['a', 'b', 'x0'].filter(k => task.needs.includes(k)).map(k => (
+                  {task.needs.filter(k => NUMBER_KEYS.includes(k)).map(k => (
                     <label key={k} style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12.5, color: LOOK.muted, margin: 0 }}>
-                      {NUMBER_LABEL[k]}
-                      <input type="text" inputMode="decimal" value={numText[k]} onChange={ev => setText(k, ev.target.value)} aria-label={NUMBER_LABEL[k]}
-                        style={{ width: 72, padding: '6px 8px', fontSize: 14, fontFamily: LOOK.font, color: LOOK.navy, border: `1px solid ${Number.isFinite(Number(numText[k].replace('−', '-'))) && numText[k].trim() !== '' ? LOOK.border : LOOK.warn}`, borderRadius: 6 }} />
+                      {(task.labels && task.labels[k]) || NUMBER_LABEL[k]}
+                      <input type="text" inputMode="decimal" value={numText[k]} onChange={ev => setText(k, ev.target.value)} aria-label={(task.labels && task.labels[k]) || NUMBER_LABEL[k]}
+                        style={{ width: 72, padding: '6px 8px', fontSize: 14, fontFamily: LOOK.font, color: LOOK.navy, border: `1px solid ${Number.isFinite(readNumber(numText[k])) ? LOOK.border : LOOK.warn}`, borderRadius: 6 }} />
                     </label>
                   ))}
                 </div>
@@ -194,7 +223,7 @@ export default function CalculatorGraphShell(props) {
         <div className="gs-cg-graph" style={{ position: 'relative', minWidth: 0, minHeight: 0, background: theme.background }}>
           <Graph ref={graphRef} scene={scene} onSceneChange={onSceneChange} theme="lesson"
             annotations={(shown && shown.marks) || []} overlays={NO_SPECIALS} interaction={NO_DRAG}
-            ariaLabel={`${task.label} of f(x) = ${input.f}`}
+            ariaLabel={task.noF ? task.label : `${task.label} of f(x) = ${input.f}`}
             style={{ position: 'absolute', left: 0, top: 0, width: '100%', height: '100%' }} />
           <div style={{ position: 'absolute', left: 10, top: 10, maxWidth: 'calc(100% - 70px)', padding: '7px 10px', background: 'rgba(255, 255, 255, 0.95)', border: `1px solid ${LOOK.border}`, borderRadius: 6, fontSize: 13, display: 'grid', gap: 5, pointerEvents: 'none' }}>
             {legend.map(row => (
@@ -205,7 +234,7 @@ export default function CalculatorGraphShell(props) {
             ))}
           </div>
           <div className="gs-cg-tools" style={{ position: 'absolute', right: 10, bottom: 10 }}>
-            <GraphToolbar graphRef={graphRef} scene={scene} onSceneChange={onSceneChange} homeView={HOME} theme="lesson"
+            <GraphToolbar graphRef={graphRef} scene={scene} onSceneChange={onSceneChange} homeView={home} theme="lesson"
               controls={TOOLBAR} fullscreen={fs} onExport={() => setExportOpen(true)}
               style={{ flexDirection: 'column', flexWrap: 'nowrap', gap: 4, padding: 4, border: `1px solid ${LOOK.border}`, borderRadius: 8 }} />
           </div>

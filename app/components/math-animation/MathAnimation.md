@@ -5,7 +5,7 @@ Animated math on a canvas, written as data. Two components:
 - `MathAnimation`: the player alone, with a Play button and a slider.
 - `MathAnimationFrame`: a card around the animation with step explanations that follow it, step buttons and a progress bar with one segment per step.
 
-Last updated 2026-11-14.
+Last updated 2026-11-25.
 
 ## Files in this folder
 
@@ -16,6 +16,7 @@ Last updated 2026-11-14.
 | `mathAnimationThemes_v2.js` | `themes`, `DEFAULT_THEME`, `resolveTheme`, `mergeTheme` |
 | `mathAnimationScenes_v3.js` | Scene factories with explanation steps, layout helpers, ready-made `scenes` |
 | `mathAnimationScenesCombinatorics_v2.js` | `permutationsScene`, `combinationsScene`, ready-made `combinatoricsScenes` |
+| `mathAnimationVideoFrame_v1.js` | `createVideo`: draws the frames of a vertical video (YouTube Short) from a scene |
 | `mathAnimationScenes_v2.js` | Older scenes file without steps. Only `/test20` uses it; new pages import v3 |
 
 React only, no other dependencies. Styles are inline, drawing is one `<canvas>`.
@@ -216,6 +217,34 @@ A new kind of object that the existing types cannot draw means a change to the e
 - The frame has its own copy of the player logic. A fix to the player in the engine file does not reach the frame, and the other way round.
 - Step titles are plain text; only the step text goes through `renderText`.
 - With the step list at the side, the step text sits inside the step's button, so a link in that text would also jump the animation. With the list above or below, or with the caption style, it does not.
+
+## Video export
+
+A scene can be turned into a vertical video for YouTube Shorts: 1080 x 1920, with the site name, a title, the animation, and the current step as a caption. The picture and the captions come from the same scene and steps as on the site.
+
+Three parts:
+
+| Part | Where | What it does |
+|---|---|---|
+| `createVideo` | `mathAnimationVideoFrame_v1.js` in this folder | Draws any single frame of the video on a canvas |
+| Preview page | `pages/test73/index.jsx` (gitignored) | Holds the list of Shorts, plays a preview, and hands frames to the export script |
+| Export script | `export-short.cjs` in OneDrive, `my sites/learnmathclass/manim engine/video/` | Asks the page for every frame and joins them into a `.webm` file |
+
+To make a video:
+
+1. Start the dev server (`npm run dev`).
+2. In the `video` folder run `node export-short.cjs --short=<id> --base=http://localhost:<port>`. Add `--stills` to also save five frames as pictures.
+3. The file `<id>.webm` appears beside the script. YouTube accepts WebM.
+
+To add a Short, add one entry to `SHORTS` in the preview page: `{ scene, title }`, and where needed `zoom` (how much the animation is enlarged, default 2) and `stageHeight` (default 400). The other `createVideo` options are `theme`, `brand`, `leadInMs`, `holdMs`, `fadeMs` and `colors`.
+
+Notes:
+
+- Frames are drawn one at a time at exact times, so the video is smooth however slow the machine is.
+- The script uses the ffmpeg that comes with Playwright (already in this project), which can only write WebM (VP8). An MP4 needs a full ffmpeg installed.
+- No sound. Narration or music is added in a video editor or in YouTube.
+- Text stays out of the bottom 300px and the right-hand strip, which YouTube covers with its own buttons and captions.
+- Made so far: `matrix-times-vector` (16.5 s, 2.0 MB). The other four entries in `SHORTS` (`matrix-product`, `derivative`, `riemann-sum`, `permutations`) are listed but have not been rendered or looked at.
 
 ## On this site (math-app)
 

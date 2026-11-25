@@ -40,6 +40,7 @@ import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMa
 import BeforeAfter from '@/app/components/infographics/BeforeAfter/BeforeAfter'
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary of Forms and Methods"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Form","features":[{"id":"c1","name":"Recommended method","type":"text"},{"id":"c2","name":"Example","type":"text"},{"id":"c3","name":"Solution","type":"text"}],"items":[{"id":"r1","name":"Single exponential = constant","values":{"c1":"matching bases","c2":"2ˣ = 16 → 2ˣ = 2⁴","c3":"x = 4"}},{"id":"r2","name":"Coefficient · exponential = constant","values":{"c1":"divide out coefficient, then match bases","c2":"3 · 2ˣ = 24 → 2ˣ = 2³","c3":"x = 3"}},{"id":"r3","name":"Linear expression in the exponent","values":{"c1":"match bases, then solve the linear exponent equation","c2":"2³ˣ⁺¹ = 32 → 3x + 1 = 5","c3":"x = 4 ⁄ 3"}},{"id":"r4","name":"Additive constant + exponential","values":{"c1":"subtract the constant first, then match bases","c2":"2ˣ + 5 = 13 → 2ˣ = 8","c3":"x = 3"}},{"id":"r5","name":"Convertible bases on both sides","values":{"c1":"rewrite both as powers of a common base, then match","c2":"4ˣ = 8 → 2²ˣ = 2³","c3":"x = 3 ⁄ 2"}},{"id":"r6","name":"Genuinely different bases","values":{"c1":"logarithms (no common base)","c2":"2ˣ = 3ˣ⁻¹","c3":"x ≈ 2.710"}},{"id":"r7","name":"Sum of same-base terms","values":{"c1":"factor via product rule, then match bases","c2":"2ˣ⁺¹ + 2ˣ = 12 → 3 · 2ˣ = 12","c3":"x = 2"}},{"id":"r8","name":"Quadratic structure in disguise","values":{"c1":"substitute t = aˣ; solve the resulting quadratic; reject t ≤ 0","c2":"4ˣ − 3 · 2ˣ + 2 = 0 → t² − 3t + 2 = 0","c3":"x = 0, x = 1"}}]};
@@ -1388,6 +1389,7 @@ With $x$ in the exponent on one side and in the base on the other, this equation
          secondaryNavTitle="More in this Section"
    
    />
+   <LessonLinks url="/algebra/powers/exponential-equations" />
    <br/>
    <br/>
    <br/>

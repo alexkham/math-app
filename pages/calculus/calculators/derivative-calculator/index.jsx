@@ -174,7 +174,10 @@ To get $f''$, type the derivative from this calculator back into the $f(x)$ box.
     keywords: keyWords.join(', '),
     url: '/calculus/calculators/derivative-calculator',
     name: 'Derivative Calculator',
+    svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="40" x2="74" y2="40" stroke="#B5D4F4" stroke-width="0.9"/><line x1="40" y1="8" x2="40" y2="72" stroke="#B5D4F4" stroke-width="0.9"/><path d="M 14 10 Q 40 66 66 10" fill="none" stroke="#85B7EB" stroke-width="1.9"/><line x1="16" y1="58" x2="64" y2="22" stroke="#FAC775" stroke-width="1.7"/><text x="7" y="24" font-family="Georgia,serif" font-size="9" fill="#85B7EB" text-anchor="middle" font-style="italic">f</text><text x="24" y="68" font-family="Georgia,serif" font-size="9" fill="#FAC775" text-anchor="middle" font-style="italic">f′</text></svg>`,
+    hubDescription: "Type any function and get its derivative, with the rules that were used. The function and its derivative are drawn together, so the slope of one can be read against the height of the other.",
     category: 'Derivatives',
+    subCategory: '',
   }
 
   return { props: { seoData, instructions, sectionsContent, pictures, demos } }

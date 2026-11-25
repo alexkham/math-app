@@ -22,6 +22,7 @@ import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 // FeatureMatrix 2026-11-14: replaces the table obj7Table ("Transformations"); converted from the table's own cells.
 const fm_obj7Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Transformation","features":[{"id":"c1","name":"Form","type":"text"},{"id":"c2","name":"Effect on graph","type":"text"},{"id":"c3","name":"Effect on domain / range","type":"text"}],"items":[{"id":"r1","name":"Vertical shift","values":{"c1":"√x + k","c2":"shifts up (k > 0) or down (k < 0)","c3":"range becomes [k, ∞)"}},{"id":"r2","name":"Horizontal shift","values":{"c1":"√(x − h)","c2":"shifts right (h > 0) or left (h < 0)","c3":"domain becomes [h, ∞)"}},{"id":"r3","name":"Vertical stretch / compression","values":{"c1":"a √x","c2":"stretches (|a| > 1) or compresses (|a| < 1)","c3":"no change"}},{"id":"r4","name":"Reflection over x-axis","values":{"c1":"− √x","c2":"flips upside down","c3":"range becomes (−∞, 0]"}},{"id":"r5","name":"Reflection over y-axis","values":{"c1":"√(−x)","c2":"flips horizontally","c3":"domain becomes (−∞, 0]"}}]};
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Parent Functions at a Glance"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Property","features":[{"id":"c1","name":"Square root f(x) = √x","type":"text"},{"id":"c2","name":"Cube root f(x) = ∛x","type":"text"}],"items":[{"id":"r1","name":"Domain","values":{"c1":"[0, ∞)","c2":"(−∞, ∞)"}},{"id":"r2","name":"Range","values":{"c1":"[0, ∞)","c2":"(−∞, ∞)"}},{"id":"r3","name":"Key points","values":{"c1":"(0, 0), (1, 1), (4, 2), (9, 3)","c2":"(−8, −2), (0, 0), (1, 1), (8, 2)"}},{"id":"r4","name":"Graph shape & symmetry","values":{"c1":"starts at origin, rises and bends, concave down; no symmetry","c2":"S-curve through origin; odd symmetry, f(−x) = −f(x)"}},{"id":"r5","name":"Inverse function","values":{"c1":"x² (restricted to x ≥ 0)","c2":"x³ (no restriction)"}},{"id":"r6","name":"Generalizes to","values":{"c1":"even-index ⁿ√x — flatter for higher n","c2":"odd-index ⁿ√x — flatter for higher n"}}]};
@@ -1425,6 +1426,7 @@ $$(0, 0), \\quad (1, 1), \\quad (4, 2), \\quad (9, 3), \\quad (16, 4)$$]@`,
          secondaryNavTitle="More in this Section"
    
    />
+   <LessonLinks url="/algebra/roots/functions" />
    <br/>
    <br/>
    <br/>

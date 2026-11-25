@@ -18,6 +18,9 @@ import DiagramFrameV2 from '@/app/components/infographics/DiagramsFrameV2'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
+import { GraphSliders } from '@/app/components/graph-studio/lesson'
+import { scenePicture } from '@/app/components/graph-studio/lesson-build'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary of Transformations"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Transformation","features":[{"id":"c1","name":"Form","type":"text"},{"id":"c2","name":"Effect on the graph","type":"text"},{"id":"c3","name":"(a, 1) becomes","type":"text"}],"items":[{"id":"r1","name":"Horizontal shift","values":{"c1":"y = logₐ(x − h)","c2":"shifts h units right (h > 0); asymptote moves to x = h; domain becomes x > h","c3":"(a + h, 1)"}},{"id":"r2","name":"Vertical shift","values":{"c1":"y = logₐ(x) + k","c2":"shifts k units up (k > 0); asymptote and domain unchanged","c3":"(a, 1 + k)"}},{"id":"r3","name":"Vertical stretch","values":{"c1":"y = c · logₐ(x)","c2":"scales y-values by factor c; (1, 0) stays fixed; |c| > 1 stretches, |c| < 1 compresses","c3":"(a, c)"}},{"id":"r4","name":"Reflection in x-axis","values":{"c1":"y = −logₐ(x)","c2":"flips up ↔ down; an increasing log becomes decreasing; equivalent to log_{1/a}","c3":"(a, −1)"}},{"id":"r5","name":"Reflection in y-axis","values":{"c1":"y = logₐ(−x)","c2":"flips left ↔ right; domain becomes x < 0; asymptote still the y-axis","c3":"(−a, 1)"}}]};
@@ -733,8 +736,16 @@ const schemas = {
     },
   };
 
+  // a small graph with one slider for the section "Domain and Range on the Graph" (Graph Studio lesson figure)
+  const gsFigures = {
+    logBase: scenePicture(
+      { expressions: [{ text: 'a = 2', slider: { min: 0.2, max: 5, step: 0 } }, { text: 'y = ln(x)/ln(a)', color: '#2563EB', width: 2.5 }], view: { cx: 4, cy: 0, ux: 0.02, uy: 0.02 } },
+      { width: 560, height: 320 }
+    ),
+  }
 return {
   props: {
+    gsFigures,
     logFromGraphSteps,
     pitfallData,
     shiftedLogProfile,
@@ -761,7 +772,7 @@ return {
 // export default function GraphsPage({seoData,sectionsContent , introContent}) {
 
 
-export default function GraphsPage({ logFromGraphSteps, pitfallData,shiftedLogProfile, 
+export default function GraphsPage({ gsFigures, logFromGraphSteps, pitfallData,shiftedLogProfile, 
   seoData,
   sectionsContent,
   introContent,
@@ -870,6 +881,7 @@ Height $100$ on $y = \\log_{10}(x)$ is reached only at $x = 10^{100}$, a googol,
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <GraphSliders key={'gs-log-base'} picture={gsFigures.logBase} caption="The graph of $y = \log_a x$. Move $a$: for $a > 1$ the curve rises, for $0 < a < 1$ it falls. It never reaches the left of the $y$-axis and never levels off. At $a = 1$ there is no logarithm, and the curve disappears." calculatorHref="/functions/calculators/graphing-calculator" />,
         ]
     },
     {
@@ -1107,6 +1119,7 @@ Height $100$ on $y = \\log_{10}(x)$ is reached only at $x = 10^{100}$, a googol,
          secondaryNavTitle="More in this Section"
    
    />
+   <LessonLinks url="/algebra/logarithms/graphs" />
    <br/>
    <br/>
    <br/>

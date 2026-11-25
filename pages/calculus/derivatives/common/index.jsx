@@ -25,6 +25,7 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 // FeatureMatrix 2026-11-14: replaces the table obj5Table ("Trigonometric Functions — Tangent, Cotangent, Secant, Cosecant"); converted from the table's own cells.
 const fm_obj5Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Function","features":[{"id":"c1","name":"Derivative","type":"text"},{"id":"c2","name":"Sign","type":"text"},{"id":"c3","name":"Where derivative is undefined","type":"text"}],"items":[{"id":"r1","name":"sin x","values":{"c1":"cos x","c2":"+","c3":"nowhere (defined on all ℝ)"}},{"id":"r2","name":"cos x","values":{"c1":"−sin x","c2":"−","c3":"nowhere (defined on all ℝ)"}},{"id":"r3","name":"tan x","values":{"c1":"sec² x","c2":"+","c3":"x = π/2 + kπ"}},{"id":"r4","name":"cot x","values":{"c1":"−csc² x","c2":"−","c3":"x = kπ"}},{"id":"r5","name":"sec x","values":{"c1":"sec x · tan x","c2":"+","c3":"x = π/2 + kπ"}},{"id":"r6","name":"csc x","values":{"c1":"−csc x · cot x","c2":"−","c3":"x = kπ"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table obj2Table ("Power Functions"); converted from the table's own cells.
 const fm_obj2Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Exponent type","features":[{"id":"c1","name":"Function","type":"text"},{"id":"c2","name":"Derivative","type":"text"}],"items":[{"id":"r1","name":"Positive integer","values":{"c1":"x⁵","c2":"5x⁴"}},{"id":"r2","name":"Negative integer","values":{"c1":"x⁻³ = 1/x³","c2":"−3x⁻⁴"}},{"id":"r3","name":"Positive fraction","values":{"c1":"x$^{1/2}$ = √x","c2":"(1/2)x$^{-1/2}$ = 1/(2√x)"}},{"id":"r4","name":"Negative fraction","values":{"c1":"x$^{-1/2}$ = 1/√x","c2":"−(1/2)x$^{-3/2}$"}},{"id":"r5","name":"Irrational","values":{"c1":"x$^{π}$","c2":"π · x$^{π-1}$"}}]};
@@ -1368,6 +1369,7 @@ Reading $e^3$ as a power and writing $\\frac{d}{dx}[e^3] = 3e^2$ treats a number
          secondaryNavTitle="More in this Section"
    
    />
+   <LessonLinks url="/calculus/derivatives/common" />
    <br/>
    <br/>
    <br/>

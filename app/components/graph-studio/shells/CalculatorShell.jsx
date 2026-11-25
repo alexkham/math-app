@@ -34,12 +34,13 @@
 import React, { useState, useRef, useMemo, useEffect, useCallback } from 'react';
 import Graph from '../graph/Graph.jsx';
 import ExpressionList from './parts/ExpressionList.jsx';
+import FamilyLinks from './parts/FamilyLinks.jsx';
 import GraphToolbar, { toolbarButtonStyle } from './parts/GraphToolbar.jsx';
 import FullscreenFrame, { useFullscreen } from './parts/FullscreenFrame.jsx';
 import ExportModal from './parts/ExportModal.jsx';
 import OpenSceneModal, { readSceneText } from './parts/OpenSceneModal.jsx';
 import useSceneHistory from './parts/useSceneHistory.js';
-import { createScene, DEFAULT_VIEW, pickFunction, functionRows, sceneHash, readSceneHash, readSceneLink } from '../engine/index.js';
+import { createScene, DEFAULT_VIEW, pickFunction, functionRows, functionFamily, sceneHash, readSceneHash, readSceneLink } from '../engine/index.js';
 import { getTheme } from '../themes/themes.js';
 
 const EMPTY_SCENE = { expressions: [{ text: '' }] };
@@ -134,6 +135,12 @@ export default function CalculatorShell(props) {
     return explorerHref + sceneHash({ expressions: functionRows(picked.text, picked.params), view: doc.view }, linkParam || 'scene');
   }, [explorerHref, doc, selectedId, linkParam]);
 
+  // The family of the selected function (or the first one), for the links to its home section.
+  const family = useMemo(() => {
+    const picked = pickFunction(doc, selectedId);
+    return picked ? functionFamily(picked.text) : null;
+  }, [doc, selectedId]);
+
   // "Copy link": the address of this page with the whole graph packed
   // after the #. Whoever opens it gets the same rows, sliders and view.
   const [copied, setCopied] = useState('');           // '' | 'yes' | 'no'
@@ -198,6 +205,7 @@ export default function CalculatorShell(props) {
                 {draftState === 'linked' && <span title="Press Undo to return to the graph you had here before"> · opened from a link (Undo brings back your earlier graph)</span>}
               </div>
               <ExpressionList scene={doc} onSceneChange={history.set} selectedId={selectedId} onSelect={setSelectedId} theme={themeName} reorder colors input={input} />
+              <FamilyLinks family={family} />
             </div>
           )}
 

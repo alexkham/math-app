@@ -11,6 +11,7 @@ import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
 // the component renders them as the info panel's "Family" tab.
 // the main tool of the page is Graph Studio's Concept tool; the demos below still drive the earlier tool
 import ConceptShell from '@/app/components/graph-studio/shells/ConceptShell.jsx'
+import ToolLinks from '@/app/components/graph-studio/pages/ToolLinks.jsx'
 import domainConcept from '@/app/components/graph-studio/shells/concepts/domain.js'
 import domainDiagrams from '../../../../app/components/functions/domain/functionDomainDiagrams'
 import demoUnitFrame from '../../../../app/components/demo-unit/demoUnitFrame'
@@ -732,6 +733,7 @@ export default function DomainOfFunctionPage({ instructions, demos,relatedTools,
       <br/>
       <div style={{ width: '94%', maxWidth: 1280, margin: '0 auto 300px' }}>
         <ConceptShell concept={domainConcept} height={660} />
+        <ToolLinks url="/functions/visual-tools/domain" />
       </div>
       <br/>
       <SectionTableOfContents sections={genericSections}

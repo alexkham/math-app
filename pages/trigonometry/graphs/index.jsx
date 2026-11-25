@@ -1096,6 +1096,7 @@ import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet
 import trigonometryNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/trigonometry'
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table obj9Table ("Vertical Shift and Midline"); converted from the table's own cells.
 const fm_obj9Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Parameter","features":[{"id":"c1","name":"Controls","type":"text"},{"id":"c2","name":"Read from graph / formula","type":"text"},{"id":"c3","name":"Effect on the graph","type":"text"}],"items":[{"id":"r1","name":"A","values":{"c1":"amplitude","c2":"|A| = (max − min) ⁄ 2","c3":"vertical stretch by |A|; reflects across midline if A < 0"}},{"id":"r2","name":"B","values":{"c1":"period","c2":"period = 2π ⁄ |B| (π ⁄ |B| for tan, cot); B = 2π ⁄ period","c3":"horizontal compression if |B| > 1; stretch if |B| < 1"}},{"id":"r3","name":"C","values":{"c1":"phase shift","c2":"phase shift = C ⁄ B (set Bx − C = 0)","c3":"horizontal shift to the right if C ⁄ B > 0; to the left if < 0"}},{"id":"r4","name":"D","values":{"c1":"midline / vertical shift","c2":"D = (max + min) ⁄ 2 = midline value","c3":"moves the whole graph up by D; midline becomes y = D"}}]};
@@ -2876,6 +2877,7 @@ Roll a sheet of paper into a tube, cut through it with one straight slanted cut,
          secondaryNavTitle="More in this Section"
 
    />
+   <LessonLinks url="/trigonometry/graphs" />
    <br/>
    <br/>
    <br/>

@@ -1382,6 +1382,7 @@ import functionsNotationSheet from '@/app/components/infographics/NotationCheatS
 import ScopeCard from '@/app/components/infographics/ScopeCard/ScopeCard'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import ConceptCompare from '@/app/components/infographics/ConceptCompare/ConceptCompare'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // ConceptCompare 2026-11-15: replaces the table summaryTable ("How Features Swap Under Inversion"); rows taken from the table's own cells.
 const compareTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' }
@@ -3300,6 +3301,7 @@ $$f(a) = b \\iff f^{-1}(b) = a$$
          secondaryNavTitle="More in this Section"
 
    />
+   <LessonLinks url="/functions/inverse" />
    <br/>
    <br/>
    <br/>

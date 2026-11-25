@@ -494,6 +494,7 @@ import '@/pages/pages.css'
 import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
 // the main tool of the page, and of its demos, is Graph Studio's Concept tool
 import ConceptShell from '@/app/components/graph-studio/shells/ConceptShell.jsx'
+import ToolLinks from '@/app/components/graph-studio/pages/ToolLinks.jsx'
 import tangentCalculusConcept from '@/app/components/graph-studio/shells/concepts/tangent-calculus.js'
 import functionTangentLineDiagrams from '../../../../app/components/calculus/visualizers/functionTangentLineDiagrams'
 import demoUnitFrame from '@/app/components/demo-unit/demoUnitFrame'
@@ -1138,6 +1139,7 @@ export default function TangentLineVisualizer({ instructions, demos,relatedTools
    <br/>
    <div style={{ width: '94%', maxWidth: 1280, margin: '0 auto 300px' }}>
      <ConceptShell concept={tangentCalculusConcept} height={660} />
+     <ToolLinks url="/calculus/visual-tools/tangent-line" />
    </div>
    <br/>
    <SectionTableOfContents sections={genericSections}

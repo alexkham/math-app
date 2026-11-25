@@ -1039,6 +1039,7 @@ import BeforeAfter from '@/app/components/infographics/BeforeAfter/BeforeAfter'
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import trigonometryNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/trigonometry'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary of the Six Inverse Trigonometric Functions"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Function","features":[{"id":"c1","name":"Domain","type":"text"},{"id":"c2","name":"Range","type":"text"},{"id":"c3","name":"Monotonicity","type":"text"},{"id":"c4","name":"Key identity / relationship","type":"text"},{"id":"c5","name":"Distinctive feature","type":"text"}],"items":[{"id":"r1","name":"arcsin","values":{"c1":"[−1, 1]","c2":"[−π/2, π/2]","c3":"increasing","c4":"arcsin x + arccos x = π/2","c5":"odd function; passes through origin with slope 1"}},{"id":"r2","name":"arccos","values":{"c1":"[−1, 1]","c2":"[0, π]","c3":"decreasing","c4":"arcsin x + arccos x = π/2","c5":"neither even nor odd; passes through (0, π/2)"}},{"id":"r3","name":"arctan","values":{"c1":"(−∞, ∞)","c2":"(−π/2, π/2)","c3":"increasing","c4":"arctan x + arccot x = π/2","c5":"odd; horizontal asymptotes y = ±π/2"}},{"id":"r4","name":"arccsc","values":{"c1":"(−∞, −1] ∪ [1, ∞)","c2":"[−π/2, 0) ∪ (0, π/2]","c3":"decreasing on each piece","c4":"arccsc x = arcsin(1/x)","c5":"undefined for |x| < 1; gap in graph on (−1, 1)"}},{"id":"r5","name":"arcsec","values":{"c1":"(−∞, −1] ∪ [1, ∞)","c2":"[0, π/2) ∪ (π/2, π]","c3":"increasing on each piece","c4":"arcsec x = arccos(1/x)","c5":"undefined for |x| < 1; horizontal asymptote y = π/2"}},{"id":"r6","name":"arccot","values":{"c1":"(−∞, ∞)","c2":"(0, π)","c3":"decreasing","c4":"arctan x + arccot x = π/2","c5":"horizontal asymptotes y = 0 and y = π"}}]};
@@ -2679,6 +2680,7 @@ export default function InverseFunctionsPage({ formulaSummaryData, pitfallData,t
          secondaryNavTitle="More in this Section"
 
    />
+   <LessonLinks url="/trigonometry/inverse-functions" />
    <br/>
    <br/>
    <br/>

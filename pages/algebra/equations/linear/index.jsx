@@ -33,6 +33,7 @@ const linearEquationStepsCard = {
   ],
 }
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary of Linear Equation Forms"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Form","features":[{"id":"c1","name":"Example","type":"text"},{"id":"c2","name":"Preparation step","type":"text"},{"id":"c3","name":"Then solve as","type":"text"}],"items":[{"id":"r1","name":"Single-step","values":{"c1":"x − 9 = 4","c2":"none","c3":"apply one property of equality"}},{"id":"r2","name":"Multi-step","values":{"c1":"4x − 7 = 2x + 11","c2":"none (already simplified)","c3":"gather, then isolate"}},{"id":"r3","name":"With parentheses","values":{"c1":"3(2x − 5) = 4x + 1","c2":"distribute","c3":"multi-step"}},{"id":"r4","name":"With fractions","values":{"c1":"x/3 + (x−2)/4 = 5","c2":"multiply every term by the LCD","c3":"multi-step"}},{"id":"r5","name":"With decimals","values":{"c1":"0.3x + 1.25 = 0.8x − 0.5","c2":"multiply by 10ⁿ to clear decimals","c3":"multi-step"}},{"id":"r6","name":"Literal","values":{"c1":"A = P(1 + rt), solve for r","c2":"treat other letters as constants","c3":"multi-step"}}]};
@@ -1082,6 +1083,7 @@ $$ax + b = 0$$]@`,
      secondaryNavMode="siblings"
      secondaryNavTitle="More in this Section"
    />
+   <LessonLinks url="/algebra/equations/linear" />
    <br/>
    <br/>
    <br/>

@@ -299,9 +299,72 @@ import { CalculatorGraphShell } from '@/app/components/graph-studio';
 | `roots` | f | every root between −10 and 10 | the roots |
 | `integral` | f, a, b | ∫ₐᵇ f dx (numeric) | the signed area, lines at a and b |
 | `area` | f, g, a, b | ∫ₐᵇ \|f − g\| dx (numeric) and where they meet | g, the area between, the meetings |
+| `domain` | f | the domain in interval notation | the domain along the x-axis, a line at each x left out |
+| `range` | f | the range in interval notation | the range along the y-axis, the levels approached |
+| `asymptotes` | f | vertical, horizontal and slant asymptotes | each as a dashed line |
+| `symmetry` | f | even, odd or neither (and the period) | f(-x) and -f(-x) |
+| `inverse` | f, x₀ (a value to undo) | the inverse formula with its domain and range, or one branch | the mirror image in y = x |
+| `composition` | f, g, x₀ (a number to trace) | f(g(x)) and g(f(x)) with their domains | both compositions; f and g dashed |
+| `transformation` | f, a, b, h, k | a·f(b(x − h)) + k as a formula, its domain and range | the new graph; f dashed |
+| `piecewise` | f (left piece), g (right piece), x₀ (break) | the function with a brace; smooth, corner or jump | each piece on its side, the two end dots |
+| `limit` | f, x₀ (the point) | the two-sided limit, both one-sided limits, f at the point, the limits at ±∞ | lines through the point the curve heads for; hollow dot where it is not reached |
+| `continuity` | f, x₀ (the point) | continuous, or the kind of break; every break between −10 and 10; the domain | the same marks as `limit`, a line at each asymptote |
+| `averagerate` | f, a, b | (f(b) − f(a))/(b − a) written out, Δx and Δy, the secant line | the secant, the two points |
+| `mvt` | f, a, b | the secant slope, every c with f′(c) equal to it, whether the theorem applies | the secant, a dashed tangent at each c (three at most) |
+| `concavity` | f | inflection points, where f is concave up and down, f″ | blue and amber bands, the inflection points |
+| `critical` | f, a, b | critical points in (a, b), local maxima and minima, highest and lowest value on [a, b] | the interval shaded, each point marked max, min or neither |
+| `newton` | f, x₀ (start), k (steps, 1 to 10) | the last guess, f there, a verdict | each tangent down to the axis and the drop back to the curve |
+| `sinusoid` | f | period, amplitude, phase shift, midline and range; the wave as a sine and as a cosine | midline, an amplitude bar, a period bar, where the wave starts |
+| `trigvalues` | x₀ (an angle; no f) | the angle in both units, quadrant, reference angle, the six functions (exact at the familiar angles) | the unit circle, the terminal side, the cosine and sine legs |
+| `inversetrig` | x₀ (a value; no f) | arcsin, arccos, arctan in radians and degrees; every angle with that sine | sin and cos, the level, the principal values, the other angles |
 
 Props: `task` or `tasks`, `initial` (`{ f, g, a, b, x0 }`), `calculatorHref` (adds "Open in Calculator", carrying f and the generated rows), `height`. An integral or area across a vertical asymptote is refused with a sentence, not given a wrong number. While the input cannot be read, the last answer stays, dimmed, with one line saying why. Answers show at most four decimals; generated rows keep twelve digits. The answers come from `computeTask(task, input)` in `engine/compute.js`, which returns `{ ok, error, result: [{ label, tex }], steps, rows, marks }`.
 
+The eight function tasks (`domain` to `piecewise`) are in `engine/compute-functions.js` and the seven calculus tasks (`limit` to `newton`) in `engine/compute-calculus.js`; `compute.js` hands them over. A task entry may carry `labels` (its own captions for the number boxes) and `fieldTex` (captions for the f and g boxes), and its answer may carry `base` (`{ hidden: true }` or line settings) to hide or dim the reader's own curve.
+
+The three trigonometry tasks (`sinusoid`, `trigvalues`, `inversetrig`) are in `engine/compute-trig.js` (2026-11-23). A task entry may carry `noF: true` (the task takes no function: the f box and the f row are left out) and `view` (its own starting view; the unit circle needs equal scales). A number box also reads degrees: `150deg` or `150°` is turned into radians.
+
+Notes on the calculus tasks (2026-11-22):
+
+- A limit is read from the values of f on a run of points closing in on the point from each side. The points are not powers of ten, because sin(π/x) is 0 at every one of those. A side is settled (two steps in a row that hardly move), closing in slowly (the steps shrink by a steady share, as for √x at 0; the end is worked out from the last three), infinite, swinging, or drifting too slowly to call ("not settled", as 1/ln x at 0).
+- Whole numbers, fractions with denominator up to 12, multiples of π and e are written exactly; fractions and π only for numbers up to 20, since among large numbers a fraction is always near by.
+- Breaks the analysis does not report are found in the task file: `leapsOf` (a leap in the values, as at each step of floor(x), or in the slopes, as at the corner of |x|) halves the stretch where the change dwarfs that of its neighbours; `roughOf` adds upright tangents (∛x at 0), judged from f itself over a very short step.
+- The number boxes read `2.5`, `-3`, `1/3`, `pi`, `2pi`, `pi/2`, `e`. A starting number may be given as text (`initial={{ b: '2pi' }}`) and is shown as written. A number box that is a multiple of π is written as one in the answer.
+- Number boxes now follow the order of the task's `needs`.
+- New mark type `segment` (`{ x, y, x2, y2, color, width, dashed }`): a straight stretch between two points, drawn by both renderers.
+- Period detection (`engine/analysis.js`) now also sweeps finely across −6 … 6: the sixteen probes could all miss a single step, so |x|/x was taken as periodic and its domain came out wrong.
+
+## Tool pairs and the link block
+
+Every topic has a visual tool (prepared examples) and a calculator (the visitor's own function); the Graphing Calculator and the Function Explorer are the all-in-one tools. `pages/toolLinks.js` is the one list of these ties (`ALL_IN_ONE`, `PAIRS`), and `pages/ToolLinks.jsx` draws them: a calculator links to its visual tool(s) and the all-in-one tools, a visual tool to its calculator(s) and the all-in-one tools, an all-in-one tool to every calculator and visual tool. `CalculatorPage` draws the block by itself from `seoData.url`; a visual-tool page has `<ToolLinks url="…" />` under its tool. To add a pair, add one entry to `PAIRS` and, on a visual-tool page, that one line. The all-in-one tools are cross-listed in both functions hubs through `customItems` under the heading "All-in-One Tools".
+
+
+Algebra joined the list on 2026-11-24: the nine equation solvers and seven inequality solvers (`/algebra/calculators/equations/<kind>`, `/inequalities/<kind>`, served by two `[view].jsx` pages, which draw the block from `currentView`) pair with the Equation and Inequality Visual Explorers; Completing the Square pairs with the quadratic equation solver; the Polynomial Calculator with Polynomial Multiplication; and the Roots of a Function Calculator now has a visual tool, the Equation Visual Explorer. On the all-in-one pages the block is drawn as one group for each section (Functions, Algebra, Trigonometry, Calculus), read from the first part of each address. A page that is in several pairs lists each partner once; an all-in-one tool that is itself the calculator of a pair (the Graphing Calculator, for the trigonometric graphs tool) is never listed twice.
+Probability joined on 2026-11-24, again with no new pages. Two pairs: the Discrete Distributions Calculator with the PMF tool, the discrete CDF tool and the six discrete distribution explorers; the Continuous Distributions Calculator with the PDF tool, the continuous CDF tool and the three continuous distribution explorers. These six page files draw the block from `seoData.url`, one line above the table of contents. The visual tools hub lists the two all-in-one tools through `customItems`; the calculators hub is hand-built, so it has its own two cards (`allInOneCardsData`) at the top. The all-in-one block has a Probability group. The family table has no probability entry: the engine does not name a typed formula as a density.
+Every page file carries the data its hub card is drawn from, in `seoData`: `name`, `svg` (the card picture, `viewBox="0 0 80 80"`, light lines for a dark blue card, written as a backtick text in the page file because the hub reads the file text), `hubDescription` (two or three sentences for the card), `category` and `subCategory`. A new page is not finished until all of them are filled and its card has been looked at on the hub. The hand-written cards of the two all-in-one tools on other hubs carry the same `svg`.
+Complex numbers joined on 2026-11-24 with a new section, `/complex-numbers/calculators` (hub and two pages). The Polar Form Calculator (`polar-form-calculator`, two tabs: rectangular to polar, polar to rectangular) pairs with the Polar-Rectangular Converter tool; the Euler's Formula Calculator (`eulers-formula-calculator`) pairs with the Euler's Formula Explorer. Their three tasks are in `engine/compute-complex.js`: `topolar` (a, b: modulus, argument, polar and exponential form), `torect` (h as the modulus r, x0 as the argument: a + bi), `euler` (x0 as the angle: the value of e to the power iθ, its conjugate, the point on the unit circle). None takes a function. The other nine complex numbers tools are not about functions and have no calculators. Both complex numbers hubs list the two all-in-one tools.
+The other complex numbers tools got their calculators on 2026-11-25 (seven pages in `/complex-numbers/calculators`): adding and subtracting, multiplying, dividing, conjugate, distance and midpoint, De Moivre (powers and roots) and powers of i. Their nine tasks are in `engine/compute-complex-arithmetic.js` (`cadd`, `csub`, `cmul`, `cdiv`, `conj`, `cdist`, `cpower`, `croots`, `ipower`); the first number is a + bi, the second h + ki, a whole number n is x0. The Complex Number Explorer pairs with the Polar Form Calculator. An answer may carry `fit` (how far its picture reaches from the origin): the Calculator with graph shell then zooms out in steps so that all of it is on screen.
+
+## Lesson pages in the network
+
+`pages/lessonLinks.js` is the one list of which lesson page goes with which calculators and visual tools (`LESSONS`: address, name, `pages`, `allInOne`). Two things are drawn from it:
+
+- `pages/LessonLinks.jsx` on the lesson page (one line, `<LessonLinks url="/functions/domain" />`, placed under the table of contents): its calculators, its visual tools, and the two all-in-one tools where `allInOne` is true (lessons about functions of a real variable).
+- the group "Read the theory" in `ToolLinks.jsx` on every calculator and visual tool: the lessons that list the page, the first four when there are more. The all-in-one tools do not list lessons; instead `FamilyLinks` shows a "Lesson" pill for the family of the typed function.
+
+79 lesson pages carry the block (functions 12, calculus 20, trigonometry 5, algebra 24, probability 7, complex numbers 11). `/calculus/derivatives/techniques` is a hub-style page with no table of contents and is not in the list. Helpers: `lessonLinksFor(url)`, `lessonsOf(url)`, `unknownLessonPages()` (should be empty). Checker: `%TEMP%/brief-edit/lesson-check.cjs`.
+
+Small tools on lesson pages (the lesson figures of "Figures in a lesson") were placed as a pilot of three on 2026-11-25, each in a section that held text only: step by step on `/calculus/derivatives/function` (section "Graphing f' from f"), a slider on `/algebra/logarithms/graphs` ("Domain and Range on the Graph"), a formula box on `/algebra/polynomials/graphing` ("Intercepts"). Each page builds its figure in `getStaticProps` as `gsFigures` and passes it as a prop. Most lesson sections already hold a diagram or a demonstration unit, so free places are few.
+
+## Home sections of the function families
+
+There is one all-in-one pair for all functions, in /functions (owner, 2026-11-23). Each family of functions is at home in another section, which has its own specific tools and calculators: sin and cos in Trigonometry; linear, quadratic, polynomial, rational, radical, exponential, logarithmic and absolute value functions in Algebra. `pages/functionFamilies.js` is the one list of those homes (`FAMILIES`, `familyHome(family)`, `familyPages()`).
+
+`shells/parts/FamilyLinks.jsx` draws the home of the function on screen: one sentence ("This is a logarithmic function. More in Algebra:") and a pill for each tool (blue) and calculator (amber) of that family. It is shown in the Function Explorer (panel "About this function") and in the Graphing Calculator (under the list, for the selected function, or the first one). It follows what is typed. A function with no home (floor(x), a constant) shows nothing.
+
+The family comes from the engine: `analyzeFunction().family`, or `functionFamily(text)` when only the name is needed (reads the formula, does not study the function). Inverse trigonometric functions count as trigonometric, cube roots as radical, and any other named function is "General".
+
+Each entry has a `lesson` address that is not shown yet; links to lesson pages come with the lesson-linking stage. Sections with no functions of their own (arithmetic, combinatorics, set theory, logic, linear algebra, geometry) have no entry. To add a page: one line in its family's entry. Checker: `%TEMP%/brief-edit/fam-check.cjs`.
 ## The Illustration shell
 
 A frozen picture for a lesson page, made at build time from a saved scene and placed with the site's demonstration frame (`app/components/demo-unit/demoUnitFrame.js`), so it is a content item like the existing frozen pictures and the diagrams gallery can read it the same way. Test page: `pages/test52`. File: `illustration-build.js` (getStaticProps only).
@@ -424,7 +487,7 @@ import { Graph } from '@/app/components/graph-studio';
 - Works with no props (an empty grid).
 - `ref`: `getSVG({ width?, height?, theme?, withSelection? })`, `getPNG()`, `getView()`, `setView(view | fn)`, `getScene()`, `getBounds()`, `getGeometryStats()`.
 - Gestures: drag to move, wheel to zoom about the pointer, Shift + wheel x only, Alt + wheel y only, two-finger pinch, hover for coordinates on a curve, click a curve to select it, click a grey dot to pin its coordinates, drag a point bound to sliders.
-- Annotations (world coordinates, drawn by both renderers): `vline`, `hline`, `xBand`, `yBand`, `line` (`{ x, y, slope }`, across the whole picture), `point` (`{ x, y, style: 'hollow' | 'solid', color, radius, label }`), `polygon` (`{ points: [[x, y], …], color, opacity, stroke }`).
+- Annotations (world coordinates, drawn by both renderers): `vline`, `hline`, `xBand`, `yBand`, `line` (`{ x, y, slope }`, across the whole picture), `point` (`{ x, y, style: 'hollow' | 'solid', color, radius, label }`), `polygon` (`{ points: [[x, y], …], color, opacity, stroke }`), `segment` (`{ x, y, x2, y2, color, width, dashed }`).
 - `curves` are for curves that are not rows of the scene (a derivative worked out by the analysis, for instance). `type: 'curveY'` with `g` draws x = g(y).
 
 ## Themes

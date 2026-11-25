@@ -496,6 +496,7 @@ import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
 // the component renders them as the info panel's "Preset" tab.
 // the main tool of the page, and of its demos, is Graph Studio's Concept tool
 import ConceptShell from '@/app/components/graph-studio/shells/ConceptShell.jsx'
+import ToolLinks from '@/app/components/graph-studio/pages/ToolLinks.jsx'
 import piecewiseConcept from '@/app/components/graph-studio/shells/concepts/piecewise.js'
 import piecewiseDiagrams from '../../../../app/components/functions/piecewise/functionPiecewiseDiagrams'
 import demoUnitFrame from '../../../../app/components/demo-unit/demoUnitFrame'
@@ -1125,6 +1126,7 @@ export default function PiecewiseFunctionBuilder({ instructions, demos,relatedTo
       <br/>
       <div style={{ width: '94%', maxWidth: 1280, margin: '0 auto 300px' }}>
         <ConceptShell concept={piecewiseConcept} height={660} />
+        <ToolLinks url="/functions/visual-tools/piecewise" />
       </div>
       <SectionTableOfContents sections={genericSections}
         showSecondaryNav={true}

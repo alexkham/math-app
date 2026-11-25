@@ -155,3 +155,53 @@ export function KindIcon({ kind = 'page', size = 18, style = {}, className = '' 
   const Icon = KIND_ICONS[kind] || PageIcon;
   return <Icon size={size} style={style} className={className} />;
 }
+
+// ---------- learning paths ----------
+
+function strokeIcon(children, size, style, className, strokeWidth = 2) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" className={className} style={box(size, style)}
+      fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round">
+      {children}
+    </svg>
+  );
+}
+
+/** Two dots joined by an S-curve: the learning path mark. */
+export function RouteIcon({ size = 18, style = {}, className = '' }) {
+  return strokeIcon(<><circle cx="6" cy="19" r="2.2" /><circle cx="18" cy="5" r="2.2" /><path d="M8.2 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.8" /></>, size, style, className);
+}
+
+/** Turn-back arrow: back to your place on the path. */
+export function ReturnIcon({ size = 18, style = {}, className = '' }) {
+  return strokeIcon(<><path d="M9 14 4 9l5-5" /><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" /></>, size, style, className);
+}
+
+export function CheckIcon({ size = 18, style = {}, className = '' }) {
+  return strokeIcon(<path d="m5 12.5 4.2 4.2L19 7" />, size, style, className, 3);
+}
+
+const CHEVRON_PATHS = { left: 'm15 18-6-6 6-6', right: 'm9 18 6-6-6-6', up: 'm18 15-6-6-6 6', down: 'm6 9 6 6 6-6' };
+
+/** direction: 'left' | 'right' | 'up' | 'down' */
+export function ChevronIcon({ direction = 'right', size = 18, style = {}, className = '' }) {
+  return strokeIcon(<path d={CHEVRON_PATHS[direction] || CHEVRON_PATHS.right} />, size, style, className);
+}
+
+/** Double chevron. direction 'right' = collapse the guide, 'left' = expand it. */
+export function DoubleChevronIcon({ direction = 'right', size = 18, style = {}, className = '' }) {
+  const d = direction === 'left' ? 'M11 6l-6 6 6 6M19 6l-6 6 6 6' : 'M13 6l6 6-6 6M5 6l6 6-6 6';
+  return strokeIcon(<path d={d} />, size, style, className);
+}
+
+export function EyeIcon({ size = 18, style = {}, className = '' }) {
+  return strokeIcon(<><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></>, size, style, className);
+}
+
+export function CompassIcon({ size = 18, style = {}, className = '' }) {
+  return strokeIcon(<><circle cx="12" cy="12" r="9" /><path d="m15.5 8.5-2 5-5 2 2-5z" /></>, size, style, className);
+}
+
+export function HistoryIcon({ size = 18, style = {}, className = '' }) {
+  return strokeIcon(<><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /><path d="M12 7v5l3 2" /></>, size, style, className);
+}

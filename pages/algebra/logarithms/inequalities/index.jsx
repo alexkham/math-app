@@ -40,6 +40,7 @@ const caseGraphData = {
     ],
   };
 import CaseGraph from '@/app/components/infographics/CaseGraph/CaseGraph'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary of Techniques"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Situation","features":[{"id":"c1","name":"Technique","type":"text"},{"id":"c2","name":"Worked example","type":"text"}],"items":[{"id":"r1","name":"Single log vs constant, base > 1","values":{"c1":"convert with direction preserved","c2":"log₂(x) > 3 → x > 8"}},{"id":"r2","name":"Single log vs constant, 0 < base < 1","values":{"c1":"convert with direction reversed","c2":"log₍₁⁄₂₎(x) > 3 → 0 < x < 1⁄8"}},{"id":"r3","name":"Logs on both sides, same base","values":{"c1":"drop the logs; reverse the comparison if base < 1","c2":"log₃(2x+1) > log₃(x+4) → x > 3"}},{"id":"r4","name":"Composite argument","values":{"c1":"solve algebraically, then intersect with the domain (every argument > 0)","c2":"log₂(x−3) > 1 → x > 5"}},{"id":"r5","name":"Compound (bounded)","values":{"c1":"split into two inequalities, solve each, intersect","c2":"1 < log₂(x) < 4 → 2 < x < 16"}},{"id":"r6","name":"Multiple logs, same base","values":{"c1":"condense with logarithm rules first, then convert","c2":"log₂(x) + log₂(x−2) > 3 → x > 4"}},{"id":"r7","name":"Visual check","values":{"c1":"read \"curve above the line y = k\" on the [graph](!/algebra/logarithms/graphs) — direction follows whether the curve rises or falls","c2":"a > 1: solution to the right; 0 < a < 1: solution to the left"}}]};
@@ -1078,6 +1079,7 @@ With domain: $0 < x \\leq 25$.]@`,
          secondaryNavTitle="More in this Section"
    
    />
+   <LessonLinks url="/algebra/logarithms/inequalities" />
    <br/>
    <br/>
    <br/>

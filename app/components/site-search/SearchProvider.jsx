@@ -6,12 +6,13 @@ import { trackAssistant } from './assistantClient';
  * SearchProvider: one piece of state for the whole site search.
  *
  *   isOpen                the palette is showing
- *   mode                  'search' | 'assistant' (Ask AI), which view the palette shows
+ *   mode                  'search' | 'assistant' (Ask AI) | 'paths' (Learning paths), which view the palette shows
  *   initialQuery          text the palette starts with (from openSearch / setMode('search', carry))
  *   openCount             increments on every open (and on every switch to Search); the palette uses it to reset itself
  *   pendingQuestion       question to send as soon as Ask AI mode mounts (from openAssistant / setMode('assistant', carry))
  *   openSearch(query='')  open the palette in Search mode, optionally prefilled
  *   openAssistant(question='', source='pill')   open in Ask AI mode; a question is sent immediately
+ *   openPaths()           open the palette on the Learning paths tab
  *   setMode(mode, carry='', source='switch')    switch while open; carry goes to the search input or becomes pendingQuestion
  *   consumePendingQuestion()                    returns pendingQuestion and clears it
  *   closeSearch()         close it
@@ -35,6 +36,7 @@ const NOOP_CONTEXT = {
   pendingQuestion: '',
   openSearch: () => {},
   openAssistant: () => {},
+  openPaths: () => {},
   setMode: () => {},
   consumePendingQuestion: () => '',
   closeSearch: () => {},
@@ -81,12 +83,24 @@ export function SearchProvider({ children }) {
     trackAssistant('assistant_open', { source });
   }, [setPending]);
 
+  const openPaths = useCallback(() => {
+    if (typeof document !== 'undefined') openerRef.current = document.activeElement;
+    setModeState('paths');
+    setPending('');
+    setIsOpen(true);
+  }, [setPending]);
+
   const setMode = useCallback((next, carry = '', source = 'switch') => {
     const text = typeof carry === 'string' ? carry : '';
     if (next === 'assistant') {
       setModeState('assistant');
       if (text) setPending(text);
       trackAssistant('assistant_open', { source });
+      return;
+    }
+    if (next === 'paths') {
+      setModeState('paths');
+      setPending('');
       return;
     }
     setModeState('search');
@@ -139,9 +153,9 @@ export function SearchProvider({ children }) {
   const value = useMemo(
     () => ({
       isOpen, mode, initialQuery, openCount, pendingQuestion,
-      openSearch, openAssistant, setMode, consumePendingQuestion, closeSearch,
+      openSearch, openAssistant, openPaths, setMode, consumePendingQuestion, closeSearch,
     }),
-    [isOpen, mode, initialQuery, openCount, pendingQuestion, openSearch, openAssistant, setMode, consumePendingQuestion, closeSearch],
+    [isOpen, mode, initialQuery, openCount, pendingQuestion, openSearch, openAssistant, openPaths, setMode, consumePendingQuestion, closeSearch],
   );
 
   return <SearchContext.Provider value={value}>{children}</SearchContext.Provider>;

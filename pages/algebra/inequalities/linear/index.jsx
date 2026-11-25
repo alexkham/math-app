@@ -38,6 +38,7 @@ import equationVisualizerDiagrams from '@/app/components/algebra/equations/visua
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import polyEqIneqNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/algebra-polynomials-equations-inequalities'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary of Linear Inequality Forms"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Form","features":[{"id":"c1","name":"Example","type":"text"},{"id":"c2","name":"Preparation step","type":"text"},{"id":"c3","name":"Then solve as","type":"text"}],"items":[{"id":"r1","name":"Single-step","values":{"c1":"3x > 12","c2":"none","c3":"apply one property of inequality"}},{"id":"r2","name":"Multi-step","values":{"c1":"4x − 7 ≤ 2x + 11","c2":"none (already simplified)","c3":"gather, then isolate"}},{"id":"r3","name":"With parentheses","values":{"c1":"5 − 3(2x + 1) ≥ 4x − 8","c2":"distribute","c3":"multi-step"}},{"id":"r4","name":"With fractions","values":{"c1":"x/3 − (x + 2)/4 > 1","c2":"multiply every term by the LCD (positive — no flip)","c3":"multi-step"}},{"id":"r5","name":"With decimals","values":{"c1":"0.4x − 1.5 ≤ 0.1x + 3","c2":"multiply by 10ⁿ to clear decimals","c3":"multi-step"}},{"id":"r6","name":"Literal","values":{"c1":"ax + b > c, solve for x","c2":"divide by a; case-split on sign of a (preserve if a > 0, reverse if a < 0)","c3":"multi-step + cases"}}]};
@@ -1309,6 +1310,7 @@ $$ax + b < 0$$]@`,
          secondaryNavTitle="More in this Section"
    
    />
+   <LessonLinks url="/algebra/inequalities/linear" />
    <br/>
    <br/>
    <br/>

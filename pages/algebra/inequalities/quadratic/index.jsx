@@ -65,6 +65,7 @@ const caseGraphData = {
     },
   };
 import Procedure from '@/app/components/infographics/ProcedureV2/ProcedureV2'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary of Quadratic Inequality Cases"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Discriminant","features":[{"id":"c1","name":"Roots","type":"text"},{"id":"c2","name":"Sign pattern across the line (a > 0)","type":"text"},{"id":"c3","name":"Solution to expression > 0","type":"text"},{"id":"c4","name":"Solution to expression < 0","type":"text"}],"items":[{"id":"r1","name":"Δ > 0","values":{"c1":"r₁ < r₂","c2":"+ − + (across r₁, r₂)","c3":"(−∞, r₁) ∪ (r₂, ∞)","c4":"(r₁, r₂)"}},{"id":"r2","name":"Δ = 0","values":{"c1":"r (repeated)","c2":"+ everywhere; equals 0 at r","c3":"all x ≠ r","c4":"∅ (empty)"}},{"id":"r3","name":"Δ < 0","values":{"c1":"none","c2":"+ everywhere","c3":"(−∞, ∞)","c4":"∅ (empty)"}}]};
@@ -1217,6 +1218,7 @@ $$ax^2 + bx + c > 0$$]@`,
          secondaryNavTitle="More in this Section"
    
    />
+   <LessonLinks url="/algebra/inequalities/quadratic" />
    <br/>
    <br/>
    <br/>

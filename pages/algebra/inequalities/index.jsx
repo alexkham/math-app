@@ -63,6 +63,7 @@ const caseGraphData = {
     },
   };
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary of Algebraic Inequality Types"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Type","features":[{"id":"c1","name":"Canonical form","type":"text"},{"id":"c2","name":"Solution shape","type":"text"},{"id":"c3","name":"Primary technique","type":"text"}],"items":[{"id":"r1","name":"[Linear](!/algebra/inequalities/linear)","values":{"c1":"ax + b < 0 (a ≠ 0)","c2":"single ray","c3":"isolate the variable; flip direction when dividing by a negative"}},{"id":"r2","name":"[Quadratic](!/algebra/inequalities/quadratic)","values":{"c1":"ax² + bx + c < 0","c2":"interval, two rays, all reals, or empty","c3":"discriminant Δ + sign chart, or read off the parabola"}},{"id":"r3","name":"[Polynomial](!/algebra/inequalities/polynomial)","values":{"c1":"P(x) < 0, deg ≥ 3","c2":"union of intervals","c3":"sign chart on the factored form, tracking root multiplicity"}},{"id":"r4","name":"[Rational](!/algebra/inequalities/rational)","values":{"c1":"P(x) ⁄ Q(x) < 0","c2":"union of intervals, excluding zeros of Q","c3":"sign chart on the factored form; never cross-multiply"}},{"id":"r5","name":"[Absolute value](!/algebra/inequalities/absolute-value)","values":{"c1":"|f(x)| < k or |f(x)| > k","c2":"bounded interval, or two rays","c3":"convert to a compound inequality (AND for <, OR for >)"}}]};
@@ -1623,6 +1624,7 @@ export default function InequalitiesPage({ pitfallData,inequalityMoveProperties,
          secondaryNavTitle="More in this Section"
    
    />
+   <LessonLinks url="/algebra/inequalities" />
    <br/>
    <br/>
    <br/>

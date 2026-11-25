@@ -10,6 +10,11 @@ import VisualToolsPage from '../../../app/components/page-components/visual-tool
 import { buildToolIndexData } from '../../../app/components/page-components/visual-tools-page/buildToolsPageData'
 
 
+// The all-in-one tools are listed in both hubs: the Graphing Calculator lives under
+// calculators and is cross-listed here (the Function Explorer is listed there).
+const allInOneItems = [
+  { title: 'Graphing Calculator', description: 'Free online graphing calculator: plot functions, equations, inequalities, points, parametric and polar curves, with sliders, special points and shareable links.', shortDescription: 'Draw any functions, equations and inequalities on one graph.', href: '/functions/calculators/graphing-calculator', svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="64" height="64" rx="6" fill="none" stroke="#B5D4F4" stroke-width="1"/><line x1="24" y1="8" x2="24" y2="72" stroke="#B5D4F4" stroke-width="0.6" stroke-opacity="0.35"/><line x1="8" y1="24" x2="72" y2="24" stroke="#B5D4F4" stroke-width="0.6" stroke-opacity="0.35"/><line x1="56" y1="8" x2="56" y2="72" stroke="#B5D4F4" stroke-width="0.6" stroke-opacity="0.35"/><line x1="8" y1="56" x2="72" y2="56" stroke="#B5D4F4" stroke-width="0.6" stroke-opacity="0.35"/><line x1="40" y1="8" x2="40" y2="72" stroke="#B5D4F4" stroke-width="0.9"/><line x1="8" y1="40" x2="72" y2="40" stroke="#B5D4F4" stroke-width="0.9"/><path d="M 16 14 Q 40 86 64 14" fill="none" stroke="#85B7EB" stroke-width="1.9"/><line x1="12" y1="60" x2="68" y2="22" stroke="#FAC775" stroke-width="1.7"/><circle cx="58" cy="29" r="2.6" fill="#97C459"/></svg>`, category: 'All-in-One Tools', at: 'start' },
+]
 
 export async function getStaticProps(){
 
@@ -462,7 +467,7 @@ export default function PageTemplate({seoData,sectionsContent ,
   
     <VisualToolsPage
      tools={toolsData}
-    //  customItems={comingSoonItems}
+     customItems={allInOneItems}
      pageTitle="Functions Visual Tools"
     //  intro={intro}
      icon="🧮"

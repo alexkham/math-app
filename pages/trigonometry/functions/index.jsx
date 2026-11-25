@@ -1587,6 +1587,7 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 // FeatureMatrix 2026-11-14: replaces the table obj7Table ("Reciprocal and Quotient Relationships"); converted from the table's own cells.
 const fm_obj7Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Identity type","features":[{"id":"c1","name":"Statement","type":"text"},{"id":"c2","name":"Pair / use","type":"text"}],"items":[{"id":"r1","name":"Reciprocal","values":{"c1":"csc θ = 1 ⁄ sin θ","c2":"sin θ · csc θ = 1"}},{"id":"r2","name":"Reciprocal","values":{"c1":"sec θ = 1 ⁄ cos θ","c2":"cos θ · sec θ = 1"}},{"id":"r3","name":"Reciprocal","values":{"c1":"cot θ = 1 ⁄ tan θ","c2":"tan θ · cot θ = 1"}},{"id":"r4","name":"Quotient","values":{"c1":"tan θ = sin θ ⁄ cos θ","c2":"base ratio defining tangent"}},{"id":"r5","name":"Quotient","values":{"c1":"cot θ = cos θ ⁄ sin θ","c2":"equivalent to 1 ⁄ tan θ"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary: The Six Functions at a Glance"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Function","features":[{"id":"c1","name":"Unit-circle definition","type":"text"},{"id":"c2","name":"Period","type":"text"},{"id":"c3","name":"Parity","type":"text"},{"id":"c4","name":"Zeros / Vertical asymptotes","type":"text"}],"items":[{"id":"r1","name":"sin θ","values":{"c1":"y-coordinate on the unit circle","c2":"2π","c3":"odd","c4":"zeros at θ = nπ; no asymptotes"}},{"id":"r2","name":"cos θ","values":{"c1":"x-coordinate on the unit circle","c2":"2π","c3":"even","c4":"zeros at θ = π ⁄ 2 + nπ; no asymptotes"}},{"id":"r3","name":"tan θ","values":{"c1":"sin θ ⁄ cos θ = slope of the terminal side","c2":"π","c3":"odd","c4":"zeros at θ = nπ; asymptotes at θ = π ⁄ 2 + nπ"}},{"id":"r4","name":"cot θ","values":{"c1":"cos θ ⁄ sin θ = 1 ⁄ tan θ","c2":"π","c3":"odd","c4":"zeros at θ = π ⁄ 2 + nπ; asymptotes at θ = nπ"}},{"id":"r5","name":"sec θ","values":{"c1":"1 ⁄ cos θ","c2":"2π","c3":"even","c4":"no zeros; asymptotes at θ = π ⁄ 2 + nπ"}},{"id":"r6","name":"csc θ","values":{"c1":"1 ⁄ sin θ","c2":"2π","c3":"odd","c4":"no zeros; asymptotes at θ = nπ"}}]};
@@ -3657,6 +3658,7 @@ Indian astronomers tabulated the half-chord of a circle, the vertical leg in the
          secondaryNavTitle="More in this Section"
 
    />
+   <LessonLinks url="/trigonometry/functions" />
    <br/>
    <br/>
    <br/>

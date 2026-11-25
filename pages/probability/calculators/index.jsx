@@ -55,6 +55,12 @@ const iconMap = {
   // Add all the icons you need
 };
 
+// the two all-in-one tools live under /functions and are listed here too
+const allInOneCardsData = [
+  { id: 1, title: 'Graphing Calculator', summary: 'Draw any functions, equations and inequalities on one graph', content: 'Free online graphing calculator: plot functions, equations, inequalities, points, parametric and polar curves, with sliders, special points and shareable links. Type the formula of a density or a distribution function and see its curve.', icon: '', link: '/functions/calculators/graphing-calculator', linkTitle: 'Open the Graphing Calculator' },
+  { id: 2, title: 'Function Explorer', summary: 'Every property of one function, worked out together', content: 'Everything about one function in one place: domain, range, roots, symmetry, asymptotes, where it rises and falls, derivatives, and a comparison with a second function.', icon: '', link: '/functions/visual-tools/function-explorer', linkTitle: 'Open the Function Explorer' }
+]
+
 export async function getStaticProps(){
 
   const keyWords = [
@@ -827,6 +833,11 @@ export default function ProbabilityCalculatorsHub({seoData, miniCards, staticCar
       {/* StaticCards Content - Each section with anchor ID */}
       <div style={{maxWidth: '1200px', margin: '0 auto', padding: '0 20px'}}>
         
+        <div id="all-in-one-tools" style={{scrollMarginTop: '100px'}}>
+          <StaticCards cards={allInOneCardsData} theme="elegant" layout="grid" />
+        </div>
+        <br/>
+
         <div id="basic-calculators" style={{scrollMarginTop: '100px'}}>
           <StaticCards cards={basicCardsData} theme="elegant" layout="grid" />
         </div>

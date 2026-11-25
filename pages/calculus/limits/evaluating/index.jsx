@@ -24,6 +24,7 @@ import limitsNotationSheet from '@/app/components/infographics/NotationCheatShee
 import ScopeCard from '@/app/components/infographics/ScopeCard/ScopeCard'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-17: replaces the table summaryTable (limit evaluation playbook: step, trigger, technique, section); rows, wording and links taken from the table; the Form tag restates the form named in each trigger.
 const fm_limitPlaybook = {
@@ -1524,6 +1525,7 @@ The rule for $\\frac{0}{0}$ named after L'Hôpital was found by his teacher Joha
          secondaryNavTitle="More in this Section"
    
    />
+   <LessonLinks url="/calculus/limits/evaluating" />
    <br/>
    <br/>
    <br/>

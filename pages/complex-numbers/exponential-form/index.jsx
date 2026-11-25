@@ -1378,6 +1378,7 @@ import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
 import ProofSteps from '@/app/components/infographics/ProofSteps/ProofSteps'
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table obj9Table ("Roots in Exponential Form"); converted from the table's own cells.
 const fm_obj9Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"k","features":[{"id":"c1","name":"Argument formula (φ + 2πk) ⁄ n","type":"text"},{"id":"c2","name":"Argument","type":"text"},{"id":"c3","name":"z_k exponential","type":"text"},{"id":"c4","name":"z_k algebraic","type":"text"}],"items":[{"id":"r1","name":"0","values":{"c1":"(0 + 0) ⁄ 3","c2":"0","c3":"2 eⁱ⁽⁰⁾","c4":"2"}},{"id":"r2","name":"1","values":{"c1":"(0 + 2π) ⁄ 3","c2":"2π⁄3","c3":"2 eⁱ⁽²π/3⁾","c4":"−1 + √3 i"}},{"id":"r3","name":"2","values":{"c1":"(0 + 4π) ⁄ 3","c2":"4π⁄3","c3":"2 eⁱ⁽⁴π/3⁾","c4":"−1 − √3 i"}}]};
@@ -3144,6 +3145,7 @@ Writing $3 + 4i = 5e^{i \\cdot 53.13}$ feeds degrees into a formula that reads r
    
    
    />
+   <LessonLinks url="/complex-numbers/exponential-form" />
    <br/>
    <br/>
    <br/>

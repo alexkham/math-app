@@ -22,6 +22,7 @@ import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
 import CaseSplit from '@/app/components/infographics/CaseSplit/CaseSplit'
 import polyEqIneqNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/algebra-polynomials-equations-inequalities'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // CaseSplit 2026-11-15: replaces the table obj2Table (three cases of |A| = B by sign of B); cases, results and counts taken from the table, examples from the section text.
 const absEquationCasesTheme = { title: '#06357A', parentBg: '#06357A', accent: '#2563EB', warm: '#B45309' }
@@ -1329,6 +1330,7 @@ Splitting $|x + 3| = -2$ into $x + 3 = -2$ or $x + 3 = 2$ gives $x = -5$ or $x =
      secondaryNavMode="siblings"
      secondaryNavTitle="More in this Section"
    />
+   <LessonLinks url="/algebra/equations/absolute-value" />
    <br/>
    <br/>
    <br/>

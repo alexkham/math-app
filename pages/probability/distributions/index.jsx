@@ -25,6 +25,7 @@ import probDistNotationSheet from '@/app/components/infographics/NotationCheatSh
 import FAQSection from '@/app/components/page-components/faq-component/FAQSection'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 
 
@@ -1073,6 +1074,7 @@ $$\\mathbb{P}_X(A) = \\mathbb{P}(X \\in A)$$ ]@`,
    showSecondaryNav={true}
          secondaryNavMode="siblings"
          secondaryNavTitle="Similar Pages in This Section"/>
+   <LessonLinks url="/probability/distributions" />
    <br/>
    <br/>
    <IntroSection 

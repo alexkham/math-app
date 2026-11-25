@@ -360,6 +360,7 @@ const CONTINUOUS_COMPONENTS = [
   { id: 3, name: 'Normal Distribution Calculator', key: 'normal', component: NormalDistributionCalculator },
 ]
 import VerticalButtonGroup from '@/app/components/vertical-buttons/VerticalButtonGroup'
+import ToolLinks from '@/app/components/graph-studio/pages/ToolLinks.jsx'
 
 
 /* calculators-mesh: finished 2026-10-17 with session-docs/methodology/linking/calculators-mesh/calculators-mesh-instructions-v1.md.
@@ -1186,6 +1187,7 @@ export default function ContinuousDistributionsPage({seoData, sectionsContent, i
       
       <br/>
       <br/>
+      <ToolLinks url={seoData.url} style={{ maxWidth: 1180, margin: '14px auto 24px' }} />
       <SectionTableOfContents sections={genericSections}/>
       <br/>
       <br/>

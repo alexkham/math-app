@@ -882,6 +882,7 @@ const algebraToGeometrySheet = {
 // FeatureMatrix 2026-11-14: replaces the table obj3Table ("Plotting Complex Numbers"); converted from the table's own cells.
 const fm_obj3Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Region","features":[{"id":"c1","name":"Re(z)","type":"text"},{"id":"c2","name":"Im(z)","type":"text"},{"id":"c3","name":"Example","type":"text"}],"items":[{"id":"r1","name":"Quadrant I (upper right)","values":{"c1":"> 0","c2":"> 0","c3":"3 + 2i at (3, 2)"}},{"id":"r2","name":"Quadrant II (upper left)","values":{"c1":"< 0","c2":"> 0","c3":"−1 + 4i at (−1, 4)"}},{"id":"r3","name":"Quadrant III (lower left)","values":{"c1":"< 0","c2":"< 0","c3":"−2 − 3i at (−2, −3)"}},{"id":"r4","name":"Quadrant IV (lower right)","values":{"c1":"> 0","c2":"< 0","c3":"2 − i at (2, −1)"}},{"id":"r5","name":"Real axis (excluding origin)","values":{"c1":"≠ 0","c2":"= 0","c3":"5 at (5, 0); −π at (−π, 0)"}},{"id":"r6","name":"Imaginary axis (excluding origin)","values":{"c1":"= 0","c2":"≠ 0","c3":"3i at (0, 3); −2i at (0, −2)"}},{"id":"r7","name":"Origin (on both axes)","values":{"c1":"= 0","c2":"= 0","c3":"0 at (0, 0) — the only such point"}}]};
 import SpecialCases from '@/app/components/infographics/SpecialCases/SpecialCases'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table obj7Table ("Visualizing Operations"); converted from the table's own cells.
 const fm_obj7Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Multiply by","features":[{"id":"c1","name":"Geometric action","type":"text"},{"id":"c2","name":"Effect on 2 + i","type":"text"}],"items":[{"id":"r1","name":"k > 0 (positive real)","values":{"c1":"scale by k along the same ray; no rotation","c2":"3 · (2 + i) = 6 + 3i (3× longer, same direction)"}},{"id":"r2","name":"−1","values":{"c1":"rotate 180° (reflect through origin)","c2":"−(2 + i) = −2 − i"}},{"id":"r3","name":"i","values":{"c1":"rotate 90° counterclockwise","c2":"i · (2 + i) = 2i + i² = −1 + 2i"}},{"id":"r4","name":"−i","values":{"c1":"rotate 90° clockwise","c2":"−i · (2 + i) = 1 − 2i"}},{"id":"r5","name":"iⁿ (integer n)","values":{"c1":"rotate by n · 90° counterclockwise","c2":"cycles: 2 + i → −1 + 2i → −2 − i → 1 − 2i → 2 + i"}},{"id":"r6","name":"general z = r · cis(θ)","values":{"c1":"scale by r, rotate by θ","c2":"lengths multiply, arguments add"}}]};
@@ -1979,6 +1980,7 @@ export default function GeometricRepresentationPage({ specialCasesData, pitfallD
    
    
    />
+   <LessonLinks url="/complex-numbers/geometric-representation" />
    <br/>
    <br/>
    <br/>

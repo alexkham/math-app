@@ -1109,6 +1109,7 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import complexNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/complex-numbers'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary: Four Equivalent Ways to Recognize a Pure Imaginary Number"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Characterization","features":[{"id":"c1","name":"Form / test","type":"text"},{"id":"c2","name":"Pure imaginary example: 5i","type":"text"},{"id":"c3","name":"Non-example: 7","type":"text"}],"items":[{"id":"r1","name":"Algebraic (standard form)","values":{"c1":"Re(z) = 0; written as bi with b ∈ ℝ","c2":"Re(5i) = 0 ✓","c3":"Re(7) = 7 ≠ 0 ✗"}},{"id":"r2","name":"Conjugate test","values":{"c1":"z̄ = −z","c2":"conjugate of 5i is −5i = −(5i) ✓","c3":"conjugate of 7 is 7 ≠ −7 ✗"}},{"id":"r3","name":"Geometric","values":{"c1":"lies on vertical (imaginary) axis","c2":"point (0, 5) on imaginary axis ✓","c3":"point (7, 0) on real axis ✗"}},{"id":"r4","name":"Multiplicative","values":{"c1":"z = i · b for some real b","c2":"5i = i · 5 with b = 5 ✓","c3":"7 = i · b has no real solution ✗"}}]};
@@ -2534,6 +2535,7 @@ export default function ImaginaryNumbersPage({ specialCasesData, pitfallData,
    
    
    />
+   <LessonLinks url="/complex-numbers/imaginary-numbers" />
    <br/>
    <br/>
    <br/>

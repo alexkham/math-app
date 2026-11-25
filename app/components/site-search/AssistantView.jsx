@@ -9,6 +9,7 @@ import AssistantMessage, { ANSWER_CLASS, errorText } from './AssistantMessage';
 import { navigateToUrl, isModifiedClick } from './navigate';
 import { courseForSources, isCourseIntent } from '@/app/components/affiliates/courseForPath';
 import { trackAssistant } from './assistantClient';
+import { MODE_SWITCH_ATTR } from './ModeSwitch';
 
 /**
  * AssistantView: the body of the palette in Ask AI mode. Welcome screen (no messages yet),
@@ -141,7 +142,13 @@ export default function AssistantView({ pagePath = '', isMobile = false, fullPag
   }, [actionsRef, focusComposer]);
 
   // Focus the composer when Ask AI mode opens (same 20 ms as the search input).
+  // Not when the visitor arrived by arrow key on the mode switch: the focus then stays on the tab,
+  // so the next arrow key reaches the neighbouring tab. A mouse click on the tab still focuses the composer.
   useEffect(() => {
+    const focused = typeof document !== 'undefined' ? document.activeElement : null;
+    const onModeTabByKeyboard = !!focused && typeof focused.closest === 'function'
+      && !!focused.closest(`[${MODE_SWITCH_ATTR}]`) && focused.matches(':focus-visible');
+    if (onModeTabByKeyboard) return undefined;
     const id = window.setTimeout(focusComposer, 20);
     return () => window.clearTimeout(id);
   }, [focusComposer]);

@@ -10,6 +10,7 @@ import {
 } from './ExplorerAtoms.jsx';
 import { Tex } from '../parts/MathText.jsx';
 import { resolveSiteLink } from './siteLinks.js';
+import FamilyLinks from '../parts/FamilyLinks.jsx';
 
 // A formula is shown typeset when its LaTeX is known, as text otherwise.
 const math = (tex, fallback) => (tex ? <Tex tex={tex} /> : fallback);
@@ -48,6 +49,8 @@ export function AboutPanel({ data }) {
         <LinkChip href={`${routes.theoryBase}/families`}>Theory: Function families</LinkChip>
         <LinkChip href={`${routes.theoryBase}/reading-formulas`}>Theory: Reading formulas</LinkChip>
       </LinksRow>
+      {/* the section where this family is at home, with its tools and calculators */}
+      <FamilyLinks family={data.family} style={{ marginTop: 10, border: '1px solid #e2e8f0', borderRadius: 6 }} />
     </Accordion>
   );
 }

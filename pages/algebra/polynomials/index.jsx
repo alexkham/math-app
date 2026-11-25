@@ -47,6 +47,7 @@ import PropertySheet from '@/app/components/infographics/PropertySheet/PropertyS
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import FAQSection from '@/app/components/page-components/faq-component/FAQSection'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary: The Polynomial Family by Degree"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Degree","features":[{"id":"c1","name":"Name","type":"text"},{"id":"c2","name":"General form (aₙ ≠ 0)","type":"text"},{"id":"c3","name":"Graph shape","type":"text"},{"id":"c4","name":"Max roots / turning points","type":"text"}],"items":[{"id":"r1","name":"0","values":{"c1":"Constant","c2":"a","c3":"horizontal line","c4":"0 / 0"}},{"id":"r2","name":"1","values":{"c1":"Linear","c2":"ax + b","c3":"straight line","c4":"1 / 0"}},{"id":"r3","name":"2","values":{"c1":"Quadratic","c2":"ax² + bx + c","c3":"parabola","c4":"2 / 1"}},{"id":"r4","name":"3","values":{"c1":"Cubic","c2":"ax³ + bx² + cx + d","c3":"S-shaped curve","c4":"3 / 2"}},{"id":"r5","name":"4","values":{"c1":"Quartic","c2":"ax⁴ + ⋯ + e","c3":"W- or M-shape","c4":"4 / 3"}},{"id":"r6","name":"5","values":{"c1":"Quintic","c2":"ax⁵ + ⋯ + f","c3":"opposite ends head in opposite directions","c4":"5 / 4"}}]};
@@ -1353,6 +1354,7 @@ $$a_nx^n + a_{n-1}x^{n-1} + \\cdots + a_2x^2 + a_1x + a_0$$]@`,
    secondaryNavTitle="More in this Section" 
    
    />
+   <LessonLinks url="/algebra/polynomials" />
    <br/>
    <br/>
    <br/>
