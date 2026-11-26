@@ -19,6 +19,10 @@ import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaShee
 import PropertySheet from '@/app/components/infographics/PropertySheet/PropertySheet'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
 import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
+import { GraphSteps } from '@/app/components/graph-studio/lesson'
+import { GraphTry } from '@/app/components/graph-studio/lesson'
+import { sceneSteps } from '@/app/components/graph-studio/lesson-build'
+import { scenePicture } from '@/app/components/graph-studio/lesson-build'
 
 // PropertySheet 2026-11-15: replaces the table propertiesTable ("Properties of Absolute Value"); names, rules and examples taken from the table's own cells.
 const absoluteValuePropertyCards = {
@@ -649,8 +653,14 @@ const schemas = {
     ],
   };
 
+  // small graphs for this lesson (Graph Studio lesson figures)
+  const gsFigures = {
+    absPieces: sceneSteps({"expressions":[{"text":"y = x {x >= 0}","color":"#2563EB","width":2.5}],"view":{"cx":0,"cy":1.5,"ux":0.0125,"uy":0.0125}}, [{"text":"For $x \\geq 0$ the rule leaves the number as it is: the half-line $y = x$."},{"text":"For $x \u003c 0$ the rule returns $-x$, which is positive: the half-line $y = -x$, rising to the left. At $x = -3$ it gives $-(-3) = 3$.","expressions":[{"text":"y = x {x >= 0}","color":"#2563EB","width":2.5},{"text":"y = -x {x \u003c 0}","color":"#B45309","width":2.5}],"annotations":[{"type":"point","x":-3,"y":3,"style":"solid","color":"#B45309","label":"(−3, 3)"}]},{"text":"Together the two pieces are the V-shaped graph of $|x|$. Both give $0$ at $x = 0$, where they meet.","expressions":[{"text":"y = abs(x)","color":"#2563EB","width":2.5}],"annotations":[{"type":"point","x":0,"y":0,"style":"solid","color":"#06357A"}]}], {"width":560,"height":320}),
+    rootOfSquare: scenePicture({"expressions":[{"text":"y = sqrt(x^2)","color":"#2563EB","width":2.5}],"view":{"cx":0,"cy":1,"ux":0.0125,"uy":0.0125}}, {"width":560,"height":320,"editable":0,"tries":["y = abs(x)","y = cbrt(x^3)","y = (x^4)^(1/4)"]}),
+  }
 return {
   props:{
+    gsFigures,
     specialCasesData,
     formulaSummaryData,
     pitfallData,
@@ -674,7 +684,7 @@ return {
    }
 
 
-export default function AbsoluteValuePage({ specialCasesData, formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, propertiesTable, formsTable, summaryTable, faqQuestions, schemas, figures}) {
+export default function AbsoluteValuePage({ gsFigures, specialCasesData, formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, propertiesTable, formsTable, summaryTable, faqQuestions, schemas, figures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -702,6 +712,8 @@ export default function AbsoluteValuePage({ specialCasesData, formulaSummaryData
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <GraphSteps key={'gs-absPieces'} steps={gsFigures.absPieces} caption={"The two cases of $|x|$ as two half-lines."} calculatorHref="/functions/calculators/graphing-calculator" />,
+          "Two straight pieces and one corner: that is the whole graph. The corner at $0$ is where the rule changes.", /* gs-remark: the closing words after the small graph */
         ]
     },
     {
@@ -737,6 +749,8 @@ export default function AbsoluteValuePage({ specialCasesData, formulaSummaryData
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <GraphTry key={'gs-rootOfSquare'} picture={gsFigures.rootOfSquare} caption={"The graph of $\\sqrt{x^2}$ is the V of $|x|$, not the line $y = x$. Press $\\sqrt[3]{x^3}$ to see an odd root give the straight line back."} calculatorHref="/functions/calculators/graphing-calculator" />,
+          "Squaring forgets the sign, and the square root cannot bring it back. What comes out is the size of $x$, which is exactly $|x|$.", /* gs-remark: the closing words after the small graph */
         ]
     },
     {

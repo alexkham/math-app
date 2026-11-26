@@ -28,6 +28,9 @@ import { CALCULUS_TASKS, calculusTask } from './compute-calculus.js';
 import { TRIG_TASKS, trigTask } from './compute-trig.js';
 import { COMPLEX_TASKS, complexTask } from './compute-complex.js';
 import { COMPLEX_ARITHMETIC_TASKS, complexArithmeticTask } from './compute-complex-arithmetic.js';
+import { SHAPE_TASKS, shapeTask } from './compute-shape.js';
+import { TRIG_ANGLE_TASKS, trigAngleTask } from './compute-trig-angles.js';
+import { PROBABILITY_TASKS, probabilityTask } from './compute-probability.js';
 
 export const TASKS = [
   { id: 'derivative', label: 'Derivative', needs: ['f'] },
@@ -39,12 +42,18 @@ export const TASKS = [
   ...FUNCTION_TASKS,
   // the calculus tasks (limit, continuity, mean value theorem, …) live in compute-calculus.js
   ...CALCULUS_TASKS,
+  // five single aspects of one function (rise and fall, sign, bounds, second derivative, antiderivative) live in compute-shape.js
+  ...SHAPE_TASKS,
   // the trigonometry tasks (a wave's numbers, the functions of an angle, inverse values) live in compute-trig.js
   ...TRIG_TASKS,
+  // angles, arcs, identities and triangles (no function either) live in compute-trig-angles.js
+  ...TRIG_ANGLE_TASKS,
   // the complex number tasks (polar form both ways, Euler's formula) live in compute-complex.js
   ...COMPLEX_TASKS,
   // arithmetic with complex numbers (sum, product, quotient, conjugate, powers, roots) lives in compute-complex-arithmetic.js
-  ...COMPLEX_ARITHMETIC_TASKS
+  ...COMPLEX_ARITHMETIC_TASKS,
+  // variance of data and of a distribution, the Markov and Chebyshev bounds live in compute-probability.js
+  ...PROBABILITY_TASKS
 ];
 
 const GEN = { amber: '#B45309', navy: '#06357A', fill: '#2563EB' };
@@ -85,6 +94,8 @@ export function computeTask(task, input = {}) {
   // the trigonometry tasks read their own input (two of them take no function at all)
   if (TRIG_TASKS.some(t => t.id === task)) return trigTask(task, input, { fail, out, GEN });
   // the complex number tasks take no function either
+  if (TRIG_ANGLE_TASKS.some(t => t.id === task)) return trigAngleTask(task, input, { fail, out, GEN });
+  if (PROBABILITY_TASKS.some(t => t.id === task)) return probabilityTask(task, input, { fail, out, GEN });
   if (COMPLEX_TASKS.some(t => t.id === task)) return complexTask(task, input, { fail, out, GEN });
   if (COMPLEX_ARITHMETIC_TASKS.some(t => t.id === task)) return complexArithmeticTask(task, input, { fail, out, GEN });
 
@@ -168,6 +179,8 @@ export function computeTask(task, input = {}) {
     return functionTask(task, input, { f, F, num, fail, out, GEN });
   } else if (CALCULUS_TASKS.some(t => t.id === task)) {
     return calculusTask(task, input, { f, F, num, fail, out, GEN });
+  } else if (SHAPE_TASKS.some(t => t.id === task)) {
+    return shapeTask(task, input, { f, F, num, fail, out, GEN });
   } else return fail(`Unknown task "${task}".`);
 
   out.ok = true;

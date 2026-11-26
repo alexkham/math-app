@@ -1383,6 +1383,8 @@ import ScopeCard from '@/app/components/infographics/ScopeCard/ScopeCard'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import ConceptCompare from '@/app/components/infographics/ConceptCompare/ConceptCompare'
 import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
+import { GraphSteps } from '@/app/components/graph-studio/lesson'
+import { sceneSteps } from '@/app/components/graph-studio/lesson-build'
 
 // ConceptCompare 2026-11-15: replaces the table summaryTable ("How Features Swap Under Inversion"); rows taken from the table's own cells.
 const compareTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' }
@@ -2826,8 +2828,13 @@ const faqQuestions = {
     },
   };
 
+  // small graphs for this lesson (Graph Studio lesson figures)
+  const gsFigures = {
+    inverseMirror: sceneSteps({"expressions":[{"text":"y = 2^x","color":"#2563EB","width":2.5},{"text":"y = x","color":"#94a3b8","width":1.5,"dashed":true},{"text":"y = ln(x)/ln(2)","color":"#B45309","width":2.5}],"view":{"cx":1,"cy":1,"ux":0.02,"uy":0.02}}, [{"text":"Start with $f(x) = 2^x$. It crosses the $y$-axis at $(0, 1)$ and flattens toward the $x$-axis on the left.","show":[0],"annotations":[{"type":"point","x":0,"y":1,"style":"solid","color":"#06357A","label":"(0, 1)"}]},{"text":"Draw the line $y = x$. It is the mirror.","show":[0,1],"annotations":[{"type":"point","x":0,"y":1,"style":"solid","color":"#06357A"}]},{"text":"Reflect each point across the mirror by swapping its coordinates: $(0, 1)$ becomes $(1, 0)$ and $(1, 2)$ becomes $(2, 1)$. The amber curve is $f^{-1}(x) = \\log_2 x$.","annotations":[{"type":"segment","x":0,"y":1,"x2":1,"y2":0,"color":"#94a3b8","width":1.25,"dashed":true},{"type":"segment","x":1,"y":2,"x2":2,"y2":1,"color":"#94a3b8","width":1.25,"dashed":true},{"type":"point","x":0,"y":1,"style":"solid","color":"#06357A"},{"type":"point","x":1,"y":2,"style":"solid","color":"#06357A"},{"type":"point","x":1,"y":0,"style":"solid","color":"#B45309","label":"(1, 0)"},{"type":"point","x":2,"y":1,"style":"solid","color":"#B45309","label":"(2, 1)"}]},{"text":"The features swap too. The $y$-intercept of $f$ is now an $x$-intercept, and the horizontal asymptote $y = 0$ of $f$ is now the vertical asymptote $x = 0$ of $f^{-1}$.","annotations":[{"type":"point","x":0,"y":1,"style":"solid","color":"#06357A","label":"y-intercept of f"},{"type":"point","x":1,"y":0,"style":"solid","color":"#B45309","label":"x-intercept of the inverse"}]}], {"width":560,"height":320}),
+  }
    return {
       props:{
+    gsFigures,
     findInverseSteps,
     proofStepsData,
     formulaSummaryData,
@@ -2859,7 +2866,7 @@ const faqQuestions = {
 
 const scopeTheme = { title: '#06357A', accent: '#2563EB', indigoSoft: '#dbeafe', warm: '#B45309' }
 
-export default function InversePage({ findInverseSteps, proofStepsData, formulaSummaryData, pitfallData,oneToOneScope, inversePairOutline, 
+export default function InversePage({ gsFigures, findInverseSteps, proofStepsData, formulaSummaryData, pitfallData,oneToOneScope, inversePairOutline, 
   seoData,
   sectionsContent,
   introContent,
@@ -3106,6 +3113,8 @@ $$f(a) = b \\iff f^{-1}(b) = a$$
         link:sectionsContent.obj10.link,
         content:[
           sectionsContent.obj10.content,
+          <GraphSteps key={'gs-inverseMirror'} steps={gsFigures.inverseMirror} caption={"Reflecting the graph of $f(x) = 2^x$ across the line $y = x$ gives the graph of its inverse."} calculatorHref="/functions/calculators/graphing-calculator" />,
+          "So nothing new has to be computed to draw an inverse. Fold the picture along $y = x$ and the graph of $f^{-1}$ is already there.", /* gs-remark: the closing words after the small graph */
         ]
     },
     // {

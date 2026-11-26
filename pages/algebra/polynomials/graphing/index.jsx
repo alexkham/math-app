@@ -1034,6 +1034,7 @@ export default function GraphingPage({ gsFigures, sketchingSteps, pitfallData,li
         content:[
           sectionsContent.obj2.content,
           <GraphTry key={'gs-intercepts'} picture={gsFigures.intercepts} caption="$P(x) = 3x^4 - 2x^2 + 7$ meets the $y$-axis at its constant term, $7$, and never meets the $x$-axis. Press a formula, or type your own polynomial, and count the $x$-intercepts." calculatorHref="/functions/calculators/graphing-calculator" explorerHref="/functions/visual-tools/function-explorer" />,
+          "The $y$-intercept can be read from the formula at a glance. The $x$-intercepts take real work, and they say the most about the graph.", /* gs-remark: the closing words after the small graph */
         ]
     },
 

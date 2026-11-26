@@ -660,6 +660,7 @@ import FormulaAnatomy from '@/app/components/infographics/FormulaAnatomy/Formula
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import probEventsNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/probability-events-rules'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table overviewTable ("Where Bayes' Theorem Fits — At a Glance"); converted from the table's own cells.
 const fm_overviewTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Concept","features":[{"id":"c1","name":"What Bayes' theorem draws from it","type":"text"},{"id":"c2","name":"What Bayes' theorem adds in return","type":"text"}],"items":[{"id":"r1","name":"[Conditional probability](!/probability/conditional-probability)","values":{"c1":"the basic mechanism of conditioning on an event","c2":"a way to reverse the direction of conditioning — from P(B|A) to P(A|B)"}},{"id":"r2","name":"[Total probability](!/probability/total-probability)","values":{"c1":"a way to express P(B) as a sum across mutually exclusive hypotheses","c2":"the denominator that keeps the posterior coherent across all hypotheses"}},{"id":"r3","name":"Chain rule","values":{"c1":"a decomposition of the joint probability of A and B","c2":"a re-factoring of that decomposition that exposes the inverse conditional"}},{"id":"r4","name":"[Independence](!/probability/independence)","values":{"c1":"cases where P(B|A) equals P(B)","c2":"a structural simplification: the formula collapses and the update becomes trivial"}},{"id":"r5","name":"Prior knowledge","values":{"c1":"an initial assessment of how likely each hypothesis is","c2":"a principled rule for revising that prior in light of evidence"}}]};
@@ -1752,6 +1753,7 @@ The numerator of Bayes' theorem is one of these contributions, and the denominat
     secondaryNavTitle="Other Pages in Probability Section" 
    
    />
+   <LessonLinks url="/probability/bayes-theorem" />
    <br/>
    <br/>
    <br/>

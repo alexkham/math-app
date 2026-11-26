@@ -61,6 +61,12 @@ const allInOneCardsData = [
   { id: 2, title: 'Function Explorer', summary: 'Every property of one function, worked out together', content: 'Everything about one function in one place: domain, range, roots, symmetry, asymptotes, where it rises and falls, derivatives, and a comparison with a second function.', icon: '', link: '/functions/visual-tools/function-explorer', linkTitle: 'Open the Function Explorer' }
 ]
 
+// the two calculators of the spread of a distribution (Graph Studio pages)
+const spreadCardsData = [
+  { id: 1, title: 'Variance Calculator', summary: 'Variance and standard deviation of a data set or of a probability distribution', content: 'Type a list of numbers and get the mean, the population and sample variance and both standard deviations, with every step. Or type the values of a random variable with their probabilities and get the expected value, the variance and the standard deviation. The spread is drawn around the mean.', icon: '', link: '/probability/calculators/variance-calculator', linkTitle: 'Open the Variance Calculator' },
+  { id: 2, title: 'Chebyshev and Markov Inequality Calculator', summary: 'Bound a probability from the mean and the standard deviation alone', content: 'With Chebyshev\'s inequality, type the mean, the standard deviation and k to get the interval and the least probability inside it. With Markov\'s inequality, type the mean and a threshold to get the most probability above it. Each step is shown with a picture.', icon: '', link: '/probability/calculators/chebyshev-markov-inequality-calculator', linkTitle: 'Open the Inequality Calculator' }
+]
+
 export async function getStaticProps(){
 
   const keyWords = [
@@ -875,6 +881,11 @@ export default function ProbabilityCalculatorsHub({seoData, miniCards, staticCar
         
         <div id="expected-value" style={{scrollMarginTop: '100px'}}>
           <StaticCards cards={expectedValueCardsData} theme="elegant" layout="grid" />
+        </div>
+        <br/>
+
+        <div id="variance-and-inequalities" style={{scrollMarginTop: '100px'}}>
+          <StaticCards cards={spreadCardsData} theme="elegant" layout="grid" />
         </div>
         <br/>
         <br/>

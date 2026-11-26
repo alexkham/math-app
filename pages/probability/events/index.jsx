@@ -600,6 +600,7 @@ const cm_eventsPath = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Events at a Glance"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Aspect","features":[{"id":"c1","name":"Statement","type":"text"},{"id":"c2","name":"Note / example","type":"text"}],"items":[{"id":"r1","name":"What it is","values":{"c1":"a subset of the [sample space](!/probability/sample-space) — a meaningful collection of outcomes","c2":"A ⊆ Ω"}},{"id":"r2","name":"Construction","values":{"c1":"group outcomes that share a meaningful condition","c2":"\"result is even\", \"sensor triggers\", \"value > threshold\""}},{"id":"r3","name":"Set-theoretic view","values":{"c1":"events are sets; every set operation has a probabilistic reading","c2":"Venn diagrams visualize event relationships"}},{"id":"r4","name":"Combining events","values":{"c1":"union = \"or\", intersection = \"and\", complement = \"not\"","c2":"A ∪ B, A ∩ B, A$^{c}$"}},{"id":"r5","name":"Relations between events","values":{"c1":"subset, equality, disjointness, partition","c2":"the structural language for comparisons"}},{"id":"r6","name":"Probability attachment","values":{"c1":"probabilities attach to events, not to outcomes in isolation","c2":"disjoint events add; overlapping ones interact through the overlap"}},{"id":"r7","name":"[Independence](!/probability/independence)","values":{"c1":"events whose occurrence patterns do not interact","c2":"knowing A occurred does not update beliefs about B"}},{"id":"r8","name":"[Conditioning](!/probability/conditional-probability)","values":{"c1":"restricts attention to a smaller universe inside another event","c2":"foundation of conditional probability and Bayes' reasoning"}}]};
@@ -1665,6 +1666,7 @@ The formula also tests a common hunch: a six comes up on one roll in six, so six
     secondaryNavMode="siblings"  // or "siblings"
     secondaryNavTitle="Other Pages in Probability Section" 
    />
+   <LessonLinks url="/probability/events" />
    <br/>
    <br/>
    <br/>

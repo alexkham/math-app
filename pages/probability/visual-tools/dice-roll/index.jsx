@@ -16,6 +16,7 @@ import ExplanationDetails from '@/app/components/ExplanationDetails'
 import ToolDemoPlayer from '@/app/components/demo-player/ToolDemoPlayer'
 import { processContent } from '@/app/utils/contentProcessor'
 import { getRelatedTools } from '@/app/utils/getRelatedTools'
+import ToolLinks from '@/app/components/graph-studio/pages/ToolLinks.jsx'
 
 
 // Surfaced on the /probability hub via buildSectionData extraction
@@ -698,6 +699,7 @@ export default function DiceRollVisualizersPage({ instructions, demos,relatedToo
       />
       <br/>
       <br/>
+      <ToolLinks url="/probability/visual-tools/dice-roll" style={{ maxWidth: 1180, margin: '14px auto 24px' }} />
       <SectionTableOfContents sections={genericSections}/>
       <br/>
       <br/>

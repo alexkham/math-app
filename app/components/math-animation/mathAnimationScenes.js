@@ -1,6 +1,8 @@
-// mathAnimationScenes_v2.js
+// mathAnimationScenes.js
 // Scenes as data for MathAnimation. Each factory takes options and returns a scene object,
 // so one scene definition serves many pages: matrixMultiplyScene({ a: [[2, 0], [1, 3]], b: [[1, 4], [5, 2]] }).
+// Every scene carries steps: [{ at, title, text }] for MathAnimationFrame. "at" is the clock
+// position (0..1) where the step begins. The engine itself ignores steps.
 
 const clamp01 = (value) => Math.max(0, Math.min(1, value));
 const seg = (t, a, b) => clamp01((t - a) / (b - a));
@@ -78,6 +80,7 @@ export function matrixMultiplyScene(options = {}) {
     size = 28,
     rowGap = 70,
     arc = 26,
+    stepDetail,
   } = options;
 
   const B = Array.isArray(b[0]) ? b : b.map((value) => [value]);
@@ -195,8 +198,49 @@ export function matrixMultiplyScene(options = {}) {
     )));
   }
 
+  // Explanation steps. 'pair' gives one step per product, 'entry' one per result entry.
+  const detail = stepDetail || (terms <= 6 ? 'pair' : 'entry');
+  const stepSpan = (qEnd - qStart) / terms;
+  const isVector = pCols === 1;
+  const steps = [{
+    at: 0,
+    title: 'Set up',
+    text: isVector
+      ? 'The matrix acts on the vector. The result has one entry for each row of the matrix.'
+      : 'Each entry of the result combines one row of the first matrix with one column of the second.',
+  }];
+  let done = 0;
+  range(m).forEach((i) => range(pCols).forEach((c) => {
+    const where = 'Row ' + (i + 1) + (isVector ? '' : ', column ' + (c + 1));
+    const partner = isVector ? 'the vector' : 'column ' + (c + 1);
+    const product = (j) => '(' + fa[i][j] + ')(' + fb[j][c] + ')';
+    if (detail === 'entry') {
+      steps.push({
+        at: qStart + done * stepSpan,
+        title: where,
+        text: 'Pair each entry of row ' + (i + 1) + ' with the matching entry of ' + partner
+          + ' and add the products: ' + range(n).map(product).join(' + ') + '.',
+      });
+    } else {
+      range(n).forEach((j) => steps.push({
+        at: qStart + (done + j) * stepSpan,
+        title: where + ', pair ' + (j + 1),
+        text: j === 0
+          ? 'Take ' + fa[i][j] + ' from row ' + (i + 1) + ' and ' + fb[j][c] + ' from ' + partner
+            + '. They form the product ' + product(j) + '.'
+          : 'Pair ' + fa[i][j] + ' with ' + fb[j][c] + ' and add the product ' + product(j) + '.'
+            + (j === n - 1 ? ' This entry of the result is complete.' : ''),
+      }));
+    }
+    done += n;
+  }));
+  steps.push(doCollapse
+    ? { at: eStart, title: 'Result', text: 'Each sum of products is worked out to a single number.' }
+    : { at: qEnd, title: 'Result', text: 'Every entry of the result is a sum of products, one row combined with one ' + (isVector ? 'vector.' : 'column.') });
+
   return {
     duration,
+    steps,
     height: ph,
     view: { px: [pw, ph], shift: (p) => [((LR.right - LN.right) / 2) * smooth(seg(p.e, 0.3, 0.8)), 0] },
     params: { a0: 0, q: 0, e: 0 },
@@ -218,8 +262,28 @@ export function linearTransformScene(options = {}) {
     matrix[2] * p.k,
     1 + (matrix[3] - 1) * p.k,
   ];
+  const det = matrix[0] * matrix[3] - matrix[2] * matrix[1];
+  const steps = [
+    { at: 0, title: 'The grid', text: 'Start with the standard grid of the plane.' },
+    { at: 0.2, title: 'Basis vectors', text: 'i and j are the unit vectors along the two axes.' },
+    { at: 0.35, title: 'Unit square', text: 'The square they span has area 1.' },
+    {
+      at: 0.5,
+      title: 'Apply the matrix',
+      text: 'The whole plane moves so that i lands on (' + formatEntry(matrix[0]) + ', ' + formatEntry(matrix[1])
+        + ') and j lands on (' + formatEntry(matrix[2]) + ', ' + formatEntry(matrix[3])
+        + '). Grid lines stay parallel and evenly spaced.',
+    },
+    {
+      at: 0.9,
+      title: 'Result',
+      text: 'The unit square has become a parallelogram of area ' + formatEntry(Math.abs(det))
+        + ', the absolute value of the determinant.',
+    },
+  ];
   return {
     duration,
+    steps,
     view: { x: [-7.1, 7.1], y: [-3.96, 3.96], equal: true },
     params: { g: 0, v: 0, s: 0, k: 0 },
     tracks: [
@@ -252,8 +316,25 @@ export function derivativeScene(options = {}) {
     duration = 9000,
   } = options;
   const slope = (h) => (h > 1e-4 ? (fn(a + h) - fn(a)) / h : (fn(a + 1e-4) - fn(a - 1e-4)) / 2e-4);
+  const steps = [
+    { at: 0, title: 'The curve', text: 'Plot the function.' },
+    {
+      at: 0.4,
+      title: 'Secant line',
+      text: 'Pick two points on the curve, at x = ' + formatEntry(a) + ' and x = ' + formatEntry(a)
+        + ' + h. The line through them has slope rise over run.',
+    },
+    { at: 0.5, title: 'Shrink h', text: 'Move the second point toward the first. The secant line turns as h gets smaller.' },
+    {
+      at: 0.9,
+      title: 'Tangent',
+      text: 'As h reaches 0 the secant becomes the tangent. Its slope, ' + slope(0).toFixed(2)
+        + ', is the derivative at x = ' + formatEntry(a) + '.',
+    },
+  ];
   return {
     duration,
+    steps,
     view,
     params: { g: 0, c: 0, s: 0, h: h0 },
     tracks: [
@@ -295,7 +376,7 @@ export function riemannScene(options = {}) {
     fn = (x) => 1.7 + 0.9 * Math.sin(1.3 * x) + 0.12 * x,
     from = 0.5,
     to = 3.9,
-    steps = [4, 8, 16, 32, 64],
+    steps: counts = [4, 8, 16, 32, 64],
     domain = [0, 4.2],
     view = { x: [0, 4.4], y: [0, 3.5], equal: false, pad: [28, 30, 45, 56] },
     duration = 9000,
@@ -307,15 +388,31 @@ export function riemannScene(options = {}) {
     return total;
   };
   const area = sum(4000, 0.5);
-  const last = steps.length - 1;
+  const last = counts.length - 1;
+  const steps = [
+    { at: 0, title: 'The curve', text: 'Plot the function.' },
+    {
+      at: 0.4,
+      title: 'Rectangles',
+      text: 'Approximate the area under the curve from ' + formatEntry(from) + ' to ' + formatEntry(to)
+        + ' with ' + counts[0] + ' rectangles.',
+    },
+    {
+      at: 0.4 + 0.45 / counts.length,
+      title: 'Refine',
+      text: 'Use more, thinner rectangles. The gaps shrink and the sum gets closer to the true area.',
+    },
+    { at: 0.87, title: 'Exact area', text: 'In the limit the rectangles fill the region exactly: area = ' + area.toFixed(3) + '.' },
+  ];
   return {
     duration,
+    steps,
     view,
     params: { g: 0, c: 0, q: 0, e: 0 },
     tracks: [
       { param: 'g', to: 1, start: 0, end: 0.15 },
       { param: 'c', to: 1, start: 0.15, end: 0.38 },
-      { param: 'q', to: steps.length, start: 0.4, end: 0.85, ease: 'linear' },
+      { param: 'q', to: counts.length, start: 0.4, end: 0.85, ease: 'linear' },
       { param: 'e', to: 1, start: 0.87, end: 0.97 },
     ],
     derive: (p) => {
@@ -331,7 +428,7 @@ export function riemannScene(options = {}) {
         fn,
         from,
         to,
-        n: (p) => steps[Math.max(0, p.idx - 1)],
+        n: (p) => counts[Math.max(0, p.idx - 1)],
         opacity: (p) => (p.idx > 0 ? p.on * (1 - p.fin) * (1 - p.e) : 0),
       },
       {
@@ -339,7 +436,7 @@ export function riemannScene(options = {}) {
         fn,
         from,
         to,
-        n: (p) => steps[p.idx],
+        n: (p) => counts[p.idx],
         grow: (p) => (p.idx === 0 ? smooth(Math.min(1, p.u * 1.5)) : 1),
         opacity: (p) => p.on * (p.idx === 0 ? 1 : p.fin) * (1 - p.e),
       },
@@ -349,7 +446,7 @@ export function riemannScene(options = {}) {
         type: 'readout',
         lines: (p) => (p.e > 0.5
           ? ['n → ∞', { text: 'area = ' + area.toFixed(3), color: 'accent' }]
-          : ['n = ' + steps[p.idx], { text: 'sum = ' + sum(steps[p.idx], 0).toFixed(3), color: 'accent' }]),
+          : ['n = ' + counts[p.idx], { text: 'sum = ' + sum(counts[p.idx], 0).toFixed(3), color: 'accent' }]),
         opacity: (p) => p.on,
       },
     ],

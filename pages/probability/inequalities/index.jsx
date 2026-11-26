@@ -691,6 +691,7 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Featured Inequalities at a Glance"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Inequality","features":[{"id":"c1","name":"Applies to","type":"text"},{"id":"c2","name":"Information used","type":"text"},{"id":"c3","name":"Statement","type":"text"},{"id":"c4","name":"What it bounds","type":"text"},{"id":"c5","name":"Tightness","type":"text"}],"items":[{"id":"r1","name":"Markov","values":{"c1":"non-negative random variables","c2":"[E[X]](!/probability/expected-value) only","c3":"P(X ≥ a) ≤ E[X] / a, for any a > 0","c4":"upper tail of a non-negative variable","c5":"very broad; usually loose"}},{"id":"r2","name":"Chebyshev","values":{"c1":"any X with finite [variance](!/probability/variance)","c2":"E[X] and Var(X)","c3":"P(|X − μ| ≥ kσ) ≤ 1 / k², for any k > 0","c4":"two-sided deviation from the mean","c5":"sharper than Markov under the stronger assumption"}}]};
@@ -1675,6 +1676,7 @@ export default function ProbabilityInequalitiesPage({ pitfallData,
     secondaryNavMode="siblings"  // or "siblings"
     secondaryNavTitle="Other Pages in Probability Section" 
    />
+   <LessonLinks url="/probability/inequalities" />
    <br/>
    <br/>
    <br/>

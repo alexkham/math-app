@@ -1,12 +1,12 @@
-// MathAnimationFrame_v1.jsx
+// MathAnimationFrame.jsx
 // Styled wrapper around the MathAnimation engine: a card with the animation, step explanations
 // that follow the clock, and step-aware controls. The core component is not modified; this file
 // drives the engine through its exported renderFrame function and runs its own clock.
-// Full reference: MathAnimationFrame_docs_v1.md
+// Full reference: MathAnimation.md
 //
 // Usage:
-//   import MathAnimationFrame from './MathAnimationFrame_v1';
-//   import { scenes, matrixMultiplyScene } from './mathAnimationScenes_v3';
+//   import MathAnimationFrame from './MathAnimationFrame';
+//   import { scenes, matrixMultiplyScene } from './mathAnimationScenes';
 //
 //   <MathAnimationFrame scene={scenes.matrixMultiply} title="Matrix times vector" />
 //   <MathAnimationFrame scene={scenes.derivative} explanationPosition="bottom" explanationStyle="caption" />
@@ -16,8 +16,8 @@
 // where "at" is the clock position (0..1) at which the step begins.
 
 import React, { useEffect, useRef, useState } from 'react';
-import { renderFrame } from './MathAnimation_v2';
-import { resolveTheme } from './mathAnimationThemes_v2';
+import { renderFrame, onRedrawRequest } from './MathAnimation';
+import { resolveTheme } from './mathAnimationThemes';
 
 const DEFAULT_UI = {
   cardBg: '#ffffff',
@@ -233,6 +233,7 @@ export default function MathAnimationFrame(props) {
 
     measure();
     raf = requestAnimationFrame(frame);
+    const stopRedraw = onRedrawRequest(draw);
 
     const resizeObserver = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null;
     if (resizeObserver) {
@@ -251,6 +252,7 @@ export default function MathAnimationFrame(props) {
 
     return () => {
       cancelAnimationFrame(raf);
+      stopRedraw();
       if (resizeObserver) resizeObserver.disconnect();
       if (viewObserver) viewObserver.disconnect();
     };

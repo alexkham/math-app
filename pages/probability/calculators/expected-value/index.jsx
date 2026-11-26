@@ -6,6 +6,7 @@ import React from 'react'
 import '../../../../pages/pages.css'
 import Head from 'next/head'
 import Link from 'next/link'
+import ToolLinks from '@/app/components/graph-studio/pages/ToolLinks.jsx'
 
 export async function getStaticProps(){
 
@@ -429,6 +430,7 @@ export default function ExpectedValueCalculatorsPage({seoData, sectionsContent, 
       </div>
 
       <br/>
+      <ToolLinks url="/probability/calculators/expected-value" style={{ maxWidth: 1180, margin: '14px auto 24px' }} />
       <SectionTableOfContents sections={genericSections}/>
       <br/>
       <br/>

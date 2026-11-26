@@ -35,7 +35,7 @@ const median = list => { const s = list.filter(fin).map(Math.abs).sort((p, q) =>
 // ---------- writing numbers ----------
 // A number that is really a whole number, a simple fraction, a simple multiple
 // of π or e is written exactly; anything else with four decimals.
-function nice(v, tol = 5e-7) {
+export function nice(v, tol = 5e-7) {
   const t = tol * Math.max(1, Math.abs(v));
   const r = Math.round(v);
   if (Math.abs(v - r) < t) return { tex: String(Object.is(r, -0) ? 0 : r), value: r, exact: true };

@@ -692,6 +692,8 @@ const cm_cdfPath = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB"
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
 import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
+import { GraphSliders } from '@/app/components/graph-studio/lesson'
+import { scenePicture } from '@/app/components/graph-studio/lesson-build'
 
 // FeatureMatrix 2026-11-14: replaces the table overviewTable ("CDF Across the Three Cases"); converted from the table's own cells.
 const fm_overviewTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Variable type","features":[{"id":"c1","name":"CDF shape","type":"text"},{"id":"c2","name":"How it changes","type":"text"},{"id":"c3","name":"Companion function","type":"text"}],"items":[{"id":"r1","name":"[Discrete](!/probability/distributions/discrete)","values":{"c1":"step function — flat between values, jumps at possible values","c2":"increases only at the possible values of X","c3":"PMF — jump size at x equals p$_{X}$(x)"}},{"id":"r2","name":"[Continuous](!/probability/distributions/continuous)","values":{"c1":"smooth, continuously increasing curve, no jumps","c2":"increases continuously across the real line","c3":"PDF — slope of the CDF equals f$_{X}$(x)"}},{"id":"r3","name":"Mixed","values":{"c1":"combines flat regions, smooth segments, and isolated jumps","c2":"jumps at discrete masses and smooth growth over continuous parts","c3":"partial PMF (at the masses) and partial PDF (over the continuous parts)"}}]};
@@ -1534,8 +1536,13 @@ $$= \\frac{4}{6} - \\frac{1}{6} = \\frac{1}{2}$$`],
     ],
   };
 
+  // small graphs for this lesson (Graph Studio lesson figures)
+  const gsFigures = {
+    cdfRising: scenePicture({"expressions":[{"text":"k = 1","slider":{"min":0.2,"max":3,"step":0}},{"text":"y = 1 - e^(-k*x) {x >= 0}","color":"#2563EB","width":2.5},{"text":"y = 0 {x \u003c 0}","color":"#2563EB","width":2.5},{"text":"y = 1","color":"#94a3b8","width":1.25,"dashed":true}],"view":{"cx":2,"cy":0.5,"ux":0.0125,"uy":0.005}}, {"width":560,"height":320}),
+  }
   return {
     props: {
+    gsFigures,
     formulaSummaryData,
     pitfallData,
     demoUnits,
@@ -1559,7 +1566,7 @@ $$= \\frac{4}{6} - \\frac{1}{6} = \\frac{1}{2}$$`],
   }
 }
 
-export default function PageTemplate({ formulaSummaryData, pitfallData,
+export default function PageTemplate({ gsFigures, formulaSummaryData, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -1776,6 +1783,8 @@ export default function PageTemplate({ formulaSummaryData, pitfallData,
         link:'',
         content:[
             sectionsContent.visual.content,
+          <GraphSliders key={'gs-cdfRising'} picture={gsFigures.cdfRising} caption={"The CDF of an exponential waiting time with rate $k$. It starts at $0$, rises as more values are included, and approaches $1$. The height at any point is the probability of a value at or below it; a larger $k$ makes the probability build up sooner."} calculatorHref="/functions/calculators/graphing-calculator" />,
+          "A CDF never goes down, because probability that has been counted cannot be lost. It only climbs, from $0$ toward $1$.", /* gs-remark: the closing words after the small graph */
         ]
     },
     {

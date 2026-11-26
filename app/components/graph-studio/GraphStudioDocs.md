@@ -345,6 +345,29 @@ Every page file carries the data its hub card is drawn from, in `seoData`: `name
 Complex numbers joined on 2026-11-24 with a new section, `/complex-numbers/calculators` (hub and two pages). The Polar Form Calculator (`polar-form-calculator`, two tabs: rectangular to polar, polar to rectangular) pairs with the Polar-Rectangular Converter tool; the Euler's Formula Calculator (`eulers-formula-calculator`) pairs with the Euler's Formula Explorer. Their three tasks are in `engine/compute-complex.js`: `topolar` (a, b: modulus, argument, polar and exponential form), `torect` (h as the modulus r, x0 as the argument: a + bi), `euler` (x0 as the angle: the value of e to the power iθ, its conjugate, the point on the unit circle). None takes a function. The other nine complex numbers tools are not about functions and have no calculators. Both complex numbers hubs list the two all-in-one tools.
 The other complex numbers tools got their calculators on 2026-11-25 (seven pages in `/complex-numbers/calculators`): adding and subtracting, multiplying, dividing, conjugate, distance and midpoint, De Moivre (powers and roots) and powers of i. Their nine tasks are in `engine/compute-complex-arithmetic.js` (`cadd`, `csub`, `cmul`, `cdiv`, `conj`, `cdist`, `cpower`, `croots`, `ipower`); the first number is a + bi, the second h + ki, a whole number n is x0. The Complex Number Explorer pairs with the Polar Form Calculator. An answer may carry `fit` (how far its picture reaches from the origin): the Calculator with graph shell then zooms out in steps so that all of it is on screen.
 
+## The remaining pairs (2026-11-25)
+
+Every visual tool of the six linked sections now has a calculator. What was added:
+
+| Section | New pages | Tasks (file) |
+| --- | --- | --- |
+| Calculus, Functions | increasing-decreasing-intervals, second-derivative, antiderivative (calculus); positive-negative-intervals, bounded-function (functions) | `monotonic`, `signchart`, `bounds`, `secondderivative`, `antiderivative` (`engine/compute-shape.js`) |
+| Calculus | the visual tool `/calculus/visual-tools/area-between-curves` | concept data `shells/concepts/area-between.js` |
+| Trigonometry | reference-angle, complementary-supplementary-angle, arc-length-sector-area, double-angle, half-angle, triple-angle, trig-identities (four tabs), triangle (three tabs) | thirteen tasks in `engine/compute-trig-angles.js` |
+| Probability | variance (two tabs), chebyshev-markov-inequality (two tabs) | `datavariance`, `distvariance`, `chebyshev`, `markov` (`engine/compute-probability.js`) |
+
+The older probability calculators (basic, two-events, three-events, conditional-probability, joint-probability, bayes-calculator, expected-value) were paired with their tools as they are; each got the link block.
+
+Notes for whoever extends this:
+
+- **The antiderivative** is found by rules, not by a computer algebra system: sums, constant multiples, polynomials, powers and roots of a linear bracket, 1/x, sin, cos, tan, sinh, cosh, exponentials and ln of a linear bracket, 1/(x² + 1). Every formula is checked by differentiating it numerically; anything else is refused with a message. The answer is kept as terms (a number times a body), which is what lets it be written as x⁴/4 − 3x²/2.
+- **Intervals** (rise and fall, sign) come from the analysis window [−10, 10]; an end at the edge of the window is written as running on for ever, and a periodic function lists one stretch near 0.
+- **A pair that is not about functions of x** carries `allInOne: false` in `toolLinks.js`: its pages do not offer the two all-in-one tools and those do not list it (events, variance, angles and triangles, arithmetic with complex numbers).
+- **Lists of numbers**: a task entry with `lists: true` turns the two formula boxes into plain text boxes (`boxLabels`, `fieldTex` name them) and draws no row for them. An answer may bring `view` (the whole view, for a chart not centred on the origin) or `fit`.
+- **Triangle tabs** use different input keys so that switching tabs keeps sensible numbers: SSS a, b, h; SAS a, b, x0; ASA a, x0, k.
+- **Page files** of this batch were written from descriptions by `%TEMP%/brief-edit/pagegen.py` (called from c43, c46, c49); the files are ordinary pages and are edited by hand afterwards.
+- In a concept tool only the sliders named in `concept.sliders` are values; a fixed number needed by marks and texts is given as a hidden constant function (`P(x) = -1`) and read as `P(0)` in `derived`.
+
 ## Lesson pages in the network
 
 `pages/lessonLinks.js` is the one list of which lesson page goes with which calculators and visual tools (`LESSONS`: address, name, `pages`, `allInOne`). Two things are drawn from it:
@@ -355,6 +378,14 @@ The other complex numbers tools got their calculators on 2026-11-25 (seven pages
 79 lesson pages carry the block (functions 12, calculus 20, trigonometry 5, algebra 24, probability 7, complex numbers 11). `/calculus/derivatives/techniques` is a hub-style page with no table of contents and is not in the list. Helpers: `lessonLinksFor(url)`, `lessonsOf(url)`, `unknownLessonPages()` (should be empty). Checker: `%TEMP%/brief-edit/lesson-check.cjs`.
 
 Small tools on lesson pages (the lesson figures of "Figures in a lesson") were placed as a pilot of three on 2026-11-25, each in a section that held text only: step by step on `/calculus/derivatives/function` (section "Graphing f' from f"), a slider on `/algebra/logarithms/graphs` ("Domain and Range on the Graph"), a formula box on `/algebra/polynomials/graphing` ("Intercepts"). Each page builds its figure in `getStaticProps` as `gsFigures` and passes it as a prop. Most lesson sections already hold a diagram or a demonstration unit, so free places are few.
+
+The rollout followed on 2026-11-25: 24 more small graphs on 20 lesson pages (functions 6, calculus 9, algebra 7, probability 2), which with the pilot makes 27 on 22 pages. How the places were found: a script listed the 119 sections of the 79 linked lessons whose content is text only; every candidate text was read; a graph was placed only where the text describes something a graph of a function shows (a reflection, a limit, a moving vertex, a family with a parameter). Sections of rules, worked algebra and all complex numbers sections were left. Kinds in the rollout: step by step 7, slider 8, picture that wakes up 7, formula box 2; the list is `gs-specs.mjs`.
+
+The tools for this are kept outside the repository, in `%TEMP%/brief-edit`: `free-sections2.mjs` (lists text-only sections), `gs-specs.mjs` (one entry per graph: page, section id, kind, scene, steps, caption), `gs-plant.mjs` (checks that every row can be read and every figure builds, then plants: a `gsFigures` object in `getStaticProps`, the prop, the import, and one line after the section's text; `--write` to plant), `gs-check.mjs` (opens each page, uses each graph once, takes a picture). A page that already has `gsFigures` gets the new entries added to it.
+
+A section never ends on the graph itself (owner, 2026-11-26): right after each small graph comes one short paragraph of two sentences, a remark on what the reader has just seen. It is a plain string in the section's content, marked `/* gs-remark */`; the 27 were placed by `gs-remarks.mjs`.
+
+Writing rules that came up: a product with a slider letter is written with `*` (`a*x^3`, `(x - p)*(x - q)`); a piece of a function is a row with a restriction (`y = x + 1 {x < 1}`); a point that follows a slider is a row `(a, a^2)`; a caption goes in as `caption={"…"}` so that backslashes are written as in any JavaScript string.
 
 ## Home sections of the function families
 

@@ -670,6 +670,7 @@ import probLimitsNotationSheet from '@/app/components/infographics/NotationCheat
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Chebyshev's Inequality at a Glance"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Aspect","features":[{"id":"c1","name":"Statement","type":"text"},{"id":"c2","name":"Note / example","type":"text"}],"items":[{"id":"r1","name":"Applies to","values":{"c1":"any random variable with finite mean and finite variance","c2":"no symmetry, shape, or boundedness assumed; discrete or continuous"}},{"id":"r2","name":"Information used","values":{"c1":"[E[X]](!/probability/expected-value) and [Var(X)](!/probability/variance)","c2":"one extra moment beyond Markov"}},{"id":"r3","name":"Statement","values":{"c1":"P(|X − μ| ≥ kσ) ≤ 1 / k², for any k > 0","c2":"equivalently, P(|X − μ| ≥ ε) ≤ σ² / ε²"}},{"id":"r4","name":"What it bounds","values":{"c1":"two-sided deviation from the mean","c2":"covers both tails simultaneously, unlike Markov"}},{"id":"r5","name":"Plain reading","values":{"c1":"small variance ⟹ large deviations from μ must be rare","c2":"a guarantee, not a description of typical behaviour"}},{"id":"r6","name":"Why it improves on Markov","values":{"c1":"applies Markov to (X − μ)² and converts variance into a tail bound","c2":"tighter bound while still distribution-free"}},{"id":"r7","name":"Typical role","values":{"c1":"bound deviations, analyze averages and estimators","c2":"first meaningful bound when only mean and variance are known"}},{"id":"r8","name":"Key application","values":{"c1":"classical proof of the [Law of Large Numbers](!/probability/large-numbers-law)","c2":"Var(X̄ₙ) = σ² / n shrinks ⟹ concentration around μ"}},{"id":"r9","name":"Limitation","values":{"c1":"sees only variance, not shape, symmetry, or tail behaviour","c2":"two distributions with the same σ² receive the same bound"}}]};
@@ -1697,6 +1698,7 @@ In the die example the quantity being controlled is the average of the rolls, an
    <br/>
    <br/>
    <SectionTableOfContents sections={genericSections}/>
+   <LessonLinks url="/probability/inequalities/chebyshev" />
    <br/>
    <br/>
    <br/>

@@ -681,6 +681,7 @@ import probLimitsNotationSheet from '@/app/components/infographics/NotationCheat
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Markov's Inequality at a Glance"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Aspect","features":[{"id":"c1","name":"Statement","type":"text"},{"id":"c2","name":"Note / example","type":"text"}],"items":[{"id":"r1","name":"Applies to","values":{"c1":"non-negative random variables with finite expectation","c2":"no symmetry, boundedness, or continuity assumed"}},{"id":"r2","name":"Information used","values":{"c1":"[E[X]](!/probability/expected-value) only","c2":"no variance, no higher moments, no distribution shape"}},{"id":"r3","name":"Statement","values":{"c1":"P(X ≥ a) ≤ E[X] / a, for any a > 0","c2":"the bound depends only on E[X] and the threshold a"}},{"id":"r4","name":"What it bounds","values":{"c1":"upper tail of a non-negative variable","c2":"one-sided: bounds only the upper tail P(X ≥ a) (by complement, P(X < a) ≥ 1 − E[X]/a)"}},{"id":"r5","name":"Plain reading","values":{"c1":"large values cannot occur too frequently if the average is small","c2":"a constraint, not an approximation"}},{"id":"r6","name":"Typical role","values":{"c1":"quick baseline bound, first step in proofs","c2":"rarely the final result; refined by stronger inequalities"}},{"id":"r7","name":"Tightness","values":{"c1":"very broad; usually loose","c2":"ignores how mass is distributed around the mean"}},{"id":"r8","name":"When it breaks down","values":{"c1":"threshold a near E[X] makes the bound ≥ 1 and useless","c2":"also loose for light-tailed or tightly concentrated X"}},{"id":"r9","name":"Natural refinement","values":{"c1":"apply Markov to (X − μ)² and use [Var(X)](!/probability/variance)","c2":"this gives Chebyshev's inequality"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 
 // Skills list 2026-11-14: every skill links to its how-to page in the Methods tier.
@@ -1720,6 +1721,7 @@ For $X$ equal to $-10$ or $10$ with probability $\\frac{1}{2}$ each, the bound g
    <br/>
    <br/>
    <SectionTableOfContents sections={genericSections}/>
+   <LessonLinks url="/probability/inequalities/markov" />
    <br/>
    <br/>
    <br/>

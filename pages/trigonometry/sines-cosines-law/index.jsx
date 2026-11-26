@@ -947,6 +947,7 @@ import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet
 import trigonometryNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/trigonometry'
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary: Configuration to Solving Strategy"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Configuration","features":[{"id":"c1","name":"What is given","type":"text"},{"id":"c2","name":"Start with","type":"text"},{"id":"c3","name":"Then use","type":"text"},{"id":"c4","name":"Number of solutions","type":"text"}],"items":[{"id":"r1","name":"AAS","values":{"c1":"two angles and a non-included side","c2":"A + B + C = 180° to get the third angle","c3":"Law of Sines for remaining sides","c4":"1 (unique)"}},{"id":"r2","name":"ASA","values":{"c1":"two angles and the included side","c2":"A + B + C = 180° to get the third angle","c3":"Law of Sines for remaining sides","c4":"1 (unique)"}},{"id":"r3","name":"SSA","values":{"c1":"two sides and an angle opposite one of them","c2":"Law of Sines for the unknown sine","c3":"check both supplementary angle solutions","c4":"0, 1, or 2 (ambiguous case)"}},{"id":"r4","name":"SAS","values":{"c1":"two sides and the included angle","c2":"Law of Cosines for the third side","c3":"Law of Sines for remaining angles","c4":"1 (unique)"}},{"id":"r5","name":"SSS","values":{"c1":"all three sides","c2":"Law of Cosines for the largest angle","c3":"Law of Sines for remaining angles","c4":"1 if triangle inequality holds; 0 otherwise"}}]};
@@ -2335,6 +2336,7 @@ $$\\frac{\\sin A}{a} = \\frac{\\sin B}{b} = \\frac{\\sin C}{c}$$]@`,
          secondaryNavTitle="More in this Section"
 
    />
+   <LessonLinks url="/trigonometry/sines-cosines-law" />
    <br/>
    <br/>
    <br/>

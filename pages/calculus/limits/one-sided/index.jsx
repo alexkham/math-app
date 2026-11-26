@@ -1982,6 +1982,8 @@ import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMa
 const fm_obj3Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Left-hand limit at a","features":[{"id":"c1","name":"Right-hand limit at a","type":"text"},{"id":"c2","name":"Match?","type":"verdict"},{"id":"c3","name":"Two-sided limit at a","type":"text"}],"items":[{"id":"r1","name":"exists, = L","values":{"c1":"exists, = L","c2":"yes","c3":"exists, equals L"}},{"id":"r2","name":"exists, = L₁","values":{"c1":"exists, = L₂ ≠ L₁","c2":"no","c3":"does not exist (jump-style failure)"}},{"id":"r3","name":"exists","values":{"c1":"does not exist","c2":null,"c3":"does not exist"}},{"id":"r4","name":"does not exist","values":{"c1":"exists or does not exist","c2":null,"c3":"does not exist"}}]};
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
 import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
+import { GraphPictureLive } from '@/app/components/graph-studio/lesson'
+import { scenePicture } from '@/app/components/graph-studio/lesson-build'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary: Where One-Sided Limits Are Essential"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Situation","features":[{"id":"c1","name":"Why one-sided analysis is required","type":"text"},{"id":"c2","name":"Pattern of one-sided limits","type":"text"},{"id":"c3","name":"Section","type":"text"}],"items":[{"id":"r1","name":"Piecewise function at a boundary","values":{"c1":"a different formula applies on each side of the boundary","c2":"use the left-side formula for LHL, the right-side formula for RHL; check whether they agree","c3":"5"}},{"id":"r2","name":"Jump discontinuity","values":{"c1":"function jumps from one value to another at the point","c2":"LHL = L₁, RHL = L₂, with L₁ ≠ L₂; both finite","c3":"6"}},{"id":"r3","name":"Vertical asymptote","values":{"c1":"function is unbounded near the point; signs may differ by direction","c2":"LHL = ±∞ and RHL = ±∞, possibly with opposite signs — see [limits and infinity](!/calculus/limits/infinity)","c3":"7"}},{"id":"r4","name":"Domain boundary (radicals, etc.)","values":{"c1":"function is only defined on one side of the boundary point","c2":"only one one-sided limit is meaningful; the other isn't defined","c3":"8"}},{"id":"r5","name":"Closed-interval endpoint","values":{"c1":"continuity at a or b on [a, b] can only be tested from inside the interval","c2":"continuous-from-right at a, continuous-from-left at b","c3":"10"}},{"id":"r6","name":"Corner point (one-sided derivatives)","values":{"c1":"instantaneous rate of change differs left vs right at a kink","c2":"left-derivative ≠ right-derivative ⇒ function is not differentiable at the point","c3":"11"}}]};
@@ -2961,8 +2963,13 @@ $$\\lim_{x \\to 0^-} x = 0 \\neq 1 = f(0)$$`, `So $f$ is not continuous from the
     note: { label: 'When the two sides disagree', text: 'If the one-sided limits differ, or either fails to exist, the two-sided limit does not exist, as [the connection to two-sided limits](!#3) explains.' },
   };
 
+  // small graphs for this lesson (Graph Studio lesson figures)
+  const gsFigures = {
+    rootsMeet: scenePicture({"expressions":[{"text":"y = sqrt(4 - x)","color":"#2563EB","width":2.5},{"text":"y = sqrt(x - 4)","color":"#B45309","width":2.5}],"view":{"cx":4,"cy":1,"ux":0.02,"uy":0.0125}}, {"width":560,"height":320,"annotations":[{"type":"point","x":4,"y":0,"style":"solid","color":"#06357A","label":"x = 4"}]}),
+  }
 return {
   props: {
+    gsFigures,
     formulaSummaryData,
     pitfallData,
     demoUnits,
@@ -2985,7 +2992,7 @@ return {
    }
 
 
-export default function OneSidedPage({ formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj3Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+export default function OneSidedPage({ gsFigures, formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj3Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -3146,6 +3153,8 @@ $$\\lim_{x \\to a^-} f(x)$$]@`,
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <GraphPictureLive key={'gs-rootsMeet'} picture={gsFigures.rootsMeet} caption={"$\\sqrt{4 - x}$ (blue) exists only to the left of $4$ and $\\sqrt{x - 4}$ (amber) only to the right. At $x = 4$ each can be approached from one side only."} calculatorHref="/functions/calculators/graphing-calculator" />,
+          "Each curve simply stops at $x = 4$. There is no other side to come from, so a one-sided limit is all there can be.", /* gs-remark: the closing words after the small graph */
         ]
     },
     {

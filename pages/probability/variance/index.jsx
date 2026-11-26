@@ -1018,6 +1018,7 @@ const featureMatrixData = {
 import probSpreadNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/probability-expectation-spread'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // MistakeFix (ledger) 2026-11-18: replaces the table mistakesTable (Mistake / Why it's wrong); rows and wording taken from the table.
 const conceptMistakesLedger = {
@@ -2772,6 +2773,7 @@ $$\\operatorname{Var}(X) = E\\!\\left[(X - \\mu)^2\\right]$$
    showSecondaryNav={true}
          secondaryNavMode="siblings"  // or "siblings"
          secondaryNavTitle="More in Probability Section"/>
+   <LessonLinks url="/probability/variance" />
    <br/>
    <br/>
    <br/>

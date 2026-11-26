@@ -1233,6 +1233,8 @@ import ConceptCompare from '@/app/components/infographics/ConceptCompare/Concept
 const fm_obj6Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Method","features":[{"id":"c1","name":"Procedure","type":"text"},{"id":"c2","name":"Best when","type":"text"}],"items":[{"id":"r1","name":"Method 1 — evaluate, then combine","values":{"c1":"compute f(a) and g(a) separately, then apply the operation","c2":"one-off evaluations; functions given as tables or [graphs](!/functions/graphs)"}},{"id":"r2","name":"Method 2 — combine, then evaluate","values":{"c1":"build the combined formula (f op g)(x) first, then substitute a","c2":"repeated evaluations or further analysis of the combined function"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
+import { GraphSteps } from '@/app/components/graph-studio/lesson'
+import { sceneSteps } from '@/app/components/graph-studio/lesson-build'
 
 // FeatureMatrix 2026-11-14: replaces the table obj9Table ("Graphical Interpretation"); converted from the table's own cells.
 const fm_obj9Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Sign case","features":[{"id":"c1","name":"Sum f + g","type":"text"},{"id":"c2","name":"Product f · g","type":"text"}],"items":[{"id":"r1","name":"both positive","values":{"c1":"positive — higher than either alone","c2":"positive"}},{"id":"r2","name":"opposite signs","values":{"c1":"partial cancellation","c2":"negative"}},{"id":"r3","name":"both negative","values":{"c1":"negative — more negative than either alone","c2":"positive"}},{"id":"r4","name":"either function = 0","values":{"c1":"takes the value of the other function","c2":"zero — a zero of f or g becomes a zero of fg"}}]};
@@ -2460,8 +2462,13 @@ const faqQuestions = {
     ],
   };
 
+  // small graphs for this lesson (Graph Studio lesson figures)
+  const gsFigures = {
+    differenceOfFunctions: sceneSteps({"expressions":[{"text":"y = 3x + 7","color":"#2563EB","width":2.5},{"text":"y = x^2","color":"#06357A","width":2.5},{"text":"y = -x^2 + 3x + 7","color":"#B45309","width":2.5},{"text":"y = x^2 - 3x - 7","color":"#94a3b8","width":1.75,"dashed":true}],"view":{"cx":1.5,"cy":3,"ux":0.025,"uy":0.09}}, [{"text":"Two functions: $f(x) = 3x + 7$ (the blue line) and $g(x) = x^2$ (the navy parabola).","show":[0,1]},{"text":"At every $x$ subtract the second height from the first. At $x = 1$: $10 - 1 = 9$. Doing this everywhere gives $(f - g)(x) = -x^2 + 3x + 7$ (amber).","show":[0,1,2],"annotations":[{"type":"vline","x":1,"dashed":true,"color":"#94a3b8","width":1},{"type":"point","x":1,"y":10,"style":"solid","color":"#2563EB","label":"10"},{"type":"point","x":1,"y":1,"style":"solid","color":"#06357A","label":"1"},{"type":"point","x":1,"y":9,"style":"solid","color":"#B45309","label":"9"}]},{"text":"Where the line and the parabola cross, the two heights are equal, so the difference is $0$: the amber curve meets the $x$-axis exactly there.","show":[0,1,2],"annotations":[{"type":"vline","x":-1.5414,"dashed":true,"color":"#94a3b8","width":1},{"type":"vline","x":4.5414,"dashed":true,"color":"#94a3b8","width":1},{"type":"point","x":-1.5414,"y":0,"style":"solid","color":"#B45309"},{"type":"point","x":4.5414,"y":0,"style":"solid","color":"#B45309"}]},{"text":"In the other order, $(g - f)(x) = x^2 - 3x - 7$ (dashed). Every height has changed sign: a mirror image in the $x$-axis.","show":[2,3]}], {"width":560,"height":320}),
+  }
    return {
       props:{
+    gsFigures,
     formulaSummaryData,
     pitfallData,
       arithmeticVsComposition,
@@ -2490,7 +2497,7 @@ const faqQuestions = {
 
 const compareTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' }
 
-export default function ArithmeticPage({ formulaSummaryData, pitfallData,arithmeticVsComposition, functionArithTree, quotientReduceSteps,
+export default function ArithmeticPage({ gsFigures, formulaSummaryData, pitfallData,arithmeticVsComposition, functionArithTree, quotientReduceSteps,
   seoData,
   sectionsContent,
   introContent,
@@ -2633,6 +2640,8 @@ export default function ArithmeticPage({ formulaSummaryData, pitfallData,arithme
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <GraphSteps key={'gs-differenceOfFunctions'} steps={gsFigures.differenceOfFunctions} caption={"The difference of two functions, built height by height."} calculatorHref="/functions/calculators/graphing-calculator" />,
+          "The new curve is nothing more than the gap between the two old ones. Swap the order and the gap is the same size, only counted with the opposite sign.", /* gs-remark: the closing words after the small graph */
         ]
     },
     {

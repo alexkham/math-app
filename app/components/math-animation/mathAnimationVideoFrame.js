@@ -1,20 +1,23 @@
-// mathAnimationVideoFrame_v1.js
+// mathAnimationVideoFrame.js
 // Draws one frame of a vertical video (YouTube Short, 1080 x 1920) from a MathAnimation scene:
 // site name, title, the animation, and the explanation of the current step as a caption.
 // It only draws; turning the frames into a video file is done by the export script
 // (see MathAnimation.md, "Video export").
 //
 // Usage:
-//   import { createVideo } from './mathAnimationVideoFrame_v1';
+//   import { createVideo } from './mathAnimationVideoFrame';
 //   const video = createVideo({ scene, title: 'Matrix times vector' });
 //   video.totalMs                      // length of the video in ms
 //   video.drawFrame(ctx, ms)           // ctx: 2D context of a 1080 x 1920 canvas
 //
+// A step's title and text may hold math between $ signs; it is drawn as real math.
+//
 // Everything sits inside the area YouTube leaves free on a Short: nothing in the bottom
 // 300px (title and channel overlay) and no text in the right-hand 140px beside the stage.
 
-import { renderFrame } from './MathAnimation_v2';
-import { resolveTheme } from './mathAnimationThemes_v2';
+import { renderFrame } from './MathAnimation';
+import { resolveTheme } from './mathAnimationThemes';
+import { formulaSize, drawFormulaAt } from './mathAnimationFormula';
 
 const DEFAULTS = {
   width: 1080,
@@ -55,6 +58,67 @@ function wrapLines(ctx, text, maxWidth) {
   });
   if (line) lines.push(line);
   return lines;
+}
+
+// Caption text may hold math between $ signs: 'Start with $f(x) = x^2$.'
+const hasMath = (text) => /\$[^$]+\$/.test(String(text || ''));
+
+// Splits a caption into words; a word is a run of text and math pieces with no space inside,
+// so a full stop stays attached to the formula before it.
+function mathWords(ctx, text, fontPx) {
+  const words = [];
+  let word = null;
+  (String(text).match(/\$[^$]+\$|\s+|[^\s$]+|\$/g) || []).forEach((piece) => {
+    if (/^\s+$/.test(piece)) {
+      word = null;
+      return;
+    }
+    if (!word) {
+      word = { parts: [], width: 0 };
+      words.push(word);
+    }
+    const math = piece.length > 2 && piece[0] === '$' && piece[piece.length - 1] === '$';
+    const value = math ? piece.slice(1, -1) : piece;
+    const size = math ? formulaSize(value, fontPx, true) : null;
+    const width = math ? (size ? size.width : 0) : ctx.measureText(value).width;
+    word.parts.push({ math, value, width });
+    word.width += width;
+  });
+  return words;
+}
+
+// Draws caption text with math, centred on centerX, first line centred on y. Sets ctx.font itself.
+function drawMathText(ctx, text, centerX, y, maxWidth, lineHeight, maxLines, font, fontPx, color) {
+  ctx.font = font;
+  const space = ctx.measureText(' ').width;
+  const lines = [];
+  let line = null;
+  mathWords(ctx, text, fontPx).forEach((word) => {
+    if (line && line.width + space + word.width <= maxWidth) {
+      line.words.push(word);
+      line.width += space + word.width;
+    } else {
+      line = { words: [word], width: word.width };
+      lines.push(line);
+    }
+  });
+  ctx.save();
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = color;
+  lines.slice(0, maxLines).forEach((row, i) => {
+    const baseline = y + i * lineHeight + fontPx * 0.34;
+    let x = centerX - row.width / 2;
+    row.words.forEach((word) => {
+      word.parts.forEach((part) => {
+        if (part.math) drawFormulaAt(ctx, part.value, x, baseline, fontPx, color, true);
+        else ctx.fillText(part.value, x, baseline);
+        x += part.width;
+      });
+      x += space;
+    });
+  });
+  ctx.restore();
 }
 
 function roundedBar(ctx, x, y, w, h) {
@@ -103,12 +167,14 @@ export function createVideo(options) {
     // Site name and title.
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillStyle = colors.brand;
-    ctx.font = '500 38px ' + sans;
-    ctx.fillText(o.brand, W / 2, 150);
-    ctx.fillStyle = colors.title;
     ctx.font = '500 76px ' + sans;
     const titleLines = wrapLines(ctx, o.title, W - 160);
+    ctx.fillStyle = colors.brand;
+    ctx.font = '500 38px ' + sans;
+    // a two-line title needs the room, so the site name moves up
+    ctx.fillText(o.brand, W / 2, titleLines.length > 1 ? 96 : 150);
+    ctx.fillStyle = colors.title;
+    ctx.font = '500 76px ' + sans;
     titleLines.forEach((line, i) => ctx.fillText(line, W / 2, 262 - (titleLines.length - 1) * 44 + i * 88));
 
     // The animation, drawn small on its own canvas and enlarged, so text and strokes grow with it.
@@ -137,12 +203,20 @@ export function createVideo(options) {
     ctx.fillText('Step ' + (index + 1) + ' of ' + steps.length, W / 2, top + 84);
 
     ctx.globalAlpha = alpha;
-    ctx.fillStyle = colors.stepTitle;
-    ctx.font = '500 62px ' + sans;
-    ctx.fillText(step.title, W / 2, top + 168);
-    ctx.fillStyle = colors.text;
-    ctx.font = '400 44px ' + sans;
-    wrapLines(ctx, step.text, 800).slice(0, 4).forEach((line, i) => ctx.fillText(line, W / 2, top + 262 + i * 62));
+    if (hasMath(step.title)) {
+      drawMathText(ctx, step.title, W / 2, top + 168, 920, 76, 1, '500 62px ' + sans, 62, colors.stepTitle);
+    } else {
+      ctx.fillStyle = colors.stepTitle;
+      ctx.font = '500 62px ' + sans;
+      ctx.fillText(step.title, W / 2, top + 168);
+    }
+    if (hasMath(step.text)) {
+      drawMathText(ctx, step.text, W / 2, top + 262, 800, 62, 4, '400 44px ' + sans, 44, colors.text);
+    } else {
+      ctx.fillStyle = colors.text;
+      ctx.font = '400 44px ' + sans;
+      wrapLines(ctx, step.text, 800).slice(0, 4).forEach((line, i) => ctx.fillText(line, W / 2, top + 262 + i * 62));
+    }
     ctx.globalAlpha = 1;
 
     // Progress: one segment per step, sized by the step's length.
@@ -165,5 +239,9 @@ export function createVideo(options) {
     });
   }
 
-  return { totalMs, width: W, height: o.height, drawFrame, steps, duration };
+  // true when the scene or a caption holds a formula; the export then waits for the pictures
+  const hasFormulas = (scene.objects || []).some((object) => object.type === 'formula' || object.type === 'formulaMorph')
+    || steps.some((step) => hasMath(step.title) || hasMath(step.text));
+
+  return { totalMs, width: W, height: o.height, drawFrame, steps, duration, hasFormulas };
 }

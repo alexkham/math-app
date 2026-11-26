@@ -1,4 +1,4 @@
-// mathAnimationScenesCombinatorics_v2.js
+// mathAnimationScenesCombinatorics.js
 // Combinatorics scenes for MathAnimation, kept beside the delivered scenes file so that file stays untouched.
 // Both scenes list every outcome: the chosen items are highlighted in the top row, copies fly down into
 // the list, a counter follows along, and the closing line states the total.

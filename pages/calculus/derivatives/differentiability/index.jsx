@@ -49,6 +49,8 @@ import derivativesNotationSheet from '@/app/components/infographics/NotationChea
 const fm_obj7Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Derivative","features":[{"id":"c1","name":"Notation","type":"text"},{"id":"c2","name":"Defining limit","type":"text"},{"id":"c3","name":"Where it is the natural object","type":"text"}],"items":[{"id":"r1","name":"Left-hand","values":{"c1":"f'₋(a)","c2":"lim$_{h→0⁻}$ [f(a+h) − f(a)] / h","c3":"right endpoint of an interval; left side of a piecewise boundary"}},{"id":"r2","name":"Right-hand","values":{"c1":"f'₊(a)","c2":"lim$_{h→0⁺}$ [f(a+h) − f(a)] / h","c3":"left endpoint of an interval; right side of a piecewise boundary"}},{"id":"r3","name":"Two-sided","values":{"c1":"f'(a)","c2":"requires f'₋(a) = f'₊(a), both finite","c3":"interior points; the standard derivative"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
+import { GraphPictureLive } from '@/app/components/graph-studio/lesson'
+import { scenePicture } from '@/app/components/graph-studio/lesson-build'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary: A Typology of Differentiability Failure"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Failure mode","features":[{"id":"c1","name":"Left-hand f'(a)","type":"text"},{"id":"c2","name":"Right-hand f'(a)","type":"text"},{"id":"c3","name":"Continuous at a?","type":"text"},{"id":"c4","name":"Canonical example","type":"text"}],"items":[{"id":"r1","name":"Corner","values":{"c1":"finite","c2":"finite, different from left","c3":"yes","c4":"f(x) = |x| at x = 0 (slopes −1 and +1)"}},{"id":"r2","name":"Cusp","values":{"c1":"±∞","c2":"∓∞ (opposite sign)","c3":"yes","c4":"f(x) = x$^{2/3}$ at x = 0"}},{"id":"r3","name":"Vertical tangent","values":{"c1":"±∞","c2":"±∞ (same sign as left)","c3":"yes","c4":"f(x) = x$^{1/3}$ at x = 0"}},{"id":"r4","name":"Discontinuity","values":{"c1":"undefined or DNE","c2":"undefined or DNE","c3":"no","c4":"step function at the jump; 1/x at 0"}}]};
@@ -965,8 +967,13 @@ const schemas = {
     conclusion: { text: '$\\lim_{x \\to a} f(x) = f(a)$', say: 'So $f$ is continuous at $a$.' },
   };
 
+  // small graphs for this lesson (Graph Studio lesson figures)
+  const gsFigures = {
+    jaggedSum: scenePicture({"expressions":[{"text":"y = cos(3x)/2 + cos(9x)/4 + cos(27x)/8 + cos(81x)/16 + cos(243x)/32","color":"#2563EB","width":1.5}],"view":{"cx":0,"cy":0,"ux":0.006,"uy":0.0075}}, {"width":560,"height":320}),
+  }
   return {
   props: {
+    gsFigures,
     proofStepsData,
     formulaSummaryData,
     pitfallData,
@@ -991,7 +998,7 @@ const schemas = {
 }
    }
 
-export default function PageTemplate({ proofStepsData, formulaSummaryData, pitfallData,differentiabilityFailureTree, seoData, sectionsContent, introContent, obj7Table, obj8Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+export default function PageTemplate({ gsFigures, proofStepsData, formulaSummaryData, pitfallData,differentiabilityFailureTree, seoData, sectionsContent, introContent, obj7Table, obj8Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1205,6 +1212,8 @@ $$f'(a) = \\lim_{h \\to 0} \\frac{f(a + h) - f(a)}{h}$$]@`,
         link:sectionsContent.obj9.link,
         content:[
           sectionsContent.obj9.content,
+          <GraphPictureLive key={'gs-jaggedSum'} picture={gsFigures.jaggedSum} caption={"Five terms of a Weierstrass-type sum, $\\dfrac{\\cos 3x}{2} + \\dfrac{\\cos 9x}{4} + \\dfrac{\\cos 27x}{8} + \\cdots$. Each further term adds finer wiggles. The full infinite sum is continuous everywhere and has a tangent nowhere."} calculatorHref="/functions/calculators/graphing-calculator" />,
+          "Zoom in on an ordinary curve and it straightens out. Zoom in on this one and it stays just as rough.", /* gs-remark: the closing words after the small graph */
         ]
     },
     {

@@ -78,6 +78,8 @@ const caseGraphData = {
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import ProcedureV2 from '@/app/components/infographics/ProcedureV2/ProcedureV2'
 import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
+import { GraphSliders } from '@/app/components/graph-studio/lesson'
+import { scenePicture } from '@/app/components/graph-studio/lesson-build'
 
 // ProcedureV2 (stages) 2026-11-15: replaces the table obj10Table (optimization workflow: step, action, why it matters); actions and reasons taken from the table, run on the function of the section's own figure.
 const optimizationStages = {
@@ -1331,8 +1333,13 @@ const schemas = {
     ],
   };
 
+  // small graphs for this lesson (Graph Studio lesson figures)
+  const gsFigures = {
+    slopeAtPoint: scenePicture({"expressions":[{"text":"a = 1.5","slider":{"min":-2.5,"max":2.5,"step":0}},{"text":"y = x^3/3 - x","color":"#2563EB","width":2.5},{"text":"y = (a^3/3 - a) + (a^2 - 1)*(x - a)","color":"#B45309","width":2},{"text":"(a, a^3/3 - a)","color":"#06357A","width":2.5}],"view":{"cx":0,"cy":0,"ux":0.0125,"uy":0.0125}}, {"width":560,"height":320}),
+  }
   return {
   props: {
+    gsFigures,
     curveSketchStages,
     proofStepsData,
     formulaSummaryData,
@@ -1361,7 +1368,7 @@ const schemas = {
    }
 const theoremTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' }
 
-export default function PageTemplate({ curveSketchStages, proofStepsData, formulaSummaryData, pitfallData,fermatConverse, cubicDirectionProfile, 
+export default function PageTemplate({ gsFigures, curveSketchStages, proofStepsData, formulaSummaryData, pitfallData,fermatConverse, cubicDirectionProfile, 
   seoData,
   sectionsContent,
   introContent,
@@ -1453,6 +1460,8 @@ Solving only $f'(x) = 0$ for $f(x) = x^{2/3}$ finds nothing, since $f'(x) = \\fr
         link:sectionsContent.obj1.link,
         content:[
           sectionsContent.obj1.content,
+          <GraphSliders key={'gs-slopeAtPoint'} picture={gsFigures.slopeAtPoint} caption={"Move $a$ along $f(x) = \\dfrac{x^3}{3} - x$. The amber tangent has slope $f'(a) = a^2 - 1$: positive where the curve rises, negative where it falls, and $0$ at $a = -1$ and $a = 1$, where the graph is momentarily flat."} calculatorHref="/functions/calculators/graphing-calculator" />,
+          "One number at each point, and it changes as the point moves. Collect those numbers along the whole curve and you have the derivative as a function.", /* gs-remark: the closing words after the small graph */
         ]
     },
     {

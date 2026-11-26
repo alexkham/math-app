@@ -810,6 +810,26 @@ const wy = sy => VIEW.cy - (sy - H / 2) * VIEW.uy;
   check('Euler: e^{iπ} = -1, e^{iπ/2} = i, e^{iπ/3} exact, e^{2i} in decimals', tex('euler', { x0: Math.PI }, 1) === 'e^{i\\,\\pi} = -1' && tex('euler', { x0: Math.PI / 2 }, 1) === 'e^{i\\,\\pi/2} = i' && tex('euler', { x0: Math.PI / 3 }, 1).includes('\\frac{1}{2} + \\frac{\\sqrt{3}}{2}\\,i') && tex('euler', { x0: 2 }, 1) === 'e^{2i} = -0.4161 + 0.9093\\,i');
 }
 
+// ── calculator with graph: single aspects of a function, angles and triangles, variance and bounds ──
+{
+  const { computeTask } = await import('../index.js');
+  const tex = (task, input, i = 0) => { const r = computeTask(task, input); return r.ok ? r.result[i].tex : 'FAIL ' + r.error; };
+  const D = d => (d * Math.PI) / 180;
+  check('rise and fall: x^3 - 3x increases outside (-1, 1), decreases inside, with a maximum at (-1, 2)', tex('monotonic', { f: 'x^3 - 3x' }) === '(-\\infty,\\ -1) \\cup (1,\\ \\infty)' && tex('monotonic', { f: 'x^3 - 3x' }, 1) === '(-1,\\ 1)' && tex('monotonic', { f: 'x^3 - 3x' }, 2) === '(-1,\\ 2)');
+  check('rise and fall: 1/x decreases on each side of 0, not across it', tex('monotonic', { f: '1/x' }, 1) === '(-\\infty,\\ 0) \\cup (0,\\ \\infty)');
+  check('sign: (x-1)/(x+2) is negative on (-2, 1); x^2 + 1 is negative nowhere', tex('signchart', { f: '(x-1)/(x+2)' }, 1) === '(-2,\\ 1)' && tex('signchart', { f: 'x^2 + 1' }, 1) === '\\text{nowhere}');
+  check('bounds: sin is bounded and reaches 1; arctan approaches π/2 without reaching it; x^3 is unbounded', tex('bounds', { f: 'sin(x)' }, 3).includes('reached at } x = \\frac{\\pi}{2}') && tex('bounds', { f: 'arctan(x)' }, 3).includes('never reached') && tex('bounds', { f: 'x^3' }, 2) === '\\text{unbounded}');
+  check('second derivative: x^3 - 3x gives 6x, value 6 at 1, concave up', tex('secondderivative', { f: 'x^3 - 3x', x0: 1 }, 1).replace(/\s/g, '') === "f''(x)=6x" && tex('secondderivative', { f: 'x^3 - 3x', x0: 1 }, 2) === "f''(1) = 6" && tex('secondderivative', { f: 'x^3 - 3x', x0: 1 }, 3).includes('concave up'));
+  check('antiderivative: polynomial, sine of a linear bracket, 1/x', tex('antiderivative', { f: 'x^3 - 3x' }).endsWith('= \\frac{{x}^{4}}{4} - \\frac{3{x}^{2}}{2} + C') && tex('antiderivative', { f: 'sin(2x)' }).includes('-\\frac{\\cos\\left(2 x\\right)}{2} + C') && tex('antiderivative', { f: '1/x' }).includes('\\ln\\left|x\\right| + C'));
+  check('antiderivative: a product that needs parts is refused, never guessed', tex('antiderivative', { f: 'x e^x' }).startsWith('FAIL') && tex('antiderivative', { f: 'sin(x^2)' }).startsWith('FAIL'));
+  check('angle: 150° is in quadrant II with reference angle 30°; -45° ends where 315° does', tex('angleinfo', { x0: D(150) }, 2).includes('quadrant II') && tex('angleinfo', { x0: D(150) }, 3).startsWith('30^\\circ') && tex('angleinfo', { x0: D(-45) }, 5).startsWith('315^\\circ'));
+  check('arc: radius 3 and 60° give arc π and sector 3π/2; a negative angle is refused', tex('arcsector', { a: 3, x0: D(60) }).includes('= \\pi \\approx 3.1416') && tex('arcsector', { a: 3, x0: D(60) }, 1).includes('\\frac{3\\pi}{2}') && tex('arcsector', { a: 2, x0: -1 }).startsWith('FAIL'));
+  check('double, half and triple angle: sin 60° from 30°, the sign of cos 150° from 300°, sin 60° from 20°', tex('doubleangle', { x0: D(30) }, 2).endsWith('\\frac{\\sqrt{3}}{2}') && tex('halfangle', { x0: D(300) }, 3).endsWith('-\\frac{\\sqrt{3}}{2}') && tex('tripleangle', { x0: D(20) }, 2).endsWith('\\frac{\\sqrt{3}}{2}'));
+  check('triangle: 3-4-5 is right; 1-2-5 is no triangle; SAS 5, 7, 60° gives c = √39; ASA 6, 50°, 60°', tex('trisss', { a: 3, b: 4, h: 5 }, 1).includes('C = 90^\\circ') && tex('trisss', { a: 1, b: 2, h: 5 }).startsWith('FAIL') && tex('trisas', { a: 5, b: 7, x0: D(60) }).includes('c = 6.245') && tex('triasa', { a: 6, x0: D(50), k: D(60) }, 1).includes('C = 70^\\circ'));
+  check('variance: data 2,4,4,5,7,9 (population 5.1389, sample 6.1667); two coin tosses 0.5; probabilities must add to 1', tex('datavariance', { f: '2, 4, 4, 5, 7, 9' }, 1).endsWith('5.1389') && tex('datavariance', { f: '2, 4, 4, 5, 7, 9' }, 2).endsWith('6.1667') && tex('distvariance', { f: '0, 1, 2', g: '0.25, 0.5, 0.25' }, 2).endsWith('= 0.5') && tex('distvariance', { f: '1,2', g: '0.5,0.6' }).startsWith('FAIL'));
+  check('bounds on probability: Chebyshev k = 2 leaves at most 0.25 outside; Markov mean 4, t = 12 gives 1/3', tex('chebyshev', { a: 50, b: 5, k: 2 }).endsWith('= 0.25') && tex('chebyshev', { a: 50, b: 5, k: 2 }, 1).includes('P(40 < X < 60)') && tex('markov', { a: 4, x0: 12 }).endsWith('= 0.3333'));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 for (const f of fails) console.log('  FAIL  ' + f);
 process.exit(failed ? 1 : 0);

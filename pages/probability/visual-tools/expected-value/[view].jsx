@@ -268,6 +268,7 @@ import { getRelatedTools } from '@/app/utils/getRelatedTools'
 import ExplanationDetails from '@/app/components/ExplanationDetails'
 import ToolDemoPlayer from '@/app/components/demo-player/ToolDemoPlayer'
 import { processContent } from '@/app/utils/contentProcessor'
+import ToolLinks from '@/app/components/graph-studio/pages/ToolLinks.jsx'
 
 
 export async function getStaticPaths() {
@@ -1510,6 +1511,7 @@ export default function ExpectedValueViewPage({
       <br />
       {genericSections.length > 0 && (
         <>
+          <ToolLinks url={seoData.url} style={{ maxWidth: 1180, margin: '14px auto 24px' }} />
           <SectionTableOfContents sections={genericSections} />
           <br />
           <br />

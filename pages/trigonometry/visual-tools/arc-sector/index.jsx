@@ -14,6 +14,7 @@ import RelatedTools from '@/app/components/related-tools/RelatedTools'
 import { getRelatedTools } from '@/app/utils/getRelatedTools'
 import { processContent } from '@/app/utils/contentProcessor'
 import '@/pages/pages.css'
+import ToolLinks from '@/app/components/graph-studio/pages/ToolLinks.jsx'
 
 /* Visual tool page, steps 1-7 (visual-tool-page-creation-instructions v2).
    How-to instructions are a live mesh with the usage sections: each ends in
@@ -630,6 +631,7 @@ export default function ArcSectorToolPage({
       <br />
       <br />
 
+      <ToolLinks url="/trigonometry/visual-tools/arc-sector" style={{ maxWidth: 1180, margin: '14px auto 24px' }} />
       <SectionTableOfContents
         sections={genericSections}
         showSecondaryNav={true}

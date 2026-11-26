@@ -53,6 +53,7 @@ import Head from 'next/head'
 import ExplanationDetails from '@/app/components/ExplanationDetails'
 import ToolDemoPlayer from '@/app/components/demo-player/ToolDemoPlayer'
 import { processContent } from '@/app/utils/contentProcessor'
+import ToolLinks from '@/app/components/graph-studio/pages/ToolLinks.jsx'
 
 
 /* calculators-mesh: finished 2026-10-16 with session-docs/methodology/linking/calculators-mesh/calculators-mesh-instructions-v1.md.
@@ -583,6 +584,7 @@ export default function ConditionalProbabilityCalculatorPage({seoData, sectionsC
       </div>
       <br/>
       <br/>
+      <ToolLinks url="/probability/calculators/conditional-probability" style={{ maxWidth: 1180, margin: '14px auto 24px' }} />
       <SectionTableOfContents sections={genericSections}/>
       <br/>
       <br/>

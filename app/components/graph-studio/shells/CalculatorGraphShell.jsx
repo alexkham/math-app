@@ -16,7 +16,9 @@
 //   input            'math' (default) or 'text' (plain text boxes, for recorded demos)
 //   height
 //
-// An answer may carry `fit` (how far its picture reaches from the origin); the view then
+// A task entry with `lists: true` takes lists of numbers in its two boxes: they become plain text
+// boxes (labelled by `boxLabels` and `fieldTex`) and no row is drawn for them.
+// An answer may carry `view` (the whole starting view) or `fit` (how far its picture reaches from the origin); the view then
 // zooms out in steps so that all of it is on screen.
 //
 // Like every shell it holds no math: the answers come from computeTask
@@ -60,7 +62,7 @@ function readNumber(text) {
 export default function CalculatorGraphShell(props) {
   const { task: oneTask, tasks: taskList, initial, calculatorHref, linkParam = 'scene', height = 620, style, input: inputMode = 'math' } = props;
   // inputMode 'text': plain text boxes instead of the math editor (recorded demos type into those)
-  const Field = ({ value, onChange, ariaLabel, placeholder, accent }) => (inputMode === 'text'
+  const Field = ({ value, onChange, ariaLabel, placeholder, accent }) => (inputMode === 'text' || (task && task.lists)
     ? <input type="text" value={value} onChange={ev => onChange(ev.target.value)} aria-label={ariaLabel} placeholder={placeholder} spellCheck={false} autoComplete="off"
         style={{ width: '100%', border: 'none', outline: 'none', background: 'transparent', fontSize: 16, fontFamily: '"Cambria Math", Cambria, serif', color: LOOK.navy, padding: '6px 0' }} />
     : <MathInput value={value} onChange={onChange} ariaLabel={ariaLabel} placeholder={placeholder} fontSize={16} color={LOOK.navy} accent={accent} />);
@@ -101,11 +103,14 @@ export default function CalculatorGraphShell(props) {
     const u = 0.02 * Math.pow(2, fitStep);
     setView({ cx: 0, cy: 0, ux: u, uy: u });
   }, [fitStep, task.id]);
+  // ... or the whole view, when its picture is not centred on the origin (a bar chart of data)
+  const viewKey = shown && shown.view ? JSON.stringify(shown.view) : null;
+  useEffect(() => { if (viewKey) setView(JSON.parse(viewKey)); }, [viewKey, task.id]);
 
   // ---------- the scene: the reader's rows, then what the tool generated ----------
   const scene = useMemo(() => {
     // a task may ask for the reader's own curve to be drawn lightly, or not at all
-    const rows = task.noF ? [] : [{ id: 'f', text: `f(x) = ${input.f}`, color: LOOK.blue, width: 2.5, ...((shown && shown.base) || {}) }];
+    const rows = task.noF || task.lists ? [] : [{ id: 'f', text: `f(x) = ${input.f}`, color: LOOK.blue, width: 2.5, ...((shown && shown.base) || {}) }];
     for (const r of (shown && shown.rows) || []) rows.push({ ...r, lock: 'readonly' });
     return { ...createScene({ expressions: rows, settings: { theme: 'lesson' } }), view };
   }, [input.f, shown, view, task]);
@@ -152,7 +157,7 @@ export default function CalculatorGraphShell(props) {
                 <span style={{ fontSize: 14, color: LOOK.blue }}><Tex tex={(task.fieldTex && task.fieldTex.f) || 'f(x) ='} /></span>
                 <div style={box(badF)}>
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    {Field({ value: input.f, onChange: t => setInput(p => ({ ...p, f: t })), ariaLabel: 'The function f(x)', placeholder: 'type a function of x', accent: LOOK.blue })}
+                    {Field({ value: input.f, onChange: t => setInput(p => ({ ...p, f: t })), ariaLabel: (task.boxLabels && task.boxLabels.f) || 'The function f(x)', placeholder: task.lists ? 'numbers, separated by commas' : 'type a function of x', accent: LOOK.blue })}
                   </div>
                 </div>
               </label>
@@ -162,7 +167,7 @@ export default function CalculatorGraphShell(props) {
                   <span style={{ fontSize: 14, color: LOOK.amber }}><Tex tex={(task.fieldTex && task.fieldTex.g) || 'g(x) ='} /></span>
                   <div style={box(badG)}>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      {Field({ value: input.g, onChange: t => setInput(p => ({ ...p, g: t })), ariaLabel: 'The second function g(x)', placeholder: 'type a second function of x', accent: LOOK.amber })}
+                      {Field({ value: input.g, onChange: t => setInput(p => ({ ...p, g: t })), ariaLabel: (task.boxLabels && task.boxLabels.g) || 'The second function g(x)', placeholder: task.lists ? 'numbers, separated by commas' : 'type a second function of x', accent: LOOK.amber })}
                     </div>
                   </div>
                 </label>
@@ -223,7 +228,7 @@ export default function CalculatorGraphShell(props) {
         <div className="gs-cg-graph" style={{ position: 'relative', minWidth: 0, minHeight: 0, background: theme.background }}>
           <Graph ref={graphRef} scene={scene} onSceneChange={onSceneChange} theme="lesson"
             annotations={(shown && shown.marks) || []} overlays={NO_SPECIALS} interaction={NO_DRAG}
-            ariaLabel={task.noF ? task.label : `${task.label} of f(x) = ${input.f}`}
+            ariaLabel={task.noF || task.lists ? task.label : `${task.label} of f(x) = ${input.f}`}
             style={{ position: 'absolute', left: 0, top: 0, width: '100%', height: '100%' }} />
           <div style={{ position: 'absolute', left: 10, top: 10, maxWidth: 'calc(100% - 70px)', padding: '7px 10px', background: 'rgba(255, 255, 255, 0.95)', border: `1px solid ${LOOK.border}`, borderRadius: 6, fontSize: 13, display: 'grid', gap: 5, pointerEvents: 'none' }}>
             {legend.map(row => (

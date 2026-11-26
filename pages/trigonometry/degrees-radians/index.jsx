@@ -1342,6 +1342,7 @@ import trigonometryNotationSheet from '@/app/components/infographics/NotationChe
 // FeatureMatrix 2026-11-14: replaces the table obj8Table ("Complementary and Supplementary Angles"); converted from the table's own cells.
 const fm_obj8Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Relationship","features":[{"id":"c1","name":"Condition","type":"text"},{"id":"c2","name":"Example pair","type":"text"},{"id":"c3","name":"Trigonometric consequence","type":"text"}],"items":[{"id":"r1","name":"Coterminal","values":{"c1":"differ by 360° (or 2π) — same terminal side","c2":"50°, 410°, −310°","c3":"identical sin, cos, tan, etc."}},{"id":"r2","name":"Complementary","values":{"c1":"sum to 90° (or π ⁄ 2)","c2":"40° & 50°; π ⁄ 6 & π ⁄ 3","c3":"cofunction swap: sin θ = cos(90° − θ)"}},{"id":"r3","name":"Supplementary","values":{"c1":"sum to 180° (or π)","c2":"40° & 140°; π ⁄ 6 & 5π ⁄ 6","c3":"equal sines, opposite cosines: sin θ = sin(180° − θ)"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 
 // Skills list 2026-11-14: every skill links to its how-to page in the Methods tier.
@@ -2954,6 +2955,7 @@ $$\\theta = \\frac{s}{r}$$]@`,
          secondaryNavTitle="More in this Section"
 
    />
+   <LessonLinks url="/trigonometry/degrees-radians" />
    <br/>
    <br/>
    <br/>

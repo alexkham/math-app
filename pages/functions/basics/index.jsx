@@ -903,6 +903,8 @@ import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet
 import functionsNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/functions'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
+import { GraphPictureLive } from '@/app/components/graph-studio/lesson'
+import { scenePicture } from '@/app/components/graph-studio/lesson-build'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("The Landscape of Function Topics"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Topic","features":[{"id":"c1","name":"What it covers","type":"text"},{"id":"c2","name":"Page","type":"text"}],"items":[{"id":"r1","name":"Domain","values":{"c1":"the set of allowed inputs","c2":"[Domain](!/functions/domain)"}},{"id":"r2","name":"Range","values":{"c1":"the set of outputs the function actually produces","c2":"[Range](!/functions/range)"}},{"id":"r3","name":"Graphs","values":{"c1":"visual representation of functions as curves","c2":"[Graphs](!/functions/graphs)"}},{"id":"r4","name":"Analyzing functions","values":{"c1":"where it increases, decreases, and reaches extreme values","c2":"[Analyzing Functions](!/functions/analyzing)"}},{"id":"r5","name":"Properties","values":{"c1":"symmetry, monotonicity, boundedness, continuity","c2":"[Properties](!/functions/properties)"}},{"id":"r6","name":"Arithmetic","values":{"c1":"combining functions through addition, subtraction, multiplication, division","c2":"[Arithmetic](!/functions/arithmetic)"}},{"id":"r7","name":"Transformations","values":{"c1":"shifts, stretches, compressions, reflections","c2":"[Transformations](!/functions/transformations)"}},{"id":"r8","name":"Composition","values":{"c1":"chaining one function's output into another as input","c2":"[Composition](!/functions/composition)"}},{"id":"r9","name":"Inverse functions","values":{"c1":"reversing the process — recovering input from output","c2":"[Inverse](!/functions/inverse)"}},{"id":"r10","name":"Piecewise functions","values":{"c1":"different rules on different intervals of the domain","c2":"[Piecewise](!/functions/piecewise)"}},{"id":"r11","name":"Function families","values":{"c1":"groups by shared structure — linear, quadratic, exponential, and more","c2":"[Families](!/functions/families)"}}]};
@@ -1747,8 +1749,13 @@ const faqQuestions = {
     ],
   };
 
+  // small graphs for this lesson (Graph Studio lesson figures)
+  const gsFigures = {
+    specialValues: scenePicture({"expressions":[{"text":"y = x^2 - 5x + 6","color":"#2563EB","width":2.5}],"view":{"cx":2.5,"cy":3,"ux":0.0125,"uy":0.03}}, {"width":560,"height":320,"annotations":[{"type":"point","x":2,"y":0,"style":"solid","color":"#B45309","label":"zero"},{"type":"point","x":3,"y":0,"style":"solid","color":"#B45309","label":"zero"},{"type":"point","x":0,"y":6,"style":"solid","color":"#06357A","label":"y-intercept"}]}),
+  }
    return {
       props:{
+    gsFigures,
     pitfallData,
     functionTopicsOutline,
     representationTree,
@@ -1775,7 +1782,7 @@ const faqQuestions = {
     }
    }
 
-export default function FunctionsBasicsPage({ pitfallData,functionTopicsOutline, representationTree, 
+export default function FunctionsBasicsPage({ gsFigures, pitfallData,functionTopicsOutline, representationTree, 
   seoData,
   sectionsContent,
   introContent,
@@ -1987,6 +1994,8 @@ Formulas are finite strings of symbols, so they can be listed one by one; the fu
         link:sectionsContent.obj9.link,
         content:[
           sectionsContent.obj9.content,
+          <GraphPictureLive key={'gs-specialValues'} picture={gsFigures.specialValues} caption={"The zeros of $f(x) = x^2 - 5x + 6$ are $x = 2$ and $x = 3$, where the curve meets the $x$-axis. Its $y$-intercept is $f(0) = 6$."} calculatorHref="/functions/calculators/graphing-calculator" explorerHref="/functions/visual-tools/function-explorer" />,
+          "Three points, and the parabola is already easy to place. That is why the zeros and the $y$-intercept are the first things to look for.", /* gs-remark: the closing words after the small graph */
         ]
     },
     {

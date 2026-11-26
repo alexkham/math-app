@@ -1649,6 +1649,8 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 const fm_obj2Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Source","features":[{"id":"c1","name":"What to look for","type":"text"},{"id":"c2","name":"Family-specific clues","type":"text"}],"items":[{"id":"r1","name":"Equation","values":{"c1":"the defining algebraic operation or structure","c2":"x in the exponent → exponential; x under a radical → radical; ratio of polynomials → rational; highest power of x = n → polynomial of degree n"}},{"id":"r2","name":"Graph","values":{"c1":"overall shape and key features","c2":"straight line → linear; parabola → quadratic; S-curve → cubic; periodic wave → trigonometric; asymptotes → rational or exponential"}},{"id":"r3","name":"Table of values","values":{"c1":"how outputs change as inputs step uniformly","c2":"constant differences between outputs → linear; constant ratios → exponential; symmetric pattern around a center → quadratic"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
+import { GraphPictureLive } from '@/app/components/graph-studio/lesson'
+import { scenePicture } from '@/app/components/graph-studio/lesson-build'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Families at a Glance"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Family","features":[{"id":"c1","name":"Parent form","type":"text"},{"id":"c2","name":"Domain","type":"text"},{"id":"c3","name":"Range","type":"text"},{"id":"c4","name":"Defining feature","type":"text"}],"items":[{"id":"r1","name":"Constant","values":{"c1":"f(x) = c","c2":"ℝ","c3":"{c}","c4":"horizontal line"}},{"id":"r2","name":"Linear","values":{"c1":"mx + b","c2":"ℝ","c3":"ℝ","c4":"constant slope, straight line"}},{"id":"r3","name":"Quadratic","values":{"c1":"ax² + bx + c","c2":"ℝ","c3":"[k, ∞) or (−∞, k]","c4":"parabola with vertex (h, k)"}},{"id":"r4","name":"Cubic","values":{"c1":"ax³ + …","c2":"ℝ","c3":"ℝ","c4":"S-curve; up to 2 turning points"}},{"id":"r5","name":"Higher polynomial (deg n)","values":{"c1":"aₙxⁿ + … + a₀","c2":"ℝ","c3":"ℝ (odd n) or bounded one side (even n)","c4":"up to n zeros, n − 1 turning points; smooth everywhere"}},{"id":"r6","name":"Rational","values":{"c1":"P(x) ⁄ Q(x)","c2":"ℝ excluding zeros of Q","c3":"varies","c4":"vertical and horizontal asymptotes; holes possible"}},{"id":"r7","name":"Square root","values":{"c1":"√x","c2":"[0, ∞)","c3":"[0, ∞)","c4":"starts at origin, concave down, gradually rising"}},{"id":"r8","name":"Cube root","values":{"c1":"∛x","c2":"ℝ","c3":"ℝ","c4":"S-curve through origin; odd symmetry"}},{"id":"r9","name":"nth root, even n","values":{"c1":"x^(1⁄n)","c2":"[0, ∞)","c3":"[0, ∞)","c4":"generalization of √x: steeper near 0, flatter beyond x = 1"}},{"id":"r10","name":"nth root, odd n","values":{"c1":"x^(1⁄n)","c2":"ℝ","c3":"ℝ","c4":"generalization of ∛x: steeper near 0, flatter beyond |x| = 1"}},{"id":"r11","name":"Absolute value","values":{"c1":"|x|","c2":"ℝ","c3":"[0, ∞)","c4":"V-shape with vertex at origin"}},{"id":"r12","name":"Step (floor / ceiling)","values":{"c1":"⌊x⌋, ⌈x⌉","c2":"ℝ","c3":"ℤ","c4":"staircase — horizontal segments with jumps"}},{"id":"r13","name":"Exponential","values":{"c1":"a · bˣ (b > 0, b ≠ 1)","c2":"ℝ","c3":"(0, ∞) or (−∞, 0)","c4":"rapid growth or decay; horizontal asymptote y = 0"}},{"id":"r14","name":"Logarithmic","values":{"c1":"logₐ(x)","c2":"(0, ∞)","c3":"ℝ","c4":"inverse of exp; vertical asymptote x = 0"}},{"id":"r15","name":"Sine / cosine","values":{"c1":"sin(x), cos(x)","c2":"ℝ","c3":"[−1, 1]","c4":"periodic wave, period 2π"}},{"id":"r16","name":"Tangent","values":{"c1":"tan(x)","c2":"ℝ excl. π⁄2 + nπ","c3":"ℝ","c4":"period π; vertical asymptotes at excluded points"}}]};
@@ -3327,8 +3329,13 @@ const faqQuestions = {
     ],
   };
 
+  // small graphs for this lesson (Graph Studio lesson figures)
+  const gsFigures = {
+    cubeRoot: scenePicture({"expressions":[{"text":"y = cbrt(x)","color":"#2563EB","width":2.5},{"text":"y = x^3","color":"#94a3b8","width":1.5,"dashed":true},{"text":"y = x","color":"#cbd5e1","width":1.25,"dashed":true}],"view":{"cx":0,"cy":0,"ux":0.0125,"uy":0.0125}}, {"width":560,"height":320,"annotations":[{"type":"point","x":-1,"y":-1,"style":"solid","color":"#06357A"},{"type":"point","x":1,"y":1,"style":"solid","color":"#06357A"},{"type":"point","x":0,"y":0,"style":"solid","color":"#B45309","label":"inflection point"}]}),
+  }
    return {
       props:{
+    gsFigures,
     formulaSummaryData,
     pitfallData,
     familyOutline,
@@ -3359,7 +3366,7 @@ const figureTheme = { title: '#06357A', parentBg: '#06357A', accent: '#2563EB', 
 
 const hierarchyTheme = { title: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
-export default function FamiliesPage({ formulaSummaryData, pitfallData,familyOutline, familyGrowthLevels, rationalAsymptoteCases, 
+export default function FamiliesPage({ gsFigures, formulaSummaryData, pitfallData,familyOutline, familyGrowthLevels, rationalAsymptoteCases, 
   seoData,
   sectionsContent,
   introContent,
@@ -3550,6 +3557,8 @@ export default function FamiliesPage({ formulaSummaryData, pitfallData,familyOut
         link:sectionsContent.obj10.link,
         content:[
           sectionsContent.obj10.content,
+          <GraphPictureLive key={'gs-cubeRoot'} picture={gsFigures.cubeRoot} caption={"The cube root (blue) is the mirror image of $y = x^3$ (dashed) in the line $y = x$. Both pass through $(-1, -1)$, $(0, 0)$ and $(1, 1)$."} calculatorHref="/functions/calculators/graphing-calculator" explorerHref="/functions/visual-tools/function-explorer" />,
+          "Unlike the square root, nothing is cut off on the left. The curve simply keeps going, in both directions.", /* gs-remark: the closing words after the small graph */
         ]
     },
     {

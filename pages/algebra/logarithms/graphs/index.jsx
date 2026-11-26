@@ -738,6 +738,7 @@ const schemas = {
 
   // a small graph with one slider for the section "Domain and Range on the Graph" (Graph Studio lesson figure)
   const gsFigures = {
+    expLogMirror: scenePicture({"expressions":[{"text":"a = 2","slider":{"min":1.1,"max":3,"step":0}},{"text":"y = a^x","color":"#2563EB","width":2.5},{"text":"y = ln(x)/ln(a)","color":"#B45309","width":2.5},{"text":"y = x","color":"#94a3b8","width":1.5,"dashed":true}],"view":{"cx":2,"cy":2,"ux":0.02,"uy":0.02}}, {"width":560,"height":320}),
     logBase: scenePicture(
       { expressions: [{ text: 'a = 2', slider: { min: 0.2, max: 5, step: 0 } }, { text: 'y = ln(x)/ln(a)', color: '#2563EB', width: 2.5 }], view: { cx: 4, cy: 0, ux: 0.02, uy: 0.02 } },
       { width: 560, height: 320 }
@@ -882,6 +883,7 @@ Height $100$ on $y = \\log_{10}(x)$ is reached only at $x = 10^{100}$, a googol,
         content:[
           sectionsContent.obj2.content,
           <GraphSliders key={'gs-log-base'} picture={gsFigures.logBase} caption="The graph of $y = \log_a x$. Move $a$: for $a > 1$ the curve rises, for $0 < a < 1$ it falls. It never reaches the left of the $y$-axis and never levels off. At $a = 1$ there is no logarithm, and the curve disappears." calculatorHref="/functions/calculators/graphing-calculator" />,
+          "Whatever the base, the picture keeps the same two features: nothing to the left of the $y$-axis, and no ceiling or floor. The base only decides how fast, and in which direction.", /* gs-remark: the closing words after the small graph */
         ]
     },
     {
@@ -1002,6 +1004,8 @@ Height $100$ on $y = \\log_{10}(x)$ is reached only at $x = 10^{100}$, a googol,
         link:sectionsContent.obj11.link,
         content:[
           sectionsContent.obj11.content,
+          <GraphSliders key={'gs-expLogMirror'} picture={gsFigures.expLogMirror} caption={"The exponential $a^x$ (blue) and the logarithm $\\log_a x$ (amber) are mirror images in the line $y = x$. Lower $a$ below about $1.44$ and the two curves meet, on the mirror line; above that they never touch."} calculatorHref="/functions/calculators/graphing-calculator" />,
+          "Whatever one curve does along the $x$-axis, the other does along the $y$-axis. That is all an inverse is.", /* gs-remark: the closing words after the small graph */
         ]
     },
     {

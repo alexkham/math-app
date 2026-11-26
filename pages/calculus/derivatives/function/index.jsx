@@ -1018,6 +1018,7 @@ $$f'(x) = \\lim_{h \\to 0} \\frac{f(x + h) - f(x)}{h} = \\lim_{t \\to x} \\frac{
         content:[
           sectionsContent.obj3.content,
           <GraphSteps key={'gs-slope-steps'} steps={gsFigures.slopeSteps} caption="Reading $f'$ from the graph of $f$, one feature at a time." explorerHref="/functions/visual-tools/function-explorer" />,
+          "Nothing was computed here; everything was read off the shape of $f$. Rising, falling and bending are enough to sketch $f'$.", /* gs-remark: the closing words after the small graph */
         ]
     },
     {

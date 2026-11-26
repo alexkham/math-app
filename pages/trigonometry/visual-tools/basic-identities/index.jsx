@@ -14,6 +14,7 @@ import ExplanationDetails from '@/app/components/ExplanationDetails'
 import ToolDemoPlayer from '@/app/components/demo-player/ToolDemoPlayer'
 import { processContent } from '@/app/utils/contentProcessor'
 import { getRelatedTools } from '@/app/utils/getRelatedTools'
+import ToolLinks from '@/app/components/graph-studio/pages/ToolLinks.jsx'
 
 
 export async function getStaticProps(){
@@ -1360,6 +1361,7 @@ export default function BasicTrigIdentitiesPage({ instructions, demos,relatedToo
    <br/>
    <BasicTrigIdentitiesExplorer explanations={explanations}/>
    <br/>
+   <ToolLinks url="/trigonometry/visual-tools/basic-identities" style={{ maxWidth: 1180, margin: '14px auto 24px' }} />
    <SectionTableOfContents sections={genericSections}
     showSecondaryNav={true}
          secondaryNavMode="siblings"

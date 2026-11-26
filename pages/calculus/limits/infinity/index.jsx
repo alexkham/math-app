@@ -45,6 +45,8 @@ import ConceptCompare from '@/app/components/infographics/ConceptCompare/Concept
 const fm_obj5Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Degree relation","features":[{"id":"c1","name":"lim$_{x → ∞}$ p(x)/q(x)","type":"text"},{"id":"c2","name":"Why","type":"text"},{"id":"c3","name":"Example","type":"text"}],"items":[{"id":"r1","name":"deg p < deg q","values":{"c1":"0","c2":"denominator grows faster than numerator","c3":"(x + 1) / (x³ − 2) → 0"}},{"id":"r2","name":"deg p = deg q","values":{"c1":"ratio of leading coefficients","c2":"scales tie; only leading terms survive","c3":"(4x² + x) / (2x² + 5) → 4 / 2 = 2"}},{"id":"r3","name":"deg p > deg q","values":{"c1":"±∞","c2":"numerator grows faster than denominator; sign from leading-coefficient ratio","c3":"x³ / (x + 1) → ∞"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
+import { GraphPictureLive } from '@/app/components/graph-studio/lesson'
+import { scenePicture } from '@/app/components/graph-studio/lesson-build'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary: Master Diagnostic for Limits and Asymptotes"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Observed pattern","features":[{"id":"c1","name":"What it signals","type":"text"},{"id":"c2","name":"Resulting graph feature","type":"text"},{"id":"c3","name":"Section","type":"text"}],"items":[{"id":"r1","name":"lim$_{x → ±∞}$ f(x) = L (finite)","values":{"c1":"end behavior settles to a single value","c2":"horizontal asymptote y = L in that direction","c3":"3"}},{"id":"r2","name":"lim$_{x → ±∞}$ f(x) = ±∞","values":{"c1":"function grows without bound in that direction","c2":"no horizontal asymptote there","c3":"5"}},{"id":"r3","name":"lim$_{x → a}$ f(x) = ±∞ (one or both sides)","values":{"c1":"output blows up near a finite point a","c2":"vertical asymptote x = a","c3":"8, 9"}},{"id":"r4","name":"Rational p/q, deg p < deg q","values":{"c1":"denominator dominates","c2":"horizontal asymptote y = 0","c3":"4, 5"}},{"id":"r5","name":"Rational p/q, deg p = deg q","values":{"c1":"leading-degree terms balance","c2":"horizontal asymptote y = (leading p) / (leading q)","c3":"4, 5"}},{"id":"r6","name":"Rational p/q, deg p > deg q","values":{"c1":"numerator dominates","c2":"no horizontal asymptote (function escapes to ±∞)","c3":"5"}},{"id":"r7","name":"Mixed exponential / logarithmic","values":{"c1":"apply the [growth-rate hierarchy](!/calculus/limits/special) (log ≪ poly ≪ exp)","c2":"depends on which family dominates — see sections 11 and 12 above","c3":"6, 11, 12"}}]};
@@ -1055,8 +1057,14 @@ const schemas = {
     ],
   };
 
+  // small graphs for this lesson (Graph Studio lesson figures)
+  const gsFigures = {
+    twoEnds: scenePicture({"expressions":[{"text":"y = arctan(x)","color":"#2563EB","width":2.5}],"view":{"cx":0,"cy":0,"ux":0.035,"uy":0.0125}}, {"width":560,"height":320,"annotations":[{"type":"hline","y":1.5707963267948966,"dashed":true,"color":"#94a3b8","width":1},{"type":"hline","y":-1.5707963267948966,"dashed":true,"color":"#94a3b8","width":1}]}),
+    unbounded: scenePicture({"expressions":[{"text":"y = 1/(x - 1)^2","color":"#2563EB","width":2.5},{"text":"y = -1/(x + 2)^2","color":"#B45309","width":2.5}],"view":{"cx":-0.5,"cy":0,"ux":0.0125,"uy":0.04}}, {"width":560,"height":320,"annotations":[{"type":"vline","x":1,"dashed":true,"color":"#94a3b8","width":1},{"type":"vline","x":-2,"dashed":true,"color":"#94a3b8","width":1}]}),
+  }
 return {
   props: {
+    gsFigures,
     formulaSummaryData,
     pitfallData,
       twoInfinityLimits,
@@ -1087,7 +1095,7 @@ const hierarchyTheme = { title: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
 const compareTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' }
 
-export default function InfinityPage({ formulaSummaryData, pitfallData,twoInfinityLimits, horizontalAsymptoteProfile, growthRateLevels, seoData, sectionsContent, introContent, obj5Table, obj10Table, obj12Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+export default function InfinityPage({ gsFigures, formulaSummaryData, pitfallData,twoInfinityLimits, horizontalAsymptoteProfile, growthRateLevels, seoData, sectionsContent, introContent, obj5Table, obj10Table, obj12Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1181,6 +1189,8 @@ $$\\lim_{x \\to a} f(x) = \\infty \\qquad \\lim_{x \\to a} f(x) = -\\infty$$]@`,
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <GraphPictureLive key={'gs-twoEnds'} picture={gsFigures.twoEnds} caption={"As $x$ grows, $\\arctan x$ approaches $L = \\dfrac{\\pi}{2}$; as $x$ decreases without bound it approaches $M = -\\dfrac{\\pi}{2}$. The two ends of one graph can level off at different heights."} calculatorHref="/functions/calculators/graphing-calculator" />,
+          "A horizontal asymptote is a limit at infinity drawn as a line. This graph has two of them, one for each direction.", /* gs-remark: the closing words after the small graph */
         ]
     },
     {
@@ -1256,6 +1266,8 @@ $$\\lim_{x \\to a} f(x) = \\infty \\qquad \\lim_{x \\to a} f(x) = -\\infty$$]@`,
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <GraphPictureLive key={'gs-unbounded'} picture={gsFigures.unbounded} caption={"Near $x = 1$ the blue curve $\\dfrac{1}{(x - 1)^2}$ climbs past every height: its limit is $\\infty$. Near $x = -2$ the amber curve $-\\dfrac{1}{(x + 2)^2}$ falls below every depth: its limit is $-\\infty$."} calculatorHref="/functions/calculators/graphing-calculator" />,
+          "Neither curve ever touches its dashed line. Writing $\\infty$ is only a way of saying that the values pass every bound.", /* gs-remark: the closing words after the small graph */
         ]
     },
     {

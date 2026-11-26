@@ -1537,6 +1537,8 @@ import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMa
 const fm_obj1Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Parent","features":[{"id":"c1","name":"Formula","type":"text"},{"id":"c2","name":"Domain","type":"text"},{"id":"c3","name":"Range","type":"text"},{"id":"c4","name":"Identifying feature","type":"text"}],"items":[{"id":"r1","name":"Linear","values":{"c1":"f(x) = x","c2":"ℝ","c3":"ℝ","c4":"straight line through the origin, slope 1"}},{"id":"r2","name":"Quadratic","values":{"c1":"f(x) = x²","c2":"ℝ","c3":"[0, ∞)","c4":"parabola with vertex at the origin, opens upward"}},{"id":"r3","name":"Cubic","values":{"c1":"f(x) = x³","c2":"ℝ","c3":"ℝ","c4":"S-curve through the origin with point symmetry"}},{"id":"r4","name":"Absolute value","values":{"c1":"f(x) = |x|","c2":"ℝ","c3":"[0, ∞)","c4":"V-shape with vertex at the origin"}},{"id":"r5","name":"Square root","values":{"c1":"f(x) = √x","c2":"[0, ∞)","c3":"[0, ∞)","c4":"half-curve rising from the origin, flattening"}},{"id":"r6","name":"Reciprocal","values":{"c1":"f(x) = 1⁄x","c2":"x ≠ 0","c3":"y ≠ 0","c4":"hyperbola with asymptotes at the axes"}},{"id":"r7","name":"Exponential","values":{"c1":"f(x) = eˣ (or 2ˣ)","c2":"ℝ","c3":"(0, ∞)","c4":"rises rapidly to the right, asymptote y = 0"}}]};
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
 import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
+import { GraphSliders } from '@/app/components/graph-studio/lesson'
+import { scenePicture } from '@/app/components/graph-studio/lesson-build'
 
 // FeatureMatrix 2026-11-14: replaces the table obj12Table ("Effect on Domain and Range"); converted from the table's own cells.
 const fm_obj12Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Transformation","features":[{"id":"c1","name":"Effect on domain","type":"text"},{"id":"c2","name":"Effect on range","type":"text"}],"items":[{"id":"r1","name":"Vertical shift + k","values":{"c1":"unchanged","c2":"[a, b] → [a + k, b + k]"}},{"id":"r2","name":"Horizontal shift − h","values":{"c1":"[a, b] → [a + h, b + h]","c2":"unchanged"}},{"id":"r3","name":"Vertical scale by a","values":{"c1":"unchanged","c2":"[m, M] → [am, aM] (or [aM, am] if a < 0)"}},{"id":"r4","name":"Horizontal scale by b","values":{"c1":"[p, q] → [p⁄b, q⁄b] (or reversed if b < 0)","c2":"unchanged"}},{"id":"r5","name":"Vertical reflection","values":{"c1":"unchanged","c2":"[a, b] → [−b, −a]"}},{"id":"r6","name":"Horizontal reflection","values":{"c1":"[a, b] → [−b, −a]","c2":"unchanged"}}]};
@@ -3001,8 +3003,13 @@ const faqQuestions = {
     },
   };
 
+  // small graphs for this lesson (Graph Studio lesson figures)
+  const gsFigures = {
+    vertexMoves: scenePicture({"expressions":[{"text":"a = 1","slider":{"min":-3,"max":3,"step":0}},{"text":"h = 1","slider":{"min":-4,"max":4,"step":0}},{"text":"k = -1","slider":{"min":-3,"max":3,"step":0}},{"text":"y = x^2","color":"#94a3b8","width":1.5,"dashed":true},{"text":"y = a*(x - h)^2 + k","color":"#2563EB","width":2.5},{"text":"(h, k)","color":"#B45309","width":2.5}],"view":{"cx":0,"cy":1,"ux":0.02,"uy":0.025}}, {"width":560,"height":320}),
+  }
    return {
       props:{
+    gsFigures,
     transformOrderSteps,
     fromTransformedGraphSteps,
     formulaSummaryData,
@@ -3028,7 +3035,7 @@ const faqQuestions = {
     }
    }
 
-export default function TransformationsPage({ transformOrderSteps, fromTransformedGraphSteps, formulaSummaryData, pitfallData,
+export default function TransformationsPage({ gsFigures, transformOrderSteps, fromTransformedGraphSteps, formulaSummaryData, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -3318,6 +3325,8 @@ $$g(x) = a \\cdot f(b(x - h)) + k$$
         link:sectionsContent.obj13.link,
         content:[
           sectionsContent.obj13.content,
+          <GraphSliders key={'gs-vertexMoves'} picture={gsFigures.vertexMoves} caption={"Move $a$, $h$ and $k$ in $y = a(x - h)^2 + k$. The vertex of $y = x^2$ (dashed) goes from $(0, 0)$ to $(h, k)$, and a negative $a$ turns the lowest point into the highest."} calculatorHref="/functions/calculators/graphing-calculator" />,
+          "Three sliders, and every key feature follows them. Once you know where the vertex went, you know where the whole parabola went.", /* gs-remark: the closing words after the small graph */
         ]
     },
     {

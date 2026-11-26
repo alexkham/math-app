@@ -22,6 +22,9 @@ import BeforeAfter from '@/app/components/infographics/BeforeAfter/BeforeAfter'
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
+import { GraphPictureLive } from '@/app/components/graph-studio/lesson'
+import { GraphTry } from '@/app/components/graph-studio/lesson'
+import { scenePicture } from '@/app/components/graph-studio/lesson-build'
 
 // FeatureMatrix 2026-11-14: replaces the table obj9Table ("Growth Rate Comparisons"); converted from the table's own cells.
 const fm_obj9Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Pair","features":[{"id":"c1","name":"Slower grower","type":"text"},{"id":"c2","name":"Faster grower","type":"text"},{"id":"c3","name":"Limit (x → ∞)","type":"text"}],"items":[{"id":"r1","name":"Logarithmic vs polynomial","values":{"c1":"ln x","c2":"xⁿ, any n > 0","c3":"ln x / xⁿ → 0"}},{"id":"r2","name":"Polynomial vs natural exponential","values":{"c1":"xⁿ, any n","c2":"eˣ","c3":"xⁿ / eˣ → 0"}},{"id":"r3","name":"Polynomial vs general exponential","values":{"c1":"xⁿ, any n","c2":"aˣ, any a > 1","c3":"xⁿ / aˣ → 0"}}]};
@@ -1173,8 +1176,14 @@ const schemas = {
     conclusion: { text: '$\\lim_{x \\to 0} \\frac{\\ln(1 + x)}{x} = 1$' },
   };
 
+  // small graphs for this lesson (Graph Studio lesson figures)
+  const gsFigures = {
+    expLimit: scenePicture({"expressions":[{"text":"y = (e^x - 1)/x","color":"#2563EB","width":2.5}],"view":{"cx":0,"cy":1,"ux":0.0125,"uy":0.0125}}, {"width":560,"height":320,"annotations":[{"type":"hline","y":1,"dashed":true,"color":"#94a3b8","width":1},{"type":"point","x":0,"y":1,"color":"#B45309","label":"limit 1"}]}),
+    logsLose: scenePicture({"expressions":[{"text":"y = x ln(x)","color":"#2563EB","width":2.5}],"view":{"cx":4,"cy":0,"ux":0.02,"uy":0.0125}}, {"width":560,"height":320,"editable":0,"tries":["y = ln(x)/x","y = ln(x)/sqrt(x)","y = sqrt(x) ln(x)"]}),
+  }
 return {
   props: {
+    gsFigures,
     proofStepsData2,
     proofStepsData,
     formulaSummaryData,
@@ -1202,7 +1211,7 @@ return {
 
 }
 
-export default function SpecialPage({ proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,specialLimitsOutline, oneMinusCosSteps, seoData, sectionsContent, introContent, obj3Table, obj9Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+export default function SpecialPage({ gsFigures, proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,specialLimitsOutline, oneMinusCosSteps, seoData, sectionsContent, introContent, obj3Table, obj9Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1344,6 +1353,8 @@ export default function SpecialPage({ proofStepsData2, proofStepsData, formulaSu
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <GraphPictureLive key={'gs-expLimit'} picture={gsFigures.expLimit} caption={"The graph of $\\dfrac{e^x - 1}{x}$ has a hole at $x = 0$, where the formula gives $0/0$. From both sides the curve heads for the height $1$."} calculatorHref="/functions/calculators/graphing-calculator" />,
+          "The formula breaks at $0$, but the curve hardly notices. It passes straight through the height $1$.", /* gs-remark: the closing words after the small graph */
         ]
     },
     {
@@ -1382,6 +1393,8 @@ export default function SpecialPage({ proofStepsData2, proofStepsData, formulaSu
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <GraphTry key={'gs-logsLose'} picture={gsFigures.logsLose} caption={"$x\\ln x$ returns to $0$ as $x \\to 0^+$: the factor $x$ wins. Press $\\dfrac{\\ln x}{x}$ for the other limit: the curve sinks back toward the axis as $x$ grows."} calculatorHref="/functions/calculators/graphing-calculator" />,
+          "In every case the logarithm is the weaker partner. However the two are combined, the power decides where the curve ends up.", /* gs-remark: the closing words after the small graph */
         ]
     },
     {

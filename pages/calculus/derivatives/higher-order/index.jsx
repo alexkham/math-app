@@ -1242,6 +1242,8 @@ import derivativesNotationSheet from '@/app/components/infographics/NotationChea
 const fm_obj1Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Order","features":[{"id":"c1","name":"Lagrange notation","type":"text"},{"id":"c2","name":"Leibniz notation","type":"text"},{"id":"c3","name":"Read aloud","type":"text"}],"items":[{"id":"r1","name":"1","values":{"c1":"f'(x)","c2":"dy ⁄ dx","c3":"\"f prime\" ; \"d y, d x\""}},{"id":"r2","name":"2","values":{"c1":"f''(x)","c2":"d²y ⁄ dx²","c3":"\"f double prime\" ; \"d two y, d x squared\""}},{"id":"r3","name":"3","values":{"c1":"f'''(x)","c2":"d³y ⁄ dx³","c3":"\"f triple prime\""}},{"id":"r4","name":"4 and beyond","values":{"c1":"f⁽⁴⁾(x), f⁽⁵⁾(x)","c2":"d⁴y ⁄ dx⁴, d⁵y ⁄ dx⁵","c3":"parentheses distinguish derivative order from an exponent"}},{"id":"r5","name":"n (general)","values":{"c1":"f⁽ⁿ⁾(x)","c2":"dⁿy ⁄ dxⁿ","c3":"the nth derivative — a single operator applied n times"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
+import { GraphSteps } from '@/app/components/graph-studio/lesson'
+import { sceneSteps } from '@/app/components/graph-studio/lesson-build'
 
 // FeatureMatrix 2026-11-14: replaces the table obj9Table ("Existence and Smoothness Classes"); converted from the table's own cells.
 const fm_obj9Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Class","features":[{"id":"c1","name":"What it requires","type":"text"},{"id":"c2","name":"Examples","type":"text"}],"items":[{"id":"r1","name":"C⁰","values":{"c1":"f is continuous (no derivatives required)","c2":"|x|; piecewise functions whose pieces match values at the boundary"}},{"id":"r2","name":"Cⁿ","values":{"c1":"f, f', f'', … , f⁽ⁿ⁾ all exist and are continuous","c2":"x|x| belongs to C¹ but not C²"}},{"id":"r3","name":"C$^{∞}$ (smooth)","values":{"c1":"derivatives of all orders exist and are continuous","c2":"polynomials, eˣ, sin x, cos x, and their compositions"}},{"id":"r4","name":"Analytic","values":{"c1":"C$^{∞}$, and the Taylor series at every point converges to f near that point","c2":"most elementary functions; counterexample f(x) = e$^{-1 ⁄ x²}$ (extended by f(0) = 0) is C$^{∞}$ but not analytic at 0"}}]};
@@ -2409,8 +2411,13 @@ const schemas = {
     ],
   };
 
+  // small graphs for this lesson (Graph Studio lesson figures)
+  const gsFigures = {
+    secondDerivative: sceneSteps({"expressions":[{"text":"y = x^3 - 3x","color":"#2563EB","width":2.5},{"text":"y = 6x","color":"#B45309","width":2.25}],"view":{"cx":0,"cy":0,"ux":0.0125,"uy":0.025}}, [{"text":"$f(x) = x^3 - 3x$. To the left of $0$ the curve bends downward; to the right it bends upward.","show":[0]},{"text":"Its second derivative is $f''(x) = 6x$ (amber): negative for $x \u003c 0$, where $f$ is concave down, and positive for $x > 0$, where $f$ is concave up.","annotations":[{"type":"xBand","from":-3.5,"to":0,"color":"#B45309","opacity":0.07},{"type":"xBand","from":0,"to":3.5,"color":"#2563EB","opacity":0.07}]},{"text":"Between $x = 0$ and $x = 1$ the function is falling, yet $f'' > 0$ there. Direction and bending are separate facts.","annotations":[{"type":"xBand","from":0,"to":1,"color":"#2563EB","opacity":0.12}]},{"text":"The second derivative test: at $x = -1$, $f''(-1) = -6 \u003c 0$, a local maximum; at $x = 1$, $f''(1) = 6 > 0$, a local minimum.","annotations":[{"type":"point","x":-1,"y":2,"style":"solid","color":"#06357A","label":"maximum"},{"type":"point","x":1,"y":-2,"style":"solid","color":"#06357A","label":"minimum"}]}], {"width":560,"height":320}),
+  }
   return {
   props: {
+    gsFigures,
     formulaSummaryData,
     pitfallData,
     smoothnessLevels,
@@ -2438,7 +2445,7 @@ const schemas = {
 // export default function PageTemplate({seoData,sectionsContent , introContent}) {
 const hierarchyTheme = { title: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
-export default function PageTemplate({ formulaSummaryData, pitfallData,smoothnessLevels, 
+export default function PageTemplate({ gsFigures, formulaSummaryData, pitfallData,smoothnessLevels, 
   seoData,
   sectionsContent,
   introContent,
@@ -2566,6 +2573,8 @@ $$f''(x) = \\frac{d}{dx}[f'(x)]$$]@`,
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <GraphSteps key={'gs-secondDerivative'} steps={gsFigures.secondDerivative} caption={"What the second derivative says about the shape of $f(x) = x^3 - 3x$."} explorerHref="/functions/visual-tools/function-explorer" />,
+          "The first derivative says which way the curve is going. The second says which way it is bending, and the two questions have separate answers.", /* gs-remark: the closing words after the small graph */
         ]
     },
     {

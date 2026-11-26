@@ -12,7 +12,7 @@ export async function getStaticProps() {
   // Surfaced on the section hub via buildSectionData extraction.
   const hubMeta = {
     name: 'Trigonometry Calculators',
-    hubDescription: 'Trigonometry calculators that show their answer on a picture: the six trigonometric functions of any angle with its quadrant and reference angle, inverse trigonometric values in degrees and radians, and the amplitude, period and phase shift of any wave.',
+    hubDescription: 'Trigonometry calculators that show their answer on a picture: reference and coterminal angles, arc length and sector area, the six trigonometric functions, inverse values, amplitude and period of a wave, double, half and triple angle formulas, the basic identities, and a triangle solver.',
   }
 
   const keyWords = [
@@ -24,6 +24,12 @@ export async function getStaticProps() {
     'inverse trig calculator',
     'arcsin arccos arctan calculator',
     'amplitude period phase shift calculator',
+    'reference angle calculator',
+    'arc length calculator',
+    'double angle calculator',
+    'half angle calculator',
+    'triangle calculator',
+    'law of cosines calculator',
     'online trigonometry calculator',
   ]
 
@@ -66,13 +72,19 @@ export async function getStaticProps() {
     },
   }
 
-  const pageArticle = `Trigonometry starts with angles and ends with waves. The calculators here cover both ends and draw the answer, so the number and the picture can be checked against each other.
+  const pageArticle = `Trigonometry starts with angles, moves on to the six functions and their identities, and ends with triangles and waves. The calculators here cover all of it and draw the answer, so the number and the picture can be checked against each other.
 
-**Trigonometric functions.** The **trigonometric functions calculator** takes an angle in degrees or radians and gives all six functions, with exact values at the familiar angles, the quadrant, the signs and the reference angle, drawn on the unit circle.
+**Angles.** The **reference angle calculator** gives the quadrant, the reference angle and the coterminal angles of any angle. The **complementary and supplementary angle calculator** gives the angles that complete a right angle, a straight line and a full turn. The **arc length and sector area calculator** turns a radius and an angle into an arc, a sector, a chord and a segment.
 
-**Inverse trigonometric functions.** The **inverse trig calculator** goes the other way: from a value to $\\arcsin$, $\\arccos$ and $\\arctan$ in radians and degrees, with every angle that has that sine marked on the graph.
+**Trigonometric functions.** The **trigonometric functions calculator** takes an angle in degrees or radians and gives all six functions, with exact values at the familiar angles, drawn on the unit circle.
 
-**Graphs of trigonometric functions.** The **amplitude, period and phase shift calculator** reads the four numbers of any wave, written in any form, and marks them on its graph.
+**Inverse trigonometric functions.** The **inverse trig calculator** goes the other way: from a value to $\\arcsin$, $\\arccos$ and $\\arctan$.
+
+**Graphs of trigonometric functions.** The **amplitude, period and phase shift calculator** reads the four numbers of any wave and marks them on its graph.
+
+**Identities.** The **double angle**, **half angle** and **triple angle** calculators work out the functions of a multiple of an angle from the formulas, step by step. The **trig identities calculator** checks the Pythagorean, negative-angle, supplementary-angle and shift identities at any angle.
+
+**Triangles.** The **triangle calculator** solves a triangle from three sides, two sides and an angle, or a side and two angles, by the laws of sines and cosines.
 
 To draw the graphs themselves, or to study a trigonometric function in full, use the two all-in-one tools listed first.
 
@@ -80,13 +92,13 @@ Every answer comes with a short account of how it was found. Pick a calculator b
 
   const intro = {
     title: 'Free trigonometry calculators with pictures',
-    description: 'Type an angle, a value or a wave and get the six trigonometric functions, the inverse values, or the amplitude, period and phase shift, each one drawn and explained step by step.',
+    description: 'Type an angle, a value, a wave or the parts of a triangle and get the answer drawn and explained step by step: functions, inverse values, identities, arcs and sectors, sides and angles.',
     tip: 'Every calculator runs in your browser; nothing to install.',
   }
 
   const toolsData = await buildToolIndexData('trigonometry/calculators')
   // groups in the order they are taught (the folders come in alphabetical order)
-  const groupOrder = ['Trigonometric Functions', 'Inverse Trigonometric Functions', 'Graphs of Trigonometric Functions']
+  const groupOrder = ['Angles', 'Trigonometric Functions', 'Inverse Trigonometric Functions', 'Graphs of Trigonometric Functions', 'Identities', 'Triangles']
   const place = item => { const i = groupOrder.indexOf(item.category); return i < 0 ? groupOrder.length : i }
   toolsData.items = toolsData.items.map((item, i) => ({ item, i })).sort((p, q) => place(p.item) - place(q.item) || p.i - q.i).map(p => p.item)
 

@@ -1644,6 +1644,8 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import TheoremCard from '@/app/components/infographics/TheoremCard/TheoremCard'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
+import { GraphSteps } from '@/app/components/graph-studio/lesson'
+import { sceneSteps } from '@/app/components/graph-studio/lesson-build'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Properties at a Glance"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Property","features":[{"id":"c1","name":"What it means","type":"text"},{"id":"c2","name":"Visual signature on the graph","type":"text"}],"items":[{"id":"r1","name":"Even","values":{"c1":"f(−x) = f(x) for every x in the domain","c2":"mirror symmetry about the y-axis"}},{"id":"r2","name":"Odd","values":{"c1":"f(−x) = −f(x) for every x in the domain","c2":"point symmetry about the origin"}},{"id":"r3","name":"One-to-one","values":{"c1":"distinct inputs always give distinct outputs","c2":"passes the horizontal line test"}},{"id":"r4","name":"Onto","values":{"c1":"range covers the entire codomain","c2":"every horizontal line at a codomain height meets the graph"}},{"id":"r5","name":"Bijective","values":{"c1":"both one-to-one and onto","c2":"every horizontal line at a codomain height meets the graph exactly once"}},{"id":"r6","name":"Increasing on (a, b)","values":{"c1":"larger inputs yield larger outputs on that interval","c2":"curve rises from left to right on (a, b)"}},{"id":"r7","name":"Decreasing on (a, b)","values":{"c1":"larger inputs yield smaller outputs on that interval","c2":"curve falls from left to right on (a, b)"}},{"id":"r8","name":"Monotonic","values":{"c1":"moves in only one direction over the whole domain","c2":"curve never reverses — always rising or always falling"}},{"id":"r9","name":"Bounded","values":{"c1":"outputs stay within a fixed interval [m, M]","c2":"graph confined between two horizontal lines"}},{"id":"r10","name":"Local extremum","values":{"c1":"a peak or valley relative to nearby points","c2":"turning point where curve switches direction"}},{"id":"r11","name":"Absolute extremum","values":{"c1":"the overall highest or lowest output on the entire domain","c2":"the highest peak or lowest valley anywhere on the curve"}},{"id":"r12","name":"Continuous","values":{"c1":"no breaks anywhere on the domain","c2":"curve can be drawn without lifting the pencil"}},{"id":"r13","name":"Has an asymptote","values":{"c1":"approaches a line at extremes or near a singular point","c2":"curve gets arbitrarily close to a vertical, horizontal, or slanted line"}},{"id":"r14","name":"Periodic","values":{"c1":"f(x + p) = f(x) for some p > 0","c2":"a single pattern repeats unchanged every p units"}},{"id":"r15","name":"Has a zero at c","values":{"c1":"f(c) = 0","c2":"curve crosses or touches the x-axis at x = c"}},{"id":"r16","name":"Concave up","values":{"c1":"rate of change is increasing on the interval","c2":"curve bends upward — bowl-shaped"}},{"id":"r17","name":"Concave down","values":{"c1":"rate of change is decreasing on the interval","c2":"curve bends downward — arch-shaped"}}]};
@@ -3277,8 +3279,13 @@ const faqQuestions = {
     ],
   };
 
+  // small graphs for this lesson (Graph Studio lesson figures)
+  const gsFigures = {
+    threeBreaks: sceneSteps({"expressions":[{"text":"y = x^2/4 - 1","color":"#2563EB","width":2.5}],"view":{"cx":1,"cy":1,"ux":0.0125,"uy":0.02}}, [{"text":"A continuous function: the curve passes through every point without a break."},{"text":"A jump: at $x = 1$ the graph steps from height $1$ up to height $2$.","expressions":[{"text":"y = x {x \u003c 1}","color":"#2563EB","width":2.5},{"text":"y = x + 1 {x >= 1}","color":"#2563EB","width":2.5}],"annotations":[{"type":"point","x":1,"y":1,"color":"#2563EB"},{"type":"point","x":1,"y":2,"style":"solid","color":"#2563EB"}]},{"text":"A hole: $\\dfrac{x^2 - 1}{x - 1}$ follows the line $y = x + 1$ but has no value at $x = 1$.","expressions":[{"text":"y = (x^2 - 1)/(x - 1)","color":"#2563EB","width":2.5}],"annotations":[{"type":"point","x":1,"y":2,"color":"#2563EB","label":"no value here"}]},{"text":"An explosion to infinity: near $x = 1$ the values of $\\dfrac{1}{x - 1}$ run off without bound.","expressions":[{"text":"y = 1/(x - 1)","color":"#2563EB","width":2.5}],"annotations":[{"type":"vline","x":1,"dashed":true,"color":"#94a3b8","width":1}]}], {"width":560,"height":320}),
+  }
    return {
       props:{
+    gsFigures,
     formulaSummaryData,
     pitfallData,
       evtCard,
@@ -3309,7 +3316,7 @@ const faqQuestions = {
 
 const theoremTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' }
 
-export default function PropertiesPage({ formulaSummaryData, pitfallData,evtCard, localExtremaProfile, functionPropertiesOutline, 
+export default function PropertiesPage({ gsFigures, formulaSummaryData, pitfallData,evtCard, localExtremaProfile, functionPropertiesOutline, 
   seoData,
   sectionsContent,
   introContent,
@@ -3599,6 +3606,8 @@ Calling $f(x) = x^3 + 1$ odd because its power is odd fails the test: $f(-x) = -
         link:sectionsContent.obj11.link,
         content:[
           sectionsContent.obj11.content,
+          <GraphSteps key={'gs-threeBreaks'} steps={gsFigures.threeBreaks} caption={"One continuous graph, then the three kinds of break: a jump, a hole, an explosion to infinity."} calculatorHref="/functions/calculators/graphing-calculator" />,
+          "Three different ways to break, and each one fails a different part of the definition. The first picture is the only one that could be drawn without lifting the pencil.", /* gs-remark: the closing words after the small graph */
         ]
     },
     {

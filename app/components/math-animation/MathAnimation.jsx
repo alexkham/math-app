@@ -1,10 +1,10 @@
-// MathAnimation_v2.jsx
+// MathAnimation.jsx
 // Data-driven animation engine: one clock, named parameters animated by tracks, objects redrawn from them.
-// Full reference: MathAnimation_docs_v2.md
+// Full reference: MathAnimation.md
 //
 // Usage:
-//   import MathAnimation from './MathAnimation_v2';
-//   import { scenes, matrixMultiplyScene } from './mathAnimationScenes_v2';
+//   import MathAnimation from './MathAnimation';
+//   import { scenes, matrixMultiplyScene } from './mathAnimationScenes';
 //
 //   const productScene = matrixMultiplyScene({ a: [[1, -3], [2, 4]], b: [5, 7] });
 //
@@ -46,7 +46,7 @@
 // All types accept { color, opacity }.
 
 import React, { useEffect, useRef, useState } from 'react';
-import { resolveTheme } from './mathAnimationThemes_v2';
+import { resolveTheme } from './mathAnimationThemes';
 
 const EASE = {
   linear: (t) => t,
@@ -511,6 +511,23 @@ const DRAW = {
   },
 };
 
+// Lets another file add an object type without editing this one (see mathAnimationFormula.js).
+// draw(ctx, object, params, env, alpha); env has X, Y, col, theme, scale, plot, bounds.
+export function registerObjectType(type, draw) {
+  DRAW[type] = draw;
+}
+
+// Something drawn has finished loading (a formula picture, for example): every player on the
+// page draws its current frame again, also while paused.
+const redrawListeners = new Set();
+export function requestRedraw() {
+  redrawListeners.forEach((listener) => listener());
+}
+export function onRedrawRequest(listener) {
+  redrawListeners.add(listener);
+  return () => redrawListeners.delete(listener);
+}
+
 // Pure: draws one frame of a scene at clock t (0..1). Usable outside React (tests, image export).
 export function renderFrame(ctx, scene, theme, t, W, H) {
   const params = evalParams(scene, t, theme.motion.ease);
@@ -652,6 +669,7 @@ export default function MathAnimation(props) {
 
     resize();
     raf = requestAnimationFrame(frame);
+    const stopRedraw = onRedrawRequest(draw);
 
     const resizeObserver = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
     if (resizeObserver) resizeObserver.observe(canvas);
@@ -667,6 +685,7 @@ export default function MathAnimation(props) {
 
     return () => {
       cancelAnimationFrame(raf);
+      stopRedraw();
       if (resizeObserver) resizeObserver.disconnect();
       if (viewObserver) viewObserver.disconnect();
     };

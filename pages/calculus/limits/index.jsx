@@ -30,6 +30,8 @@ import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMa
 const fm_obj2Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Failure mode","features":[{"id":"c1","name":"What happens","type":"text"},{"id":"c2","name":"Canonical example","type":"text"}],"items":[{"id":"r1","name":"Oscillation","values":{"c1":"function bounces between values without settling on any single one","c2":"sin(1/x) as x → 0"}},{"id":"r2","name":"Unbounded behavior","values":{"c1":"function grows without bound rather than approaching a finite value","c2":"1/x² as x → 0 — described as an [infinite limit](!/calculus/limits/infinity), but no finite L"}},{"id":"r3","name":"Direction-dependent","values":{"c1":"left-hand and right-hand limits give different values","c2":"a step function at the jump point"}}]};
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
 import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
+import { GraphSteps } from '@/app/components/graph-studio/lesson'
+import { sceneSteps } from '@/app/components/graph-studio/lesson-build'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary: Navigating the Limits Subtree"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Topic","features":[{"id":"c1","name":"What it covers","type":"text"},{"id":"c2","name":"Key idea","type":"text"},{"id":"c3","name":"Page","type":"text"}],"items":[{"id":"r1","name":"[Two-sided limits](!/calculus/limits/two-sided)","values":{"c1":"the standard limit — x approaches a from both sides","c2":"exists iff both one-sided limits exist and agree","c3":"/calculus/limits/two-sided"}},{"id":"r2","name":"[One-sided limits](!/calculus/limits/one-sided)","values":{"c1":"direction-specific approach: left only or right only","c2":"essential for piecewise functions and domain endpoints","c3":"/calculus/limits/one-sided"}},{"id":"r3","name":"[Limit rules](!/calculus/limits/rules)","values":{"c1":"shortcuts for computing complex limits","c2":"sum, product, quotient, constant multiple, and Squeeze Theorem","c3":"/calculus/limits/rules"}},{"id":"r4","name":"[Evaluating limits](!/calculus/limits/evaluating)","values":{"c1":"handling indeterminate forms like 0/0","c2":"factor, cancel, rationalize, transform until substitution works","c3":"/calculus/limits/evaluating"}},{"id":"r5","name":"[Special limits](!/calculus/limits/special)","values":{"c1":"memorized building blocks for trig and exponential limits","c2":"sin(x)/x → 1, (eˣ−1)/x → 1, (1 + 1/x)ˣ → e","c3":"/calculus/limits/special"}},{"id":"r6","name":"[Limits and infinity](!/calculus/limits/infinity)","values":{"c1":"limits at infinity (end behavior) and infinite limits (blowups)","c2":"horizontal vs vertical asymptotes; dominant-term analysis","c3":"/calculus/limits/infinity"}},{"id":"r7","name":"[Continuity](!/calculus/limits/continuity)","values":{"c1":"when a limit equals the function value","c2":"three conditions; classification of discontinuities; IVT","c3":"/calculus/limits/continuity"}}]};
@@ -861,8 +863,13 @@ const schemas = {
     ],
   };
 
+  // small graphs for this lesson (Graph Studio lesson figures)
+  const gsFigures = {
+    twoSided: sceneSteps({"expressions":[{"text":"y = x + 1 {x \u003c 1}","color":"#2563EB","width":2.5},{"text":"y = 3 - x {x > 1}","color":"#B45309","width":2.5}],"view":{"cx":1,"cy":2,"ux":0.0125,"uy":0.0125}}, [{"text":"From the left the values approach $2$; from the right they approach $2$ as well. The one-sided limits agree, so the limit at $x = 1$ is $2$, although the function has no value there.","annotations":[{"type":"point","x":1,"y":2,"color":"#06357A"}]},{"text":"Now the right-hand piece approaches $3$, while the left-hand piece still approaches $2$. The one-sided limits differ, so the two-sided limit at $x = 1$ does not exist.","expressions":[{"text":"y = x + 1 {x \u003c 1}","color":"#2563EB","width":2.5},{"text":"y = 4 - x {x > 1}","color":"#B45309","width":2.5}],"annotations":[{"type":"point","x":1,"y":2,"color":"#2563EB"},{"type":"point","x":1,"y":3,"color":"#B45309"}]}], {"width":560,"height":320}),
+  }
    return {
   props: {
+    gsFigures,
     formulaSummaryData,
     pitfallData,
     demoUnits,
@@ -885,7 +892,7 @@ const schemas = {
   }
 }
    }
-export default function LimitsPage({ formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj2Table, obj4Table, obj8Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+export default function LimitsPage({ gsFigures, formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj2Table, obj4Table, obj8Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -986,6 +993,8 @@ $$\\lim_{x \\to a} f(x) = L$$]@`,
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <GraphSteps key={'gs-twoSided'} steps={gsFigures.twoSided} caption={"A two-sided limit needs both sides to arrive at the same height."} calculatorHref="/functions/calculators/graphing-calculator" />,
+          "The value at the point never entered the picture. Only the two approaches did, and they have to agree.", /* gs-remark: the closing words after the small graph */
         ]
     },
     {

@@ -160,6 +160,8 @@ const featureMatrixData = {
   };
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
+import { GraphSliders } from '@/app/components/graph-studio/lesson'
+import { scenePicture } from '@/app/components/graph-studio/lesson-build'
 
 
 // Skills list 2026-11-14: every skill links to its how-to page in the Methods tier.
@@ -1426,8 +1428,13 @@ $$z = \\frac{7 - 5}{4} = 0.5$$`],
     ],
   };
 
+  // small graphs for this lesson (Graph Studio lesson figures)
+  const gsFigures = {
+    normalCurve: scenePicture({"expressions":[{"text":"m = 0","slider":{"min":-3,"max":3,"step":0}},{"text":"s = 1","slider":{"min":0.7,"max":3,"step":0}},{"text":"y = e^(-(x - m)^2/(2*s^2))/(s*sqrt(2*pi))","color":"#2563EB","width":2.5}],"view":{"cx":0,"cy":0.25,"ux":0.02,"uy":0.0022}}, {"width":560,"height":320}),
+  }
    return {
       props:{
+    gsFigures,
     pitfallData,
     faqQuestions,
     discreteContinuousComparison,
@@ -1451,7 +1458,7 @@ $$z = \\frac{7 - 5}{4} = 0.5$$`],
     }
    }
 
-export default function ContinuousDistributionsPage({ pitfallData,discreteContinuousComparison, continuousFamilyOutline, seoData,sectionsContent , introContent,
+export default function ContinuousDistributionsPage({ gsFigures, pitfallData,discreteContinuousComparison, continuousFamilyOutline, seoData,sectionsContent , introContent,
     normalTable,
          exponentialTable,
          continuousUniformTable, demoUnits, conceptIntroFigures, faqQuestions
@@ -1883,6 +1890,8 @@ export default function ContinuousDistributionsPage({ pitfallData,discreteContin
         link:'',
         content:[
           sectionsContent.visualization.content,
+          <GraphSliders key={'gs-normalCurve'} picture={gsFigures.normalCurve} caption={"The normal density with mean $m$ and standard deviation $s$. Move $m$ and the bell slides along the axis; move $s$ and it narrows and rises or widens and sinks, while the area under it stays $1$."} calculatorHref="/functions/calculators/graphing-calculator" />,
+          "The shape is always the same bell; only its place and its width change. Two numbers are enough to describe the whole distribution.", /* gs-remark: the closing words after the small graph */
         ]
     },
     {

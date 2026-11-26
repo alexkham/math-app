@@ -24,6 +24,7 @@ import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
 import ProcedureV2 from '@/app/components/infographics/ProcedureV2/ProcedureV2'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // ProcedureV2 (stages) 2026-11-16: replaces the table summaryTable (indefinite-integration workflow: step, action, where the detail lives); actions and links taken from the table, run on one integral built from the page's basic formulas.
 const integrationWorkflowStages = {
@@ -1194,6 +1195,7 @@ As $n$ approaches $-1$, the antiderivative $\\frac{x^{n+1} - 1}{n+1}$ approaches
          secondaryNavTitle="More in this Section"
    
    />
+   <LessonLinks url="/calculus/integrals/indefinite" />
    <br/>
    <br/>
    <br/>

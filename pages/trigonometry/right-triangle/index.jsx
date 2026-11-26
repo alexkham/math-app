@@ -2602,6 +2602,7 @@ import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMa
 // FeatureMatrix 2026-11-14: replaces the table obj3Table ("The Reciprocal Functions: Cosecant, Secant, Cotangent"); converted from the table's own cells.
 const fm_obj3Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Function","features":[{"id":"c1","name":"Ratio of sides","type":"text"},{"id":"c2","name":"Mnemonic / reciprocal of","type":"text"}],"items":[{"id":"r1","name":"sin θ","values":{"c1":"opposite / hypotenuse","c2":"SOH"}},{"id":"r2","name":"cos θ","values":{"c1":"adjacent / hypotenuse","c2":"CAH"}},{"id":"r3","name":"tan θ","values":{"c1":"opposite / adjacent","c2":"TOA"}},{"id":"r4","name":"csc θ","values":{"c1":"hypotenuse / opposite","c2":"reciprocal of sin"}},{"id":"r5","name":"sec θ","values":{"c1":"hypotenuse / adjacent","c2":"reciprocal of cos"}},{"id":"r6","name":"cot θ","values":{"c1":"adjacent / opposite","c2":"reciprocal of tan"}}]};
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Exact Values at the Standard Acute Angles"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Function","features":[{"id":"c1","name":"0°","type":"text"},{"id":"c2","name":"30°","type":"text"},{"id":"c3","name":"45°","type":"text"},{"id":"c4","name":"60°","type":"text"},{"id":"c5","name":"90°","type":"text"}],"items":[{"id":"r1","name":"sin θ","values":{"c1":"0","c2":"1/2","c3":"√2/2","c4":"√3/2","c5":"1"}},{"id":"r2","name":"cos θ","values":{"c1":"1","c2":"√3/2","c3":"√2/2","c4":"1/2","c5":"0"}},{"id":"r3","name":"tan θ","values":{"c1":"0","c2":"√3/3","c3":"1","c4":"√3","c5":"undefined"}},{"id":"r4","name":"csc θ","values":{"c1":"undefined","c2":"2","c3":"√2","c4":"2√3/3","c5":"1"}},{"id":"r5","name":"sec θ","values":{"c1":"1","c2":"2√3/3","c3":"√2","c4":"2","c5":"undefined"}},{"id":"r6","name":"cot θ","values":{"c1":"undefined","c2":"√3","c3":"1","c4":"√3/3","c5":"0"}}]};
@@ -4339,6 +4340,7 @@ Using the hypotenuse 5 of the 3-4-5 triangle as the side adjacent to $\\theta$ (
          secondaryNavTitle="More in this Section"
 
    />
+   <LessonLinks url="/trigonometry/right-triangle" />
    <br/>
    <br/>
    <br/>

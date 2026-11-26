@@ -704,6 +704,7 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Dice Roll Model at a Glance"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Aspect","features":[{"id":"c1","name":"Statement","type":"text"},{"id":"c2","name":"Example","type":"text"}],"items":[{"id":"r1","name":"What it represents","values":{"c1":"a single random trial with a fixed, finite set of mutually exclusive outcomes","c2":"a standard six-sided die"}},{"id":"r2","name":"Outcome space","values":{"c1":"a finite set of labels distinguishing outcomes; no arithmetic meaning at this stage","c2":"&Omega; = {1, 2, 3, 4, 5, 6}"}},{"id":"r3","name":"Events","values":{"c1":"subsets of the outcome space — single outcomes, groupings, or category-based selections","c2":"&ldquo;even result&rdquo; = {2, 4, 6}"}},{"id":"r4","name":"Probability assignment","values":{"c1":"non-negative weights on each outcome that sum to 1","c2":"fair die: P(k) = 1/6 for every face"}},{"id":"r5","name":"Modeling assumptions","values":{"c1":"one outcome per roll, mutually exclusive & exhaustive, fixed probabilities, independent rolls","c2":"&ldquo;a fair die rolled repeatedly under identical conditions&rdquo;"}},{"id":"r6","name":"[Random variables](!/probability/random-variables)","values":{"c1":"numerical mappings on outcomes; different choices yield different measurements","c2":"X = face value; Y = 1$_{{even}}$; Z = face mod 3"}},{"id":"r7","name":"Distribution from one roll","values":{"c1":"finite-support discrete law; uniform when the model is symmetric","c2":"[discrete uniform](!/probability/distributions/discrete/uniform) on {1, …, 6}"}},{"id":"r8","name":"Distributions from repeated rolls","values":{"c1":"sums, counts, extrema, averages — aggregation produces richer shapes","c2":"sum of 2 dice → triangular on {2, 3, …, 12}"}}]};
@@ -1816,6 +1817,7 @@ The maximum also answers questions about a single face. The larger of the two fa
    <br/>
    <br/>
    <SectionTableOfContents sections={genericSections}/>
+   <LessonLinks url="/probability/models/dice-roll" />
    <br/>
    <br/>
    <br/>

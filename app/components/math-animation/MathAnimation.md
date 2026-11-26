@@ -11,21 +11,22 @@ Last updated 2026-11-25.
 
 | File | Role |
 |---|---|
-| `MathAnimation_v2.jsx` | Engine and plain player (default export), plus `renderFrame` and `evalParams` |
-| `MathAnimationFrame_v1.jsx` | The card with explanations (default export) |
-| `mathAnimationThemes_v2.js` | `themes`, `DEFAULT_THEME`, `resolveTheme`, `mergeTheme` |
-| `mathAnimationScenes_v3.js` | Scene factories with explanation steps, layout helpers, ready-made `scenes` |
-| `mathAnimationScenesCombinatorics_v2.js` | `permutationsScene`, `combinationsScene`, ready-made `combinatoricsScenes` |
-| `mathAnimationVideoFrame_v1.js` | `createVideo`: draws the frames of a vertical video (YouTube Short) from a scene |
-| `mathAnimationScenes_v2.js` | Older scenes file without steps. Only `/test20` uses it; new pages import v3 |
+| `MathAnimation.jsx` | Engine and plain player (default export), plus `renderFrame` and `evalParams` |
+| `MathAnimationFrame.jsx` | The card with explanations (default export) |
+| `mathAnimationThemes.js` | `themes`, `DEFAULT_THEME`, `resolveTheme`, `mergeTheme` |
+| `mathAnimationScenes.js` | Scene factories with explanation steps, layout helpers, ready-made `scenes` |
+| `mathAnimationScenesCombinatorics.js` | `permutationsScene`, `combinationsScene`, ready-made `combinatoricsScenes` |
+| `mathAnimationFormula.js` | The `formula` object type: LaTeX drawn as real math. Also `formulaSize`, `loadFormulas`, `whenFormulasIdle` |
+| `mathAnimationScenesFormula.js` | `derivationScene` and ready-made `formulaScenes` |
+| `mathAnimationVideoFrame.js` | `createVideo`: draws the frames of a vertical video (YouTube Short) from a scene |
 
-React only, no other dependencies. Styles are inline, drawing is one `<canvas>`.
+React, plus `mathjax-full` 3.2.2 for formulas, loaded only on pages where a formula is drawn. Styles are inline, drawing is one `<canvas>`.
 
 ## Quick start
 
 ```jsx
-import MathAnimationFrame from '@/app/components/math-animation/MathAnimationFrame_v1'
-import { matrixMultiplyScene } from '@/app/components/math-animation/mathAnimationScenes_v3'
+import MathAnimationFrame from '@/app/components/math-animation/MathAnimationFrame'
+import { matrixMultiplyScene } from '@/app/components/math-animation/mathAnimationScenes'
 
 // Build the scene once, outside the component.
 const productScene = matrixMultiplyScene({ a: [[2, 0], [1, 3]], b: [[1, 4], [5, 2]] })
@@ -38,8 +39,8 @@ export default function Example() {
 The player alone:
 
 ```jsx
-import MathAnimation from '@/app/components/math-animation/MathAnimation_v2'
-import { scenes } from '@/app/components/math-animation/mathAnimationScenes_v3'
+import MathAnimation from '@/app/components/math-animation/MathAnimation'
+import { scenes } from '@/app/components/math-animation/mathAnimationScenes'
 
 <MathAnimation scene={scenes.derivative} theme="azure" ariaLabel="Secant line turning into the tangent" />
 ```
@@ -104,6 +105,7 @@ steps: [
 - `at` is the position on the clock, 0 to 1, where the step begins. A step lasts until the next one starts.
 - The first step starts at 0; steps are in increasing order.
 - `title` is plain text. `text` goes through `renderText`.
+- Math in a step's text is written between `$` signs, as in the site's content: `'Start with $f(x) = x^2$.'`. On a page it shows as math when `renderText={processContent}` is passed; without it the `$` signs show as typed. In an exported video it is always drawn as math.
 - The frame draws the picture and picks the step from the same clock, so they cannot drift apart. What can go wrong is the data: use the same numbers for `at` as the `start` of the tracks the step describes. Nothing checks this for you.
 - The plain player ignores `steps`.
 
@@ -115,14 +117,16 @@ All factories take an options object and return a scene with `steps` built from 
 
 | Factory | File | Options (default) |
 |---|---|---|
-| `matrixMultiplyScene` | scenes v3 | `a` ([[1, -3], [2, 4]]), `b` ([5, 7]), `collapse` (true), `stepMs` (2200), `stepDetail`, `size` (28), `rowGap` (70), `arc` (26) |
-| `linearTransformScene` | scenes v3 | `matrix` ([2, 1, -1, 1]), `duration` (7000), `ghost` (true) |
-| `derivativeScene` | scenes v3 | `fn`, `a` (1.2), `h0` (2), `domain`, `view`, `duration` (9000) |
-| `riemannScene` | scenes v3 | `fn`, `from` (0.5), `to` (3.9), `steps` ([4, 8, 16, 32, 64], the rectangle counts), `domain`, `view`, `duration` (9000) |
+| `matrixMultiplyScene` | scenes | `a` ([[1, -3], [2, 4]]), `b` ([5, 7]), `collapse` (true), `stepMs` (2200), `stepDetail`, `size` (28), `rowGap` (70), `arc` (26) |
+| `linearTransformScene` | scenes | `matrix` ([2, 1, -1, 1]), `duration` (7000), `ghost` (true) |
+| `derivativeScene` | scenes | `fn`, `a` (1.2), `h0` (2), `domain`, `view`, `duration` (9000) |
+| `riemannScene` | scenes | `fn`, `from` (0.5), `to` (3.9), `steps` ([4, 8, 16, 32, 64], the rectangle counts), `domain`, `view`, `duration` (9000) |
 | `permutationsScene` | combinatorics | `items` (['A', 'B', 'C']), `stepMs` (1500), `size` (28), `arc` (22) |
 | `combinationsScene` | combinatorics | `items` (['A', 'B', 'C', 'D']), `k` (2), `stepMs` (1500), `size` (28), `arc` (22) |
+| `morphScene` | formula scenes | `steps` (required: `[{ tex, title, text }]`, at least two), `size` (34), `width` (640), `height` (170), `leadMs` (1400), `stepMs` (2800), `holdMs` (1400), `morphPart` (0.45) |
+| `derivationScene` | formula scenes | `lines` (required: `[{ tex, title, text, gap }]`), `size` (28), `lineGap` (76), `width` (640), `stepMs` (2600), `holdMs` (1600), `rise` (16), `carry` (true: named parts travel between lines), `enter` (`'fade'` or `'write'`) |
 
-Ready-made with defaults: `scenes.matrixMultiply`, `scenes.linearTransform`, `scenes.derivative`, `scenes.riemann`, `combinatoricsScenes.permutations`, `combinatoricsScenes.combinations`.
+Ready-made with defaults: `scenes.matrixMultiply`, `scenes.linearTransform`, `scenes.derivative`, `scenes.riemann`, `combinatoricsScenes.permutations`, `combinatoricsScenes.combinations`, `formulaScenes.derivativeFromDefinition`, `formulaScenes.definiteIntegral`.
 
 Notes:
 
@@ -130,6 +134,8 @@ Notes:
 - `linearTransformScene`: `matrix` is `[a, b, c, d]`, where i lands on `(a, b)` and j lands on `(c, d)`.
 - `permutationsScene`: 2 to 4 items, otherwise it throws. One column per first item.
 - `combinationsScene`: throws when there are more than 20 choices to list.
+- `formulaScenes` holds five ready scenes: `derivativeFromDefinition`, `definiteIntegral`, `definiteIntegralWritten` (lines written out), `expandSquare` (a morph chain) and `powerRule` (the exponent comes down and grows).
+- `derivationScene`: a derivation shown line by line. Each line slides in under the previous one in the accent colour and settles to the main colour when the next arrives; the last line keeps the accent. Every line is also an explanation step.
 
 Size guide for matrix products, on a 680px wide canvas:
 
@@ -139,6 +145,107 @@ Size guide for matrix products, on a 680px wide canvas:
 | 2×3 · vector, 3×3 · vector | about 25px |
 | 2×2 · 2×2 | about 21px |
 | 3×3 · 3×3 | about 10px, too small |
+
+## Formulas
+
+The `formula` object type draws a LaTeX string as real math: fractions, roots, exponents, integrals, sums, limits. It works in every kind of scene (formula layouts and plots) and in exported videos.
+
+```js
+import './mathAnimationFormula'   // once, in any scenes file that uses formulas
+
+{ type: 'formula', tex: '\frac{f(x+h)-f(x)}{h}', at: [300, 80], color: 'accent' }
+```
+
+| Property | Default | Meaning |
+|---|---|---|
+| `tex` | required | LaTeX source without `$` signs. In a JavaScript string every backslash is doubled |
+| `at` | [0, 0] | Position; the formula is centred on it |
+| `size` | theme `font.token`, 28 | Height of one em in design pixels |
+| `color` | `primary` | Theme colour key or CSS colour |
+| `colorTo`, `blend` | none, 0 | Second colour and how far to blend to it, 0 to 1 |
+| `align` | `'center'` | `'left'` or `'right'`: which side of the formula sits on `at[0]` |
+| `baseline` | false | true puts the text baseline on `at[1]` instead of centring the box |
+| `inline` | false | true uses text style (small fractions) instead of display style |
+| `opacity` | 1 | As on every object |
+| `rotate` | 0 | Angle in degrees, around the middle of the formula |
+| `write` | none | 0 to 1: the formula is written symbol by symbol, each traced along its outline and then filled. Leave it out for a finished formula |
+
+`tex`, `at`, `size`, `blend`, `opacity`, `rotate` and `write` take a value or a function of the parameters.
+
+- A formula moves, fades and changes colour as a whole. To animate a piece of it on its own, mark the piece as a named part (next section).
+- `drawFormulaAt(ctx, tex, x, y, size, color)` draws one formula straight on a canvas, outside a scene; the video captions use it.
+- `formulaSize(tex, size, inline)` gives the real width and height for layouts. It returns null until MathJax has loaded, so call it inside a function property.
+- MathJax loads when the first formula is drawn, so a formula can appear a moment after the rest on a page's first load. The video export waits for every formula before saving a frame.
+- A formula that MathJax cannot read is skipped without an error.
+- Parts are measured in a hidden element added to the page, so they need a browser; nothing is drawn on the server either way.
+- The engine got two small additions for this, `registerObjectType` and `onRedrawRequest`; the formula code itself lives in its own file.
+
+### Named parts
+
+Wrap a piece of the LaTeX in `\part{name}{...}` and that piece can be animated on its own, while the formula is still typeset as one.
+
+```js
+{
+  type: 'formula',
+  tex: '\\part{a}{a^2} + \\part{b}{b^2} = \\part{c}{c^2}',
+  at: [320, 75],
+  parts: {
+    b: { color: 'primary', colorTo: 'accent', blend: (p) => p.k, scale: (p) => 1 + 0.35 * p.k, shift: (p) => [0, -8 * p.k] },
+  },
+}
+```
+
+| Part setting | Default | Meaning |
+|---|---|---|
+| `shift` | [0, 0] | How far the part is moved from its normal place, in design pixels |
+| `scale` | 1 | Size factor, around the middle of the part |
+| `rotate` | 0 | Angle in degrees, around the middle of the part |
+| `opacity` | 1 | Multiplied with the formula's opacity |
+| `color`, `colorTo`, `blend` | the formula's | The part's own colour. Without `color` the part follows the formula |
+
+Each setting takes a value or a function of the parameters.
+
+- A part that has no entry in `parts` is drawn as usual.
+- The same name on several pieces makes them one part. A part may sit inside another part.
+- `formulaPart(tex, name, size)` gives where a part sits: the middle of the part measured from the middle of the formula, plus its width and height, in design pixels. It returns null until MathJax has loaded. Use it to move a part from its place in one formula to its place in another.
+- `formulaPartNames(tex)` lists the names marked in a LaTeX string.
+- `\part` exists only in this engine. Do not use it in page content or in step text.
+
+**In a derivation** (`derivationScene`) this is automatic: a part that has the same name in two neighbouring lines travels from the upper line down to its place in the lower line. If the content is the same (for example the limit sign) a copy slides down; if it changed, the new content appears on the way. Where the names differ, pair them on the lower line with `from: { lowerName: 'upperName' }`. A copy that is smaller or larger in the upper line (an exponent that comes down, for example) changes size on the way. `carry: false` in the options turns the travelling off.
+
+While a formula is being written (`write` below 1) its part settings are not applied; they take over when it is finished.
+
+### Writing a formula
+
+`write` from 0 to 1 draws the formula symbol by symbol, left to right as MathJax lists them: each symbol is traced along its outline and then filled.
+
+```js
+{ type: 'formula', tex: '\\int_0^2 x^2 \\, dx', at: [320, 80], write: (p) => p.w }
+```
+
+In a derivation, `enter: 'write'` in the options of `derivationScene` writes every line instead of sliding it in. Lines that are written do not carry parts from the line above.
+
+### Morphing one formula into another
+
+The object type `formulaMorph` turns one formula into another in place.
+
+```js
+{ type: 'formulaMorph', from: '(x+h)^2', to: 'x^2 + 2xh + h^2', progress: (p) => p.k, at: [320, 80] }
+```
+
+| Property | Default | Meaning |
+|---|---|---|
+| `from`, `to` | required | The two LaTeX strings |
+| `progress` | 0 | 0 shows `from`, 1 shows `to` |
+| `at`, `size`, `color`, `colorTo`, `blend`, `align`, `baseline`, `inline`, `rotate`, `opacity` | as on `formula` | Same meaning |
+
+`from`, `to`, `progress`, `at`, `size`, `blend`, `rotate` and `opacity` take a value or a function of the parameters.
+
+- A symbol that both formulas have slides from its old place to its new one, changing size if needed. The first `x` is paired with the first `x`, the second with the second, and so on.
+- Symbols only in `from` fade out in the first half; symbols only in `to` fade in during the second half.
+- Outlines are not bent from one symbol into a different one: a 3 does not reshape into an 8, one fades and the other appears.
+- Named parts are ignored by this object.
+- `morphScene({ steps: [{ tex, title, text }] })` is the ready-made form: a chain of expressions, each turning into the next, every expression an explanation step.
 
 ## Themes
 
@@ -200,7 +307,7 @@ Object types (all accept `color` and `opacity`):
 
 `head` is `chevron`, `triangle`, `dot` or `none`. `matrix` is `[a, b, c, d]`.
 
-Layout helpers for formula scenes, exported from the scenes v3 file: `textWidth(text, size)`, `formatEntry(value)`, `layoutMatrix({ widths, rows, x, cy, rowGap, colGap, pad })`, `layoutProductSum(aWidths, bWidths, size)`.
+Layout helpers for formula scenes, exported from the scenes file: `textWidth(text, size)`, `formatEntry(value)`, `layoutMatrix({ widths, rows, x, cy, rowGap, colGap, pad })`, `layoutProductSum(aWidths, bWidths, size)`.
 
 Lower-level exports of the engine: `renderFrame(ctx, scene, theme, t, width, height)` draws one frame on any 2D canvas context (`theme` must come from `resolveTheme`), and `evalParams(scene, t, defaultEase)` returns the parameter values at clock `t`.
 
@@ -208,8 +315,8 @@ A new kind of object that the existing types cannot draw means a change to the e
 
 ## Limits
 
-- Only the six scenes above exist. Any other animation needs a new scene written.
-- Symbols are single-line text: numbers, letters, signs, parentheses. No fractions, roots, exponents or LaTeX inside the canvas.
+- Only the scenes above exist. Any other animation needs a new scene written.
+- `token` and `label` objects are single-line text: numbers, letters, signs, parentheses. Real math notation needs the `formula` object.
 - Formula layouts use estimated text widths, not measured ones.
 - Wide matrix products shrink to fit instead of wrapping; beyond 2×2 · 2×2 they are too small to read at page width.
 - No dragging of points or other interaction inside the canvas.
@@ -226,7 +333,7 @@ Three parts:
 
 | Part | Where | What it does |
 |---|---|---|
-| `createVideo` | `mathAnimationVideoFrame_v1.js` in this folder | Draws any single frame of the video on a canvas |
+| `createVideo` | `mathAnimationVideoFrame.js` in this folder | Draws any single frame of the video on a canvas |
 | Preview page | `pages/test73/index.jsx` (gitignored) | Holds the list of Shorts, plays a preview, and hands frames to the export script |
 | Export script | `export-short.cjs` in OneDrive, `my sites/learnmathclass/manim engine/video/` | Asks the page for every frame and joins them into a `.webm` file |
 
@@ -242,9 +349,10 @@ Notes:
 
 - Frames are drawn one at a time at exact times, so the video is smooth however slow the machine is.
 - The script uses the ffmpeg that comes with Playwright (already in this project), which can only write WebM (VP8). An MP4 needs a full ffmpeg installed.
+- Captions: math between `$` signs in a step's title or text is drawn as real math, in text style (small fractions), and wraps with the words around it. Other markup (`**bold**`, links) is not handled in the video.
 - No sound. Narration or music is added in a video editor or in YouTube.
 - Text stays out of the bottom 300px and the right-hand strip, which YouTube covers with its own buttons and captions.
-- Made so far: `matrix-times-vector` (16.5 s, 2.0 MB). The other four entries in `SHORTS` (`matrix-product`, `derivative`, `riemann-sum`, `permutations`) are listed but have not been rendered or looked at.
+- Made so far: `matrix-times-vector` (16.5 s, 2.0 MB) and `derivative-definition` (20.7 s, 2.1 MB, formulas). The other entries in `SHORTS` have not been rendered to a file. Single frames of `definite-integral`, `expand-square`, `integral-written` and `power-rule` were looked at; `matrix-product`, `derivative`, `riemann-sum` and `permutations` were not.
 
 ## On this site (math-app)
 
@@ -259,20 +367,21 @@ Notes:
 
   Pass the site palette through `ui`, for example `ui={{ accent: '#2563EB', accentBg: 'rgba(37,99,235,0.1)', text: '#06357A' }}`.
 - **Step text:** to allow math and links in step text, pass the site's `processContent` as `renderText`.
-- **Demo pages:** `/test20` (player alone, 12 demos and a scene-swap check) and `/test21` (frame, 8 demos). Both are gitignored and exist only on the machine where they were made.
+- **Demo pages:** `/test74` (formulas: two derivations with travelling parts, a plot with formula labels, parts animated on their own, a morph chain, lines written out, a part that grows while travelling, a part turning), `/test73` (video preview), `/test20` (player alone, 12 demos and a scene-swap check) and `/test21` (frame, 8 demos). Both are gitignored and exist only on the machine where they were made.
 - **Not on any lesson or tool page yet.**
 
 ## Where the files came from and what was changed
 
-Source: `MathAnimation_v2.zip` and `MathAnimationLesson_v1.zip` (2026-11-11), which also hold the original docs and install instructions. Changes made here since:
+Source: `MathAnimation.zip` and `MathAnimationLesson.zip` (2026-11-11), which also hold the original docs and install instructions. Changes made here since:
 
 | File | Change |
 |---|---|
-| `MathAnimationFrame_v1.jsx` | Renamed from `MathAnimationLesson`. With the list above or below, the step text sits in one fixed area under the titles. Side lists and captions reserve room for the longest text. On a narrow card the progress bar gets its own row |
-| `MathAnimation_v2.jsx` | The scene, theme and loop values are stored in an effect instead of during render, and the button label is reset during render when the scene changes. Behaviour is the same; this satisfies the newer React lint rules |
-| `mathAnimationScenes_v3.js` | One comment line carries the new name |
-| `mathAnimationScenesCombinatorics_v2.js` | Written here, not from the zips |
-| `mathAnimationThemes_v2.js`, `mathAnimationScenes_v2.js` | Unchanged |
+| `MathAnimationFrame.jsx` | Renamed from `MathAnimationLesson`. With the list above or below, the step text sits in one fixed area under the titles. Side lists and captions reserve room for the longest text. On a narrow card the progress bar gets its own row |
+| `MathAnimation.jsx` | The scene, theme and loop values are stored in an effect instead of during render, and the button label is reset during render when the scene changes. Behaviour is the same; this satisfies the newer React lint rules |
+| `mathAnimationScenes.js` | One comment line carries the new name |
+| `mathAnimationScenesCombinatorics.js` | Written here, not from the zips |
+| `mathAnimationThemes.js` | Unchanged |
+| all files | 2026-11-26: the version was dropped from every file name (the zips call them `_v1`, `_v2`, `_v3`). The older scenes file without steps was removed; `mathAnimationScenes.js` is the one with steps |
 
 A newer zip dropped over these files would undo the changes in the first two rows.
 

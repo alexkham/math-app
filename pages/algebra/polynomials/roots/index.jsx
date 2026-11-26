@@ -24,6 +24,8 @@ import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet
 import polyEqIneqNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/algebra-polynomials-equations-inequalities'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
+import { GraphSliders } from '@/app/components/graph-studio/lesson'
+import { scenePicture } from '@/app/components/graph-studio/lesson-build'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary: Root-Finding Methods at a Glance"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Method","features":[{"id":"c1","name":"When it applies","type":"text"},{"id":"c2","name":"What it produces","type":"text"},{"id":"c3","name":"Limitation","type":"text"}],"items":[{"id":"r1","name":"Factoring","values":{"c1":"polynomial factors cleanly over the integers","c2":"all roots directly readable from the factors","c3":"not every polynomial factors over the integers"}},{"id":"r2","name":"Quadratic formula","values":{"c1":"degree 2 polynomial (or a quadratic factor)","c2":"both roots exactly (real or complex)","c3":"degree 2 only"}},{"id":"r3","name":"Rational Root Theorem","values":{"c1":"polynomial with integer coefficients, any degree","c2":"finite candidate list ± p ⁄ q to test for rational roots","c3":"misses irrational and complex roots"}},{"id":"r4","name":"Synthetic division","values":{"c1":"testing a candidate root and reducing degree","c2":"remainder (= P(r)) and reduced quotient in one pass","c3":"requires a candidate; chains best with RRT"}}]};
@@ -953,8 +955,14 @@ $$\\pm 1, \\pm 2, \\pm 3, \\pm 4, \\pm 6, \\pm 12, \\pm \\frac{1}{2}, \\pm \\fra
     },
   };
 
+  // small graphs for this lesson (Graph Studio lesson figures)
+  const gsFigures = {
+    rootsAndFactors: scenePicture({"expressions":[{"text":"p = 2","slider":{"min":-4,"max":4,"step":0}},{"text":"q = 3","slider":{"min":-4,"max":4,"step":0}},{"text":"y = (x - p)*(x - q)","color":"#2563EB","width":2.5},{"text":"(p, 0)","color":"#B45309","width":2.5},{"text":"(q, 0)","color":"#B45309","width":2.5}],"view":{"cx":0,"cy":1,"ux":0.02,"uy":0.04}}, {"width":560,"height":320}),
+    howManyRoots: scenePicture({"expressions":[{"text":"c = -1","slider":{"min":-4,"max":4,"step":0}},{"text":"y = x^2 + c","color":"#2563EB","width":2.5}],"view":{"cx":0,"cy":1,"ux":0.0125,"uy":0.03}}, {"width":560,"height":320}),
+  }
   return {
   props:{
+    gsFigures,
     syntheticRootsSteps,
     rationalRootSteps,
     pitfallData,
@@ -982,7 +990,7 @@ $$\\pm 1, \\pm 2, \\pm 3, \\pm 4, \\pm 6, \\pm 12, \\pm \\frac{1}{2}, \\pm \\fra
 }
    }
 
-export default function RootsPage({ syntheticRootsSteps, rationalRootSteps, pitfallData,rootMethodTree, cubicFactoringSteps, realComplexBeforeAfter, seoData, sectionsContent, introContent, obj4Table, obj6Table, obj12Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+export default function RootsPage({ gsFigures, syntheticRootsSteps, rationalRootSteps, pitfallData,rootMethodTree, cubicFactoringSteps, realComplexBeforeAfter, seoData, sectionsContent, introContent, obj4Table, obj6Table, obj12Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1097,6 +1105,8 @@ Consider $P(x) = x^2 - 5x + 6$. Testing $x = 2$ gives $P(2) = 4 - 10 + 6 = 0$. T
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <GraphSliders key={'gs-rootsAndFactors'} picture={gsFigures.rootsAndFactors} caption={"The factors of $y = (x - p)(x - q)$ put the roots at $x = p$ and $x = q$. Move $p$ and $q$ and the crossing points follow; set them equal and the graph only touches the axis."} calculatorHref="/functions/calculators/graphing-calculator" />,
+          "Each factor owns one crossing point. Read the factors and you have read the roots.", /* gs-remark: the closing words after the small graph */
         ]
     },
     {
@@ -1105,6 +1115,8 @@ Consider $P(x) = x^2 - 5x + 6$. Testing $x = 2$ gives $P(2) = 4 - 10 + 6 = 0$. T
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <GraphSliders key={'gs-howManyRoots'} picture={gsFigures.howManyRoots} caption={"A quadratic has at most two real roots. Move $c$ in $y = x^2 + c$: below $0$ the graph crosses the axis twice, at $c = 0$ it touches once, and above $0$ it does not reach the axis, because both roots are then complex."} calculatorHref="/functions/calculators/graphing-calculator" />,
+          "The roots do not vanish when the graph lifts off the axis. They leave the number line and become a complex pair, so the count stays at two.", /* gs-remark: the closing words after the small graph */
         ]
     },
 

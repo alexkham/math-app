@@ -451,6 +451,7 @@ import SectionTableOfContents from '@/app/components/page-components/section/Sec
 import ExplanationDetails from '@/app/components/ExplanationDetails'
 import ToolDemoPlayer from '@/app/components/demo-player/ToolDemoPlayer'
 import { processContent } from '@/app/utils/contentProcessor'
+import ToolLinks from '@/app/components/graph-studio/pages/ToolLinks.jsx'
 
 // the two calculators of the frame (module scope, so the frame's tab state is not reset by a re-render)
 const BASIC_COMPONENTS = [
@@ -1037,6 +1038,7 @@ export default function ProbabilityCalculator({seoData, sectionsContent, faqQues
       />
 
       <br/>
+      <ToolLinks url="/probability/calculators/basic" style={{ maxWidth: 1180, margin: '14px auto 24px' }} />
       <SectionTableOfContents sections={genericSections}/>
       <br/>
       <br/>

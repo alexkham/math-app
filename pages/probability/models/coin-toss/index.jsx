@@ -725,6 +725,7 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Coin Toss Model at a Glance"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Aspect","features":[{"id":"c1","name":"Statement","type":"text"},{"id":"c2","name":"Example","type":"text"}],"items":[{"id":"r1","name":"What it represents","values":{"c1":"a random mechanism with exactly two possible outcomes in a single trial","c2":"a single Bernoulli experiment"}},{"id":"r2","name":"Outcome space","values":{"c1":"a finite set with exactly two labels distinguishing the outcomes","c2":"&Omega; = {H, T}"}},{"id":"r3","name":"Events","values":{"c1":"subsets of the outcome space — including the certain and impossible events","c2":"{H}, {T}, &Omega;, ∅"}},{"id":"r4","name":"Probability assignment","values":{"c1":"two non-negative weights summing to 1; symmetry is an assumption, not a requirement","c2":"fair coin: P(H) = P(T) = 1/2; biased: P(H) = p, P(T) = 1 − p"}},{"id":"r5","name":"Modeling assumptions","values":{"c1":"single outcome, mutually exclusive, fixed probabilities, memoryless across trials","c2":"a fair coin tossed repeatedly under identical conditions"}},{"id":"r6","name":"[Random variables](!/probability/random-variables)","values":{"c1":"numerical mappings on the two outcomes; different choices give different measurements","c2":"X = 1$_{{H}}$; binary {0, 1}; signed {−1, +1}"}},{"id":"r7","name":"Distribution from one toss","values":{"c1":"the simplest non-degenerate distribution — probability mass on two values","c2":"Bernoulli(p)"}},{"id":"r8","name":"Distributions from repeated tosses","values":{"c1":"counts, waiting times, patterns, and grouped values produce richer distributions","c2":"binomial (counts), geometric (waiting), continuous-uniform approximations (grouped bits)"}}]};
@@ -1859,6 +1860,7 @@ The binomial bars for ten tosses are tallest at 5, the count equal to half the n
    <br/>
    <br/>
    <SectionTableOfContents sections={genericSections}/>
+   <LessonLinks url="/probability/models/coin-toss" />
    <br/>
    <br/>
    <br/>

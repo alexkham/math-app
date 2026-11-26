@@ -1,4 +1,4 @@
-// mathAnimationThemes_v2.js
+// mathAnimationThemes.js
 // Themes for MathAnimation. Every visual decision of the engine lives here.
 // Resolution order: sky (base) -> named theme -> scene.themeOverrides -> themeOverrides prop.
 

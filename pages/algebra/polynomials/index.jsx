@@ -48,6 +48,8 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import FAQSection from '@/app/components/page-components/faq-component/FAQSection'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
+import { GraphSliders } from '@/app/components/graph-studio/lesson'
+import { scenePicture } from '@/app/components/graph-studio/lesson-build'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary: The Polynomial Family by Degree"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Degree","features":[{"id":"c1","name":"Name","type":"text"},{"id":"c2","name":"General form (aₙ ≠ 0)","type":"text"},{"id":"c3","name":"Graph shape","type":"text"},{"id":"c4","name":"Max roots / turning points","type":"text"}],"items":[{"id":"r1","name":"0","values":{"c1":"Constant","c2":"a","c3":"horizontal line","c4":"0 / 0"}},{"id":"r2","name":"1","values":{"c1":"Linear","c2":"ax + b","c3":"straight line","c4":"1 / 0"}},{"id":"r3","name":"2","values":{"c1":"Quadratic","c2":"ax² + bx + c","c3":"parabola","c4":"2 / 1"}},{"id":"r4","name":"3","values":{"c1":"Cubic","c2":"ax³ + bx² + cx + d","c3":"S-shaped curve","c4":"3 / 2"}},{"id":"r5","name":"4","values":{"c1":"Quartic","c2":"ax⁴ + ⋯ + e","c3":"W- or M-shape","c4":"4 / 3"}},{"id":"r6","name":"5","values":{"c1":"Quintic","c2":"ax⁵ + ⋯ + f","c3":"opposite ends head in opposite directions","c4":"5 / 4"}}]};
@@ -916,8 +918,13 @@ $$= -27 + 6 + 4 = -17$$`, `The remainder is $-17$.`],
     ],
   };
 
+  // small graphs for this lesson (Graph Studio lesson figures)
+  const gsFigures = {
+    endBehavior: scenePicture({"expressions":[{"text":"a = 1","slider":{"min":-2,"max":2,"step":0}},{"text":"y = a*x^3 + x^2 - 2x","color":"#2563EB","width":2.5}],"view":{"cx":0,"cy":0,"ux":0.0125,"uy":0.04}}, {"width":560,"height":320}),
+  }
   return {
   props:{
+    gsFigures,
     specialCasesData,
     pitfallData,
     faqQuestions,
@@ -944,7 +951,7 @@ $$= -27 + 6 + 4 = -17$$`, `The remainder is $-17$.`],
 
 
 
-export default function PolynomialsPage({ specialCasesData, pitfallData,faqQuestions, seoData,sectionsContent, introContent, obj1Table, obj2Table, obj11Table, summaryTable, schemas, demoUnits, factoringBeforeAfter, conceptIntroFigures}) {
+export default function PolynomialsPage({ gsFigures, specialCasesData, pitfallData,faqQuestions, seoData,sectionsContent, introContent, obj1Table, obj2Table, obj11Table, summaryTable, schemas, demoUnits, factoringBeforeAfter, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1161,6 +1168,8 @@ $$a_nx^n + a_{n-1}x^{n-1} + \\cdots + a_2x^2 + a_1x + a_0$$]@`,
         link:sectionsContent.obj10.link,
         content:[
           sectionsContent.obj10.content,
+          <GraphSliders key={'gs-endBehavior'} picture={gsFigures.endBehavior} caption={"Move the leading coefficient $a$ in $y = ax^3 + x^2 - 2x$. For $a > 0$ the graph falls on the left and rises on the right; for $a \u003c 0$ the ends swap. At $a = 0$ the degree drops to $2$ and both ends rise."} calculatorHref="/functions/calculators/graphing-calculator" />,
+          "The middle of the graph changes in its own way, but the two ends obey the leading term alone. One sign decides both of them.", /* gs-remark: the closing words after the small graph */
         ]
     },
 

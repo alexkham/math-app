@@ -659,6 +659,7 @@ import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMa
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import probEventsNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/probability-events-rules'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table overviewTable ("Overview of Conditional Probability"); converted from the table's own cells.
 const fm_overviewTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Aspect","features":[{"id":"c1","name":"What it captures","type":"text"},{"id":"c2","name":"Key point","type":"text"}],"items":[{"id":"r1","name":"Meaning","values":{"c1":"reassessment of uncertainty when a condition is known","c2":"the condition becomes the new frame of reference"}},{"id":"r2","name":"Formula","values":{"c1":"P(A|B) = P(A ∩ B) ⁄ P(B)","c2":"renormalize so probabilities sum to 1 inside B"}},{"id":"r3","name":"Numerator","values":{"c1":"the [intersection](!/probability/definitions#intersection_of_sets) A ∩ B","c2":"only the part of A compatible with B contributes"}},{"id":"r4","name":"Denominator","values":{"c1":"total probability mass of B","c2":"requires P(B) > 0 for the expression to be defined"}},{"id":"r5","name":"[Independence](!/probability/definitions#independent_events) test","values":{"c1":"P(A|B) = P(A)","c2":"conditioning produces no shift in probability"}},{"id":"r6","name":"Asymmetry","values":{"c1":"P(A|B) ≠ P(B|A) in general","c2":"which event is the condition matters for the meaning"}}]};
@@ -1742,6 +1743,7 @@ For the two dice, both directions can be read off the grid. Among the 5 outcomes
     secondaryNavTitle="Other Pages in Probability Section" 
    
    />
+   <LessonLinks url="/probability/conditional-probability" />
    <br/>
    <br/>
    <br/>

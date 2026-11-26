@@ -810,6 +810,7 @@ import probSpreadNotationSheet from '@/app/components/infographics/NotationCheat
 // FeatureMatrix 2026-11-14: replaces the table propertiesTable ("**Properties of Expected Value**"); converted from the table's own cells.
 const fm_propertiesTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Property","features":[{"id":"c1","name":"Statement","type":"text"},{"id":"c2","name":"Note","type":"text"}],"items":[{"id":"r1","name":"Linearity (sum)","values":{"c1":"E(X + Y) = E(X) + E(Y); extends to any number of variables","c2":"holds even when X and Y are dependent"}},{"id":"r2","name":"Scaling and shifting","values":{"c1":"E(aX + b) = a · E(X) + b","c2":"predicts the response of E to rescaling and unit changes"}},{"id":"r3","name":"Constants","values":{"c1":"E(c) = c","c2":"a constant random variable is its own expectation"}},{"id":"r4","name":"Product under [independence](!/probability/independence)","values":{"c1":"E(XY) = E(X) · E(Y) when X, Y are independent","c2":"not generally true under dependence"}},{"id":"r5","name":"Monotonicity","values":{"c1":"if X ≤ Y always, then E(X) ≤ E(Y)","c2":"order-preserving"}},{"id":"r6","name":"Existence","values":{"c1":"the sum or integral defining E(X) may diverge","c2":"e.g., Cauchy distribution has no finite expected value"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table examplesTable ("**Examples of Expected Value**"); converted from the table's own cells.
 const fm_examplesTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Setup","features":[{"id":"c1","name":"Calculation","type":"text"},{"id":"c2","name":"E[X]","type":"text"}],"items":[{"id":"r1","name":"Fair six-sided die","values":{"c1":"(1 + 2 + 3 + 4 + 5 + 6) / 6","c2":"3.5 (not a face of the die)"}},{"id":"r2","name":"Bernoulli(p)","values":{"c1":"1 · p + 0 · (1 − p)","c2":"p (long-run success rate)"}},{"id":"r3","name":"Exponential(λ)","values":{"c1":"∫₀$^{∞}$ x · λ e$^{-λx}$ dx","c2":"1 / λ (average waiting time)"}},{"id":"r4","name":"Game: +10 with prob 0.2, −4 with prob 0.8","values":{"c1":"10 · 0.2 + (−4) · 0.8","c2":"−1.2 (average loss per play)"}}]};
@@ -2280,6 +2281,7 @@ value reflects the balance point of that curve.`,
    showSecondaryNav={true}
          secondaryNavMode="siblings"  // or "siblings"
          secondaryNavTitle="More in Probability Section"/>
+   <LessonLinks url="/probability/expected-value" />
    <br/>
    <br/>
    <br/>
