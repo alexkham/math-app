@@ -1,0 +1,98 @@
+// pages/linear-algebra/facts/index.jsx
+// Facts hub for linear algebra.
+// Data: app/api/db/facts/linear-algebra.facts.js (one list: written facts + facts from lesson pages)
+
+import React from 'react'
+import Head from 'next/head'
+import '@/pages/pages.css'
+import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb'
+import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
+import FactsHub from '@/app/components/page-components/facts/FactsHub'
+import { processContent } from '@/app/utils/contentProcessor'
+
+const SITE = 'https://www.learnmathclass.com'
+
+// Components a fact may show (fact.visual.component). Import and add any component here.
+const FACT_COMPONENTS = {}
+
+// Pilot: keep out of the index until the hub has enough facts.
+const HUB_INDEXED = false
+
+export async function getStaticProps() {
+  const { default: data } = await import('@/app/api/db/facts/linear-algebra.facts')
+
+  const url = data.hubPath
+
+  const seoData = {
+    title: 'Linear Algebra Facts: Surprising but Simple Matrix Facts | Learn Math Class',
+    description:
+      'Short linear algebra facts that look surprising and follow from basic definitions: why only square matrices have determinants, when AB exists but BA does not, and more.',
+    keywords: ['linear algebra facts', 'matrix facts', 'surprising matrix properties', 'square matrix facts'].join(', '),
+    url,
+    robots: HUB_INDEXED ? 'index, follow' : 'noindex, follow',
+  }
+
+  const schemas = {
+    learningResource: {
+      '@context': 'https://schema.org',
+      '@type': 'LearningResource',
+      name: 'Linear Algebra Facts',
+      description: seoData.description,
+      url: `${SITE}${url}`,
+      educationalLevel: 'High School, College',
+      learningResourceType: 'Reference',
+      about: { '@type': 'Thing', name: 'Linear algebra' },
+      inLanguage: 'en',
+    },
+    breadcrumb: {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE },
+        { '@type': 'ListItem', position: 2, name: 'Linear algebra', item: `${SITE}/linear-algebra` },
+        { '@type': 'ListItem', position: 3, name: 'Facts', item: `${SITE}${url}` },
+      ],
+    },
+  }
+
+  return { props: { data, seoData, schemas } }
+}
+
+const intro =
+  "Small statements that look surprising at first and turn out to be obvious. Each one follows from basic definitions, needs a short explanation rather than a proof, and links to the [definitions](!/linear-algebra/definitions) it is built on."
+
+export default function LinearAlgebraFactsPage({ data, seoData, schemas }) {
+  return (
+    <>
+      <Head>
+        <title>{seoData.title}</title>
+        <meta name="description" content={seoData.description} />
+        <meta name="keywords" content={seoData.keywords} />
+        <link rel="canonical" href={`${SITE}${seoData.url}`} />
+        <meta property="og:title" content={seoData.title} />
+        <meta property="og:description" content={seoData.description} />
+        <meta property="og:url" content={`${SITE}${seoData.url}`} />
+        <meta property="og:type" content="article" />
+        <meta property="og:site_name" content="Learn Math Class" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content={seoData.title} />
+        <meta name="twitter:description" content={seoData.description} />
+        <meta name="robots" content={seoData.robots} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.learningResource) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.breadcrumb) }} />
+      </Head>
+      <br />
+      <br />
+      <br />
+      <br />
+      <OperaSidebar side="right" sidebarWidth="45px" panelWidth="200px" iconColor="white" panelBackgroundColor="#f2f2f2" />
+      <Breadcrumb />
+      <br />
+      <div style={{ maxWidth: '900px', margin: '0 auto', padding: '0 20px 80px', color: '#1f2937' }}>
+        <h1 style={{ fontSize: '32px', lineHeight: 1.2, margin: '0 0 10px' }}>Linear Algebra Facts</h1>
+        <p style={{ fontSize: '16.5px', lineHeight: 1.6, margin: '0 0 18px' }}>{processContent(intro)}</p>
+        <FactsHub data={data} components={FACT_COMPONENTS} />
+      </div>
+    </>
+  )
+}

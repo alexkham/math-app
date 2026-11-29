@@ -4,6 +4,7 @@ import React from 'react';
 import { InlineMath, BlockMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ReactDOMServer from 'react-dom/server';
+import { FACT_COLORS, FACTS_SECTION_ID, FACT_LIST_LINK_ATTR, parseFactBlock, parseFactCard } from './factBlocks.mjs';
 
 // ─── Centralized constants for formula callouts ──────────────
 // Change these in one place to retheme all formula callouts.
@@ -182,7 +183,7 @@ export const renderAcademicBlockHTML = (
     pitfall_plain: { border: '1px solid #B45309', background: '#FDF3E3', color: '#B45309', label: 'Pitfall' },
 
     // Surprising true statements — light blue side box with a bulb; meant for `,aside:true`
-    fact:          { border: '1px solid #185FA5', background: '#E6F1FB', color: '#0C447C', label: 'Fact', icon: FACT_ICON },
+    fact:          { border: '1px solid #185FA5', background: '#E6F1FB', color: '#0C447C', label: 'Did you know', icon: FACT_ICON },
 
     // Notation variants (7 color options for mathematical notation entries)
     notation_slate:    { border: '1px solid #5b7ca3', borderLeft: '6px solid #5b7ca3', background: '#eef2f7',    color: '#3f5c7e', label: 'Notation' },
@@ -263,7 +264,8 @@ export const renderAcademicBlockHTML = (
     // A user override via ,width: forces an explicit width.
     const widthRule = customWidth
       ? `width: ${customWidth}; max-width: ${customWidth};`
-      : `min-width: ${FORMULA_CALLOUT_DEFAULTS.minWidth}; width: fit-content;`;
+      // Never wider than the text column: a formula that does not fit scrolls sideways inside the box.
+      : `min-width: ${FORMULA_CALLOUT_DEFAULTS.minWidth}; width: fit-content; max-width: 100%; overflow-x: auto; overflow-y: hidden;`;
 
     // Alignment: default centered. ,align:left or ,align:right overrides.
     let marginRule = 'margin: 20px auto;';
@@ -423,6 +425,152 @@ export const renderAcademicBlockHTML = (
           <div style="font-weight:bold;color:#505050;margin-bottom:6px;font-size:14px;">Proof</div>
           <div style="font-size:14px;">${pBody}</div>
         </div>
+      </div>
+    `.trim();
+  }
+
+  // ─── fact (Did you know) — two layouts, nothing floats ───
+  //   standalone  full-width block (default)
+  //   tied        the prose after `===` and the fact side by side in one light gray block,
+  //               so the reader sees which text the fact belongs to
+  //   Content: title / body / `---` footer / `+++` details / `===` prose (all optional after body)
+  //   Options: id, collapsible (standalone only), width. `aside` is ignored.
+  if (type === 'fact') {
+    const C = FACT_COLORS;
+    const f = parseFactBlock(content, customOpts);
+    const titleHTML = `${FACT_ICON}${styles.fact.label}: ${processInline(f.title)}`;
+    const bodyHTML = processAcademicContent(f.body);
+    const linkHTML = (l) => (l.url
+      ? `<a href="${l.url}" style="color:${C.link};text-decoration:none;">${processInline(l.label)}</a>`
+      : `<span>${processInline(l.label)}</span>`);
+    const row = (label, items) => (items.length
+      ? `<div><span style="color:${C.muted};font-weight:600;margin-right:6px;">${label}</span>${items.map(linkHTML).join(' &middot; ')}</div>`
+      : '');
+    const hasFooter = f.builton.length > 0 || f.similar.length > 0;
+    const anchor = `id="${f.id}" data-fact="${f.id}"`;
+    const scroll = 'scroll-margin-top:110px;';
+    // Hidden unless the page has a "Facts on this page" section (see FactsList).
+    const listLink = (pad) => `<div ${FACT_LIST_LINK_ATTR} style="display:none;${pad}font-size:12.5px;line-height:1.6;"><a href="#${FACTS_SECTION_ID}" style="color:${C.link};text-decoration:none;font-weight:600;">All facts on this page \u2193</a></div>`;
+
+    // Details (after `+++`): text, math, display math, links, SVG. Closed by default.
+    // SVG blocks are kept whole (not split into lines).
+    const richHTML = (text) => {
+      const svgs = [];
+      const held = String(text).replace(/<svg[\s\S]*?<\/svg>/g, (m) => { svgs.push(m); return `__FACT_SVG_${svgs.length - 1}__`; });
+      return processAcademicContent(held).replace(/__FACT_SVG_(\d+)__/g, (m, i) => `<div style="margin:8px 0;text-align:center;">${svgs[Number(i)]}</div>`);
+    };
+    const detailsHTML = (pad) => (f.details
+      ? `<details data-fact-details style="border-top:1px dashed ${C.main};background:#ffffff;"><summary style="list-style:none;cursor:pointer;padding:10px ${pad};font-size:13.5px;font-weight:700;color:${C.link};display:flex;justify-content:space-between;align-items:center;"><span>${processInline(f.detailsLabel || 'Explanation')}</span><span style="font-size:12px;">\u25bc</span></summary><div style="padding:0 ${pad} 14px;">${richHTML(f.details)}</div></details>`
+      : '');
+
+    // ── tied: prose on the left, fact on the right, one gray block ──
+    if (f.prose) {
+      const proseHTML = processAcademicContent(f.prose);
+      const footer = `<div style="padding:8px 14px 10px;background:rgba(255,255,255,0.6);border-top:1px solid ${C.soft};font-size:12.5px;line-height:1.6;">${row('Related definitions', f.builton)}${row('Similar', f.similar)}${listLink('')}</div>`;
+      return `
+      <div ${anchor} style="display:flex;flex-wrap:wrap;gap:16px;align-items:stretch;box-sizing:border-box;margin:20px 0;padding:14px;border-radius:8px;border:1px solid #E5E7EB;background:#F3F4F6;line-height:1.6;${scroll}">
+        <div style="flex:1 1 320px;min-width:0;">${proseHTML}</div>
+        <div style="flex:0 1 360px;min-width:240px;box-sizing:border-box;border-radius:8px;border:1px solid ${C.main};background:${C.bg};font-size:14px;overflow:hidden;align-self:flex-start;">
+          <div style="padding:12px 14px 10px;">
+            <div style="font-weight:bold;color:${C.title};margin-bottom:6px;">${titleHTML}</div>
+            <div>${bodyHTML}</div>
+          </div>
+          ${detailsHTML('14px')}
+          ${footer}
+        </div>
+      </div>
+    `.trim();
+    }
+
+    // ── standalone: full width ──
+    const widthRuleF = customWidth && !aside ? `width:${customWidth};max-width:100%;` : 'width:100%;';
+    let marginRuleF = customWidth && !aside ? 'margin:20px auto;' : 'margin:20px 0;';
+    if (customWidth && !aside && customAlign === 'left') marginRuleF = 'margin:20px 0;';
+    if (customWidth && !aside && customAlign === 'right') marginRuleF = 'margin:20px 0 20px auto;';
+    const footerHTML = hasFooter
+      ? `<div style="padding:8px 18px 10px;background:rgba(255,255,255,0.6);border-top:1px solid ${C.soft};font-size:12.5px;line-height:1.6;display:flex;flex-wrap:wrap;gap:4px 22px;">${row('Related definitions', f.builton)}${row('Similar', f.similar)}${listLink('')}</div>`
+      : listLink('padding:0 18px 12px;');
+
+    if (collapsible) {
+      return `
+      <details ${anchor} style="display:block;box-sizing:border-box;${marginRuleF}padding:0;border-radius:8px;border:1px solid ${C.main};background:${C.bg};overflow:hidden;line-height:1.6;${widthRuleF}${scroll}">
+        <summary style="font-weight:bold;color:${C.title};padding:12px 18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;">
+          <span>${titleHTML}</span>
+          <span style="font-size:12px;color:${C.main};">\u25bc</span>
+        </summary>
+        <div style="padding:0 18px 12px;">${bodyHTML}</div>
+        ${detailsHTML('18px')}
+        ${footerHTML}
+      </details>
+    `.trim();
+    }
+
+    return `
+      <div ${anchor} style="display:block;box-sizing:border-box;${marginRuleF}padding:0;border-radius:8px;border:1px solid ${C.main};background:${C.bg};overflow:hidden;line-height:1.6;${widthRuleF}${scroll}">
+        <div style="padding:16px 18px 12px;">
+          <div style="font-weight:bold;color:${C.title};margin-bottom:8px;">${titleHTML}</div>
+          <div>${bodyHTML}</div>
+        </div>
+        ${detailsHTML('18px')}
+        ${footerHTML}
+      </div>
+    `.trim();
+  }
+
+  // ─── fact_card — the rubric fact: claim, surprise, why it is true, footer ───
+  //   Content: claim line, surprise line(s) / --- / explanation / --- / footer lines.
+  //   Options: id, tags (a|b), collapsible, width.
+  if (type === 'fact_card') {
+    const C = FACT_COLORS;
+    const f = parseFactCard(content, customOpts);
+    const tagList = tags ? (Array.isArray(tags) ? tags : String(tags).split('|')).map((t) => t.trim()).filter(Boolean) : [];
+    const chips = tagList
+      .map((t) => `<span style="font-size:11px;background:${C.soft};color:${C.title};padding:2px 8px;border-radius:10px;font-weight:600;">${processInline(t)}</span>`)
+      .join('');
+    const badge = `<span style="font-size:11px;font-weight:700;letter-spacing:0.05em;color:#ffffff;background:${C.main};border-radius:4px;padding:1px 7px;">FACT</span>`;
+    const linkHTML = (l) => (l.url
+      ? `<a href="${l.url}" style="color:${C.link};text-decoration:none;">${processInline(l.label)}</a>`
+      : `<span>${processInline(l.label)}</span>`);
+    const row = (label, items) => (items.length
+      ? `<div><span style="font-weight:600;margin-right:6px;">${label}</span>${items.map(linkHTML).join(' &middot; ')}</div>`
+      : '');
+    const listLinkC = `<div ${FACT_LIST_LINK_ATTR} style="display:none;"><a href="#${FACTS_SECTION_ID}" style="color:${C.link};text-decoration:none;font-weight:600;">All facts on this page \u2193</a></div>`;
+    const footerRows = `${row('Related definitions', f.builton)}${row('Similar', f.similar)}${listLinkC}`;
+    const widthRuleC = customWidth ? `width:${customWidth};max-width:100%;` : 'width:100%;';
+    const marginRuleC = customWidth ? 'margin:20px auto;' : 'margin:20px 0;';
+    const scroll = 'scroll-margin-top:110px;';
+
+    const head = `
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">${badge}${chips}</div>
+        <div style="font-weight:700;font-size:1.15rem;color:${C.title};line-height:1.35;${f.surprise ? 'margin-bottom:6px;' : ''}">${processInline(f.title)}</div>
+        ${f.surprise ? `<div style="font-style:italic;color:#6b7280;font-size:0.95rem;">${processInline(f.surprise)}</div>` : ''}`;
+
+    const lower = (f.explanation || footerRows)
+      ? `
+      <div style="padding:12px 18px 14px;background:#ffffff;border-top:1px dashed ${C.main};">
+        ${f.explanation ? `<div style="font-weight:700;color:${C.link};font-size:13px;margin-bottom:4px;">Why it is true</div><div style="font-size:15px;">${processAcademicContent(f.explanation)}</div>` : ''}
+        ${footerRows ? `<div style="margin-top:10px;font-size:13px;color:#6b7280;display:flex;flex-wrap:wrap;gap:4px 22px;">${footerRows}</div>` : ''}
+      </div>`
+      : '';
+
+    const frame = `box-sizing:border-box;${marginRuleC}border-radius:8px;border:1px solid ${C.main};border-left:6px solid ${C.main};background:${C.bg};overflow:hidden;line-height:1.6;${widthRuleC}${scroll}`;
+
+    if (collapsible) {
+      return `
+      <details id="${f.id}" data-fact="${f.id}" style="display:block;${frame}">
+        <summary style="list-style:none;cursor:pointer;padding:16px 18px 12px;display:block;">${head}
+          <div style="font-size:12px;color:${C.main};margin-top:6px;">Why? ▼</div>
+        </summary>
+        ${lower}
+      </details>
+    `.trim();
+    }
+
+    return `
+      <div id="${f.id}" data-fact="${f.id}" style="display:block;${frame}">
+        <div style="padding:16px 18px 12px;">${head}
+        </div>
+        ${lower}
       </div>
     `.trim();
   }

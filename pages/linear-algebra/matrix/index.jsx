@@ -663,6 +663,7 @@ import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb'
 import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import IntroSection from '@/app/components/page-components/section/IntroContentSection'
 import Sections from '@/app/components/page-components/section/Sections'
+import { withFactsSection } from '@/app/components/page-components/facts/FactsList'
 import SectionTableOfContents from '@/app/components/page-components/section/SectionTableofContents'
 import '../../pages.css'
 import Head from 'next/head'
@@ -715,6 +716,9 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageFacts } = await import('@/app/utils/getPageFacts.mjs')
+  const pageFacts = getPageFacts('/linear-algebra/matrix')
+
 
  // Surfaced on the /linear-algebra hub via buildSectionData extraction.
  const hubMeta = {
@@ -1340,6 +1344,7 @@ $$\\begin{pmatrix} 2 & -5 \\\\ -1 & 3 \\end{pmatrix}$$`],
 
   return {
   props: {
+    pageFacts,
     inverseOverviewStrip,
     pitfallData,
     faqQuestions,
@@ -1366,7 +1371,7 @@ $$\\begin{pmatrix} 2 & -5 \\\\ -1 & 3 \\end{pmatrix}$$`],
 
 
 
-   export default function MatricesPage({ inverseOverviewStrip, pitfallData,matrixShapesOutline, seoData, sectionsContent, introContent, obj5Table, obj6Table, obj8Table, summaryTable, schemas, demoUnits, conceptIntroFigures, faqQuestions}) {
+   export default function MatricesPage({ pageFacts, inverseOverviewStrip, pitfallData,matrixShapesOutline, seoData, sectionsContent, introContent, obj5Table, obj6Table, obj8Table, summaryTable, schemas, demoUnits, conceptIntroFigures, faqQuestions}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1660,6 +1665,9 @@ J. J. Sylvester introduced the word matrix in 1850, the Latin for womb. He saw t
 
 ]
 
+  // Facts section goes right before the FAQ, in the side menu too.
+  const pageSections = withFactsSection(genericSections, pageFacts)
+
   return (
    <>
 <Head>
@@ -1714,7 +1722,7 @@ J. J. Sylvester introduced the word matrix in 1850, the Latin for womb. He saw t
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Matrices</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={pageSections}
     showSecondaryNav={true}
          secondaryNavMode="children"  // or "children"
          secondaryNavTitle="More in this Section"
@@ -1733,7 +1741,7 @@ J. J. Sylvester introduced the word matrix in 1850, the Latin for womb. He saw t
         />
    <br/>
    <br/>
-   <Sections sections={genericSections}/>
+   <Sections sections={pageSections}/>
    <br/>
    <br/>
    <br/>

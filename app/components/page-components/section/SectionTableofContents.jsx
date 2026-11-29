@@ -562,6 +562,7 @@ const SectionTableOfContents = ({
             font-size: ${finalTheme.sizes.fontSize};
             line-height: 1.5;
             width: 100%;
+            box-sizing: border-box; /* keep the padding inside the row, or it sticks out on phones */
             padding: ${finalTheme.spacing.itemPadding};
             transition: all ${finalTheme.effects.transition};
           }

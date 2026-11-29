@@ -398,3 +398,146 @@ To add a simple new boxed type:
 To add a structurally different block (like the formula callouts or the combo types), add a dedicated branch near the top of `renderAcademicBlockHTML`, before the default flow. Follow the patterns established by `formula_callout` and `theorem+proof`.
 
 `processContent` does not need changes for any new block type that goes through the existing `@academic[...]@` syntax.
+---
+
+## 13. Fact blocks: `fact` and `fact_card`
+
+Pure helpers live in `app/utils/factBlocks.mjs` (no React): parsing, ids, `extractFacts`, `collectFactsDeep`, and the palette `FACT_COLORS`. Change `FACT_COLORS` to retheme every fact element.
+
+### 13.1 `fact` — "Did you know"
+
+Label **Did you know**. Nothing floats. Two layouts:
+
+| Layout | When | How |
+| --- | --- | --- |
+| **Standalone** (default) | The fact shares only the general topic with the text around it | Full-width block |
+| **Tied** | The fact belongs to a specific paragraph | The paragraph and the fact side by side in one light gray block. The paragraph goes inside the block, after `===` |
+
+`aside:true` is ignored: old aside facts render as standalone.
+
+Standalone:
+```
+@academic[fact,id:symmetric-square-only:A symmetric matrix must be square
+$A^T = A$ compares two matrices, so both must have the same size. ...
+---
+builton: Symmetric matrix | /linear-algebra/definitions#symmetric_matrix
+builton: Transpose | /linear-algebra/definitions#transpose]@
+```
+
+Tied:
+```
+@academic[fact,id:sym-and-skew:Only the zero matrix is both symmetric and skew-symmetric
+$A^T = A$ and $A^T = -A$ give $A = -A$, so $2A = 0$ and $A = 0$.
+---
+builton: Skew-symmetric matrix | /linear-algebra/definitions#skew_symmetric_matrix
+===
+Uniqueness rests on the fact beside this text. If $A = S_1 + K_1 = S_2 + K_2$ ...]@
+```
+
+| Footer line | Format | Renders as |
+| --- | --- | --- |
+| `builton:` | `Label \| URL`, repeatable | "Related definitions" links |
+| `similar:` | `Label \| URL`, repeatable | "Similar" links |
+| `summary:` | one line | Text in "Facts on this page". Default: first sentence of the body |
+| `detailslabel:` | one line | Text of the details toggle. Default: Explanation |
+
+| Option | Effect |
+| --- | --- |
+| `id:<slug>` | Anchor id. Default: `fact-` + slug of the title |
+| `collapsible:true` | Standalone only: title visible, body on click |
+| `nolist:true` | Keep the block out of "Facts on this page" |
+
+Every fact gets an `id`, `data-fact`, and `scroll-margin-top`. It also carries a hidden "All facts on this page ↓" link to `#facts`, shown only on pages that have that section.
+
+### 13.2 `fact_card` — rubric fact
+
+Claim, surprise line, "Why it is true", footer. Three parts split by `---`.
+
+```
+@academic[fact_card,id:det-square-only,tags:determinants|geometry:The determinant is defined only for square matrices
+It feels like any table of numbers should have one.
+---
+The determinant measures how a map scales area or volume. ...
+---
+builton: Determinant | /linear-algebra/definitions#determinant
+similar: Trace is defined only for square matrices | /linear-algebra/facts#trace-square-only]@
+```
+
+Options: `id`, `tags:a|b` (chips), `collapsible:true`, `width`.
+
+### 13.3 "Facts on this page"
+
+A section added after the last section of a page. Its data comes from `getStaticProps`, so it is in the static HTML.
+
+```js
+// getStaticProps
+const { getPageFacts } = await import('@/app/utils/getPageFacts.mjs')
+const pageFacts = getPageFacts('/linear-algebra/matrix')
+return { props: { ..., pageFacts } }
+
+// page component
+import { withFactsSection } from '@/app/components/page-components/facts/FactsList'
+const pageSections = withFactsSection(genericSections, pageFacts)
+<SectionTableOfContents sections={pageSections} ... />
+<Sections sections={pageSections} />
+```
+
+- `getPageFacts(url)` reads the page's own source file, skips `//` comment lines, drops `nolist:true` blocks and repeated ids.
+- It returns `null` when the page has fewer than `FACTS_MIN` facts (3, in `factBlocks.mjs`). Then no section is rendered.
+- `hubUrl` links to `/<subject>/facts` once `pages/<subject>/facts/index.jsx` exists.
+- Wired so far: `/linear-algebra/matrix`.
+
+The section's `link` is the subject facts hub (`hubUrl`); `Sections` renders it as the section's link.
+
+`withFactsSection` puts the section right before the FAQ section (id `faq`), or at the end if there is none. Because the same array feeds the side menu, the section appears there too.
+
+Component: `FactsList.jsx` (the card and `withFactsSection`).
+
+### 13.4 Facts index
+
+`node build-facts-index.mjs` (also `npm run facts-index`, and the first step of `npm run build`) scans `pages/` and `app/` and writes `app/api/db/facts/facts.index.json`: id, kind, title, summary, page, url, file, builton, similar. Commented-out `//` lines are skipped.
+
+`npm run facts-check` prints warnings only:
+- the same id twice in one file (often an unused old copy of the content);
+- a `similar:` link to `…#fact-…` that matches no fact.
+
+### 13.5 Facts hubs
+
+One data file per subject: `app/api/db/facts/<subject>.facts.js`. One list of facts, one look on the hub.
+
+- Facts written directly in the file (not yet placed in a lesson).
+- Facts copied from lesson pages by `node scripts/facts-from-pages.mjs`. They carry `lesson: { url, label }`, so the hub links back to the lesson. The script skips facts already copied; run it again after adding facts to pages.
+- Page: `pages/<subject>/facts/index.jsx` → `<FactsHub data={data} />`.
+- `FactsHub.jsx`: groups (Roman numerals) and categories. Groups and categories not listed in the file are added from the facts, with labels made from their ids. Chips filter by `bridges`.
+- `FactCard.jsx`: one card. Shows "In the lesson" when the fact has `lesson`.
+
+### 13.6 Placing a fact on a lesson page (routine)
+
+1. **Plan.** In `<subject>.facts.js`, give the fact `category: '<page below subject>'` and `target: '/<subject>/<page>'`.
+2. **Status.** `npm run facts-status linear-algebra` lists every page: facts on the page, facts planned, the count after placement, and whether the page is wired.
+3. **Place.** Edit the page: pick the section, adjust the prose around it, insert the block with the **same id**:
+   `@academic[fact,aside:true,width:35%,id:det-square-only:Title` … `]@` (footer with `builton:` lines).
+4. **Sync.** `npm run facts-sync`. The fact in the file gets `lesson: { url, label }` and loses `target`. Facts new on pages are appended.
+5. **Wire.** When the page reaches 3 facts, add `getPageFacts('<url>')` to its `getStaticProps` and pass `withFactsSection(genericSections, pageFacts)` to both the side menu and `<Sections>`.
+6. **Review** the page in `npm run dev`.
+
+### 13.7 Details and components
+
+**Details in a block** — after a `+++` line (between the footer and `===`). Text, math, display math, links, SVG. Closed by default, text stays in the HTML.
+
+```
+@academic[fact,id:skew-zero-diagonal:A skew-symmetric matrix has zeros on its diagonal
+On the diagonal, $A^T = -A$ reads $a_{ii} = -a_{ii}$, so $a_{ii} = 0$.
+---
+builton: Skew-symmetric matrix | /linear-algebra/definitions#skew_symmetric_matrix
+detailslabel: Why
++++
+Transposing swaps $a_{ij}$ and $a_{ji}$ ...
+$$a_{ii} = -a_{ii} \Longrightarrow a_{ii} = 0$$]@
+```
+
+**Any component on a lesson page** — `<Fact>` (`app/components/page-components/facts/Fact.jsx`) in a section's content array. Same look. Anything inside `<Fact.Details>` renders. Props: `id`, `title`, `summary`, `builtOn`, `similar`, `detailsLabel`, `detailsOpen`, `tiedTo`, `nolist`. Use string literals for `id`, `title`, `summary`: `getPageFacts` and the sync script read them from the source.
+
+**Facts page** — fact fields `details` (text) and `visual: { component, props }`. The page passes `components={FACT_COMPONENTS}` to `FactsHub`; `visual.component` is looked up there. Add a component: import it in the page and add it to `FACT_COMPONENTS`.
+
+**Facts on this page** — no details or components; facts that have them get an "explanation" or "interactive" mark.

@@ -94,7 +94,7 @@ export const processContent = (content, styles = null) => {
   const academicBlocks = [];
 const contentWithAcademicPlaceholders = content.replace(/@academic\[[\s\S]*?\]@/g, (match) => {
   const academicContent = match.slice(10, -2);
-  const splitIndex = academicContent.search(/(?<!width)(?<!align)(?<!cite)(?<!tags)(?<!number)(?<!linkto)(?<!collapsible)(?<!compact)(?<!aside):/);
+  const splitIndex = academicContent.search(/(?<!width)(?<!align)(?<!cite)(?<!tags)(?<!number)(?<!linkto)(?<!collapsible)(?<!compact)(?<!aside)(?<!id)(?<!nolist):/);
   if (splitIndex > 0) {
     const beforeColon = academicContent.substring(0, splitIndex);
     const blockContent = academicContent.substring(splitIndex + 1);
@@ -120,6 +120,8 @@ const contentWithAcademicPlaceholders = content.replace(/@academic\[[\s\S]*?\]@/
       else if (key === 'collapsible') customOpts.collapsible = val === 'true';
       else if (key === 'compact') customOpts.compact = val === 'true';
       else if (key === 'aside') customOpts.aside = val === 'true';
+      else if (key === 'id') customOpts.id = val;
+      else if (key === 'nolist') customOpts.nolist = val === 'true';
     });
 
     academicBlocks.push(

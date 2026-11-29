@@ -48,6 +48,18 @@ video {
   background: #e8eef7 !important;
 }
 
+/* Phones: a table wider than the screen scrolls sideways inside itself instead of
+   widening the whole page. !important because the tables carry inline styles. */
+@media (max-width: 768px) {
+  .styled-table {
+    display: block !important;
+    width: fit-content !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+  }
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 100px;

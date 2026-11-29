@@ -143,7 +143,8 @@ const Sections = ({ sections,leftMargin='220px' }) => {
            <div className={`${styles.sectionText} ${inter.className}`}>
              {renderContent(section.content)}
            </div>
-           {section.link && <a href={section.link} className={styles.pageLink}>Learn More</a>}
+           {/* linkText is optional; without it the button keeps its default label */}
+           {section.link && <a href={section.link} className={styles.pageLink}>{section.linkText || 'Learn More'}</a>}
          </div>
          <div className={styles.sectionNavigation}>
            <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} 

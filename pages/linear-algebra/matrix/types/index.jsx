@@ -878,6 +878,7 @@ import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb'
 import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import IntroSection from '@/app/components/page-components/section/IntroContentSection'
 import Sections from '@/app/components/page-components/section/Sections'
+import { withFactsSection } from '@/app/components/page-components/facts/FactsList'
 import SectionTableOfContents from '@/app/components/page-components/section/SectionTableofContents'
 import '../../../pages.css'
 import Head from 'next/head'
@@ -924,6 +925,9 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageFacts } = await import('@/app/utils/getPageFacts.mjs')
+  const pageFacts = getPageFacts('/linear-algebra/matrix/types')
+
 
   const keyWords = [
   'types of matrices',
@@ -1405,6 +1409,13 @@ The $P$ is exactly the bookkeeping of which rows were exchanged on the way to up
 @academic[formula_callout:symmetric_matrix_definition|Symmetric Matrix Definition|$$A = A^T$$]@
 @academic[formulas_link:/linear-algebra/formulas#symmetric_matrix_definition]@
 
+@academic[fact,id:symmetric-square-only:A symmetric matrix must be square
+$A^T = A$ compares two matrices, so both must have the same size. The transpose of an $m \\times n$ matrix is $n \\times m$, so $m = n$.
+---
+builton: Symmetric matrix | /linear-algebra/definitions#symmetric_matrix
+builton: Transpose | /linear-algebra/definitions#transpose
+summary: $A^T = A$ needs both sides to have the same size, and $A^T$ of an $m \\times n$ matrix is $n \\times m$.]@
+
 The matrix is determined by its entries on and above the diagonal — everything below is a mirror image.
 
 Symmetric matrices arise constantly in practice. Covariance matrices, Hessians in optimization, adjacency matrices of undirected graphs, and distance matrices are all symmetric.
@@ -1433,6 +1444,15 @@ Every square matrix admits [a unique decomposition into a symmetric part and a s
 @academic[formulas_link:/linear-algebra/formulas#symmetric_skew_decomposition]@
 
 The first term is symmetric, the second is skew-symmetric, and this splitting is unique.
+
+@academic[fact,id:sym-and-skew:Only the zero matrix is both symmetric and skew-symmetric
+$A^T = A$ and $A^T = -A$ give $A = -A$, so $2A = 0$ and $A = 0$.
+---
+builton: Symmetric matrix | /linear-algebra/definitions#symmetric_matrix
+builton: Skew-symmetric matrix | /linear-algebra/definitions#skew_symmetric_matrix
+similar: A symmetric matrix must be square | #symmetric-square-only
+===
+Uniqueness rests on the fact beside this text. If $A = S_1 + K_1 = S_2 + K_2$ with $S_1, S_2$ symmetric and $K_1, K_2$ skew-symmetric, then $S_1 - S_2 = K_2 - K_1$ is both symmetric and skew-symmetric, so it is the zero matrix and the two splittings agree.]@
 
 @academic[rule_theorem_plain:The eigenvalues of a real skew-symmetric matrix are either zero or purely imaginary — they come in conjugate pairs $\\pm bi$ with real eigenvalues restricted to zero.]@
 
@@ -1873,6 +1893,7 @@ $$= \\text{diag}(0, -2)\\,\\text{diag}(2, 0) = O$$`, `The swap $\\begin{pmatrix}
 
 return {
   props: {
+    pageFacts,
     specialCasesData,
     proofStepsData2,
     proofStepsData,
@@ -1900,7 +1921,7 @@ return {
 }
 
 
-export default function MatrixTypesPage({ specialCasesData, proofStepsData2, proofStepsData, pitfallData,permNest, demoUnits, seoData, sectionsContent, introContent, obj8Table, obj12Table, matrixTypeProfiles, faqQuestions, schemas, conceptIntroFigures}) {
+export default function MatrixTypesPage({ pageFacts, specialCasesData, proofStepsData2, proofStepsData, pitfallData,permNest, demoUnits, seoData, sectionsContent, introContent, obj8Table, obj12Table, matrixTypeProfiles, faqQuestions, schemas, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -2192,6 +2213,9 @@ export default function MatrixTypesPage({ specialCasesData, proofStepsData2, pro
 
 ]
 
+  // Facts section goes right before the FAQ, in the side menu too.
+  const pageSections = withFactsSection(genericSections, pageFacts)
+
   return (
    <>
  <Head>
@@ -2245,7 +2269,7 @@ export default function MatrixTypesPage({ specialCasesData, proofStepsData2, pro
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Types of Matrices</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={pageSections}
     showSecondaryNav={true}
          secondaryNavMode="siblings"  // or "children"
          secondaryNavTitle="More in this Section"
@@ -2264,7 +2288,7 @@ export default function MatrixTypesPage({ specialCasesData, proofStepsData2, pro
         />
    <br/>
    <br/>
-   <Sections sections={genericSections}/>
+   <Sections sections={pageSections}/>
    <br/>
    <br/>
    <br/>
