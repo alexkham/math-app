@@ -3,103 +3,81 @@ import React from 'react';
 import { mediaQuery } from '@/app/lib/breakpoints';
 import { useSiteSearch } from './SearchProvider';
 import { TOKENS, UI_TEXT } from './searchConfig';
-import { SparkIcon, SearchIcon } from './searchIcons';
+import { RouteIcon, SearchIcon, SparkIcon } from './searchIcons';
 
 /**
- * NavSearchTrigger: the search entry point in the navbar.
+ * NavSearchTrigger: the three entry points in the navbar, side by side –
+ * Search · Ask AI · Learning paths. Ask AI is the filled (white) one.
  *
- * variant 'auto'  (default) renders the 240 x 40 field for 1024px and up and the
- *                 42 x 42 icon button from 768 to 1023px. The switch is a CSS media
- *                 rule (not useMediaQuery) so the server and the first client paint
+ *   Search          opens the search dialog in Search mode (Ctrl K)
+ *   Ask AI          opens it in Ask AI mode
+ *   Learning paths  opens it on the Learning paths tab
+ *
+ * variant 'auto'  (default) three labelled buttons for 1024px and up, three round
+ *                 icon buttons from 768 to 1023px. The switch is a CSS media rule
+ *                 (not useMediaQuery) so the server and the first client paint
  *                 agree and the navbar does not shift on load.
- * variant 'field' always the field.
- * variant 'icon'  always the icon button (MyNavbar3 uses this in the bar below 768px).
+ * variant 'field' always the labelled buttons.
+ * variant 'icon'  always the icon buttons (MyNavbar3 uses this in the bar below 768px).
+ *
+ * `label` is the tooltip and screen-reader name of the Search button; `hint` is its key hint.
  */
 
 const ANIM = 'lmc-search-anim';
 const STYLE = `
 @keyframes lmc-search-twinkle { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(.72) rotate(35deg); } }
-.lmc-nst-icon-auto { display: none !important; }
+.lmc-nst-group { display: flex; align-items: center; gap: 8px; }
+.lmc-nst-btn {
+  display: flex; align-items: center; justify-content: center; gap: 7px; box-sizing: border-box;
+  height: 38px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 14.5px; white-space: nowrap; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.15); color: ${TOKENS.white};
+  transition: background .15s, border-color .15s;
+}
+.lmc-nst-btn:hover { background: rgba(255, 255, 255, 0.24); border-color: rgba(255, 255, 255, 0.5); }
+.lmc-nst-btn:focus-visible { outline: 2px solid ${TOKENS.white}; outline-offset: 2px; }
+.lmc-nst-ask { background: ${TOKENS.white}; border-color: ${TOKENS.white}; color: ${TOKENS.brand}; font-weight: 650; }
+.lmc-nst-ask:hover { background: ${TOKENS.brandTint}; border-color: ${TOKENS.brandTint}; }
+.lmc-nst-kbd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px;
+  padding: 2px 6px; border-radius: 5px; border: 1px solid currentColor; opacity: 0.75; line-height: 1.2;
+}
+.lmc-nst-icon .lmc-nst-text { display: none; }
+.lmc-nst-icon .lmc-nst-btn { width: 38px; min-width: 38px; padding: 0; }
+.lmc-nst-icon.lmc-nst-group { gap: 6px; }
 @media ${mediaQuery.lgDown} {
-  .lmc-nst-field-auto { display: none !important; }
-  .lmc-nst-icon-auto { display: grid !important; }
+  .lmc-nst-auto .lmc-nst-text { display: none; }
+  .lmc-nst-auto .lmc-nst-btn { width: 38px; min-width: 38px; padding: 0; }
+  .lmc-nst-auto.lmc-nst-group { gap: 6px; }
 }
 @media (prefers-reduced-motion: reduce) { .${ANIM} { animation: none !important; transition: none !important; } }
 `;
-
-const glass = 'rgba(255, 255, 255, 0.15)';
-const glassHover = 'rgba(255, 255, 255, 0.24)';
-const glassLine = 'rgba(255, 255, 255, 0.3)';
-const glassLineHover = 'rgba(255, 255, 255, 0.5)';
 
 export default function NavSearchTrigger({
   variant = 'auto',
   label = UI_TEXT.triggerLabel,
   hint = UI_TEXT.triggerHint,
-  width = 240,
 }) {
-  const { openSearch } = useSiteSearch();
-  const handleClick = () => openSearch('');
-  const hoverOn = (e) => { e.currentTarget.style.background = glassHover; e.currentTarget.style.borderColor = glassLineHover; };
-  const hoverOff = (e) => { e.currentTarget.style.background = glass; e.currentTarget.style.borderColor = glassLine; };
+  const { openSearch, openAssistant, openPaths } = useSiteSearch();
+  const mode = variant === 'icon' ? 'lmc-nst-icon' : variant === 'field' ? 'lmc-nst-field' : 'lmc-nst-auto';
 
-  const field = (
-    <button
-      type="button"
-      aria-haspopup="dialog"
-      onClick={handleClick}
-      onMouseEnter={hoverOn}
-      onMouseLeave={hoverOff}
-      className={variant === 'auto' ? 'lmc-nst-field-auto' : ''}
-      style={{
-        display: 'flex', alignItems: 'center', gap: 10,
-        height: 40, width, padding: '0 8px 0 12px',
-        borderRadius: 10, border: `1px solid ${glassLine}`, background: glass,
-        color: TOKENS.white, font: 'inherit', cursor: 'pointer',
-        transition: 'background .15s, border-color .15s',
-      }}
-    >
-      <SparkIcon size={17} className={ANIM} style={{ animation: 'lmc-search-twinkle 2.4s ease-in-out infinite' }} />
-      <span style={{ flex: 1, textAlign: 'left', fontSize: 14.5, color: 'rgba(255, 255, 255, 0.92)', whiteSpace: 'nowrap' }}>
-        {label}
-      </span>
-      <kbd style={{
-        fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace', fontSize: 11.5,
-        padding: '2px 6px', borderRadius: 5, border: '1px solid currentColor', opacity: 0.75, lineHeight: 1.2,
-      }}>
-        {hint}
-      </kbd>
-    </button>
-  );
-
-  const icon = (
-    <button
-      type="button"
-      aria-label={label}
-      aria-haspopup="dialog"
-      onClick={handleClick}
-      onMouseEnter={hoverOn}
-      onMouseLeave={hoverOff}
-      className={variant === 'auto' ? 'lmc-nst-icon-auto' : ''}
-      style={{
-        position: 'relative', width: 42, height: 42, minWidth: 42, padding: 0,
-        borderRadius: 10, border: `1px solid ${glassLine}`, background: glass,
-        color: TOKENS.white, cursor: 'pointer', display: 'grid', placeItems: 'center',
-        transition: 'background .15s, border-color .15s',
-      }}
-    >
-      <SearchIcon size={19} />
-      <SparkIcon size={10} style={{ position: 'absolute', top: 6, right: 6 }} />
-    </button>
-  );
-
-  if (variant === 'icon') return <><style>{STYLE}</style>{icon}</>;
-  if (variant === 'field') return <><style>{STYLE}</style>{field}</>;
   return (
     <>
       <style>{STYLE}</style>
-      {field}
-      {icon}
+      <div className={`lmc-nst-group ${mode}`} role="group" aria-label={`${UI_TEXT.modeSearch}, ${UI_TEXT.askLabel}, ${UI_TEXT.modePaths}`}>
+        <button type="button" className="lmc-nst-btn" aria-label={label} aria-haspopup="dialog" title={label} onClick={() => openSearch('')}>
+          <SearchIcon size={17} />
+          <span className="lmc-nst-text">{UI_TEXT.modeSearch}</span>
+          <kbd className="lmc-nst-text lmc-nst-kbd">{hint}</kbd>
+        </button>
+        <button type="button" className="lmc-nst-btn lmc-nst-ask" aria-label={UI_TEXT.askLabel} aria-haspopup="dialog" title={UI_TEXT.askLabel} onClick={() => openAssistant('', 'pill')}>
+          <SparkIcon size={17} className={ANIM} style={{ animation: 'lmc-search-twinkle 2.4s ease-in-out infinite' }} />
+          <span className="lmc-nst-text">{UI_TEXT.askLabel}</span>
+        </button>
+        <button type="button" className="lmc-nst-btn" aria-label={UI_TEXT.modePaths} aria-haspopup="dialog" title={UI_TEXT.modePaths} onClick={() => openPaths()}>
+          <RouteIcon size={17} />
+          <span className="lmc-nst-text">{UI_TEXT.modePaths}</span>
+        </button>
+      </div>
     </>
   );
 }

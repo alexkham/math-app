@@ -1897,6 +1897,9 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 // FeatureMatrix 2026-11-14: replaces the table obj4Table ("Rotations in R³"); converted from the table's own cells.
 const fm_obj4Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Axis of rotation","features":[{"id":"c1","name":"Matrix","type":"text"},{"id":"c2","name":"Fixed direction","type":"text"},{"id":"c3","name":"Plane that rotates","type":"text"}],"items":[{"id":"r1","name":"x-axis: Rₓ(θ)","values":{"c1":"[1 0 0; 0 cosθ −sinθ; 0 sinθ cosθ]","c2":"x-coordinate unchanged","c3":"yz-plane"}},{"id":"r2","name":"y-axis: R_y(θ)","values":{"c1":"[cosθ 0 sinθ; 0 1 0; −sinθ 0 cosθ]","c2":"y-coordinate unchanged","c3":"xz-plane"}},{"id":"r3","name":"z-axis: R_z(θ)","values":{"c1":"[cosθ −sinθ 0; sinθ cosθ 0; 0 0 1]","c2":"z-coordinate unchanged","c3":"xy-plane"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import AreaScaling from '@/app/components/page-components/rules/pictures/AreaScaling'
 
 // FeatureMatrix 2026-11-14: replaces the table obj10Table ("Determinant as Geometric Signature"); converted from the table's own cells.
 const fm_obj10Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"det(A)","features":[{"id":"c1","name":"Effect on area / volume","type":"text"},{"id":"c2","name":"Effect on orientation","type":"text"},{"id":"c3","name":"Typical transformations","type":"text"}],"items":[{"id":"r1","name":"|det(A)| > 1","values":{"c1":"expands by factor |det(A)|","c2":"preserves if det > 0, reverses if det < 0","c3":"uniform scaling with |c| > 1"}},{"id":"r2","name":"0 < |det(A)| < 1","values":{"c1":"shrinks by factor |det(A)|","c2":"preserves if det > 0, reverses if det < 0","c3":"uniform scaling with 0 < |c| < 1"}},{"id":"r3","name":"det(A) = +1","values":{"c1":"preserves area / volume","c2":"preserves orientation","c3":"rotation, shear"}},{"id":"r4","name":"det(A) = −1","values":{"c1":"preserves area / volume","c2":"reverses orientation (handedness flip)","c3":"reflection, improper rotation"}},{"id":"r5","name":"det(A) = 0","values":{"c1":"collapses at least one dimension (image is a proper subspace)","c2":"undefined / degenerate","c3":"projection onto a proper subspace, any singular matrix"}}]};
@@ -1920,6 +1923,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/linear-algebra/transformations/geometric')
 const keyWords = [
   "geometric transformations linear algebra",
   "rotation matrix",
@@ -2359,7 +2364,7 @@ const sectionsContent = {
 
 Column $1$ is the image of $\\mathbf{e}_1 = (1, 0)$ in $\\mathbb{R}^2$ or $(1, 0, 0)$ in $\\mathbb{R}^3$. Column $2$ is the image of $\\mathbf{e}_2$. The matrix maps the standard grid to the parallelogram (or parallelepiped) spanned by these column vectors.
 
-@academic[rule_plain:The absolute value $|\\det(A)|$ measures how the transformation scales areas (in $\\mathbb{R}^2$) or volumes (in $\\mathbb{R}^3$).]@
+
 
 The sign of $\\det(A)$ indicates orientation: positive means the transformation preserves handedness, negative means it reverses it. An [orthogonal](!/linear-algebra/matrix/types) matrix ($\\det = \\pm 1$) [preserves all lengths and angles](https://linearalgebranotes.com/matrices/orthogonal-matrix#rule-lengths) — it is a rigid motion.
 
@@ -2444,9 +2449,13 @@ The first column $R_\\theta \\mathbf{e}_1 = (\\cos\\theta, \\sin\\theta)$ is the
 
 The determinant is $\\cos^2\\theta + \\sin^2\\theta = 1$ for every $\\theta$: [rotations preserve areas and orientation](https://linearalgebranotes.com/maps/rotation-matrix#rule-det). The matrix is [orthogonal](!/linear-algebra/matrix/types): $R_\\theta^T R_\\theta = I$, so lengths and angles are preserved. The inverse is $R_\\theta^{-1} = R_{-\\theta} = R_\\theta^T$ — rotating backward by the same angle.
 
-@academic[rule_plain:Rotations compose by adding angles: $R_\\alpha R_\\beta = R_{\\alpha + \\beta}$.]@
-
-[This follows from the trigonometric addition formulas](https://linearalgebranotes.com/maps/rotation-matrix#rule-addition) and corresponds to the fact that rotating by $\\beta$ then by $\\alpha$ is the same as rotating by $\\alpha + \\beta$.
+@academic[fact,id:rotations-add-angles:Rotations compose by adding angles
+Multiplying two rotation matrices means multiplying sines and cosines, which looks messy. The product is simply another rotation: $R_\\alpha R_\\beta = R_{\\alpha + \\beta}$.
+---
+builton: Rotation | /linear-algebra/definitions#rotation
+summary: $R_\\alpha R_\\beta = R_{\\alpha + \\beta}$.
+===
+[This follows from the trigonometric addition formulas](https://linearalgebranotes.com/maps/rotation-matrix#rule-addition) and corresponds to the fact that rotating by $\\beta$ then by $\\alpha$ is the same as rotating by $\\alpha + \\beta$.]@
 
 [Common cases](https://calculatematrix.com/matrix-calculators/rotation-matrix#exact-values): $R_{90°} = \\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}$, $R_{180°} = \\begin{pmatrix} -1 & 0 \\\\ 0 & -1 \\end{pmatrix}$, $R_{45°} = \\frac{1}{\\sqrt{2}}\\begin{pmatrix} 1 & -1 \\\\ 1 & 1 \\end{pmatrix}$.`,
     before: ``,
@@ -2474,7 +2483,13 @@ Rotations about the $x$-axis and $y$-axis have the same $2 \\times 2$ rotation b
 @academic[formula_callout:Rotations in R³
 $$R_x(\\theta) = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & \\cos\\theta & -\\sin\\theta \\\\ 0 & \\sin\\theta & \\cos\\theta \\end{pmatrix}, \\quad R_y(\\theta) = \\begin{pmatrix} \\cos\\theta & 0 & \\sin\\theta \\\\ 0 & 1 & 0 \\\\ -\\sin\\theta & 0 & \\cos\\theta \\end{pmatrix}$$]@
 
-@academic[rule_plain:Every $3 \\times 3$ rotation matrix is orthogonal with determinant $+1$.]@
+@academic[fact,id:rotation-3d-orthogonal-det-one:Every rotation of space is orthogonal with determinant 1
+Rotations about different axes have different matrices. All of them share two properties: $R^TR = I$, so lengths and angles are kept, and $\\det R = +1$, so orientation is kept.
+---
+builton: Rotation | /linear-algebra/definitions#rotation
+builton: Orthogonal matrix | /linear-algebra/definitions#orthogonal_matrix
+builton: Determinant | /linear-algebra/definitions#determinant
+summary: Every $3 \\times 3$ rotation matrix $R$ has $R^TR = I$ and $\\det R = 1$.]@
 
 @academic[pitfall,aside:true,width:35%:Misplacing the sign for the y-axis
 Copying the top-right $-\\sin\\theta$ of $R_x$ and $R_z$ into $R_y$ gives $R_y(-\\theta)$: at $\\theta = 90°$ it sends $(0, 0, 1)$ to $(-1, 0, 0)$. In the correct $R_y(\\theta)$ the $-\\sin\\theta$ sits bottom left, and $R_y(90°)$ sends $(0, 0, 1)$ to $(1, 0, 0)$.
@@ -2484,8 +2499,7 @@ Each of these matrices can be checked one column at a time, exactly as in the pl
 
 The axis of rotation is the [eigenvector](!/linear-algebra/eigen) with eigenvalue $1$ — the direction that remains fixed. Any rotation in $\\mathbb{R}^3$ can be decomposed into rotations about the coordinate axes (Euler angles), though the decomposition is not unique.
 
-@academic[fact,aside:true,width:35%:Two quarter turns, one third of a turn
-The product $R_z(90°)\\,R_x(90°)$ is a single turn by $120°$ about the diagonal line through $(1, 1, 1)$. Every rotation of space has such an axis (Euler's rotation theorem): for a rotation $\\det(R - I) = \\det(I - R)$, and in odd dimension that forces the value $0$.]@
+
 
 Products of these matrices are where the templates stop helping. Turning by $90°$ about the $x$-axis and then by $90°$ about the $z$-axis gives $R_z(90°)\\,R_x(90°) = \\begin{pmatrix} 0 & 0 & 1 \\\\ 1 & 0 & 0 \\\\ 0 & 1 & 0 \\end{pmatrix}$. None of the coordinate axes is left in place, since the columns send $\\mathbf{e}_1$ to $\\mathbf{e}_2$, $\\mathbf{e}_2$ to $\\mathbf{e}_3$ and $\\mathbf{e}_3$ to $\\mathbf{e}_1$. The matrix is still orthogonal with determinant $+1$, yet none of the three templates above describes the motion it performs.`,
     before: ``,
@@ -2509,9 +2523,15 @@ $$H_\\alpha = \\begin{pmatrix} \\cos 2\\alpha & \\sin 2\\alpha \\\\ \\sin 2\\alp
 @academic[formulas_link:Browse all linear algebra formulas
 /linear-algebra/formulas]@
 
-@academic[rule_plain:All reflection matrices share the same properties: the determinant is $-1$ (orientation-reversing, area-preserving), the matrix is [orthogonal](!/linear-algebra/matrix/types) (lengths and angles preserved), and the matrix is [involutory](!/linear-algebra/matrix/types) ($H^2 = I$) — reflecting twice returns every vector to its starting point.]@
-
-The [eigenvalues](!/linear-algebra/eigen) are $+1$ (vectors on the mirror line) and $-1$ (vectors perpendicular to it).`,
+@academic[fact,id:reflection-matrix-properties:Every reflection has the same three properties
+Reflections across different lines have different matrices, but they behave alike. The determinant is $-1$, so orientation is reversed and areas are kept. The matrix is orthogonal, so lengths and angles are kept. And $H^2 = I$: reflecting twice gives every vector back.
+---
+builton: Reflection | /linear-algebra/definitions#reflection
+builton: Orthogonal matrix | /linear-algebra/definitions#orthogonal_matrix
+builton: Determinant | /linear-algebra/definitions#determinant
+summary: A reflection matrix $H$ has $\\det H = -1$, $H^TH = I$ and $H^2 = I$.
+===
+The [eigenvalues](!/linear-algebra/eigen) are $+1$ (vectors on the mirror line) and $-1$ (vectors perpendicular to it).]@`,
     before: ``,
     after: ``,
     link: ``,
@@ -2588,8 +2608,7 @@ A vertical shear shifts the $y$-coordinate by $k$ times the $x$-coordinate:
 @academic[formula_callout:Shears
 $$T(x, y) = (x, \\; kx + y), \\quad \\text{matrix } \\begin{pmatrix} 1 & 0 \\\\ k & 1 \\end{pmatrix}$$]@
 
-@academic[fact,aside:true,width:35%:Three shears make a rotation
-For $\\theta \\neq 180°$, $R_\\theta$ equals a horizontal shear by $-\\tan\\frac{\\theta}{2}$, then a vertical shear by $\\sin\\theta$, then the first shear again. Paeth's 1986 method rotates digital images this way, since each shear only slides whole rows or columns of pixels.]@
+
 
 Both are [triangular](!/linear-algebra/matrix/types) matrices with determinant $1$: [shears are area-preserving and orientation-preserving](https://linearalgebranotes.com/maps/shear-matrix#rule-det). They are not orthogonal — angles are distorted. A square sheared horizontally becomes a parallelogram of the same area but with tilted sides.
 
@@ -2597,14 +2616,15 @@ In $\\mathbb{R}^3$, there are six possible shear directions (each coordinate shi
 
 Shears and rotations look like opposites. A rotation keeps every length and every angle, while a shear tilts the grid and changes the angle at the corners of every square. Yet both have determinant $1$, and the tilt that one shear puts in can be taken out again by a shear acting in the other direction.
 
-@academic[rule_theorem_plain:Shears are fundamental building blocks — any invertible matrix with determinant $1$ can be written as a product of shears.]@`,
+`,
     before: ``,
     after: ``,
     link: ``,
   },
   obj9: {
     title: `Combining Transformations`,
-    content: `@academic[rule_plain:Composing transformations corresponds to [multiplying](!/linear-algebra/matrix/operations) their matrices.]@
+    content: ``,
+    contentAfterRule1: `
 
 A rotation followed by a scaling is $SA$ where $S$ is the scaling matrix and $A$ is the rotation matrix. The product is applied right-to-left: $A$ acts first, then $S$.
 
@@ -2904,6 +2924,7 @@ $$= \\begin{pmatrix} 0 & -1 \\\\ -1 & 0 \\end{pmatrix}$$`, `The rotation takes $
 
 return {
   props:{
+    pageTheorems,
     pitfallData,
     demoUnits,
     conceptIntroFigures,
@@ -2928,7 +2949,9 @@ return {
 }
 
 
-export default function GeometricTransformationsPage({ pitfallData,seoData, sectionsContent, introContent, obj4Table, reflectionCases, obj10Table, transformationSignatures, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { MatrixSteps, AreaScaling }
+
+export default function GeometricTransformationsPage({ pageTheorems, pitfallData,seoData, sectionsContent, introContent, obj4Table, reflectionCases, obj10Table, transformationSignatures, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -2958,7 +2981,7 @@ export default function GeometricTransformationsPage({ pitfallData,seoData, sect
         lead: `The columns carry the shape; the determinant carries area and orientation.`,
         content: [
           `Column $1$ is the image of $\\mathbf{e}_1 = (1, 0)$ in $\\mathbb{R}^2$ or $(1, 0, 0)$ in $\\mathbb{R}^3$. Column $2$ is the image of $\\mathbf{e}_2$. The matrix maps the standard grid to the parallelogram (or parallelepiped) spanned by these column vectors.`,
-          `@academic[rule_plain:The absolute value $|\\det(A)|$ measures how the transformation scales areas (in $\\mathbb{R}^2$) or volumes (in $\\mathbb{R}^3$).]@`,
+          <Theorem key={'thm-det-volume-scaling'} id="det-volume-scaling" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `The sign of $\\det(A)$ indicates orientation: positive means the transformation preserves handedness, negative means it reverses it. An [orthogonal](!/linear-algebra/matrix/types) matrix ($\\det = \\pm 1$) preserves all lengths and angles — it is a rigid motion.`,
         ],
       },
@@ -3109,6 +3132,7 @@ Treating $\\det = \\pm 1$ as proof of a rigid motion fails for $\\begin{pmatrix}
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-det-one-product-of-shears'} id="det-one-product-of-shears" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <div key={'unit-squareShear'} dangerouslySetInnerHTML={{ __html: demoUnits.squareShear }} />,
           `A shear changes shape but never area, which is why its determinant is 1.`,
         ]
@@ -3119,6 +3143,8 @@ Treating $\\det = \\pm 1$ as proof of a rigid motion fails for $\\begin{pmatrix}
         link:sectionsContent.obj9.link,
         content:[
           sectionsContent.obj9.content,
+          <Theorem key={'thm-matrix-of-composition'} id="matrix-of-composition" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj9.contentAfterRule1,
           <div key={'unit-orderMatters'} dangerouslySetInnerHTML={{ __html: demoUnits.orderMatters }} />,
           `Because matrix products do not commute, the order in which transformations are applied is part of the transformation.`,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to find the matrix of a geometric transformation](!/linear-algebra/transformations/methods/geometric-transformations) →@`,

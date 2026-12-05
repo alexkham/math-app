@@ -1847,8 +1847,6 @@ $$a + bi = c + di \\iff a = c \\;\\text{ and }\\; b = d$$
 @academic[formulas_link:Browse all complex numbers formulas
 /complex-numbers/formulas]@
 
-@academic[fact,aside:true,width:35%:$i^2 = -1$ as a theorem about pairs
-In 1837 Hamilton defined a complex number as a pair of reals $(a, b)$, equal only when both entries match, with $(a, b)(c, d) = (ac - bd, ad + bc)$. Then $i = (0, 1)$ and $(0, 1)(0, 1) = (-1, 0)$, so $i^2 = -1$ is proved, not assumed.]@
 
 This principle seems obvious yet carries profound implications. The equation $a + bi = c + di$ splits into two separate real equations: $a = c$ from comparing real parts, and $b = d$ from comparing imaginary parts. A single complex equation yields two real constraints. This doubling of information proves invaluable for solving problems.
 
@@ -1894,8 +1892,6 @@ The conjugate appears throughout complex analysis — in [division](!/complex-nu
 
 Taking the conjugate twice returns the original number: $\\overline{\\bar{z}} = z$. Reflection across the real axis, performed twice, brings every point back to its starting location. This involution property guarantees that conjugation is reversible.
 
-@academic[fact,aside:true,width:35%:Algebra cannot tell $i$ from $-i$
-Apart from doing nothing, conjugation is the only rule on $\\mathbb{C}$ that keeps every real number fixed and respects sums and products. Such a rule must send $i$ to a number whose square is $-1$, and only $i$ and $-i$ qualify.]@
 
 Conjugation distributes over addition: $\\overline{z_1 + z_2} = \\bar{z_1} + \\bar{z_2}$. The conjugate of a sum equals the sum of the conjugates. The same holds for subtraction. This linearity means we can conjugate term by term when facing complicated expressions.
 

@@ -1053,8 +1053,6 @@ This distribution is appropriate when the experiment consists of one selection f
 
 Due to this simplicity, the discrete uniform distribution often serves as a baseline model. More complex [discrete distributions](!/probability/distributions/discrete) can frequently be understood as deviations from uniformity caused by repetition, conditioning, or structural constraints.
 
-@academic[fact,aside:true,width:35%:No loading makes the sum flat
-However two dice are weighted, their total is never uniform on $2$ to $12$. With face probabilities $p_i$ and $q_i$, a flat total needs $p_1 q_1 = p_6 q_6 = \\frac{1}{11}$, and then $P(7) \\geq p_1 q_6 + p_6 q_1 \\geq 2\\sqrt{\\frac{1}{11} \\cdot \\frac{1}{11}} = \\frac{2}{11}$.]@
 
 Two dice show the effect of repetition. Each die on its own is uniform on $1$ to $6$, but their total runs from $2$ to $12$ and crowds toward the middle, because a total of $7$ can be made in six ways and a total of $2$ in only one. A natural question is whether some other weighting of the faces could bring the totals back to equal footing.
 
@@ -1251,8 +1249,6 @@ $$E[X] = \\frac{1 + 6}{2} = 3.5$$]@
 
 The expected value is 3.5, which is the arithmetic mean of all possible outcomes $\\{1, 2, 3, 4, 5, 6\\}$. Note that the expected value need not be a possible outcome of the random variable.
 
-@academic[fact,aside:true,width:35%:Counting tanks by serial number
-In World War II, Allied statisticians read captured German serial numbers as draws from $1$ to $N$ and estimated $N$ from the largest numbers seen. For tanks built in August 1942 they got 327, intelligence reports said 1,550, and German records later showed 342.]@
 
 The formula also works in reverse. When the values are numbered $1$ to $N$ and $N$ itself is unknown, every observed value is a draw from that range, and the largest values seen, together with how many were seen, show how far the range must reach. Serial numbers stamped on manufactured items form exactly such a range.
 
@@ -1946,8 +1942,6 @@ export default function DiscreteUniformDistributionPage({ proofStepsData2, proof
         content: [
           `The 36 ordered pairs of two fair dice are themselves discrete uniform; only adding them up makes the totals uneven.`,
           `Due to this simplicity, the discrete uniform distribution often serves as a baseline model. More complex [discrete distributions](!/probability/distributions/discrete) can frequently be understood as deviations from uniformity caused by repetition, conditioning, or structural constraints.`,
-          `@academic[fact,aside:true,width:35%:No loading makes the sum flat
-However two dice are weighted, their total is never uniform on $2$ to $12$. With face probabilities $p_i$ and $q_i$, a flat total needs $p_1 q_1 = p_6 q_6 = \\frac{1}{11}$, and then $P(7) \\geq p_1 q_6 + p_6 q_1 \\geq 2\\sqrt{\\frac{1}{11} \\cdot \\frac{1}{11}} = \\frac{2}{11}$.]@`,
           `Two dice show the effect of repetition. Each die on its own is uniform on $1$ to $6$, but their total runs from $2$ to $12$ and crowds toward the middle, because a total of $7$ can be made in six ways and a total of $2$ in only one. A natural question is whether some other weighting of the faces could bring the totals back to equal footing.`,
           <div key={'unit-duDice'} dangerouslySetInnerHTML={{ __html: demoUnits.duDice }} />,
           `Flat over single picks, uneven over their sums: one source of the other discrete shapes.`,

@@ -1781,6 +1781,9 @@ import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet
 import laDecompNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/linear-algebra-decompositions'
 import TheoremCard from '@/app/components/infographics/TheoremCard/TheoremCard'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
 
 
 
@@ -1810,6 +1813,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/linear-algebra/decompositions/spectral')
 const keyWords = [
   "spectral decomposition",
   "spectral theorem",
@@ -2169,8 +2174,6 @@ const sectionsContent = {
 @academic[formula_callout:What the Spectral Decomposition Is
 $$A = QDQ^T$$]@
 
-@academic[fact,aside:true,width:35%:The spectrum turned out to be literal
-Mathematicians were calling the set of eigenvalues a spectrum by the early 1900s, a word borrowed from light. In 1926 Schrödinger found the energy levels of hydrogen as the eigenvalues of a symmetric operator, and the gaps between them give the frequencies of its spectral lines.]@
 
 where $Q$ is [orthogonal](!/linear-algebra/matrix/types) ($Q^TQ = QQ^T = I$) and $D = \\text{diag}(\\lambda_1, \\dots, \\lambda_n)$ is the diagonal matrix of [eigenvalues](!/linear-algebra/eigen). The columns of $Q$ are orthonormal eigenvectors: $Q = [\\mathbf{q}_1 \\; \\mathbf{q}_2 \\; \\cdots \\; \\mathbf{q}_n]$ with $A\\mathbf{q}_i = \\lambda_i\\mathbf{q}_i$ and $\\mathbf{q}_i \\cdot \\mathbf{q}_j = \\delta_{ij}$.
 
@@ -2241,8 +2244,8 @@ This is the [diagonalization](!/linear-algebra/eigen/diagonalization) $A = PDP^{
 
 Eigenvectors corresponding to distinct eigenvalues are [orthogonal](!/linear-algebra/orthogonality). If $\\lambda_i \\neq \\lambda_j$, then $\\mathbf{q}_i \\cdot \\mathbf{q}_j = 0$ automatically — no [Gram-Schmidt](!/linear-algebra/orthogonality/gram-schmidt) is needed between different eigenspaces.
 
-@academic[rule_theorem:Spectral Theorem
-Every real symmetric matrix is orthogonally diagonalizable.]@
+`,
+    contentAfterRule1: `
 
 @academic[pitfall,aside:true,width:35%:Assuming eigenvectors are always orthogonal
 For $A = \\begin{pmatrix} 2 & 1 & 1 \\\\ 1 & 2 & 1 \\\\ 1 & 1 & 2 \\end{pmatrix}$, row reduction gives $(1, -1, 0)^T$ and $(1, 0, -1)^T$ for the repeated eigenvalue $\\lambda = 1$, and their dot product is $1$, not $0$. Orthogonalizing within the eigenspace replaces the second by $\\frac{1}{2}(1, 1, -2)^T$.
@@ -2322,14 +2325,13 @@ Every property of $A$ reduces to a property of the diagonal $D$, mediated by the
 @academic[formula_callout:quadratic_form_diagonalization|Quadratic Form Diagonalization|$$\\mathbf{x}^T A \\mathbf{x} = \\mathbf{y}^T D \\mathbf{y} = \\sum_{i=1}^{n} \\lambda_i y_i^2, \\qquad \\mathbf{x} = Q\\mathbf{y}$$]@
 @academic[formulas_link:/linear-algebra/formulas#quadratic_form_diagonalization]@
 
-@academic[fact,aside:true,width:35%:Every solid has three wobble-free axes
-The inertia matrix of any rigid body, even a potato, is symmetric, so it has three perpendicular eigenvectors: the principal axes of the body. Spun freely about one of them, the body turns without wobbling.]@
 
 In the eigenvector coordinate system, the quadratic form decouples into a sum of independent squared terms. The eigenvectors define the principal axes of the quadratic surface (ellipsoid, hyperboloid, etc.), and the eigenvalues determine the curvature along each axis.
 
 [Positive definite](https://linearalgebranotes.com/matrices/positive-definite-matrix#rule-eigenvalue-test) ($f > 0$ for $\\mathbf{x} \\neq \\mathbf{0}$) means all $\\lambda_i > 0$ — the surface is an ellipsoid. Positive semi-definite ($f \\geq 0$) means all $\\lambda_i \\geq 0$. Indefinite (eigenvalues of both signs) means the surface is a hyperboloid — $f$ takes both positive and negative values.
 
-@academic[rule_plain:Classification of quadratic forms reduces entirely to checking the signs of the eigenvalues.]@
+`,
+    contentAfterRule2: `
 
 The full taxonomy — including the negative-definite and negative-semi-definite cases — collects into the table below.`,
     before: ``,
@@ -2362,7 +2364,8 @@ The spectral decomposition exists only for [symmetric](!/linear-algebra/matrix/t
   },
   obj9: {
     title: `Spectral Decomposition and SVD`,
-    content: `@academic[rule_corollary_plain:For a symmetric positive semi-definite matrix $A$ (all eigenvalues $\\geq 0$), the spectral decomposition and the [singular value decomposition](!/linear-algebra/decompositions/svd) coincide.]@
+    content: ``,
+    contentAfterRule3: `
 
 The singular values are the eigenvalues, and $U = V = Q$: $A = QDQ^T = Q\\Sigma Q^T$.
 
@@ -2665,6 +2668,7 @@ $$= \\begin{pmatrix} 3/8 & -1/8 \\\\ -1/8 & 3/8 \\end{pmatrix}$$`],
 
   return {
   props:{
+    pageTheorems,
     spectralFactorAnatomy,
     spectralSteps,
     specialCasesData,
@@ -2695,7 +2699,9 @@ $$= \\begin{pmatrix} 3/8 & -1/8 \\\\ -1/8 & 3/8 \\end{pmatrix}$$`],
 
 const theoremTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' }
 
-export default function SpectralDecompositionPage({ spectralFactorAnatomy, spectralSteps, specialCasesData, pitfallData,spectralChain, spectralNest, 
+const THEOREM_COMPONENTS = { MatrixSteps, PlaneVectors }
+
+export default function SpectralDecompositionPage({ pageTheorems, spectralFactorAnatomy, spectralSteps, specialCasesData, pitfallData,spectralChain, spectralNest, 
   seoData,
   sectionsContent,
   introContent,
@@ -2752,8 +2758,6 @@ $$A = QDQ^T$$]@`,
         lead: `The spectral decomposition is diagonalization with a bonus that symmetry guarantees.`,
         content: [
           `This is the [diagonalization](!/linear-algebra/eigen/diagonalization) $A = PDP^{-1}$ specialized to symmetric matrices, where the crucial bonus is that $P$ can be chosen orthogonal — so $P^{-1} = P^T$. The orthogonality of $Q$ is not a convenience; it is a structural guarantee that holds for every real symmetric matrix, regardless of eigenvalue multiplicities.`,
-          `@academic[fact,aside:true,width:35%:The spectrum turned out to be literal
-Mathematicians were calling the set of eigenvalues a spectrum by the early 1900s, a word borrowed from light. In 1926 Schrödinger found the energy levels of hydrogen as the eigenvalues of a symmetric operator, and the gaps between them give the frequencies of its spectral lines.]@`,
         ],
       },
       {
@@ -2806,7 +2810,10 @@ Mathematicians were calling the set of eigenvalues a spectrum by the early 1900s
         title:sectionsContent.obj2.title,
         link:sectionsContent.obj2.link,
         content:[
-          sectionsContent.obj2.content,          <DiagramFrame
+          sectionsContent.obj2.content,
+          <Theorem key={'thm-spectral-theorem'} id="spectral-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
+          <DiagramFrame
             key={'obj2-theorem'}
             id="spectral-theorem-chain"
             title="The Spectral Theorem: three facts, one decomposition"
@@ -2876,6 +2883,8 @@ Mathematicians were calling the set of eigenvalues a spectrum by the early 1900s
         title:sectionsContent.obj6.title,
         link:sectionsContent.obj6.link,
         content:[
+          <Theorem key={'thm-quadratic-form-signs'} id="quadratic-form-signs" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule2,
           sectionsContent.obj6.content,
           <DiagramFrame
             key={'obj6-diagram'}
@@ -2921,6 +2930,8 @@ The classification is immediate once the decomposition is in hand. Substituting 
         title:sectionsContent.obj9.title,
         link:sectionsContent.obj9.link,
         content:[
+          <Theorem key={'thm-psd-spectral-equals-svd'} id="psd-spectral-equals-svd" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj9.contentAfterRule3,
           sectionsContent.obj9.content,
           <DiagramFrame
             key={'special-cases-spectral-svd-special-cases'}

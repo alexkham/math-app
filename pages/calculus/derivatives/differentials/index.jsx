@@ -1495,8 +1495,6 @@ If a quantity $x$ is measured with error $dx$, the computed value $f(x)$ inherit
 @academic[formula_callout:Error Estimation
 $$\\text{absolute error in } f \\approx |dy| = |f'(x)| \\cdot |dx|$$]@
 
-@academic[fact,aside:true,width:35%:Kepler's barrels sat at the maximum
-In 1615 Kepler found that Austrian wine barrels were built close to the shape that holds the most wine for a given diagonal rod measurement. Near that maximum the volume barely responds to the shape: a barrel 10% off in its height-to-diameter ratio holds less than 1% less wine.]@
 
 The derivative acts as an error amplification factor. Where $|f'(x)|$ is large, small measurement errors in $x$ produce large errors in $f(x)$. Where $|f'(x)|$ is small, errors are suppressed.
 
@@ -1597,8 +1595,6 @@ Higher-order differentials extend the approximation. The second-order estimate o
 @academic[formula_callout:Higher-Order Differentials
 $$\\Delta y \\approx f'(x)\\,dx + \\frac{1}{2}f''(x)(dx)^2$$]@
 
-@academic[fact,aside:true,width:35%:Einstein's energy contains $\\frac{1}{2}mv^2$
-In relativity a body's energy is $E(v) = \\frac{mc^2}{\\sqrt{1 - v^2/c^2}}$, with $E'(0) = 0$ and $E''(0) = m$. The second-order estimate at $v = 0$ gives $E \\approx mc^2 + \\frac{1}{2}mv^2$: the rest energy plus Newton's kinetic energy.]@
 
 This is the beginning of the Taylor expansion written in differential notation: $f(x + dx) \\approx f(x) + f'(x)\\,dx + \\frac{1}{2}f''(x)(dx)^2 + \\cdots$. Each additional term uses a higher-order derivative and a higher power of $dx$, improving the approximation at the cost of more computation.
 

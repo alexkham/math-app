@@ -1136,6 +1136,9 @@ import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet
 import laSpacesNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/linear-algebra-vector-spaces'
 import TheoremCard from '@/app/components/infographics/TheoremCard/TheoremCard'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary: Tests and Shortcuts for Independence"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Context","features":[{"id":"c1","name":"Method","type":"text"},{"id":"c2","name":"What to check","type":"text"},{"id":"c3","name":"Conclusion","type":"text"}],"items":[{"id":"r1","name":"Set contains **0**","values":{"c1":"inspection (no computation)","c2":"is the zero vector in the set?","c3":"dependent — 1·**0** = **0** is a nontrivial relation"}},{"id":"r2","name":"Single nonzero vector","values":{"c1":"inspection (no computation)","c2":"is **v** ≠ **0**?","c3":"independent — c**v** = **0** forces c = 0"}},{"id":"r3","name":"More than n vectors in ℝⁿ","values":{"c1":"inspection (no computation)","c2":"count exceeds dimension?","c3":"dependent — no independent set in ℝⁿ exceeds n"}},{"id":"r4","name":"k vectors in ℝᵐ (general)","values":{"c1":"row-reduce the m × k [matrix](!/linear-algebra/matrix) A = [**v**₁ ⋯ **v**ₖ]","c2":"does every column contain a pivot?","c3":"independent iff yes (no free variables in A**c** = **0**)"}},{"id":"r5","name":"n vectors in ℝⁿ (square case)","values":{"c1":"[determinant](!/linear-algebra/determinants) of the n × n matrix A","c2":"is det A ≠ 0?","c3":"independent iff yes (equivalent to A invertible)"}},{"id":"r6","name":"n differentiable functions","values":{"c1":"[Wronskian](!/linear-algebra/determinants/applications) determinant W(x)","c2":"is W(x₀) ≠ 0 at some single point x₀?","c3":"if yes, independent; if W ≡ 0, no conclusion in general (only when the functions solve a common linear ODE)"}},{"id":"r7","name":"Vectors in an abstract space","values":{"c1":"apply the definition directly","c2":"does c₁**v**₁ + ⋯ + cₖ**v**ₖ = **0** force every cᵢ = 0?","c3":"independent iff yes; use the algebraic structure of the space (polynomial coefficients, matrix entries, etc.) to reduce to scalar equations"}}]};
@@ -1165,6 +1168,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/linear-algebra/vector-spaces/linear-independence')
 const keyWords = [
   "linear independence",
   "linearly independent vectors",
@@ -1701,8 +1706,6 @@ Dependence means at least one vector in the set can be expressed as a linear com
 @academic[formula_callout:Definition
 $$\\mathbf{v}_j = -\\frac{c_1}{c_j}\\mathbf{v}_1 - \\cdots - \\frac{c_{j-1}}{c_j}\\mathbf{v}_{j-1} - \\frac{c_{j+1}}{c_j}\\mathbf{v}_{j+1} - \\cdots - \\frac{c_k}{c_j}\\mathbf{v}_k$$]@
 
-@academic[rule_corollary_plain:A single nonzero vector is always independent — the equation $c\\mathbf{v} = \\mathbf{0}$ with $\\mathbf{v} \\neq \\mathbf{0}$ forces $c = 0$.]@
-
 The zero vector, by contrast, is always dependent: $1 \\cdot \\mathbf{0} = \\mathbf{0}$ is a nontrivial relation. Any set containing the zero vector is therefore dependent.`,
     before: ``,
     after: ``,
@@ -1760,7 +1763,8 @@ Calling $(1, 0, 0)$, $(0, 1, 0)$, $(1, 1, 0)$ independent because no two are par
 
 Three vectors in $\\mathbb{R}^3$ are dependent if and only if they are coplanar — all three lie in a single plane through the origin. The third vector can be written as a combination of the first two, so it provides no new reach. Three non-coplanar vectors are independent and span all of $\\mathbb{R}^3$.
 
-@academic[rule_theorem_plain:In $\\mathbb{R}^n$, at most $n$ vectors can be independent. A set of $n + 1$ or more vectors in $\\mathbb{R}^n$ is automatically dependent, regardless of what the vectors are.]@
+`,
+    contentAfterRule1: `
 
 This is because $\\mathbb{R}^n$ has [dimension](!/linear-algebra/vector-spaces/dimension) $n$, and [no independent set can exceed the dimension](https://linearalgebranotes.com/vectors/linear-independence#rule-too-many).`,
     before: ``,
@@ -1837,8 +1841,6 @@ The determinant test applies only to the square case — exactly $n$ vectors in 
 
 Adding a vector $\\mathbf{w}$ to an independent set $\\{\\mathbf{v}_1, \\dots, \\mathbf{v}_k\\}$ [preserves independence if and only if](https://linearalgebranotes.com/vectors/linear-independence#rule-adding-vector) $\\mathbf{w} \\notin \\text{Span}\\{\\mathbf{v}_1, \\dots, \\mathbf{v}_k\\}$. If $\\mathbf{w}$ is already in the span, it can be written as a combination of the existing vectors, creating a dependence relation. If it is outside the span, no such relation exists.
 
-@academic[fact,aside:true,width:35%:Infinitely many, any three independent
-The vectors $(1, t, t^2)$, one for each real $t$, point in infinitely many directions of $\\mathbb{R}^3$, yet any three with different $t$ are independent. For $t = a, b, c$ their determinant is $(b - a)(c - a)(c - b)$, never zero.]@
 
 In an $n$-dimensional space, any independent set has at most $n$ elements. An independent set with exactly $n$ elements is automatically a [basis](!/linear-algebra/vector-spaces/basis) — the spanning condition comes for free once the count reaches the dimension. An independent set with fewer than $n$ elements [can always be extended to a basis](https://calculatematrix.com/vector-calculators/extend-to-basis#algorithm) by adding more vectors.
 
@@ -1875,8 +1877,8 @@ $$W(f_1, \\ldots, f_n)(x) = \\det\\begin{pmatrix} f_1(x) & \\cdots & f_n(x) \\\\
 @academic[formulas_link:Browse all linear algebra formulas
 /linear-algebra/formulas]@
 
-@academic[rule_theorem:Wronskian Test
-If $W(f_1, \\dots, f_n)(x_0) \\neq 0$ at any single point $x_0$, the functions are linearly independent.]@
+`,
+    contentAfterRule1: `
 
 @academic[pitfall,aside:true,width:35%:Testing the Wronskian at one point
 Calling $x$ and $x^2$ dependent because $W(x) = x \\cdot 2x - x^2 \\cdot 1 = x^2$ is $0$ at $x = 0$ reads one point as all of them. At $x = 1$, $W = 1 \\neq 0$, so the functions are independent.
@@ -1893,8 +1895,6 @@ The converse requires caution. A Wronskian that vanishes identically does not al
     title: `Independence in Abstract Vector Spaces`,
     content: `The definition of independence — the only combination giving $\\mathbf{0}$ is the trivial one — applies in any vector space, not just $\\mathbb{R}^n$.
 
-@academic[fact,aside:true,width:35%:Exponentials never depend on each other
-For different rates $a_1 < \\cdots < a_n$, the functions $e^{a_1 x}, \\ldots, e^{a_n x}$ are independent: dividing a relation by $e^{a_n x}$ and letting $x \\to \\infty$ forces the last coefficient to be $0$, and the rest follow in turn. With infinitely many independent functions, the continuous functions have no finite basis.]@
 
 In the polynomial space $\\mathcal{P}_n$, the set $\\{1, x, x^2, \\dots, x^n\\}$ is independent. The equation $c_0 + c_1 x + c_2 x^2 + \\cdots + c_n x^n = 0$ for all $x$ forces every coefficient to be zero, because a nonzero polynomial of degree at most $n$ can have at most $n$ roots, but this equation must hold for every real number. Since there are $n + 1$ vectors and $\\dim(\\mathcal{P}_n) = n + 1$, this independent set is a [basis](!/linear-algebra/vector-spaces/basis).
 
@@ -2199,6 +2199,7 @@ $$= x^2$$`, `So $W(0) = 0$, and the functions are called dependent.`],
 
 return {
   props:{
+    pageTheorems,
     independenceTestSelector,
     independenceTrace,
     pitfallData,
@@ -2227,7 +2228,9 @@ return {
 
 const theoremTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' }
 
-export default function LinearIndependencePage({ independenceTestSelector, independenceTrace, pitfallData,wronskianConverse, seoData, sectionsContent, introContent, independenceProperties, obj8Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { MatrixSteps, PlaneVectors }
+
+export default function LinearIndependencePage({ pageTheorems, independenceTestSelector, independenceTrace, pitfallData,wronskianConverse, seoData, sectionsContent, introContent, independenceProperties, obj8Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -2287,9 +2290,13 @@ $$\\{\\mathbf{v}_1, \\ldots, \\mathbf{v}_k\\} \\text{ is independent} \\iff \\bi
         id: 'kind',
         lead: `Independence is a property of the set as a whole, not of any single vector in it.`,
         content: [
-          `@academic[rule_corollary_plain:A single nonzero vector is always independent — the equation $c\\mathbf{v} = \\mathbf{0}$ with $\\mathbf{v} \\neq \\mathbf{0}$ forces $c = 0$.]@
-
-The zero vector, by contrast, is always dependent: $1 \\cdot \\mathbf{0} = \\mathbf{0}$ is a nontrivial relation. Any set containing the zero vector is therefore dependent.`,
+          `@academic[fact,id:single-nonzero-vector-independent:A single nonzero vector is independent
+Independence is a property of sets, and the smallest sets already show it. For one vector $\\mathbf{v} \\neq \\mathbf{0}$, the equation $c\\mathbf{v} = \\mathbf{0}$ forces $c = 0$, so $\\{\\mathbf{v}\\}$ is independent.
+---
+builton: Linear independence | /linear-algebra/definitions#linear_independence
+summary: $\\{\\mathbf{v}\\}$ is independent exactly when $\\mathbf{v} \\neq \\mathbf{0}$.
+===
+The zero vector, by contrast, is always dependent: $1 \\cdot \\mathbf{0} = \\mathbf{0}$ is a nontrivial relation. Any set containing the zero vector is therefore dependent.]@`,
         ],
       },
       {
@@ -2343,6 +2350,8 @@ The zero vector, by contrast, is always dependent: $1 \\cdot \\mathbf{0} = \\mat
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-more-than-n-dependent'} id="more-than-n-dependent" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
                   <div key={'unit-geometry'} dangerouslySetInnerHTML={{ __html: demoUnits.geometry }} />,
           `The algebraic tests in the next two sections are simply ways of detecting this same collapse without having to draw it.`,
         ]
@@ -2353,6 +2362,7 @@ The zero vector, by contrast, is always dependent: $1 \\cdot \\mathbf{0} = \\mat
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-independence-by-homogeneous-system'} id="independence-by-homogeneous-system" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'obj3-row-trace'}
             id="independence-row-trace"
@@ -2394,6 +2404,10 @@ The zero vector, by contrast, is always dependent: $1 \\cdot \\mathbf{0} = \\mat
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-dependence-and-subsets'} id="dependence-and-subsets" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-independent-at-most-n'} id="independent-at-most-n" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-exchange-lemma'} id="exchange-lemma" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-dependence-by-coordinates'} id="dependence-by-coordinates" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'obj5-diagram'}
             id="independence-properties"
@@ -2411,6 +2425,8 @@ The zero vector, by contrast, is always dependent: $1 \\cdot \\mathbf{0} = \\mat
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-dependent-iff-combination'} id="dependent-iff-combination" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-dependent-iff-combination-general'} id="dependent-iff-combination-general" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {
@@ -2418,7 +2434,10 @@ The zero vector, by contrast, is always dependent: $1 \\cdot \\mathbf{0} = \\mat
         title:sectionsContent.obj7.title,
         link:sectionsContent.obj7.link,
         content:[
-          sectionsContent.obj7.content,          <DiagramFrame
+          sectionsContent.obj7.content,
+          <Theorem key={'thm-wronskian-test'} id="wronskian-test" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule1,
+          <DiagramFrame
             key={'obj7-theorem'}
             id="wronskian-test-converse"
             title="The Wronskian test: what it does not say"

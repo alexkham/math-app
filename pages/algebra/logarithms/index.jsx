@@ -1091,8 +1091,6 @@ To evaluate log, ln or a logarithm in any other base directly, use the [log calc
   title: `Properties of Logarithms`,
   content: `Logarithmic functions possess structural characteristics that determine their behavior across the entire domain.
 
-@academic[fact,aside:true,width:35%:Thirty questions find one in a billion
-Since $\\log_2(10^9) \\approx 29.9$, halving a billion possibilities $30$ times leaves just one. That is why a yes-or-no guessing game over a billion numbers needs at most $30$ questions.]@
 
 The domain of $\\log_a(x)$ is all positive real numbers — only positive arguments are permitted. The range is all real numbers — logarithms can produce any output, positive or negative. For a base $a > 1$, as $x$ approaches zero from the right, the logarithm decreases without bound, and as $x$ increases without bound, the logarithm also increases, but slowly. For $0 < a < 1$ both directions reverse.
 

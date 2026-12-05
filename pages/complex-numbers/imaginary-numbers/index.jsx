@@ -1625,8 +1625,6 @@ Consider $\\sqrt{-4}$. Applying the rule: $\\sqrt{-4} = i\\sqrt{4} = i \\cdot 2 
 
 For $\\sqrt{-7}$, where the radicand has no perfect square factor, we obtain $\\sqrt{-7} = i\\sqrt{7}$, leaving the irrational portion intact. A more involved example: $\\sqrt{-12} = i\\sqrt{12} = i\\sqrt{4 \\cdot 3} = 2i\\sqrt{3}$, combining the extraction of $i$ with standard simplification of the remaining radical.
 
-@academic[fact,aside:true,width:35%:Even Euler multiplied the roots
-In his 1770 algebra textbook, Euler wrote $\\sqrt{-1} \\cdot \\sqrt{-4} = \\sqrt{4} = 2$. Taking out $i$ first gives $i \\cdot 2i = 2i^2 = -2$: the product rule for roots misled even him.]@
 
 One critical warning accompanies this technique: the familiar product rule for radicals, $\\sqrt{a} \\cdot \\sqrt{b} = \\sqrt{ab}$, fails when both radicands are negative. A naive calculation might proceed as $\\sqrt{-1} \\cdot \\sqrt{-1} = \\sqrt{(-1)(-1)} = \\sqrt{1} = 1$. But this contradicts the definition — we know $\\sqrt{-1} = i$, and $i \\cdot i = i^2 = -1$, not $+1$. The error arises because the product rule assumes non-negative radicands. When negatives appear, extract $i$ from each factor first, then multiply: $\\sqrt{-1} \\cdot \\sqrt{-1} = i \\cdot i = i^2 = -1$. This trap catches many students; the safest practice converts all negative square roots to $i$-form before performing any multiplication.`,
   after: ``,
@@ -1758,9 +1756,7 @@ Negative exponents follow the same logic after one preliminary step. Recall that
     obj6: {
   title: `Geometric Visualization: The Imaginary Axis`,
   before: ``,
-  content: `@academic[fact,aside:true,width:35%:Gauss would have called it lateral
-Descartes named such roots imaginary in 1637, and the name stuck. In 1831 Gauss wrote that calling $+1$, $-1$ and $\\sqrt{-1}$ the direct, inverse and lateral units would have removed the mystery: $i$ simply points sideways.]@
-
+  content: `
 Numbers become tangible when we can see them. The real numbers arrange themselves along a horizontal line — the familiar number line from elementary mathematics, stretching from negative infinity on the left through zero to positive infinity on the right. Pure imaginary numbers demand their own territory, and they claim the perpendicular direction: a vertical axis passing through zero.
 
 The [complex plane](!/complex-numbers/geometric-representation) combines these two axes into a unified coordinate system. The horizontal axis carries real numbers, while the vertical axis carries pure imaginary numbers. Every point in this plane represents a complex number, with its horizontal position indicating the real part and its vertical position indicating the imaginary part.

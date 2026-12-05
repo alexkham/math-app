@@ -871,6 +871,9 @@ import laOrthoNotationSheet from '@/app/components/infographics/NotationCheatShe
 // FeatureMatrix 2026-11-14: replaces the table obj3Table ("Orthonormal Sets"); converted from the table's own cells.
 const fm_obj3Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Aspect","features":[{"id":"c1","name":"Orthogonal set","type":"text"},{"id":"c2","name":"Orthonormal set","type":"text"}],"items":[{"id":"r1","name":"Pairwise dot products","values":{"c1":"vᵢ · vⱼ = 0 for i ≠ j","c2":"vᵢ · vⱼ = 0 for i ≠ j"}},{"id":"r2","name":"Vector lengths","values":{"c1":"any nonzero value","c2":"each ‖vᵢ‖ = 1"}},{"id":"r3","name":"Compact condition","values":{"c1":"vᵢ · vⱼ = 0 (i ≠ j) plus each vᵢ ≠ 0","c2":"vᵢ · vⱼ = δᵢⱼ (the Kronecker delta)"}},{"id":"r4","name":"Coordinate of x along vᵢ","values":{"c1":"cᵢ = (vᵢ · x) / (vᵢ · vᵢ)","c2":"cᵢ = qᵢ · x"}},{"id":"r5","name":"Linear independence","values":{"c1":"automatic (nonzero vectors)","c2":"automatic (unit vectors are nonzero)"}},{"id":"r6","name":"Going between the two","values":{"c1":"divide each vᵢ by ‖vᵢ‖ → orthonormal","c2":"already orthogonal as a special case"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
 
 // FeatureMatrix 2026-11-14: replaces the table obj7Table ("Matrices with Orthonormal Columns"); converted from the table's own cells.
 const fm_obj7Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Property","features":[{"id":"c1","name":"Square orthogonal matrix Q (n × n)","type":"text"},{"id":"c2","name":"Rectangular Q with orthonormal columns (m × n, m > n)","type":"text"}],"items":[{"id":"r1","name":"Qᵀ Q","values":{"c1":"Iₙ","c2":"Iₙ"}},{"id":"r2","name":"Q Qᵀ","values":{"c1":"Iₙ","c2":"NOT the identity; equals the [projection](!/linear-algebra/orthogonality/projections) matrix onto Col(Q)"}},{"id":"r3","name":"Inverse","values":{"c1":"Q⁻¹ = Qᵀ","c2":"no two-sided inverse (Q is not square)"}},{"id":"r4","name":"det(Q)","values":{"c1":"±1","c2":"undefined (Q is not square)"}},{"id":"r5","name":"Rows","values":{"c1":"also form an orthonormal set","c2":"rows are not orthonormal in general"}},{"id":"r6","name":"Preserves dot product?","values":{"c1":"yes for all u, v ∈ ℝⁿ — full isometry of ℝⁿ","c2":"yes from source to image: (Q u) · (Q v) = u · v for u, v ∈ ℝⁿ"}},{"id":"r7","name":"Geometric role","values":{"c1":"rotation (det +1) or rotation composed with reflection (det −1)","c2":"embedding ℝⁿ into ℝᵐ as an n-dimensional subspace"}},{"id":"r8","name":"Typical source","values":{"c1":"stored basis change, rotation matrix, Householder/Givens factor","c2":"output of [Gram–Schmidt](!/linear-algebra/orthogonality/gram-schmidt); the Q in thin [QR decomposition](!/linear-algebra/decompositions/qr) A = Q R"}}]};
@@ -897,6 +900,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/linear-algebra/orthogonality/orthogonal-sets')
 const keyWords = [
   "orthogonal sets",
   "orthonormal sets",
@@ -1264,8 +1269,7 @@ $$\\mathbf{v}_i \\cdot \\mathbf{v}_j = 0 \\quad \\text{for all } i \\neq j$$]@
 
 The vectors in an orthogonal set must all be nonzero — the zero vector is excluded because including it would trivialize the structure (every vector is orthogonal to $\\mathbf{0}$, so $\\mathbf{0}$ carries no directional information).
 
-@academic[fact,aside:true,width:35%:All-sign bases need a multiple of 4
-$n$ mutually orthogonal vectors in $\\mathbb{R}^n$ with every entry $\\pm 1$ exist for $n = 1$ and $n = 2$, and otherwise only when $n$ is a multiple of $4$: any three of them sort the $n$ positions into four equal groups by which signs agree. Whether every multiple of $4$ works is still unproved.]@
+
 
 For example, $\\{(1, 0, 0), (0, 2, 0), (0, 0, -3)\\}$ is orthogonal in $\\mathbb{R}^3$: every pair of distinct vectors has dot product zero. The vectors need not have the same length, and their lengths can be anything nonzero.
 
@@ -1357,11 +1361,15 @@ The standard [basis](!/linear-algebra/vector-spaces) $\\{\\mathbf{e}_1, \\mathbf
   },
   obj4: {
     title: `Orthogonal and Orthonormal Bases`,
-    content: `An orthogonal basis is an orthogonal set that [spans](!/linear-algebra/vector-spaces/span) the space. An orthonormal basis is an orthonormal set that spans the space.
-
-@academic[rule_corollary_plain:In $\\mathbb{R}^n$, an orthogonal set of $n$ nonzero vectors is automatically a basis — independence is guaranteed by orthogonality, and $n$ independent vectors in an $n$-dimensional space automatically span.]@
-
-[So the only check needed is](https://linearalgebranotes.com/orthogonality/orthogonal-vectors#rule-basis-test): do I have $n$ pairwise-orthogonal nonzero vectors? If yes, they form a basis.
+    content: `@academic[fact,id:n-orthogonal-vectors-basis:In $\\mathbb{R}^n$, $n$ orthogonal nonzero vectors are a basis
+A basis needs two checks, independence and spanning. For $n$ nonzero orthogonal vectors in $\\mathbb{R}^n$ neither has to be done: orthogonal vectors are independent, and $n$ independent vectors in a space of dimension $n$ span it.
+---
+builton: Orthogonal set | /linear-algebra/definitions#orthogonal_set
+builton: Basis | /linear-algebra/definitions#basis
+builton: Orthogonal sets are independent | #orthogonal-set-independent
+summary: Orthogonality gives independence, and the count gives spanning.
+===
+An orthogonal basis is an orthogonal set that [spans](!/linear-algebra/vector-spaces/span) the space. An orthonormal basis is an orthonormal set that spans the space. [So the only check needed is](https://linearalgebranotes.com/orthogonality/orthogonal-vectors#rule-basis-test): do I have $n$ pairwise-orthogonal nonzero vectors? If yes, they form a basis.]@
 
 Orthonormal bases exist for every finite-dimensional [inner product](!/linear-algebra/orthogonality/inner-product) space. The [Gram-Schmidt process](!/linear-algebra/orthogonality/gram-schmidt) constructs one from any given basis. This means the computational advantages of orthonormal bases are always available — any space that has a basis at all has an orthonormal one.`,
     before: ``,
@@ -1403,9 +1411,14 @@ The worked example uses unit vectors, which is why each coordinate came from a s
   },
   obj6: {
     title: `Orthogonal Matrices`,
-    content: `An $n \\times n$ [matrix](!/linear-algebra/matrix) $Q$ is [orthogonal](!/linear-algebra/matrix/types) if [its columns form an orthonormal set](https://calculatematrix.com/matrix-calculators/matrix-properties#about). This is equivalent to $Q^TQ = QQ^T = I$, which is equivalent to $Q^{-1} = Q^T$.
-
-@academic[rule_theorem_plain:The rows of an orthogonal matrix also form an orthonormal set — orthogonality of columns and rows go together.]@
+    content: `@academic[fact,id:orthogonal-matrix-rows:The rows of an orthogonal matrix are orthonormal too
+The definition speaks of the columns only: $Q^T Q = I$. For square matrices a one-sided inverse is a two-sided inverse, so $QQ^T = I$ as well, and that equation says that the rows are orthonormal.
+---
+builton: Orthogonal matrix | /linear-algebra/definitions#orthogonal_matrix
+builton: A one-sided inverse of a square matrix | /linear-algebra/determinants/properties#one-sided-inverse
+summary: $Q^T Q = I$ gives $QQ^T = I$.
+===
+An $n \\times n$ [matrix](!/linear-algebra/matrix) $Q$ is [orthogonal](!/linear-algebra/matrix/types) if [its columns form an orthonormal set](https://calculatematrix.com/matrix-calculators/matrix-properties#about). This is equivalent to $Q^TQ = QQ^T = I$, which is equivalent to $Q^{-1} = Q^T$.]@
 
 The [determinant](!/linear-algebra/determinants) of an orthogonal matrix is $\\pm 1$, since $1 = \\det(I) = \\det(Q^TQ) = \\det(Q)^2$.`,
     afterProof: `When $\\det(Q) = +1$, the matrix represents a [rotation](!/linear-algebra/transformations/geometric). When $\\det(Q) = -1$, it represents a rotation composed with a reflection.
@@ -1467,7 +1480,7 @@ $$\\mathbf{x} \\cdot \\mathbf{y} = \\tfrac{1}{2}\\left(\\|\\mathbf{x} + \\mathbf
 
 For a matrix $Q$ this is exactly the orthogonality condition of the earlier sections. If $Q^TQ = I$ then $\\|Q\\mathbf{x}\\|^2 = \\mathbf{x}^TQ^TQ\\mathbf{x} = \\|\\mathbf{x}\\|^2$. Conversely, a $Q$ that preserves all dot products satisfies $(Q\\mathbf{e}_i) \\cdot (Q\\mathbf{e}_j) = \\mathbf{e}_i \\cdot \\mathbf{e}_j$, so its columns are orthonormal and $Q^TQ = I$.
 
-@academic[rule_theorem_plain:The linear isometries of $\\mathbb{R}^n$ are precisely the orthogonal matrices.]@
+The linear isometries of $\\mathbb{R}^n$ are precisely the orthogonal matrices.
 
 They split into two families by the determinant. Those with $\\det Q = 1$ are [rotations](!/linear-algebra/transformations/geometric), which preserve orientation; those with $\\det Q = -1$ reverse it, and in the plane these are exactly the reflections in a line through the origin. In space an isometry is a rotation about an axis, a reflection in a plane, or a rotation combined with a reflection. Translations also preserve distance but move the origin, so they are not linear and fall outside this classification.
 
@@ -1733,6 +1746,7 @@ $$M^{-1} = M^T = \\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix}$$`, `But $M^T
 
 return {
   props:{
+    pageTheorems,
     specialCasesData,
     proofStepsData3,
     proofStepsData2,
@@ -1760,7 +1774,9 @@ return {
 
 // export default function OrthogonalSetsPage({seoData,sectionsContent , introContent}) {
 
-export default function OrthogonalSetsPage({ specialCasesData, proofStepsData3, proofStepsData2, proofStepsData, pitfallData,
+const THEOREM_COMPONENTS = { MatrixSteps, PlaneVectors }
+
+export default function OrthogonalSetsPage({ pageTheorems, specialCasesData, proofStepsData3, proofStepsData2, proofStepsData, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -1827,8 +1843,6 @@ $$\\mathbf{v}_i \\cdot \\mathbf{v}_j = 0 \\quad \\text{for all } i \\neq j$$]@`,
           `For example, $\\{(1, 0, 0), (0, 2, 0), (0, 0, -3)\\}$ is orthogonal in $\\mathbb{R}^3$: every pair of distinct vectors has dot product zero. The vectors need not have the same length, and their lengths can be anything nonzero.`,
           `@academic[example:Example
 A less obvious example: $\\{(1, 1, 1), (1, -2, 1), (1, 0, -1)\\}$. Checking: $(1)(1) + (1)(-2) + (1)(1) = 0$, $(1)(1) + (1)(0) + (1)(-1) = 0$, $(1)(1) + (-2)(0) + (1)(-1) = 0$. All three pairwise products vanish — the set is orthogonal despite none of the vectors being aligned with the coordinate axes.]@`,
-          `@academic[fact,aside:true,width:35%:All-sign bases need a multiple of 4
-$n$ mutually orthogonal vectors in $\\mathbb{R}^n$ with every entry $\\pm 1$ exist for $n = 1$ and $n = 2$, and otherwise only when $n$ is a multiple of $4$: any three of them sort the $n$ positions into four equal groups by which signs agree. Whether every multiple of $4$ works is still unproved.]@`,
           <div key={'unit-orthset'} dangerouslySetInnerHTML={{ __html: demoUnits.orthset }} />,
           `The zero vector has to be excluded by hand, since it is orthogonal to everything and would wreck the independence it otherwise guarantees.`,
         ],
@@ -1884,6 +1898,7 @@ $n$ mutually orthogonal vectors in $\\mathbb{R}^n$ with every entry $\\pm 1$ exi
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-orthogonal-set-independent'} id="orthogonal-set-independent" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'proof-steps-orthogonal-set-independence-proof'}
             id="orthogonal-set-independence-proof"
@@ -1929,6 +1944,7 @@ $n$ mutually orthogonal vectors in $\\mathbb{R}^n$ with every entry $\\pm 1$ exi
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-orthonormal-expansion'} id="orthonormal-expansion" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to check if a set is orthogonal or orthonormal](!/linear-algebra/orthogonality/methods/orthogonal-set-check) →@`,
         ]
     },
@@ -2009,6 +2025,7 @@ $n$ mutually orthogonal vectors in $\\mathbb{R}^n$ with every entry $\\pm 1$ exi
         link:sectionsContent.obj10.link,
         content:[
           sectionsContent.obj10.content,
+          <Theorem key={'thm-isometries-are-orthogonal'} id="isometries-are-orthogonal" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `@academic[punchline:Length is enough: a linear map that preserves every length preserves all of the geometry, angles and distances included.]@`,
         ]
     },

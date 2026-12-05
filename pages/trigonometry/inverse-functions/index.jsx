@@ -1581,8 +1581,6 @@ $$\\arctan(-x) = -\\arctan x$$
 @academic[formulas_link:Browse all trigonometry formulas
 /trigonometry/formulas]@
 
-@academic[fact,aside:true,width:35%:Three arctangents add up to $\\pi$
-$\\arctan 2$ and $\\arctan 3$, about $63.43°$ and $71.57°$, are no rational fraction of $\\pi$, yet $\\arctan 1 + \\arctan 2 + \\arctan 3 = \\pi$ exactly. The tangent addition formula gives $\\tan(\\arctan 2 + \\arctan 3) = \\frac{2 + 3}{1 - 6} = -1$, so those two make $135°$.]@
 
 Beyond the table of exact values, arctangent outputs are rarely tidy. A calculator gives $\\arctan 2 \\approx 1.1071$ and $\\arctan 3 \\approx 1.2490$ in radians, decimals with no recognizable pattern. Untidy angles like these can still combine with each other through the tangent addition formula.
 
@@ -1712,8 +1710,6 @@ These hold universally within the domain — applying a function to its inverse 
 @academic[formula_callout:Compositions of Trigonometric and Inverse Trigonometric Functions
 $$\\arcsin(\\sin(x)) = x \\quad \\text{only if } x \\in \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$$]@
 
-@academic[fact,aside:true,width:35%:Folding turns sine into a zigzag
-The graph of $\\arcsin(\\sin x)$ is made of straight segments with slopes $1$ and $-1$, a zigzag between $-\\frac{\\pi}{2}$ and $\\frac{\\pi}{2}$ that repeats every $2\\pi$. Each fold reflects $x$ back into the range, and a reflected copy of $y = x$ is still a straight line.]@
 
 If $x$ is outside this range, the arcsine "folds" the result back into the restricted range. For example, $\\arcsin\\left(\\sin\\left(\\frac{5\\pi}{6}\\right)\\right) = \\arcsin\\left(\\frac{1}{2}\\right) = \\frac{\\pi}{6}$, not $\\frac{5\\pi}{6}$. The same caution applies to $\\arccos(\\cos(x))$ (valid only on $[0, \\pi]$) and $\\arctan(\\tan(x))$ (valid only on $(-\\frac{\\pi}{2}, \\frac{\\pi}{2})$).
 

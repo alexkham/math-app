@@ -2929,8 +2929,6 @@ In this listing, positive and negative integers take turns, with $0$ at the star
 
 The rationals $\\mathbb{Q}$ are countable despite appearing denser than $\\mathbb{Z}$. By arranging positive rationals in a grid and traversing diagonally, every rational is eventually listed.
 
-@academic[fact,aside:true,width:35%:Dense, yet no bigger than $\\mathbb{N}$
-Between any two fractions lie infinitely many more, even between $0$ and $\\frac{1}{1000}$. Still, $\\mathbb{Q}$ can be listed one by one, so it has exactly as many elements as $\\mathbb{N}$.]@
 
 Walking the diagonals of the grid gives the start of such a list: $1, \\frac{1}{2}, 2, \\frac{1}{3}, 3, \\frac{1}{4}, \\frac{2}{3}, \\frac{3}{2}, 4, \\ldots$ Along each diagonal the numerator and the denominator add up to the same number, and a fraction such as $\\frac{2}{2}$, equal to one already listed, is skipped. Each diagonal is finite, so every positive rational is reached after finitely many steps. Interleaving the negatives and $0$, as with the integers, extends the list to all of $\\mathbb{Q}$.
 
@@ -2951,8 +2949,6 @@ A set is uncountable if it is infinite but not countable — its elements cannot
 
 @academic[rule_theorem_plain:The real numbers $\\mathbb{R}$ are uncountable.]@
 
-@academic[fact,aside:true,width:35%:The irrationals outnumber the fractions
-Since $\\mathbb{Q}$ is countable and $\\mathbb{R}$ is not, the irrationals alone are uncountable: a list of them, merged with a list of $\\mathbb{Q}$, would list all of $\\mathbb{R}$. The fractions are only a countable sliver of the line.]@
 
 Cantor's diagonal argument proves this: assume a listing of all real numbers between $0$ and $1$ exists. Construct a new number by making its $n$-th decimal digit different from the $n$-th digit of the $n$-th number in the list, using only digits other than $0$ and $9$ so that no number with two decimal forms (such as $0.4999\\ldots = 0.5$) can slip through. This new number differs from every listed number, contradicting the assumption that the list was complete.
 

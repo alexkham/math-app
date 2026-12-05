@@ -1933,8 +1933,6 @@ On the [graphs](!/trigonometry/graphs), even symmetry (cosine, secant) produces 
 @academic[formula_callout:Boundedness
 $$-1 \\leq \\sin(\\theta) \\leq 1, \\quad -1 \\leq \\cos(\\theta) \\leq 1$$]@
 
-@academic[fact,aside:true,width:35%:Cosine reaches 2 off the real line
-No real angle has $\\cos x = 2$, yet $x = i\\ln(2 + \\sqrt{3}) \\approx 1.317i$ does, because $\\cos(iy) = \\cosh y = \\frac{e^y + e^{-y}}{2}$. The bound $|\\cos x| \\leq 1$ comes from the unit circle, so it holds only for real angles.]@
 
 This follows directly from the [unit circle](!/trigonometry/unit-circle). The coordinates of any point on a circle of radius 1 satisfy $x^2 + y^2 = 1$, which forces $|x| \\leq 1$ and $|y| \\leq 1$. No amount of rotation will ever produce a sine or cosine value outside $[-1, 1]$. The bounds are achieved: $\\sin\\theta = 1$ at $\\theta = \\frac{\\pi}{2}$ and $\\sin\\theta = -1$ at $\\theta = \\frac{3\\pi}{2}$, with analogous extremes for cosine.
 
@@ -2049,8 +2047,6 @@ The principal intervals of monotonicity are precisely the domains used to constr
     title: `Extrema`,
     content: `The maximum and minimum values of a trigonometric function — if they exist — occur at specific, predictable points determined by the [unit circle](!/trigonometry/unit-circle) geometry.
 
-@academic[fact,aside:true,width:35%:Whole numbers almost hit the top
-No whole number $n$ gives $\\sin n = 1$: that would need $n = \\frac{\\pi}{2} + 2k\\pi$, and $\\pi$ is irrational. Yet $\\sin 33 \\approx 0.99991$, because $33$ lies within $0.014$ of $\\frac{21\\pi}{2}$.]@
 
 **Sine** achieves its maximum value of $1$ at $\\theta = \\frac{\\pi}{2} + 2n\\pi$ — the top of the unit circle, where the $y$-coordinate is as large as it can be. It achieves its minimum of $-1$ at $\\theta = \\frac{3\\pi}{2} + 2n\\pi$ — the bottom of the circle. These are global (absolute) extrema, and they recur with period $2\\pi$.
 

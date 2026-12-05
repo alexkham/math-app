@@ -370,8 +370,6 @@ const keyWords = [
 
 @academic[rule_theorem_plain:The defining visual property of polynomial graphs is smoothness. The curve has no breaks, no jumps, no holes, and no sharp corners.]@
 
-@academic[fact,aside:true,width:35%:A smooth curve can fake a corner
-No polynomial graph has a corner, yet some polynomial stays within $0.001$ of the V-shaped graph of $|x|$ for every $x$ from $-1$ to $1$. Weierstrass proved in 1885 that any unbroken curve over a closed interval can be shadowed this closely; the corner becomes a bend too tight to see.]@
 
 It flows continuously from left to right, bending and turning but never snapping or creating an angle. This smoothness distinguishes polynomial graphs from those of piecewise functions, absolute value expressions, or rational functions with asymptotes.
 
@@ -539,8 +537,6 @@ Unlike a parabola, a cubic is guaranteed to cross the x-axis at least once.
 
 It may cross once, twice, or three times, depending on the nature of its roots.
 
-@academic[fact,aside:true,width:35%:A half-turn maps every cubic onto itself
-Shifting $x$ by $-\\frac{b}{3a}$ removes the $x^2$ term and leaves $at^3 + pt$ plus a constant, an odd function. So every cubic is symmetric about its inflection point, and its two turning points, when it has them, are mirror images through it.]@
 
 A cubic has at most two turning points. When both exist, the curve rises, turns, falls, turns again, and rises (or the reverse), creating an S-like profile. When no turning points exist — as with $P(x) = x^3$ — the curve increases or decreases monotonically, bending but never reversing direction.
 

@@ -1856,6 +1856,9 @@ import laOrthoNotationSheet from '@/app/components/infographics/NotationCheatShe
 // FeatureMatrix 2026-11-14: replaces the table obj9Table ("Numerical Stability"); converted from the table's own cells.
 const fm_obj9Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Method","features":[{"id":"c1","name":"How it computes the orthogonal set / QR","type":"text"},{"id":"c2","name":"Numerical stability","type":"text"},{"id":"c3","name":"Typical use","type":"text"}],"items":[{"id":"r1","name":"Classical Gram–Schmidt","values":{"c1":"at step j, all projections of the original vⱼ onto u₁, …, uⱼ₋₁ are computed and subtracted at once","c2":"poor — orthogonality can be lost when input vectors are nearly dependent; errors accumulate","c3":"textbook / illustrative use; abstract inner product spaces where exact arithmetic is available"}},{"id":"r2","name":"Modified Gram–Schmidt","values":{"c1":"vⱼ is updated in place after each individual projection is subtracted","c2":"significantly better than classical; identical result in exact arithmetic","c3":"educational software, moderate-precision floating-point work"}},{"id":"r3","name":"Householder reflections","values":{"c1":"a sequence of orthogonal reflections is applied to A to zero out below-diagonal entries column by column","c2":"backward stable — the gold standard in numerical linear algebra","c3":"default QR routine in LAPACK, NumPy, MATLAB, and most numerical libraries"}},{"id":"r4","name":"Givens rotations","values":{"c1":"a sequence of 2 × 2 plane rotations zeros out individual entries one at a time","c2":"backward stable; lets the algorithm target nonzero entries only","c3":"sparse matrices with structured zeros; updating an existing QR factorization"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
 
 
 // Skills list 2026-11-14: every skill links to its how-to page in the Methods tier.
@@ -1879,6 +1882,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/linear-algebra/orthogonality/gram-schmidt')
 
  const keyWords = [
   "Gram-Schmidt process",
@@ -2246,7 +2251,7 @@ Optionally, each $\\mathbf{u}_i$ is normalized to unit length, producing an orth
 
 The process is [the constructive proof](https://linearalgebranotes.com/orthogonality/gram-schmidt#rule-existence) that every finite-dimensional inner product space has an orthonormal [basis](!/linear-algebra/vector-spaces).
 
-@academic[rule_theorem_plain:Given any basis, Gram-Schmidt produces an orthonormal one for the same space.]@`,
+Given any basis, Gram-Schmidt produces an orthonormal one for the same space. See [existence of an orthogonal basis](!#orthogonal-basis-exists).`,
     before: ``,
     after: ``,
     link: ``,
@@ -2435,8 +2440,7 @@ The QR approach avoids forming $A^TA$ explicitly. This matters because the condi
   },
   obj9: {
     title: `Numerical Stability`,
-    content: `@academic[fact,aside:true,width:35%:Perpendicular on paper, $60^\\circ$ on a computer
-Run classical Gram-Schmidt in double precision on $(1, \\varepsilon, 0, 0)$, $(1, 0, \\varepsilon, 0)$, $(1, 0, 0, \\varepsilon)$ with $\\varepsilon = 10^{-8}$: since $1 + \\varepsilon^2$ rounds to $1$, the last two outputs come out with $\\mathbf{q}_2 \\cdot \\mathbf{q}_3 = \\frac{1}{2}$, an angle of $60^\\circ$. The modified version, on the same input, gives $\\mathbf{q}_2 \\cdot \\mathbf{q}_3 \\approx 10^{-16}$.]@
+    content: `
 
 Classical Gram-Schmidt (as presented above) [can lose orthogonality in floating-point arithmetic](https://linearalgebranotes.com/orthogonality/gram-schmidt#failure-modes). When the input vectors are nearly dependent, the computed $\\mathbf{u}_j$&apos;s may fail to be perpendicular to machine precision, and the errors accumulate with each step.
 
@@ -2710,6 +2714,7 @@ $$x^2 - \\frac{2/3}{2} \\cdot 1 - 0 \\cdot x = x^2 - \\frac{1}{3}$$`, `Which is 
 
   return {
   props:{
+    pageTheorems,
     gramSchmidtTwoSteps,
     pitfallData,
     demoUnits,
@@ -2733,7 +2738,9 @@ $$x^2 - \\frac{2/3}{2} \\cdot 1 - 0 \\cdot x = x^2 - \\frac{1}{3}$$`, `Which is 
    }
 
 // export default function GramSchmidtPage({seoData,sectionsContent , introContent}) {
-export default function GramSchmidtsPage({ gramSchmidtTwoSteps, pitfallData,
+const THEOREM_COMPONENTS = { MatrixSteps, PlaneVectors }
+
+export default function GramSchmidtsPage({ pageTheorems, gramSchmidtTwoSteps, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -2790,7 +2797,7 @@ export default function GramSchmidtsPage({ gramSchmidtTwoSteps, pitfallData,
         lead: `Gram-Schmidt is a procedure, and the fact that it always works is a theorem: every basis can be straightened.`,
         content: [
           `The process is the constructive proof that every finite-dimensional inner product space has an orthonormal [basis](!/linear-algebra/vector-spaces).`,
-          `@academic[rule_theorem_plain:Given any basis, Gram-Schmidt produces an orthonormal one for the same space.]@`,
+          `Given any basis, Gram-Schmidt produces an orthonormal one for the same space. See [existence of an orthogonal basis](!#orthogonal-basis-exists).`,
         ],
       },
       {
@@ -2839,6 +2846,7 @@ export default function GramSchmidtsPage({ gramSchmidtTwoSteps, pitfallData,
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-orthogonal-basis-exists'} id="orthogonal-basis-exists" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to apply the Gram-Schmidt process](!/linear-algebra/orthogonality/methods/gram-schmidt) →@`,
         ]
     },
@@ -2890,6 +2898,7 @@ export default function GramSchmidtsPage({ gramSchmidtTwoSteps, pitfallData,
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-projection-residual'} id="projection-residual" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {
@@ -2960,8 +2969,6 @@ export default function GramSchmidtsPage({ gramSchmidtTwoSteps, pitfallData,
           >
             <IdentitySheet data={gramSchmidtSettings} theme="navy" variant="ledger" />
           </DiagramFrame>,
-          `@academic[fact,aside:true,width:35%:$x^8$ and $x^{10}$ sit $6^\\circ$ apart
-Under $\\langle p, q \\rangle = \\int_{-1}^{1} p(x)q(x)\\,dx$, the cosine of the angle between $x^8$ and $x^{10}$ is $\\frac{\\sqrt{357}}{19} \\approx 0.994$, about $6^\\circ$. High powers look almost alike on $[-1, 1]$, so the monomials are close to dependent and Gram-Schmidt removes most of each higher power.]@`,
           `The second group is where the generality earns its keep. Under the integral inner product on $[-1, 1]$ the monomials $1, x, x^2$ are independent but not orthogonal, and orthogonalizing them yields the Legendre polynomials — so those are not a separate construction but simply what this algorithm returns when handed the obvious basis. Under the inner product on $[0, 2\\pi]$, sines and cosines of distinct frequencies are already orthogonal, and the algorithm finds nothing to subtract.`,
           `That last observation is why a Fourier coefficient is a single integral rather than the solution of a linear system: the basis was orthogonal before anyone asked. The algorithm never inspects what a vector is — it calls the inner product and scalar multiplication and nothing else — which is what lets the same procedure serve tuples, polynomials and functions, and what makes it a constructive proof that every finite-dimensional inner product space has an orthonormal basis.`,
         ]

@@ -1361,8 +1361,6 @@ const sectionsContent = {
 
 Every point in the plane is identified by an ordered pair $(x, y)$. The first coordinate gives the horizontal position: positive to the right of the origin, negative to the left. The second coordinate gives the vertical position: positive above the origin, negative below.
 
-@academic[fact,aside:true,width:35%:The Cartesian plane began with one axis
-In La Géométrie of 1637, Descartes measured lengths from a single reference line, with no second axis, and Fermat, working independently, did the same. A pair of axes came later, after Frans van Schooten and his students translated the book into Latin in 1649.]@
 
 The axes divide the plane into four quadrants. Quadrant I contains points where both coordinates are positive. Quadrant II has negative $x$ and positive $y$. Quadrant III has both coordinates negative. Quadrant IV has positive $x$ and negative $y$.
 
@@ -1587,8 +1585,6 @@ Setting the viewing window determines what portion of the graph is visible. The 
 
 Trace features allow reading coordinates of points on the graph. Moving along the curve displays the $x$ and $y$ values at each position. This answers questions like "what is $f(2.5)$?" directly.
 
-@academic[fact,aside:true,width:35%:A fast wave disguised as a slow one
-A plotter that computes points every $0.1$ units and joins them draws $\\sin(x + 20\\pi x)$ exactly like $\\sin x$: at each $x = 0.1k$ the extra $20\\pi x = 2\\pi k$ is a whole number of turns. The true graph swings about ten times per unit.]@
 
 Built-in tools find intercepts, maxima, minima, and intersections. These calculations may be numerical approximations rather than exact answers, but they provide valuable information quickly. The [Graphing Calculator](!/functions/calculators/graphing-calculator) on this site works this way: type an equation and the graph appears, with intercepts, turning points and intersections marked.
 

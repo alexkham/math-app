@@ -1867,6 +1867,8 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import laOrthoNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/linear-algebra-orthogonality'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary: Where Projections Appear"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Where projection appears","features":[{"id":"c1","name":"What is being projected","type":"text"},{"id":"c2","name":"What the projection gives","type":"text"}],"items":[{"id":"r1","name":"Component along an axis","values":{"c1":"vector b onto a single direction q","c2":"(q · b) q — the part of b along q"}},{"id":"r2","name":"Best approximation in a subspace","values":{"c1":"vector b onto subspace W","c2":"the w ∈ W minimizing ‖b − w‖"}},{"id":"r3","name":"Orthogonal decomposition of ℝⁿ","values":{"c1":"every b onto W and onto W$^{⊥}$","c2":"unique b = Pb + (I − P) b"}},{"id":"r4","name":"[Least squares](!/linear-algebra/orthogonality/least-squares)","values":{"c1":"b onto Col(A) when A x = b is inconsistent","c2":"A x̂ = Pb; residual ⊥ Col(A); normal equations AᵀA x̂ = Aᵀ b"}},{"id":"r5","name":"[Gram–Schmidt](!/linear-algebra/orthogonality/gram-schmidt) orthogonalization","values":{"c1":"each new basis vector onto the span of previous ones","c2":"perpendicular remainder becomes the next orthogonal basis vector"}},{"id":"r6","name":"[QR decomposition](!/linear-algebra/decompositions/qr)","values":{"c1":"columns of A successively onto previous orthonormal q's","c2":"A = QR with Q orthonormal columns and R upper triangular"}}]};
@@ -1896,6 +1898,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/linear-algebra/orthogonality/projections')
 const keyWords = [
   "orthogonal projection",
   "projection onto subspace",
@@ -2282,8 +2286,7 @@ The projection $\\hat{\\mathbf{b}}$ is the closest point in $W$ to $\\mathbf{b}$
 @academic[formula_callout:The Orthogonal Decomposition
 $$\\|\\mathbf{b} - \\mathbf{w}\\|^2 = \\|\\mathbf{z}\\|^2 + \\|\\hat{\\mathbf{b}} - \\mathbf{w}\\|^2 \\geq \\|\\mathbf{z}\\|^2 = \\|\\mathbf{b} - \\hat{\\mathbf{b}}\\|^2$$]@
 
-@academic[fact,aside:true,width:35%:Closest, yet 9% too high
-The Fourier partial sums of a square wave are its projections onto more and more waves, yet beside each jump they overshoot by about 9% of the jump, however many terms are taken. Closest means least total squared error, and the spike narrows as terms are added, so its share of that error shrinks to zero.]@
+
 
 The inequality follows from the [Pythagorean theorem](!/linear-algebra/orthogonality/inner-product): $\\mathbf{z}$ is orthogonal to $\\hat{\\mathbf{b}} - \\mathbf{w}$ (both $\\hat{\\mathbf{b}}$ and $\\mathbf{w}$ are in $W$, so their difference is in $W$, and $\\mathbf{z} \\in W^\\perp$). The minimum distance $\\|\\mathbf{z}\\|$ is achieved uniquely at $\\mathbf{w} = \\hat{\\mathbf{b}}$.
 
@@ -2354,9 +2357,15 @@ The complementary matrix $I - P$ projects onto the orthogonal complement $W^\\pe
 
 It satisfies $(I - P)^T = I - P$ and $(I - P)^2 = I - P$, and for every $\\mathbf{b}$: $P\\mathbf{b} + (I - P)\\mathbf{b} = \\mathbf{b}$, decomposing $\\mathbf{b}$ into its $W$-component and its $W^\\perp$-component.
 
-The [eigenvalues](!/linear-algebra/eigen) of $P$ are $0$ and $1$: vectors in $W$ map to themselves (eigenvalue $1$) and vectors in $W^\\perp$ map to zero (eigenvalue $0$).
-
-@academic[rule_plain:The rank of $P$ equals the [trace](!/linear-algebra/matrix/trace) of $P$, which equals $\\dim(W)$.]@`,
+@academic[fact,id:projection-rank-equals-trace:The trace of a projection matrix is the dimension it projects onto
+The trace adds diagonal entries and a dimension counts basis vectors, so the two seem unrelated. The trace is also the sum of the eigenvalues. For $P$ that sum has a $1$ for each dimension of $W$ and nothing else, so it counts the dimensions.
+---
+builton: Trace | /linear-algebra/definitions#trace
+builton: Rank | /linear-algebra/definitions#rank
+builton: Eigenvalue | /linear-algebra/definitions#eigenvalue
+summary: $\\operatorname{rank}(P) = \\operatorname{tr}(P) = \\dim W$.
+===
+The [eigenvalues](!/linear-algebra/eigen) of $P$ are $0$ and $1$: vectors in $W$ map to themselves (eigenvalue $1$) and vectors in $W^\\perp$ map to zero (eigenvalue $0$).]@`,
     before: ``,
     after: ``,
     link: ``,
@@ -2370,8 +2379,7 @@ The [eigenvalues](!/linear-algebra/eigen) of $P$ are $0$ and $1$: vectors in $W$
 
 Idempotence ($P^2 = P$): once a vector has been projected, projecting again changes nothing. Every vector in $W$ is a fixed point of $P$. This distinguishes projections from other [linear transformations](!/linear-algebra/transformations) — most transformations continue to change vectors on repeated application.
 
-@academic[fact,aside:true,width:35%:An evening shadow outgrows its pole
-With the sun lower than $45°$, a pole casts a shadow longer than itself: sunlight projects onto the ground along a slanted direction, an oblique projection with $P^2 = P$ but $P^T \\neq P$. An orthogonal projection never lengthens a vector, and a projection that never lengthens one is always orthogonal.]@
+
 
 Symmetry ($P^T = P$): the projection is self-adjoint with respect to the dot product. This means $P\\mathbf{u} \\cdot \\mathbf{v} = \\mathbf{u} \\cdot P\\mathbf{v}$ for all $\\mathbf{u}, \\mathbf{v}$. The symmetry condition is what makes the projection orthogonal rather than oblique — it ensures the residual is perpendicular to $W$, not merely non-parallel.
 
@@ -2391,7 +2399,7 @@ $$A\\hat{\\mathbf{x}} = \\hat{\\mathbf{b}} = P\\mathbf{b}$$]@
 
 The least-squares solution does not solve $A\\mathbf{x} = \\mathbf{b}$. It solves $A\\mathbf{x} = \\hat{\\mathbf{b}}$, where $\\hat{\\mathbf{b}}$ is the closest reachable vector to $\\mathbf{b}$.
 
-@academic[rule_plain:The residual $\\mathbf{r} = \\mathbf{b} - A\\hat{\\mathbf{x}}$ lies in $\\text{Col}(A)^\\perp = \\text{Null}(A^T)$ — it is orthogonal to every column of $A$.]@
+The residual $\\mathbf{r} = \\mathbf{b} - A\\hat{\\mathbf{x}}$ lies in $\\text{Col}(A)^\\perp = \\text{Null}(A^T)$ — it is orthogonal to every column of $A$. See [what is left after a projection](!/linear-algebra/orthogonality/gram-schmidt#projection-residual).
 
 The condition $A^T\\mathbf{r} = \\mathbf{0}$ is exactly the normal equation $A^TA\\hat{\\mathbf{x}} = A^T\\mathbf{b}$.
 
@@ -2692,6 +2700,7 @@ $$\\frac{4}{2}(1, 0, 1) + \\frac{5}{2}(0, 1, 1) = \\left(2, \\frac{5}{2}, \\frac
 
 return {
   props:{
+    pageTheorems,
     projectionGramStrip,
     proofStepsData,
     formulaSummaryData,
@@ -2718,7 +2727,9 @@ return {
    }
 
 // export default function ProjectionsPage({seoData,sectionsContent , introContent}) {
-export default function ProjectionsPage({ projectionGramStrip, proofStepsData, formulaSummaryData, pitfallData,
+const THEOREM_COMPONENTS = { MatrixSteps }
+
+export default function ProjectionsPage({ pageTheorems, projectionGramStrip, proofStepsData, formulaSummaryData, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -2854,6 +2865,7 @@ Dividing $\\mathbf{a} \\cdot \\mathbf{b} = 7$ by $\\|\\mathbf{a}\\| = \\sqrt{3}$
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-projection-formula'} id="projection-formula" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to find an orthogonal projection](!/linear-algebra/orthogonality/methods/orthogonal-projection) →@`,
         ]
     },
@@ -2892,6 +2904,7 @@ Dividing $\\mathbf{a} \\cdot \\mathbf{b} = 7$ by $\\|\\mathbf{a}\\| = \\sqrt{3}$
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-projection-matrix-properties'} id="projection-matrix-properties" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'feature-matrix-projections-projection-matrix-matrix'}
             id="projections-projection-matrix-matrix"

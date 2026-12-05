@@ -796,8 +796,6 @@ In mathematics, a set is defined as an **unordered collection of unique items**.
 
 - **Unique** — each member of the set is distinct; no two identical items are present.
 
-@academic[fact,aside:true,width:35%:Not every collection can be a set
-The collection of all sets that are not members of themselves would contain itself exactly when it does not. Russell found this in 1901 and wrote to Frege in 1902, as Frege's book founding arithmetic on such collections went to press.]@
 
 What kinds of items or entities can be members of a mathematical set? Whatever they are, it does not matter. Mathematics is all about abstraction, and in the abstract world things can be of any type — so the famous 'apples and oranges' problem does not apply here. Entities of completely different kinds can live together as parts of the same set.
 
@@ -866,8 +864,6 @@ Taking $|\\{1, 2, 2, 3\\}| = 4$ counts the entry 2 twice. The listing names only
 
 To find a cardinality from a listing, read off the members one by one and count them. The order in which they are written plays no part, so {3, 1, 2} gives the same count as {1, 2, 3}, and a member that is itself a word, a number or a symbol counts in the same way as any other. For a finite set the counting always comes to an end, and its result is the cardinality: 0 for the empty set and a positive whole number for any other finite set.
 
-@academic[fact,aside:true,width:35%:Whole numbers built from the empty set
-In 1923 von Neumann defined $0$ as $\\varnothing$ and each next whole number as the set of all numbers before it: $1 = \\{\\varnothing\\}$, $2 = \\{\\varnothing, \\{\\varnothing\\}\\}$. Each number $n$ is then a set with exactly $n$ elements.]@
 
 Based on cardinality, mathematical sets are classified into groups:
 
@@ -1287,8 +1283,6 @@ export default function SetTheoryBasicsPage({ pitfallData,setTypesOutline, seoDa
         id: 'caveat',
         lead: `Not every collection you can describe is allowed to be a set.`,
         content: [
-          `@academic[fact,aside:true,width:35%:Not every collection can be a set
-The collection of all sets that are not members of themselves would contain itself exactly when it does not. Russell found this in 1901 and wrote to Frege in 1902, as Frege's book founding arithmetic on such collections went to press.]@`,
           `The symbols used to write sets down are introduced next, in [notation used in set theory](!/set-theory/basics#2).`,
         ],
       },

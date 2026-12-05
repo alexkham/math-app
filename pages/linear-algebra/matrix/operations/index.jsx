@@ -3171,6 +3171,8 @@ import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb'
 import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import IntroSection from '@/app/components/page-components/section/IntroContentSection'
 import Sections from '@/app/components/page-components/section/Sections'
+import { withFactsSection } from '@/app/components/page-components/facts/FactsList'
+import { withRulesSection } from '@/app/components/page-components/rules/RulesList'
 import SectionTableOfContents from '@/app/components/page-components/section/SectionTableofContents'
 import '../../../pages.css'
 import Head from 'next/head'
@@ -3209,6 +3211,25 @@ import matrixScalarDiagrams from '@/app/components/linear-algebra copy/matrix/ma
 import matrixLinCombDiagrams from '@/app/components/linear-algebra copy/matrix/matrixLinCombDiagrams'
 import powerDiagrams from '@/app/components/linear-algebra copy/matrix/powerDiagrams'
 import MatrixOperation from '@/app/components/infographics/linear-algebra/MatrixOperation'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixShapes from '@/app/components/page-components/rules/theorem/MatrixShapes'
+import ProductRoutes from '@/app/components/page-components/rules/pictures/ProductRoutes'
+import TransposeTwice from '@/app/components/page-components/rules/pictures/TransposeTwice'
+import SumRoutes from '@/app/components/page-components/rules/pictures/SumRoutes'
+import SumShape from '@/app/components/page-components/rules/pictures/SumShape'
+import PowerGrouping from '@/app/components/page-components/rules/pictures/PowerGrouping'
+import ElementaryFactors from '@/app/components/page-components/rules/pictures/ElementaryFactors'
+import SquareProduct from '@/app/components/page-components/rules/pictures/SquareProduct'
+import ScalarTransposeRoutes from '@/app/components/page-components/rules/pictures/ScalarTransposeRoutes'
+import ProductLine from '@/app/components/page-components/rules/pictures/ProductLine'
+import IdentitySides from '@/app/components/page-components/rules/pictures/IdentitySides'
+import AssociativeRoutes from '@/app/components/page-components/rules/pictures/AssociativeRoutes'
+import RowOperationRoutes from '@/app/components/page-components/rules/pictures/RowOperationRoutes'
+import DistributiveRoutes from '@/app/components/page-components/rules/pictures/DistributiveRoutes'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+
+const THEOREM_COMPONENTS = { MatrixShapes, ProductRoutes, TransposeTwice, SumRoutes, SumShape, PowerGrouping, ElementaryFactors, SquareProduct, ScalarTransposeRoutes, ProductLine, IdentitySides, AssociativeRoutes, RowOperationRoutes, DistributiveRoutes, MatrixSteps }
+
 import MatrixMultiplicationOrderVisualizer from '@/app/components/matrix-multiplication/order-visualiser/MatrixMultiplicationVisualizer'
 import DiagramFrameV2 from '@/app/components/infographics/DiagramsFrameV2'
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
@@ -3248,6 +3269,11 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageFacts } = await import('@/app/utils/getPageFacts.mjs')
+  const pageFacts = getPageFacts('/linear-algebra/matrix/operations')
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageRules, pageTheorems } = await getPageRuleData('/linear-algebra/matrix/operations')
+
 const keyWords = [
   'matrix operations',
   'matrix addition',
@@ -3837,11 +3863,7 @@ Entry by entry, $(A - B)_{ij} = a_{ij} - b_{ij}$. The same dimension requirement
 For example,
 
 @academic[formula_callout:Scalar Multiplication
-$$-2 \\begin{pmatrix} 1 & 3 & -4 \\\\ 0 & 5 & 2 \\end{pmatrix} = \\begin{pmatrix} -2 & -6 & 8 \\\\ 0 & -10 & -4 \\end{pmatrix}$$]@
-
-@academic[rule_plain:Scalar multiplication distributes over matrix addition ($c(A + B) = cA + cB$), distributes over scalar addition ($(c + d)A = cA + dA$), associates with itself ($c(dA) = (cd)A$), and has $1$ as its identity ($1 \\cdot A = A$).]@
-
-Multiplying by $0$ produces the zero matrix.`,
+$$-2 \\begin{pmatrix} 1 & 3 & -4 \\\\ 0 & 5 & 2 \\end{pmatrix} = \\begin{pmatrix} -2 & -6 & 8 \\\\ 0 & -10 & -4 \\end{pmatrix}$$]@`,
     before: ``,
     after: ``,
     link: ``,
@@ -3855,9 +3877,14 @@ $$c_1 A_1 + c_2 A_2 + \\cdots + c_k A_k$$]@
 
 is a linear combination of matrices.
 
-@academic[rule_theorem_plain:Addition and scalar multiplication together give the set of all $m \\times n$ matrices the structure of a [vector space](!/linear-algebra/vector-spaces).]@
-
-[The dimension of this space](https://linearalgebranotes.com/matrices/matrix#rule-matrix-space) is $mn$ — one degree of freedom for each entry. The standard basis consists of the $mn$ matrices that have a single $1$ in one position and zeros everywhere else.`,
+@academic[fact,id:matrices-form-vector-space:The $m \\times n$ matrices form a vector space
+A vector space sounds like a place for arrows and columns of numbers. Its rules ask only for an addition and a multiplication by scalars that behave as usual, and the $m \\times n$ matrices have both. So a matrix is a vector too, in this wider sense.
+---
+builton: Vector space | /linear-algebra/definitions#vector_space
+builton: Matrix | /linear-algebra/definitions#matrix
+summary: Matrices of one size can be added and scaled, so they are the vectors of a vector space.
+===
+Addition and scalar multiplication together give the set of all $m \\times n$ matrices the structure of a [vector space](!/linear-algebra/vector-spaces). [The dimension of this space](https://linearalgebranotes.com/matrices/matrix#rule-matrix-space) is $mn$ — one degree of freedom for each entry. The standard basis consists of the $mn$ matrices that have a single $1$ in one position and zeros everywhere else.]@`,
     before: ``,
     after: ``,
     link: ``,
@@ -3887,8 +3914,6 @@ $$(2)(5) + (-1)(2) + (4)(0) = 8, \\quad (2)(1) + (-1)(-3) + (4)(6) = 29$$]@
 @academic[formula_callout:Matrix Multiplication — Definition
 $$AB = \\begin{pmatrix} 5 & 19 \\\\ 8 & 29 \\end{pmatrix}$$]@
 
-@academic[fact,aside:true,width:35%:Seven products instead of eight
-In 1969 Volker Strassen multiplied two $2 \\times 2$ matrices with $7$ multiplications instead of $8$, at the cost of extra additions. His formulas never use $ab = ba$, so they also work on blocks of a large matrix, and applied again and again they cut a $1024 \\times 1024$ product from about 1.07 billion multiplications to about 282 million.]@
 
 Each entry required $n = 3$ multiplications and $n - 1 = 2$ additions. The full product required $m \\times p = 4$ such computations.
 
@@ -3911,7 +3936,27 @@ Set the sizes below and watch the rule decide.`,
     before: ``,
     after: `When the inner numbers match, the two outer numbers give the size of the result: $m$ rows from $A$ and $q$ columns from $B$. A $3 \\times 2$ matrix times a $2 \\times 6$ matrix is $3 \\times 6$. The shared inner size, $2$, does not appear in the answer.
 
-The rule is checked separately for each order. With $A$ of size $3 \\times 2$ and $B$ of size $2 \\times 6$, the product $AB$ exists, but $BA$ would have to pair the $6$ columns of $B$ with the $3$ rows of $A$, so it does not. Both orders exist only when $A$ is $m \\times n$ and $B$ is $n \\times m$, and even then $AB$ is $m \\times m$ while $BA$ is $n \\times n$.
+@academic[fact,id:ab-without-ba:$AB$ can exist while $BA$ does not
+With numbers, $ab$ and $ba$ are the same thing. With matrices, the order can decide whether the product exists at all: the inner sizes must match, and swapping the factors swaps which sizes are inner.
+---
+builton: Conformability | /linear-algebra/definitions#conformability
+similar: $AB$ and $BA$ can both exist and have different sizes | #ab-ba-sizes
+===
+The rule is checked separately for each order. With $A$ of size $3 \\times 2$ and $B$ of size $2 \\times 6$, the product $AB$ exists, but $BA$ would have to pair the $6$ columns of $B$ with the $3$ rows of $A$, so it does not.]@
+
+@academic[fact,id:ab-ba-sizes:$AB$ and $BA$ can both exist and have different sizes
+Both orders exist only when $A$ is $m \\times n$ and $B$ is $n \\times m$. Even then $AB$ is $m \\times m$ and $BA$ is $n \\times n$: for $A$ of size $3 \\times 2$ and $B$ of size $2 \\times 3$, one product is $3 \\times 3$ and the other $2 \\times 2$. They cannot be equal, so the question of commuting does not even come up.
+---
+builton: Conformability | /linear-algebra/definitions#conformability
+similar: $AB \\neq BA$ in general, even for square matrices of the same size | /linear-algebra/matrix/operations#ab-ne-ba
+summary: For $A$ of size $3 \\times 2$ and $B$ of size $2 \\times 3$, $AB$ is $3 \\times 3$ and $BA$ is $2 \\times 2$.]@
+
+@academic[fact,id:add-vs-multiply-sizes:Addition needs equal sizes, multiplication does not
+Multiplication looks like the harder operation, so it should be the pickier one. It is the other way round. Addition pairs entries in the same position, so every position must exist in both matrices. Multiplication pairs rows of $A$ with columns of $B$, so only the inner sizes must match.
+---
+builton: Element-wise operation | /linear-algebra/definitions#element_wise_operation
+builton: Conformability | /linear-algebra/definitions#conformability
+summary: Addition pairs entries position by position; multiplication only needs the inner sizes to match.]@
 
 Once the sizes fit, the [matrix multiplication visualizer](!/visual-tools/matrix-multiplication) shows how each entry is built, step by step.`,
     link: ``,
@@ -3922,24 +3967,37 @@ Once the sizes fit, the [matrix multiplication visualizer](!/visual-tools/matrix
 
 [Associativity holds](https://linearalgebranotes.com/matrices/matrix-multiplication#rule-associative) whenever all products are defined:
 
-@academic[formula_callout:matrix_multiplication_associativity|Matrix Multiplication Associativity|$$(AB)C = A(BC)$$]@
+`,
+    contentDistributive: `
 @academic[formulas_link:/linear-algebra/formulas#matrix_multiplication_associativity]@
 
 Distribution holds on both sides:
 
-@academic[formula_callout:matrix_multiplication_distributivity|Matrix Multiplication Distributivity|$$A(B + C) = AB + AC, \\quad (A + B)C = AC + BC$$]@
+`,
+    contentScalars: `
 @academic[formulas_link:/linear-algebra/formulas#matrix_multiplication_distributivity]@
 
-Scalars pass through freely: $c(AB) = (cA)B = A(cB)$. The identity matrix satisfies $AI = IA = A$ whenever the dimensions are compatible.
+Scalar multiples and the identity matrix interact with the product as follows.
+
+`,
+    contentNonCommutative: `
 
 [Commutativity, however, fails](https://linearalgebranotes.com/matrices/matrix-multiplication#rule-noncommutative):
 
 @academic[formula_callout:matrix_multiplication_non_commutativity|Matrix Multiplication Non-Commutativity|$$AB \\neq BA \\text{ in general}$$]@
 @academic[formulas_link:/linear-algebra/formulas#matrix_multiplication_non-commutativity]@
 
-Even when both products happen to be defined, they generally produce different results. For a concrete counterexample, take $A = \\begin{pmatrix} 1 & 2 \\\\ 0 & 0 \\end{pmatrix}$ and $B = \\begin{pmatrix} 0 & 0 \\\\ 3 & 4 \\end{pmatrix}$. Then $AB = \\begin{pmatrix} 6 & 8 \\\\ 0 & 0 \\end{pmatrix}$ while $BA = \\begin{pmatrix} 0 & 0 \\\\ 3 & 6 \\end{pmatrix}$.
+@academic[fact,id:ab-ne-ba:$AB \\neq BA$ in general, even for square matrices of the same size
+Entry $(i, j)$ of $AB$ pairs row $i$ of $A$ with column $j$ of $B$; in $BA$ the roles swap, so nothing forces the two to agree. One consequence: when both sides of an equation are multiplied by a matrix, it must be on the same side, both on the left or both on the right.
+---
+builton: Conformability | /linear-algebra/definitions#conformability
+builton: Transpose | /linear-algebra/definitions#transpose
+similar: $AB$ can exist while $BA$ does not | #ab-without-ba
+summary: Even for two $2 \\times 2$ matrices, $AB$ and $BA$ usually differ.
+===
+Even when both products happen to be defined, they generally produce different results. For a concrete counterexample, take $A = \\begin{pmatrix} 1 & 2 \\\\ 0 & 0 \\end{pmatrix}$ and $B = \\begin{pmatrix} 0 & 0 \\\\ 3 & 4 \\end{pmatrix}$. Then $AB = \\begin{pmatrix} 6 & 8 \\\\ 0 & 0 \\end{pmatrix}$ while $BA = \\begin{pmatrix} 0 & 0 \\\\ 3 & 6 \\end{pmatrix}$.]@
 
-Two further properties distinguish matrix multiplication from scalar multiplication. The product of two nonzero matrices can be zero: if $A = \\begin{pmatrix} 1 & 2 \\\\ 2 & 4 \\end{pmatrix}$ and $B = \\begin{pmatrix} 2 & -4 \\\\ -1 & 2 \\end{pmatrix}$, then $AB = O$ even though neither $A$ nor $B$ is zero. Cancellation also fails: $AB = AC$ does not imply $B = C$ unless $A$ is [invertible](!/linear-algebra/matrix/inverse).`,
+Two further properties distinguish matrix multiplication from scalar multiplication. The product of two nonzero matrices can be zero: if $A = \\begin{pmatrix} 1 & 2 \\\\ 2 & 4 \\end{pmatrix}$ and $B = \\begin{pmatrix} 2 & -4 \\\\ -1 & 2 \\end{pmatrix}$, then $AB = O$ even though neither $A$ nor $B$ is zero. Cancellation also fails: $AB = AC$ does not imply $B = C$ unless $A$ is [invertible](!/linear-algebra/matrix/inverse#cancellation-invertible).`,
     before: ``,
     after: ``,
     link: ``,
@@ -3955,7 +4013,15 @@ $$AB = \\begin{pmatrix} A\\mathbf{b}_1 & A\\mathbf{b}_2 & \\cdots & A\\mathbf{b}
 
 Each column of the product is a linear combination of the columns of $A$, with weights given by the corresponding column of $B$. This is the view that connects matrix multiplication to [linear transformations](!/linear-algebra/transformations): the product $AB$ applies the transformation $A$ to each column of $B$ independently.
 
-The row interpretation says that row $i$ of $AB$ equals row $i$ of $A$ times the entire matrix $B$. Each row of the product is a linear combination of the rows of $B$, weighted by the entries in the corresponding row of $A$.
+The row interpretation is the mirror image of the column one: row $i$ of $AB$ equals row $i$ of $A$ times the entire matrix $B$. Each row of the product is a linear combination of the rows of $B$, weighted by the entries in the corresponding row of $A$. Both readings follow directly from the entry formula.
+
+`,
+    contentZero: `
+
+An immediate consequence concerns zero rows and zero columns.
+
+`,
+    contentOuter: `
 
 A third perspective writes the product as [a sum of rank-one outer products](https://linearalgebranotes.com/matrices/matrix-multiplication#rule-outer):
 
@@ -3979,31 +4045,25 @@ For example,
 @academic[formula_callout:The Transpose
 $$A = \\begin{pmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 6 \\end{pmatrix} \\quad \\Longrightarrow \\quad A^T = \\begin{pmatrix} 1 & 4 \\\\ 2 & 5 \\\\ 3 & 6 \\end{pmatrix}$$]@
 
-Applying the transpose twice recovers the original matrix:
+The transpose has the following basic properties.
 
-@academic[formula_callout:transpose_involution|Transpose Involution|$$(A^T)^T = A$$]@
+`,
+    contentProperties: `
 @academic[formulas_link:/linear-algebra/formulas#transpose_involution]@
-
-The transpose distributes over addition:
-
-@academic[formula_callout:transpose_of_sum|Transpose of Sum|$$(A + B)^T = A^T + B^T$$]@
 @academic[formulas_link:/linear-algebra/formulas#transpose_of_sum]@
-
-and commutes with scalar multiplication:
-
-@academic[formula_callout:transpose_of_scalar_multiple|Transpose of Scalar Multiple|$$(cA)^T = c\\, A^T$$]@
 @academic[formulas_link:/linear-algebra/formulas#transpose_of_scalar_multiple]@
 
 [The product rule reverses the order](https://linearalgebranotes.com/matrices/transpose#rule-product):
 
-@academic[formula_callout:transpose_of_product|Transpose of Product|$$(AB)^T = B^T A^T$$]@
+`,
+    contentAfter: `
 @academic[formulas_link:/linear-algebra/formulas#transpose_of_product]@
 
 This reversal is a frequent source of errors and is worth memorizing as a pattern: transposing a product is like reading it backward.
 
 A matrix satisfying $A = A^T$ is called [symmetric](!/linear-algebra/matrix/types).
 
-@academic[rule_corollary_plain:For any matrix $A$ of any shape, the products $A^T A$ and $AA^T$ are both symmetric — this is immediate from the product rule, since $(A^T A)^T = A^T (A^T)^T = A^T A$.]@`,
+For any matrix $A$ of any shape, [the products $A^T A$ and $AA^T$ are both symmetric](!/linear-algebra/matrix/types#ata-symmetric).`,
     before: ``,
     after: ``,
     link: ``,
@@ -4015,7 +4075,18 @@ A matrix satisfying $A = A^T$ is called [symmetric](!/linear-algebra/matrix/type
 @academic[formula_callout:matrix_power|Matrix Power|$$A^0 = I, \\quad A^1 = A, \\quad A^k = \\underbrace{A \\cdot A \\cdots A}_{k \\text{ factors}}$$]@
 @academic[formulas_link:/linear-algebra/formulas#matrix_power]@
 
-@academic[rule_plain:The usual exponent laws hold: $A^j A^k = A^{j+k}$ and $(A^j)^k = A^{jk}$.]@
+@academic[fact,id:power-square-only:$A^2$ makes sense only if $A$ is square
+Any number can be squared, but $AA$ needs the number of columns of $A$ to equal its number of rows. For an $m \\times n$ matrix that means $m = n$, which is why every power on this page is of a square matrix.
+---
+builton: Conformability | /linear-algebra/definitions#conformability
+builton: Square matrix | /linear-algebra/definitions#square_matrix
+similar: $AB$ can exist while $BA$ does not | #ab-without-ba
+summary: $AA$ needs as many columns as rows, so $A$ must be square.]@
+
+Although matrix multiplication is not commutative in general, any two powers of the same matrix commute.
+
+`,
+    contentNegative: `
 
 When $A$ is invertible, negative powers are defined as $A^{-k} = (A^{-1})^k$, extending [the exponent laws](https://linearalgebranotes.com/matrices/matrix-powers#rule-exponent-laws) to all integers.
 
@@ -4038,13 +4109,17 @@ Powers of specific matrix types are particularly well-behaved. For a diagonal ma
 
 The key property is that [left-multiplying a matrix](https://linearalgebranotes.com/matrices/elementary-matrix#rule-left-multiplication) $A$ by an elementary matrix $E$ performs the corresponding row operation on $A$. If $E$ swaps rows $2$ and $3$ of the identity, then $EA$ swaps rows $2$ and $3$ of $A$. If $E$ scales row $1$ of the identity by $5$, then $EA$ scales row $1$ of $A$ by $5$.
 
-@academic[rule_theorem_plain:Every elementary matrix is invertible, and its inverse is another elementary matrix of the same type: the inverse of a row swap is the same row swap, the inverse of scaling by $k$ is scaling by $1/k$, and the inverse of adding $c$ times row $i$ to row $j$ is subtracting $c$ times row $i$ from row $j$.]@
+`,
+    contentInverses: `
 
 @academic[pitfall,aside:true,width:35%:Multiplying on the wrong side
 Writing $AE$ instead of $EA$ for the row swap $E = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}$ and $A = \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}$ gives $\\begin{pmatrix} 2 & 1 \\\\ 4 & 3 \\end{pmatrix}$, with the columns swapped. The row swap is $EA = \\begin{pmatrix} 3 & 4 \\\\ 1 & 2 \\end{pmatrix}$.
 [Read more](!#pitfall-multiplying-on-the-wrong-side)]@
 
 This leads to a structural result: every invertible matrix can be written as a product of elementary matrices. Since [Gaussian elimination](!/linear-algebra/linear-systems/gaussian-elimination) reduces an invertible matrix to the identity through a sequence of row operations, each operation corresponds to an elementary matrix, and reversing the sequence expresses the original matrix as their product. This factorization is more conceptual than computational, but it underpins the theoretical foundations of the [determinant](!/linear-algebra/determinants) and the inverse.
+
+`,
+    contentPunchline: `
 
 @academic[punchline:Every row operation is a left multiplication by an elementary matrix, so Gaussian elimination is a chain of matrix products.]@`,
     before: ``,
@@ -4072,9 +4147,7 @@ Each of these [decompositions](!/linear-algebra/decompositions) has its own page
   },
   obj12: {
     title: `Dimension Summary`,
-    content: `@academic[fact,aside:true,width:35%:Same product, ten times the work
-For $A$ of size $10 \\times 100$, $B$ of size $100 \\times 5$ and $C$ of size $5 \\times 50$, the route $(AB)C$ passes through the small $10 \\times 5$ matrix $AB$ and takes 5,000 + 2,500 = 7,500 multiplications. The route $A(BC)$ passes through the $100 \\times 50$ matrix $BC$ and takes 25,000 + 50,000 = 75,000.]@
-
+    content: `
 The dimension requirements for each operation are worth collecting in one place. Addition and subtraction require both matrices to share the same $m \\times n$ dimensions, and the result is $m \\times n$. Scalar multiplication imposes no restriction and preserves the original dimensions. The product $AB$ requires the column count of $A$ to match the row count of $B$ — if $A$ is $m \\times n$ and $B$ is $n \\times p$, the result is $m \\times p$. The transpose of an $m \\times n$ matrix is $n \\times m$. Powers $A^k$ require $A$ to be square and produce a matrix of the same size.
 
 A common source of confusion is the product rule. The product of two $n \\times n$ matrices is $n \\times n$, but the product of a $2 \\times 3$ matrix with a $3 \\times 5$ matrix is $2 \\times 5$. The &quot;inner&quot; dimensions must match and are consumed; the &quot;outer&quot; dimensions survive into the result.`,
@@ -4447,6 +4520,9 @@ $$AE = \\begin{pmatrix} 2 & 1 \\\\ 4 & 3 \\end{pmatrix}$$`, `The two columns of 
 
    return {
   props: {
+    pageFacts,
+    pageRules,
+    pageTheorems,
     outerProductStrip,
     formulaSummaryData,
     pitfallData,
@@ -4477,7 +4553,7 @@ $$AE = \\begin{pmatrix} 2 & 1 \\\\ 4 & 3 \\end{pmatrix}$$`, `The two columns of 
    }
 
 
-   export default function MatrixOperationsPage({ outerProductStrip, formulaSummaryData, pitfallData,transposeStrip, matrixProductOrder, matrixProductAnatomy, scalarMultipleStrip, matrixAdditionStrip, seoData, sectionsContent, introContent, multiplicationLaws, productInterpretations, obj11Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+   export default function MatrixOperationsPage({ pageFacts, pageRules, pageTheorems, outerProductStrip, formulaSummaryData, pitfallData,transposeStrip, matrixProductOrder, matrixProductAnatomy, scalarMultipleStrip, matrixAdditionStrip, seoData, sectionsContent, introContent, multiplicationLaws, productInterpretations, obj11Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -4526,8 +4602,7 @@ $$\\begin{pmatrix} 1 & 4 \\\\ -2 & 3 \\\\ 0 & 5 \\end{pmatrix} + \\begin{pmatrix
         id: 'kind',
         lead: `Matrix addition inherits the rules of ordinary addition.`,
         content: [
-          `@academic[rule_plain:Addition is commutative ($A + B = B + A$) and associative ($(A + B) + C = A + (B + C)$).]@`,
-          `The zero matrix $O$ of the same size serves as the additive identity ($A + O = A$), and the additive inverse of $A$ is $-A = (-a_{ij})$, so $A + (-A) = O$.`,
+          <Theorem key={'thm-matrix-addition-properties'} id="matrix-addition-properties" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <div key={'unit-addition'} dangerouslySetInnerHTML={{ __html: demoUnits.addition }} />,
           `Subtraction and scaling in the next two sections work the same way, one position at a time, which is why they share addition's shape rules.`,
           <DiagramFrameV2
@@ -4601,6 +4676,7 @@ $$\\begin{pmatrix} 1 & 4 \\\\ -2 & 3 \\\\ 0 & 5 \\end{pmatrix} + \\begin{pmatrix
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-scalar-multiplication-properties'} id="scalar-multiplication-properties" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <div key={'unit-scalarDone'} dangerouslySetInnerHTML={{ __html: demoUnits.scalarDone }} />,
           `Because the scalar reaches every entry alike, scaling never changes a matrix's shape or the pattern of its zeros.`,
           <DiagramFrameV2
@@ -4660,6 +4736,14 @@ $$\\begin{pmatrix} 1 & 4 \\\\ -2 & 3 \\\\ 0 & 5 \\end{pmatrix} + \\begin{pmatrix
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-matrix-multiplication-associative'} id="matrix-multiplication-associative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentDistributive,
+          <Theorem key={'thm-matrix-multiplication-distributive'} id="matrix-multiplication-distributive" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentScalars,
+          <Theorem key={'thm-scalars-through-product'} id="scalars-through-product" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-identity-matrix-neutral'} id="identity-matrix-neutral" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-square-matrices-multiplication'} id="square-matrices-multiplication" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentNonCommutative,
           <DiagramFrame
             key={'obj6-diagram'}
             id="matrix-product-laws"
@@ -4684,6 +4768,10 @@ $$\\begin{pmatrix} 1 & 4 \\\\ -2 & 3 \\\\ 0 & 5 \\end{pmatrix} + \\begin{pmatrix
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-rows-and-columns-of-product'} id="rows-and-columns-of-product" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentZero,
+          <Theorem key={'thm-zero-row-or-column-of-product'} id="zero-row-or-column-of-product" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentOuter,
           <DiagramFrame
             key={'obj7-diagram'}
             id="product-interpretations"
@@ -4703,6 +4791,10 @@ $$\\begin{pmatrix} 1 & 4 \\\\ -2 & 3 \\\\ 0 & 5 \\end{pmatrix} + \\begin{pmatrix
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-transpose-properties'} id="transpose-of-sum-and-scalar-multiple" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentProperties,
+          <Theorem key={'thm-transpose-of-product'} id="transpose-of-product" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfter,
                   <div key={'unit-transpose'} dangerouslySetInnerHTML={{ __html: demoUnits.transpose }} />,
           `Because the diagonal is fixed, a matrix equal to its own transpose is exactly one that is symmetric about that line.`,
           <DiagramFrameV2
@@ -4721,6 +4813,8 @@ $$\\begin{pmatrix} 1 & 4 \\\\ -2 & 3 \\\\ 0 & 5 \\end{pmatrix} + \\begin{pmatrix
         link:sectionsContent.obj9.link,
         content:[
           sectionsContent.obj9.content,
+          <Theorem key={'thm-powers-commute'} id="powers-commute" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj9.contentNegative,
           <div key={'unit-powerSquare'} dangerouslySetInnerHTML={{ __html: demoUnits.powerSquare }} />,
           `Associativity is what lets the chain be collapsed in any grouping and still give the same A⁴.`,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to compute powers of a matrix](!/linear-algebra/matrix/methods/matrix-powers) →@`,
@@ -4732,6 +4826,11 @@ $$\\begin{pmatrix} 1 & 4 \\\\ -2 & 3 \\\\ 0 & 5 \\end{pmatrix} + \\begin{pmatrix
         link:sectionsContent.obj10.link,
         content:[
           sectionsContent.obj10.content,
+          <Theorem key={'thm-row-operation-elementary-matrix'} id="row-operation-elementary-matrix" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-elementary-matrices-invertible'} id="elementary-matrices-invertible" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj10.contentInverses,
+          <Theorem key={'thm-invertible-iff-product-of-elementary'} id="invertible-iff-product-of-elementary" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj10.contentPunchline,
           <DiagramFrame
             key={'taxonomy-elementary-matrix-types'}
             id="elementary-matrix-types"
@@ -4882,6 +4981,9 @@ $$\\begin{pmatrix} 1 & 4 \\\\ -2 & 3 \\\\ 0 & 5 \\end{pmatrix} + \\begin{pmatrix
 
 ]
 
+  // Facts section goes right before the FAQ, in the side menu too.
+  const pageSections = withFactsSection(withRulesSection(genericSections, pageRules), pageFacts)
+
   return (
    <>
 <Head>
@@ -4936,7 +5038,7 @@ $$\\begin{pmatrix} 1 & 4 \\\\ -2 & 3 \\\\ 0 & 5 \\end{pmatrix} + \\begin{pmatrix
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Operations on Matrices</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={pageSections}
     showSecondaryNav={true}
          secondaryNavMode="siblings"  // or "children"
          secondaryNavTitle="More in this Section"
@@ -4955,7 +5057,7 @@ $$\\begin{pmatrix} 1 & 4 \\\\ -2 & 3 \\\\ 0 & 5 \\end{pmatrix} + \\begin{pmatrix
         />
    <br/>
    <br/>
-   <Sections sections={genericSections}/>
+   <Sections sections={pageSections}/>
    <br/>
    <br/>
    <br/>

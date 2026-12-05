@@ -401,8 +401,6 @@ $$\\int [f(x) \\pm g(x)]\\, dx = \\int f(x)\\, dx \\pm \\int g(x)\\, dx$$
 @academic[formulas_link:Browse all integral formulas
 /calculus/formulas]@
 
-@academic[fact,aside:true,width:35%:Two hopeless integrals, one easy sum
-Neither $\\int e^{x^2}\\, dx$ nor $\\int 2x^2 e^{x^2}\\, dx$ can be written with elementary functions, yet their sum is easy: $\\int (1 + 2x^2)\\, e^{x^2}\\, dx = x e^{x^2} + C$, because the product rule gives $(x e^{x^2})' = e^{x^2} + 2x^2 e^{x^2}$.]@
 
 These rules apply to both definite and indefinite integrals. They allow complex integrands to be broken into simpler pieces, each handled separately.
 
@@ -620,8 +618,6 @@ $$m \\leq f(x) \\leq M \\text{ on } [a, b] \\implies m(b - a) \\leq \\int_a^b f(
 @academic[formulas_link:Browse all integral formulas
 /calculus/formulas]@
 
-@academic[fact,aside:true,width:35%:$\\pi$ falls just short of $\\frac{22}{7}$
-$\\int_0^1 \\frac{x^4(1 - x)^4}{1 + x^2}\\, dx = \\frac{22}{7} - \\pi$. Since $\\frac{1}{2} \\leq \\frac{1}{1 + x^2} \\leq 1$ on $[0, 1]$, monotonicity traps this integral between $\\frac{1}{1260}$ and $\\frac{1}{630}$, so $\\pi$ is smaller than $\\frac{22}{7}$, but only just.]@
 
 These properties enable estimation when exact computation is difficult or impossible.
 
@@ -998,8 +994,6 @@ $$\\int [f(x) \\pm g(x)]\\, dx = \\int f(x)\\, dx \\pm \\int g(x)\\, dx$$
           `For example:`,
           `@academic[formula_callout:Sum and Difference Rules
 $$\\int (x^3 + \\sin x)\\, dx = \\int x^3\\, dx + \\int \\sin x\\, dx = \\frac{x^4}{4} - \\cos x + C$$]@`,
-          `@academic[fact,aside:true,width:35%:Two hopeless integrals, one easy sum
-Neither $\\int e^{x^2}\\, dx$ nor $\\int 2x^2 e^{x^2}\\, dx$ can be written with elementary functions, yet their sum is easy: $\\int (1 + 2x^2)\\, e^{x^2}\\, dx = x e^{x^2} + C$, because the product rule gives $(x e^{x^2})' = e^{x^2} + 2x^2 e^{x^2}$.]@`,
         ],
       },
       {

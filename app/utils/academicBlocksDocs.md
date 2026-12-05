@@ -541,3 +541,56 @@ $$a_{ii} = -a_{ii} \Longrightarrow a_{ii} = 0$$]@
 **Facts page** — fact fields `details` (text) and `visual: { component, props }`. The page passes `components={FACT_COMPONENTS}` to `FactsHub`; `visual.component` is looked up there. Add a component: import it in the page and add it to `FACT_COMPONENTS`.
 
 **Facts on this page** — no details or components; facts that have them get an "explanation" or "interactive" mark.
+
+## 14. Rule blocks: `rule`, `rule_theorem`, `rule_lemma`, `rule_corollary`, `rule_axiom`
+
+Helpers: `app/utils/ruleBlocks.mjs`. Rendered by `renderFactLike`, the same function as `fact`, with the rule palette (`RULE_COLORS`) and a kind tag before the title.
+
+### 14.1 Titled block
+Same content parts as `fact` (section 13), in this order; everything after the body is optional.
+The details part may have several sections: each `+++ Label` line starts one, and two or more sections render as tabs.
+
+```
+@academic[rule_theorem,id:mean-value-theorem:Mean Value Theorem
+<statement>
+---
+builton: <Label> | <URL>        (repeatable) → Related definitions
+similar: <Label> | <URL>        (repeatable) → Similar
+summary: <one line for "Rules on this page">
+detailslabel: <label of a bare +++ section>
++++ Proof
+<text, $math$, $$display math$$, links, SVG>
++++ Example
+<…>
++++ Watch out
+<…>
+===
+<tied prose: the paragraph this rule belongs to>]@
+```
+
+- One section (bare `+++` or one `+++ Label`): a single closed toggle, as in `fact`.
+- Two or more sections: a tab bar under the statement, closed at first; a tab opens its panel, ▲ closes. No client JS (radio inputs and a style rule scoped to the block id). Every panel is in the static HTML.
+- A bare `+++` takes the default label below (or `detailslabel:`); a later bare `+++` is "Part n".
+- Lists (rule blocks only, in the statement and in every section): lines starting with `- ` form a bulleted list, lines starting with `1. `, `2. ` … a numbered list. Use them for any statement with more than one part, with a bold label per item: `- **Commutative:** $A + B = B + A$.` Other block types are not affected.
+
+| Type | Tag | Default label of a bare `+++` |
+| --- | --- | --- |
+| `rule` | RULE | Proof |
+| `rule_theorem` | THEOREM | Proof |
+| `rule_lemma` | LEMMA | Proof |
+| `rule_corollary` | COROLLARY | Why it follows |
+| `rule_axiom` | AXIOM | Explanation |
+
+Options: `id:<slug>` (always set it; default `rule-` + slug of the title), `collapsible:true`, `nolist:true`, `width`, `align`.
+The block carries `id`, `data-rule`, `data-rule-kind`, `data-rule-id`, and a hidden "All rules on this page ↓" link (`data-rule-list-link`), shown only when the page has the "Rules on this page" section.
+
+### 14.2 `_plain` variants
+`rule_plain`, `rule_theorem_plain`, `rule_lemma_plain`, `rule_corollary_plain`, `rule_axiom_plain`: no title, the whole content is the statement. A quiet box as wide as its text. Not listed, not indexed, not synced.
+
+### 14.3 Scripts
+| Command | What it does |
+| --- | --- |
+| `npm run rules-sync [section]` | Copies titled rule blocks from lesson pages into `app/api/db/rules/<section>/<sub-section>.rules.js` |
+| `npm run rules-status <section> [sub-section]` | Per lesson page: rules on the page, planned, count after placement, wired |
+| `npm run rules-index` | Writes `app/api/db/rules/rules.index.json`. Also a step of `npm run build` |
+| `npm run rules-check` | Warnings only: repeated ids, broken `similar` anchors, data entries whose page anchor is gone |

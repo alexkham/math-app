@@ -391,8 +391,6 @@ $$\\frac{0}{0} \\qquad \\frac{\\infty}{\\infty} \\qquad 0 \\cdot \\infty \\qquad
 @academic[formula_callout:Indeterminate Forms
 $$0^0 \\qquad 1^\\infty \\qquad \\infty^0$$]@
 
-@academic[fact,aside:true,width:35%:A rule bought from Bernoulli
-The rule for $\\frac{0}{0}$ named after L'Hôpital was found by his teacher Johann Bernoulli. In 1694 the Marquis de L'Hôpital agreed to pay Bernoulli 300 livres a year for his discoveries, and in 1696 he printed the rule in his textbook, the first on differential calculus.]@
 
 Each form represents a competition between opposing tendencies. In $0/0$, both numerator and denominator vanish—which vanishes faster determines the limit. In $\\infty - \\infty$, both terms grow without bound—their difference depends on relative growth rates.
 
@@ -1150,8 +1148,6 @@ $$0^0 \\qquad 1^\\infty \\qquad \\infty^0$$]@`,
         id: 'kind',
         lead: `An indeterminate form is a signal about a limit, not a value: it says "more work needed".`,
         content: [
-          `@academic[fact,aside:true,width:35%:A rule bought from Bernoulli
-The rule for $\\frac{0}{0}$ named after L'Hôpital was found by his teacher Johann Bernoulli. In 1694 the Marquis de L'Hôpital agreed to pay Bernoulli 300 livres a year for his discoveries, and in 1696 he printed the rule in his textbook, the first on differential calculus.]@`,
           `The techniques on this page settle the competition by algebra: they rewrite the expression until the competing parts can be compared directly. Once derivatives are available, one more tool handles most $\\frac{0}{0}$ and $\\frac{\\infty}{\\infty}$ forms at once. When $f$ and $g$ both tend to $0$, or both to $\\infty$, and the limit of $\\frac{f'(x)}{g'(x)}$ exists, the limit of $\\frac{f(x)}{g(x)}$ equals it. This is L'Hôpital's rule.`,
           `Indeterminate forms require transformation. The goal is to rewrite the expression so that substitution or [limit rules](!/calculus/limits/rules) apply.`,
         ],

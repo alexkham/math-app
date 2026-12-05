@@ -1800,6 +1800,8 @@ import ScopeCard from '@/app/components/infographics/ScopeCard/ScopeCard'
 // FeatureMatrix 2026-11-14: replaces the table obj10Table ("Structure of the Solution Set"); converted from the table's own cells.
 const fm_obj10Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Component","features":[{"id":"c1","name":"Symbol","type":"text"},{"id":"c2","name":"Where it comes from","type":"text"},{"id":"c3","name":"What it captures","type":"text"}],"items":[{"id":"r1","name":"Particular solution","values":{"c1":"xₚ","c2":"any one vector satisfying A xₚ = b","c3":"the \"forced\" part; the response to the right-hand side b"}},{"id":"r2","name":"Homogeneous part","values":{"c1":"xₕ","c2":"any vector in Null(A), i.e. A xₕ = 0","c3":"the \"free\" directions along which the solution can shift"}},{"id":"r3","name":"Complete solution","values":{"c1":"x = xₚ + xₕ","c2":"sum over all xₕ ∈ Null(A)","c3":"affine flat of dimension n − rank(A) through xₚ"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 
 
 // Skills list 2026-11-14: every skill links to its how-to page in the Methods tier.
@@ -1820,6 +1822,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/linear-algebra/linear-systems/solvability')
 const keyWords = [
   "solvability linear systems",
   "existence uniqueness solutions",
@@ -2263,7 +2267,7 @@ $$\\text{rank}(A) = n$$]@
 
 where $n$ is the number of unknowns. [Full column rank](https://linearalgebranotes.com/systems/structure-of-the-solution-set#rule-unique-iff) means every column of $A$ contains a pivot, leaving no free variables. The null space is $\\{\\mathbf{0}\\}$, so the particular solution $\\mathbf{x}_p$ stands alone with nothing to add.
 
-When $\\text{rank}(A) < n$, there are $n - \\text{rank}(A)$ free variables. Each free variable parametrizes a direction along which the solution can move without violating the equations. The solution set is infinite — a translated copy of the null space, which has dimension $n - \\text{rank}(A)$.
+When $\\text{rank}(A) < n$, there are $n - \\text{rank}(A)$ free variables. Each free variable parametrizes a direction along which the solution can move without violating the equations. The solution set is infinite — a translated copy of the null space, which has dimension $n - \\text{rank}(A)$. That dimension is given by the [rank-nullity theorem](!/linear-algebra/matrix/rank#rank-nullity-theorem).
 
 @academic[pitfall,aside:true,width:35%:Skipping the existence check
 Concluding "exactly one solution" from $\\text{rank}(A) = n$ alone fails for $x_1 = 1$, $x_1 = 2$: here $\\text{rank}(A) = 1 = n$, yet $\\text{rank}([A \\mid \\mathbf{b}]) = 2$ and there is no solution. Uniqueness can be claimed only after $\\text{rank}(A) = \\text{rank}([A \\mid \\mathbf{b}])$ has been checked.
@@ -2284,10 +2288,9 @@ $\\text{rank}(A) = \\text{rank}([A \\mid \\mathbf{b}]) = n$: exactly one solutio
 
 $\\text{rank}(A) = \\text{rank}([A \\mid \\mathbf{b}]) < n$: infinitely many solutions. The system is consistent but underdetermined, with $n - \\text{rank}(A)$ free parameters.
 
-@academic[rule_theorem_plain:There is no case with a finite number of solutions greater than one.]@
+There is no case with a finite number of solutions greater than one. See [the number of solutions](!#number-of-solutions).
 
-@academic[fact,aside:true,width:35%:Exactly two solutions, in arithmetic mod 2
-With arithmetic mod $2$, where $1 + 1 = 0$, the equation $x_1 + x_2 = 1$ has exactly two solutions, $(1, 0)$ and $(0, 1)$. The line through two solutions has one point per scalar, and mod $2$ there are only two scalars.]@
+
 
 If two distinct solutions exist, [their difference lies in the null space](https://linearalgebranotes.com/systems/structure-of-the-solution-set#rule-difference), which is a [subspace](!/linear-algebra/vector-spaces/subspaces) — and a nontrivial subspace contains infinitely many vectors, generating infinitely many solutions.
 
@@ -2314,7 +2317,7 @@ The theorem unifies the existence and dimension questions into a single rank com
     title: `Square Systems`,
     content: `When $A$ is $n \\times n$, the [determinant](!/linear-algebra/determinants) provides the sharpest diagnostic.
 
-@academic[rule_theorem_plain:If $\\det(A) \\neq 0$: the matrix is [invertible](!/linear-algebra/matrix/inverse), the rank is $n$, and the system $A\\mathbf{x} = \\mathbf{b}$ has exactly one solution for every $\\mathbf{b}$.]@
+If $\\det(A) \\neq 0$: the matrix is [invertible](!/linear-algebra/matrix/inverse), the rank is $n$, and the system $A\\mathbf{x} = \\mathbf{b}$ has exactly one solution for every $\\mathbf{b}$. See [the invertible matrix theorem](!/linear-algebra/matrix/inverse#invertible-matrix-theorem).
 
 The solution is $\\mathbf{x} = A^{-1}\\mathbf{b}$, or equivalently, the solution obtained by [Gaussian elimination](!/linear-algebra/linear-systems/gaussian-elimination). Existence and uniqueness both hold universally — the right-hand side does not matter.
 
@@ -2348,7 +2351,7 @@ When no exact solution exists, the [least-squares](!/linear-algebra/orthogonalit
   },
   obj8: {
     title: `Underdetermined Systems`,
-    content: `@academic[rule_corollary_plain:When $m < n$ — fewer equations than unknowns — the system is underdetermined. If a solution exists, it is never unique: the rank cannot exceed $m$, which is less than $n$, so at least $n - m$ free variables remain.]@
+    content: `When $m < n$ — fewer equations than unknowns — the system is underdetermined. If a solution exists, it is never unique: the rank cannot exceed $m$, which is less than $n$, so at least $n - m$ free variables remain. See [the number of solutions](!#number-of-solutions).
 
 @academic[pitfall,aside:true,width:35%:Assuming a wide system always has solutions
 Expecting infinitely many solutions because $m = 2 < n = 3$ fails for $x_1 + x_2 + x_3 = 1$, $x_1 + x_2 + x_3 = 2$: $\\text{rank}(A) = 1$ but $\\text{rank}([A \\mid \\mathbf{b}]) = 2$, so there is no solution. A wide shape rules out uniqueness, not inconsistency.
@@ -2358,8 +2361,7 @@ The solution set, when nonempty, is an affine subspace of dimension at least $n 
 
 Common selection criteria include minimum norm (the $\\mathbf{x}$ closest to $\\mathbf{0}$, [given by the pseudoinverse](https://calculatematrix.com/matrix-calculators/pseudo-inverse#about) $\\mathbf{x} = A^+\\mathbf{b}$, which equals $A^T(AA^T)^{-1}\\mathbf{b}$ when $A$ has full row rank), sparsity (the $\\mathbf{x}$ with the fewest nonzero entries, central to compressed sensing), and physical constraints (bounds or nonnegativity in engineering applications).
 
-@academic[fact,aside:true,width:35%:Ten equations, a thousand unknowns
-A $10 \\times 1000$ system whose columns are independent ten at a time has at most one solution with $5$ or fewer nonzero entries. Two such solutions would differ by a null-space vector with at most $10$ nonzero entries, and no $10$ columns can cancel.]@
+
 
 Sparsity deserves a closer look, because it changes how much information a solution carries. A vector in $\\mathbb{R}^{1000}$ with only $5$ nonzero entries is described by $10$ numbers: where those entries sit and what they are. Compressed sensing measures such a vector with far fewer equations than unknowns and then looks, among the infinitely many solutions, for the sparsest one.
 
@@ -2756,6 +2758,7 @@ $$\\mathbf{x} = t\\begin{pmatrix} -1 \\\\ 1 \\end{pmatrix}$$`],
 
 return {
   props:{
+    pageTheorems,
     specialCasesData,
     pitfallData,
       uniquenessScope,
@@ -2789,7 +2792,9 @@ const theoremTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold:
 
 const scopeTheme = { title: '#06357A', accent: '#2563EB', indigoSoft: '#dbeafe', warm: '#B45309' }
 
-export default function SolvabilityPage({ specialCasesData, pitfallData,uniquenessScope, roucheCapelliIff, existenceCases, squareSystemCases, 
+const THEOREM_COMPONENTS = { MatrixSteps }
+
+export default function SolvabilityPage({ pageTheorems, specialCasesData, pitfallData,uniquenessScope, roucheCapelliIff, existenceCases, squareSystemCases, 
   seoData,
   sectionsContent,
   introContent,
@@ -2901,6 +2906,7 @@ export default function SolvabilityPage({ specialCasesData, pitfallData,uniquene
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-echelon-consistency-test'} id="echelon-consistency-test" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrameV2
             key={'obj2-diagram'}
             id="existence-condition-rank-cases"
@@ -2939,6 +2945,7 @@ export default function SolvabilityPage({ specialCasesData, pitfallData,uniquene
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-number-of-solutions'} id="number-of-solutions" data={pageTheorems} components={THEOREM_COMPONENTS} />,
                   <div key={'unit-cases'} dangerouslySetInnerHTML={{ __html: demoUnits.cases }} />,
           `The rank conditions in the next section are these three pictures restated as arithmetic on two numbers.`,
           <DiagramFrame
@@ -2979,6 +2986,8 @@ export default function SolvabilityPage({ specialCasesData, pitfallData,uniquene
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-unique-solution-iff-identity'} id="unique-solution-iff-identity" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-unique-for-one-unique-for-all'} id="unique-for-one-unique-for-all" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrameV2
             key={'obj6-diagram'}
             id="square-system-determinant-cases"

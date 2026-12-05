@@ -664,6 +664,7 @@ import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import IntroSection from '@/app/components/page-components/section/IntroContentSection'
 import Sections from '@/app/components/page-components/section/Sections'
 import { withFactsSection } from '@/app/components/page-components/facts/FactsList'
+import { withRulesSection } from '@/app/components/page-components/rules/RulesList'
 import SectionTableOfContents from '@/app/components/page-components/section/SectionTableofContents'
 import '../../pages.css'
 import Head from 'next/head'
@@ -679,6 +680,8 @@ import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
 import FAQSection from '@/app/components/page-components/faq-component/FAQSection'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Four Views of a Matrix"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"View","features":[{"id":"c1","name":"What A is","type":"text"},{"id":"c2","name":"Question it best answers","type":"text"},{"id":"c3","name":"Concepts that flow from it","type":"text"}],"items":[{"id":"r1","name":"Rectangular array","values":{"c1":"a table of entries aᵢⱼ with m rows and n columns","c2":"how do entries relate by position?","c3":"dimensions, equality, zero matrix, transpose"}},{"id":"r2","name":"Collection of vectors","values":{"c1":"n column vectors in ℝᵐ (or m row vectors in ℝⁿ)","c2":"how do the columns combine?","c3":"[span](!/linear-algebra/vector-spaces/span), [linear independence](!/linear-algebra/vector-spaces/linear-independence), column/row space"}},{"id":"r3","name":"Encoded linear system","values":{"c1":"the coefficient block of Ax = b","c2":"when does the system have solutions, and how many?","c3":"augmented matrix, [rank](!/linear-algebra/matrix/rank), [Gaussian elimination](!/linear-algebra/linear-systems/gaussian-elimination)"}},{"id":"r4","name":"[Linear transformation](!/linear-algebra/transformations)","values":{"c1":"a map x ↦ Ax from ℝⁿ to ℝᵐ","c2":"what does A do geometrically?","c3":"image, null space, rotation, projection, inverse"}}]};
@@ -718,6 +721,8 @@ const skillsToLearn = {
 export async function getStaticProps(){
   const { getPageFacts } = await import('@/app/utils/getPageFacts.mjs')
   const pageFacts = getPageFacts('/linear-algebra/matrix')
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageRules, pageTheorems } = await getPageRuleData('/linear-algebra/matrix')
 
 
  // Surfaced on the /linear-algebra hub via buildSectionData extraction.
@@ -937,8 +942,6 @@ In full generality, an $m \\times n$ matrix looks like
 @academic[formula_callout:What a Matrix Is
 $$A = \\begin{pmatrix} a_{11} & a_{12} & \\cdots & a_{1n} \\\\ a_{21} & a_{22} & \\cdots & a_{2n} \\\\ \\vdots & \\vdots & \\ddots & \\vdots \\\\ a_{m1} & a_{m2} & \\cdots & a_{mn} \\end{pmatrix}$$]@
 
-@academic[fact,aside:true,width:35%:A matrix is named after a womb
-J. J. Sylvester introduced the word matrix in 1850, the Latin for womb. He saw the array as the parent from which many determinants are born, one for every choice of an equal number of rows and columns.]@
 
 The entries can be real numbers, complex numbers, or elements of any algebraic field. Throughout this site, entries are real unless explicitly stated otherwise.
 
@@ -959,9 +962,32 @@ Row $i$ of $A$ is the horizontal slice $(a_{i1}, a_{i2}, \\dots, a_{in})$, a $1 
 
 A matrix with $m = n$ is called square, and square matrices occupy a special position.
 
-@academic[rule_plain:Only square matrices can have a [determinant](!/linear-algebra/determinants), an [inverse](!/linear-algebra/matrix/inverse), [eigenvalues](!/linear-algebra/eigen), or a [trace](!/linear-algebra/matrix/trace).]@
+@academic[fact,id:square-only-four:Four notions exist only for square matrices
+A matrix of any shape can be added, scaled and transposed, so it is natural to expect every notion to work for every shape. The [determinant](!/linear-algebra/determinants), the [inverse](!/linear-algebra/matrix/inverse), [eigenvalues](!/linear-algebra/eigen) and the [trace](!/linear-algebra/matrix/trace) are defined only when the number of rows equals the number of columns. For $A\\mathbf{x} = \\lambda\\mathbf{x}$, for example, $A\\mathbf{x}$ must have the size of $\\mathbf{x}$, which forces $m = n$.
+---
+builton: Square matrix | /linear-algebra/definitions#square_matrix
+builton: Determinant | /linear-algebra/definitions#determinant
+builton: Trace | /linear-algebra/definitions#trace
+similar: Only a square matrix can have an inverse | /linear-algebra/matrix/inverse#inverse-square-only
+similar: Trace is defined only for square matrices | /linear-algebra/matrix/trace#trace-square-only
+summary: The determinant, the inverse, eigenvalues and the trace need a square matrix.]@
 
-A column [vector](!/linear-algebra/vectors) in $\\mathbb{R}^n$ is simply an $n \\times 1$ matrix, a row vector is a $1 \\times n$ matrix, and a scalar is a $1 \\times 1$ matrix. Matrices unify all of these objects under a single framework.`,
+@academic[fact,id:vector-is-matrix:A vector is a matrix with one column
+Vectors and matrices are usually taught as two topics. Written as an $n \\times 1$ matrix, $\\mathbf{v}$ makes $A\\mathbf{v}$ an ordinary matrix product, so no separate rule for multiplying a matrix by a vector is needed.
+---
+builton: Vector | /linear-algebra/definitions#vector
+builton: Matrix | /linear-algebra/definitions#matrix
+similar: A $1 \\times 1$ matrix is just a number | #one-by-one
+===
+A column [vector](!/linear-algebra/vectors) in $\\mathbb{R}^n$ is simply an $n \\times 1$ matrix, and a row vector is a $1 \\times n$ matrix. Matrices unify these objects under a single framework.]@
+
+@academic[fact,id:one-by-one:A $1 \\times 1$ matrix is just a number
+Matrices feel like a different kind of object, but at size $1 \\times 1$ the difference disappears: $\\begin{pmatrix} a \\end{pmatrix} + \\begin{pmatrix} b \\end{pmatrix} = \\begin{pmatrix} a + b \\end{pmatrix}$ and $\\begin{pmatrix} a \\end{pmatrix}\\begin{pmatrix} b \\end{pmatrix} = \\begin{pmatrix} ab \\end{pmatrix}$. Every operation matches the one on numbers, which is why $\\mathbf{x}^T\\mathbf{x}$ can be used as a scalar.
+---
+builton: Matrix | /linear-algebra/definitions#matrix
+builton: Scalar | /linear-algebra/definitions#scalar
+similar: A vector is a matrix with one column | #vector-is-matrix
+summary: At size $1 \\times 1$, every matrix operation matches the one on numbers.]@`,
     before: ``,
     after: ``,
     link: ``,
@@ -1014,7 +1040,7 @@ For two $2 \\times 2$ matrices, the product takes four separate dot products, on
 
 The transpose $A^T$ swaps rows and columns: $(A^T)_{ij} = a_{ji}$. An $m \\times n$ matrix becomes $n \\times m$.
 
-@academic[rule_plain:One property that distinguishes matrix arithmetic from ordinary arithmetic is that multiplication is not commutative.]@
+One property that distinguishes matrix arithmetic from ordinary arithmetic is that [multiplication is not commutative](!/linear-algebra/matrix/operations#ab-ne-ba).
 
 In general, $AB \\neq BA$, even when both products are defined. [This asymmetry](https://linearalgebranotes.com/matrices/matrix-multiplication#rule-noncommutative) has far-reaching consequences throughout linear algebra.`,
     before: ``,
@@ -1038,7 +1064,10 @@ These and several other [types](!/linear-algebra/matrix/types) — including ske
     title: `The Inverse of a Matrix`,
     content: `A square matrix $A$ is called invertible if there exists a matrix $A^{-1}$ satisfying $AA^{-1} = A^{-1}A = I$. When it exists, the [inverse](!/linear-algebra/matrix/inverse) is unique and effectively "undoes" the action of $A$: if $A$ maps $\\mathbf{x}$ to $\\mathbf{b}$, then $A^{-1}$ maps $\\mathbf{b}$ back to $\\mathbf{x}$.
 
-@academic[rule_theorem_plain:Not every square matrix has an inverse. The dividing line is the [determinant](!/linear-algebra/determinants): $A$ is invertible if and only if $\\det(A) \\neq 0$.]@
+Not every square matrix has an inverse. The dividing line is the [determinant](!/linear-algebra/determinants).
+
+`,
+    contentFormula: `
 
 For a $2 \\times 2$ matrix $A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$, the inverse has the explicit formula
 
@@ -1091,8 +1120,6 @@ Whether the system has no solution, exactly one solution, or infinitely many sol
 
 The columns of $A$ reveal exactly what the transformation does to the standard basis. The first column $\\mathbf{a}_1$ is the image of $\\mathbf{e}_1$, the second column $\\mathbf{a}_2$ is the image of $\\mathbf{e}_2$, and so on. Once the images of the basis vectors are known, the image of any vector follows by linearity.
 
-@academic[fact,aside:true,width:35%:Defined to chain two maps
-Arthur Cayley wrote down the product rule in 1858 so that the product of two matrices is the matrix of two linear substitutions performed one after the other. Row times column is what that composition produces, and two motions done in reverse order generally differ, so $AB \\neq BA$.]@
 
 When $A$ is square and invertible, the transformation is bijective — every output has exactly one input, and the inverse transformation is given by $A^{-1}$. When $A$ is singular, the transformation collapses at least one dimension, mapping $\\mathbb{R}^n$ onto a proper subspace of $\\mathbb{R}^m$. The rank of $A$ is the dimension of this image, and the null space captures everything that gets sent to zero.
 
@@ -1345,6 +1372,8 @@ $$\\begin{pmatrix} 2 & -5 \\\\ -1 & 3 \\end{pmatrix}$$`],
   return {
   props: {
     pageFacts,
+    pageRules,
+    pageTheorems,
     inverseOverviewStrip,
     pitfallData,
     faqQuestions,
@@ -1371,7 +1400,9 @@ $$\\begin{pmatrix} 2 & -5 \\\\ -1 & 3 \\end{pmatrix}$$`],
 
 
 
-   export default function MatricesPage({ pageFacts, inverseOverviewStrip, pitfallData,matrixShapesOutline, seoData, sectionsContent, introContent, obj5Table, obj6Table, obj8Table, summaryTable, schemas, demoUnits, conceptIntroFigures, faqQuestions}) {
+const THEOREM_COMPONENTS = { MatrixSteps }
+
+   export default function MatricesPage({ pageFacts, pageRules, pageTheorems, inverseOverviewStrip, pitfallData,matrixShapesOutline, seoData, sectionsContent, introContent, obj5Table, obj6Table, obj8Table, summaryTable, schemas, demoUnits, conceptIntroFigures, faqQuestions}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1419,8 +1450,6 @@ $$A = \\begin{pmatrix} a_{11} & a_{12} & \\cdots & a_{1n} \\\\ a_{21} & a_{22} &
         lead: `A matrix is a single object made of many numbers, each with an address.`,
         content: [
           `A matrix is [a rectangular array of numbers arranged in rows and columns](https://linearalgebranotes.com/matrices/matrix#definition). The standard notation uses a capital letter for the matrix and a lowercase letter with two subscripts for its entries: the matrix $A$ has entry $a_{ij}$ in row $i$ and column $j$. The shorthand $A = (a_{ij})$ means "the matrix whose $(i,j)$ entry is $a_{ij}$."`,
-          `@academic[fact,aside:true,width:35%:A matrix is named after a womb
-J. J. Sylvester introduced the word matrix in 1850, the Latin for womb. He saw the array as the parent from which many determinants are born, one for every choice of an equal number of rows and columns.]@`,
           `The entries can be real numbers, complex numbers, or elements of any algebraic field. Throughout this site, entries are real unless explicitly stated otherwise.`,
         ],
       },
@@ -1524,6 +1553,8 @@ J. J. Sylvester introduced the word matrix in 1850, the Latin for womb. He saw t
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-invertible-iff-det-nonzero'} id="invertible-iff-det-nonzero" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentFormula,
           <DiagramFrame
             key={'obj7-matrix-operation'}
             id="inverse-2x2-strip"
@@ -1666,7 +1697,7 @@ J. J. Sylvester introduced the word matrix in 1850, the Latin for womb. He saw t
 ]
 
   // Facts section goes right before the FAQ, in the side menu too.
-  const pageSections = withFactsSection(genericSections, pageFacts)
+  const pageSections = withFactsSection(withRulesSection(genericSections, pageRules), pageFacts)
 
   return (
    <>

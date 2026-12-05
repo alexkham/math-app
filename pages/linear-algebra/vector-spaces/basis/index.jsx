@@ -840,6 +840,9 @@ import { tableHeaders } from '@/app/styles/theme'
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import laSpacesNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/linear-algebra-vector-spaces'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
 
 
 // Skills list 2026-11-14: every skill links to its how-to page in the Methods tier.
@@ -866,6 +869,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/linear-algebra/vector-spaces/basis')
 const keyWords = [
   "basis of vector space",
   "vector space basis",
@@ -1146,7 +1151,7 @@ The set [spans](!/linear-algebra/vector-spaces/span) $V$: every vector in $V$ ca
 
 Independence means no vector in the basis is wasted. Spanning means no vector in $V$ is out of reach.
 
-@academic[rule_theorem_plain:A basis is a minimal spanning set — remove any element and the span shrinks.]@
+
 
 It is also a maximal independent set — add any vector from $V$ and independence breaks. These two characterizations are equivalent and place the basis at the exact boundary between "too few" and "too many."`,
     before: ``,
@@ -1242,8 +1247,6 @@ $$\\mathbf{e}_i = (0, \\ldots, 0, \\underset{i\\text{-th}}{1}, 0, \\ldots, 0), \
 @academic[formulas_link:Browse all linear algebra formulas
 /linear-algebra/formulas]@
 
-@academic[fact,aside:true,width:35%:JPEG stores coordinates, not pixels
-An $8 \\times 8$ block of a grayscale photo is a vector in $\\mathbb{R}^{64}$, and its pixel values are its standard coordinates. JPEG rewrites it in a basis of $64$ cosine patterns, where most coordinates are close to zero and can be rounded away.]@
 
 Independence is immediate — each vector has a $1$ in a position where all others have $0$, so no vector is a combination of the rest. Spanning follows from the fact that any vector $(v_1, \\dots, v_n) = v_1\\mathbf{e}_1 + \\cdots + v_n\\mathbf{e}_n$.
 
@@ -1256,8 +1259,6 @@ The standard basis has a special property: coordinates relative to it are just t
     title: `Other Standard Bases`,
     content: `Every vector space encountered in practice comes with a natural default basis.
 
-@academic[fact,aside:true,width:35%:Fonts are drawn in another basis
-A cubic Bézier curve, the shape behind many font outlines and drawing tools, is a polynomial written in the basis $(1 - t)^3$, $3t(1 - t)^2$, $3t^2(1 - t)$, $t^3$ of $\\mathcal{P}_3$ instead of $1, t, t^2, t^3$. Its coordinates in that basis are the control points a designer drags.]@
 
 The polynomial space $\\mathcal{P}_n$ of polynomials with degree at most $n$ has the monomial basis $\\{1, x, x^2, \\dots, x^n\\}$, consisting of $n + 1$ elements. Every polynomial $a_0 + a_1 x + \\cdots + a_n x^n$ is a linear combination of these monomials, and the coefficients are unique (a polynomial is determined by its coefficients). The coordinates of a polynomial relative to the monomial basis are its coefficients.
 
@@ -1352,7 +1353,8 @@ $$[\\mathbf{u} + \\mathbf{v}]_\\mathcal{B} = [\\mathbf{u}]_\\mathcal{B} + [\\mat
 
 [Dimension](!/linear-algebra/vector-spaces/dimension) is the single invariant that classifies finite-dimensional vector spaces up to isomorphism.
 
-@academic[rule_theorem_plain:Two spaces over the same field are isomorphic if and only if they have the same dimension.]@
+`,
+    contentAfterRule1: `
 
 This is why dimension occupies such a central place in the theory.`,
     before: ``,
@@ -1367,7 +1369,8 @@ Independence is tested by checking whether the homogeneous system $A\\mathbf{c} 
 
 Span is tested by checking whether $A\\mathbf{c} = \\mathbf{b}$ is consistent for every $\\mathbf{b}$, or for a specific $\\mathbf{b}$ if the question is about membership. The span of a set is always a subspace, and its dimension equals the largest number of independent vectors in the set.
 
-@academic[rule_theorem_plain:A set of exactly $n$ vectors in an $n$-dimensional space is a basis if and only if it is independent (spanning follows automatically), and if and only if it spans the space (independence follows automatically).]@
+`,
+    contentAfterRule1: `
 
 @academic[pitfall,aside:true,width:35%:Checking one condition with the wrong count
 Calling $\\{(1, 0, 0), (0, 1, 0)\\}$ a basis of $\\mathbb{R}^3$ because it is independent misses that every combination $(a, b, 0)$ has third entry $0$, so $(0, 0, 1)$ is out of reach. The shortcut needs exactly $3$ vectors; this set is a basis only of the $xy$-plane.
@@ -1649,6 +1652,7 @@ $$= \\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}$$`],
 
   return {
   props:{
+    pageTheorems,
     subspaceDimensionBars,
     subspaceBasesSteps,
     formulaSummaryData,
@@ -1726,7 +1730,9 @@ const standardBases = {
 }
 
 
-export default function BasisVectorSpacePage({ subspaceDimensionBars, subspaceBasesSteps, formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { MatrixSteps, PlaneVectors }
+
+export default function BasisVectorSpacePage({ pageTheorems, subspaceDimensionBars, subspaceBasesSteps, formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const ciTable = (key) => <div key={key} dangerouslySetInnerHTML={{ __html: conceptIntroFigures[key] }} />
 
@@ -1783,7 +1789,7 @@ $$\\mathcal{B} = \\{\\mathbf{v}_1, \\ldots, \\mathbf{v}_n\\} \\text{ is a basis 
         id: 'kind',
         lead: `A basis sits exactly on the boundary between too few vectors and too many.`,
         content: [
-          `@academic[rule_theorem_plain:A basis is a minimal spanning set — remove any element and the span shrinks.]@`,
+          <Theorem key={'thm-basis-maximal-minimal'} id="basis-maximal-minimal" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `It is also a maximal independent set — add any vector from $V$ and independence breaks. These two characterizations are equivalent and place the basis at the exact boundary between "too few" and "too many."`,
           <div key={'unit-definition'} dangerouslySetInnerHTML={{ __html: demoUnits.definition }} />,
           `Independence and spanning are therefore not two separate requirements to check but two ways the same set can fail.`,
@@ -1816,6 +1822,13 @@ $$\\mathcal{B} = \\{\\mathbf{v}_1, \\ldots, \\mathbf{v}_n\\} \\text{ is a basis 
         link:sectionsContent.obj2.link,
         content:[
           <ConceptIntro key={'obj2-intro'} data={conceptIntro} />,
+          <Theorem key={'thm-independent-spanning-sequence-n'} id="independent-spanning-sequence-n" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-independent-spanning-set-n'} id="independent-spanning-set-n" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-basis-of-fn-has-n'} id="basis-of-fn-has-n" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-n-vectors-span-iff-independent'} id="n-vectors-span-iff-independent" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-n-vectors-basis-test'} id="n-vectors-basis-test" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-trivial-solution-unique-solutions'} id="trivial-solution-unique-solutions" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-basis-by-proper-sets'} id="basis-by-proper-sets" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {
@@ -1848,6 +1861,8 @@ $$\\mathcal{B} = \\{\\mathbf{v}_1, \\ldots, \\mathbf{v}_n\\} \\text{ is a basis 
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-unique-representation-fn'} id="unique-representation-fn" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-unique-representation'} id="unique-representation" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {
@@ -1856,6 +1871,9 @@ $$\\mathcal{B} = \\{\\mathbf{v}_1, \\ldots, \\mathbf{v}_n\\} \\text{ is a basis 
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-coordinate-map'} id="coordinate-map" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-coordinates-of-combination'} id="coordinates-of-combination" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-basis-by-invertible-matrix'} id="basis-by-invertible-matrix" data={pageTheorems} components={THEOREM_COMPONENTS} />,
                   <div key={'unit-coordinates'} dangerouslySetInnerHTML={{ __html: demoUnits.coordinates }} />,
           `Because the representation is unique, these coordinates are a genuine address for the vector rather than one description among many.`,
         ]
@@ -1911,6 +1929,8 @@ $$\\mathcal{B} = \\{\\mathbf{v}_1, \\ldots, \\mathbf{v}_n\\} \\text{ is a basis 
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-basis-exists'} id="basis-exists" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-extend-to-basis'} id="extend-to-basis" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {
@@ -1927,6 +1947,8 @@ $$\\mathcal{B} = \\{\\mathbf{v}_1, \\ldots, \\mathbf{v}_n\\} \\text{ is a basis 
         link:sectionsContent.obj10.link,
         content:[
           sectionsContent.obj10.content,
+          <Theorem key={'thm-isomorphic-iff-same-dimension'} id="isomorphic-iff-same-dimension" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj10.contentAfterRule1,
         ]
     },
     {
@@ -1935,6 +1957,8 @@ $$\\mathcal{B} = \\{\\mathbf{v}_1, \\ldots, \\mathbf{v}_n\\} \\text{ is a basis 
         link:sectionsContent.obj11.link,
         content:[
           sectionsContent.obj11.content,
+          <Theorem key={'thm-basis-size-theorem'} id="basis-size-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj11.contentAfterRule1,
         ]
     },
     {

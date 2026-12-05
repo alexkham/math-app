@@ -979,6 +979,9 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import laSpacesNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/linear-algebra-vector-spaces'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
 
 // FeatureMatrix 2026-11-14: replaces the table obj8Table ("Span in Abstract Vector Spaces"); converted from the table's own cells.
 const fm_obj8Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Vector space","features":[{"id":"c1","name":"Spanning set","type":"text"},{"id":"c2","name":"Result","type":"text"},{"id":"c3","name":"Reason","type":"text"}],"items":[{"id":"r1","name":"𝒫₂ (polynomials of degree ≤ 2)","values":{"c1":"{1, x, x²}","c2":"spans all of 𝒫₂; dimension 3","c3":"three independent vectors — no relations among them; standard basis"}},{"id":"r2","name":"C(ℝ) (continuous real-valued functions)","values":{"c1":"{1, sin²x, cos²x}","c2":"spans a 2-dimensional subspace","c3":"the identity sin²x + cos²x = 1 forces 1 to be a combination of the others"}}]};
@@ -1009,6 +1012,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/linear-algebra/vector-spaces/span')
 const keyWords = [
   "span linear algebra",
   "span of vectors",
@@ -1448,7 +1453,8 @@ The pattern is consistent: [the dimension of the span](https://calculatematrix.c
     title: `Spanning Sets`,
     content: `A set of vectors spans a vector space $V$ if $\\text{Span}\\{\\mathbf{v}_1, \\dots, \\mathbf{v}_k\\} = V$ — every vector in $V$ can be written as a linear combination of the set. When this holds, the set is called a spanning set for $V$.
 
-@academic[rule_theorem_plain:In $\\mathbb{R}^n$, a spanning set must contain at least $n$ vectors.]@
+`,
+    contentAfterRule1: `
 
 @academic[pitfall,aside:true,width:35%:Treating the count as enough
 Calling $(1, 2)$, $(2, 4)$, $(3, 6)$ a spanning set of $\\mathbb{R}^2$ because there are at least two of them ignores that all three are multiples of $(1, 2)$. Their span is the line $y = 2x$, and $(1, 0)$ is never reached.
@@ -1525,8 +1531,7 @@ Fewer than $n$ vectors can never span $\\mathbb{R}^n$. An $n \\times k$ matrix w
 @academic[formula_callout:Span and Column Space
 $$\\text{Col}(A) = \\text{Span}\\{\\mathbf{a}_1, \\mathbf{a}_2, \\dots, \\mathbf{a}_n\\}$$]@
 
-@academic[fact,aside:true,width:35%:Three in four Lights Out boards are hopeless
-In the $5 \\times 5$ Lights Out puzzle, pressing a light flips it and its edge neighbours. A starting pattern can be cleared exactly when it lies in the column space of a $25 \\times 25$ matrix with arithmetic mod $2$, and that matrix has rank $23$, so only $1$ pattern in $4$ is solvable.]@
+
 
 This identity connects the abstract concept of span to the concrete question of system solvability. The system $A\\mathbf{x} = \\mathbf{b}$ [has a solution if and only if](https://linearalgebranotes.com/systems/consistency#rule-column-space) $\\mathbf{b}$ lies in the column space of $A$ — that is, if and only if $\\mathbf{b}$ is in the span of the columns.
 
@@ -1563,8 +1568,7 @@ This reduction process is always possible in finite-dimensional spaces: [every s
     title: `Span in Abstract Vector Spaces`,
     content: `The definition of span — the set of all linear combinations — applies in any vector space, not just $\\mathbb{R}^n$.
 
-@academic[fact,aside:true,width:35%:All powers of $x$, still no $e^x$
-The span of $1, x, x^2, x^3, \\ldots$ holds only polynomials, because a linear combination has finitely many terms. So $e^x = 1 + x + \\frac{x^2}{2} + \\cdots$ stays outside it, although its series uses nothing but these powers.]@
+
 
 In the polynomial space $\\mathcal{P}_2$, the span of $\\{1, x, x^2\\}$ is all of $\\mathcal{P}_2$, since every polynomial $a + bx + cx^2$ of degree at most $2$ is a linear combination of these three. The set is independent and has the right count ($3 = \\dim(\\mathcal{P}_2)$), so it is the standard basis.
 
@@ -1877,6 +1881,7 @@ $$\\xrightarrow{R_3 - 2R_2} \\begin{pmatrix} 1 & 0 & 1 \\\\ 0 & 1 & 1 \\\\ 0 & 0
 
 return {
   props:{
+    pageTheorems,
     spanningTestSelector,
     spanTrace,
     specialCasesData,
@@ -1903,7 +1908,9 @@ return {
 
 // export default function PageTemplate({seoData,sectionsContent , introContent}) {
 
-export default function SpanPage({ spanningTestSelector, spanTrace, specialCasesData, pitfallData,seoData, sectionsContent, introContent, obj2Table, obj8Table, spanDiagnostics, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { MatrixSteps, PlaneVectors }
+
+export default function SpanPage({ pageTheorems, spanningTestSelector, spanTrace, specialCasesData, pitfallData,seoData, sectionsContent, introContent, obj2Table, obj8Table, spanDiagnostics, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -2035,6 +2042,10 @@ $$\\text{Span}(K) = \\bigcap_{\\substack{W \\text{ subspace} \\\\ K \\subseteq W
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-spanning-at-least-n'} id="spanning-at-least-n" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule1,
+          <Theorem key={'thm-span-smallest-subspace'} id="span-smallest-subspace" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-equal-spans'} id="equal-spans" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'special-cases-spanning-set-size-edge-cases'}
             id="spanning-set-size-edge-cases"
@@ -2076,6 +2087,8 @@ $$\\text{Span}(K) = \\bigcap_{\\substack{W \\text{ subspace} \\\\ K \\subseteq W
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-spanning-kept-by-row-reduction'} id="spanning-kept-by-row-reduction" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-fewer-than-n-not-spanning'} id="fewer-than-n-not-spanning" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'obj5-test-selector'}
             id="spanning-test-selector"

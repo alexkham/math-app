@@ -365,8 +365,6 @@ obj3: {
   title: `Inequalities Requiring Simplification`,
   content: `When the two sides of an inequality do not immediately share a base, the [laws of exponents](!/algebra/powers/exponent-rules/) are needed to rewrite one or both sides before comparison.
 
-@academic[fact,aside:true,width:35%:Matching exponents instead of bases
-$2^{300}$ and $3^{200}$ share no base, but they can share an exponent: $2^{300} = 8^{100}$ and $3^{200} = 9^{100}$. Since $9 > 8$, $3^{200}$ is the larger, by a factor of $\\left(\\frac{9}{8}\\right)^{100}$, over $130{,}000$.]@
 
 The inequality $4^x < 32$ involves $4 = 2^2$ and $32 = 2^5$. Rewriting: $(2^2)^x < 2^5$, so $2^{2x} < 2^5$. Base $2 > 1$, direction preserved: $2x < 5$, giving $x < \\frac{5}{2}$.
 

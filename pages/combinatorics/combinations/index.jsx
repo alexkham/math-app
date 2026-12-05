@@ -1729,8 +1729,6 @@ The groups count as labeled when each one has its own name or role, such as Team
       **Partition into Groups — Examples**:
 Dividing students into study groups, splitting employees into project teams, grouping tasks into phases of a project, dividing guests into tables at an event, forming clusters of data points in analysis.
 
-@academic[fact,aside:true,width:35%:A perfect bridge deal is hardly ever luck
-The partition formula gives $\\frac{52!}{(13!)^4} \\approx 5.36 \\times 10^{28}$ bridge deals, and only $4! = 24$ of them hand each seat a complete suit, a chance of about $4.5 \\times 10^{-28}$. A reported deal of four whole suits is far more likely a new deck, sorted by suit, that was barely shuffled.]@
 
 A game of bridge starts with exactly this kind of split. The $52$ cards are dealt into four hands of $13$, and the hands are labeled by the seats North, East, South and West, so the same cards in a different seat make a different deal. The order in which the cards arrive in a hand does not matter, only which $13$ cards it holds. In the formula below, $n = 52$, $k = 4$ and every group size is $13$.`,
   
@@ -1872,8 +1870,6 @@ The requirement changes what is counted, not the items or the containers. One wa
      **Strong Composition — Examples**:
 Distributing identical items to departments where each department must receive at least one, allocating identical resources among teams ensuring none are left empty, dividing identical tasks across several workers with no one unassigned. Like weak composition, this type of experiment is quite specific — it focuses on counts in labeled containers with no empties allowed — making it largely self‑explanatory and less common in everyday situations.
 
-@academic[fact,aside:true,width:35%:A whole number $n$ has $2^{n-1}$ ordered sums
-Counted over every number of parts, the ways to write $n$ as an ordered sum of positive whole numbers total $2^{n-1}$: line up $n$ stars and decide for each of the $n - 1$ gaps whether a bar goes in. The number $4$ has $8$ of them, from $4$ itself to $1 + 1 + 1 + 1$.]@
 
 A strong composition can also be read as a way of writing $n$ as an ordered sum of positive whole numbers, one summand for each container. With $n = 4$ and $r = 2$ the sums are $1 + 3$, $2 + 2$ and $3 + 1$, and the formula below agrees: $\\binom{3}{1} = 3$. Since $1 + 3$ and $3 + 1$ fill the two containers differently, they count as different sums. Letting $r$ run through $1, 2, 3$ and $4$ lists every such sum for $n = 4$.
 

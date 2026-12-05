@@ -666,8 +666,6 @@ $$S = \\frac{a_1}{1 - r} \\quad (|r| < 1)$$
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
-@academic[fact,aside:true,width:35%:Achilles catches the tortoise after all
-In Zeno's paradox, Achilles runs ten times as fast as a tortoise that starts $100$ m ahead, and must first reach where it was, by which time it has moved on, without end. His stages $100 + 10 + 1 + \\cdots$ form a series with $r = \\frac{1}{10}$, so he draws level after exactly $\\frac{1000}{9} = 111.\\overline{1}$ m.]@
 
 @academic[example:Example
 The series $\\frac{1}{2} + \\frac{1}{4} + \\frac{1}{8} + \\cdots$ has $a_1 = \\frac{1}{2}$ and $r = \\frac{1}{2}$, so $S = \\frac{1/2}{1 - 1/2} = 1$. Adding half of the remaining distance at each step comes as close to the full unit as desired, and the infinite sum is exactly $1$.]@

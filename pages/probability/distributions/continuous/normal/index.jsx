@@ -1872,8 +1872,6 @@ $$f(z) = \\frac{1}{\\sqrt{2\\pi}} e^{-\\frac{z^2}{2}}$$
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
-@academic[fact,aside:true,width:35%:A circle hides in the bell curve
-Squaring the area under $e^{-z^2/2}$ gives $\\iint e^{-(x^2 + y^2)/2}\\,dx\\,dy$, a surface that looks the same in every direction around the origin. Added up in rings of radius $r$, it equals $\\int_0^{\\infty} 2\\pi r\\, e^{-r^2/2}\\,dr = 2\\pi$, so the area itself is $\\sqrt{2\\pi}$.]@
 
 The factor $\\frac{1}{\\sqrt{2\\pi}}$ in front has a single job: it is the reciprocal of the area under the bare curve $e^{-z^2/2}$, so that the total comes out as exactly 1. That area cannot be found the usual way, because $e^{-z^2/2}$ has no antiderivative made of ordinary functions. The value of the constant, $\\pi$ included, has to be reached by another route.
 
@@ -2020,8 +2018,6 @@ $$X_1 + X_2 \\sim N(\\mu_1 + \\mu_2, \\sigma_1^2 + \\sigma_2^2)$$
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
-@academic[fact,aside:true,width:35%:Normal plus normal, yet not normal
-Take $X \\sim N(0, 1)$ and let a fair coin decide between $Y = X$ and $Y = -X$. By symmetry $Y \\sim N(0, 1)$ as well, yet $X + Y$ equals $0$ half the time, a jump no normal variable has; $X$ and $Y$ are even uncorrelated without being independent.]@
 
 The word independent carries the weight in this rule. The usual proof multiplies the two moment generating functions, and splitting $E\\left[e^{t(X_1 + X_2)}\\right]$ into $E\\left[e^{tX_1}\\right] \\cdot E\\left[e^{tX_2}\\right]$ is exactly the step that uses independence. Knowing only that each variable on its own follows a bell curve says nothing about how the two move together.
 

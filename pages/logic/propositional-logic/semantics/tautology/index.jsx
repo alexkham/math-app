@@ -359,8 +359,7 @@ This means that the biconditionals $A↔B$ of all logical equivalences form a su
       content:`As discussed in previous [section](!/logic/propositional-logic/semantics/tautology#tautology_vs_equivalence), a valid equivalence $A≡B$ means its biconditional $A↔B$ is a **tautology**.
             Since all [propositional logic laws](!/logic/propositional-logic/laws) apart from inference rules (such as resolution) and non-equivalences (such as the inverse law) are either [equivalences](!/logic/propositional-logic/semantics/equivalences) or directly tautological statements, we conclude that all these laws yield tautologies.
 ## Propositional Logic Laws as Equivalences
-@academic[fact,aside:true,width:35%:Named for saying nothing
-Wittgenstein brought tautology, an old word for needless repetition, into logic in his Tractatus of 1921, where he held that every law of logic is one. A formula true in every row rules out no case, so it tells nothing about the world, and that is why it can never fail.]@
+
            Many fundamental laws of propositional logic are expressed as equivalences, meaning both sides of the equation always yield the same truth value. Since the equivalence must always hold, the biconditional joining its two sides is a **tautology**.
            **Examples**:
            **De Morgan’s Laws**:

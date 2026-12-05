@@ -1901,6 +1901,8 @@ import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb'
 import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import IntroSection from '@/app/components/page-components/section/IntroContentSection'
 import Sections from '@/app/components/page-components/section/Sections'
+import { withFactsSection } from '@/app/components/page-components/facts/FactsList'
+import { withRulesSection } from '@/app/components/page-components/rules/RulesList'
 import SectionTableOfContents from '@/app/components/page-components/section/SectionTableofContents'
 import '../../../pages.css'
 import Head from 'next/head'
@@ -1919,6 +1921,8 @@ import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet
 import laDeterminantsNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/linear-algebra-determinants'
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 
 // FeatureMatrix 2026-11-14: replaces the table obj5Table ("The Multiplicative Property"); converted from the table's own cells.
 const fm_obj5Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Identity","features":[{"id":"c1","name":"Formula","type":"text"},{"id":"c2","name":"Note","type":"text"}],"items":[{"id":"r1","name":"Product","values":{"c1":"det(AB) = det(A) · det(B)","c2":"the central multiplicative rule"}},{"id":"r2","name":"Inverse","values":{"c1":"det(A⁻¹) = 1 / det(A)","c2":"requires A invertible (det(A) ≠ 0)"}},{"id":"r3","name":"Power","values":{"c1":"det(Aᵏ) = (det A)ᵏ","c2":"k a positive integer; extends to all integers if A invertible"}},{"id":"r4","name":"AB vs BA","values":{"c1":"det(AB) = det(BA)","c2":"holds even when AB ≠ BA as matrices"}},{"id":"r5","name":"Sum (NOT additive)","values":{"c1":"det(A + B) ≠ det(A) + det(B) in general","c2":"e.g., A = B = I₂ gives det(2I₂) = 4, not 1 + 1 = 2"}}]};
@@ -1944,6 +1948,11 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageFacts } = await import('@/app/utils/getPageFacts.mjs')
+  const pageFacts = getPageFacts('/linear-algebra/determinants/properties')
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageRules, pageTheorems } = await getPageRuleData('/linear-algebra/determinants/properties')
+
 const keyWords = [
   "determinant properties",
   "row operations determinant",
@@ -2412,12 +2421,18 @@ This is a single-row rule, not a whole-matrix rule. Scaling the entire matrix $A
 
 for an $n \\times n$ matrix. A common error is to write $\\det(kA) = k \\det(A)$, forgetting that the scalar passes through each of the $n$ rows independently.
 
-@academic[fact,aside:true,width:35%:Determinant $10^{-100}$, nowhere near singular
-The matrix $0.1 I_{100}$ has determinant $0.1^{100} = 10^{-100}$, one factor $0.1$ from each of its $100$ rows. Yet it only shrinks space evenly, and its inverse $10 I_{100}$ is exact, so a tiny determinant alone does not mean a matrix is close to singular.]@
 
 Factoring works in reverse as well: if every entry in some row shares a common factor, that factor can be pulled out in front of the determinant. For instance, if row $2$ of a $3 \\times 3$ matrix is $(6, 12, 18)$, then $6$ can be extracted to give a row of $(1, 2, 3)$ and a factor of $6$ multiplying the determinant. This often simplifies hand computations before beginning a cofactor or elimination approach.
 
-A row of all zeros makes the determinant zero, since scaling that row by $0$ gives $\\det(A) = 0 \\cdot \\det(A') = 0$ regardless of what $A'$ looks like.`,
+@academic[fact,id:zero-row-det:A matrix with a zero row has determinant $0$
+The other rows can hold any numbers. A second way to see it: expand the determinant along the zero row, and every term has the factor $0$.
+---
+builton: Determinant | /linear-algebra/definitions#determinant
+builton: Cofactor expansion | /linear-algebra/definitions#cofactor_expansion
+similar: A matrix with two equal rows is never invertible | #equal-rows-singular
+summary: Every term of the cofactor expansion along the zero row has the factor $0$.
+===
+A row of all zeros makes the determinant zero, since scaling that row by $0$ gives $\\det(A) = 0 \\cdot \\det(A') = 0$ regardless of what $A'$ looks like.]@`,
     before: ``,
     after: ``,
     link: ``,
@@ -2567,8 +2582,6 @@ $$A = \\begin{pmatrix} 3 & 1 & 0 & 0 & 0 \\\\ 2 & 5 & 0 & 0 & 0 \\\\ 0 & 0 & 1 &
 
 This is block upper triangular with a $2 \\times 2$ block $A_{11} = \\begin{pmatrix} 3 & 1 \\\\ 2 & 5 \\end{pmatrix}$ and a $3 \\times 3$ upper triangular block $A_{22} = \\begin{pmatrix} 1 & 4 & -2 \\\\ 0 & 3 & 1 \\\\ 0 & 0 & 7 \\end{pmatrix}$. The determinant is $\\det(A_{11}) \\cdot \\det(A_{22}) = (15 - 2)(1 \\cdot 3 \\cdot 7) = 13 \\cdot 21 = 273$.
 
-@academic[fact,aside:true,width:35%:Commuting blocks act like numbers
-For square blocks of equal size, $\\det\\begin{pmatrix} P & Q \\\\ R & S \\end{pmatrix} = \\det(PS - QR)$ whenever $RS = SR$, whatever $P$ and $Q$ are. Clearing $R$ by block elimination leaves $\\det(PS - QS^{-1}RS)$, and $RS = SR$ cancels the $S^{-1}$.]@
 
 This rule does not hold for general block matrices where the off-diagonal blocks are nonzero on both sides of the diagonal. The triangular structure is essential.
 
@@ -2826,6 +2839,9 @@ $$2 \\cdot (-2) \\cdot 8 \\cdot \\left(-\\frac{29}{2}\\right) = 464$$`],
 
    return {
   props: {
+    pageFacts,
+    pageRules,
+    pageTheorems,
     detRowReductionTrace,
     detRowReductionSteps,
     proofStepsData,
@@ -2850,7 +2866,9 @@ $$2 \\cdot (-2) \\cdot 8 \\cdot \\left(-\\frac{29}{2}\\right) = 464$$`],
 }
    }
 
-   export default function DeterminantPropertiesPage({ detRowReductionTrace, detRowReductionSteps, proofStepsData, pitfallData,
+const THEOREM_COMPONENTS = { MatrixSteps }
+
+   export default function DeterminantPropertiesPage({ pageFacts, pageRules, pageTheorems, detRowReductionTrace, detRowReductionSteps, proofStepsData, pitfallData,
      seoData,
      sectionsContent,
      introContent,
@@ -2906,7 +2924,15 @@ $$2 \\cdot (-2) \\cdot 8 \\cdot \\left(-\\frac{29}{2}\\right) = 464$$`],
         id: 'kind',
         lead: `A matrix with two equal rows has determinant zero.`,
         content: [
-          `An immediate consequence is that any matrix with two identical rows has determinant zero. Swapping those two rows changes the sign of the determinant, yet the matrix itself is unchanged — the only number equal to its own negative is zero.`,
+          `@academic[fact,id:equal-rows-singular:A matrix with two equal rows is never invertible
+Nothing in the matrix looks broken, yet it has no inverse. Row addition gives a second proof of $\\det(A) = 0$: subtracting one of the equal rows from the other leaves a zero row and does not change the determinant.
+---
+builton: Elementary row operation | /linear-algebra/definitions#elementary_row_operation
+builton: Singular matrix | /linear-algebra/definitions#singular_matrix
+similar: A matrix with a zero row has determinant $0$ | #zero-row-det
+summary: Two equal rows force $\\det(A) = 0$, so the matrix is singular.
+===
+An immediate consequence is that any matrix with two identical rows has determinant zero. Swapping those two rows changes the sign of the determinant, yet the matrix itself is unchanged — the only number equal to its own negative is zero.]@`,
           `@academic[punchline:Every swap of two rows or two columns flips the sign, so two equal rows force the determinant to zero.]@`,
         ],
       },
@@ -2935,6 +2961,8 @@ Swapping the rows of $\\begin{pmatrix} 0 & 1 \\\\ 2 & 3 \\end{pmatrix}$ to reach
         link:sectionsContent.obj1.link,
         content:[
           <ConceptIntro key={'obj1-intro'} data={conceptIntro} />,
+          <Theorem key={'thm-det-row-swap'} id="det-row-swap" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-det-equal-rows-zero'} id="det-equal-rows-zero" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {
@@ -2967,6 +2995,8 @@ Swapping the rows of $\\begin{pmatrix} 0 & 1 \\\\ 2 & 3 \\end{pmatrix}$ to reach
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-det-row-scaling'} id="det-row-scaling" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-det-zero-row'} id="det-zero-row" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {
@@ -2975,6 +3005,8 @@ Swapping the rows of $\\begin{pmatrix} 0 & 1 \\\\ 2 & 3 \\end{pmatrix}$ to reach
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-det-row-additivity'} id="det-row-additivity" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-det-row-addition'} id="det-row-addition" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {
@@ -2983,6 +3015,7 @@ Swapping the rows of $\\begin{pmatrix} 0 & 1 \\\\ 2 & 3 \\end{pmatrix}$ to reach
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-det-row-equivalent-zero'} id="det-row-equivalent-zero" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'obj4-row-trace'}
             id="determinant-row-reduction-trace"
@@ -3012,6 +3045,9 @@ Swapping the rows of $\\begin{pmatrix} 0 & 1 \\\\ 2 & 3 \\end{pmatrix}$ to reach
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-det-of-product'} id="det-of-product" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-det-power-inverse'} id="det-power-inverse" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-one-sided-inverse'} id="one-sided-inverse" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'proof-steps-determinant-product-order-proof'}
             id="determinant-product-order-proof"
@@ -3043,6 +3079,7 @@ Swapping the rows of $\\begin{pmatrix} 0 & 1 \\\\ 2 & 3 \\end{pmatrix}$ to reach
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-det-of-transpose'} id="det-of-transpose" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {
@@ -3051,6 +3088,7 @@ Swapping the rows of $\\begin{pmatrix} 0 & 1 \\\\ 2 & 3 \\end{pmatrix}$ to reach
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-det-triangular'} id="det-triangular" data={pageTheorems} components={THEOREM_COMPONENTS} />,
                   <div key={'unit-triangular'} dangerouslySetInnerHTML={{ __html: demoUnits.triangular }} />,
           `Row reduction and the determinant therefore work together rather than against each other, provided the swaps and scalings are tracked.`,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to find the determinant of a triangular matrix](!/linear-algebra/determinants/methods/triangular-determinant) →@`,
@@ -3140,6 +3178,9 @@ Swapping the rows of $\\begin{pmatrix} 0 & 1 \\\\ 2 & 3 \\end{pmatrix}$ to reach
     },
 ]
 
+  // Facts section goes right before the FAQ, in the side menu too.
+  const pageSections = withFactsSection(withRulesSection(genericSections, pageRules), pageFacts)
+
   return (
    <>
  <Head>
@@ -3194,7 +3235,7 @@ Swapping the rows of $\\begin{pmatrix} 0 & 1 \\\\ 2 & 3 \\end{pmatrix}$ to reach
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Properties of Determinants</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={pageSections}
     showSecondaryNav={true}
          secondaryNavMode="siblings"  // or "children"
          secondaryNavTitle="More in this Section"
@@ -3213,7 +3254,7 @@ Swapping the rows of $\\begin{pmatrix} 0 & 1 \\\\ 2 & 3 \\end{pmatrix}$ to reach
         />
    <br/>
    <br/>
-   <Sections sections={genericSections}/>
+   <Sections sections={pageSections}/>
    <br/>
    <br/>
    <br/>

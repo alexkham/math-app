@@ -591,8 +591,6 @@ $$t^3 + pt + q = 0$$]@
 
 where $p$ and $q$ depend on the original coefficients. This depressed form is the starting point for Cardano's formula, which expresses the roots through cube roots and square roots of expressions involving $p$ and $q$.
 
-@academic[fact,aside:true,width:35%:Real roots through imaginary numbers
-Cardano's formula writes a root of $x^3 - 15x - 4 = 0$ as $\\sqrt[3]{2 + 11i} + \\sqrt[3]{2 - 11i}$, which is just $4$, since $(2 \\pm i)^3 = 2 \\pm 11i$. Bombelli worked this out in 1572: a quadratic needing $\\sqrt{-1}$ could be dismissed as unsolvable, but this cubic plainly has the root $4$.]@
 
 Cardano's formula yields all three roots, but its practical use is limited. The expressions under the radicals often involve nested roots that are difficult to simplify. Worse, when all three roots are real — the so-called casus irreducibilis — the formula necessarily passes through complex intermediate values to reach real answers. The formula is correct but computationally awkward.
 
@@ -632,8 +630,6 @@ Counted with multiplicity, a quartic with real coefficients can have zero, two, 
     title: `Degree Five and Beyond`,
     content: `The Abel–Ruffini theorem, proved in the early nineteenth century, establishes that no formula composed of arithmetic operations and radicals can solve every polynomial equation of degree five or higher. This does not mean that specific quintic equations are unsolvable — many factor, many have rational roots, and many yield to substitution. It means that no single formula analogous to the quadratic formula exists that accepts five arbitrary coefficients and returns the roots.
 
-@academic[fact,aside:true,width:35%:A single quintic beyond radicals
-Some single equations are out of reach too: no root of $x^5 - x - 1 = 0$ can be written in radicals, since its Galois group is $S_5$. Its one real root, about $1.1673$, is still computable to any precision.]@
 
 The impossibility is not a matter of insufficient ingenuity. Galois theory provides the precise criterion: a polynomial equation is solvable by radicals if and only if its Galois group is a solvable group. The symmetric group $S_n$ is solvable for $n \\leq 4$ and not solvable for $n \\geq 5$, which is why degree four is the last degree admitting a universal radical formula.
 

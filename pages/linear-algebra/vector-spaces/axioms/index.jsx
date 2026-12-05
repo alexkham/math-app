@@ -1111,6 +1111,9 @@ import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet
 import laSpacesNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/linear-algebra-vector-spaces'
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary: How the Axioms Instantiate"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Vector space","features":[{"id":"c1","name":"What \"vectors\" are","type":"text"},{"id":"c2","name":"Operations","type":"text"},{"id":"c3","name":"Zero vector","type":"text"},{"id":"c4","name":"Additive inverse of **v**","type":"text"}],"items":[{"id":"r1","name":"ℝⁿ","values":{"c1":"ordered n-tuples (v₁, …, vₙ)","c2":"entry-by-entry addition and scaling","c3":"(0, 0, …, 0)","c4":"(−v₁, …, −vₙ)"}},{"id":"r2","name":"𝒫ₙ (polynomials of degree ≤ n)","values":{"c1":"a₀ + a₁x + ⋯ + aₙxⁿ","c2":"combine like terms; scale every coefficient","c3":"the zero polynomial (all coefficients 0)","c4":"negate every coefficient"}},{"id":"r3","name":"ℝᵐˣⁿ (real m × n matrices)","values":{"c1":"m × n grids of real entries","c2":"entry-by-entry addition and scaling","c3":"the zero matrix O (every entry 0)","c4":"negate every entry"}},{"id":"r4","name":"C[a, b] (continuous functions on [a, b])","values":{"c1":"continuous functions f : [a, b] → ℝ","c2":"pointwise: (f + g)(x) = f(x) + g(x), (cf)(x) = c · f(x)","c3":"the function z(x) = 0 for all x","c4":"(−f)(x) = −f(x)"}}]};
@@ -1136,6 +1139,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/linear-algebra/vector-spaces/axioms')
 const keyWords = [
   "vector space axioms",
   "ten axioms vector space",
@@ -1729,8 +1734,7 @@ A set satisfying all ten is a vector space. A set violating even one is not.`,
   },
   obj3: {
     title: `The Field of Scalars`,
-    content: `@academic[fact,aside:true,width:35%:Sets as vectors, where $1 + 1 = 0$
-Over the field $\\{0, 1\\}$, in which $1 + 1 = 0$, the subsets of a set form a vector space: $A + B$ keeps the elements lying in exactly one of the two. Every vector is its own negative, since $A + A = \\varnothing$, which over $\\mathbb{R}$ only the zero vector can do.]@
+    content: `
 
 The scalars in a vector space come from a field — a set where addition, subtraction, multiplication, and division (by nonzero elements) all work and satisfy the standard arithmetic laws. The real numbers $\\mathbb{R}$ and the [complex numbers](!/complex-numbers) $\\mathbb{C}$ are the two fields that appear most often in linear algebra.
 
@@ -1760,7 +1764,8 @@ All ten axioms hold. Closure is immediate — sums and scalar products of $n$-tu
 
 This is the vector space that underlies coordinate geometry, [matrix](!/linear-algebra/matrix) algebra, and nearly every computational method in linear algebra.
 
-@academic[rule_theorem_plain:Every finite-dimensional real vector space is isomorphic to $\\mathbb{R}^n$ for some $n$.]@`,
+`,
+    contentAfterRule1: ``,
     before: ``,
     after: ``,
     link: ``,
@@ -1804,7 +1809,7 @@ The axioms hold because the sum of two continuous functions is continuous (closu
 
 This space is infinite-dimensional. A more structured example is the solution space of a homogeneous linear ordinary differential equation.
 
-@academic[rule_theorem_plain:The set of all solutions to $y'' + py' + qy = 0$ (with continuous coefficients $p, q$) forms a vector space of dimension $2$: the superposition principle guarantees that any linear combination of solutions is again a solution, and the existence-uniqueness theorem guarantees that two independent solutions suffice to generate every solution.]@`,
+`,
     before: ``,
     after: ``,
     link: ``,
@@ -1880,8 +1885,7 @@ The zero vector is unique, and the additive inverse of each vector is unique. Bo
 
 Every theorem about [linear independence](!/linear-algebra/vector-spaces/linear-independence) applies to vectors in $\\mathbb{R}^n$, to polynomials in $\\mathcal{P}_n$, to matrices in $\\mathbb{R}^{m \\times n}$, and to functions in $C[a, b]$. Every theorem about [span](!/linear-algebra/vector-spaces/span) and [basis](!/linear-algebra/vector-spaces) applies identically in all these settings. The rank-nullity theorem, the theory of [subspaces](!/linear-algebra/vector-spaces/subspaces), the classification by [dimension](!/linear-algebra/vector-spaces/dimension) — none of these need to be reproved when the objects change from column vectors to polynomials.
 
-@academic[fact,aside:true,width:35%:Nine axioms let scaling erase everything
-Ordinary addition paired with $c\\mathbf{v} = \\mathbf{0}$ for every scalar and every vector satisfies all the axioms except $1\\mathbf{v} = \\mathbf{v}$. Without that one, $2\\mathbf{v} = \\mathbf{0}$ for a nonzero $\\mathbf{v}$, and the rule against zero divisors collapses.]@
+
 
 The axioms also make clear what is not a vector space. Attempting to apply basis theory, dimension counting, or rank arguments to a set that fails the axioms produces nonsense. Checking the axioms first is a prerequisite for using any of the tools of linear algebra.
 
@@ -2116,6 +2120,7 @@ const conceptIntroFigures = {
 
 return {
   props:{
+    pageTheorems,
     proofStepsData,
     formulaSummaryData,
     pitfallData,
@@ -2139,7 +2144,9 @@ return {
 }
    }
 
-export default function VectorSpaceAxiomsPage({ proofStepsData, formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, vectorSpaceAxioms, obj8Table, obj9Table, summaryTable, faqQuestions, schemas, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { MatrixSteps, PlaneVectors }
+
+export default function VectorSpaceAxiomsPage({ pageTheorems, proofStepsData, formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, vectorSpaceAxioms, obj8Table, obj9Table, summaryTable, faqQuestions, schemas, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -2216,6 +2223,8 @@ export default function VectorSpaceAxiomsPage({ proofStepsData, formulaSummaryDa
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-vector-space-axioms-addition'} id="vector-space-axioms-addition" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-vector-space-axioms-scalar'} id="vector-space-axioms-scalar" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'obj2-diagram'}
             id="vector-space-axioms"
@@ -2264,6 +2273,8 @@ export default function VectorSpaceAxiomsPage({ proofStepsData, formulaSummaryDa
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-isomorphic-to-fn'} id="isomorphic-to-fn" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule1,
         ]
     },
     {
@@ -2288,6 +2299,7 @@ export default function VectorSpaceAxiomsPage({ proofStepsData, formulaSummaryDa
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-ode-solution-space-dimension-two'} id="ode-solution-space-dimension-two" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {
@@ -2314,6 +2326,10 @@ export default function VectorSpaceAxiomsPage({ proofStepsData, formulaSummaryDa
         link:sectionsContent.obj9.link,
         content:[
           sectionsContent.obj9.content,
+          <Theorem key={'thm-general-distributivity'} id="general-distributivity" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-zero-and-opposite-unique'} id="zero-and-opposite-unique" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-zero-rules'} id="zero-rules" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-opposite-rules'} id="opposite-rules" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'proof-steps-vector-space-negative-one-scalar-proof'}
             id="vector-space-negative-one-scalar-proof"

@@ -472,8 +472,6 @@ Rewritten this way, the equation has one excluded value, $x = 0$, and its LCD is
 
 Certain symmetric expressions become rational under substitution. The equation $x + \\frac{1}{x} = \\frac{5}{2}$ can be treated directly as a rational equation by clearing $x$ from the denominator: $x^2 + 1 = \\frac{5x}{2}$, then $2x^2 - 5x + 2 = 0$. Alternatively, the substitution $u = x + \\frac{1}{x}$ captures a structure that appears in many competition and textbook problems.
 
-@academic[fact,aside:true,width:35%:Never strictly between $-2$ and $2$
-For real $x \\neq 0$, the sum $x + \\frac{1}{x}$ is at least $2$ or at most $-2$, because $x^2 - kx + 1 = 0$ has discriminant $k^2 - 4$. So an equation like $x + \\frac{1}{x} = 1$ has no real solution at all.]@
 
 Here the quadratic $2x^2 - 5x + 2 = 0$ factors as $(2x - 1)(x - 2) = 0$, so $x = 2$ or $x = \\frac{1}{2}$. Neither is $0$, so both are solutions, and each one is the reciprocal of the other: $2 + \\frac{1}{2} = \\frac{5}{2}$. For a general right side $k$, clearing the denominator in $x + \\frac{1}{x} = k$ gives $x^2 - kx + 1 = 0$, and whether that quadratic has real roots depends on the size of $k$.
 

@@ -2465,8 +2465,6 @@ To test your own function step by step, use the [even or odd calculator](https:/
     title: `Symmetry`,
     content: `Symmetry describes when one part of a graph determines another through reflection or rotation.
 
-@academic[fact,aside:true,width:35%:Every function is even plus odd
-On a symmetric domain, $f(x) = \\frac{f(x) + f(-x)}{2} + \\frac{f(x) - f(-x)}{2}$, and the first part is even, the second odd. The split is unique, since $0$ is the only function that is both; for $e^x$ the two parts are $\\cosh x$ and $\\sinh x$.]@
 
 A graph symmetric about the $y$-axis has the property that the point $(x, y)$ lies on the graph if and only if $(-x, y)$ does. Every point on the right has a mirror image on the left. This is the graphical signature of even functions.
 
@@ -2743,8 +2741,6 @@ To find the end behavior of your own function, use the [end behavior calculator]
     title: `Periodicity`,
     content: `A function is periodic if it repeats its values at regular intervals. There exists a positive number $p$ such that $f(x + p) = f(x)$ for all $x$ in the domain. The graph shows the same pattern cycling endlessly.
 
-@academic[fact,aside:true,width:35%:Periodic with no smallest period
-The function equal to $1$ at rational $x$ and $0$ at irrational $x$ has every positive fraction $p$ as a period, because adding a fraction never changes whether $x$ is rational. So it repeats endlessly, yet has no smallest period.]@
 
 The smallest such $p$ is called the fundamental period (or simply the period). The function $f(x) = \\sin(x)$ has period $2\\pi$: the wave from $0$ to $2\\pi$ repeats identically thereafter.
 

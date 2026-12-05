@@ -519,8 +519,6 @@ This ambiguity is resolved only when a specific function value is known—an ini
     content: `
 The derivative function $f'$ encodes the shape of $f$ completely, up to vertical translation. The correspondence runs in both directions:
 
-@academic[fact,aside:true,width:35%:Positive slope, yet not rising
-For $g(x) = \\frac{x}{2} + x^2 \\sin(1/x)$ with $g(0) = 0$, the slope at $0$ is $g'(0) = \\frac{1}{2}$, yet $g$ is not increasing on any interval around $0$. Near $0$ its derivative keeps swinging between about $-\\frac{1}{2}$ and $\\frac{3}{2}$, so $g$ falls again and again.]@
 
 Zeros of $f'$ correspond to horizontal tangents on $f$—local extrema or plateaus. Sign changes of $f'$ correspond to direction changes of $f$. Extrema of $f'$ correspond to inflection points of $f$, where the bending direction reverses.
 
@@ -559,8 +557,6 @@ However, derivatives satisfy a strong structural constraint.
 @academic[rule_theorem:Darboux's theorem
 Darboux's theorem states that $f'$ always has the intermediate value property: if $f'$ takes values $A$ and $B$ on an interval, it takes every value between $A$ and $B$ somewhere on that interval.]@
 
-@academic[fact,aside:true,width:35%:A derivative integration cannot undo
-In 1881 Vito Volterra glued copies of $x^2 \\sin(1/x)$ onto a Cantor-like set of positive length. His function is differentiable everywhere with a bounded derivative, yet that derivative is discontinuous on too large a set to have a Riemann integral.]@
 
 This means $f'$ cannot have jump discontinuities. The only discontinuities possible for a derivative are oscillatory ones—the kind seen in the example above.
 

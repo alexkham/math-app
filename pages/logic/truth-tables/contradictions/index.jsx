@@ -507,9 +507,7 @@ The simplest contradiction is P ∧ ¬P — a proposition and its negation conjo
     },
     obj2: {
       title: `Contradictions in Proofs and Reasoning`,
-      content: `@academic[fact,aside:true,width:35%:Logics that survive a contradiction
-Paraconsistent logics, first built by Stanisław Jaśkowski in 1948, give up explosion: from P and ¬P they do not let an arbitrary Q follow. A contradiction then stays local instead of making everything provable, which suits reasoning from records that conflict.]@
-
+      content: `
 Contradictions are not just logical curiosities — they are a powerful proof tool. Proof by [contradiction](!/logic/propositional-logic/semantics/contradiction) (reductio ad absurdum) works by assuming the negation of the desired conclusion and showing that this assumption leads to a contradiction. Since contradictions cannot be true, the assumption must be false, and the original statement must be true.
 
 Contradictions also serve as a diagnostic tool for consistency. If a set of premises conjoined produces a contradiction, the premises are mutually inconsistent — they cannot all be true simultaneously. Identifying the source of the contradiction reveals which premises conflict.
@@ -595,8 +593,6 @@ The truth table has four rows, and the result is false in all of them. In the on
       title: `(P → Q) ∧ (Q → R) ∧ P ∧ ¬R: Broken Implication Chain`,
       content: `This [contradiction](!/logic/propositional-logic/semantics/contradiction) constructs a chain of [implications](!/logic/propositional-logic/semantics/implication) (P → Q → R) while asserting the start of the chain (P is true) and denying its end (R is false).
 
-@academic[fact,aside:true,width:35%:Arrow chains skip the truth table
-Formulas built only from arrows like P → Q, bare letters like P and denials like ¬R, a kind of Horn formula, need no 2ⁿ rows. Mark true whatever the arrows force from the bare letters: if a denied letter gets marked, the formula is a contradiction; if not, the marking itself is a satisfying row.]@
 
 The chain forces a cascade: P is true, so Q must be true (by P → Q). Q is true, so R must be true (by Q → R). But the formula also asserts ¬R — R is false. This is irreconcilable.`,
       afterProof: `The truth table has eight rows (three variables), and all evaluate to false. This pattern generalizes: any implication chain P → Q₁ → Q₂ → ··· → Qₙ combined with P ∧ ¬Qₙ is a contradiction, because the chain forces Qₙ to be true while ¬Qₙ asserts it is false.`,

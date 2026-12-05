@@ -857,8 +857,7 @@ $$\\mathbf{v} = (v_1, v_2, \\ldots, v_n)$$
 @academic[formulas_link:Browse all linear algebra formulas
 /linear-algebra/formulas]@
 
-@academic[fact,aside:true,width:35%:A photo is a single vector
-A 12-megapixel colour photo stores three brightness values per pixel, for red, green and blue, so the whole picture is one vector in $\\mathbb{R}^{36{,}000{,}000}$. Dimming it to half brightness is scalar multiplication by $\\frac{1}{2}$.]@
+
 
 Each entry $v_i$ is called a component. In $\\mathbb{R}^2$, a vector has two components and can be plotted on a coordinate plane. In $\\mathbb{R}^3$, three components place it in three-dimensional space. For $n > 3$, direct visualization is no longer possible, but the algebraic framework continues to function identically. The components of a vector encode both its magnitude and its direction numerically, linking the geometric and algebraic viewpoints into a single coherent object.`,
     before: ``,
@@ -906,8 +905,7 @@ Each entry $v_i$ is called a component. In $\\mathbb{R}^2$, a vector has two com
     content: `@academic[formula_callout:Notation and Representation
 $$\\mathbf{v},\\quad \\mathbf{u},\\quad \\mathbf{w}$$]@
 
-@academic[fact,aside:true,width:35%:Twenty equations became four
-Maxwell's 1865 theory of electromagnetism was written out component by component, 20 equations in all. In 1884 Heaviside rewrote it in vector notation, where one equation stands for three, and grouped it into the four Maxwell's equations known today.]@
+
 
 @academic[formula_callout:Notation and Representation
 $$\\mathbf{v} = (v_1, v_2, \\ldots, v_n)$$]@
@@ -1412,8 +1410,6 @@ $$\\mathbf{v} = (v_1, v_2, \\ldots, v_n)$$
         id: 'kind',
         lead: `A vector is one object with two faces: a size-and-direction arrow and a list of components.`,
         content: [
-          `@academic[fact,aside:true,width:35%:A photo is a single vector
-A 12-megapixel colour photo stores three brightness values per pixel, for red, green and blue, so the whole picture is one vector in $\\mathbb{R}^{36{,}000{,}000}$. Dimming it to half brightness is scalar multiplication by $\\frac{1}{2}$.]@`,
           `Each entry $v_i$ is called a component. In $\\mathbb{R}^2$, a vector has two components and can be plotted on a coordinate plane. In $\\mathbb{R}^3$, three components place it in three-dimensional space. For $n > 3$, direct visualization is no longer possible, but the algebraic framework continues to function identically. The components of a vector encode both its magnitude and its direction numerically, linking the geometric and algebraic viewpoints into a single coherent object.`,
         ],
       },

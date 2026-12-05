@@ -1351,8 +1351,6 @@ const sectionsContent={
 
 The [trigonometric form](!/complex-numbers/trigonometric-form) offers rescue. When $z = r\\text{cis}\\theta$, multiplication becomes elegant: multiply moduli, add arguments. Squaring gives $z^2 = r^2\\text{cis}(2\\theta)$. Cubing gives $z^3 = r^3\\text{cis}(3\\theta)$. The pattern suggests a general rule — and De Moivre's theorem confirms it.
 
-@academic[fact,aside:true,width:35%:A degree-45 equation solved by angles
-In 1593 Adriaan van Roomen challenged the world's mathematicians with $x^{45} - 45x^{43} + 945x^{41} - \\cdots + 45x = A$. Viète saw that the left side is $2\\sin 45\\theta$ written in terms of $x = 2\\sin\\theta$, the identity this theorem gives for $n = 45$, and listed 23 positive solutions.]@
 
 Abraham de Moivre, a French mathematician living in England, discovered this relationship in the early eighteenth century. Though he never stated the theorem in its modern form, his work on probability and trigonometric identities laid the foundation. The theorem bearing his name connects complex exponentiation to the simple operation of multiplying an angle by an integer.
 
@@ -1548,8 +1546,6 @@ All $n$ roots share the same modulus $R^{1/n}$, placing them on a circle centere
 
 The angular separation between consecutive roots is exactly $\\frac{360°}{n}$ (or $\\frac{2\\pi}{n}$ radians). The cube roots of any nonzero number sit $120°$ apart. Fourth roots sit $90°$ apart. Fifth roots sit $72°$ apart. This uniform spacing holds regardless of which nonzero number we take roots of — only the radius and starting angle vary.
 
-@academic[fact,aside:true,width:35%:A polygon's chords multiply to $n$
-In a regular $n$-gon drawn in a circle of radius $1$, the $n - 1$ segments from one corner to all the others multiply to exactly $n$: for a square, $\\sqrt{2} \\cdot 2 \\cdot \\sqrt{2} = 4$. The corners are the roots of $z^n - 1$; dividing out $z - 1$ leaves $1 + z + \\cdots + z^{n-1}$, the product of $z$ minus each other corner, and at $z = 1$ it equals $n$.]@
 
 For $n \\geq 3$, the roots form vertices of a regular $n$-gon inscribed in the circle. Cube roots give an equilateral triangle. Fourth roots give a square. Fifth roots give a regular pentagon. The polygon may appear rotated depending on the argument of the original number, but its shape is always perfectly regular.
 
@@ -2205,8 +2201,6 @@ export default function DeMoivreTheoremPage({ cubeRootsSteps, proofStepsData, fo
           `De Moivre's theorem stands among the most useful results in complex analysis. It reduces high powers to trivial calculations, enables extraction of roots, derives trigonometric identities, and appears throughout physics and engineering wherever oscillations and rotations arise.`,
           `The identities come from computing the same power in two ways. Expanding $(\\cos\\theta + i\\sin\\theta)^3$ term by term gives the real part $\\cos^3\\theta - 3\\cos\\theta\\sin^2\\theta$, while De Moivre's theorem says the real part is $\\cos 3\\theta$. Replacing $\\sin^2\\theta$ by $1 - \\cos^2\\theta$ turns this into $\\cos 3\\theta = 4\\cos^3\\theta - 3\\cos\\theta$, and the same comparison for any $n$ writes $\\cos n\\theta$ and $\\sin n\\theta$ as polynomials in $\\cos\\theta$ and $\\sin\\theta$.`,
           `Abraham de Moivre, a French mathematician living in England, discovered this relationship in the early eighteenth century. Though he never stated the theorem in its modern form, his work on probability and trigonometric identities laid the foundation. The theorem bearing his name connects complex exponentiation to the simple operation of multiplying an angle by an integer.`,
-          `@academic[fact,aside:true,width:35%:A degree-45 equation solved by angles
-In 1593 Adriaan van Roomen challenged the world's mathematicians with $x^{45} - 45x^{43} + 945x^{41} - \\cdots + 45x = A$. Viète saw that the left side is $2\\sin 45\\theta$ written in terms of $x = 2\\sin\\theta$, the identity this theorem gives for $n = 45$, and listed 23 positive solutions.]@`,
         ],
       },
       {

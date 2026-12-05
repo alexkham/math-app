@@ -932,6 +932,8 @@ import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb'
 import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import IntroSection from '@/app/components/page-components/section/IntroContentSection'
 import Sections from '@/app/components/page-components/section/Sections'
+import { withFactsSection } from '@/app/components/page-components/facts/FactsList'
+import { withRulesSection } from '@/app/components/page-components/rules/RulesList'
 import SectionTableOfContents from '@/app/components/page-components/section/SectionTableofContents'
 import '../../../pages.css'
 import Head from 'next/head'
@@ -953,6 +955,8 @@ import laMatrixNotationSheet from '@/app/components/infographics/NotationCheatSh
 // FeatureMatrix 2026-11-14: replaces the table obj2Table ("Linearity"); converted from the table's own cells.
 const fm_obj2Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Property","features":[{"id":"c1","name":"Trace","type":"text"},{"id":"c2","name":"[Determinant](!/linear-algebra/determinants)","type":"text"}],"items":[{"id":"r1","name":"Additivity","values":{"c1":"tr(A + B) = tr(A) + tr(B)","c2":"det(A + B) ≠ det(A) + det(B) in general"}},{"id":"r2","name":"Multiplicativity","values":{"c1":"tr(AB) has no simple relation to tr(A)·tr(B)","c2":"det(AB) = det(A) · det(B)"}},{"id":"r3","name":"Transpose","values":{"c1":"tr(Aᵀ) = tr(A)","c2":"det(Aᵀ) = det(A)"}},{"id":"r4","name":"Eigenvalue link","values":{"c1":"sum: λ₁ + λ₂ + ⋯ + λₙ","c2":"product: λ₁ · λ₂ · ⋯ · λₙ"}},{"id":"r5","name":"Similarity invariance","values":{"c1":"tr(P⁻¹AP) = tr(A)","c2":"det(P⁻¹AP) = det(A)"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 
 // FeatureMatrix 2026-11-14: replaces the table obj3Table ("Trace of Special Matrices"); converted from the table's own cells.
 const fm_obj3Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Matrix type","features":[{"id":"c1","name":"Defining condition","type":"text"},{"id":"c2","name":"Trace","type":"text"}],"items":[{"id":"r1","name":"[Diagonal](!/linear-algebra/matrix/types) D = diag(d₁,…,dₙ)","values":{"c1":"nonzero entries only on the diagonal","c2":"d₁ + d₂ + ⋯ + dₙ"}},{"id":"r2","name":"Scalar cI","values":{"c1":"every diagonal entry equals c","c2":"cn"}},{"id":"r3","name":"Identity Iₙ","values":{"c1":"diagonal with every diagonal entry equal to 1","c2":"n"}},{"id":"r4","name":"Skew-symmetric","values":{"c1":"Aᵀ = −A (forces zero diagonal)","c2":"0"}},{"id":"r5","name":"Idempotent","values":{"c1":"A² = A","c2":"[rank](!/linear-algebra/matrix/rank)(A)"}},{"id":"r6","name":"Nilpotent","values":{"c1":"Aᵏ = O for some k ≥ 1","c2":"0"}}]};
@@ -976,6 +980,11 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageFacts } = await import('@/app/utils/getPageFacts.mjs')
+  const pageFacts = getPageFacts('/linear-algebra/matrix/trace')
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageRules, pageTheorems } = await getPageRuleData('/linear-algebra/matrix/trace')
+
 
  const keyWords = [
   'trace of a matrix',
@@ -1489,8 +1498,8 @@ Two of these classes land on the same number. Skew-symmetric and nilpotent matri
 @academic[formula_callout:trace_cyclic_property|Trace Cyclic Property|$$\\text{tr}(AB) = \\text{tr}(BA)$$]@
 @academic[formulas_link:/linear-algebra/formulas#trace_cyclic_property]@
 
-@academic[fact,aside:true,width:35%:No other function has this property
-Every linear function $f$ on $n \\times n$ matrices with $f(AB) = f(BA)$ is a multiple of the trace. Applying the rule to matrices with a single entry $1$ forces every off-diagonal entry to count $0$ and every diagonal entry to count the same.]@
+`,
+    contentNote: `
 
 Note that $AB$ and $BA$ need not even have the same dimensions — if $A$ is $m \\times n$ and $B$ is $n \\times m$, then $AB$ is $m \\times m$ and $BA$ is $n \\times n$. The traces of these differently-sized matrices are nevertheless equal.
 
@@ -1536,6 +1545,9 @@ For a $3 \\times 3$ matrix with eigenvalues $2, -1, 4$, the trace is $5$ and the
 
 @academic[formula_callout:trace_similarity_invariance|Trace Similarity Invariance|$$\\text{tr}(P^{-1}AP) = \\text{tr}(A)$$]@
 @academic[formulas_link:/linear-algebra/formulas#trace_similarity_invariance]@
+
+`,
+    contentStep: `
 
 This follows in one step from the cyclic property: $\\text{tr}(P^{-1}AP) = \\text{tr}(APP^{-1}) = \\text{tr}(A)$.
 
@@ -1587,8 +1599,6 @@ Regardless of what $A$ and $B$ are, the commutator always has trace zero:
 @academic[formula_callout:trace_of_commutator|Trace of Commutator|$$\\text{tr}(AB - BA) = 0$$]@
 @academic[formulas_link:/linear-algebra/formulas#trace_of_commutator]@
 
-@academic[fact,aside:true,width:35%:Possible once matrices are infinite
-On polynomials, the derivative $D$ and the map $M$ that multiplies by $x$ satisfy $DM - MD = I$, because $(xf)' - xf' = f$. Quantum mechanics' position and momentum obey the same rule up to the constant $i\\hbar$, which is why no finite matrices can represent them.]@
 
 The cancellation follows from the cyclic property: $\\text{tr}(AB - BA) = \\text{tr}(AB) - \\text{tr}(BA) = 0$. This means the identity matrix $I$ can never be a commutator, since $\\text{tr}(I) = n \\neq 0$. In particular, there exist no $n \\times n$ matrices $A, B$ satisfying $AB - BA = I$ when working over the real or complex numbers with finite-dimensional matrices.
 
@@ -1906,6 +1916,9 @@ $$= A^T$$`],
 
    return {
   props: {
+    pageFacts,
+    pageRules,
+    pageTheorems,
     proofStepsData3,
     proofStepsData2,
     proofStepsData,
@@ -1931,7 +1944,9 @@ $$= A^T$$`],
    }
 
 
-export default function MatrixTracePage({ proofStepsData3, proofStepsData2, proofStepsData, pitfallData,seoData, sectionsContent, introContent, obj2Table, obj3Table, traceProperties, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { MatrixSteps }
+
+export default function MatrixTracePage({ pageFacts, pageRules, pageTheorems, proofStepsData3, proofStepsData2, proofStepsData, pitfallData,seoData, sectionsContent, introContent, obj2Table, obj3Table, traceProperties, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1979,7 +1994,12 @@ export default function MatrixTracePage({ proofStepsData3, proofStepsData2, proo
         id: 'kind',
         lead: `The trace is a single number, and only square matrices have one.`,
         content: [
-          `The trace is defined only for square matrices — a rectangular matrix has no trace.`,
+          `@academic[fact,id:trace-square-only:Trace is defined only for square matrices
+A $2 \\times 3$ matrix still has entries $a_{11}$ and $a_{22}$, but their sum means nothing. The trace is kept for square matrices because there it equals the sum of the eigenvalues and does not change under a change of basis.
+---
+builton: Trace | /linear-algebra/definitions#trace
+builton: Main diagonal | /linear-algebra/definitions#main_diagonal
+summary: A rectangular matrix has diagonal entries, but their sum means nothing.]@`,
           `For example, if $A = \\begin{pmatrix} 3 & 1 & 4 \\\\ 1 & 5 & 9 \\\\ 2 & 6 & 5 \\end{pmatrix}$, then $\\text{tr}(A) = 3 + 5 + 5 = 13$. [The off-diagonal entries play no role](https://calculatematrix.com/matrix-calculators/matrix-trace#example).`,
           `The trace of the $n \\times n$ [identity matrix](!/linear-algebra/matrix/types) is $\\text{tr}(I_n) = n$, since there are $n$ ones on the diagonal. The trace of the zero matrix is $0$.`,
           <div key={'unit-definition'} dangerouslySetInnerHTML={{ __html: demoUnits.definition }} />,
@@ -2072,6 +2092,8 @@ export default function MatrixTracePage({ proofStepsData3, proofStepsData2, proo
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-trace-of-product'} id="trace-of-product" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentNote,
           <DiagramFrame
             key={'proof-steps-trace-cyclic-property-proof'}
             id="trace-cyclic-property-proof"
@@ -2114,6 +2136,8 @@ export default function MatrixTracePage({ proofStepsData3, proofStepsData2, proo
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-similar-matrices-same-trace'} id="similar-matrices-same-trace" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentStep,
         ]
     },
     {
@@ -2252,6 +2276,9 @@ export default function MatrixTracePage({ proofStepsData3, proofStepsData2, proo
 
 ]
 
+  // Facts section goes right before the FAQ, in the side menu too.
+  const pageSections = withFactsSection(withRulesSection(genericSections, pageRules), pageFacts)
+
   return (
    <>
  <Head>
@@ -2306,7 +2333,7 @@ export default function MatrixTracePage({ proofStepsData3, proofStepsData2, proo
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Trace of a Matrix</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={pageSections}
     showSecondaryNav={true}
          secondaryNavMode="siblings"  // or "children"
          secondaryNavTitle="More in this Section"
@@ -2325,7 +2352,7 @@ export default function MatrixTracePage({ proofStepsData3, proofStepsData2, proo
         />
    <br/>
    <br/>
-   <Sections sections={genericSections}/>
+   <Sections sections={pageSections}/>
    <br/>
    <br/>
    <br/>

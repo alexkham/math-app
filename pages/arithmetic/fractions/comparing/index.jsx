@@ -1109,8 +1109,6 @@ Sorting by numerators: $7 < 8 < 9 < 10$. The order is $\\frac{7}{12} < \\frac{2}
     title: `Number Line Visualization`,
     content: `Placing fractions on a number line shows their relative positions visually. Fractions further to the right are larger.
 
-@academic[fact,aside:true,width:35%:Nothing simpler fits between $\\frac{3}{7}$ and $\\frac{4}{9}$
-Their cross products, $27$ and $28$, differ by just $1$, and for such a pair no fraction in between has a denominator below $7 + 9 = 16$. The first to fit is $\\frac{3 + 4}{7 + 9} = \\frac{7}{16}$.]@
 
 The interval from 0 to 1 can be subdivided according to any denominator. Marking fourths at $\\frac{1}{4}$, $\\frac{2}{4}$, $\\frac{3}{4}$ and thirds at $\\frac{1}{3}$, $\\frac{2}{3}$ shows that $\\frac{1}{3}$ lies between $\\frac{1}{4}$ and $\\frac{2}{4}$, confirming $\\frac{1}{4} < \\frac{1}{3} < \\frac{1}{2}$.
 

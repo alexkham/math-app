@@ -1940,8 +1940,6 @@ Division introduces a critical restriction: the denominator cannot be zero. Even
 
 The quotient $f/g$ differs from $g/f$ except at inputs where $f(x) = \\pm g(x)$, where both quotients equal $1$ or both equal $-1$.
 
-@academic[fact,aside:true,width:35%:Two $2\\pi$ waves, a quotient of period $\\pi$
-Sine and cosine each repeat every $2\\pi$, yet $\\tan x = \\frac{\\sin x}{\\cos x}$ repeats every $\\pi$. A shift by $\\pi$ flips the sign of both outputs, and the two minus signs cancel in the quotient.]@
 
 The tangent function is itself a quotient of two functions: $\\tan x = \\dfrac{\\sin x}{\\cos x}$. Sine and cosine are both defined for every real number, so the only inputs removed from its domain are the zeros of the cosine, the odd multiples of $\\dfrac{\\pi}{2}$. At every other input, the value of the tangent is read off from the two outputs at that same input.
 
@@ -2063,8 +2061,6 @@ For the sum $f + g$, the height of the combined graph at any $x$ equals the sum 
 
 Where both functions are positive, the sum is higher than either. Where one is positive and one is negative, they partially cancel. Where both are negative, the sum is more negative than either.
 
-@academic[fact,aside:true,width:35%:Two rising functions, a falling product
-Both $f(x) = x$ and $g(x) = x$ rise across all of $\\mathbb{R}$, yet their product $x^2$ falls on $(-\\infty, 0)$. There both heights are negative and shrink toward $0$, so their positive product shrinks too.]@
 
 For the product $fg$, the height at $x$ is $f(x) \\cdot g(x)$. Where both are positive or both are negative, the product is positive. Where they have opposite signs, the product is negative. Where either equals zero, the product equals zero — the [zeros](!/functions/properties) of $f$ and $g$ are zeros of $fg$.
 

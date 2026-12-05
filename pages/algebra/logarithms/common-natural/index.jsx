@@ -228,8 +228,6 @@ obj0: {
 
 Base $10$ connects directly to the decimal number system. Each power of $10$ corresponds to a place value: $10^1 = 10$, $10^2 = 100$, $10^3 = 1000$. The common logarithm inverts this relationship, reporting how many powers of ten a number contains.
 
-@academic[fact,aside:true,width:35%:Counting digits without writing them
-A whole number has one more digit than the integer part of its common logarithm. Since $\\log(2^{100}) = 100 \\cdot \\log(2) \\approx 30.1$, the number $2^{100}$ has $31$ digits.]@
 
 For powers of $10$, the values are immediate: $\\log(10) = 1$, $\\log(100) = 2$, $\\log(1000) = 3$, $\\log(0.1) = -1$, $\\log(0.01) = -2$. For other numbers, the integer part indicates the order of magnitude. Since $\\log(500) \\approx 2.699$, the number $500$ lies between $10^2 = 100$ and $10^3 = 1000$, and on a logarithmic scale it sits closer to the latter.
 
@@ -298,8 +296,6 @@ One definition comes from compound interest. If one dollar earns $100\\%$ intere
 @academic[formula_callout:The Number e
 $$e = \\lim_{n \\to \\infty} \\left(1 + \\frac{1}{n}\\right)^n$$]@
 
-@academic[fact,aside:true,width:35%:Infinite compounding, finite money
-One dollar at $100\\%$ grows to about $2.613$ dollars compounded monthly, $2.715$ daily and $2.718$ every second. However often interest is added, the balance never passes $e$ dollars.]@
 
 The limit can be followed step by step. Compounding monthly means $n = 12$, daily means $n = 365$, and once every second means $n = 31{,}536{,}000$, the number of seconds in a $365$-day year. Each step multiplies the number of compounding periods many times over, and each one pays a little more than the step before. The question is how far this growth can go as $n$ keeps increasing.
 
@@ -711,8 +707,6 @@ export default function PageTemplate({commonVsNaturalWhen, logVsLnBridge,  pitfa
         id: 'kind',
         lead: `Base 10 suits the decimal system and quantities on a human scale.`,
         content: [
-          `@academic[fact,aside:true,width:35%:Counting digits without writing them
-A whole number has one more digit than the integer part of its common logarithm. Since $\\log(2^{100}) = 100 \\cdot \\log(2) \\approx 30.1$, the number $2^{100}$ has $31$ digits.]@`,
           `Historically, common logarithms enabled calculation before electronic computers. Logarithm tables converted multiplication into addition — a far simpler operation to perform by hand. Though tables are obsolete, the notation persists, and base $10$ remains natural for human-scale quantities.`,
         ],
       },

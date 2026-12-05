@@ -933,6 +933,9 @@ import TheoremCard from '@/app/components/infographics/TheoremCard/TheoremCard'
 // FeatureMatrix 2026-11-14: replaces the table obj10Table ("The Pythagorean Theorem"); converted from the table's own cells.
 const fm_obj10Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Relation","features":[{"id":"c1","name":"Statement","type":"text"},{"id":"c2","name":"When equality holds","type":"text"},{"id":"c3","name":"What it provides","type":"text"}],"items":[{"id":"r1","name":"Cauchy–Schwarz inequality","values":{"c1":"|⟨u, v⟩| ≤ ‖u‖ · ‖v‖","c2":"u and v are parallel (one is a scalar multiple of the other)","c3":"legitimacy of the angle formula: −1 ≤ cos θ ≤ 1; bounds on inner products in any inner product space"}},{"id":"r2","name":"Triangle inequality","values":{"c1":"‖u + v‖ ≤ ‖u‖ + ‖v‖","c2":"u and v point in the same direction (one is a non-negative multiple of the other)","c3":"the induced distance d(u, v) = ‖u − v‖ satisfies the metric axioms"}},{"id":"r3","name":"Pythagorean theorem","values":{"c1":"u ⊥ v ⟹ ‖u + v‖² = ‖u‖² + ‖v‖²","c2":"always (the statement is an equality, not an inequality, valid whenever u ⊥ v)","c3":"cross terms vanish; lengths add additively across orthogonal directions, making orthogonal decompositions clean"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
 
 
 // Skills list 2026-11-14: every skill links to its how-to page in the Methods tier.
@@ -953,6 +956,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/linear-algebra/orthogonality/inner-product')
 const keyWords = [
   "inner product",
   "dot product linear algebra",
@@ -1352,9 +1357,14 @@ $$\\|\\mathbf{v}\\| = \\sqrt{\\mathbf{v} \\cdot \\mathbf{v}} = \\sqrt{v_1^2 + v_
 
 This is [the Euclidean norm](https://calculatematrix.com/vector-calculators/vector-magnitude#about) — the generalization of the Pythagorean theorem to $n$ dimensions. In $\\mathbb{R}^2$, $\\|(3, 4)\\| = \\sqrt{9 + 16} = 5$. In $\\mathbb{R}^3$, $\\|(1, 2, 2)\\| = \\sqrt{1 + 4 + 4} = 3$.
 
-@academic[rule_plain:The norm satisfies $\\|\\mathbf{v}\\| \\geq 0$ with equality only for $\\mathbf{v} = \\mathbf{0}$, and $\\|c\\mathbf{v}\\| = |c|\\|\\mathbf{v}\\|$ — scaling a vector scales its length by the absolute value of the scalar.]@
-
-A unit vector has $\\|\\mathbf{v}\\| = 1$. [Any nonzero vector can be normalized](https://calculatematrix.com/vector-calculators/unit-vector#about) — replaced by $\\hat{\\mathbf{v}} = \\mathbf{v}/\\|\\mathbf{v}\\|$, which points in the same direction with length $1$. Normalization preserves direction and discards magnitude.
+@academic[fact,id:norm-scales-by-absolute-value:Multiplying a vector by $c$ multiplies its length by $|c|$
+A negative scalar reverses a vector, so its effect on the length is easy to get wrong. $\\|c\\mathbf{v}\\|^2 = (c\\mathbf{v}) \\cdot (c\\mathbf{v}) = c^2\\, \\mathbf{v} \\cdot \\mathbf{v}$, and the square root of $c^2$ is $|c|$, which is never negative.
+---
+builton: Dot product | /linear-algebra/definitions#dot_product
+builton: Properties of the dot product | #dot-product-properties
+summary: $\\|c\\mathbf{v}\\| = |c| \\, \\|\\mathbf{v}\\|$.
+===
+A unit vector has $\\|\\mathbf{v}\\| = 1$. [Any nonzero vector can be normalized](https://calculatematrix.com/vector-calculators/unit-vector#about) — replaced by $\\hat{\\mathbf{v}} = \\mathbf{v}/\\|\\mathbf{v}\\|$, which points in the same direction with length $1$. Normalization preserves direction and discards magnitude.]@
 
 @academic[pitfall,aside:true,width:35%:Dividing by the squared length
 Dividing by $\\mathbf{v} \\cdot \\mathbf{v}$ instead of $\\|\\mathbf{v}\\|$ turns $(3, 4)$ into $(\\frac{3}{25}, \\frac{4}{25})$, a vector of length $\\frac{1}{5}$. Dividing by $\\|(3, 4)\\| = 5$ gives the unit vector $(\\frac{3}{5}, \\frac{4}{5})$.
@@ -1379,7 +1389,7 @@ $$d(\\mathbf{u}, \\mathbf{v}) = \\sqrt{(u_1 - v_1)^2 + (u_2 - v_2)^2 + \\cdots +
 
 the Euclidean distance — the straight-line separation between two points in $\\mathbb{R}^n$.
 
-@academic[rule_plain:Distance satisfies the properties of a metric: $d(\\mathbf{u}, \\mathbf{v}) \\geq 0$ with equality only when $\\mathbf{u} = \\mathbf{v}$; $d(\\mathbf{u}, \\mathbf{v}) = d(\\mathbf{v}, \\mathbf{u})$ (symmetry); and $d(\\mathbf{u}, \\mathbf{w}) \\leq d(\\mathbf{u}, \\mathbf{v}) + d(\\mathbf{v}, \\mathbf{w})$ (triangle inequality).]@
+Distance satisfies the properties of a metric: $d(\\mathbf{u}, \\mathbf{v}) \\geq 0$ with equality only when $\\mathbf{u} = \\mathbf{v}$; $d(\\mathbf{u}, \\mathbf{v}) = d(\\mathbf{v}, \\mathbf{u})$ (symmetry); and $d(\\mathbf{u}, \\mathbf{w}) \\leq d(\\mathbf{u}, \\mathbf{v}) + d(\\mathbf{v}, \\mathbf{w})$ (triangle inequality).
 
 Every inner product induces a distance through this formula, and the resulting distance always satisfies these metric properties.`,
     before: ``,
@@ -1449,10 +1459,9 @@ Writing $\\|\\mathbf{u} + \\mathbf{v}\\| = \\|\\mathbf{u}\\| + \\|\\mathbf{v}\\|
 
 A vector space equipped with an inner product is called an inner product space. Every inner product induces a norm ($\\|\\mathbf{v}\\| = \\sqrt{\\langle \\mathbf{v}, \\mathbf{v} \\rangle}$), a distance ($d(\\mathbf{u}, \\mathbf{v}) = \\|\\mathbf{u} - \\mathbf{v}\\|$), and a notion of orthogonality ($\\mathbf{u} \\perp \\mathbf{v}$ iff $\\langle \\mathbf{u}, \\mathbf{v} \\rangle = 0$).
 
-@academic[rule_theorem_plain:The Cauchy-Schwarz inequality, the triangle inequality, and the Pythagorean theorem all hold in any inner product space.]@
+The Cauchy-Schwarz inequality, the triangle inequality, and the Pythagorean theorem all hold in any inner product space. See [the Cauchy-Schwarz inequality](!#cauchy-schwarz).
 
-@academic[fact,aside:true,width:35%:No inner product gives taxicab length
-Jordan and von Neumann proved in 1935 that a length comes from an inner product exactly when $\\|\\mathbf{u} + \\mathbf{v}\\|^2 + \\|\\mathbf{u} - \\mathbf{v}\\|^2 = 2\\|\\mathbf{u}\\|^2 + 2\\|\\mathbf{v}\\|^2$ for all $\\mathbf{u}, \\mathbf{v}$. For $(1, 0)$ and $(0, 1)$ the taxicab length gives $4 + 4 = 8$ on the left and $2 + 2 = 4$ on the right.]@
+
 
 The standard dot product on $\\mathbb{R}^n$ is one inner product. But the definition admits many others, each defining a different geometry on the same set of vectors.
 
@@ -1538,8 +1547,7 @@ The theorem extends to any number of mutually orthogonal vectors: if $\\mathbf{v
 @academic[formula_callout:The Pythagorean Theorem
 $$\\|\\mathbf{v}_1 + \\mathbf{v}_2 + \\cdots + \\mathbf{v}_k\\|^2 = \\|\\mathbf{v}_1\\|^2 + \\|\\mathbf{v}_2\\|^2 + \\cdots + \\|\\mathbf{v}_k\\|^2$$]@
 
-@academic[fact,aside:true,width:35%:Pythagoras sums the reciprocal squares
-On $(-\\pi, \\pi)$, $x = 2\\left(\\sin x - \\frac{\\sin 2x}{2} + \\frac{\\sin 3x}{3} - \\cdots\\right)$. Its squared length $\\int_{-\\pi}^{\\pi} x^2\\,dx = \\frac{2\\pi^3}{3}$ is the sum of the pieces' squared lengths $\\frac{4}{n^2} \\cdot \\pi$, which gives $1 + \\frac{1}{4} + \\frac{1}{9} + \\cdots = \\frac{\\pi^2}{6}$.]@
+
 
 All cross terms vanish because every pair has dot product zero. This is not a special property of $\\mathbb{R}^2$ or $\\mathbb{R}^3$ — it holds in any inner product space. The Pythagorean theorem is a direct consequence of the inner product axioms, and it is the reason that orthogonal decompositions are so computationally clean: lengths decompose into independent, additive contributions from each perpendicular direction.
 
@@ -1867,6 +1875,7 @@ $$= 1 + 2(1) + 2 = 5$$`, `Which matches $\\|(2, 1)\\|^2 = 4 + 1 = 5$.`],
 
   return {
   props:{
+    pageTheorems,
     specialCasesData,
     proofStepsData2,
     proofStepsData,
@@ -1896,7 +1905,9 @@ $$= 1 + 2(1) + 2 = 5$$`, `Which matches $\\|(2, 1)\\|^2 = 4 + 1 = 5$.`],
 // export default function InnerProductPage({seoData,sectionsContent , introContent}) {
 const theoremTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' }
 
-export default function InnerProductPage({ specialCasesData, proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,pythagoreanCard, 
+const THEOREM_COMPONENTS = { MatrixSteps, PlaneVectors }
+
+export default function InnerProductPage({ pageTheorems, specialCasesData, proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,pythagoreanCard, 
   seoData,
   sectionsContent,
   introContent,
@@ -1957,7 +1968,7 @@ export default function InnerProductPage({ specialCasesData, proofStepsData2, pr
         lead: `Nothing is lost: the dot product is one inner product, and every theorem built on the three laws still holds for it.`,
         content: [
           `The standard dot product on $\\mathbb{R}^n$ is one inner product. But the definition admits many others, each defining a different geometry on the same set of vectors.`,
-          `@academic[rule_theorem_plain:The Cauchy-Schwarz inequality, the triangle inequality, and the Pythagorean theorem all hold in any inner product space.]@`,
+          `The Cauchy-Schwarz inequality, the triangle inequality, and the Pythagorean theorem all hold in any inner product space. See [the Cauchy-Schwarz inequality](!#cauchy-schwarz).`,
         ],
       },
       {
@@ -1966,8 +1977,6 @@ export default function InnerProductPage({ specialCasesData, proofStepsData2, pr
         content: [
           `Weighting the first coordinate twice, $\\langle \\mathbf{u}, \\mathbf{v} \\rangle = 2u_1v_1 + u_2v_2$, is also an inner product on $\\mathbb{R}^2$, and under it $(1, 0)$ has length $\\sqrt{2}$, not $1$.`,
           `Each of these geometries brings its own length, $\\|\\mathbf{v}\\| = \\sqrt{\\langle \\mathbf{v}, \\mathbf{v} \\rangle}$. Lengths can also be defined directly, with no inner product in sight. The taxicab length $|v_1| + |v_2|$ on $\\mathbb{R}^2$ adds the distances travelled along each axis, as on a street grid. It is zero only for $\\mathbf{0}$, scales by $|c|$ when the vector is multiplied by $c$, and satisfies the triangle inequality, just as a length that comes from an inner product does.`,
-          `@academic[fact,aside:true,width:35%:No inner product gives taxicab length
-Jordan and von Neumann proved in 1935 that a length comes from an inner product exactly when $\\|\\mathbf{u} + \\mathbf{v}\\|^2 + \\|\\mathbf{u} - \\mathbf{v}\\|^2 = 2\\|\\mathbf{u}\\|^2 + 2\\|\\mathbf{v}\\|^2$ for all $\\mathbf{u}, \\mathbf{v}$. For $(1, 0)$ and $(0, 1)$ the taxicab length gives $4 + 4 = 8$ on the left and $2 + 2 = 4$ on the right.]@`,
           `More inner products are collected in [examples of inner products](!/linear-algebra/orthogonality/inner-product#9).`,
         ],
       },
@@ -1995,6 +2004,7 @@ Jordan and von Neumann proved in 1935 that a length comes from an inner product 
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-dot-product-properties'} id="dot-product-properties" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {
@@ -2013,6 +2023,7 @@ Jordan and von Neumann proved in 1935 that a length comes from an inner product 
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-distance-properties'} id="distance-properties" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {
@@ -2041,6 +2052,7 @@ Jordan and von Neumann proved in 1935 that a length comes from an inner product 
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-cauchy-schwarz'} id="cauchy-schwarz" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'proof-steps-inner-product-cauchy-schwarz-proof'}
             id="inner-product-cauchy-schwarz-proof"

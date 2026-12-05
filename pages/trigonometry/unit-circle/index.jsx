@@ -2196,8 +2196,6 @@ Copying the first-quadrant value unchanged gives $\\cos 240° = \\cos 60° = \\f
 
 A useful observation: only five magnitudes ever appear as coordinates on the unit circle at standard angles: $0$, $\\frac{1}{2}$, $\\frac{\\sqrt{2}}{2}$, $\\frac{\\sqrt{3}}{2}$, and $1$. The entire unit circle diagram, with all sixteen labeled points, is built from just these five values with appropriate sign changes. Recognizing this pattern — rather than memorizing sixteen separate pairs — is the efficient path to fluency.
 
-@academic[fact,aside:true,width:35%:Rational sines only at $0°$, $30°$, $90°$
-Among whole-degree angles from $0°$ to $90°$, every other sine is irrational. The reason (Niven, 1956): at such angles $2\\cos\\theta$ solves an integer equation with leading coefficient 1, so a rational value must be a whole number from $-2$ to $2$.]@
 
 The sine values at $0°, 30°, 45°, 60°, 90°$ follow an ascending pattern: $\\frac{\\sqrt{0}}{2}, \\frac{\\sqrt{1}}{2}, \\frac{\\sqrt{2}}{2}, \\frac{\\sqrt{3}}{2}, \\frac{\\sqrt{4}}{2}$ — that is, $0, \\frac{1}{2}, \\frac{\\sqrt{2}}{2}, \\frac{\\sqrt{3}}{2}, 1$. Cosine follows the same values in reverse order. This mnemonic, while not a proof, provides a quick reconstruction of the first-quadrant values.
 

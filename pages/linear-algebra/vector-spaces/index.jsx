@@ -1014,6 +1014,9 @@ import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMa
 import TaxonomyOutline from '@/app/components/infographics/TaxonomyOutline/TaxonomyOutline'
 import FAQSection from '@/app/components/page-components/faq-component/FAQSection'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary: Catalog of Vector Spaces"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Vector space","features":[{"id":"c1","name":"Typical element","type":"text"},{"id":"c2","name":"Operations","type":"text"},{"id":"c3","name":"Dimension","type":"text"},{"id":"c4","name":"Standard basis","type":"text"},{"id":"c5","name":"Isomorphic to","type":"text"}],"items":[{"id":"r1","name":"ℝⁿ","values":{"c1":"(v₁, …, vₙ)","c2":"entry-by-entry","c3":"n","c4":"{e₁, e₂, …, eₙ}","c5":"itself (canonical model)"}},{"id":"r2","name":"𝒫ₙ (polynomials, deg ≤ n)","values":{"c1":"a₀ + a₁x + … + aₙxⁿ","c2":"ordinary polynomial + and scaling","c3":"n + 1","c4":"monomials {1, x, x², …, xⁿ}","c5":"ℝⁿ⁺¹"}},{"id":"r3","name":"𝒫 (all polynomials)","values":{"c1":"polynomial of any degree","c2":"ordinary polynomial + and scaling","c3":"∞","c4":"{1, x, x², …} (infinite)","c5":"not isomorphic to any ℝⁿ"}},{"id":"r4","name":"ℝᵐˣⁿ (real matrices)","values":{"c1":"m × n matrix","c2":"entry-by-entry","c3":"mn","c4":"matrix units {Eᵢⱼ}","c5":"ℝᵐⁿ"}},{"id":"r5","name":"C[a, b] (continuous functions on [a, b])","values":{"c1":"continuous f: [a, b] → ℝ","c2":"pointwise (f + g)(x) = f(x) + g(x)","c3":"∞","c4":"no finite basis","c5":"not isomorphic to any ℝⁿ"}},{"id":"r6","name":"Solutions of y″ + py′ + qy = 0","values":{"c1":"function y(x)","c2":"pointwise (sums of solutions are solutions)","c3":"2","c4":"any two independent solutions y₁, y₂","c5":"ℝ²"}}]};
@@ -1037,6 +1040,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/linear-algebra/vector-spaces')
 const keyWords = [
   "vector spaces",
   "vector space definition",
@@ -1271,8 +1276,7 @@ const ciPlacesTable = ciTableOpen(['objects', 'adding two', 'scaling by 3', 'the
 const sectionsContent = {
   obj1: {
     title: `What a Vector Space Is`,
-    content: `@academic[fact,aside:true,width:35%:Written in 1888, taken up in the 1920s
-Peano gave the first axiomatic definition of a vector space in 1888 and already noted that the polynomials of degree at most $n$ form a space of $n + 1$ dimensions. His book had little influence, and the axioms caught on only after Banach's 1920 dissertation.]@
+    content: `
 
 Vectors in $\\mathbb{R}^n$ can be added and scaled. So can polynomials, [matrices](!/linear-algebra/matrix), and continuous functions. A vector space is the formal name for any collection of objects where these two operations — addition and scalar multiplication — satisfy ten algebraic [axioms](!/linear-algebra/vector-spaces/axioms): closure, commutativity, associativity, the existence of a zero element, additive inverses, and the expected distributive and identity laws for scalars.
 
@@ -1296,7 +1300,12 @@ Checking a candidate set means testing each rule. Most failures happen at closur
 
 In $\\mathbb{R}^3$ the subspaces are exactly four kinds of sets: the origin alone, lines through the origin, planes through the origin, and $\\mathbb{R}^3$ itself. A plane that misses the origin, such as $z = 1$, fails the first test.
 
-@academic[rule_theorem_plain:The solution set of a homogeneous system $A\\mathbf{x} = \\mathbf{0}$ is always a subspace, while the solution set of $A\\mathbf{x} = \\mathbf{b}$ with $\\mathbf{b} \\neq \\mathbf{0}$ never is.]@
+@academic[fact,id:homogeneous-and-shifted-solution-sets:A zero right-hand side decides whether the solutions form a subspace
+Two systems with the same matrix can have solution sets of different kinds. For $A\\mathbf{x} = \\mathbf{0}$ the solutions are closed under sums and multiples, so they form a subspace. For $A\\mathbf{x} = \\mathbf{b}$ with $\\mathbf{b} \\neq \\mathbf{0}$, the sum of two solutions solves $A\\mathbf{x} = 2\\mathbf{b}$ instead, so the solutions never form one.
+---
+builton: Subspace | /linear-algebra/definitions#subspace
+builton: Homogeneous system | /linear-algebra/definitions#homogeneous_system
+summary: The solutions of $A\\mathbf{x} = \\mathbf{0}$ form a subspace; those of $A\\mathbf{x} = \\mathbf{b}$ with $\\mathbf{b} \\neq \\mathbf{0}$ do not.]@
 
 @academic[pitfall,aside:true,width:35%:Testing scaling only with positive scalars
 The quarter-plane of vectors $(x, y)$ with $x \\geq 0$ and $y \\geq 0$ contains $\\mathbf{0}$, is closed under addition, and keeps every positive multiple. But $(-1)(1, 2) = (-1, -2)$ leaves it, so it is not a subspace.
@@ -1311,7 +1320,8 @@ Running the test on a candidate set means taking arbitrary members $\\mathbf{u}$
     title: `Span`,
     content: `The [span](!/linear-algebra/vector-spaces/span) of a set of vectors is the collection of all their linear combinations $c_1\\mathbf{v}_1 + c_2\\mathbf{v}_2 + \\cdots + c_k\\mathbf{v}_k$.
 
-@academic[rule_theorem_plain:The span is always a subspace, and it is the smallest subspace that contains the given vectors.]@
+`,
+    contentAfterRule4: `
 
 Span answers a reachability question: which vectors can be built from the ones you have? In $\\mathbb{R}^3$, one nonzero vector spans a line, two vectors that are not multiples of each other span a plane, and three vectors span all of $\\mathbb{R}^3$ only when none of them lies in the plane of the other two. [Testing whether a vector](https://calculatematrix.com/vector-calculators/linear-combination#span) $\\mathbf{b}$ is in the span of the columns of a matrix $A$ is the same as asking whether $A\\mathbf{x} = \\mathbf{b}$ has a solution.`,
     before: ``,
@@ -1328,7 +1338,8 @@ No two of $(1, 0, 1)$, $(0, 1, 1)$, $(1, 1, 2)$ are multiples of each other, so 
 
 Independence measures redundancy. The vectors $(1, 0)$, $(0, 1)$ and $(1, 1)$ span $\\mathbb{R}^2$, but they are dependent, since $(1, 1) = (1, 0) + (0, 1)$; dropping any one of them leaves the span unchanged. To test vectors in $\\mathbb{R}^n$, [place them as the columns of a matrix and row reduce](https://calculatematrix.com/vector-calculators/linear-independence#algorithm): they are independent exactly when every column has a pivot.
 
-@academic[rule_corollary_plain:More than $n$ vectors in $\\mathbb{R}^n$ are always dependent.]@`,
+`,
+    contentAfterRule3: ``,
     before: ``,
     after: ``,
     link: ``,
@@ -1339,7 +1350,8 @@ Independence measures redundancy. The vectors $(1, 0)$, $(0, 1)$ and $(1, 1)$ sp
 
 The standard basis of $\\mathbb{R}^3$ is $\\mathbf{e}_1 = (1, 0, 0)$, $\\mathbf{e}_2 = (0, 1, 0)$, $\\mathbf{e}_3 = (0, 0, 1)$, but it is not the only one: $(1, 1, 0)$, $(0, 1, 1)$, $(1, 0, 1)$ is another basis.
 
-@academic[rule_theorem_plain:Every basis of a given space has the same number of vectors.]@
+`,
+    contentAfterRule2: `
 
 A basis can be found from a spanning set by removing dependent vectors, or built from an independent set by adding vectors until the span is complete.`,
     before: ``,
@@ -1352,7 +1364,7 @@ A basis can be found from a spanning set by removing dependent vectors, or built
 
 Dimension turns many questions into counting.
 
-@academic[rule_theorem_plain:In a space of dimension $n$, any $n$ independent vectors automatically span, and any $n$ spanning vectors are automatically independent, so only one of the two conditions has to be checked.]@
+In a space of dimension $n$, any $n$ independent vectors automatically span, and any $n$ spanning vectors are automatically independent, so only one of the two conditions has to be checked. See [sets of vectors and the size of a basis](!#basis-size-theorem).
 
 @academic[pitfall,aside:true,width:35%:Counting entries instead of basis vectors
 The plane $x + y + z = 0$ in $\\mathbb{R}^3$ is given dimension $3$ because its vectors have three entries. A basis is $(-1, 1, 0)$, $(-1, 0, 1)$, so the dimension is $2$.
@@ -1389,7 +1401,8 @@ Their dimensions are fixed by the [rank](!/linear-algebra/matrix/rank) $r$. The 
     title: `Isomorphism: Why Every Space Looks Like Rⁿ`,
     content: `Choosing a basis turns an abstract vector space into lists of numbers.
 
-@academic[rule_theorem_plain:The map that sends each vector to its coordinate vector is linear, one-to-one and onto, so it is an isomorphism.]@
+`,
+    contentAfterRule1: `
 
 As a result, every real vector space of dimension $n$ behaves exactly like $\\mathbb{R}^n$.
 
@@ -1400,8 +1413,7 @@ For example, the polynomial $3 - x + 2x^2$ corresponds to the column $(3, -1, 2)
   },
   obj11: {
     title: `Common Examples of Vector Spaces`,
-    content: `@academic[fact,aside:true,width:35%:Multiplication as vector addition
-With $x \\oplus y = xy$ as addition and $c \\odot x = x^c$ as scaling, the positive reals form a vector space whose zero vector is $1$ and in which the negative of $x$ is $\\frac{1}{x}$. The logarithm carries it onto $\\mathbb{R}$, so its dimension is $1$.]@
+    content: `
 
 The same axioms hold in many settings. Column vectors in $\\mathbb{R}^n$ are the model case. The space $P_n$ of polynomials of degree at most $n$ has dimension $n + 1$. The space of $m \\times n$ matrices has dimension $mn$, with a basis made of the matrices that have a single entry $1$ and zeros elsewhere. The continuous functions on an interval form an infinite-dimensional space.
 
@@ -1652,6 +1664,7 @@ $$= y(-1, 1, 0) + z(-1, 0, 1)$$`, `The vectors $(-1, 1, 0)$ and $(-1, 0, 1)$ spa
 
 return {
   props:{
+    pageTheorems,
     pitfallData,
     faqQuestions,
     vectorSpaceExamplesOutline,
@@ -1678,7 +1691,9 @@ return {
 
 const hierarchyTheme = { title: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
-export default function VectorSpacesPage({ pitfallData,vectorSpaceExamplesOutline, vectorSpaceChainLevels, seoData, sectionsContent, introContent, obj7Table, obj11Table, obj12Table, summaryTable, schemas, demoUnits, conceptIntroFigures, faqQuestions}) {
+const THEOREM_COMPONENTS = { MatrixSteps, PlaneVectors }
+
+export default function VectorSpacesPage({ pageTheorems, pitfallData,vectorSpaceExamplesOutline, vectorSpaceChainLevels, seoData, sectionsContent, introContent, obj7Table, obj11Table, obj12Table, summaryTable, schemas, demoUnits, conceptIntroFigures, faqQuestions}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1721,8 +1736,6 @@ export default function VectorSpacesPage({ pitfallData,vectorSpaceExamplesOutlin
         id: 'kind',
         lead: `A vector space is a whole collection with its rules — and anything in it counts as a vector.`,
         content: [
-          `@academic[fact,aside:true,width:35%:Written in 1888, taken up in the 1920s
-Peano gave the first axiomatic definition of a vector space in 1888 and already noted that the polynomials of degree at most $n$ form a space of $n + 1$ dimensions. His book had little influence, and the axioms caught on only after Banach's 1920 dissertation.]@`,
           `The objects in a vector space are called vectors regardless of whether they look like arrows, columns of numbers, polynomials, or functions. The power of the abstraction is that every theorem proved from the axioms alone applies to every vector space simultaneously. [Linear independence](!/linear-algebra/vector-spaces/linear-independence), [span](!/linear-algebra/vector-spaces/span), basis, [dimension](!/linear-algebra/vector-spaces/dimension), and [subspaces](!/linear-algebra/vector-spaces/subspaces) are all defined from the axioms, and their properties carry over to any setting where the axioms hold.`,
         ],
       },
@@ -1769,6 +1782,8 @@ Peano gave the first axiomatic definition of a vector space in 1888 and already 
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-span-smallest-subspace'} id="span-smallest-subspace" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule4,
         ]
     },
     {
@@ -1777,6 +1792,8 @@ Peano gave the first axiomatic definition of a vector space in 1888 and already 
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-more-than-n-dependent'} id="more-than-n-dependent" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule3,
         ]
     },
     {
@@ -1785,6 +1802,8 @@ Peano gave the first axiomatic definition of a vector space in 1888 and already 
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-basis-size-theorem'} id="basis-size-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule2,
           `@academic[punchline:A basis is a spanning set with nothing to spare, so every vector is built from it in exactly one way.]@`,
         ]
     },
@@ -1828,6 +1847,8 @@ Peano gave the first axiomatic definition of a vector space in 1888 and already 
         link:sectionsContent.obj10.link,
         content:[
           sectionsContent.obj10.content,
+          <Theorem key={'thm-coordinate-map'} id="coordinate-map" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj10.contentAfterRule1,
         ]
     },
     {
@@ -1836,6 +1857,11 @@ Peano gave the first axiomatic definition of a vector space in 1888 and already 
         link:sectionsContent.obj11.link,
         content:[
         sectionsContent.obj11.content,
+          <Theorem key={'thm-polynomials-and-functions'} id="polynomials-and-functions" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-polynomial-functions-subspace'} id="polynomial-functions-subspace" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-product-of-polynomial-functions'} id="product-of-polynomial-functions" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-indicator-is-polynomial'} id="indicator-is-polynomial" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-finite-field-all-polynomial'} id="finite-field-all-polynomial" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         <DiagramFrame
           key={'obj11-diagram'}
           id="vector-space-examples-outline"

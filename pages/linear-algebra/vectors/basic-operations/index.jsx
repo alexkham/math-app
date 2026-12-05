@@ -791,6 +791,9 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 // FeatureMatrix 2026-11-14: replaces the table obj2Table ("Properties of Addition"); converted from the table's own cells.
 const fm_obj2Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Property","features":[{"id":"c1","name":"Formula","type":"text"},{"id":"c2","name":"Note","type":"text"}],"items":[{"id":"r1","name":"Commutativity","values":{"c1":"a + b = b + a","c2":"order does not affect the sum"}},{"id":"r2","name":"Associativity","values":{"c1":"(a + b) + c = a + (b + c)","c2":"grouping does not matter; parentheses become optional"}},{"id":"r3","name":"Additive identity","values":{"c1":"a + 0 = a","c2":"the zero vector leaves any vector unchanged"}},{"id":"r4","name":"Additive inverse","values":{"c1":"a + (−a) = 0","c2":"every vector has a unique negation, same length, opposite direction"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
 
 // FeatureMatrix 2026-11-14: replaces the table obj5Table ("Properties of Scalar Multiplication"); converted from the table's own cells.
 const fm_obj5Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Property","features":[{"id":"c1","name":"Formula","type":"text"},{"id":"c2","name":"Note","type":"text"}],"items":[{"id":"r1","name":"Associativity with scalars","values":{"c1":"c(da) = (cd)a","c2":"repeated scalings collapse to a single multiplication"}},{"id":"r2","name":"Distributivity over vector addition","values":{"c1":"c(a + b) = ca + cb","c2":"a scalar spreads across each term of a vector sum"}},{"id":"r3","name":"Distributivity over scalar addition","values":{"c1":"(c + d)a = ca + da","c2":"a sum of scalars splits into two separate scalings of the same vector"}},{"id":"r4","name":"Multiplicative identity","values":{"c1":"1a = a","c2":"scaling by 1 leaves any vector unchanged"}}]};
@@ -813,6 +816,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/linear-algebra/vectors/basic-operations')
 
  const keyWords = [
   "vector addition",
@@ -1335,7 +1340,7 @@ $$c\\mathbf{a} = (ca_1,\\ ca_2,\\ \\ldots,\\ ca_n)$$
 
 The result is always a vector in the same $\\mathbb{R}^n$.
 
-@academic[rule_plain:Geometrically, scalar multiplication changes the length of the vector by a factor of $|c|$ while preserving or reversing its direction depending on the sign of $c$.]@
+Geometrically, scalar multiplication changes the length of the vector by a factor of $|c|$ while preserving or reversing its direction depending on the sign of $c$. See [a scalar multiple as a stretch](!#scalar-multiple-geometric).
 
 @academic[pitfall,aside:true,width:35%:Giving a negative scalar a negative length
 Writing $\\|-2\\mathbf{a}\\| = -2\\|\\mathbf{a}\\|$ for $\\mathbf{a} = (3, 4)$ gives a length of $-10$. But $-2\\mathbf{a} = (-6, -8)$ has length $\\sqrt{36 + 64} = 10 = |-2| \\cdot 5$; the sign only reverses the direction.
@@ -1345,8 +1350,7 @@ When $c > 0$, the scaled vector $c\\mathbf{a}$ points in the same direction as $
 
 Because scalar multiplication only ever stretches, compresses, or reverses a vector along its own line, the result $c\\mathbf{a}$ is always [parallel](!/linear-algebra/vectors/properties) to $\\mathbf{a}$ (provided $\\mathbf{a} \\neq \\mathbf{0}$). This observation becomes important later: [two vectors are parallel precisely when one is a scalar multiple of the other](https://linearalgebranotes.com/vectors/linear-independence#rule-two-vectors).
 
-@academic[fact,aside:true,width:35%:Every quadrilateral hides a parallelogram
-Joining the midpoints of the four sides of any quadrilateral, even a non-convex one, gives a parallelogram. With corners $\\mathbf{a}, \\mathbf{b}, \\mathbf{c}, \\mathbf{d}$ in order, the midpoints $\\frac{1}{2}(\\mathbf{a} + \\mathbf{b})$ and $\\frac{1}{2}(\\mathbf{b} + \\mathbf{c})$ differ by $\\frac{1}{2}(\\mathbf{c} - \\mathbf{a})$, and so do the midpoints of the other two sides.]@
+
 
 Scaling by $\\frac{1}{2}$ also locates midpoints. The point halfway between the tips of $\\mathbf{a}$ and $\\mathbf{b}$ is $\\mathbf{a} + \\frac{1}{2}(\\mathbf{b} - \\mathbf{a}) = \\frac{1}{2}(\\mathbf{a} + \\mathbf{b})$, the average of the two vectors. The arrow from one midpoint to another is then a difference of two such averages, and comparing those arrows component by component shows whether two segments are parallel and equally long, with no angles or rulers involved.`,
     before: ``,
@@ -1396,8 +1400,7 @@ Two special cases follow immediately from these rules. Setting $c = 0$ gives $0\
     title: `The Algebraic Foundation`,
     content: `Addition and scalar multiplication are not just two operations among many — they are the two operations on which the entire algebraic theory of vectors rests. Every other construction in this section is built from them. The [dot product](!/linear-algebra/vectors/dot-product) multiplies corresponding components and sums the results — a sequence of scalar multiplications followed by real-number addition. The [cross product](!/linear-algebra/vectors/cross-product) combines components through differences of pairwise products — again, scalar multiplication and addition in a specific pattern. A [linear combination](!/linear-algebra/vectors/linear-combinations) $c_1\\mathbf{v}_1 + c_2\\mathbf{v}_2 + \\cdots + c_k\\mathbf{v}_k$ is nothing more than repeated scalar multiplication followed by repeated addition.
 
-@academic[fact,aside:true,width:35%:One law follows from the other seven
-Expanding $(1 + 1)(\\mathbf{a} + \\mathbf{b})$ by each distributive law gives $\\mathbf{a} + \\mathbf{a} + \\mathbf{b} + \\mathbf{b} = \\mathbf{a} + \\mathbf{b} + \\mathbf{a} + \\mathbf{b}$. Cancelling the first $\\mathbf{a}$ and the last $\\mathbf{b}$ on both sides leaves $\\mathbf{a} + \\mathbf{b} = \\mathbf{b} + \\mathbf{a}$, so commutativity never has to be assumed.]@
+
 
 The eight properties listed on this page — four for addition and four for scalar multiplication, two of them distributive laws — are not arbitrary. Together with closure, they are precisely the axioms that define a [vector space](!/linear-algebra/vector-spaces/axioms). Any collection of objects that satisfies these rules qualifies as a vector space, whether the objects are arrows in $\\mathbb{R}^3$, polynomials, matrices, or functions. The vectors in $\\mathbb{R}^n$ studied throughout this section are [the most concrete example](https://linearalgebranotes.com/vectors/vector-addition-scalar-multiplication#rule-rn-vector-space), but the algebraic structure they exhibit extends far beyond ordered tuples of numbers.`,
     before: ``,
@@ -1664,6 +1667,7 @@ $$= |-2| \\cdot 5$$`, `The minus sign does not shrink anything; it turns $\\math
 
    return {
   props: {
+    pageTheorems,
     specialCasesData,
     formulaSummaryData,
     pitfallData,
@@ -1688,7 +1692,9 @@ $$= |-2| \\cdot 5$$`, `The minus sign does not shrink anything; it turns $\\math
   }
 }
    }
-export default function BasicVectorOperationsPage({ specialCasesData, formulaSummaryData, pitfallData,
+const THEOREM_COMPONENTS = { MatrixSteps, PlaneVectors }
+
+export default function BasicVectorOperationsPage({ pageTheorems, specialCasesData, formulaSummaryData, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -1778,6 +1784,7 @@ Reading the arrow that joins the two tips as the sum gives, for $\\mathbf{a} = (
         link:sectionsContent.obj1.link,
         content:[
           <ConceptIntro key={'obj1-intro'} data={conceptIntro} />,
+          <Theorem key={'thm-vector-sum-geometric'} id="vector-sum-geometric" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {
@@ -1809,6 +1816,7 @@ Reading the arrow that joins the two tips as the sum gives, for $\\mathbf{a} = (
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-vector-addition-properties'} id="vector-addition-properties" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <div key={'unit-sumRoutes'} dangerouslySetInnerHTML={{ __html: demoUnits.sumRoutes }} />,
           `Because the two routes always meet at the same corner, a sum of vectors can be taken in any order.`,
           <DiagramFrame
@@ -1838,6 +1846,7 @@ Reading the arrow that joins the two tips as the sum gives, for $\\mathbf{a} = (
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-scalar-multiple-geometric'} id="scalar-multiple-geometric" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'feature-matrix-basic-operations-scalar-multiplication-matrix'}
             id="basic-operations-scalar-multiplication-matrix"
@@ -1857,6 +1866,7 @@ Reading the arrow that joins the two tips as the sum gives, for $\\mathbf{a} = (
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-vector-scalar-properties'} id="vector-scalar-properties" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'special-cases-scalar-multiplication-special-cases'}
             id="scalar-multiplication-special-cases"

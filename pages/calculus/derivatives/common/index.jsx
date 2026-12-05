@@ -529,9 +529,7 @@ The sine derivative is proved from the limit definition. Expanding $\\sin(x + h)
 $$\\frac{\\sin x(\\cos h - 1) + \\cos x \\sin h}{h} = \\sin x \\cdot \\frac{\\cos h - 1}{h} + \\cos x \\cdot \\frac{\\sin h}{h}$$]@
 
 The [special limits](!/calculus/limits/special) $\\lim_{h \\to 0} \\frac{\\sin h}{h} = 1$ and $\\lim_{h \\to 0} \\frac{\\cos h - 1}{h} = 0$ yield the result: $\\cos x$.`,
-    afterProof: `@academic[fact,aside:true,width:35%:Degrees would spoil the formula
-Measured in degrees, $\\frac{d}{dx}[\\sin x^\\circ] = \\frac{\\pi}{180}\\cos x^\\circ \\approx 0.01745\\cos x^\\circ$, because $\\frac{\\sin h}{h}$ tends to $1$ only when $h$ is in radians. Radians are the one unit that makes the extra factor exactly $1$.]@
-
+    afterProof: `
 All the trigonometric formulas on this page measure $x$ in radians. On the unit circle, an angle of $h$ radians cuts off an arc of length exactly $h$, and for small $h$ the height $\\sin h$ of the arc's endpoint is almost the arc itself. That is the geometric content of $\\frac{\\sin h}{h} \\to 1$.
 
 The cosine derivative follows similarly, or by differentiating $\\cos x = \\sin(\\pi/2 - x)$ using the chain rule. The negative sign in $(\\cos x)' = -\\sin x$ is essential and a frequent source of error.

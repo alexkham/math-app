@@ -1931,6 +1931,19 @@ const MODE_OPTIONS = [
   { value: 'lightbox', label: 'Lightbox' }
 ];
 
+// One icon per open mode (24×24, stroke = currentColor).
+const svgIcon = (children) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>
+);
+const MODE_ICONS = {
+  inline: svgIcon(<><rect x="3" y="4" width="8" height="7" rx="1.5" /><rect x="13" y="4" width="8" height="7" rx="1.5" /><rect x="3" y="13" width="18" height="7" rx="1.5" /></>),
+  modal: svgIcon(<><rect x="3" y="4" width="18" height="16" rx="2" opacity="0.35" /><rect x="7" y="8" width="10" height="8" rx="1.5" /></>),
+  drawer: svgIcon(<><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M14 4v16" /></>),
+  split: svgIcon(<><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M9 4v16M5.5 8h1.5M5.5 11h1.5M5.5 14h1.5" /></>),
+  page: svgIcon(<><path d="M7 3h7l4 4v14H7z" /><path d="M14 3v4h4M10 12h5M10 16h5" /></>),
+  lightbox: svgIcon(<><rect x="6" y="5" width="12" height="14" rx="1.5" /><path d="M3 9l-1 3 1 3M21 9l1 3-1 3" /></>),
+};
+
 // ============================================================
 // HELPERS
 // ============================================================
@@ -2035,7 +2048,8 @@ function MethodsExplorer({
   whenToUseField = 'whenToUse',
   notationField = 'notation',
   metaChips = DEFAULT_META_CHIPS,
-  componentMap: userComponentMap
+  componentMap: userComponentMap,
+  defaultView = 'tabs'
 }) {
   const componentMap = useMemo(
     () => ({ ...DEFAULT_COMPONENT_MAP, ...(userComponentMap || {}) }),
@@ -2050,6 +2064,9 @@ function MethodsExplorer({
   const [openId, setOpenId] = useState(null);
   const [expandedId, setExpandedId] = useState(null);
   const [activeTab, setActiveTab] = useState(null);
+  const [viewMode, setViewMode] = useState(defaultView === 'accordion' ? 'accordion' : 'tabs');
+  const [openAcc, setOpenAcc] = useState(() => new Set());
+  const toggleAcc = (k) => setOpenAcc((prev) => { const n = new Set(prev); if (n.has(k)) n.delete(k); else n.add(k); return n; });
 
   const primaries = useMemo(() => allPrimaryCategories(items), [items]);
 
@@ -2240,8 +2257,47 @@ function MethodsExplorer({
       ? activeTab
       : entries[0][0];
 
+    const switchBar = (
+      <div className="te-view-switch-bar">
+        <span className="te-label">View</span>
+        <div className="te-view-switch">
+          <button className={viewMode === 'tabs' ? 'active' : ''} onClick={(e) => { e.stopPropagation(); setViewMode('tabs'); }} type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.5" /><path d="M3 10h18M9 5v5" /></svg>
+            Tabs
+          </button>
+          <button className={viewMode === 'accordion' ? 'active' : ''} onClick={(e) => { e.stopPropagation(); setViewMode('accordion'); }} type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="5" rx="1" /><rect x="3" y="11" width="18" height="9" rx="1" /></svg>
+            Accordion
+          </button>
+        </div>
+      </div>
+    );
+
+    if (viewMode === 'accordion') {
+      return (
+        <div className="te-tabs-area">
+          {switchBar}
+          <div className="te-acc-list">
+            {entries.map(([k, v]) => {
+              const isOpen = openAcc.has(k);
+              return (
+                <div key={k} className={`te-acc-item${isOpen ? ' open' : ''}`}>
+                  <button className="te-acc-header" onClick={(e) => { e.stopPropagation(); toggleAcc(k); }} type="button">
+                    <span className="te-acc-label">{cap(k)}</span>
+                    <span className="te-acc-chev">&#9656;</span>
+                  </button>
+                  {isOpen && <div className="te-acc-body">{renderFieldBody(v, componentMap, `acc-${k}`)}</div>}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      );
+    }
+
     return (
       <div className="te-tabs-area">
+        {switchBar}
         <div className="te-tab-bar">
           {entries.map(([k]) => (
             <button
@@ -2275,7 +2331,7 @@ function MethodsExplorer({
             )}
             <h2 className="te-detail-title">{item.name || 'Untitled'}</h2>
             {isPresent(item[summaryField]) && (
-              <p className="te-detail-summary">{String(item[summaryField])}</p>
+              <div className="te-detail-summary">{processContent(String(item[summaryField]))}</div>
             )}
           </div>
           {renderMetaChips(item)}
@@ -2315,7 +2371,7 @@ function MethodsExplorer({
           <div className="te-card-stmt"><TeX tex={stmt} display /></div>
         )}
         {isPresent(item[summaryField]) && (
-          <div className="te-card-summary">{String(item[summaryField])}</div>
+          <div className="te-card-summary">{processContent(String(item[summaryField]))}</div>
         )}
         {tags.length > 0 && (
           <div className="te-card-tags">
@@ -2546,13 +2602,23 @@ function MethodsExplorer({
         </div>
         <div className="te-mode-picker">
           <span className="te-mode-picker-label">Open as</span>
-          <select className="te-mode-select"
-            value={mode}
-            onChange={(e) => changeMode(e.target.value)}>
+          <div className="te-mode-switch" role="radiogroup" aria-label="Open as">
             {MODE_OPTIONS.map(o => (
-              <option key={o.value} value={o.value}>{o.label}</option>
+              <button
+                key={o.value}
+                type="button"
+                role="radio"
+                aria-checked={mode === o.value}
+                aria-label={o.label}
+                title={o.label}
+                className={mode === o.value ? 'active' : ''}
+                onClick={() => changeMode(o.value)}
+              >
+                {MODE_ICONS[o.value]}
+                <span className="te-mode-text">{o.label}</span>
+              </button>
             ))}
-          </select>
+          </div>
         </div>
         <span className="te-count">{sorted.length} / {items.length}</span>
       </header>
@@ -2669,13 +2735,28 @@ const CSS_TEXT = `
   font-family: var(--mono); font-size: 9.5px; text-transform: uppercase;
   letter-spacing: 0.08em; color: rgba(241,245,249,0.55);
 }
-.te-root .te-mode-select {
-  appearance: none;
-  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18);
-  color: var(--topbar-ink); font-family: inherit; font-size: 12.5px;
-  padding: 6px 22px 6px 12px; border-radius: 6px; cursor: pointer;
+.te-root .te-mode-switch {
+  display: inline-flex; align-items: stretch;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 7px; padding: 2px; gap: 2px;
 }
-.te-root .te-mode-select option { background: var(--surface); color: var(--ink); }
+.te-root .te-mode-switch button {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: transparent; border: none; border-radius: 5px;
+  color: rgba(241,245,249,0.7); font-family: inherit; font-size: 12px;
+  padding: 5px 8px; cursor: pointer; transition: background .15s, color .15s;
+}
+.te-root .te-mode-switch button:hover { background: rgba(255,255,255,0.10); color: var(--topbar-ink); }
+.te-root .te-mode-switch button.active { background: var(--topbar-ink); color: var(--topbar-bg); font-weight: 600; }
+.te-root .te-mode-switch button:focus-visible { outline: 2px solid #93c5fd; outline-offset: 1px; }
+.te-root .te-mode-switch svg { width: 15px; height: 15px; flex: none; }
+/* Only the active mode shows its name; the others show it as a tooltip. */
+.te-root .te-mode-switch .te-mode-text { display: none; white-space: nowrap; }
+.te-root .te-mode-switch button.active .te-mode-text { display: inline; }
+@media (max-width: 720px) {
+  .te-root .te-mode-picker-label { display: none; }
+  .te-root .te-mode-switch button.active .te-mode-text { display: none; }
+}
 .te-root .te-count {
   margin-left: auto; font-family: var(--mono);
   font-size: 12px; color: rgba(241,245,249,0.55);
@@ -2812,7 +2893,10 @@ const CSS_TEXT = `
 .te-root .te-card-stmt {
   padding: 6px 0; font-size: 15px; text-align: center;
   color: var(--ink);
+  max-width: 100%; overflow-x: auto; overflow-y: hidden;
 }
+/* A long formula scrolls inside the card instead of spilling out of it. */
+.te-root .te-card-stmt .katex-display { margin: 0.4em 0; }
 .te-root .te-card-summary {
   font-size: 13px; color: var(--ink-soft); line-height: 1.5;
   display: -webkit-box; -webkit-line-clamp: 3;
@@ -2883,6 +2967,7 @@ const CSS_TEXT = `
 .te-root .te-stmt-math {
   text-align: center; padding: 12px 0 4px;
   font-size: 22px; color: var(--ink);
+  max-width: 100%; overflow-x: auto; overflow-y: hidden;
 }
 .te-root .te-split-info {
   display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
@@ -2965,6 +3050,36 @@ const CSS_TEXT = `
 .te-root .te-tab-content {
   padding: 20px 28px 26px; background: var(--surface);
 }
+.te-root .te-view-switch-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 28px 10px; background: var(--surface);
+}
+.te-root .te-view-switch {
+  display: inline-flex; border: 1px solid var(--gray-200); border-radius: 6px; overflow: hidden; background: var(--surface);
+}
+.te-root .te-view-switch button {
+  font-family: inherit; font-size: 11.5px; padding: 5px 11px; background: transparent; border: none;
+  color: var(--ink-soft); cursor: pointer; border-right: 1px solid var(--gray-200);
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.te-root .te-view-switch button:last-child { border-right: none; }
+.te-root .te-view-switch button.active { background: var(--ink); color: var(--surface); }
+.te-root .te-view-switch svg { width: 12px; height: 12px; }
+.te-root .te-acc-list { display: flex; flex-direction: column; gap: 8px; padding: 4px 28px 26px; background: var(--surface); }
+.te-root .te-acc-item { border: 1px solid var(--gray-200); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.te-root .te-acc-item.open { border-color: var(--blue); }
+.te-root .te-acc-header {
+  width: 100%; display: flex; align-items: center; justify-content: space-between;
+  padding: 11px 14px; background: var(--gray-50); border: none; cursor: pointer; font-family: inherit; text-align: left;
+}
+.te-root .te-acc-item.open .te-acc-header { background: var(--blue-50); }
+.te-root .te-acc-label {
+  font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; color: var(--ink-soft);
+}
+.te-root .te-acc-item.open .te-acc-label { color: var(--blue); }
+.te-root .te-acc-chev { font-size: 11px; color: var(--muted); transition: transform .2s; }
+.te-root .te-acc-item.open .te-acc-chev { transform: rotate(90deg); color: var(--blue); }
+.te-root .te-acc-body { padding: 14px 16px; border-top: 1px solid var(--gray-200); }
 .te-root .te-tab-prose { font-size: 13.5px; color: var(--ink-soft); line-height: 1.6; }
 
 .te-root .te-assumes {

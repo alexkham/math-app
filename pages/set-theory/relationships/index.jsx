@@ -1657,8 +1657,6 @@ In the first example, the blocks $\\{1, 3\\}$, $\\{2, 4\\}$ and $\\{5\\}$ each c
 
 Partitions arise naturally in classification problems and connect to equivalence relations. The [law of total probability](!/probability/total-probability) relies on partitions: if events $B_1, B_2, \\ldots, B_n$ partition the sample space, probabilities can be computed by summing over the partition.
 
-@academic[fact,aside:true,width:35%:Fifty-two answers in an incense game
-In the Japanese game Genji-kō, players smell five incense samples and mark which were the same: a partition of a 5-element set. All 52 possible answers are named after chapters of The Tale of Genji.]@
 
 Even small sets have more partitions than a first glance suggests. The set $\\{1, 2\\}$ has two: $\\{\\{1, 2\\}\\}$, with a single block, and $\\{\\{1\\}, \\{2\\}\\}$, with two singletons. The set $\\{1, 2, 3\\}$ has five: one with a single block, three that split off one element, such as $\\{\\{1\\}, \\{2, 3\\}\\}$, and one made of three singletons. For the five-element set of the first example, the partition $\\{\\{1, 3\\}, \\{2, 4\\}, \\{5\\}\\}$ is only one of many. Each new element can join any block already formed or start a block of its own, so the number of partitions grows quickly with the size of the set.
     `,

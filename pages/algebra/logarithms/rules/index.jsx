@@ -1097,9 +1097,7 @@ Writing $\\log_2(8)$ as $\\frac{\\ln(2)}{\\ln(8)}$ puts the base on top and give
           sectionsContent.obj1.afterProof,
           <div key={'unit-product'} dangerouslySetInnerHTML={{ __html: demoUnits.product }} />,
           `Dividing inputs subtracts heights in the same way, which is the quotient rule.`,
-          `@academic[fact,aside:true,width:35%:Multiplying by adding for 350 years
-John Napier published the first table of logarithms in 1614. Such tables, and slide rules that add lengths on logarithmic scales, were the standard tool of scientists and engineers for multiplying until pocket calculators took over in the 1970s.]@
-
+          `
 The graph also suggests a way to multiply without multiplying. Suppose a table lists the common logarithm of every number to several decimal places. To find $xy$, look up $\\log(x)$ and $\\log(y)$, add the two values, and then search the table for the number whose logarithm is that sum. A long multiplication becomes one addition and three look-ups.`,
         ]
     },

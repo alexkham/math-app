@@ -1006,9 +1006,7 @@ For positive dividends, both conventions round the same direction and produce id
 
 obj3: {
   title: `Truncated Division (Round Toward Zero)`,
-  content: `@academic[fact,aside:true,width:35%:C left the sign to the compiler
-Until its 1999 standard, C let each compiler choose, so $(-7) \\% \\; 3$ could legally print $-1$ on one machine and $2$ on another. C99 settled on truncation, the rule Fortran already followed.]@
-
+  content: `
 Under truncated division, the quotient is obtained by dividing and discarding the fractional part — rounding toward zero. The remainder takes whatever sign is needed to satisfy $a = n \\cdot q + r$.
 
 @academic[example:Example
@@ -1049,8 +1047,6 @@ obj5: {
   title: `Which Convention Is Correct?`,
   content: `Both are correct. They are different definitions, not different attempts at the same definition.
 
-@academic[fact,aside:true,width:35%:Python floors for times before 1970
-Python's creator chose floored division with clocks in mind: a moment $t$ seconds after the start of 1970 has time of day $t \\bmod 86{,}400$. One second before 1970, at $t = -1$, flooring gives $86{,}399$, which is 23:59:59, while truncation gives a meaningless $-1$.]@
 
 Mathematics typically prefers floored division. Remainders stay in $\\{0, 1, \\ldots, n-1\\}$, congruence classes have a single canonical representative per class, and theoretical arguments are cleaner when remainders are non-negative.
 

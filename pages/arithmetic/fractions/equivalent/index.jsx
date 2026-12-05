@@ -924,8 +924,6 @@ This process works because multiplying by $\\frac{n}{n}$ is the same as multiply
 
 Creating equivalent fractions with a specific denominator is essential for [adding and subtracting fractions](!/arithmetic/fractions/adding-subtracting). To rewrite $\\frac{2}{3}$ with denominator 12, determine what multiplies 3 to get 12. Since $3 \\times 4 = 12$, multiply both parts by 4: $\\frac{2 \\times 4}{3 \\times 4} = \\frac{8}{12}$.
 
-@academic[fact,aside:true,width:35%:One seventh over six nines
-No power of $10$ is a multiple of $7$, but $999999 = 7 \\times 142857$ is, so $\\frac{1}{7} = \\frac{142857}{999999}$. That numerator is the repeating block of $\\frac{1}{7} = 0.142857142857\\ldots$, and every fraction whose denominator has no factor $2$ or $5$ can be written over a run of nines.]@
 
 Not every target denominator can be reached. For a fraction in simplest form, the new denominator must be a multiple of the old one, so $\\frac{1}{3}$ cannot be rewritten over $10$, $100$ or $1000$: no power of $10$ is a multiple of $3$. The same holds for $\\frac{1}{7}$, and for every fraction in simplest form whose denominator has a prime factor other than $2$ and $5$. Simplifying first matters: $\\frac{3}{6}$ can be rewritten over $10$, because it equals $\\frac{1}{2} = \\frac{5}{10}$.`,
     before: ``,
@@ -937,8 +935,6 @@ Not every target denominator can be reached. For a fraction in simplest form, th
     title: `Simplifying Fractions`,
     content: `Simplifying a fraction means dividing both numerator and denominator by a common factor. The fraction $\\frac{12}{18}$ simplifies to $\\frac{6}{9}$ by dividing both parts by 2, and further to $\\frac{2}{3}$ by dividing by 3.
 
-@academic[fact,aside:true,width:35%:Cancelling the 6s in $\\frac{16}{64}$ works
-Striking out the two 6s in $\\frac{16}{64}$ leaves $\\frac{1}{4}$, which is correct only by luck: the real common factor is $16$. Among fractions below $1$ with two-digit parts, apart from pairs like $\\frac{30}{60}$, just four survive this false cancelling: $\\frac{16}{64}$, $\\frac{19}{95}$, $\\frac{26}{65}$ and $\\frac{49}{98}$.]@
 
 The most efficient approach uses the [greatest common factor](!/arithmetic/divisibility/gcd).
 

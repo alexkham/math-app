@@ -877,8 +877,6 @@ $$x^n + a^n = (x + a)(x^{n-1} - ax^{n-2} + \\cdots + a^{n-1})$$
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
-@academic[fact,aside:true,width:35%:Nothing but $0$ and $\\pm 1$ until $105$
-In the irreducible pieces of $x^n - 1$, every coefficient is $0$, $1$ or $-1$ for all $n$ up to $104$. At $n = 105 = 3 \\cdot 5 \\cdot 7$, the first $n$ with three different odd prime factors, a piece of degree $48$ has the coefficient $-2$.]@
 
 With $a = 1$ these formulas take apart $x^n - 1$. For $n = 6$, the even-power formula gives $x^6 - 1 = (x^3 - 1)(x^3 + 1)$, and the odd-power formulas split each factor again: $x^6 - 1 = (x - 1)(x^2 + x + 1)(x + 1)(x^2 - x + 1)$. None of the four pieces factors further over the integers. Fully factored over the integers, every $x^n - 1$ breaks into such pieces, one for each divisor of $n$: here $1$, $2$, $3$ and $6$.
 
@@ -923,8 +921,6 @@ The [Fundamental Theorem of Algebra](!/complex-numbers/equations-polynomials) se
 
 @academic[rule_theorem_plain:Over the reals, the irreducible building blocks are linear polynomials and quadratic polynomials with negative discriminant ($b^2 - 4ac < 0$). Every real polynomial factors into a product of such pieces.]@
 
-@academic[fact,aside:true,width:35%:No real roots, yet $x^4 + 1$ factors
-Adding and taking away $2x^2$ makes a difference of squares: $x^4 + 1 = (x^2 + 1)^2 - (\\sqrt{2}x)^2 = (x^2 + \\sqrt{2}x + 1)(x^2 - \\sqrt{2}x + 1)$. Over the integers, $x^4 + 1$ does not factor at all.]@
 
 The rule above has a consequence for polynomials with no real roots at all. A real polynomial without real roots has no linear factor, so its pieces over the reals must all be quadratics with negative discriminant. Its complex roots come in conjugate pairs $z$ and $\\bar{z}$, and each pair gives one such real quadratic, $(x - z)(x - \\bar{z})$.
 

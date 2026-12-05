@@ -3041,6 +3041,9 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 // FeatureMatrix 2026-11-14: replaces the table obj7Table ("Orthogonal Complements"); converted from the table's own cells.
 const fm_obj7Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Ambient space","features":[{"id":"c1","name":"Complementary pair","type":"text"},{"id":"c2","name":"Dimensions sum","type":"text"},{"id":"c3","name":"Orthogonality","type":"text"},{"id":"c4","name":"Running 3×4 example (r = 2)","type":"text"}],"items":[{"id":"r1","name":"ℝⁿ (domain)","values":{"c1":"Row(A) & Null(A)","c2":"r + (n − r) = n (rank-nullity theorem)","c3":"Row(A) ⊥ Null(A)","c4":"2 + 2 = 4"}},{"id":"r2","name":"ℝᵐ (codomain)","values":{"c1":"Col(A) & Null(Aᵀ)","c2":"r + (m − r) = m (transpose analogue)","c3":"Col(A) ⊥ Null(Aᵀ)","c4":"2 + 1 = 3"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
 
 
 
@@ -3066,6 +3069,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/linear-algebra/vector-spaces/fundamental-spaces')
 const keyWords = [
   "four fundamental subspaces",
   "column space",
@@ -3575,7 +3580,8 @@ $$\\text{Col}(A) = \\{A\\mathbf{x} : \\mathbf{x} \\in \\mathbb{R}^n\\} = \\text{
 
 It is the set of all possible outputs of the [linear transformation](!/linear-algebra/transformations) $\\mathbf{x} \\mapsto A\\mathbf{x}$, and it lives in $\\mathbb{R}^m$. Its dimension is $r = \\text{rank}(A)$.
 
-@academic[rule_theorem_plain:The column space answers the solvability question: $A\\mathbf{x} = \\mathbf{b}$ has a solution if and only if $\\mathbf{b} \\in \\text{Col}(A)$.]@
+`,
+    contentAfterRule2: `
 
 Vectors outside the column space are unreachable — no input $\\mathbf{x}$ can produce them.
 
@@ -3627,7 +3633,8 @@ It lives in $\\mathbb{R}^n$ and has dimension $n - r$, where $r$ is the rank. Th
 
 [The null space measures the failure of injectivity](https://linearalgebranotes.com/maps/injective-surjective-isomorphism#rule-kernel-test).
 
-@academic[rule_plain:If $\\text{Null}(A) = \\{\\mathbf{0}\\}$, the map is injective — different inputs produce different outputs.]@
+`,
+    contentAfterRule1: `
 
 If the null space is nontrivial, the map collapses some directions to zero, and distinct inputs can produce the same output: if $A\\mathbf{x}_1 = A\\mathbf{x}_2$, then $\\mathbf{x}_1 - \\mathbf{x}_2 \\in \\text{Null}(A)$.
 
@@ -3659,12 +3666,12 @@ It lives in $\\mathbb{R}^m$ and has dimension $m - r$.
 
 The left null space measures the failure of surjectivity.
 
-@academic[rule_plain:If $\\text{Null}(A^T) = \\{\\mathbf{0}\\}$, the column space is all of $\\mathbb{R}^m$ and $A\\mathbf{x} = \\mathbf{b}$ has a solution for every $\\mathbf{b}$.]@
+`,
+    contentAfterRule2: `
 
 If the left null space is nontrivial, there are directions in $\\mathbb{R}^m$ that the column space misses.
 
-@academic[fact,aside:true,width:35%:One vector proves there is no solution
-When $\\mathbf{y}^T \\mathbf{b} \\neq 0$, the combined equation reads $0 = \\mathbf{y}^T \\mathbf{b}$, which is false, so no $\\mathbf{x}$ solves $A\\mathbf{x} = \\mathbf{b}$. Every unsolvable system has such a $\\mathbf{y}$, for example the left-null-space part of $\\mathbf{b}$, so a claim of no solution can always be checked by multiplication alone.]@
+
 
 A vector $\\mathbf{y}$ in the left null space can also be read as a list of weights for the $m$ equations of $A\\mathbf{x} = \\mathbf{b}$. Multiplying the $i$-th equation by $y_i$ and adding all of them gives the combined equation $\\mathbf{y}^T A\\mathbf{x} = \\mathbf{y}^T \\mathbf{b}$. Because $\\mathbf{y}^T A = \\mathbf{0}^T$, every unknown cancels on the left, and only the right-hand side is left to decide whether the combined equation can hold.
 
@@ -3715,7 +3722,8 @@ For the running example ($3 \\times 4$ matrix, rank $2$): the row space and null
     title: `Orthogonal Complements`,
     content: `The four subspaces pair off into [orthogonal](!/linear-algebra/orthogonality) complements.
 
-@academic[rule_theorem_plain:In $\\mathbb{R}^n$, the row space and the null space are orthogonal complements.]@
+`,
+    contentAfterRule1: `
 
 [Every vector in the null space is perpendicular to every row](https://linearalgebranotes.com/orthogonality/orthogonal-complement#rule-fundamental) of $A$, because $A\\mathbf{x} = \\mathbf{0}$ means the [dot product](!/linear-algebra/vectors/dot-product) of $\\mathbf{x}$ with each row is zero. Every vector in $\\mathbb{R}^n$ decomposes uniquely as the sum of a row-space component and a null-space component, and these two components are perpendicular.
 
@@ -3734,7 +3742,8 @@ These orthogonality relationships are not incidental — they are the structural
     title: `The Big Picture`,
     content: `The four fundamental subspaces can be arranged in a single diagram with the domain $\\mathbb{R}^n$ on one side and the codomain $\\mathbb{R}^m$ on the other.
 
-@academic[rule_theorem_plain:The matrix $A$ maps the row space onto the column space. This restriction is a bijection — every vector in the row space has a unique image in the column space, and every vector in the column space comes from exactly one row-space vector.]@
+`,
+    contentAfterRule3: `
 
 The rank $r$ is the dimension of both spaces, and [this bijection](https://linearalgebranotes.com/spaces/row-space#rule-one-to-one) is the "useful part" of the map.
 
@@ -4066,6 +4075,7 @@ $$A = \\begin{pmatrix} 1 & 0 & 1 & 2 & 0 \\\\ 0 & 1 & 1 & 0 & 3 \\end{pmatrix}$$
 
 return {
   props:{
+    pageTheorems,
     nullBasisSteps,
     dimensionAccountingBars,
     runningExampleSubspaces,
@@ -4091,7 +4101,9 @@ return {
 }
    }
 
-export default function FundamentalSubspacesPage({ nullBasisSteps, dimensionAccountingBars, runningExampleSubspaces, pitfallData,fundamentalSpacesTree, seoData, sectionsContent, introContent, obj7Table, subspacesByType, fourSubspaceCard, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { MatrixSteps, PlaneVectors }
+
+export default function FundamentalSubspacesPage({ pageTheorems, nullBasisSteps, dimensionAccountingBars, runningExampleSubspaces, pitfallData,fundamentalSpacesTree, seoData, sectionsContent, introContent, obj7Table, subspacesByType, fourSubspaceCard, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -4209,6 +4221,8 @@ $$\\dim(\\text{Row}\\,A) = \\dim(\\text{Col}\\,A) = \\text{rank}(A)$$
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-combination-as-system'} id="combination-as-system" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule2,
                   <div key={'unit-colspace'} dangerouslySetInnerHTML={{ __html: demoUnits.colspace }} />,
           `Taking the pivot columns from the reduced matrix instead is the single most common error here, and it produces the right count with the wrong vectors.`,
         ]
@@ -4228,6 +4242,8 @@ $$\\dim(\\text{Row}\\,A) = \\dim(\\text{Col}\\,A) = \\text{rank}(A)$$
         title:sectionsContent.obj4.title,
         link:sectionsContent.obj4.link,
         content:[
+          <Theorem key={'thm-trivial-null-space-injective'} id="trivial-null-space-injective" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule1,
           sectionsContent.obj4.content,
                   <div key={'unit-nullspace'} dangerouslySetInnerHTML={{ __html: demoUnits.nullspace }} />,
           `A matrix with no free columns has only the zero vector in its null space, which for a square matrix is the invertible case seen from this side.`,
@@ -4243,6 +4259,8 @@ $$\\dim(\\text{Row}\\,A) = \\dim(\\text{Col}\\,A) = \\text{rank}(A)$$
         title:sectionsContent.obj5.title,
         link:sectionsContent.obj5.link,
         content:[
+          <Theorem key={'thm-trivial-left-null-space-onto'} id="trivial-left-null-space-onto" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule2,
           sectionsContent.obj5.content,
           <div key={'unit-leftNull'} dangerouslySetInnerHTML={{ __html: demoUnits.leftNull }} />,
           `The left null space is the null space of Aᵀ, so every tool used for the null space applies to it unchanged.`,
@@ -4273,6 +4291,8 @@ $$\\dim(\\text{Row}\\,A) = \\dim(\\text{Col}\\,A) = \\text{rank}(A)$$
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-null-space-orthogonal-to-row-space'} id="null-space-orthogonal-to-row-space" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule1,
           <DiagramFrame
             key={'feature-matrix-fundamental-spaces-orthogonal-complements-matrix'}
             id="fundamental-spaces-orthogonal-complements-matrix"
@@ -4291,6 +4311,8 @@ $$\\dim(\\text{Row}\\,A) = \\dim(\\text{Col}\\,A) = \\text{rank}(A)$$
         title:sectionsContent.obj8.title,
         link:sectionsContent.obj8.link,
         content:[
+          <Theorem key={'thm-row-space-to-column-space'} id="row-space-to-column-space" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule3,
           sectionsContent.obj8.content,
           <DiagramFrame
             key={'obj8-subspace-map'}

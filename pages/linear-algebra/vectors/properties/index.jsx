@@ -1249,18 +1249,20 @@ When $c > 0$, the two vectors point in the same direction — they are parallel 
 
 Parallelism can be detected without computing the scalar $c$ explicitly. If the components of $\\mathbf{a}$ and $\\mathbf{b}$ satisfy $\\frac{a_1}{b_1} = \\frac{a_2}{b_2} = \\cdots = \\frac{a_n}{b_n}$ (with appropriate handling when a component of $\\mathbf{b}$ is zero), the vectors are parallel. Alternatively, in $\\mathbb{R}^3$, the [cross product](!/linear-algebra/vectors/cross-product) provides a definitive test: $\\mathbf{a} \\times \\mathbf{b} = \\mathbf{0}$ if and only if $\\mathbf{a}$ and $\\mathbf{b}$ are parallel.
 
-@academic[fact,aside:true,width:35%:Parallel to parallel, yet perpendicular
-$(1, 0)$ and $(0, 1)$ are each parallel to $\\mathbf{0}$ under the convention below, yet they meet at a right angle. Passing parallelism along a chain works only when the middle vector is nonzero.]@
+
 
 Among nonzero vectors, parallelism passes along a chain. If $\\mathbf{a} = c\\mathbf{b}$ and $\\mathbf{b} = d\\mathbf{w}$, then $\\mathbf{a} = (cd)\\mathbf{w}$, so a vector parallel to a vector parallel to $\\mathbf{w}$ is itself parallel to $\\mathbf{w}$. This is what lets a whole family of vectors be described as lying along one line through the origin.
 
 By convention, the zero vector is considered parallel to every vector, since $\\mathbf{0} = 0\\mathbf{b}$ for any $\\mathbf{b}$. This convention avoids the need to exclude $\\mathbf{0}$ as a special case in statements about parallelism.
 
-Parallelism is [the simplest instance of linear dependence](https://linearalgebranotes.com/vectors/linear-independence#rule-two-vectors).
-
-@academic[rule_theorem_plain:Two vectors are linearly dependent precisely when one is a scalar multiple of the other — precisely when they are parallel.]@
-
-The concept generalizes: for three or more vectors, dependence means at least one vector is a [linear combination](!/linear-algebra/vectors/linear-combinations) of the others, but for a pair, dependence reduces to parallelism.`,
+@academic[fact,id:two-vectors-dependent-parallel:Two vectors are linearly dependent exactly when they are parallel
+Dependence is defined by an equation with coefficients, which sounds far from geometry. For two vectors the equation $s\\mathbf{a} + t\\mathbf{b} = \\mathbf{0}$ with, say, $s \\neq 0$ gives $\\mathbf{a} = -\\frac{t}{s}\\mathbf{b}$. One vector is a multiple of the other, so both lie on one line through the origin.
+---
+builton: Linear independence | /linear-algebra/definitions#linear_independence
+builton: Vector | /linear-algebra/definitions#vector
+summary: For two vectors, dependent means parallel.
+===
+Parallelism is [the simplest instance of linear dependence](https://linearalgebranotes.com/vectors/linear-independence#rule-two-vectors). The concept generalizes: for three or more vectors, dependence means at least one vector is a [linear combination](!/linear-algebra/vectors/linear-combinations) of the others, but for a pair, dependence reduces to parallelism.]@`,
     before: ``,
     after: ``,
     link: '',

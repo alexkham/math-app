@@ -424,8 +424,6 @@ The ratio counts outcomes, so its result depends on which list of outcomes is ta
       set:{
         title:`Set Theory & Event Algebra`,
         content:`
-@academic[fact,aside:true,width:35%:Random numbers are almost never fractions
-Picked uniformly from $[0,1]$, a number is a fraction with probability $0$: the fractions can be listed one by one, and countably many zeros add up to $0$. Additivity stops at countable sums, so the uncountably many points of $[0,1]$ can still carry a total of $1$.]@
 
 This apparent contradiction reveals why probability theory fundamentally operates with [sets](!/set-theory) rather than isolated points. We don't manipulate individual outcomes; instead, we work with collections or groups of outcomes. An event isn't a single dot—it's a [set](!/set-theory) of possible outcomes that satisfy our condition of interest.
 
@@ -463,8 +461,6 @@ By treating [events](!/probability/events) as sets, we gain access to the full p
         before:``,
         after:``,
         description:`
-@academic[fact,aside:true,width:35%:Probability began with an unfinished game
-In 1654 Pascal and Fermat asked how to split the stakes of a game between two equal players, stopped when one needed $2$ more wins and the other $3$. Fermat imagined all $4$ possible remaining rounds played out, even past the deciding one, so that the $16$ win-loss sequences are equally likely; $11$ favor the first player, so the stakes split $11 : 5$.]@
 
 Counting is the oldest tool in probability. Long before axioms or distributions, questions about games of chance were settled by listing the equally likely ways a game could unfold and dividing the favorable cases by the total. The hard part was rarely the division; it was finding a list of cases that really are equally likely.
 

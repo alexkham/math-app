@@ -5,6 +5,7 @@ import { InlineMath, BlockMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ReactDOMServer from 'react-dom/server';
 import { FACT_COLORS, FACTS_SECTION_ID, FACT_LIST_LINK_ATTR, parseFactBlock, parseFactCard } from './factBlocks.mjs';
+import { RULE_COLORS, RULES_SECTION_ID, RULE_LIST_LINK_ATTR, parseRuleType, parseRuleBlock } from './ruleBlocks.mjs';
 
 // ─── Centralized constants for formula callouts ──────────────
 // Change these in one place to retheme all formula callouts.
@@ -242,6 +243,43 @@ export const renderAcademicBlockHTML = (
       .join('');
   };
 
+  // Like processAcademicContent, plus lists: lines starting with "- " form a bulleted list,
+  // lines starting with "1. ", "2. " … a numbered list, and lines starting with "(a) ", "(b) " …
+  // or "(i) ", "(ii) " … a labelled list. Used by rule blocks only.
+  const processListContent = (text) => {
+    if (!text) return '';
+    const out = [];
+    let list = null; // { tag, items }
+    const flush = () => {
+      if (!list) return;
+      if (list.tag === 'lbl') {
+        out.push(`<ol style="list-style:none;margin:4px 0 8px;padding-left:2.2em;">${list.items.map((it) => `<li style="margin:0 0 3px;text-indent:-2.2em;"><span style="display:inline-block;width:2.2em;text-indent:0;">${it.label}</span>${processInline(it.text)}</li>`).join('')}</ol>`);
+        list = null;
+        return;
+      }
+      const style = list.tag === 'ol' ? 'margin:4px 0 8px;padding-left:1.6em;' : 'margin:4px 0 8px;padding-left:1.3em;';
+      out.push(`<${list.tag} style="${style}">${list.items.map((it) => `<li style="margin:0 0 3px;">${processInline(it)}</li>`).join('')}</${list.tag}>`);
+      list = null;
+    };
+    text.split(/\r?\n/).forEach((raw) => {
+      const t = raw.trim();
+      const bullet = t.match(/^-\s+(.*)$/);
+      const num = t.match(/^\d+\.\s+(.*)$/);
+      // (a), (b), … or (i), (ii), … — a labelled list, as in textbooks. "(a) ⇒ (b)" lines stay text.
+      const lab = t.match(/^\(([a-z]|[ivx]+)\)\s+(?![⇒⇐⇔])(.*)$/);
+      if (bullet || num || lab) {
+        const tag = bullet ? 'ul' : num ? 'ol' : 'lbl';
+        if (!list || list.tag !== tag) { flush(); list = { tag, items: [] }; }
+        list.items.push(lab ? { label: `(${lab[1]})`, text: lab[2] } : (bullet || num)[1]);
+        return;
+      }
+      flush();
+      out.push(processAcademicContent(raw));
+    });
+    flush();
+    return out.join('');
+  };
+
   // ─── Formula callout variants (R2 sans-serif, R6 serif centered) ───
   // Content convention (3 lines):
   //   Line 1:  Title (formula name)
@@ -365,16 +403,150 @@ export const renderAcademicBlockHTML = (
     `.trim();
   }
 
-  // ─── Rules, theorems, axioms, corollaries — one quiet box, a kind tag before the title ───
-  //   rule | rule_theorem | rule_axiom | rule_corollary   first line = name, rest = statement
-  //   …_plain                                             tag only: the whole text is the statement
-  const ruleMatch = type.match(/^rule(?:_(theorem|axiom|corollary))?(_plain)?$/);
-  if (ruleMatch) {
-    const kind = (ruleMatch[1] || 'rule').toUpperCase();
-    const plain = !!ruleMatch[2];
-    const lines = content.trim().split(/\r?\n/);
-    const name = plain ? '' : processInline(lines[0].trim());
-    const statement = processAcademicContent(plain ? lines.join('\n') : lines.slice(1).join('\n'));
+  // ─── Fact-like block: shared by `fact` and titled `rule_*` blocks ───
+  //   standalone  full-width block (default)
+  //   tied        the prose after `===` and the block side by side in one light gray block,
+  //               so the reader sees which text the block belongs to
+  //   Content: title / body / `---` footer / `+++` details / `===` prose (all optional after body)
+  //   Options: id, collapsible (standalone only), width. `aside` is ignored.
+  //   cfg: colors, titleHTML, dataAttr, detailsAttr, listAttr, sectionId, listLabel, detailsLabel
+  const renderFactLike = (f, cfg) => {
+    const C = cfg.colors;
+    const titleHTML = cfg.titleHTML;
+    const content = cfg.lists ? processListContent : processAcademicContent;
+    const bodyHTML = content(f.body);
+    const linkHTML = (l) => (l.url
+      ? `<a href="${l.url}" style="color:${C.link};text-decoration:none;">${processInline(l.label)}</a>`
+      : `<span>${processInline(l.label)}</span>`);
+    const row = (label, items) => (items.length
+      ? `<div><span style="color:${C.muted};font-weight:600;margin-right:6px;">${label}</span>${items.map(linkHTML).join(' &middot; ')}</div>`
+      : '');
+    const hasFooter = f.builton.length > 0 || f.similar.length > 0;
+    const anchor = `id="${f.id}" ${cfg.dataAttr}="${f.id}"`;
+    const scroll = 'scroll-margin-top:110px;';
+    // Hidden unless the page has the list section (see FactsList).
+    const listLink = (pad) => `<div ${cfg.listAttr} style="display:none;${pad}font-size:12.5px;line-height:1.6;"><a href="#${cfg.sectionId}" style="color:${C.link};text-decoration:none;font-weight:600;">${cfg.listLabel} \u2193</a></div>`;
+
+    // Details (after `+++`): text, math, display math, links, SVG. Closed by default.
+    // SVG blocks are kept whole (not split into lines).
+    const richHTML = (text) => {
+      const svgs = [];
+      const held = String(text).replace(/<svg[\s\S]*?<\/svg>/g, (m) => { svgs.push(m); return `__FACT_SVG_${svgs.length - 1}__`; });
+      return content(held).replace(/__FACT_SVG_(\d+)__/g, (m, i) => `<div style="margin:8px 0;text-align:center;">${svgs[Number(i)]}</div>`);
+    };
+    const detailsHTML = (pad) => (f.details
+      ? `<details ${cfg.detailsAttr} style="border-top:1px dashed ${C.main};background:#ffffff;"><summary style="list-style:none;cursor:pointer;padding:10px ${pad};font-size:13.5px;font-weight:700;color:${C.link};display:flex;justify-content:space-between;align-items:center;"><span>${processInline(f.detailsLabel || cfg.detailsLabel)}</span><span style="font-size:12px;">\u25bc</span></summary><div style="padding:0 ${pad} 14px;">${richHTML(f.details)}</div></details>`
+      : '');
+
+    // Several details sections (rules: `+++ Label` lines) → tabs. No client JS: one radio input per tab,
+    // plus a closed state; a style rule scoped to this block shows the checked panel. Every panel is in the HTML.
+    const tabsHTML = (pad) => {
+      const key = String(f.id).replace(/[^A-Za-z0-9_-]/g, '-');
+      const scope = `[data-tabs-of="${key}"]`;
+      const rid = (i) => `${key}--tab-${i}`;
+      const n = f.tabs.length;
+      const css = [
+        `${scope}>input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none;}`,
+        `${scope} .ft-bar{display:flex;align-items:center;gap:4px;padding:0 ${pad};}`,
+        `${scope} .ft-tab{padding:10px 10px 8px;font-size:13.5px;font-weight:700;color:#64748b;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;}`,
+        `${scope} .ft-tab:hover{color:${C.link};}`,
+        `${scope} .ft-toggle{margin-left:auto;font-size:12px;color:${C.link};cursor:pointer;padding:10px 0 10px 10px;}`,
+        `${scope} .ft-close{display:none;}`,
+        `${scope} .ft-panel{display:none;padding:12px ${pad} 14px;}`,
+        `${scope}>input:not([id="${rid(0)}"]):checked~.ft-bar{border-bottom:1px solid #E5E7EB;}`,
+        `${scope}>input:not([id="${rid(0)}"]):checked~.ft-bar .ft-open{display:none;}`,
+        `${scope}>input:not([id="${rid(0)}"]):checked~.ft-bar .ft-close{display:inline;}`,
+        `${scope}>input:focus-visible~.ft-bar{outline:2px solid ${C.soft};}`,
+        ...f.tabs.map((t, i) => `${scope}>[id="${rid(i + 1)}"]:checked~.ft-bar [for="${rid(i + 1)}"]{color:${C.link};border-bottom-color:${C.main};}${scope}>[id="${rid(i + 1)}"]:checked~.ft-p${i + 1}{display:block;}`),
+      ].join('');
+      const inputs = [`<input type="radio" name="${key}--tabs" id="${rid(0)}" checked aria-label="Close">`]
+        .concat(f.tabs.map((t, i) => `<input type="radio" name="${key}--tabs" id="${rid(i + 1)}" aria-label="${String(t.label).replace(/"/g, '&quot;')}">`))
+        .join('');
+      const bar = `<div class="ft-bar">${f.tabs.map((t, i) => `<label class="ft-tab" for="${rid(i + 1)}">${processInline(t.label)}</label>`).join('')}`
+        + `<label class="ft-toggle ft-open" for="${rid(1)}" title="Open">\u25bc</label><label class="ft-toggle ft-close" for="${rid(0)}" title="Close">\u25b2</label></div>`;
+      const panels = f.tabs.map((t, i) => `<div class="ft-panel ft-p${i + 1}">${richHTML(t.text)}</div>`).join('');
+      return `<div ${cfg.detailsAttr} data-tabs-of="${key}" data-tab-count="${n}" style="border-top:1px dashed ${C.main};background:#ffffff;"><style>${css}</style>${inputs}${bar}${panels}</div>`;
+    };
+    const detailsPart = (pad) => (Array.isArray(f.tabs) && f.tabs.length > 1 ? tabsHTML(pad) : detailsHTML(pad));
+
+    // ── tied: prose on the left, fact on the right, one gray block ──
+    if (f.prose) {
+      const proseHTML = processAcademicContent(f.prose);
+      const footer = `<div style="padding:8px 14px 10px;background:rgba(255,255,255,0.6);border-top:1px solid ${C.soft};font-size:12.5px;line-height:1.6;">${row('Related definitions', f.builton)}${row('Similar', f.similar)}${listLink('')}</div>`;
+      return `
+      <div ${anchor} style="display:flex;flex-wrap:wrap;gap:16px;align-items:stretch;box-sizing:border-box;margin:20px 0;padding:14px;border-radius:8px;border:1px solid #E5E7EB;background:#F3F4F6;line-height:1.6;${scroll}">
+        <div style="flex:1 1 320px;min-width:0;">${proseHTML}</div>
+        <div style="flex:0 1 360px;min-width:240px;box-sizing:border-box;border-radius:8px;border:1px solid ${C.main};background:${C.bg};font-size:14px;overflow:hidden;align-self:flex-start;">
+          <div style="padding:12px 14px 10px;">
+            <div style="font-weight:bold;color:${C.title};margin-bottom:6px;">${titleHTML}</div>
+            <div>${bodyHTML}</div>
+          </div>
+          ${detailsPart('14px')}
+          ${footer}
+        </div>
+      </div>
+    `.trim();
+    }
+
+    // ── standalone: full width ──
+    const widthRuleF = customWidth && !aside ? `width:${customWidth};max-width:100%;` : 'width:100%;';
+    let marginRuleF = customWidth && !aside ? 'margin:20px auto;' : 'margin:20px 0;';
+    if (customWidth && !aside && customAlign === 'left') marginRuleF = 'margin:20px 0;';
+    if (customWidth && !aside && customAlign === 'right') marginRuleF = 'margin:20px 0 20px auto;';
+    const footerHTML = hasFooter
+      ? `<div style="padding:8px 18px 10px;background:rgba(255,255,255,0.6);border-top:1px solid ${C.soft};font-size:12.5px;line-height:1.6;display:flex;flex-wrap:wrap;gap:4px 22px;">${row('Related definitions', f.builton)}${row('Similar', f.similar)}${listLink('')}</div>`
+      : listLink('padding:0 18px 12px;');
+
+    if (collapsible) {
+      return `
+      <details ${anchor} style="display:block;box-sizing:border-box;${marginRuleF}padding:0;border-radius:8px;border:1px solid ${C.main};background:${C.bg};overflow:hidden;line-height:1.6;${widthRuleF}${scroll}">
+        <summary style="font-weight:bold;color:${C.title};padding:12px 18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;">
+          <span>${titleHTML}</span>
+          <span style="font-size:12px;color:${C.main};">\u25bc</span>
+        </summary>
+        <div style="padding:0 18px 12px;">${bodyHTML}</div>
+        ${detailsPart('18px')}
+        ${footerHTML}
+      </details>
+    `.trim();
+    }
+
+    return `
+      <div ${anchor} style="display:block;box-sizing:border-box;${marginRuleF}padding:0;border-radius:8px;border:1px solid ${C.main};background:${C.bg};overflow:hidden;line-height:1.6;${widthRuleF}${scroll}">
+        <div style="padding:16px 18px 12px;">
+          <div style="font-weight:bold;color:${C.title};margin-bottom:8px;">${titleHTML}</div>
+          <div>${bodyHTML}</div>
+        </div>
+        ${detailsPart('18px')}
+        ${footerHTML}
+      </div>
+    `.trim();
+  };
+
+  // ─── Rules, theorems, lemmas, corollaries, axioms ───
+  //   rule | rule_theorem | rule_lemma | rule_corollary | rule_axiom
+  //     titled: same structure as fact (renderFactLike), kind tag before the title, proof in +++ details
+  //   …_plain
+  //     tag only, the whole text is the statement; quiet box as wide as its text; not listed
+  const ruleType = parseRuleType(type);
+  if (ruleType && !ruleType.plain) {
+    const r = parseRuleBlock(content, ruleType.kind, customOpts);
+    const kindTag = `<span style="font-size:11px;font-weight:600;letter-spacing:0.04em;color:#ffffff;background:${RULE_COLORS.main};border-radius:4px;padding:1px 6px;margin-right:8px;vertical-align:1px;">${r.kind.toUpperCase()}</span>`;
+    return renderFactLike(r, {
+      colors: RULE_COLORS,
+      titleHTML: `${kindTag}${processInline(r.title)}`,
+      dataAttr: `data-rule data-rule-kind="${r.kind}" data-rule-id`,
+      detailsAttr: 'data-rule-details',
+      listAttr: RULE_LIST_LINK_ATTR,
+      sectionId: RULES_SECTION_ID,
+      listLabel: 'All rules on this page',
+      detailsLabel: 'Proof',
+      lists: true,
+    });
+  }
+  if (ruleType) {
+    const kind = ruleType.kind.toUpperCase();
+    const statement = processAcademicContent(content.trim());
     // No width given: the box is only as wide as its text (never wider than the column), left-aligned with the text.
     // Width given: exactly that wide; the text wraps inside it.
     const widthRule = customWidth ? `width:${customWidth};max-width:100%;` : 'width:fit-content;max-width:100%;';
@@ -384,7 +556,7 @@ export const renderAcademicBlockHTML = (
     return `
       <div style="display:block;box-sizing:border-box;${marginRule}padding:12px 16px;border-radius:8px;border:1px solid #2563EB;background-color:#E8F0FE;font-size:1rem;line-height:1.6;${widthRule}">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 6px;font-weight:bold;color:#06357A;line-height:1.4;">
-          <span style="font-size:11px;font-weight:600;letter-spacing:0.04em;color:#ffffff;background:#2563EB;border-radius:4px;padding:1px 6px;">${kind}</span>${name ? `<span>${name}</span>` : ''}
+          <span style="font-size:11px;font-weight:600;letter-spacing:0.04em;color:#ffffff;background:#2563EB;border-radius:4px;padding:1px 6px;">${kind}</span>
         </div>
         <div style="font-size:1em;line-height:1.6;">${statement}</div>
       </div>
@@ -429,92 +601,19 @@ export const renderAcademicBlockHTML = (
     `.trim();
   }
 
-  // ─── fact (Did you know) — two layouts, nothing floats ───
-  //   standalone  full-width block (default)
-  //   tied        the prose after `===` and the fact side by side in one light gray block,
-  //               so the reader sees which text the fact belongs to
-  //   Content: title / body / `---` footer / `+++` details / `===` prose (all optional after body)
-  //   Options: id, collapsible (standalone only), width. `aside` is ignored.
+  // ─── fact (Did you know) — rendered by renderFactLike ───
   if (type === 'fact') {
-    const C = FACT_COLORS;
     const f = parseFactBlock(content, customOpts);
-    const titleHTML = `${FACT_ICON}${styles.fact.label}: ${processInline(f.title)}`;
-    const bodyHTML = processAcademicContent(f.body);
-    const linkHTML = (l) => (l.url
-      ? `<a href="${l.url}" style="color:${C.link};text-decoration:none;">${processInline(l.label)}</a>`
-      : `<span>${processInline(l.label)}</span>`);
-    const row = (label, items) => (items.length
-      ? `<div><span style="color:${C.muted};font-weight:600;margin-right:6px;">${label}</span>${items.map(linkHTML).join(' &middot; ')}</div>`
-      : '');
-    const hasFooter = f.builton.length > 0 || f.similar.length > 0;
-    const anchor = `id="${f.id}" data-fact="${f.id}"`;
-    const scroll = 'scroll-margin-top:110px;';
-    // Hidden unless the page has a "Facts on this page" section (see FactsList).
-    const listLink = (pad) => `<div ${FACT_LIST_LINK_ATTR} style="display:none;${pad}font-size:12.5px;line-height:1.6;"><a href="#${FACTS_SECTION_ID}" style="color:${C.link};text-decoration:none;font-weight:600;">All facts on this page \u2193</a></div>`;
-
-    // Details (after `+++`): text, math, display math, links, SVG. Closed by default.
-    // SVG blocks are kept whole (not split into lines).
-    const richHTML = (text) => {
-      const svgs = [];
-      const held = String(text).replace(/<svg[\s\S]*?<\/svg>/g, (m) => { svgs.push(m); return `__FACT_SVG_${svgs.length - 1}__`; });
-      return processAcademicContent(held).replace(/__FACT_SVG_(\d+)__/g, (m, i) => `<div style="margin:8px 0;text-align:center;">${svgs[Number(i)]}</div>`);
-    };
-    const detailsHTML = (pad) => (f.details
-      ? `<details data-fact-details style="border-top:1px dashed ${C.main};background:#ffffff;"><summary style="list-style:none;cursor:pointer;padding:10px ${pad};font-size:13.5px;font-weight:700;color:${C.link};display:flex;justify-content:space-between;align-items:center;"><span>${processInline(f.detailsLabel || 'Explanation')}</span><span style="font-size:12px;">\u25bc</span></summary><div style="padding:0 ${pad} 14px;">${richHTML(f.details)}</div></details>`
-      : '');
-
-    // ── tied: prose on the left, fact on the right, one gray block ──
-    if (f.prose) {
-      const proseHTML = processAcademicContent(f.prose);
-      const footer = `<div style="padding:8px 14px 10px;background:rgba(255,255,255,0.6);border-top:1px solid ${C.soft};font-size:12.5px;line-height:1.6;">${row('Related definitions', f.builton)}${row('Similar', f.similar)}${listLink('')}</div>`;
-      return `
-      <div ${anchor} style="display:flex;flex-wrap:wrap;gap:16px;align-items:stretch;box-sizing:border-box;margin:20px 0;padding:14px;border-radius:8px;border:1px solid #E5E7EB;background:#F3F4F6;line-height:1.6;${scroll}">
-        <div style="flex:1 1 320px;min-width:0;">${proseHTML}</div>
-        <div style="flex:0 1 360px;min-width:240px;box-sizing:border-box;border-radius:8px;border:1px solid ${C.main};background:${C.bg};font-size:14px;overflow:hidden;align-self:flex-start;">
-          <div style="padding:12px 14px 10px;">
-            <div style="font-weight:bold;color:${C.title};margin-bottom:6px;">${titleHTML}</div>
-            <div>${bodyHTML}</div>
-          </div>
-          ${detailsHTML('14px')}
-          ${footer}
-        </div>
-      </div>
-    `.trim();
-    }
-
-    // ── standalone: full width ──
-    const widthRuleF = customWidth && !aside ? `width:${customWidth};max-width:100%;` : 'width:100%;';
-    let marginRuleF = customWidth && !aside ? 'margin:20px auto;' : 'margin:20px 0;';
-    if (customWidth && !aside && customAlign === 'left') marginRuleF = 'margin:20px 0;';
-    if (customWidth && !aside && customAlign === 'right') marginRuleF = 'margin:20px 0 20px auto;';
-    const footerHTML = hasFooter
-      ? `<div style="padding:8px 18px 10px;background:rgba(255,255,255,0.6);border-top:1px solid ${C.soft};font-size:12.5px;line-height:1.6;display:flex;flex-wrap:wrap;gap:4px 22px;">${row('Related definitions', f.builton)}${row('Similar', f.similar)}${listLink('')}</div>`
-      : listLink('padding:0 18px 12px;');
-
-    if (collapsible) {
-      return `
-      <details ${anchor} style="display:block;box-sizing:border-box;${marginRuleF}padding:0;border-radius:8px;border:1px solid ${C.main};background:${C.bg};overflow:hidden;line-height:1.6;${widthRuleF}${scroll}">
-        <summary style="font-weight:bold;color:${C.title};padding:12px 18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;">
-          <span>${titleHTML}</span>
-          <span style="font-size:12px;color:${C.main};">\u25bc</span>
-        </summary>
-        <div style="padding:0 18px 12px;">${bodyHTML}</div>
-        ${detailsHTML('18px')}
-        ${footerHTML}
-      </details>
-    `.trim();
-    }
-
-    return `
-      <div ${anchor} style="display:block;box-sizing:border-box;${marginRuleF}padding:0;border-radius:8px;border:1px solid ${C.main};background:${C.bg};overflow:hidden;line-height:1.6;${widthRuleF}${scroll}">
-        <div style="padding:16px 18px 12px;">
-          <div style="font-weight:bold;color:${C.title};margin-bottom:8px;">${titleHTML}</div>
-          <div>${bodyHTML}</div>
-        </div>
-        ${detailsHTML('18px')}
-        ${footerHTML}
-      </div>
-    `.trim();
+    return renderFactLike(f, {
+      colors: FACT_COLORS,
+      titleHTML: `${FACT_ICON}${styles.fact.label}: ${processInline(f.title)}`,
+      dataAttr: 'data-fact',
+      detailsAttr: 'data-fact-details',
+      listAttr: FACT_LIST_LINK_ATTR,
+      sectionId: FACTS_SECTION_ID,
+      listLabel: 'All facts on this page',
+      detailsLabel: 'Explanation',
+    });
   }
 
   // ─── fact_card — the rubric fact: claim, surprise, why it is true, footer ───

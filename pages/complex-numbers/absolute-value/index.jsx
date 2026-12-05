@@ -718,8 +718,6 @@ $$|z_1 \\cdot z_2| = |z_1| \\cdot |z_2|$$
 @academic[formulas_link:Browse all complex numbers formulas
 /complex-numbers/formulas]@
 
-@academic[fact,aside:true,width:35%:Sums of two squares multiply
-$5 = 1^2 + 2^2$ and $13 = 2^2 + 3^2$, so $65$ is one too: $(1 + 2i)(2 + 3i) = -4 + 7i$ gives $65 = 4^2 + 7^2$, and $(1 + 2i)(2 - 3i) = 8 + i$ gives $65 = 8^2 + 1^2$. Diophantus noted both ways of writing $65$ in the 3rd century, long before complex numbers.]@
 
 The modulus of a product equals the product of the moduli. This property, impossible to guess from the definition, emerges from the algebra of complex multiplication and finds its natural explanation in [trigonometric form](!/complex-numbers/trigonometric-form), where multiplication multiplies lengths.
 
@@ -852,8 +850,6 @@ This is equivalent to $\\big||z_1| - |z_2|\\big| \\leq |z_1 - z_2|$.`,
   before: ``,
   content: `The modulus and its inequalities serve practical purposes throughout complex analysis, from routine calculations to sophisticated proofs.
 
-@academic[fact,aside:true,width:35%:Ptolemy's theorem in one line
-The triangle inequality applied to the four-point identity below gives $|a - c||b - d| \\leq |a - b||c - d| + |a - d||b - c|$. Equality holds exactly when the points lie in this order on a circle or a line; the circle case is Ptolemy's theorem, which he used around 150 AD for his table of chords.]@
 
 Bounding provides estimates when exact computation proves difficult. Suppose we need to show that some complicated expression stays small. Rather than evaluating it precisely, apply the triangle inequality to bound its modulus by a sum of simpler terms. The product rule $|z_1 z_2| = |z_1||z_2|$ often simplifies factors further. Such estimates form the backbone of convergence proofs and error analysis.
 

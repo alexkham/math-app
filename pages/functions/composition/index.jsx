@@ -2803,8 +2803,6 @@ These are different functions with different [graphs](!/functions/graphs) and di
 
 Non-commutativity reflects the asymmetry of chained processes. Converting Celsius to Fahrenheit means multiplying by $1.8$ and then adding $32$, which sends $100$ to $212$; adding $32$ first and then multiplying gives $(100 + 32) \\cdot 1.8 = 237.6$, a wrong reading.
 
-@academic[fact,aside:true,width:35%:$2x + 1$ and $3x + 2$ commute
-Both send $-1$ to $-1$, and both orders give $6x + 5$. Two linear functions with slopes other than $1$ commute exactly when they share a fixed point, the input each one leaves unchanged.]@
 
 In rare cases, $f \\circ g = g \\circ f$. When both functions are shifts $x + p$ and $x + q$, for example, or when one function is the identity. But these are special cases, not the general rule.
 
@@ -2880,8 +2878,6 @@ Squaring twice yields the fourth power.
 
 The notation $f^2$ sometimes denotes $f \\circ f$, meaning $f$ composed with itself — not $f$ squared as a multiplication. Context determines the meaning. When clarity is needed, write $f \\circ f$ or $f(f(x))$ explicitly.
 
-@academic[fact,aside:true,width:35%:Every step doubles the error
-Writing $x = \\sin^2\\theta$ turns $4x(1 - x)$ into $\\sin^2 2\\theta$, so each step doubles the angle, and with it any error in the starting value. A computer's 16-digit start is used up after about 50 steps; from there its iterates no longer track the true ones.]@
 
 Iterated composition leads to sequences and dynamical systems. Starting with $x_0$, define $x_1 = f(x_0)$, $x_2 = f(x_1) = f(f(x_0))$, and so on. The behavior of these iterates reveals long-term dynamics of the function.
 

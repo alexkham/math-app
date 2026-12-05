@@ -957,8 +957,6 @@ Visually, a bar divided into thirds and a bar divided into fourths have differen
 
 The least common denominator (LCD) is the smallest such number, keeping arithmetic manageable. The LCD of 3 and 4 is 12. The LCD of 6 and 8 is 24.
 
-@academic[fact,aside:true,width:35%:Ninety-nine fractions that sum to $\\frac{99}{100}$
-$\\frac{1}{1 \\times 2} + \\frac{1}{2 \\times 3} + \\cdots + \\frac{1}{99 \\times 100} = \\frac{99}{100}$. Consecutive denominators share no factor, so each term equals $\\frac{1}{n} - \\frac{1}{n + 1}$ and in the long sum every middle term cancels, leaving $1 - \\frac{1}{100}$.]@
 
 Finding the LCD uses the [least common multiple](!/arithmetic/divisibility/lcm). List multiples of each denominator until a match appears, or use prime factorization for larger numbers.
 
@@ -1058,9 +1056,7 @@ To check a sum or difference that mixes whole numbers, mixed numbers and fractio
 
   obj8: {
     title: `Common Mistakes`,
-    content: `@academic[fact,aside:true,width:35%:Where tops plus bottoms is right
-A batter with $1$ hit in $2$ at-bats one day and $1$ hit in $3$ the next has $2$ hits in $5$: pooling two ratios does add tops and bottoms. So $\\frac{2}{5}$ is the combined rate of the two days, while $\\frac{1}{2} + \\frac{1}{3} = \\frac{5}{6}$ adds two amounts.]@
-
+    content: `
 Adding denominators is the most frequent error. The sum $\\frac{1}{2} + \\frac{1}{3}$ does not equal $\\frac{2}{5}$. Only numerators are added after finding a common denominator: $\\frac{3}{6} + \\frac{2}{6} = \\frac{5}{6}$.
 
 Forgetting to convert all fractions to the LCD leads to incorrect results. Each fraction must be rewritten before combining.

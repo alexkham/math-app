@@ -2079,9 +2079,7 @@ The claim is checked the way the candidates above were: take the set on the left
           sectionsContent.obj4.content,
           <div key={'unit-subsetChoices'} dangerouslySetInnerHTML={{ __html: demoUnits.subsetChoices }} />,
           `Adding one more element doubles the tree, which is why the count doubles with every element: $2^{n+1} = 2 \\cdot 2^n$.`,
-          `@academic[fact,aside:true,width:35%:Every subset, one change at a time
-Write the second copy in reverse, and each subset differs from the one before it by a single element: $\\emptyset$, $\\{a\\}$, $\\{a, b\\}$, $\\{b\\}$, $\\{b, c\\}$, $\\{a, b, c\\}$, $\\{a, c\\}$, $\\{c\\}$. Repeating the step lists the subsets of any finite set this way; Frank Gray patented the order in 1953, and rotary encoders still use it.]@
-
+          `
 The doubling can also be followed in a written list. Take the four subsets of $\\{a, b\\}$ in the order $\\emptyset$, $\\{a\\}$, $\\{a, b\\}$, $\\{b\\}$, and write the list out twice: once as it stands, and once with $c$ added to every subset. The first copy holds the four subsets of $\\{a, b, c\\}$ that leave out $c$, the second copy holds the four that contain $c$, and together the two copies hold all eight. A fourth element doubles the list to sixteen subsets in the same way, and every further element doubles it again.`,
           <DiagramFrame
             key={'feature-matrix-subsets-number-subsets-matrix'}

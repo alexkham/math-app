@@ -16,7 +16,7 @@ The visible part of the semantic site search and of the Ask AI assistant. One sh
 | `assistantClient.js` | `streamAssist()` (POST `/api/assist`, SSE parsing), `parseFrames()`, `AssistError`, `trackAssistant()` and `trackPath()` (GA4) |
 | `pageContext.js` | `currentPagePath()`, `currentPageTitle()` for the page chip and the request |
 | `navigate.js` | `navigateToUrl()`: the one way results, answer links and source chips open a page (anchor scroll, `router.push`, or a full load under the App Router) |
-| `NavSearchTrigger.jsx` | navbar entry point (field at 1024px and up, icon button below) |
+| `NavSearchTrigger.jsx` | navbar entry points: Search, Ask AI, Learning paths (labelled buttons at 1024px and up, icon buttons below) |
 | `FloatingAskButton.jsx` | the former fixed "Ask AI" pill. **No longer rendered** (2026-11-22): `learning-paths/FloatingLauncher.jsx` took its place. Kept in the repo |
 | `HeroSearch.jsx` | large opt-in field for landing and hub pages |
 | `searchConfig.js` | data only: colour tokens, kind metadata, tabs, example questions, popular links, UI strings, request settings, `ASK_SUGGESTIONS_*`, `ASSIST` |

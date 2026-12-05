@@ -1176,8 +1176,6 @@ Verifying the [distributive law](!/set-theory/rules#distributive-laws) $A \\cap 
 
 This method works for any identity involving a finite number of sets, though it constitutes a verification rather than a formal proof.
 
-@academic[fact,aside:true,width:35%:Venn drew them to test arguments
-John Venn introduced them in 1880 to check reasoning in Boole's logic, drawing every overlap and shading the ones an argument ruled out. Euler's circles, in 1761 letters to a German princess, showed only the overlaps a statement allowed.]@
 
 Checking an identity this way needs no algebra and no list of laws to remember. Each side is shaded with the inside-out steps of the previous section, and the two pictures are compared region by region. Two circles cover identities in two sets, such as De Morgan's laws, and three circles cover identities in three sets, such as the distributive law above. When the two shadings differ in even one region, that region names the elements on which the two sides disagree.
     `,
@@ -1580,9 +1578,7 @@ export default function VennDiagramsPage({ verifyIdentitySteps, shadingSteps, pi
             <FeatureMatrix data={fm_obj3Table} />
           </DiagramFrame>,
           <div key={'unit-three-sets'} dangerouslySetInnerHTML={{ __html: demoUnits.threeSets }} />,
-          `@academic[fact,aside:true,width:35%:Symmetric only for a prime number of sets
-A Venn diagram for $n$ sets that lands on itself after a $\\frac{1}{n}$ turn exists exactly when $n$ is prime. Turning moves the regions inside exactly $k$ curves around in groups of $n$, and $n$ divides $\\binom{n}{k}$ for every $0 < k < n$ only when $n$ is prime.]@
-
+          `
 Ellipses and other closed curves do give Venn diagrams for four, five and more sets. The three-circle picture has a property worth noticing: turned through a third of a full turn about its centre, it lands on itself, with each circle moving into the place of the next. A diagram with this kind of turning symmetry treats all of its sets alike, and finding such diagrams for larger numbers of sets became a research question of its own.`,
           `Eight regions for three sets, sixteen for four: the doubling is exactly why circles run out of room beyond three, and why the three-set diagram is the workhorse of the genre.`,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to fill a three-set Venn diagram](!/set-theory/methods/venn-three-sets) →@`,

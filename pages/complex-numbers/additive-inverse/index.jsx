@@ -2167,8 +2167,6 @@ For $z = 0 = 0 + 0i$, the additive inverse is:
 @academic[formula_callout:The Zero Case
 $$-0 = -0 - 0i = 0 + 0i = 0$$]@
 
-@academic[fact,aside:true,width:35%:Floating point keeps a minus zero
-The IEEE 754 standard stores $-0$ apart from $0$: the two compare equal, but the sign stays. Its designer William Kahan kept it so complex functions know which side of a cut a value came from: in Python, the square root of $-4 + 0i$ is $2i$, but that of $-4 - 0i$ is $-2i$.]@
 
 Negating zero returns zero. The equation $0 + 0 = 0$ confirms the defining property: zero added to its inverse yields zero.
 

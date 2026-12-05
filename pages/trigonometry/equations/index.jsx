@@ -1395,8 +1395,6 @@ For tangent, which has period $\\pi$ and only one solution per period, the gener
 @academic[formula_callout:General Solutions vs Restricted Solutions
 $$x = \\frac{\\pi}{4} + n\\pi, \\quad n \\in \\mathbb{Z}$$]@
 
-@academic[fact,aside:true,width:35%:Close to 2, but never 2
-With a multiple that is not whole, the sum is no longer periodic: $\\sin x + \\sin(\\sqrt{2}\\,x)$ comes as close to $2$ as you like, yet equals $2$ nowhere. Both sines would have to be $1$ at the same $x$, and that would make $\\sqrt{2}$ a fraction.]@
 
 A restricted solution lists only the solutions within a specified interval — most commonly $[0, 2\\pi)$ or $[0°, 360°)$. For $\\sin(x) = \\frac{1}{2}$ on $[0, 2\\pi)$, the answer is simply $x = \\frac{\\pi}{6}$ and $x = \\frac{5\\pi}{6}$.
 
@@ -1583,9 +1581,7 @@ On $[0, 2\\pi)$: $x = -\\frac{\\pi}{4} + \\pi = \\frac{3\\pi}{4}$ and $x = -\\fr
   },
   obj5: {
     title: `Equations Requiring Algebraic Manipulation`,
-    content: `@academic[fact,aside:true,width:35%:Press cos until the display stops
-Some equations never reduce to a basic one, such as $\\cos x = x$. It still has exactly one solution, because $x - \\cos x$ only increases, and a calculator finds it: in radian mode, press cos over and over from any start and the display settles on $0.739085\\ldots$]@
-
+    content: `
 Many trigonometric equations cannot be solved by direct inversion — they require algebraic manipulation first. The goal is to reduce the equation to one or more basic equations of the form $\\sin(x) = a$, $\\cos(x) = a$, or $\\tan(x) = a$.
 
 **Factoring.** When a product equals zero, at least one factor must be zero.
@@ -2130,8 +2126,6 @@ $$x = \\frac{\\pi}{6} + 2n\\pi \\quad \\text{or} \\quad x = \\frac{5\\pi}{6} + 2
           `@academic[formula_callout:General Solutions vs Restricted Solutions
 $$x = \\frac{\\pi}{4} + n\\pi, \\quad n \\in \\mathbb{Z}$$]@`,
           `The number of solutions per period depends on the function and the value. Sine and cosine equations with $|a| < 1$ have two solutions per period of $2\\pi$. When $|a| = 1$, there is one (at the extreme of the function). Tangent and cotangent equations have exactly one solution per period of $\\pi$. These counts multiply when the argument is a multiple angle — $\\sin(2x) = a$ has up to four solutions per $2\\pi$ interval, $\\sin(3x) = a$ has up to six, and so on.`,
-          `@academic[fact,aside:true,width:35%:Close to 2, but never 2
-With a multiple that is not whole, the sum is no longer periodic: $\\sin x + \\sin(\\sqrt{2}\\,x)$ comes as close to $2$ as you like, yet equals $2$ nowhere. Both sines would have to be $1$ at the same $x$, and that would make $\\sqrt{2}$ a fraction.]@`,
           <div key={'unit-general'} dangerouslySetInnerHTML={{ __html: demoUnits.general }} />,
           `Restricting to an interval simply selects which of these infinitely many crossings to report.`,
         ],

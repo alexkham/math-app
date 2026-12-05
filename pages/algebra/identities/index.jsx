@@ -314,8 +314,6 @@ const summaryTable = `
       title: `Squares of Binomials`,
       content: `Three identities form the foundation of nearly all polynomial work. Squaring a sum, squaring a difference, and multiplying conjugate binomials produce predictable results that appear constantly in [factoring](!/algebra/polynomials/factoring), [completing the square](!/algebra/equations/quadratic#3), simplifying rational expressions, and solving [quadratic equations](!/algebra/equations/quadratic).
 
-@academic[fact,aside:true,width:35%:A shortcut for mental multiplication
-$49 \\cdot 51 = (50 - 1)(50 + 1) = 50^2 - 1 = 2499$. Any two numbers the same distance from an easy square multiply this way, in your head.]@
 
 The middle term is what gets missed most often. Squaring $(a+b)$ does not give $a^2 + b^2$ — the cross term $2ab$ comes from the two outer-and-inner products that survive distribution. The conjugate product $(a+b)(a-b)$ is the exception: there the cross terms cancel, leaving a clean [difference of squares](!/algebra/polynomials/factoring#6) — the most heavily used factoring pattern in algebra.
 
@@ -463,8 +461,6 @@ $$a^4 + 4b^4 = (a^2 + 2ab + 2b^2)(a^2 - 2ab + 2b^2)$$]@
 
 It surfaces in number theory and contest problems where $a^4 + 4b^4$ appears and would otherwise resist factoring.
 
-@academic[fact,aside:true,width:35%:$n^4 + 4$ is almost never prime
-For every whole number $n \\geq 2$ both factors are greater than $1$, so $n^4 + 4$ is composite. The one exception is $n = 1$, where $1^4 + 4 = 5$ is prime.]@
 
 Taking $a = n$ and $b = 1$ turns the identity into a statement about whole numbers: $n^4 + 4 = (n^2 + 2n + 2)(n^2 - 2n + 2)$. For $n = 3$ it splits $85$ as $17 \\cdot 5$, and for $n = 5$ it splits $629$ as $37 \\cdot 17$. Each factor is a perfect square plus one, since $n^2 + 2n + 2 = (n + 1)^2 + 1$ and $n^2 - 2n + 2 = (n - 1)^2 + 1$, so both are positive whole numbers for every whole number $n$.
 
@@ -854,8 +850,6 @@ export default function AlgebraicIdentitiesPage({identitiesOutline, identityPitf
         lead: `An identity is a rewriting rule: either side may replace the other, whatever the values.`,
         content: [
           `In practice, $a$ and $b$ are rarely single letters. Expanding $(2x + 3)^2$ means applying the identity with $a = 2x$ and $b = 3$, and each of the three terms $a^2$, $2ab$ and $b^2$ is built from those whole expressions. The same substitution works for any binomial, whatever its two terms look like.`,
-          `@academic[fact,aside:true,width:35%:A shortcut for mental multiplication
-$49 \\cdot 51 = (50 - 1)(50 + 1) = 50^2 - 1 = 2499$. Any two numbers the same distance from an easy square multiply this way, in your head.]@`,
         ],
       },
       {

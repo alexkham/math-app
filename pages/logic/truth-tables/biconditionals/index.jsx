@@ -625,8 +625,6 @@ The truth table confirms that both sides agree in all four rows. When P and Q ma
       title: `((P ↔ Q) ∧ (Q ↔ R)) → (P ↔ R): Transitivity`,
       content: `This [tautology](!/logic/propositional-logic/semantics/tautology) establishes that logical equivalence is transitive: if P is equivalent to Q and Q is equivalent to R, then P is equivalent to R.
 
-@academic[fact,aside:true,width:35%:A ↔ chain counts its false letters
-Grouping does not matter, since (P ↔ Q) ↔ R ≡ P ↔ (Q ↔ R), yet at P = T, Q = R = F the chain P ↔ Q ↔ R is T. Because X ↔ T is X and X ↔ F is ¬X, each false letter flips the result: a chain of ↔ is true exactly when an even number of its letters are false.]@
 
 The reasoning is straightforward. P ↔ Q means P and Q share a truth value. Q ↔ R means Q and R share a truth value. Therefore P and R share a truth value, giving P ↔ R.`,
       afterProof: `Transitivity allows chaining equivalences in proofs: if you show A ↔ B, then B ↔ C, then C ↔ D, you can conclude A ↔ D. This is one of the most common proof patterns in mathematics — simplifying a complex statement step by step through a chain of equivalent forms.
@@ -670,8 +668,6 @@ Negating a proposition twice returns it to its original truth value.
 
 The truth table is trivial: when P is true, ¬P is false and ¬¬P is true — matching P. When P is false, ¬P is true and ¬¬P is false — again matching P.
 
-@academic[fact,aside:true,width:35%:Three negations shrink to one
-Intuitionistic logic refuses ¬¬P → P, yet it proves ¬¬¬P ↔ ¬P. The contrapositive of P → ¬¬P gives ¬¬¬P → ¬P, and P → ¬¬P applied to ¬P gives the converse.]@
 
 Double negation elimination (from ¬¬P infer P) is accepted in classical logic but not in intuitionistic logic, where proving ¬¬P does not constructively establish P. This distinction is fundamental to the philosophy of mathematics and the debate between classical and constructive foundations.
 

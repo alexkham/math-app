@@ -346,9 +346,7 @@ export async function getStaticProps() {
   const sectionsContent = {
     obj1: {
       title: `What Is a Logical Implication?`,
-      content: `@academic[fact,aside:true,width:35%:Even the crows argued about it
-Around 300 BC, Philo of Megara ruled that "if P then Q" is false only when P is true and Q is false, the rule behind today's table. His teacher Diodorus Cronus rejected it, and the poet Callimachus joked that even the crows on the roofs cawed about which conditionals are true.]@
-
+      content: `
 A logical [implication](!/logic/propositional-logic/semantics/implication) is a compound proposition of the form P → Q, read "if P then Q." The proposition P is the antecedent (or hypothesis) and Q is the consequent (or conclusion). The implication asserts that whenever P is true, Q must also be true.
 
 The material conditional is false in exactly one case: when the antecedent is true and the consequent is false. In every other case — including when the antecedent is false — the implication is true. This is the defining property of material implication in classical logic, and it is equivalent to the disjunction ¬P ∨ Q.
@@ -413,9 +411,7 @@ A common logical error is confusing an implication with its converse: assuming t
     },
     obj5: {
       title: `¬P → Q: Negated Antecedent`,
-      content: `@academic[fact,aside:true,width:35%:Every one-F table is an arrow
-Of the 16 truth tables on two letters, exactly 4 have a single F, and each is an implication: the F at (T, F) gives P → Q, at (F, T) Q → P, at (F, F) ¬P → Q and at (T, T) P → ¬Q. So "or" and "not both" are arrows in disguise.]@
-
+      content: `
 The [implication](!/logic/propositional-logic/semantics/implication) ¬P → Q reads "if not P then Q." By material implication, ¬P → Q ≡ ¬(¬P) ∨ Q ≡ P ∨ Q. So the negated-antecedent implication is equivalent to a simple disjunction.
 
 This form appears in reasoning where the absence of one condition guarantees another. For example, "if I don&apos;t take the bus, I walk" expresses ¬P → Q where P = "take the bus" and Q = "walk."

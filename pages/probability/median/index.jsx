@@ -2535,8 +2535,6 @@ Extreme large values drag the mean rightward. The median holds closer to the pro
 
 [Exponential distribution](!/probability/distributions/continuous/exponential): mode = $0$, median = $\\frac{\\ln(2)}{\\lambda}$, mean = $\\frac{1}{\\lambda}$
 
-@academic[fact,aside:true,width:35%:A half-life is a median
-The half-life of an isotope is the median lifetime of one atom, $\\frac{\\ln 2}{\\lambda}$. The mean lifetime $\\frac{1}{\\lambda}$ is about $1.44$ half-lives, because the few atoms that last much longer pull the average up.]@
 
 Radioactive decay produces exactly this shape. Each atom waits an exponential time before it decays, at a rate $\\lambda$ fixed by the isotope: most atoms go early, while a few survive many times longer than the rest. Tables of isotopes do not list the rate itself. They list the time by which half of a large sample has decayed.
 
@@ -2605,8 +2603,6 @@ The median minimizes the [expected value](!/probability/expected-value) of absol
 @academic[formula_callout:Properties of the Median
 $$\\text{median}(X) = \\arg\\min_m E[|X - m|]$$]@
 
-@academic[fact,aside:true,width:35%:Mean and median within one standard deviation
-For any $X$ with finite variance, $|\\mu - m| \\leq \\sigma$, however skewed the distribution. The chain is short: $|\\mu - m| \\leq E|X - m| \\leq E|X - \\mu| \\leq \\sigma$, where the middle step is the median's minimizing property.]@
 
 Among all possible values $m$, the median produces the smallest average absolute distance from $X$. This contrasts with the [mean](!/probability/expected-value), which minimizes squared deviations: $E[(X - \\mu)^2]$.
 

@@ -473,8 +473,6 @@ $$( 3 + \\sqrt{2})(3 - \\sqrt{2}) = 9 - 2 = 7$$]@
 @academic[formula_callout:Conjugates
 $$(\\sqrt{7} + \\sqrt{3})(\\sqrt{7} - \\sqrt{3}) = 7 - 3 = 4$$]@
 
-@academic[fact,aside:true,width:35%:Powers that nearly hit whole numbers
-$(1 + \\sqrt{2})^{10} \\approx 6725.99985$. Its conjugate's power $(1 - \\sqrt{2})^{10} \\approx 0.00015$ is tiny, and the two add up to exactly $6726$, since every term carrying $\\sqrt{2}$ cancels.]@
 
 The cancellation does not depend on multiplying. In $a + \\sqrt{b}$ and $a - \\sqrt{b}$, every term that carries $\\sqrt{b}$ comes with opposite signs, so the same thing happens when the two are added: $(3 + \\sqrt{2}) + (3 - \\sqrt{2}) = 6$. Squaring each and adding gives $(11 + 6\\sqrt{2}) + (11 - 6\\sqrt{2}) = 22$, and higher powers behave the same way.
 
@@ -536,8 +534,6 @@ $$(\\sqrt{x} + 3)^2 = x + 6\\sqrt{x} + 9$$]@
 @academic[formula_callout:Squaring Radical Expressions
 $$(\\sqrt{x + 1} - 2)^2 = (x + 1) - 4\\sqrt{x + 1} + 4 = x + 5 - 4\\sqrt{x + 1}$$]@
 
-@academic[fact,aside:true,width:35%:A nested root that comes apart
-Read backwards, $(\\sqrt{5} + \\sqrt{2})^2 = 7 + 2\\sqrt{10}$ says $\\sqrt{7 + 2\\sqrt{10}} = \\sqrt{5} + \\sqrt{2}$. The root inside a root unravels because $7 = 5 + 2$ and $10 = 5 \\cdot 2$.]@
 
 When solving [radical equations](!/algebra/roots/equations), squaring both sides is the primary technique for eliminating radicals. The expressions above show what results from squaring — and why squaring a binomial with a radical does not fully eliminate the radical unless conjugates are involved.
 

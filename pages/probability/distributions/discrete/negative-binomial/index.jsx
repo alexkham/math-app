@@ -1117,8 +1117,6 @@ where $\\binom{k-1}{r-1} = \\frac{(k-1)!}{(r-1)!(k-r)!}$ is the binomial coeffic
   
   * This follows from the negative binomial series expansion.
 
-@academic[fact,aside:true,width:35%:Where the negative comes from
-With $q = 1 - p$, the probabilities are exactly the terms of $p^r (1 - q)^{-r}$ expanded by Newton's binomial series. The exponent $-r$ is the negative in the name, and since $(1 - q)^{-r} = p^{-r}$, the terms add up to $p^r \\cdot p^{-r} = 1$.]@
 
 That expansion is the binomial theorem stretched beyond whole-number powers. Newton showed that $(1 + x)^n$ can be expanded for any exponent $n$, not only for $n = 1, 2, 3, \\ldots$, at the price of an infinite series in place of a finite sum. For exponents that are not positive whole numbers the expansion never stops, which is just what an unbounded support needs: one term for each possible number of trials.
 
@@ -1392,8 +1390,6 @@ The question fixes when the experiment stops, not only how many heads appear. Th
 
 Note: The geometric distribution is a special case of the negative binomial distribution where $r = 1$.
 
-@academic[fact,aside:true,width:35%:Banach's matchboxes
-When the first box turns up empty, the other still holds about $7$ matches on average, and it is empty too only about 8% of the time. A box is found empty on its $51$st pick, a negative binomial wait with $r = 51$ and $p = \\frac{1}{2}$, and a fair coin rarely keeps the two counts level that long.]@
 
 The same stopping rule drives a classic puzzle told about the mathematician Stefan Banach. He carries two matchboxes, one in each pocket, each starting with $50$ matches, and every time he needs a match he picks a pocket at random. Eventually he reaches for a match, opens a box and finds it empty, and the question is how many matches the other box holds at that moment.
       `,

@@ -925,6 +925,8 @@ import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet
 import laEigenNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/linear-algebra-eigen'
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 
 // FeatureMatrix 2026-11-14: replaces the table obj8Table ("Eigenvalues of Special Matrix Types"); converted from the table's own cells.
 const fm_obj8Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Matrix type","features":[{"id":"c1","name":"Defining property","type":"text"},{"id":"c2","name":"Eigenvalue constraint","type":"text"}],"items":[{"id":"r1","name":"[Diagonal / triangular](!/linear-algebra/matrix/types)","values":{"c1":"zeros above or below (or both) the main diagonal","c2":"eigenvalues are the diagonal entries (visible by inspection)"}},{"id":"r2","name":"Real symmetric","values":{"c1":"A = A$^{T}$","c2":"all eigenvalues are real; eigenvectors for distinct λ are [orthogonal](!/linear-algebra/orthogonality)"}},{"id":"r3","name":"Real skew-symmetric","values":{"c1":"A = −A$^{T}$","c2":"eigenvalues are zero or purely imaginary, in conjugate pairs ± bi"}},{"id":"r4","name":"Orthogonal","values":{"c1":"A$^{T}$A = I","c2":"|λ| = 1; real eigenvalues are ±1; complex eigenvalues in conjugate pairs on the unit circle"}},{"id":"r5","name":"Idempotent","values":{"c1":"A² = A","c2":"λ ∈ {0, 1}"}},{"id":"r6","name":"Nilpotent","values":{"c1":"Aᵏ = 0 for some positive integer k","c2":"all eigenvalues equal zero"}},{"id":"r7","name":"Involutory","values":{"c1":"A² = I","c2":"λ ∈ {+1, −1}"}},{"id":"r8","name":"Positive definite (symmetric)","values":{"c1":"x$^{T}$A x > 0 for every nonzero x, with A symmetric","c2":"all eigenvalues strictly positive"}}]};
@@ -947,6 +949,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/linear-algebra/eigen/properties')
 const keyWords = [
   "eigenvalue properties",
   "eigenvector properties",
@@ -1518,8 +1522,7 @@ The eigenvectors are generally different. If $\\mathbf{v}$ is a right eigenvecto
 
 [Diagonal](!/linear-algebra/matrix/types) and [triangular](!/linear-algebra/matrix/types) matrices have their eigenvalues on the diagonal — immediately visible.
 
-@academic[fact,aside:true,width:35%:Gershgorin's discs locate the eigenvalues
-Every eigenvalue lies within $R_i$ of some diagonal entry $a_{ii}$, where $R_i$ is the sum of $|a_{ij}|$ over the rest of row $i$: look at the row where its eigenvector has the largest entry. For the matrix beside, the discs $|z - 10| \\leq 1$ and $|z + 5| \\leq 2$ do not meet, so each holds one eigenvalue, found without solving anything.]@
+
 
 Away from these two types the diagonal entries are no longer the eigenvalues, but they are often close to them.
 
@@ -1560,7 +1563,7 @@ Positive definite [symmetric](!/linear-algebra/matrix/types) matrices [have all 
   },
   obj10: {
     title: `Similar Matrices and Spectral Invariants`,
-    content: `@academic[rule_theorem_plain:[Similar](!/linear-algebra/transformations/basis-change) matrices share every spectral property: eigenvalues, algebraic multiplicities, geometric multiplicities, and the characteristic polynomial are all identical.]@
+    content: `[Similar](!/linear-algebra/transformations/basis-change) matrices share every spectral property: eigenvalues, algebraic multiplicities, geometric multiplicities, and the characteristic polynomial are all identical.
 
 If $B = P^{-1}AP$ and $\\mathbf{v}$ is an eigenvector of $A$ with eigenvalue $\\lambda$, then $P^{-1}\\mathbf{v}$ is an eigenvector of $B$ with the same eigenvalue: $B(P^{-1}\\mathbf{v}) = P^{-1}AP(P^{-1}\\mathbf{v}) = P^{-1}A\\mathbf{v} = P^{-1}\\lambda\\mathbf{v} = \\lambda(P^{-1}\\mathbf{v})$.`,
     afterProof: `@academic[pitfall,aside:true,width:35%:Reading the theorem backwards
@@ -1571,8 +1574,7 @@ The eigenvalues stay the same; the eigenvectors transform by $P^{-1}$. This is c
 
 The [trace](!/linear-algebra/matrix/trace) and [determinant](!/linear-algebra/determinants) are derivable from the eigenvalues, and the [rank](!/linear-algebra/matrix/rank) is $n$ minus the geometric multiplicity of $0$, so their invariance under similarity is a corollary of the theorem above.
 
-@academic[fact,aside:true,width:35%:$AB$ and $BA$ share eigenvalues anyway
-$AB$ and $BA$ have the same characteristic polynomial for any two square matrices, similar or not: replace $A$ by the invertible $A + tI$ and let $t \\to 0$. For the pair beside, $AB$ and $BA$ both have eigenvalues $0, 0$.]@
+
 
 Products of two matrices are a natural place to apply the theorem. When $A$ is invertible, $BA = A^{-1}(AB)A$, so $BA$ is similar to $AB$ and the two share every spectral property listed above. When neither factor is invertible, the argument fails, and so can the similarity: for $A = \\begin{pmatrix} 1 & 0 \\\\ 0 & 0 \\end{pmatrix}$ and $B = \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$, the products are $AB = B$ and $BA = 0$, and the only matrix similar to the zero matrix is the zero matrix itself.`,
     before: ``,
@@ -1910,6 +1912,7 @@ $$P^{-1}(2I)P = 2P^{-1}P = 2I$$`, `So the only matrix similar to $2I$ is $2I$ it
 
    return {
   props: {
+    pageTheorems,
     proofStepsData6,
     proofStepsData5,
     proofStepsData4,
@@ -1938,7 +1941,9 @@ $$P^{-1}(2I)P = 2P^{-1}P = 2I$$`, `So the only matrix similar to $2I$ is $2I$ it
    }
 
 
-export default function EigenvaluePropertiesPage({ proofStepsData6, proofStepsData5, proofStepsData4, proofStepsData3, proofStepsData2, proofStepsData, pitfallData,
+const THEOREM_COMPONENTS = { MatrixSteps }
+
+export default function EigenvaluePropertiesPage({ pageTheorems, proofStepsData6, proofStepsData5, proofStepsData4, proofStepsData3, proofStepsData2, proofStepsData, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -2177,6 +2182,8 @@ export default function EigenvaluePropertiesPage({ proofStepsData6, proofStepsDa
         link:sectionsContent.obj9.link,
         content:[
           sectionsContent.obj9.content,
+          <Theorem key={'thm-distinct-eigenvalues-independent'} id="distinct-eigenvalues-independent" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-at-most-n-eigenvalues'} id="at-most-n-eigenvalues" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'proof-steps-distinct-eigenvectors-independence-proof'}
             id="distinct-eigenvectors-independence-proof"
@@ -2199,6 +2206,8 @@ export default function EigenvaluePropertiesPage({ proofStepsData6, proofStepsDa
         link:sectionsContent.obj10.link,
         content:[
           sectionsContent.obj10.content,
+          <Theorem key={'thm-similar-same-spectrum'} id="similar-same-spectrum" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-map-and-matrix-eigenvalues'} id="map-and-matrix-eigenvalues" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'proof-steps-similar-matrices-eigenvector-proof'}
             id="similar-matrices-eigenvector-proof"

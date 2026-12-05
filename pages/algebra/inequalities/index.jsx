@@ -615,8 +615,6 @@ Multiplying or dividing both sides by a positive number also preserves the direc
 
 Multiplying or dividing both sides by a negative number reverses the direction. If $a < b$ and $c < 0$, then $ac > bc$. The inequality flips. This is the single rule that distinguishes inequality manipulation from equation manipulation. Forgetting the flip is the most common error in inequality solving.
 
-@academic[fact,aside:true,width:35%:Reciprocals flip the order too
-From $2 < 3$ follows $\\frac{1}{2} > \\frac{1}{3}$: taking reciprocals reverses an inequality whenever both sides have the same sign, because $\\frac{1}{x}$ falls as $x$ grows on each side of $0$. With opposite signs it does not: $-1 < 2$ and $-1 < \\frac{1}{2}$.]@
 
 The reason for the reversal is arithmetic: $3 < 5$, but multiplying both sides by $-1$ gives $-3$ and $-5$, and $-3 > -5$. Negation mirrors the number line, swapping the relative positions of two values.
 

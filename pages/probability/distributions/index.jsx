@@ -110,9 +110,7 @@ export async function getStaticProps(){
       basic:{
         title:`2 Basic Types of Distributions`,
         content:``,
-        before:`@academic[fact,aside:true,width:35%:Neither discrete nor continuous
-At a light that is red for 60 seconds and green for 60, a driver arriving at a random moment waits exactly $0$ seconds with probability $\\frac{1}{2}$, and otherwise any time up to $60$ seconds, spread evenly. One value carries positive probability, so the wait is not continuous; the other values fill an interval, so it is not discrete either.]@
-
+        before:`
 Probability distributions are mathematical models that quantify how likely different outcomes are when dealing with uncertainty and randomness. These powerful tools allow us to systematically describe and predict the behavior of random phenomena across countless real-world scenarios. They fall into two fundamental categories: [discrete distributions](!/probability/distributions#discrete_dist) deal with countable outcomes (like number of successes, coin flips, or defective items), while [continuous distributions](!/probability/distributions#continuous_dist) handle measurable quantities that can take any value within a range (like height, time, or temperature). The key difference lies in whether you can list all possible outcomes (discrete) or whether outcomes form an unbroken continuum (continuous).
 
         `,
@@ -272,8 +270,6 @@ Similarly, [variance](!/probability/variance) $\\text{Var}(X) = \\mathbb{E}[(X -
 
 Not all distributions have finite moments—the Cauchy distribution, for instance, has no finite mean.
 
-@academic[fact,aside:true,width:35%:All moments agree, densities differ
-If $\\ln X$ is standard normal, the density $f$ of $X$ and the wavy density $f(x)\\,(1 + \\sin(2\\pi \\ln x))$ give the same $\\mathbb{E}[X^k]$ for every whole number $k$. Putting $x = e^t$, the wave adds $e^{k^2/2 - 2\\pi^2} \\sin(2\\pi k) = 0$ to each moment (Heyde, 1963).]@
 
 Distributions can be characterized by **moment generating functions** or **characteristic functions**, which encode all moments when they exist and provide tools for deriving distributional properties.
 

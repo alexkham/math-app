@@ -2162,8 +2162,6 @@ $$P(n)=n!$$
 
        @span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[Use combinatorics calculator](!/combinatorics/calculator?scenario=1) →@
 
-@academic[fact,aside:true,width:35%:$\\pi$ and $e$ estimate $10!$ within 1%
-Stirling's formula $n! \\approx \\sqrt{2\\pi n}\\left(\\frac{n}{e}\\right)^n$ gives about $3{,}598{,}696$ for $n = 10$, less than $1\\%$ below $10! = 3{,}628{,}800$. Its relative error is close to $\\frac{1}{12n}$, so it keeps shrinking as $n$ grows.]@
 
 The factorial soon outgrows every everyday quantity. Each new item multiplies the count by a larger number than the item before it did, so $n!$ eventually overtakes $2^n$, $10^n$ and any other fixed number raised to the power $n$. Already $13! = 6{,}227{,}020{,}800$ is more than six billion, and $20!$ has $19$ digits. Most pocket calculators give up at $70!$, the first factorial above $10^{100}$, because they show only two digits for the power of ten.
 
@@ -2381,8 +2379,6 @@ between:`
 **Permutation with Repetition — Examples**:
 Generating PIN codes from digits, creating letter sequences for passwords, setting the dials of a combination lock, composing license plate numbers, assigning seats with multiple people allowed in the same category.
 
-@academic[fact,aside:true,width:35%:A combination lock counts permutations
-A lock set to 4-7-2 does not open at 2-7-4, and two dials may show the same digit, so its codes are ordered and may repeat: three dials give $10^3 = 1000$ codes. A true combination of three different digits would leave only $\\binom{10}{3} = 120$.]@
 
 The combination lock in this list is a small case of the same count. A padlock with three dials, each showing the digits 0 to 9, has one position for every dial and one option for every digit, so it fits the formula below with $n = 10$ and $r = 3$. Nothing stops two dials, or all three, from showing the same digit, and a code such as 0-0-0 is as valid as any other.
 `,

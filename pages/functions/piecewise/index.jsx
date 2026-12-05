@@ -1472,8 +1472,6 @@ The table below collects both cases — the continuous example and the discontin
 @academic[formula_callout:Absolute Value as Piecewise
 $$|x| = \\begin{cases} x & \\text{if } x \\geq 0 \\\\ -x & \\text{if } x < 0 \\end{cases}$$]@
 
-@academic[fact,aside:true,width:35%:One formula for any broken line
-A continuous graph made of finitely many straight pieces needs no cases: it equals $a + bx$ plus one term $c\\,|x - k|$ for each corner $k$, with $c$ half the change of slope there. For example, $\\frac{x + |x|}{2}$ is $0$ for $x < 0$ and $x$ for $x \\geq 0$.]@
 
 For non-negative inputs, the output equals the input. For negative inputs, the output equals the negation of the input (making it positive).
 
@@ -1526,8 +1524,6 @@ $$\\lceil 2.7 \\rceil = 3, \\quad \\lceil -1.3 \\rceil = -1, \\quad \\lceil 5 \\
 
 The segments cover $(n-1, n]$ — open on the left, closed on the right.
 
-@academic[fact,aside:true,width:35%:Halves round to the even neighbour
-Python's round function and the default rounding of the IEEE 754 floating-point standard send $2.5$ to $2$ and $3.5$ to $4$: each half goes to the even integer. Always rounding halves up would push long sums upward; this way about half of them go down.]@
 
 Both functions have jump discontinuities at every integer. The [domain](!/functions/domain) is all real numbers; the [range](!/functions/range) is all integers $\\mathbb{Z}$.
 

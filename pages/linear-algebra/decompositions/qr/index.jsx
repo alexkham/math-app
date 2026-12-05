@@ -1739,6 +1739,9 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import laDecompNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/linear-algebra-decompositions'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
 
 
 // Skills list 2026-11-14: every skill links to its how-to page in the Methods tier.
@@ -1763,6 +1766,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/linear-algebra/decompositions/qr')
 const keyWords = [
   "QR decomposition",
   "QR factorization",
@@ -2072,8 +2077,6 @@ const sectionsContent = {
 
 where $Q$ is $m \\times n$ with [orthonormal](!/linear-algebra/orthogonality/orthogonal-sets) columns and $R$ is $n \\times n$ upper [triangular](!/linear-algebra/matrix/types) with positive diagonal entries.
 
-@academic[rule_corollary_plain:The columns of $Q$ form an orthonormal [basis](!/linear-algebra/vector-spaces) for the column space of $A$.]@
-
 The matrix $R$ stores the coefficients: each column of $A$ is a linear combination of the columns of $Q$ with weights given by the corresponding column of $R$. The upper triangular structure of $R$ reflects the sequential nature of the orthogonalization — each column depends only on the columns that came before it.`,
     before: ``,
     after: ``,
@@ -2204,7 +2207,8 @@ The two variants compare cleanly on the dimensions of their factors and what eac
   },
   obj5: {
     title: `Existence and Uniqueness`,
-    content: `@academic[rule_theorem_plain:Every $m \\times n$ matrix with $m \\geq n$ and linearly independent columns has a thin QR factorization. Every $m \\times n$ matrix (regardless of rank) has a full QR factorization.]@
+    content: ``,
+    contentAfterRule1: `
 
 The thin QR factorization with positive diagonal entries on $R$ is unique. If negative diagonal entries are permitted, the factorization is not unique — [signs can be redistributed](https://linearalgebranotes.com/matrices/qr-decomposition#rule-uniqueness) between $Q$ and $R$ (multiplying a column of $Q$ by $-1$ and the corresponding row of $R$ by $-1$ preserves the product). The convention of positive diagonal entries on $R$ resolves this ambiguity.`,
     before: ``,
@@ -2222,9 +2226,14 @@ The right-hand side $Q^T\\mathbf{b}$ is computed by $n$ [dot products](!/linear-
 
 The critical advantage over the normal equations is numerical.
 
-@academic[rule_plain:Forming $A^TA$ squares the [condition number](!/linear-algebra/matrix/rank): $\\kappa(A^TA) = \\kappa(A)^2$.]@
-
-If $A$ has condition number $10^6$, the normal equations work with condition number $10^{12}$, losing $12$ digits of accuracy in double precision. [QR avoids this squaring](https://linearalgebranotes.com/matrices/condition-number#rule-normal-equations) and works with the original condition number $10^6$.
+@academic[fact,id:normal-equations-square-kappa:The normal equations square the condition number
+The normal equations $A^TA\\hat{\\mathbf{x}} = A^T\\mathbf{b}$ look like the natural way to solve least squares. Forming $A^TA$ costs accuracy: it squares the condition number, $\\kappa(A^TA) = \\kappa(A)^2$.
+---
+builton: Condition number | /linear-algebra/definitions#condition_number
+builton: Least-squares solution | /linear-algebra/definitions#least_squares_solution
+summary: $\\kappa(A^TA) = \\kappa(A)^2$.
+===
+If $A$ has condition number $10^6$, the normal equations work with condition number $10^{12}$, losing $12$ digits of accuracy in double precision. [QR avoids this squaring](https://linearalgebranotes.com/matrices/condition-number#rule-normal-equations) and works with the original condition number $10^6$.]@
 
 @academic[punchline:Least squares through QR needs one triangular solve and keeps the accuracy that forming $A^TA$ throws away.]@`,
     before: ``,
@@ -2238,10 +2247,10 @@ If $A$ has condition number $10^6$, the normal equations work with condition num
 @academic[formula_callout:qr_algorithm_for_eigenvalues|QR Algorithm for Eigenvalues|$$A_k = Q_k R_k, \\qquad A_{k+1} = R_k Q_k$$]@
 @academic[formulas_link:/linear-algebra/formulas#qr_algorithm_for_eigenvalues]@
 
-@academic[rule_theorem_plain:Under mild conditions, $A_k$ converges to an upper triangular matrix with the eigenvalues on the diagonal.]@
+`,
+    contentAfterRule2: `
 
-@academic[fact,aside:true,width:35%:Its inventor never saw it take over
-John Francis published the QR algorithm in 1961, and Vera Kublanovskaya found it independently the same year. Francis left numerical analysis soon after and learned only in 2007 that his method had been named one of the ten most important algorithms of the 20th century.]@
+
 
 The convergence is driven by the fact that $A_{k+1} = Q_k^T A_k Q_k$ — each iteration is a [similarity](!/linear-algebra/transformations/basis-change) transformation that [preserves the eigenvalues](https://linearalgebranotes.com/maps/similar-matrices#rule-eigenvalues) while driving the sub-diagonal entries toward zero.
 
@@ -2277,8 +2286,7 @@ $R$ is invertible when $A$ has full column rank (the diagonal entries are the no
 
 Modified Gram-Schmidt improves stability by updating the remaining vectors in place after each [projection](!/linear-algebra/orthogonality/projections) subtraction, rather than using the original columns throughout. The mathematical result is identical in exact arithmetic, but the numerical behavior is significantly better.
 
-@academic[fact,aside:true,width:35%:At most $n$ mirrors make any orthogonal matrix
-Householder QR on an $n \\times n$ orthogonal matrix, with each diagonal entry kept positive, ends after $n - 1$ reflections with an $R$ that is triangular and orthogonal: the identity, except perhaps a $-1$ in the last corner, which is one more reflection. So every orthogonal matrix is a product of at most $n$ reflections.]@
+
 
 Householder reflections provide the strongest stability guarantee. Each reflection zeros an entire column below the diagonal in a single, orthogonally-implemented step. The resulting QR factorization is backward stable — the gold standard in numerical linear algebra.
 
@@ -2553,6 +2561,7 @@ $$= (\\tfrac{4}{3}, \\tfrac{2}{3}, \\tfrac{2}{3})^T$$`, `Solving $R\\hat{\\mathb
 
   return {
   props:{
+    pageTheorems,
     qrFactorAnatomy,
     pitfallData,
     qrStabilityLevels,
@@ -2578,7 +2587,9 @@ $$= (\\tfrac{4}{3}, \\tfrac{2}{3}, \\tfrac{2}{3})^T$$`, `Solving $R\\hat{\\mathb
 // export default function PageTemplate({seoData,sectionsContent , introContent}) {
 const hierarchyTheme = { title: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
-export default function QRDecompositionPage({ qrFactorAnatomy, pitfallData,qrStabilityLevels, 
+const THEOREM_COMPONENTS = { MatrixSteps, PlaneVectors }
+
+export default function QRDecompositionPage({ pageTheorems, qrFactorAnatomy, pitfallData,qrStabilityLevels, 
   seoData,
   sectionsContent,
   introContent,
@@ -2627,7 +2638,7 @@ export default function QRDecompositionPage({ qrFactorAnatomy, pitfallData,qrSta
           `@academic[formula_callout:qr_decomposition|QR Decomposition|$$A = QR$$]@
 @academic[formulas_link:/linear-algebra/formulas#qr_decomposition]@`,
           `where $Q$ is $m \\times n$ with [orthonormal](!/linear-algebra/orthogonality/orthogonal-sets) columns and $R$ is $n \\times n$ upper [triangular](!/linear-algebra/matrix/types) with positive diagonal entries.`,
-          `@academic[rule_corollary_plain:The columns of $Q$ form an orthonormal [basis](!/linear-algebra/vector-spaces) for the column space of $A$.]@`,
+          <Theorem key={'thm-qr-columns-orthonormal-basis'} id="qr-columns-orthonormal-basis" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ],
         footer: `So $A$ with columns $(3, 4)$, $(2, 1)$ is $QR$ with $Q$ columns $(0.6, 0.8)$, $(0.8, -0.6)$ and $R$ rows $(5, 2)$, $(0, 1)$.`,
       },
@@ -2726,6 +2737,8 @@ export default function QRDecompositionPage({ qrFactorAnatomy, pitfallData,qrSta
         title:sectionsContent.obj5.title,
         link:sectionsContent.obj5.link,
         content:[
+          <Theorem key={'thm-qr-exists'} id="qr-exists" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule1,
           sectionsContent.obj5.content,
         ]
     },
@@ -2742,6 +2755,8 @@ export default function QRDecompositionPage({ qrFactorAnatomy, pitfallData,qrSta
         title:sectionsContent.obj7.title,
         link:sectionsContent.obj7.link,
         content:[
+          <Theorem key={'thm-qr-algorithm-converges'} id="qr-algorithm-converges" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule2,
           sectionsContent.obj7.content,
         ]
     },

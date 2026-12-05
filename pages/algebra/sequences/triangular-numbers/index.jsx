@@ -250,8 +250,6 @@ $$T_1 = 1, \\quad T_n = T_{n-1} + n$$
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
-@academic[fact,aside:true,width:35%:Cubes add up to a squared triangle
-The first $n$ cubes add up to $T_n^2$, as in $1 + 8 + 27 + 64 = 100 = T_4^2$. Each step adds exactly one cube: $T_n^2 - T_{n-1}^2 = (T_n - T_{n-1})(T_n + T_{n-1}) = n \\cdot n^2$.]@
 
 This recursive definition makes the growth pattern visible — the increments $1, 2, 3, 4, 5, \\ldots$ are themselves the natural numbers. The triangular numbers grow faster than a linear sequence (where increments are constant) but slower than an exponential one.
 
@@ -327,8 +325,6 @@ This extends the figurate number idea from two dimensions (triangles) to three (
 
 To compute tetrahedral numbers directly, use the [tetrahedral numbers calculator](!/algebra/calculators/sequences/tetrahedral-numbers).
 
-@academic[fact,aside:true,width:35%:Three triangular numbers always suffice
-Every whole number is a sum of three triangular numbers, as in $17 = 1 + 1 + 15$. Gauss found this in 1796 and wrote "Eureka" in his diary; since $8T_k + 1 = (2k + 1)^2$, it amounts to writing $8m + 3$ as three odd squares.]@
 
 A different question asks which whole numbers are sums of a few triangular numbers, with repeats allowed and $T_0 = 0$ counted. Two are not always enough: the triangular numbers up to $5$ are $0$, $1$ and $3$, and no two of them add up to $5$. The numbers $8$, $14$ and $17$ fail in the same way. Checking a number by hand means subtracting each triangular number below it in turn and asking whether what is left is triangular too.`,
     before: ``,

@@ -1313,8 +1313,6 @@ The domain is distinct from the [range](!/functions/range), which describes outp
     title: `Natural Domain vs Restricted Domain`,
     content: `The natural domain of a function is the largest set of real numbers for which the formula produces real output. It is determined entirely by the algebraic expression — no external constraints, no contextual limitations.
 
-@academic[fact,aside:true,width:35%:One root or two changes the domain
-$\\sqrt{x - 1}\\,\\sqrt{x + 1}$ needs both radicands non-negative, so its natural domain is $[1, \\infty)$. Written as one root, $\\sqrt{x^2 - 1}$, it needs only the product to be non-negative, and the domain gains the whole ray $(-\\infty, -1]$.]@
 
 For $f(x) = \\sqrt{x - 3}$, the natural domain is $[3, \\infty)$ because the radicand $x - 3$ must be non-negative. For $g(x) = \\ln(x)$, the natural domain is $(0, \\infty)$ because logarithms require positive arguments. The natural domain follows from the mathematics alone.
 
@@ -1368,8 +1366,6 @@ Some rational functions have a factor shared by the numerator and the denominato
 
 Negative numbers have no real even roots. For $f(x) = \\sqrt{x - 5}$, the radicand $x - 5$ must satisfy $x - 5 \\geq 0$, giving $x \\geq 5$. The domain is $[5, \\infty)$.
 
-@academic[fact,aside:true,width:35%:$x^x$ has a domain full of holes
-For negative $x$, $x^x$ is real only when $x$ is a fraction whose denominator in lowest terms is odd: $(-\\frac{1}{3})^{-1/3} = -\\sqrt[3]{3}$, but $(-\\frac{1}{2})^{-1/2}$ needs the square root of a negative number. Both kinds of input lie between any two negative numbers, so on that side the domain contains no interval at all.]@
 
 Odd roots (cube root, fifth root) accept any real number. The cube root of $-8$ is $-2$, a perfectly valid real number. For $g(x) = \\sqrt[3]{x - 5}$, no restriction applies. The domain is $(-\\infty, \\infty)$.
 

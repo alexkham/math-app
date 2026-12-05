@@ -521,8 +521,6 @@ $$P(-2) = 2(-2)^2 - 3(-2) + 1 = 2(4) + 6 + 1 = 8 + 6 + 1 = 15$$]@
 
 The squared term produces a positive result, and subtracting a negative becomes addition.
 
-@academic[fact,aside:true,width:35%:Two values reveal every coefficient
-If all coefficients are non-negative integers, $P(1)$ gives their sum $S$. No coefficient exceeds $S$, so $P(S + 1)$ written in base $S + 1$ lists the coefficients as digits: for $2x^2 + 3x + 1$, $P(7) = 120$, which is $231$ in base $7$.]@
 
 Evaluation connects algebra to geometry. Each input-output pair $(a, P(a))$ defines a point on the polynomial's [graph](!/algebra/polynomials/graphing). Evaluating $P(x)$ at many values traces out the curve. The point $(4, 21)$ lies on the graph of $P(x) = 2x^2 - 3x + 1$, as does $(-2, 15)$.
 

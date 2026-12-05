@@ -6,7 +6,7 @@
     "dev": "next dev",
     "dev:sync": "concurrently -n next,sync -c cyan,magenta \"next dev\" \"node scripts/route-sync.js\"",
     "dev:sync2": "concurrently -n next,sync -c cyan,magenta \"next dev\" \"node scripts/route-sync-ws.js\"",
-    "build": "node build-facts-index.mjs && next build && node generate-sitemap.mjs && node search-index.mjs",
+    "build": "node build-facts-index.mjs && node --no-warnings build-rules-index.mjs && next build && node generate-sitemap.mjs && node search-index.mjs",
     "start": "next start --port 3007 ",
     "generate-nav": "node generateNavFromSitemap.js",
     "lint": "next lint",
@@ -19,7 +19,11 @@
     "facts-index": "node build-facts-index.mjs",
     "facts-check": "node build-facts-index.mjs --check",
     "facts-sync": "node scripts/facts-from-pages.mjs",
-    "facts-status": "node --no-warnings scripts/facts-status.mjs"
+    "facts-status": "node --no-warnings scripts/facts-status.mjs",
+    "rules-index": "node --no-warnings build-rules-index.mjs",
+    "rules-check": "node --no-warnings build-rules-index.mjs --check",
+    "rules-sync": "node --no-warnings scripts/rules-from-pages.mjs",
+    "rules-status": "node --no-warnings scripts/rules-status.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^8.17.10",

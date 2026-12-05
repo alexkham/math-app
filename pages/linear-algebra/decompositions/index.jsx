@@ -220,8 +220,7 @@ const sectionsContent = {
     title: `What a Decomposition Is`,
     content: `A matrix decomposition (or factorization) expresses a [matrix](!/linear-algebra/matrix) $A$ as a product of two or more matrices with known, exploitable structure. The factors are typically [triangular](!/linear-algebra/matrix/types), [diagonal](!/linear-algebra/matrix/types), or [orthogonal](!/linear-algebra/matrix/types) — matrices for which solving systems, computing [determinants](!/linear-algebra/determinants), and extracting [eigenvalues](!/linear-algebra/eigen) are either trivial or dramatically simplified.
 
-@academic[fact,aside:true,width:35%:A way of working made the top ten
-In 2000 the journal Computing in Science and Engineering named the ten algorithms most influential on 20th-century science. One entry was not a single algorithm but the decompositional approach itself, formalized by Alston Householder in 1951: factor the matrix, then reuse the factors.]@
+
 
 A decomposition does not change the matrix. It reveals the internal structure of $A$ by splitting it into interpretable components. The product of the factors always reproduces $A$ exactly — the information is rearranged, not altered.
 
@@ -275,9 +274,14 @@ The QR algorithm for eigenvalues — an iterative scheme that repeatedly factors
 
 Cholesky exploits symmetry to achieve half the cost of LU: $\\frac{1}{3}n^3$ versus $\\frac{2}{3}n^3$. Only the lower triangle of $A$ is read, and only $L$ is computed — the upper factor $L^T$ is just the transpose.
 
-@academic[rule_theorem_plain:Cholesky requires no pivoting. Positive definiteness guarantees that every diagonal entry encountered during the algorithm is strictly positive, so no zero pivots can occur.]@
-
-If the algorithm breaks down (a non-positive value under the square root), the matrix is not positive definite — the decomposition [doubles as a definiteness test](https://calculatematrix.com/matrix-calculators/cholesky-decomposition#algorithm).
+@academic[fact,id:cholesky-no-pivoting:Cholesky never needs a row swap
+Gaussian elimination may need row swaps to avoid a zero pivot. Cholesky never does: positive definiteness keeps every value under the square root strictly positive, so no zero pivot appears.
+---
+builton: Cholesky factorization | /linear-algebra/definitions#cholesky_factorization
+builton: Positive definite matrix | /linear-algebra/definitions#positive_definite_matrix
+summary: Cholesky runs without pivoting on every positive definite matrix.
+===
+If the algorithm breaks down (a non-positive value under the square root), the matrix is not positive definite — the decomposition [doubles as a definiteness test](https://calculatematrix.com/matrix-calculators/cholesky-decomposition#algorithm).]@
 
 @academic[pitfall,aside:true,width:35%:Applying Cholesky to any symmetric matrix
 Starting Cholesky on the symmetric $A = \\begin{pmatrix} 1 & 2 \\\\ 2 & 1 \\end{pmatrix}$ gives $l_{11} = 1$, $l_{21} = 2$, then $l_{22}^2 = 1 - 4 = -3$, with no real square root. The eigenvalues of $A$ are $3$ and $-1$, so it is not positive definite and has no Cholesky factor.
@@ -755,8 +759,6 @@ export default function DecompositionsPage({ svdOverviewAnatomy, spectralOvervie
         content: [
           `Every decomposition represents a trade: an upfront cost to compute the factors, followed by cheap operations that use them. The factorization is done once; the payoff is reaped every time the factors are applied.`,
           `The same factors serve many different questions. A single LU factorization solves a system for any right-hand side, gives the determinant from the diagonal of $U$, and builds the inverse column by column; a single SVD gives the rank, the pseudoinverse and the best low-rank approximation at once. The work goes into finding the structure, and the answers are then read off it.`,
-          `@academic[fact,aside:true,width:35%:A way of working made the top ten
-In 2000 the journal Computing in Science and Engineering named the ten algorithms most influential on 20th-century science. One entry was not a single algorithm but the decompositional approach itself, formalized by Alston Householder in 1951: factor the matrix, then reuse the factors.]@`,
         ],
       },
       {

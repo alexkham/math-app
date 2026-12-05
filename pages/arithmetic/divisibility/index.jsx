@@ -504,8 +504,6 @@ obj8: {
   content: `@academic[rule_theorem:Fundamental Theorem of Arithmetic
 The Fundamental Theorem of Arithmetic guarantees that every integer greater than $1$ can be expressed as a product of primes, and that this expression is unique up to the order of the factors.]@
 
-@academic[fact,aside:true,width:35%:Where $441$ splits two ways
-Among the numbers $1, 5, 9, 13, 17, \\ldots$, each one more than a multiple of $4$, the number $441$ splits as $9 \\cdot 49$ and as $21 \\cdot 21$, and none of $9$, $21$, $49$ splits further within the list. The primes $3$ and $7$ that would reconcile the two are missing from it.]@
 
 The number $360$ factors as $2^3 \\cdot 3^2 \\cdot 5$. No other combination of primes produces $360$. The number $84$ factors as $2^2 \\cdot 3 \\cdot 7$. The factorization is a fingerprint — it identifies the number completely.
 

@@ -67,8 +67,11 @@ export const FACTS_SECTION_ID = 'facts';
 export const FACT_LIST_LINK_ATTR = 'data-fact-list-link';
 
 // Source text without commented-out code (old page versions are often kept as // lines).
+// Block comments are removed only as JSX comments {/* … */} or when they start a line:
+// a bare '/*' can appear inside content (e.g. **invertible**/**nonsingular**).
 export const stripComments = (text) => String(text || '')
-  .replace(/\/\*[\s\S]*?\*\//g, '')
+  .replace(/\{\s*\/\*[\s\S]*?\*\/\s*\}/g, '')
+  .replace(/^\s*\/\*[\s\S]*?\*\//gm, '')
   .split(/\r?\n/)
   .filter((line) => !/^\s*\/\//.test(line))
   .join('\n');

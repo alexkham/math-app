@@ -1,0 +1,1453 @@
+{
+  "generated": "2026-12-02T15:47:32.535Z",
+  "count": 87,
+  "rules": [
+    {
+      "id": "rule-abel-ruffini-theorem",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Abel–Ruffini theorem",
+      "summary": "The Abel–Ruffini theorem draws a hard boundary at degree five: no general formula built from radicals and arithmetic can solve every quintic or higher-degree polynomial.",
+      "page": "/algebra/equations",
+      "url": "/algebra/equations#rule-abel-ruffini-theorem",
+      "file": "pages/algebra/equations/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-addition-property",
+      "kind": "rule",
+      "source": "block",
+      "title": "Addition property",
+      "summary": "The addition property states that adding or subtracting the same quantity on both sides of an equation produces an equivalent equation.",
+      "page": "/algebra/equations/linear",
+      "url": "/algebra/equations/linear#rule-addition-property",
+      "file": "pages/algebra/equations/linear/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-multiplication-property",
+      "kind": "rule",
+      "source": "block",
+      "title": "Multiplication property",
+      "summary": "The multiplication property states that multiplying or dividing both sides by any nonzero constant also produces an equivalent equation.",
+      "page": "/algebra/equations/linear",
+      "url": "/algebra/equations/linear#rule-multiplication-property",
+      "file": "pages/algebra/equations/linear/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-remainder-theorem",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Remainder Theorem",
+      "summary": "The Remainder Theorem connects evaluation and division: when a polynomial $P(x)$ is divided by the binomial $(x - r)$, the remainder equals $P(r)$.",
+      "page": "/algebra/equations/polynomial",
+      "url": "/algebra/equations/polynomial#rule-remainder-theorem",
+      "file": "pages/algebra/equations/polynomial/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-factor-theorem",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Factor Theorem",
+      "summary": "The Factor Theorem is the special case where $P(r) = 0$.",
+      "page": "/algebra/equations/polynomial",
+      "url": "/algebra/equations/polynomial#rule-factor-theorem",
+      "file": "pages/algebra/equations/polynomial/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-zero-product-property",
+      "kind": "rule",
+      "source": "block",
+      "title": "Zero-product property",
+      "summary": "When the quadratic expression $ax^2 + bx + c$ can be decomposed into a product of two first-degree factors, the equation reduces to a pair of [linear equations](!/algebra/equations/linear) through the zero-product property: if a product of two factors equals zero, at least one of the factors must be zero.",
+      "page": "/algebra/equations/quadratic",
+      "url": "/algebra/equations/quadratic#rule-zero-product-property",
+      "file": "pages/algebra/equations/quadratic/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-addition-property",
+      "kind": "rule",
+      "source": "block",
+      "title": "Addition property",
+      "summary": "The addition property states that adding or subtracting the same quantity on both sides preserves the direction of the inequality.",
+      "page": "/algebra/inequalities/linear",
+      "url": "/algebra/inequalities/linear#rule-addition-property",
+      "file": "pages/algebra/inequalities/linear/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-multiplication-property",
+      "kind": "rule",
+      "source": "block",
+      "title": "Multiplication property",
+      "summary": "The multiplication property has two cases.",
+      "page": "/algebra/inequalities/linear",
+      "url": "/algebra/inequalities/linear#rule-multiplication-property",
+      "file": "pages/algebra/inequalities/linear/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-one-to-one-property",
+      "kind": "rule",
+      "source": "block",
+      "title": "One-to-one property",
+      "summary": "When the same logarithm base appears on both sides, apply the one-to-one property: if $\\log_a(M) = \\log_a(N)$, then $M = N$.",
+      "page": "/algebra/logarithms/equations",
+      "url": "/algebra/logarithms/equations#rule-one-to-one-property",
+      "file": "pages/algebra/logarithms/equations/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-one-to-one-property",
+      "kind": "theorem",
+      "source": "block",
+      "title": "One-to-one property",
+      "summary": "Logarithmic functions are one-to-one (injective): distinct inputs always produce distinct outputs.",
+      "page": "/algebra/logarithms/properties",
+      "url": "/algebra/logarithms/properties#rule-one-to-one-property",
+      "file": "pages/algebra/logarithms/properties/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-fundamental-theorem-of-algebra",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Fundamental Theorem of Algebra",
+      "summary": "The [Fundamental Theorem of Algebra](!/complex-numbers/equations-polynomials) guarantees that every polynomial of degree $n$ has exactly $n$ roots over the [complex numbers](!/complex-numbers), counted with multiplicity.",
+      "page": "/algebra/polynomials/factoring",
+      "url": "/algebra/polynomials/factoring#rule-fundamental-theorem-of-algebra",
+      "file": "pages/algebra/polynomials/factoring/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-fundamental-theorem-of-algebra",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Fundamental Theorem of Algebra",
+      "summary": "The Fundamental Theorem of Algebra guarantees that every polynomial of degree $n \\geq 1$ has exactly $n$ roots when counted with multiplicity over the complex numbers.",
+      "page": "/algebra/polynomials",
+      "url": "/algebra/polynomials#rule-fundamental-theorem-of-algebra",
+      "file": "pages/algebra/polynomials/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-remainder-theorem",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Remainder Theorem",
+      "summary": "The remainder produced by synthetic division equals $P(c)$, the value of the dividend evaluated at $x = c$.",
+      "page": "/algebra/polynomials/operations",
+      "url": "/algebra/polynomials/operations#rule-remainder-theorem",
+      "file": "pages/algebra/polynomials/operations/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-fundamental-theorem-of-algebra",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Fundamental Theorem of Algebra",
+      "summary": "Over the [complex numbers](!/complex-numbers), every polynomial of degree $n \\geq 1$ has exactly $n$ roots when counted with multiplicity.",
+      "page": "/algebra/polynomials/roots",
+      "url": "/algebra/polynomials/roots#rule-fundamental-theorem-of-algebra",
+      "file": "pages/algebra/polynomials/roots/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-rational-root-theorem",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Rational Root Theorem",
+      "summary": "If $P(x) = a_nx^n + \\cdots + a_1x + a_0$ has a rational root $\\frac{p}{q}$ in lowest terms, then $p$ divides the constant term $a_0$ and $q$ divides the leading coefficient $a_n$.",
+      "page": "/algebra/polynomials/roots",
+      "url": "/algebra/polynomials/roots#rule-rational-root-theorem",
+      "file": "pages/algebra/polynomials/roots/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-conjugate-pair-rule",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Conjugate pair rule",
+      "summary": "A polynomial with real coefficients may have complex roots, but they always arrive in [conjugate pairs](!/complex-numbers/complex-conjugate).",
+      "page": "/algebra/polynomials/roots",
+      "url": "/algebra/polynomials/roots#rule-conjugate-pair-rule",
+      "file": "pages/algebra/polynomials/roots/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-integer-root-theorem",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Integer Root Theorem",
+      "summary": "So all rational roots of a monic polynomial are integers, and they must divide the constant term.",
+      "page": "/algebra/polynomials/rules",
+      "url": "/algebra/polynomials/rules#rule-integer-root-theorem",
+      "file": "pages/algebra/polynomials/rules/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-fundamental-theorem-of-algebra",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Fundamental Theorem of Algebra",
+      "summary": "The Fundamental Theorem of Algebra makes a sweeping guarantee: every polynomial of degree $n \\geq 1$ with complex coefficients has exactly $n$ roots in the [complex numbers](!/complex-numbers), counted with multiplicity.",
+      "page": "/algebra/polynomials/rules",
+      "url": "/algebra/polynomials/rules#rule-fundamental-theorem-of-algebra",
+      "file": "pages/algebra/polynomials/rules/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-vieta-s-formulas",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Vieta's Formulas",
+      "summary": "The pattern extends to any degree: the $k$-th elementary symmetric polynomial of the roots equals $(-1)^k$ times the coefficient of $x^{n-k}$ in a monic degree-$n$ polynomial.",
+      "page": "/algebra/polynomials/rules",
+      "url": "/algebra/polynomials/rules#rule-vieta-s-formulas",
+      "file": "pages/algebra/polynomials/rules/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-zeckendorf-s-theorem",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Zeckendorf's theorem",
+      "summary": "every positive integer can be represented as a sum of non-consecutive Fibonacci numbers, and this representation is unique.",
+      "page": "/algebra/sequences/fibonacci",
+      "url": "/algebra/sequences/fibonacci#rule-zeckendorf-s-theorem",
+      "file": "pages/algebra/sequences/fibonacci/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-inequality-of-means",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Inequality of means",
+      "summary": "The harmonic sequence connects to the other two progressions through the inequality of means: for any set of positive numbers, the harmonic mean is never greater than the geometric mean, which is never greater than the arithmetic mean ($H \\leq G \\leq A$).",
+      "page": "/algebra/sequences",
+      "url": "/algebra/sequences#rule-inequality-of-means",
+      "file": "pages/algebra/sequences/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-prime-number-theorem",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Prime number theorem",
+      "summary": "The prime number theorem describes the rate: among integers near $n$, roughly one in every $\\ln n$ is prime.",
+      "page": "/algebra/sequences",
+      "url": "/algebra/sequences#rule-prime-number-theorem",
+      "file": "pages/algebra/sequences/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-fundamental-theorem-of-arithmetic",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Fundamental Theorem of Arithmetic",
+      "summary": "The Fundamental Theorem of Arithmetic guarantees that every integer greater than $1$ can be expressed as a product of primes, and that this expression is unique up to the order of the factors.",
+      "page": "/arithmetic/divisibility",
+      "url": "/arithmetic/divisibility#rule-fundamental-theorem-of-arithmetic",
+      "file": "pages/arithmetic/divisibility/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-zero-property-of-multiplication",
+      "kind": "rule",
+      "source": "block",
+      "title": "Zero Property of Multiplication",
+      "summary": "Multiplying any number by zero gives zero.",
+      "page": "/arithmetic/properties",
+      "url": "/arithmetic/properties#rule-zero-property-of-multiplication",
+      "file": "pages/arithmetic/properties/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-darboux-s-theorem",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Darboux's theorem",
+      "summary": "Darboux's theorem states that $f'$ always has the intermediate value property: if $f'$ takes values $A$ and $B$ on an interval, it takes every value between $A$ and $B$ somewhere on that interval.",
+      "page": "/calculus/derivatives/function",
+      "url": "/calculus/derivatives/function#rule-darboux-s-theorem",
+      "file": "pages/calculus/derivatives/function/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-fermat-s-theorem",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Fermat's Theorem",
+      "summary": "If $f$ has a local maximum or minimum at $c$, then $c$ must be a critical point.",
+      "page": "/calculus/derivatives/graph-analysis",
+      "url": "/calculus/derivatives/graph-analysis#rule-fermat-s-theorem",
+      "file": "pages/calculus/derivatives/graph-analysis/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-squeeze-theorem",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Squeeze Theorem",
+      "summary": "If $g(x) \\leq f(x) \\leq h(x)$ near $a$ and both $g$ and $h$ approach the same limit $L$, then $f$ must also approach $L$.",
+      "page": "/calculus/limits",
+      "url": "/calculus/limits#rule-squeeze-theorem",
+      "file": "pages/calculus/limits/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-intermediate-value-theorem",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Intermediate Value Theorem",
+      "summary": "The Intermediate Value Theorem guarantees that continuous functions on closed intervals attain every value between their endpoints.",
+      "page": "/calculus/limits",
+      "url": "/calculus/limits#rule-intermediate-value-theorem",
+      "file": "pages/calculus/limits/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-pascal-s-rule",
+      "kind": "rule",
+      "source": "block",
+      "title": "Pascal's Rule",
+      "summary": "Each interior entry equals the sum of the two entries directly above it — the visual form of Pascal's rule.",
+      "page": "/combinatorics/binomial-coefficient",
+      "url": "/combinatorics/binomial-coefficient#rule-pascal-s-rule",
+      "file": "pages/combinatorics/binomial-coefficient/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-triangle-inequality",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Triangle Inequality",
+      "summary": "The [Triangle Inequality](!/complex-numbers/absolute-value) governs how distances combine: $|z_1 + z_2| \\leq |z_1| + |z_2|$.",
+      "page": "/complex-numbers/basics",
+      "url": "/complex-numbers/basics#rule-triangle-inequality",
+      "file": "pages/complex-numbers/basics/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-fundamental-theorem-of-algebra",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Fundamental Theorem of Algebra",
+      "summary": "This completeness, formalized in the Fundamental Theorem of Algebra, states that every non-constant polynomial with complex coefficients possesses at least one complex root.",
+      "page": "/complex-numbers/basics",
+      "url": "/complex-numbers/basics#rule-fundamental-theorem-of-algebra",
+      "file": "pages/complex-numbers/basics/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-vertical-line-test",
+      "kind": "rule",
+      "source": "block",
+      "title": "Vertical Line Test",
+      "summary": "If every vertical line intersects the graph at most once, the graph is a function.",
+      "page": "/functions/basics",
+      "url": "/functions/basics#rule-vertical-line-test",
+      "file": "pages/functions/basics/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-vertical-line-test",
+      "kind": "rule",
+      "source": "block",
+      "title": "Vertical Line Test",
+      "summary": "Because a function assigns exactly one output to each input, the graph has a definitive property: every vertical line intersects it at most once.",
+      "page": "/functions/graphs",
+      "url": "/functions/graphs#rule-vertical-line-test",
+      "file": "pages/functions/graphs/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-horizontal-line-test",
+      "kind": "rule",
+      "source": "block",
+      "title": "Horizontal Line Test",
+      "summary": "If every horizontal line intersects the [graph](!/functions/graphs) at most once, the function is one-to-one and has an inverse.",
+      "page": "/functions/inverse",
+      "url": "/functions/inverse#rule-horizontal-line-test",
+      "file": "pages/functions/inverse/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-extreme-value-theorem",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Extreme Value Theorem",
+      "summary": "On a closed, bounded interval, a continuous function always achieves both an absolute maximum and an absolute minimum.",
+      "page": "/functions/properties",
+      "url": "/functions/properties#rule-extreme-value-theorem",
+      "file": "pages/functions/properties/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-spectral-theorem",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Spectral Theorem",
+      "summary": "Every real symmetric matrix is orthogonally diagonalizable.",
+      "page": "/linear-algebra/decompositions/spectral",
+      "url": "/linear-algebra/decompositions/spectral#rule-spectral-theorem",
+      "file": "pages/linear-algebra/decompositions/spectral/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-eckart-young-mirsky-theorem",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Eckart–Young–Mirsky theorem",
+      "summary": "Among all matrices of rank at most $k$, $A_k$ is the closest to $A$.",
+      "page": "/linear-algebra/decompositions/svd",
+      "url": "/linear-algebra/decompositions/svd#rule-eckart-young-mirsky-theorem",
+      "file": "pages/linear-algebra/decompositions/svd/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-wronskian-test",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Wronskian Test",
+      "summary": "If $W(f_1, \\dots, f_n)(x_0) \\neq 0$ at some point $x_0$, then the functions $f_1, \\dots, f_n$ are linearly independent on any interval containing $x_0$.",
+      "page": "/linear-algebra/determinants/applications",
+      "url": "/linear-algebra/determinants/applications#rule-wronskian-test",
+      "file": "pages/linear-algebra/determinants/applications/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-abel-ruffini-theorem",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Abel–Ruffini theorem",
+      "summary": "There is no general closed-form formula for roots of polynomials of degree $5$ or higher (Abel-Ruffini theorem), so explicit factoring is limited to small matrices or matrices with special structure.",
+      "page": "/linear-algebra/eigen/characteristic-equation",
+      "url": "/linear-algebra/eigen/characteristic-equation#rule-abel-ruffini-theorem",
+      "file": "pages/linear-algebra/eigen/characteristic-equation/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-fundamental-theorem-of-algebra",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Fundamental Theorem of Algebra",
+      "summary": "Over $\\mathbb{C}$, every polynomial of degree $n$ factors completely into $n$ linear factors.",
+      "page": "/linear-algebra/eigen/complex",
+      "url": "/linear-algebra/eigen/complex#rule-fundamental-theorem-of-algebra",
+      "file": "pages/linear-algebra/eigen/complex/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-superposition-principle",
+      "kind": "rule",
+      "source": "block",
+      "title": "Superposition principle",
+      "summary": "Superposition holds only for homogeneous systems.",
+      "page": "/linear-algebra/linear-systems/homogeneous",
+      "url": "/linear-algebra/linear-systems/homogeneous#rule-superposition-principle",
+      "file": "pages/linear-algebra/linear-systems/homogeneous/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "invertible-matrix-theorem",
+      "kind": "theorem",
+      "source": "block",
+      "title": "The invertible matrix theorem",
+      "summary": "Fifteen equivalent characterizations of an invertible $n \\times n$ matrix.",
+      "page": "/linear-algebra/matrix/inverse",
+      "url": "/linear-algebra/matrix/inverse#invertible-matrix-theorem",
+      "file": "pages/linear-algebra/matrix/inverse/index.jsx",
+      "builton": [
+        {
+          "label": "Inverse matrix",
+          "url": "/linear-algebra/definitions#inverse_matrix"
+        },
+        {
+          "label": "Rank",
+          "url": "/linear-algebra/definitions#rank"
+        },
+        {
+          "label": "Null space",
+          "url": "/linear-algebra/definitions#null_space"
+        }
+      ],
+      "similar": [
+        {
+          "label": "A matrix with a zero row or column is singular",
+          "url": "/linear-algebra/matrix/types#zero-row-not-invertible"
+        }
+      ],
+      "nolist": false
+    },
+    {
+      "id": "row-equivalence-invertible-factor",
+      "kind": "corollary",
+      "source": "block",
+      "title": "Row equivalence and invertibility",
+      "summary": "$B$ is row equivalent to $A$ if and only if $B = CA$ for an invertible $C$.",
+      "page": "/linear-algebra/matrix/inverse",
+      "url": "/linear-algebra/matrix/inverse#row-equivalence-invertible-factor",
+      "file": "pages/linear-algebra/matrix/inverse/index.jsx",
+      "builton": [
+        {
+          "label": "Elementary row operation",
+          "url": "/linear-algebra/definitions#elementary_row_operation"
+        },
+        {
+          "label": "Inverse matrix",
+          "url": "/linear-algebra/definitions#inverse_matrix"
+        }
+      ],
+      "similar": [
+        {
+          "label": "Invertible matrices and elementary matrices",
+          "url": "/linear-algebra/matrix/operations#invertible-iff-product-of-elementary"
+        }
+      ],
+      "nolist": false
+    },
+    {
+      "id": "inverse-of-inverse-transpose-scalar",
+      "kind": "rule",
+      "source": "block",
+      "title": "Properties of the inverse",
+      "summary": "$(A^{-1})^{-1} = A$, $(A^T)^{-1} = (A^{-1})^T$ and $(sA)^{-1} = s^{-1}A^{-1}$.",
+      "page": "/linear-algebra/matrix/inverse",
+      "url": "/linear-algebra/matrix/inverse#inverse-of-inverse-transpose-scalar",
+      "file": "pages/linear-algebra/matrix/inverse/index.jsx",
+      "builton": [
+        {
+          "label": "Inverse matrix",
+          "url": "/linear-algebra/definitions#inverse_matrix"
+        },
+        {
+          "label": "Transpose",
+          "url": "/linear-algebra/definitions#transpose"
+        }
+      ],
+      "similar": [
+        {
+          "label": "Properties of the transpose",
+          "url": "/linear-algebra/matrix/operations#transpose-of-sum-and-scalar-multiple"
+        }
+      ],
+      "nolist": false
+    },
+    {
+      "id": "inverse-of-product",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Inverse of a product",
+      "summary": "$(AB)^{-1} = B^{-1}A^{-1}$.",
+      "page": "/linear-algebra/matrix/inverse",
+      "url": "/linear-algebra/matrix/inverse#inverse-of-product",
+      "file": "pages/linear-algebra/matrix/inverse/index.jsx",
+      "builton": [
+        {
+          "label": "Inverse matrix",
+          "url": "/linear-algebra/definitions#inverse_matrix"
+        }
+      ],
+      "similar": [
+        {
+          "label": "Transpose of a product",
+          "url": "/linear-algebra/matrix/operations#transpose-of-product"
+        }
+      ],
+      "nolist": false
+    },
+    {
+      "id": "cancellation-invertible",
+      "kind": "rule",
+      "source": "block",
+      "title": "Cancellation laws",
+      "summary": "An invertible factor may be cancelled from the same side of an equation.",
+      "page": "/linear-algebra/matrix/inverse",
+      "url": "/linear-algebra/matrix/inverse#cancellation-invertible",
+      "file": "pages/linear-algebra/matrix/inverse/index.jsx",
+      "builton": [
+        {
+          "label": "Inverse matrix",
+          "url": "/linear-algebra/definitions#inverse_matrix"
+        }
+      ],
+      "similar": [
+        {
+          "label": "Inverse of a product",
+          "url": "#inverse-of-product"
+        },
+        {
+          "label": "The invertible matrix theorem",
+          "url": "#invertible-matrix-theorem"
+        }
+      ],
+      "nolist": false
+    },
+    {
+      "id": "scalar-multiplication-properties",
+      "kind": "rule",
+      "source": "block",
+      "title": "Properties of scalar multiplication",
+      "summary": "Scalar multiplication distributes over addition of scalars and of matrices, and $(st)A = s(tA)$.",
+      "page": "/linear-algebra/matrix/operations",
+      "url": "/linear-algebra/matrix/operations#scalar-multiplication-properties",
+      "file": "pages/linear-algebra/matrix/operations/index.jsx",
+      "builton": [
+        {
+          "label": "Scalar",
+          "url": "/linear-algebra/definitions#scalar"
+        },
+        {
+          "label": "Zero matrix",
+          "url": "/linear-algebra/definitions#zero_matrix"
+        }
+      ],
+      "similar": [
+        {
+          "label": "Properties of matrix addition",
+          "url": "#matrix-addition-properties"
+        }
+      ],
+      "nolist": false
+    },
+    {
+      "id": "matrix-multiplication-associative",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Associativity of matrix multiplication",
+      "summary": "$(AB)C = A(BC)$ whenever the products are defined.",
+      "page": "/linear-algebra/matrix/operations",
+      "url": "/linear-algebra/matrix/operations#matrix-multiplication-associative",
+      "file": "pages/linear-algebra/matrix/operations/index.jsx",
+      "builton": [
+        {
+          "label": "Conformability",
+          "url": "/linear-algebra/definitions#conformability"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "matrix-multiplication-distributive",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Distributive laws",
+      "summary": "$(A + B)C = AC + BC$ and $C(A + B) = CA + CB$.",
+      "page": "/linear-algebra/matrix/operations",
+      "url": "/linear-algebra/matrix/operations#matrix-multiplication-distributive",
+      "file": "pages/linear-algebra/matrix/operations/index.jsx",
+      "builton": [
+        {
+          "label": "Conformability",
+          "url": "/linear-algebra/definitions#conformability"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "scalars-through-product",
+      "kind": "rule",
+      "source": "block",
+      "title": "Scalar multiples of a product",
+      "summary": "$t(AB) = (tA)B = A(tB)$.",
+      "page": "/linear-algebra/matrix/operations",
+      "url": "/linear-algebra/matrix/operations#scalars-through-product",
+      "file": "pages/linear-algebra/matrix/operations/index.jsx",
+      "builton": [
+        {
+          "label": "Scalar",
+          "url": "/linear-algebra/definitions#scalar"
+        },
+        {
+          "label": "Conformability",
+          "url": "/linear-algebra/definitions#conformability"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "identity-matrix-neutral",
+      "kind": "theorem",
+      "source": "block",
+      "title": "The identity matrix",
+      "summary": "$I_m A = A = A I_n$ for every $m \\times n$ matrix $A$.",
+      "page": "/linear-algebra/matrix/operations",
+      "url": "/linear-algebra/matrix/operations#identity-matrix-neutral",
+      "file": "pages/linear-algebra/matrix/operations/index.jsx",
+      "builton": [
+        {
+          "label": "Identity matrix",
+          "url": "/linear-algebra/definitions#identity_matrix"
+        }
+      ],
+      "similar": [
+        {
+          "label": "Matrices that commute with every matrix",
+          "url": "/linear-algebra/matrix/types#commutes-with-all-iff-scalar"
+        }
+      ],
+      "nolist": false
+    },
+    {
+      "id": "rows-and-columns-of-product",
+      "kind": "lemma",
+      "source": "block",
+      "title": "Rows and columns of a product",
+      "summary": "The $i$th row of $AB$ is $\\mathbf{a}_i B$, and the $j$th column of $AB$ is $A\\mathbf{b}_j$.",
+      "page": "/linear-algebra/matrix/operations",
+      "url": "/linear-algebra/matrix/operations#rows-and-columns-of-product",
+      "file": "pages/linear-algebra/matrix/operations/index.jsx",
+      "builton": [
+        {
+          "label": "Conformability",
+          "url": "/linear-algebra/definitions#conformability"
+        },
+        {
+          "label": "Linear combination",
+          "url": "/linear-algebra/definitions#linear_combination"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "zero-row-or-column-of-product",
+      "kind": "corollary",
+      "source": "block",
+      "title": "Zero rows and zero columns of a product",
+      "summary": "A zero row of $A$ gives a zero row of $AB$; a zero column of $B$ gives a zero column of $AB$.",
+      "page": "/linear-algebra/matrix/operations",
+      "url": "/linear-algebra/matrix/operations#zero-row-or-column-of-product",
+      "file": "pages/linear-algebra/matrix/operations/index.jsx",
+      "builton": [
+        {
+          "label": "Zero matrix",
+          "url": "/linear-algebra/definitions#zero_matrix"
+        }
+      ],
+      "similar": [
+        {
+          "label": "Rows and columns of a product",
+          "url": "#rows-and-columns-of-product"
+        },
+        {
+          "label": "A matrix with a zero row or column is singular",
+          "url": "/linear-algebra/matrix/types#zero-row-not-invertible"
+        }
+      ],
+      "nolist": false
+    },
+    {
+      "id": "transpose-of-sum-and-scalar-multiple",
+      "kind": "rule",
+      "source": "block",
+      "title": "Properties of the transpose",
+      "summary": "$(A^T)^T = A$, $(A + B)^T = A^T + B^T$ and $(sA)^T = sA^T$.",
+      "page": "/linear-algebra/matrix/operations",
+      "url": "/linear-algebra/matrix/operations#transpose-of-sum-and-scalar-multiple",
+      "file": "pages/linear-algebra/matrix/operations/index.jsx",
+      "builton": [
+        {
+          "label": "Transpose",
+          "url": "/linear-algebra/definitions#transpose"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "transpose-of-product",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Transpose of a product",
+      "summary": "$(AB)^T = B^T A^T$.",
+      "page": "/linear-algebra/matrix/operations",
+      "url": "/linear-algebra/matrix/operations#transpose-of-product",
+      "file": "pages/linear-algebra/matrix/operations/index.jsx",
+      "builton": [
+        {
+          "label": "Transpose",
+          "url": "/linear-algebra/definitions#transpose"
+        },
+        {
+          "label": "Conformability",
+          "url": "/linear-algebra/definitions#conformability"
+        }
+      ],
+      "similar": [
+        {
+          "label": "Inverse of a product",
+          "url": "/linear-algebra/matrix/inverse#inverse-of-product"
+        }
+      ],
+      "nolist": false
+    },
+    {
+      "id": "powers-commute",
+      "kind": "corollary",
+      "source": "block",
+      "title": "Powers of a matrix commute",
+      "summary": "$A^j A^k = A^k A^j = A^{j+k}$.",
+      "page": "/linear-algebra/matrix/operations",
+      "url": "/linear-algebra/matrix/operations#powers-commute",
+      "file": "pages/linear-algebra/matrix/operations/index.jsx",
+      "builton": [
+        {
+          "label": "Square matrix",
+          "url": "/linear-algebra/definitions#square_matrix"
+        }
+      ],
+      "similar": [
+        {
+          "label": "Associativity of matrix multiplication",
+          "url": "#matrix-multiplication-associative"
+        }
+      ],
+      "nolist": false
+    },
+    {
+      "id": "row-operation-elementary-matrix",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Elementary row operations as matrix multiplication",
+      "summary": "Applying an elementary row operation to $A$ is the same as multiplying $A$ on the left by the corresponding elementary matrix.",
+      "page": "/linear-algebra/matrix/operations",
+      "url": "/linear-algebra/matrix/operations#row-operation-elementary-matrix",
+      "file": "pages/linear-algebra/matrix/operations/index.jsx",
+      "builton": [
+        {
+          "label": "Elementary row operation",
+          "url": "/linear-algebra/definitions#elementary_row_operation"
+        },
+        {
+          "label": "Identity matrix",
+          "url": "/linear-algebra/definitions#identity_matrix"
+        }
+      ],
+      "similar": [
+        {
+          "label": "Rows and columns of a product",
+          "url": "#rows-and-columns-of-product"
+        }
+      ],
+      "nolist": false
+    },
+    {
+      "id": "elementary-matrices-invertible",
+      "kind": "corollary",
+      "source": "block",
+      "title": "Elementary matrices are invertible",
+      "summary": "Every elementary matrix is invertible, and its inverse is again elementary.",
+      "page": "/linear-algebra/matrix/operations",
+      "url": "/linear-algebra/matrix/operations#elementary-matrices-invertible",
+      "file": "pages/linear-algebra/matrix/operations/index.jsx",
+      "builton": [
+        {
+          "label": "Elementary row operation",
+          "url": "/linear-algebra/definitions#elementary_row_operation"
+        },
+        {
+          "label": "Inverse matrix",
+          "url": "/linear-algebra/definitions#inverse_matrix"
+        }
+      ],
+      "similar": [
+        {
+          "label": "Elementary row operations as matrix multiplication",
+          "url": "#row-operation-elementary-matrix"
+        }
+      ],
+      "nolist": false
+    },
+    {
+      "id": "invertible-iff-product-of-elementary",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Invertible matrices and elementary matrices",
+      "summary": "A square matrix is invertible if and only if it is a product of elementary matrices.",
+      "page": "/linear-algebra/matrix/operations",
+      "url": "/linear-algebra/matrix/operations#invertible-iff-product-of-elementary",
+      "file": "pages/linear-algebra/matrix/operations/index.jsx",
+      "builton": [
+        {
+          "label": "Inverse matrix",
+          "url": "/linear-algebra/definitions#inverse_matrix"
+        },
+        {
+          "label": "Reduced row echelon form",
+          "url": "/linear-algebra/definitions#reduced_row_echelon_form"
+        }
+      ],
+      "similar": [
+        {
+          "label": "Elementary matrices are invertible",
+          "url": "#elementary-matrices-invertible"
+        },
+        {
+          "label": "Row equivalence and invertibility",
+          "url": "/linear-algebra/matrix/inverse#row-equivalence-invertible-factor"
+        }
+      ],
+      "nolist": false
+    },
+    {
+      "id": "matrix-addition-properties",
+      "kind": "rule",
+      "source": "block",
+      "title": "Properties of matrix addition",
+      "summary": "Matrix addition is closed, commutative and associative, with identity element $O$ and additive inverses $-A$.",
+      "page": "/linear-algebra/matrix/operations",
+      "url": "/linear-algebra/matrix/operations#matrix-addition-properties",
+      "file": "pages/linear-algebra/matrix/operations/index.jsx",
+      "builton": [
+        {
+          "label": "Matrix",
+          "url": "/linear-algebra/definitions#matrix"
+        },
+        {
+          "label": "Zero matrix",
+          "url": "/linear-algebra/definitions#zero_matrix"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "row-rank-equals-column-rank",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Row rank equals column rank",
+      "summary": "The row rank and the column rank of a matrix are equal.",
+      "page": "/linear-algebra/matrix/rank",
+      "url": "/linear-algebra/matrix/rank#row-rank-equals-column-rank",
+      "file": "pages/linear-algebra/matrix/rank/index.jsx",
+      "builton": [
+        {
+          "label": "Row space",
+          "url": "/linear-algebra/definitions#row_space"
+        },
+        {
+          "label": "Column space",
+          "url": "/linear-algebra/definitions#column_space"
+        },
+        {
+          "label": "Rank",
+          "url": "/linear-algebra/definitions#rank"
+        }
+      ],
+      "similar": [
+        {
+          "label": "The nonzero rows of a matrix in echelon form",
+          "url": "#echelon-nonzero-rows-basis"
+        }
+      ],
+      "nolist": false
+    },
+    {
+      "id": "echelon-nonzero-rows-basis",
+      "kind": "lemma",
+      "source": "block",
+      "title": "The nonzero rows of a matrix in echelon form",
+      "summary": "The nonzero rows of a matrix in echelon form are a basis of its row space.",
+      "page": "/linear-algebra/matrix/rank",
+      "url": "/linear-algebra/matrix/rank#echelon-nonzero-rows-basis",
+      "file": "pages/linear-algebra/matrix/rank/index.jsx",
+      "builton": [
+        {
+          "label": "Row echelon form",
+          "url": "/linear-algebra/definitions#row_echelon_form"
+        },
+        {
+          "label": "Row space",
+          "url": "/linear-algebra/definitions#row_space"
+        },
+        {
+          "label": "Basis",
+          "url": "/linear-algebra/definitions#basis"
+        }
+      ],
+      "similar": [
+        {
+          "label": "Row rank equals column rank",
+          "url": "#row-rank-equals-column-rank"
+        }
+      ],
+      "nolist": false
+    },
+    {
+      "id": "columns-of-product-combinations",
+      "kind": "lemma",
+      "source": "block",
+      "title": "The column space of a product",
+      "summary": "$\\operatorname{Col}(PQ) \\subseteq \\operatorname{Col}(P)$, hence $\\operatorname{rank}(PQ) \\le \\operatorname{rank}(P)$.",
+      "page": "/linear-algebra/matrix/rank",
+      "url": "/linear-algebra/matrix/rank#columns-of-product-combinations",
+      "file": "pages/linear-algebra/matrix/rank/index.jsx",
+      "builton": [
+        {
+          "label": "Column space",
+          "url": "/linear-algebra/definitions#column_space"
+        },
+        {
+          "label": "Linear combination",
+          "url": "/linear-algebra/definitions#linear_combination"
+        },
+        {
+          "label": "Rank",
+          "url": "/linear-algebra/definitions#rank"
+        }
+      ],
+      "similar": [
+        {
+          "label": "Rows and columns of a product",
+          "url": "/linear-algebra/matrix/operations#rows-and-columns-of-product"
+        }
+      ],
+      "nolist": false
+    },
+    {
+      "id": "diagonal-scales-rows-columns",
+      "kind": "rule",
+      "source": "block",
+      "title": "Multiplication by a diagonal matrix",
+      "summary": "$AD$ multiplies the columns of $A$ by the $d_j$; $DA$ multiplies its rows by the $d_i$.",
+      "page": "/linear-algebra/matrix/types",
+      "url": "/linear-algebra/matrix/types#diagonal-scales-rows-columns",
+      "file": "pages/linear-algebra/matrix/types/index.jsx",
+      "builton": [
+        {
+          "label": "Diagonal matrix",
+          "url": "/linear-algebra/definitions#diagonal_matrix"
+        }
+      ],
+      "similar": [
+        {
+          "label": "Rows and columns of a product",
+          "url": "/linear-algebra/matrix/operations#rows-and-columns-of-product"
+        }
+      ],
+      "nolist": false
+    },
+    {
+      "id": "commutes-with-all-iff-scalar",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Matrices that commute with every matrix",
+      "summary": "$CA = AC$ for every $A$ if and only if $C$ is a scalar matrix.",
+      "page": "/linear-algebra/matrix/types",
+      "url": "/linear-algebra/matrix/types#commutes-with-all-iff-scalar",
+      "file": "pages/linear-algebra/matrix/types/index.jsx",
+      "builton": [
+        {
+          "label": "Scalar matrix",
+          "url": "/linear-algebra/definitions#scalar_matrix"
+        },
+        {
+          "label": "Identity matrix",
+          "url": "/linear-algebra/definitions#identity_matrix"
+        }
+      ],
+      "similar": [
+        {
+          "label": "The identity matrix",
+          "url": "/linear-algebra/matrix/operations#identity-matrix-neutral"
+        },
+        {
+          "label": "Multiplication by a diagonal matrix",
+          "url": "#diagonal-scales-rows-columns"
+        }
+      ],
+      "nolist": false
+    },
+    {
+      "id": "zero-row-not-invertible",
+      "kind": "rule",
+      "source": "block",
+      "title": "A matrix with a zero row or column is singular",
+      "summary": "A square matrix with a zero row or a zero column is not invertible.",
+      "page": "/linear-algebra/matrix/types",
+      "url": "/linear-algebra/matrix/types#zero-row-not-invertible",
+      "file": "pages/linear-algebra/matrix/types/index.jsx",
+      "builton": [
+        {
+          "label": "Singular matrix",
+          "url": "/linear-algebra/definitions#singular_matrix"
+        },
+        {
+          "label": "Inverse matrix",
+          "url": "/linear-algebra/definitions#inverse_matrix"
+        }
+      ],
+      "similar": [
+        {
+          "label": "Zero rows and zero columns of a product",
+          "url": "/linear-algebra/matrix/operations#zero-row-or-column-of-product"
+        }
+      ],
+      "nolist": false
+    },
+    {
+      "id": "rule-spectral-theorem",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Spectral Theorem",
+      "summary": "The Spectral Theorem states that every real symmetric matrix is orthogonally similar to a diagonal matrix.",
+      "page": "/linear-algebra/transformations/basis-change",
+      "url": "/linear-algebra/transformations/basis-change#rule-spectral-theorem",
+      "file": "pages/linear-algebra/transformations/basis-change/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-basis-size-theorem",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Basis Size Theorem",
+      "summary": "If a vector space $V$ has a basis with $n$ elements, then every basis for $V$ has exactly $n$ elements.",
+      "page": "/linear-algebra/vector-spaces/dimension",
+      "url": "/linear-algebra/vector-spaces/dimension#rule-basis-size-theorem",
+      "file": "pages/linear-algebra/vector-spaces/dimension/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-wronskian-test",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Wronskian Test",
+      "summary": "If $W(f_1, \\dots, f_n)(x_0) \\neq 0$ at any single point $x_0$, the functions are linearly independent.",
+      "page": "/linear-algebra/vector-spaces/linear-independence",
+      "url": "/linear-algebra/vector-spaces/linear-independence#rule-wronskian-test",
+      "file": "pages/linear-algebra/vector-spaces/linear-independence/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-contrapositive-equivalence",
+      "kind": "rule",
+      "source": "block",
+      "title": "Contrapositive equivalence",
+      "summary": "This [tautology](!/logic/propositional-logic/semantics/tautology) states that every conditional is logically equivalent to its contrapositive.",
+      "page": "/logic/truth-tables/biconditionals",
+      "url": "/logic/truth-tables/biconditionals#rule-contrapositive-equivalence",
+      "file": "pages/logic/truth-tables/biconditionals/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-double-negation",
+      "kind": "rule",
+      "source": "block",
+      "title": "Double negation",
+      "summary": "This [tautology](!/logic/propositional-logic/semantics/tautology) states that any proposition P is logically equivalent to its double negation ¬¬P.",
+      "page": "/logic/truth-tables/biconditionals",
+      "url": "/logic/truth-tables/biconditionals#rule-double-negation",
+      "file": "pages/logic/truth-tables/biconditionals/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-principle-of-explosion",
+      "kind": "rule",
+      "source": "block",
+      "title": "Principle of explosion",
+      "summary": "In formal systems, the principle of explosion (ex falso quodlibet) states that from a contradiction, any statement can be derived.",
+      "page": "/logic/truth-tables/contradictions",
+      "url": "/logic/truth-tables/contradictions#rule-principle-of-explosion",
+      "file": "pages/logic/truth-tables/contradictions/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-law-of-excluded-middle",
+      "kind": "rule",
+      "source": "block",
+      "title": "Law of excluded middle",
+      "summary": "The formula P ∨ ¬P states that for any proposition P, either P is true or its negation ¬P is true.",
+      "page": "/logic/truth-tables/tautologies",
+      "url": "/logic/truth-tables/tautologies#rule-law-of-excluded-middle",
+      "file": "pages/logic/truth-tables/tautologies/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-conjunction-elimination",
+      "kind": "rule",
+      "source": "block",
+      "title": "Conjunction elimination",
+      "summary": "The formula (P ∧ Q) → P states that if both P and Q are true, then P is true.",
+      "page": "/logic/truth-tables/tautologies",
+      "url": "/logic/truth-tables/tautologies#rule-conjunction-elimination",
+      "file": "pages/logic/truth-tables/tautologies/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-modus-ponens",
+      "kind": "rule",
+      "source": "block",
+      "title": "Modus Ponens",
+      "summary": "Modus ponens is the most fundamental rule of inference in deductive logic: if P → Q is true and P is true, then Q must be true.",
+      "page": "/logic/truth-tables/tautologies",
+      "url": "/logic/truth-tables/tautologies#rule-modus-ponens",
+      "file": "pages/logic/truth-tables/tautologies/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-disjunctive-syllogism",
+      "kind": "rule",
+      "source": "block",
+      "title": "Disjunctive Syllogism",
+      "summary": "Disjunctive syllogism states: if at least one of P or Q is true, and P is false, then Q must be true.",
+      "page": "/logic/truth-tables/tautologies",
+      "url": "/logic/truth-tables/tautologies#rule-disjunctive-syllogism",
+      "file": "pages/logic/truth-tables/tautologies/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-central-limit-theorem",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Central Limit Theorem",
+      "summary": "Even when the original [random variable](!/probability/random-variables) has a skewed, irregular, or discrete distribution, the distribution of the sample mean becomes approximately normal once the sample size is sufficiently large.",
+      "page": "/probability/central-limit-theorem",
+      "url": "/probability/central-limit-theorem#rule-central-limit-theorem",
+      "file": "pages/probability/central-limit-theorem/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-central-limit-theorem",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Central Limit Theorem",
+      "summary": "The [Central Limit Theorem](!/probability/central-limit-theorem) explains why the normal distribution is ubiquitous: when many independent random effects add together, their sum tends toward normal regardless of the individual distributions.",
+      "page": "/probability/distributions/continuous/normal",
+      "url": "/probability/distributions/continuous/normal#rule-central-limit-theorem",
+      "file": "pages/probability/distributions/continuous/normal/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-linearity-of-expectation",
+      "kind": "rule",
+      "source": "block",
+      "title": "Linearity of expectation",
+      "summary": "Expectation is linear.",
+      "page": "/probability/indicators",
+      "url": "/probability/indicators#rule-linearity-of-expectation",
+      "file": "pages/probability/indicators/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-chebyshev-s-inequality",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Chebyshev's inequality",
+      "summary": "Chebyshev's inequality states that a random variable with small variance cannot stray far from its mean very often.",
+      "page": "/probability/inequalities/chebyshev",
+      "url": "/probability/inequalities/chebyshev#rule-chebyshev-s-inequality",
+      "file": "pages/probability/inequalities/chebyshev/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-markov-s-inequality",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Markov's inequality",
+      "summary": "Markov's inequality states that a non-negative random variable cannot take large values too frequently if its average size is small.",
+      "page": "/probability/inequalities/markov",
+      "url": "/probability/inequalities/markov#rule-markov-s-inequality",
+      "file": "pages/probability/inequalities/markov/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-law-of-large-numbers",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Law of Large Numbers",
+      "summary": "The Law of Large Numbers guarantees that as the sample size grows, the sample mean gets arbitrarily close to the true [expected value](!/probability/expected-value), with probability approaching certainty.",
+      "page": "/probability/large-numbers-law",
+      "url": "/probability/large-numbers-law#rule-law-of-large-numbers",
+      "file": "pages/probability/large-numbers-law/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-law-of-total-probability",
+      "kind": "rule",
+      "source": "block",
+      "title": "Law of Total Probability",
+      "summary": "When a later event can occur through several different branches, its overall probability is obtained by accounting for **all paths** that lead to it.",
+      "page": "/probability/tree-diagrams",
+      "url": "/probability/tree-diagrams#rule-law-of-total-probability",
+      "file": "pages/probability/tree-diagrams/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-cantor-schro-der-bernstein-theorem",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Cantor–Schröder–Bernstein Theorem",
+      "summary": "The Cantor-Schröder-Bernstein theorem states: if $|A| \\leq |B|$ and $|B| \\leq |A|$, then $|A| = |B|$.",
+      "page": "/set-theory/cardinality",
+      "url": "/set-theory/cardinality#rule-cantor-schro-der-bernstein-theorem",
+      "file": "pages/set-theory/cardinality/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-addition-property",
+      "kind": "rule",
+      "source": "block",
+      "title": "Addition property",
+      "summary": "The addition property states that adding or subtracting the same quantity on both sides preserves the direction of the inequality.",
+      "page": "/test10",
+      "url": "/test10#rule-addition-property",
+      "file": "pages/test10/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-intermediate-value-theorem",
+      "kind": "theorem",
+      "source": "block",
+      "title": "Intermediate Value Theorem",
+      "summary": "If $f$ is continuous on $[a, b]$ and $N$ lies between $f(a)$ and $f(b)$, then $f(c) = N$ for some $c$ in $(a, b)$.",
+      "page": "/test10",
+      "url": "/test10#rule-intermediate-value-theorem",
+      "file": "pages/test10/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rule-non-negativity",
+      "kind": "axiom",
+      "source": "block",
+      "title": "Non-negativity",
+      "summary": "For every event $A$, $P(A) \\geq 0$.",
+      "page": "/test10",
+      "url": "/test10#rule-non-negativity",
+      "file": "pages/test10/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    }
+  ]
+}

@@ -972,6 +972,8 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import laSystemsNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/linear-algebra-linear-systems'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 
 // FeatureMatrix 2026-11-14: replaces the table obj9Table ("Echelon Form of Special Matrices"); converted from the table's own cells.
 const fm_obj9Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Matrix type","features":[{"id":"c1","name":"Echelon status","type":"text"},{"id":"c2","name":"Pivot structure","type":"text"},{"id":"c3","name":"Rank","type":"text"}],"items":[{"id":"r1","name":"Identity Iₙ","values":{"c1":"already in RREF","c2":"n pivots, each equal to 1, each alone in its column","c3":"n"}},{"id":"r2","name":"Diagonal — all entries nonzero","values":{"c1":"in REF; reaches RREF after scaling each row","c2":"one pivot per row, equal to the diagonal entry","c3":"n"}},{"id":"r3","name":"Diagonal — some entries zero","values":{"c1":"in REF once zero rows are moved to the bottom","c2":"a pivot only where the diagonal entry is nonzero","c3":"number of nonzero diagonal entries"}},{"id":"r4","name":"Upper triangular, no zero on the diagonal","values":{"c1":"already in REF","c2":"nonzero diagonal entries serve as pivots","c3":"number of nonzero diagonal entries"}},{"id":"r5","name":"Lower triangular","values":{"c1":"NOT in REF — the staircase goes the wrong direction","c2":"forward elimination converts it quickly; with a nonzero diagonal, each elimination changes only the entry it clears","c3":"depends on the matrix"}},{"id":"r6","name":"Zero matrix O","values":{"c1":"already in both REF and RREF","c2":"no pivots; every column is free","c3":"0"}}]};
@@ -1002,6 +1004,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/linear-algebra/linear-systems/echelon-form')
 const keyWords = [
   "row echelon form",
   "reduced row echelon form",
@@ -1400,8 +1404,7 @@ const ciSortTable = ciTableOpen(['matrix', 'leading entries (row, column)', 'wha
 const sectionsContent = {
   obj1: {
     title: `Row Echelon Form`,
-    content: `@academic[fact,aside:true,width:35%:A ladder hides in the name
-Echelon is the French échelon, a rung of a ladder (échelle). Armies use it for troops drawn up in staggered steps, each unit set off to one side of the one ahead: the same offset staircase the pivots form.]@
+    content: `
 
 A matrix is in row echelon form (REF) if it satisfies three conditions. Every zero row (a row of all zeros) sits at the bottom of the matrix. The leading entry of each nonzero row — called the pivot — is strictly to the right of the pivot in the row above. Every entry below a pivot is zero.
 
@@ -1420,7 +1423,7 @@ The boxed entries are pivots. Each sits to the right of and below the previous o
 
 [REF is not unique](https://linearalgebranotes.com/systems/row-echelon-form#rule-pivot-positions). Different sequences of row operations applied to the same matrix can produce different echelon forms — the pivots may have different values, and the non-pivot entries above the pivots may differ.
 
-@academic[rule_theorem_plain:What remains the same across all echelon forms of a given matrix is the set of pivot positions (which columns contain pivots).]@`,
+`,
     before: ``,
     after: ``,
     link: ``,
@@ -1505,6 +1508,8 @@ The number of pivot columns equals the rank of the matrix. The number of free co
 
 @academic[formula_callout:free_variables_count|Free Variables Count|$$\\text{(number of free variables)} = n - \\text{rank}(A)$$]@
 @academic[formulas_link:/linear-algebra/formulas#free_variables_count]@
+
+This count is the [rank-nullity theorem](!/linear-algebra/matrix/rank#rank-nullity-theorem).
 
 In the context of a linear system, each pivot column corresponds to a pivot variable: a variable whose value is determined once the free variables are assigned. Each free column corresponds to a free variable: a parameter that can take any real value, generating a family of solutions.
 
@@ -1596,7 +1601,7 @@ $$[0 \\quad 0 \\quad \\cdots \\quad 0 \\mid d] \\qquad \\text{with } d \\neq 0$$
 
 This row represents the equation $0 = d$, which no values of the unknowns can satisfy.
 
-@academic[rule_theorem_plain:In terms of [rank](!/linear-algebra/matrix/rank), inconsistency occurs when $\\text{rank}([A \\mid \\mathbf{b}]) > \\text{rank}(A)$.]@
+In terms of [rank](!/linear-algebra/matrix/rank), inconsistency occurs when $\\text{rank}([A \\mid \\mathbf{b}]) > \\text{rank}(A)$. See [existence of solutions and rank](!/linear-algebra/matrix/rank#solution-exists-iff-ranks-equal).
 
 The extra column $\\mathbf{b}$ introduces a new pivot that the coefficient matrix alone does not have — meaning $\\mathbf{b}$ is not in the [column space](!/linear-algebra/vector-spaces/fundamental-spaces) of $A$.
 
@@ -1628,12 +1633,11 @@ The zero matrix is in both REF and RREF. It has rank $0$, and the corresponding 
   },
   obj10: {
     title: `Echelon Form and Rank`,
-    content: `@academic[rule_theorem_plain:The [rank](!/linear-algebra/matrix/rank) of any matrix equals the number of pivots in any echelon form.]@
+    content: `The [rank](!/linear-algebra/matrix/rank) of any matrix equals the number of pivots in any echelon form. See [the nonzero rows of a matrix in echelon form](!/linear-algebra/matrix/rank#echelon-nonzero-rows-basis).
 
 This is the standard computational method for determining rank: [row reduce and count pivots](https://calculatematrix.com/matrix-calculators/matrix-rank#about).
 
-@academic[fact,aside:true,width:35%:Rank 1 on paper, rank 2 on a computer
-The rows $(7, 21)$ and $(9, 27)$ are proportional, yet $R_2 - \\frac{9}{7}R_1$ in double precision leaves about $3.6 \\times 10^{-15}$ where $0$ belongs, because $\\frac{9}{7}$ has no exact binary form. Numerical software therefore counts a pivot only above a small tolerance.]@
+
 
 From the rank, everything else follows. The dimension of the column space is $r$. The dimension of the row space is $r$. The number of free variables is $n - r$. The dimension of the null space is $n - r$. The system $A\\mathbf{x} = \\mathbf{b}$ is consistent if and only if the augmented matrix has the same rank $r$ as $A$. The solution, when it exists, is unique if $r = n$ and infinite if $r < n$.
 
@@ -1927,6 +1931,7 @@ $$\\text{Col}(A) = \\text{span}\\left\\{ \\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix
 
 return {
   props:{
+    pageTheorems,
     pitfallData,
     parametricBeforeAfter,
     demoUnits,
@@ -1948,7 +1953,9 @@ return {
   }
 }
    }
-export default function EchelonFormPage({ pitfallData,
+const THEOREM_COMPONENTS = { MatrixSteps }
+
+export default function EchelonFormPage({ pageTheorems, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -2016,10 +2023,15 @@ $$\\begin{pmatrix} \\boxed{2} & 3 & -1 & 4 & 7 \\\\ 0 & \\boxed{1} & 5 & 0 & 2 \
         id: 'kind',
         lead: `Row echelon form is a shape, and one matrix can be brought into many different shapes of this kind.`,
         content: [
-          `REF is not unique. Different sequences of row operations applied to the same matrix can produce different echelon forms — the pivots may have different values, and the non-pivot entries above the pivots may differ.`,
-          `@academic[rule_theorem_plain:What remains the same across all echelon forms of a given matrix is the set of pivot positions (which columns contain pivots).]@`,
-          `@academic[fact,aside:true,width:35%:A ladder hides in the name
-Echelon is the French échelon, a rung of a ladder (échelle). Armies use it for troops drawn up in staggered steps, each unit set off to one side of the one ahead: the same offset staircase the pivots form.]@`,
+          `@academic[fact,id:echelon-forms-same-pivots:Every echelon form of a matrix has its pivots in the same columns
+A matrix has many echelon forms, so each of them could seem free to put its pivots somewhere else. Every one of them is reduced further to the same reduced form without moving a pivot, and the reduced form is unique. So the pivot columns belong to the matrix, not to the way it was reduced.
+---
+builton: Pivot | /linear-algebra/definitions#pivot
+builton: Pivot column | /linear-algebra/definitions#pivot_column
+builton: The reduced row echelon form | /linear-algebra/linear-systems/echelon-form#rref-exists-unique
+summary: The pivot positions are the same in all echelon forms of a matrix.
+===
+REF is not unique. Different sequences of row operations applied to the same matrix can produce different echelon forms — the pivots may have different values, and the non-pivot entries above the pivots may differ.]@`,
           <div key={'unit-ref'} dangerouslySetInnerHTML={{ __html: demoUnits.ref }} />,
           `This is as far as plain Gaussian elimination goes; everything below this section is about what the extra reduction buys.`,
         ],
@@ -2043,6 +2055,7 @@ Echelon is the French échelon, a rung of a ladder (échelle). Armies use it for
         link:sectionsContent.obj1.link,
         content:[
           <ConceptIntro key={'obj1-intro'} data={conceptIntro} />,
+          <Theorem key={'thm-every-matrix-echelon'} id="every-matrix-echelon" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to reduce a matrix to row echelon form](!/linear-algebra/linear-systems/methods/row-echelon-form) →@`,
         ]
     },
@@ -2087,6 +2100,7 @@ Echelon is the French échelon, a rung of a ladder (échelle). Armies use it for
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-rref-exists-unique'} id="rref-exists-unique" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'feature-matrix-echelon-form-uniqueness-rref-matrix'}
             id="echelon-form-uniqueness-rref-matrix"

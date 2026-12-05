@@ -1031,8 +1031,6 @@ In a problem, the two forms are fed with whatever numbers it supplies: a mean, a
 @academic[rule_theorem:Chebyshev's inequality
 Chebyshev's inequality states that a random variable with small variance cannot stray far from its mean very often.]@
 
-@academic[fact,aside:true,width:35%:The bound is reached exactly
-Take $X = -2, 0, 2$ with probabilities $\\frac{1}{8}, \\frac{3}{4}, \\frac{1}{8}$: the mean is $0$, the variance is $1$, and $\\mathbb{P}(|X| \\ge 2) = \\frac{1}{4}$, exactly the bound for $k = 2$. Knowing only the mean and the variance, no smaller bound is safe.]@
 
 The variance measures how spread out the values of the variable are. If this spread is limited, then large deviations from the mean must be rare. The inequality makes this idea precise by turning variability into a bound on deviation probabilities.
 
@@ -1106,8 +1104,6 @@ In this role, Chebyshev's inequality acts as a bridge between basic moment infor
       content:`
 Although Chebyshev's inequality is widely applicable, the bounds it provides are often conservative.
 
-@academic[fact,aside:true,width:35%:One peak puts 95% within three sigma
-For a distribution with a single peak, the Vysochanskij–Petunin inequality lowers the bound to $\\frac{4}{9k^2}$ when $k \\ge \\sqrt{8/3} \\approx 1.63$. At $k = 3$ that is under $5\\%$, against about $11\\%$ from Chebyshev, whose worst case splits its mass into three spikes.]@
 
 Because it depends only on variance, the inequality ignores finer features of the distribution such as shape, symmetry, or tail behavior. As a result, the bound may be much larger than the true probability, especially for well-behaved distributions.
 

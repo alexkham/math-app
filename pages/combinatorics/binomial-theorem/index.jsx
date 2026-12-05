@@ -1664,8 +1664,6 @@ Write $(a+b)^n$ as the product
 @academic[formula_callout:The Theorem
 $$\\underbrace{(a+b)(a+b)\\cdots(a+b)}_{n \\text{ factors}}.$$]@
 
-@academic[fact,aside:true,width:35%:A prime exponent divides the middle
-For a prime $p$, every coefficient of $(a + b)^p$ except the two end $1$s is a multiple of $p$: rotating the $p$ factors in a circle sorts the choices of $k$ factors into groups of exactly $p$. Row $7$ reads $1, 7, 21, 35, 35, 21, 7, 1$.]@
 
 Expanding the product means forming every possible term by choosing either $a$ or $b$ from each factor and multiplying the selections. A term equal to $a^{n-k} b^k$ arises whenever exactly $k$ of the $n$ factors contribute a $b$, and there are $\\binom{n}{k}$ ways to make that selection. Summing over all $k$ gives the theorem.
 
@@ -1748,8 +1746,6 @@ The alternating row sum is zero, which means the number of even-sized subsets of
 @academic[formula_callout:Special Cases
 $$(1+x)^n = \\sum_{k=0}^{n} \\binom{n}{k} x^k.$$]@
 
-@academic[fact,aside:true,width:35%:Powers of 11 spell out the rows
-$11^4 = (1 + 10)^4 = 14641$ reads row $4$, $1, 4, 6, 4, 1$, as digits. From row $5$ on, entries of $10$ or more carry into the next digit, so $11^5 = 161051$ hides the row $1, 5, 10, 10, 5, 1$.]@
 
 This is the form most commonly encountered in algebra. The right side is the generating function for the binomial coefficients of row $n$ — a polynomial whose coefficients encode the entire row.
 
@@ -2353,8 +2349,6 @@ $$(a + b)^n = \\sum_{k=0}^{n} \\binom{n}{k} a^{n-k} b^k.$$
         content: [
           `The coefficients $\\binom{n}{0}, \\binom{n}{1}, \\ldots, \\binom{n}{n}$ are precisely the entries of row $n$ of Pascal's triangle — so the row of the triangle reads as the row of coefficients in the expansion. The $\\sum$ summation sign and the rest of the theorem's notation are collected among the [combinatorics symbols](!/math-symbols/combinatorics).`,
           `This is a [double counting](!/combinatorics/counting-principles#double) argument in its purest form: the product $(a+b)^n$, viewed both as an algebraic expression and as an enumeration of choice-sequences, has the same value either way.`,
-          `@academic[fact,aside:true,width:35%:A prime exponent divides the middle
-For a prime $p$, every coefficient of $(a + b)^p$ except the two end $1$s is a multiple of $p$: rotating the $p$ factors in a circle sorts the choices of $k$ factors into groups of exactly $p$. Row $7$ reads $1, 7, 21, 35, 35, 21, 7, 1$.]@`,
           `@academic[punchline:Each coefficient of $(a + b)^n$ counts the ways to choose which factors supply the $b$'s.]@`,
           `## Algebraic Proof`,
           `An induction on $n$ also works, using Pascal's rule to advance from row $n$ to row $n+1$. Both proofs are standard; the combinatorial one is the more direct explanation of why binomial coefficients appear.`,

@@ -326,8 +326,6 @@ $p∨q$ is satisfiable because it’s true in cases where either $p$ or $q$ is t
 Calling $p \\land q$ a contradiction because it is F in three of its four rows ignores the row $p = T$, $q = T$, where it is T. Not a tautology only means F in at least one row; $p \\land q$ is a contingency.
 [Read more](!#pitfall-treating-not-always-true-as-always-false)]@`,
         `Sorting a formula into its category is a search over assignments. A single row with T is enough to show that a formula is satisfiable, and that row is checked in moments once it has been found. Showing that a formula is unsatisfiable is harder: every one of the $2^n$ rows has to come out F, and the number of rows doubles with each new variable.`,
-        `@academic[fact,aside:true,width:35%:The first NP-complete problem
-Deciding whether a formula is satisfiable was the first problem proved NP-complete, by Stephen Cook in 1971. A fast method for it would give a fast method for every problem whose answers can be checked quickly, and none is known.]@`,
       ],
     },
     {
@@ -351,8 +349,7 @@ Calling $p \\to q$ and $q \\to p$ equivalent because they agree at $p = q = T$ a
 To test two formulas for equivalence, build one truth table with a column for each formula and compare the two columns row by row. With $n$ variables the table has $2^n$ rows, so two variables give four rows and three variables give eight. The verdict depends on all of these rows taken together, not on any single one of them.
 Logical equivalences form the foundation of [propositional logic laws](!/logic/propositional-logic#laws). Many logical laws are logical equivalences that help us simplify, manipulate, or prove logical expressions.
 However, not all logical equivalences are laws. Some are specific derivations that are still true but are not considered "fundamental" enough to be named as laws.
-@academic[fact,aside:true,width:35%:Sixty letters outlast any truth table
-Each new letter doubles the rows: $30$ letters already give $2^{30} = 1{,}073{,}741{,}824$ rows, and $60$ letters give more than $10^{18}$. Checked at a million rows a second, that table would take about $36{,}500$ years.]@
+
 Logical equivalences are essential in **mathematical logic**, shaping both **syntax** and **semantics**. Syntactically, they allow transformations between logically identical formulas, crucial for **normal forms** like CNF and DNF. Semantically, they ensure truth preservation across interpretations, making them fundamental in [truth tables](!/logic/truth-tables) and **model theory**. In **proof techniques**, equivalences justify valid transformations within formal systems, aiding in **inferences** and **proof simplifications**. By bridging **truth conditions** with **formal derivations**, logical equivalences unify reasoning in propositional logic, predicate logic, and beyond.
 Check our [equivalence validator](!/logic/propositional-logic/semantics/equivalence-validator) tool to polish your practical understanding of logical equivalences.
 
@@ -406,8 +403,7 @@ To place a formula in one of the three categories, evaluate it in every row of i
 
 **These three categories exhaust all possibilities** for a proposition in classical logic. Every proposition must be one of these. 
 
-@academic[fact,aside:true,width:35%:The first NP-complete problem
-Deciding whether a formula is satisfiable was the first problem proved NP-complete, by Stephen Cook in 1971. A fast method for it would give a fast method for every problem whose answers can be checked quickly, and none is known.]@
+
 Sorting a formula into its category is a search over assignments. A single row with T is enough to show that a formula is satisfiable, and that row is checked in moments once it has been found. Showing that a formula is unsatisfiable is harder: every one of the $2^n$ rows has to come out F, and the number of rows doubles with each new variable.
 
 

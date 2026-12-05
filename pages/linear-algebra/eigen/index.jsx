@@ -580,6 +580,8 @@ import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb'
 import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import IntroSection from '@/app/components/page-components/section/IntroContentSection'
 import Sections from '@/app/components/page-components/section/Sections'
+import { withFactsSection } from '@/app/components/page-components/facts/FactsList'
+import { withRulesSection } from '@/app/components/page-components/rules/RulesList'
 import SectionTableOfContents from '@/app/components/page-components/section/SectionTableofContents'
 import React from 'react'
 import '../../pages.css'
@@ -656,6 +658,11 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageFacts } = await import('@/app/utils/getPageFacts.mjs')
+  const pageFacts = getPageFacts('/linear-algebra/eigen')
+  const { getPageRules } = await import('@/app/utils/getPageRules.mjs')
+  const pageRules = getPageRules('/linear-algebra/eigen')
+
 const keyWords = [
   "eigenvalues",
   "eigenvectors",
@@ -812,8 +819,6 @@ const sectionsContent = {
     title: `The Core Idea`,
     content: `When a [matrix](!/linear-algebra/matrix) $A$ multiplies a vector $\\mathbf{x}$, the result $A\\mathbf{x}$ is usually a vector pointing in a completely different direction. But for certain special vectors, the output $A\\mathbf{x}$ points in the same direction as $\\mathbf{x}$ — it is simply a scaled copy.
 
-@academic[fact,aside:true,width:35%:Eigen means own
-The prefix is German for own: an eigenvector is a direction that belongs to the matrix itself. The word Eigenwert, own value, comes from Hilbert's 1904 work on integral equations; English writers long said characteristic root, or Sylvester's latent root, instead.]@
 
 These are the vectors that the [linear transformation](!/linear-algebra/transformations) $\\mathbf{x} \\mapsto A\\mathbf{x}$ stretches, compresses, or reverses without deflecting. They are the "natural axes" of the transformation, and the scaling factors measure exactly how the transformation acts along each such axis. Finding these directions and factors is the eigenvalue problem.
 
@@ -838,9 +843,12 @@ for some scalar $\\lambda$. The scalar $\\lambda$ is the corresponding eigenvalu
 The requirement that $\\mathbf{v} \\neq \\mathbf{0}$ is essential. The zero vector trivially satisfies $A\\mathbf{0} = \\lambda\\mathbf{0}$ for every $\\lambda$, so it carries no information and is excluded by convention.
 
 The eigenvalue $\\lambda$ can be any real or [complex](!/linear-algebra/eigen/complex) number, including zero. When $\\lambda = 0$, the equation $A\\mathbf{v} = \\mathbf{0}$ says that $\\mathbf{v}$ is in the [null space](!/linear-algebra/vector-spaces/fundamental-spaces) of $A$ — [the transformation annihilates that direction entirely](https://linearalgebranotes.com/eigen/eigenvalue-and-eigenvector#rule-zero-eigenvalue).`,
-    afterCases: `@academic[rule_plain:Only square matrices have eigenvalues.]@
-
-The equation $A\\mathbf{v} = \\lambda\\mathbf{v}$ requires $A\\mathbf{v}$ and $\\lambda\\mathbf{v}$ to live in the same space, which demands that $A$ maps $\\mathbb{R}^n$ to $\\mathbb{R}^n$.`,
+    afterCases: `@academic[fact,id:eigen-square-only:Eigenvalues exist only for square matrices
+Any matrix can multiply a vector, but $A\\mathbf{v} = \\lambda\\mathbf{v}$ compares the output with the input. For an $m \\times n$ matrix, $\\mathbf{v}$ has $n$ entries and $A\\mathbf{v}$ has $m$. One can be a multiple of the other only when $m = n$.
+---
+builton: Eigenvalue | /linear-algebra/definitions#eigenvalue
+builton: Eigenvector | /linear-algebra/definitions#eigenvector
+summary: $A\\mathbf{v}$ has $m$ entries and $\\mathbf{v}$ has $n$, so $A\\mathbf{v} = \\lambda\\mathbf{v}$ needs $m = n$.]@`,
     before: ``,
     after: ``,
     link: ``,
@@ -881,9 +889,13 @@ $$E_\\lambda = \\text{Null}(A - \\lambda I)$$
 @academic[formulas_link:Browse all linear algebra formulas
 /linear-algebra/formulas]@
 
-@academic[rule_theorem_plain:The eigenspace is a [subspace](!/linear-algebra/vector-spaces/subspaces) of $\\mathbb{R}^n$.]@
-
-It contains the zero vector and is [closed under addition and scalar multiplication](https://linearalgebranotes.com/eigen/eigenspace#rule-subspace) — any linear combination of eigenvectors for the same eigenvalue is again an eigenvector for that eigenvalue (or the zero vector).
+@academic[fact,id:eigenspace-is-subspace:An eigenspace is a subspace
+A set of vectors picked out by one condition need not be closed under addition. This one is. The eigenvectors of $\\lambda$, together with the zero vector, are exactly the solutions of $(A - \\lambda I)\\mathbf{x} = \\mathbf{0}$, and the solution set of a homogeneous system is always a subspace: it is [closed under addition and scalar multiplication](https://linearalgebranotes.com/eigen/eigenspace#rule-subspace).
+---
+builton: Eigenspace | /linear-algebra/definitions#eigenspace
+builton: Subspace | /linear-algebra/definitions#subspace
+builton: Null space | /linear-algebra/definitions#null_space
+summary: An eigenspace is the null space of $A - \\lambda I$.]@
 
 @academic[pitfall,aside:true,width:35%:Accepting the zero solution
 Reporting $\\mathbf{v} = \\mathbf{0}$ when $A - \\lambda I$ reduces with no free variable hides an error in $\\lambda$. For $A = \\begin{pmatrix} 4 & 2 \\\\ 1 & 3 \\end{pmatrix}$, a sign slip gives $\\lambda = -2$, and $A + 2I = \\begin{pmatrix} 6 & 2 \\\\ 1 & 5 \\end{pmatrix}$ has $\\det = 28 \\neq 0$, so only $\\mathbf{0}$ solves it. The true eigenvalue $\\lambda = 2$ leaves a free variable and gives $\\mathbf{v} = (-1, 1)^T$.
@@ -953,8 +965,6 @@ The full set of [properties](!/linear-algebra/eigen/properties) — including ei
     title: `Why Eigenvalues Matter`,
     content: `[Diagonalization](!/linear-algebra/eigen/diagonalization) is the most immediate application. If $A$ has $n$ [linearly independent](!/linear-algebra/vector-spaces/linear-independence) eigenvectors, it can be written as $A = PDP^{-1}$ where $D$ is the diagonal matrix of eigenvalues. This factorization [reduces matrix powers](https://linearalgebranotes.com/eigen/diagonalization#rule-powers) to $A^k = PD^kP^{-1}$ — raising a diagonal matrix to a power means raising each diagonal entry independently.
 
-@academic[fact,aside:true,width:35%:Google's ranking is an eigenvector
-PageRank, the score Google first used to rank web pages, is the eigenvector for eigenvalue $1$ of a matrix with one row and one column per page. With billions of pages, it was found by multiplying by the matrix over and over, never through a characteristic polynomial.]@
 
 In dynamical systems, eigenvalues determine long-term behavior. The system $\\mathbf{x}_{n+1} = A\\mathbf{x}_n$ grows if any eigenvalue has absolute value greater than $1$ (for a typical starting vector), decays if every eigenvalue has absolute value less than $1$, and neither grows nor shrinks if the largest absolute value is exactly $1$ and $A$ is diagonalizable: it may stay fixed, rotate or oscillate. The system $\\mathbf{x}' = A\\mathbf{x}$ has solutions involving $e^{\\lambda t}$, so the real parts of the eigenvalues determine exponential growth or decay and the imaginary parts determine oscillation frequency.
 
@@ -1204,6 +1214,8 @@ $$\\det(A - 3I) = \\det\\begin{pmatrix} 1 & 2 \\\\ 1 & 0 \\end{pmatrix} = -2$$`]
 
    return {
   props: {
+    pageFacts,
+    pageRules,
     specialCasesData,
     pitfallData,
     faqQuestions,
@@ -1230,7 +1242,7 @@ $$\\det(A - 3I) = \\det\\begin{pmatrix} 1 & 2 \\\\ 1 & 0 \\end{pmatrix} = -2$$`]
 
    const figureTheme = { title: '#06357A', parentBg: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
-export default function EigenvaluesPage({ specialCasesData, pitfallData,faqQuestions, eigenGrowthCases,
+export default function EigenvaluesPage({ pageFacts, pageRules, specialCasesData, pitfallData,faqQuestions, eigenGrowthCases,
      seoData,
      sectionsContent,
      introContent,
@@ -1284,8 +1296,6 @@ export default function EigenvaluesPage({ specialCasesData, pitfallData,faqQuest
         lead: `Eigenvectors belong to the transformation itself, not to the numbers used to write it down.`,
         content: [
           `These directions belong to the transformation, not to the way it happens to be written down. In another basis the same transformation gets a different array of numbers, yet it stretches the same lines by the same factors. The eigenvalues are therefore the same numbers whichever basis is used to write the matrix.`,
-          `@academic[fact,aside:true,width:35%:Eigen means own
-The prefix is German for own: an eigenvector is a direction that belongs to the matrix itself. The word Eigenwert, own value, comes from Hilbert's 1904 work on integral equations; English writers long said characteristic root, or Sylvester's latent root, instead.]@`,
         ],
       },
       {
@@ -1470,6 +1480,9 @@ The prefix is German for own: an eigenvector is a direction that belongs to the 
     },
 ]
 
+  // Facts section goes right before the FAQ, in the side menu too.
+  const pageSections = withFactsSection(withRulesSection(genericSections, pageRules), pageFacts)
+
   return (
    <>
  <Head>
@@ -1524,7 +1537,7 @@ The prefix is German for own: an eigenvector is a direction that belongs to the 
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Eigenvalues and Eigenvectors</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={pageSections}
     showSecondaryNav={true}
          secondaryNavMode="siblings"  // or "children"
          secondaryNavTitle="More in this Section"
@@ -1543,7 +1556,7 @@ The prefix is German for own: an eigenvector is a direction that belongs to the 
         />
    <br/>
    <br/>
-   <Sections sections={genericSections}/>
+   <Sections sections={pageSections}/>
    <br/>
    <br/>
    <br/>

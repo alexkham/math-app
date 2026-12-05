@@ -944,6 +944,8 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import laDeterminantsNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/linear-algebra-determinants'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 
 // FeatureMatrix 2026-11-14: replaces the table obj7Table ("Computational Cost"); converted from the table's own cells.
 const fm_obj7Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Matrix size n","features":[{"id":"c1","name":"Cofactor expansion ≈ n!","type":"text"},{"id":"c2","name":"Row reduction ≈ (2/3)n³","type":"text"},{"id":"c3","name":"Ratio","type":"text"}],"items":[{"id":"r1","name":"4","values":{"c1":"24","c2":"≈ 43","c3":"cofactor faster"}},{"id":"r2","name":"5","values":{"c1":"120","c2":"≈ 83","c3":"≈ 1.4×"}},{"id":"r3","name":"10","values":{"c1":"≈ 3.6 million","c2":"≈ 670","c3":"≈ 5400×"}},{"id":"r4","name":"20","values":{"c1":"≈ 2.4 × 10¹⁸","c2":"≈ 5,300","c3":"≈ 5 × 10¹⁴×"}}]};
@@ -974,6 +976,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/linear-algebra/determinants/cofactors')
 
  const keyWords = [
   "cofactors",
@@ -1398,8 +1402,7 @@ For a $3 \\times 3$ matrix
 @academic[formula_callout:Minors
 $$A = \\begin{pmatrix} 2 & 5 & 1 \\\\ 0 & 3 & -2 \\\\ 4 & 1 & 6 \\end{pmatrix}$$]@
 
-@academic[fact,aside:true,width:35%:Lewis Carroll's four-minor shortcut
-In 1866 Charles Dodgson, the author of Alice's Adventures in Wonderland, published a way to build a determinant from smaller minors alone. For this matrix it reads $a_{22} \\det(A) = M_{11} M_{33} - M_{13} M_{31}$: four corner minors give $20 \\cdot 6 - (-12)(-13) = -36$, and dividing by the centre entry $3$ gives $\\det(A) = -12$.]@
+
 
 there are nine minors, one for each entry. Deleting row $1$ and column $1$ leaves $\\begin{pmatrix} 3 & -2 \\\\ 1 & 6 \\end{pmatrix}$, so $M_{11} = 3 \\cdot 6 - (-2) \\cdot 1 = 20$. Deleting row $1$ and column $2$ leaves $\\begin{pmatrix} 0 & -2 \\\\ 4 & 6 \\end{pmatrix}$, so $M_{12} = 0 \\cdot 6 - (-2) \\cdot 4 = 8$. Deleting row $1$ and column $3$ leaves $\\begin{pmatrix} 0 & 3 \\\\ 4 & 1 \\end{pmatrix}$, so $M_{13} = 0 \\cdot 1 - 3 \\cdot 4 = -12$.
 
@@ -1630,8 +1633,7 @@ With $\\det(A) = -12$:
 @academic[formula_callout:The Adjugate
 $$A \\cdot \\operatorname{adj}(A) = \\begin{pmatrix} 2 & 5 & 1 \\\\ 0 & 3 & -2 \\\\ 4 & 1 & 6 \\end{pmatrix} \\begin{pmatrix} 20 & -29 & -13 \\\\ -8 & 8 & 4 \\\\ -12 & 18 & 6 \\end{pmatrix} = \\begin{pmatrix} -12 & 0 & 0 \\\\ 0 & -12 & 0 \\\\ 0 & 0 & -12 \\end{pmatrix} = -12 \\, I$$]@
 
-@academic[fact,aside:true,width:35%:A singular adjugate has rank 1 or 0
-When $\\det(A) = 0$, the identity says $A \\cdot \\operatorname{adj}(A) = O$, so every column of $\\operatorname{adj}(A)$ lies in the null space of $A$. If that null space is a single line, $\\operatorname{adj}(A)$ has rank exactly $1$; if it is larger, every cofactor is $0$.]@
+
 
 This identity is the foundation of the [adjugate inverse formula](!/linear-algebra/determinants/applications): [dividing both sides by](https://linearalgebranotes.com/matrices/adjugate#rule-inverse-formula) $\\det(A)$ gives $A^{-1} = \\frac{1}{\\det(A)} \\operatorname{adj}(A)$, valid whenever $\\det(A) \\neq 0$.`,
     before: ``,
@@ -1873,6 +1875,7 @@ $$= \\begin{pmatrix} -118 & 28 & 72 \\\\ -61 & 16 & 42 \\\\ -27 & 0 & 6 \\end{pm
 
    return {
   props: {
+    pageTheorems,
     proofStepsData,
     pitfallData,
     demoUnits,
@@ -1895,7 +1898,9 @@ $$= \\begin{pmatrix} -118 & 28 & 72 \\\\ -61 & 16 & 42 \\\\ -27 & 0 & 6 \\end{pm
 }
    }
 
-   export default function CofactorsPage({ proofStepsData, pitfallData,
+const THEOREM_COMPONENTS = { MatrixSteps }
+
+   export default function CofactorsPage({ pageTheorems, proofStepsData, pitfallData,
      seoData,
      sectionsContent,
      introContent,
@@ -2038,6 +2043,7 @@ $$C_{31} = (+1)(-13) = -13, \\quad C_{32} = (-1)(-4) = 4, \\quad C_{33} = (+1)(6
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-cofactor-expansion'} id="cofactor-expansion" data={pageTheorems} components={THEOREM_COMPONENTS} />,
                   <div key={'unit-laplace'} dangerouslySetInnerHTML={{ __html: demoUnits.laplace }} />,
           `Expanding along a row with zeros in it kills those terms before their minors are ever computed, which is the only real economy available here.`,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to find a determinant by cofactor expansion](!/linear-algebra/determinants/methods/cofactor-expansion) →@`,
@@ -2067,6 +2073,7 @@ $$C_{31} = (+1)(-13) = -13, \\quad C_{32} = (-1)(-4) = 4, \\quad C_{33} = (+1)(6
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-adjugate-identity'} id="adjugate-identity" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'proof-steps-adjugate-identity-steps'}
             id="adjugate-identity-steps"

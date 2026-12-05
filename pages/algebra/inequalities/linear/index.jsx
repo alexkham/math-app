@@ -461,8 +461,6 @@ To solve your own linear inequality with each step shown, use the [linear inequa
     title: `Graphing the Solution`,
     content: `The solution to a linear inequality is represented on the number line by marking the boundary point and shading the appropriate direction.
 
-@academic[fact,aside:true,width:35%:No first number after 4
-The solutions of $x > 4$ have no smallest member: for any solution, the midpoint between it and $4$ is a smaller one. The shading starts at a point that no solution reaches.]@
 
 The boundary point is where the shading starts, and the one question there is whether the point itself belongs to the solution. A strict sign ($<$ or $>$) leaves it out, and a non-strict sign ($\\leq$ or $\\geq$) takes it in. The graph shows the difference with the dot at the boundary, and interval notation shows it with the bracket: round when the point is left out, square when it is taken in.
 

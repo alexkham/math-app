@@ -412,9 +412,7 @@ The same symbol serves both purposes. Context determines which interpretation ap
     symbolsLabel:`All calculus symbols`,
     parentHref:`/calculus`,
     parentLabel:`Calculus`,
-    content: `@academic[fact,aside:true,width:35%:Before $\\int$, Leibniz wrote omn.
-In his notes Leibniz first summed with "omn.", short for Cavalieri's "omnes lineae", all the lines; on 29 October 1675 he wrote that it would be useful to write $\\int$ instead. The word integral came later: it first appeared in print in 1690, in a paper by Jacob Bernoulli.]@
-
+    content: `
 @academic[formula_callout:Notation and Terminology
 $$\\int_a^b f(x)\\, dx$$]@
 

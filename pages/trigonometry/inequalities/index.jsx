@@ -1304,8 +1304,6 @@ The graphical method is especially useful for transformed functions — $2\\sin(
     title: `The Unit Circle Method`,
     content: `The [unit circle](!/trigonometry/unit-circle) provides a geometric alternative to the graphical method, particularly effective for basic inequalities involving $\\sin(x)$ and $\\cos(x)$.
 
-@academic[fact,aside:true,width:35%:One whole number in three
-Of the first million whole numbers, 333,336 satisfy $\\sin n > \\frac{1}{2}$, almost exactly one in three: the share of the circle taken by the arc from $\\frac{\\pi}{6}$ to $\\frac{5\\pi}{6}$. Because $\\pi$ is irrational, the angles $n$ never land on the same point twice and spread evenly round the circle.]@
 
 **For sine inequalities:** since $\\sin\\theta$ is the $y$-coordinate on the unit circle, the inequality $\\sin(x) > a$ asks: for which angles is the $y$-coordinate above the line $y = a$?
 

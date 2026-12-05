@@ -774,8 +774,6 @@ $$f'(x) \\text{ changes } - \\to + \\text{ at } c \\implies c \\text{ is a local
 @academic[formulas_link:Browse all derivative formulas
 /calculus/formulas]@
 
-@academic[fact,aside:true,width:35%:A minimum the sign test cannot see
-$f(x) = x^2\\left(2 + \\sin\\frac{1}{x}\\right)$, with $f(0) = 0$, has a strict minimum at $0$, since $f(x) \\geq x^2$. Yet $f'(x) = 2x\\left(2 + \\sin\\frac{1}{x}\\right) - \\cos\\frac{1}{x}$ takes both signs on every interval beside $0$, so the first derivative test has no sign to read.]@
 
 The test works even when $f'(c)$ does not exist, as long as $f$ is continuous at $c$. It requires checking the sign of $f'$ in an interval immediately to the left and immediately to the right of $c$. No information about $f''$ is needed, which makes this test the most widely applicable of the derivative-based classification methods.
 
@@ -846,8 +844,6 @@ $$f''(c) = 0 \\text{ or undefined}, \\text{ and } f''(x) \\text{ changes sign at
 @academic[formulas_link:Browse all derivative formulas
 /calculus/formulas]@
 
-@academic[fact,aside:true,width:35%:The bell curve bends one standard deviation out
-For the standard bell curve $f(x) = e^{-x^2/2}$, $f''(x) = (x^2 - 1)e^{-x^2/2}$ changes sign at $x = \\pm 1$. So the curve turns from a cap to a cup exactly one standard deviation from its center, and $\\sigma$ can be read off a drawn bell curve as the distance to an inflection point.]@
 
 At an inflection point, $f''$ must either equal zero or fail to exist. However, $f''(c) = 0$ alone does not guarantee an inflection point. The function $f(x) = x^4$ has $f''(0) = 0$, but the concavity does not change at $x = 0$—the graph is concave up on both sides. The sign of $f''$ must actually switch across the point.
 

@@ -923,8 +923,6 @@ The mnemonic "keep, change, flip" summarizes the steps: keep the first fraction 
 
 Multiplying by the reciprocal produces this result: $\\frac{1}{2} \\times \\frac{4}{1} = \\frac{4}{2} = 2$.
 
-@academic[fact,aside:true,width:35%:A supercomputer with no divide circuit
-The Cray-1 of 1976 had no unit for division. To find $a \\div b$ it built the reciprocal $\\frac{1}{b}$ from multiplications and subtractions, then multiplied by $a$, since multiplication could be streamed through its fast pipelines and long division could not.]@
 
 The method works because multiplying by a reciprocal undoes multiplication. If $\\frac{a}{b} \\times \\frac{c}{d} = x$, then $x \\div \\frac{c}{d} = x \\times \\frac{d}{c}$ returns to $\\frac{a}{b}$. Division by a fraction and multiplication by its reciprocal are the same operation.
 
@@ -1012,9 +1010,7 @@ Without cross-canceling, the product $\\frac{24}{36}$ requires reduction using t
 
   obj8: {
     title: `Word Problems and Applications`,
-    content: `@academic[fact,aside:true,width:35%:One teacher in 23 wrote the story
-In Liping Ma's 1999 study, only one of 23 U.S. teachers wrote a correct word problem for $1\\frac{3}{4} \\div \\frac{1}{2}$, and a common story took half of $1\\frac{3}{4}$, which divides by $2$. Of 72 Chinese teachers, 65 wrote a correct one.]@
-
+    content: `
 Division by a fraction answers "how many groups of this size fit into that amount?" The expression $\\frac{3}{4} \\div \\frac{1}{4}$ asks how many quarters are in three-quarters. The answer is 3.
 
 Practical applications include portioning and measurement.

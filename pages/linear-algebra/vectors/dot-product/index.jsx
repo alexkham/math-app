@@ -1101,6 +1101,8 @@ import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb'
 import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import IntroSection from '@/app/components/page-components/section/IntroContentSection'
 import Sections from '@/app/components/page-components/section/Sections'
+import { withFactsSection } from '@/app/components/page-components/facts/FactsList'
+import { withRulesSection } from '@/app/components/page-components/rules/RulesList'
 import SectionTableOfContents from '@/app/components/page-components/section/SectionTableofContents'
 import '../../../pages.css'
 import Head from 'next/head'
@@ -1159,6 +1161,11 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageFacts } = await import('@/app/utils/getPageFacts.mjs')
+  const pageFacts = getPageFacts('/linear-algebra/vectors/dot-product')
+  const { getPageRules } = await import('@/app/utils/getPageRules.mjs')
+  const pageRules = getPageRules('/linear-algebra/vectors/dot-product')
+
 const keyWords = [
   "dot product",
   "dot product formula",
@@ -1785,6 +1792,14 @@ $$\\mathbf{v} \\cdot \\mathbf{v} = \\|\\mathbf{v}\\|^2$$
 
 Written out in components, this reads $\\mathbf{v} \\cdot \\mathbf{v} = v_1^2 + v_2^2 + \\cdots + v_n^2$ — a sum of squares. Squared length, in other words, is not a separate concept — it is a dot product in which both slots are filled by the same vector. Flipping this around gives an alternative expression for the norm: $\\|\\mathbf{v}\\| = \\sqrt{\\mathbf{v} \\cdot \\mathbf{v}}$. Rather than defining magnitude independently and then discovering a coincidence, we can view the norm as something the dot product generates.
 
+@academic[fact,id:xtx-xxt:$\\mathbf{x}^T\\mathbf{x}$ is a number, $\\mathbf{x}\\mathbf{x}^T$ is a matrix
+Same two factors, only the order differs. For a column $\\mathbf{x}$ of size $n \\times 1$: $1 \\times n$ times $n \\times 1$ gives $1 \\times 1$, the dot product $\\mathbf{x} \\cdot \\mathbf{x} = \\|\\mathbf{x}\\|^2$. $n \\times 1$ times $1 \\times n$ gives an $n \\times n$ matrix, the outer product.
+---
+builton: Dot product | /linear-algebra/definitions#dot_product
+builton: Outer product | /linear-algebra/definitions#outer_product
+builton: Transpose | /linear-algebra/definitions#transpose
+summary: $\\mathbf{x}^T\\mathbf{x} = \\|\\mathbf{x}\\|^2$ is $1 \\times 1$; $\\mathbf{x}\\mathbf{x}^T$ is $n \\times n$.]@
+
 This observation has practical consequences. Several norm properties that would otherwise demand their own proofs fall out as corollaries of dot product rules. Scalar factoring implies $\\|c\\mathbf{v}\\| = |c|\\,\\|\\mathbf{v}\\|$ with no extra work. The triangle inequality $\\|\\mathbf{a} + \\mathbf{b}\\| \\leq \\|\\mathbf{a}\\| + \\|\\mathbf{b}\\|$ follows once we control the size of $\\mathbf{a} \\cdot \\mathbf{b}$ through Cauchy–Schwarz — again, a statement framed entirely in dot product language.
 
 The dependence runs both ways. The geometric formula $\\mathbf{a} \\cdot \\mathbf{b} = \\|\\mathbf{a}\\|\\,\\|\\mathbf{b}\\|\\cos\\theta$ rebuilds the dot product from two norms and an angle. Neither concept stands alone: the dot product encodes magnitude, and magnitude participates in the dot product's geometric interpretation. Separating them into unrelated topics conceals the single algebraic mechanism they both rely on.
@@ -1811,12 +1826,15 @@ For $\\mathbf{a} = (4, 1)$ and $\\mathbf{b} = (1, 3)$, using $17$ and $10$ in th
 
 This formula is defined only when both vectors are nonzero, since division by zero is undefined. The angle $\\theta$ lies in the interval $[0, \\pi]$, covering all possibilities from vectors pointing in the same direction ($\\theta = 0$) to vectors pointing in exactly opposite directions ($\\theta = \\pi$).
 
-The right-hand side is the dot product of the two normalized vectors $\\hat{\\mathbf{a}} \\cdot \\hat{\\mathbf{b}}$. Normalization strips away the magnitudes, leaving only the directional relationship.
+@academic[fact,id:cosine-ignores-lengths:The angle between two vectors does not depend on their lengths
+The dot product grows when the vectors get longer, so the angle formula seems to depend on length. It does not. Replacing $\\mathbf{a}$ by $2\\mathbf{a}$ doubles $\\mathbf{a} \\cdot \\mathbf{b}$ and doubles $\\|\\mathbf{a}\\|$, and the quotient $\\dfrac{\\mathbf{a} \\cdot \\mathbf{b}}{\\|\\mathbf{a}\\| \\|\\mathbf{b}\\|}$ stays the same.
+---
+builton: Dot product | /linear-algebra/definitions#dot_product
+builton: Magnitude | /linear-algebra/definitions#magnitude
+summary: Stretching a vector by a positive factor does not change its angle with another vector.
+===
+The right-hand side is the dot product of the two normalized vectors $\\hat{\\mathbf{a}} \\cdot \\hat{\\mathbf{b}}$. Normalization strips away the magnitudes, leaving only the directional relationship.]@
 
-@academic[rule_corollary_plain:The cosine of the angle between two vectors depends solely on their directions, not on how long they are.]@
-
-@academic[fact,aside:true,width:35%:Methane's bond angle is a dot product
-In methane the four hydrogens sit at alternate corners of a cube around the carbon, along $(1, 1, 1)$ and $(1, -1, -1)$ for example. The dot product is $-1$ and each length is $\\sqrt{3}$, so $\\cos\\theta = -\\frac{1}{3}$ and $\\theta \\approx 109.5^\\circ$, the bond angle of chemistry books.]@
 
 In $\\mathbb{R}^2$ and $\\mathbb{R}^3$, this formula can be verified against the angle measured with a protractor. In higher dimensions, where geometric angles cannot be visualized, the formula serves as [the definition of the angle between two vectors](https://linearalgebranotes.com/vectors/angle-between-vectors#definition) — extending a geometric concept into spaces where geometry alone cannot reach.
 
@@ -1851,8 +1869,6 @@ $$\\mathbf{a} \\cdot \\mathbf{b} = 0 \\iff \\mathbf{a} \\perp \\mathbf{b}$$
 @academic[formulas_link:Browse all linear algebra formulas
 /linear-algebra/formulas]@
 
-@academic[fact,aside:true,width:35%:Random arrows are almost perpendicular
-Fill two vectors in $\\mathbb{R}^{10000}$ with random entries $\\pm 1$: more than 99.9% of the time they meet at between $88^\\circ$ and $92^\\circ$. The 10,000 products $\\pm 1$ mostly cancel, leaving a dot product typically about $80$ in size (its standard deviation is $100$), while the two lengths multiply to $10000$.]@
 
 In $\\mathbb{R}^2$ and $\\mathbb{R}^3$, orthogonality corresponds to perpendicularity — the vectors meet at a right angle. In $\\mathbb{R}^n$ for $n > 3$, perpendicularity cannot be visualized, but the algebraic condition $\\mathbf{a} \\cdot \\mathbf{b} = 0$ still serves as its definition. Orthogonality is the generalization of "right angle" to any number of dimensions.
 
@@ -2248,6 +2264,8 @@ $$\\theta \\approx 57.5^\\circ$$`],
 
   return {
   props: {
+    pageFacts,
+    pageRules,
     formulaSummaryData,
     pitfallData,
     dotProductAnatomy,
@@ -2272,7 +2290,7 @@ $$\\theta \\approx 57.5^\\circ$$`],
   }
 }
    }
-export default function DotProductPage({ formulaSummaryData, pitfallData,dotProductAnatomy, seoData, sectionsContent, introContent, obj2Table, dotProductLaws, obj6Table, obj9Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+export default function DotProductPage({ pageFacts, pageRules, formulaSummaryData, pitfallData,dotProductAnatomy, seoData, sectionsContent, introContent, obj2Table, dotProductLaws, obj6Table, obj9Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -2641,6 +2659,9 @@ Multiplying the components of $(3, 4)$ and $(1, -2)$ and writing the answer as $
     
 ]
 
+  // Facts section goes right before the FAQ, in the side menu too.
+  const pageSections = withFactsSection(withRulesSection(genericSections, pageRules), pageFacts)
+
   return (
    <>
 <Head>
@@ -2695,7 +2716,7 @@ Multiplying the components of $(3, 4)$ and $(1, -2)$ and writing the answer as $
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Dot Product</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={pageSections}
     showSecondaryNav={true}
          secondaryNavMode="siblings"  // or "children"
          secondaryNavTitle="More in this Section"
@@ -2714,7 +2735,7 @@ Multiplying the components of $(3, 4)$ and $(1, -2)$ and writing the answer as $
         />
    <br/>
    <br/>
-   <Sections sections={genericSections}/>
+   <Sections sections={pageSections}/>
    <br/>
    <br/>
    <br/>

@@ -979,8 +979,6 @@ possible.
       title:`What a Random Variable Is`,
       content:`
 
-@academic[fact,aside:true,width:35%:Same distribution, never equal
-On a die, the face on top, $X$, and the face underneath, $Y$, both take the values $1$ to $6$ with probability $\\frac{1}{6}$ each, so they have the same distribution. Yet $X = Y$ never happens: opposite faces add up to $7$, so $Y = 7 - X$, and $X = Y$ would need $X = 3.5$.]@
 
 Random variables provide a means to quantify and manipulate probabilities using mathematical tools such as calculus. They offer a flexible and powerful framework for modeling various real-world phenomena that exhibit randomness. For example, consider rolling a [six-sided die](!/probability/models/dice-roll): the outcome of this event can be represented by a random variable X, which takes on values ranging from 1 to 6 with equal probability.
 

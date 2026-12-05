@@ -879,6 +879,11 @@ import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import IntroSection from '@/app/components/page-components/section/IntroContentSection'
 import Sections from '@/app/components/page-components/section/Sections'
 import { withFactsSection } from '@/app/components/page-components/facts/FactsList'
+import { withRulesSection } from '@/app/components/page-components/rules/RulesList'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import DiagonalScaling from '@/app/components/page-components/rules/pictures/DiagonalScaling'
+import ZeroLineSingular from '@/app/components/page-components/rules/pictures/ZeroLineSingular'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 import SectionTableOfContents from '@/app/components/page-components/section/SectionTableofContents'
 import '../../../pages.css'
 import Head from 'next/head'
@@ -927,6 +932,8 @@ const skillsToLearn = {
 export async function getStaticProps(){
   const { getPageFacts } = await import('@/app/utils/getPageFacts.mjs')
   const pageFacts = getPageFacts('/linear-algebra/matrix/types')
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageRules, pageTheorems } = await getPageRuleData('/linear-algebra/matrix/types')
 
 
   const keyWords = [
@@ -1286,7 +1293,24 @@ It is the multiplicative identity, leaving any compatible matrix unchanged:
 
 As a [linear transformation](!/linear-algebra/transformations), $I$ is the map that sends every vector to itself.
 
-The identity is simultaneously diagonal, symmetric, orthogonal, upper triangular, and lower triangular. Its determinant is $1$, its inverse is itself, every eigenvalue is $1$, its trace equals $n$, and $I^k = I$ for every non-negative integer $k$. The subscript $n$ is dropped when the size is clear from context.`,
+@academic[fact,id:zero-all-types:The zero matrix is diagonal, symmetric, skew-symmetric and triangular
+Each of these types only asks for some entries to be $0$ or to match other entries. When every entry is $0$, every such condition holds.
+---
+builton: Zero matrix | /linear-algebra/definitions#zero_matrix
+builton: Diagonal matrix | /linear-algebra/definitions#diagonal_matrix
+builton: Skew-symmetric matrix | /linear-algebra/definitions#skew_symmetric_matrix
+similar: A diagonal matrix is both upper and lower triangular | #diagonal-both-triangular
+===
+The identity is simultaneously diagonal, symmetric, orthogonal, upper triangular, and lower triangular. Belonging to several types at once is common for matrices with many zeros, and the zero matrix is the extreme case.]@
+
+Its determinant is $1$, its inverse is itself, every eigenvalue is $1$, its trace equals $n$, and $I^k = I$ for every non-negative integer $k$. The subscript $n$ is dropped when the size is clear from context, but the size never stops mattering.
+
+@academic[fact,id:many-zero-matrices:There is a zero matrix for every size
+There is only one number $0$, but $0_{2 \\times 3}$ and $0_{3 \\times 3}$ are different matrices: they cannot even be added. The same holds for the identity: $I_2$ and $I_3$ are different matrices.
+---
+builton: Zero matrix | /linear-algebra/definitions#zero_matrix
+builton: Identity matrix | /linear-algebra/definitions#identity_matrix
+summary: $0_{2 \\times 3}$ and $0_{3 \\times 3}$ are different matrices, and so are $I_2$ and $I_3$.]@`,
     before: ``,
     after: ``,
     link: ``,
@@ -1302,6 +1326,11 @@ Diagonal matrices are the easiest matrices to work with. [Their arithmetic reduc
 
 @academic[formula_callout:Diagonal Matrices
 $$\\text{diag}(d_1, \\dots, d_n) \\cdot \\text{diag}(e_1, \\dots, e_n) = \\text{diag}(d_1 e_1, \\dots, d_n e_n)$$]@
+
+Multiplication by a diagonal matrix, on either side, also has a simple description.
+
+`,
+    contentPowers: `
 
 Powers act entry-wise on the diagonal:
 
@@ -1321,6 +1350,26 @@ and the eigenvalues are the diagonal entries themselves. As a transformation, a 
     after: ``,
     link: ``,
   },
+  objScalar: {
+    title: `Scalar Matrices`,
+    content: `A **scalar matrix** of order $n$ is a matrix of the form $cI_n$, where $c$ is a scalar; equivalently, a diagonal matrix whose diagonal entries are all equal:
+
+$$cI_n = \\operatorname{diag}(c, c, \\dots, c) = \\begin{pmatrix} c & 0 & \\cdots & 0 \\\\ 0 & c & \\cdots & 0 \\\\ \\vdots & \\vdots & \\ddots & \\vdots \\\\ 0 & 0 & \\cdots & c \\end{pmatrix}$$
+
+The identity matrix ($c = 1$) and the zero matrix ($c = 0$) are scalar matrices.
+
+For every $n \\times n$ matrix $A$, $(cI_n)A = c(I_nA) = cA$ and $A(cI_n) = c(AI_n) = cA$. Thus multiplication by $cI_n$, on either side, coincides with multiplication by the scalar $c$.
+
+In particular, a scalar matrix commutes with every matrix of the same order. Since matrix multiplication is not commutative in general, this property is exceptional, and the following theorem shows that it characterizes the scalar matrices.
+
+`,
+    contentConsequently: `
+
+Consequently, the scalar matrices are precisely the square matrices that commute with all matrices of the same order. A diagonal matrix with two distinct diagonal entries does not have this property.`,
+    before: ``,
+    after: ``,
+    link: ``,
+  },
   obj4: {
     title: `Triangular Matrices`,
     content: `An upper triangular matrix has all entries below the main diagonal equal to zero:
@@ -1333,18 +1382,30 @@ A lower triangular matrix has all entries above the main diagonal equal to zero:
 @academic[formula_callout:Triangular Matrices
 $$L = \\begin{pmatrix} l_{11} & 0 & 0 \\\\ l_{21} & l_{22} & 0 \\\\ l_{31} & l_{32} & l_{33} \\end{pmatrix}$$]@
 
-Triangular matrices share several convenient properties with diagonal matrices. The [determinant](!/linear-algebra/determinants) is the product of the diagonal entries:
+@academic[fact,id:diagonal-both-triangular:A diagonal matrix is both upper and lower triangular
+Upper triangular asks for zeros below the diagonal, lower triangular for zeros above it. A diagonal matrix has both.
+---
+builton: Diagonal matrix | /linear-algebra/definitions#diagonal_matrix
+builton: Triangular matrix | /linear-algebra/definitions#triangular_matrix
+similar: The zero matrix is diagonal, symmetric, skew-symmetric and triangular | #zero-all-types
+===
+Triangular matrices share several convenient properties with diagonal matrices. That is no accident: a diagonal matrix is itself triangular in both directions, so every property proved for triangular matrices holds for diagonal ones too.]@
+
+The [determinant](!/linear-algebra/determinants) of a triangular matrix is the product of the diagonal entries:
 
 @academic[formula_callout:triangular_matrix_determinant|Triangular Matrix Determinant|$$\\det(T) = \\prod_{i=1}^{n} t_{ii}$$]@
 @academic[formulas_link:/linear-algebra/formulas#triangular_matrix_determinant]@
 
 [The eigenvalues are the diagonal entries](https://linearalgebranotes.com/matrices/triangular-matrix#rule-eigenvalues).
 
-@academic[rule_plain:The product of two upper triangular matrices is upper triangular, and the same holds for lower triangular matrices.]@
-
-[The inverse of an invertible upper triangular matrix is also upper triangular](https://linearalgebranotes.com/matrices/triangular-matrix#rule-inverse).
-
-These properties make triangular matrices the natural endpoint of [Gaussian elimination](!/linear-algebra/linear-systems/gaussian-elimination). [Row reduction converts a general matrix into upper triangular form](https://calculatematrix.com/matrix-calculators/ref#algorithm), and the LU [decomposition](!/linear-algebra/decompositions/lower-upper) factors a matrix into lower and upper triangular components, reducing system-solving to two simple back-substitution passes.`,
+@academic[fact,id:triangular-product:The product of two upper triangular matrices is upper triangular
+Multiplication mixes every row with every column, so the zeros below the diagonal seem easy to lose. They stay: in the sum for an entry below the diagonal, every term has a zero factor, from the row of the first matrix or from the column of the second. The same holds for lower triangular matrices.
+---
+builton: Triangular matrix | /linear-algebra/definitions#triangular_matrix
+similar: A diagonal matrix is both upper and lower triangular | #diagonal-both-triangular
+summary: The zeros below the diagonal survive the multiplication.
+===
+[The inverse of an invertible upper triangular matrix is also upper triangular](https://linearalgebranotes.com/matrices/triangular-matrix#rule-inverse). These properties make triangular matrices the natural endpoint of [Gaussian elimination](!/linear-algebra/linear-systems/gaussian-elimination). [Row reduction converts a general matrix into upper triangular form](https://calculatematrix.com/matrix-calculators/ref#algorithm), and the LU [decomposition](!/linear-algebra/decompositions/lower-upper) factors a matrix into lower and upper triangular components, reducing system-solving to two simple back-substitution passes.]@`,
     before: ``,
     after: ``,
     link: ``,
@@ -1418,9 +1479,15 @@ summary: $A^T = A$ needs both sides to have the same size, and $A^T$ of an $m \\
 
 The matrix is determined by its entries on and above the diagonal — everything below is a mirror image.
 
-Symmetric matrices arise constantly in practice. Covariance matrices, Hessians in optimization, adjacency matrices of undirected graphs, and distance matrices are all symmetric.
-
-@academic[rule_plain:Any product of the form $A^T A$ or $AA^T$ is symmetric regardless of the shape of $A$, since $(A^T A)^T = A^T (A^T)^T = A^T A$.]@
+@academic[fact,id:ata-symmetric:$A^T A$ and $AA^T$ are always symmetric
+A symmetric matrix must be square, and $A$ may have any shape, so a symmetric result looks unlikely. The transpose of a product reverses the order: $(A^T A)^T = A^T (A^T)^T = A^T A$. The same computation works for $AA^T$.
+---
+builton: Symmetric matrix | /linear-algebra/definitions#symmetric_matrix
+builton: Transpose | /linear-algebra/definitions#transpose
+similar: A symmetric matrix must be square | #symmetric-square-only
+summary: For a matrix $A$ of any shape, $A^T A$ and $AA^T$ equal their own transposes.
+===
+Symmetric matrices arise constantly in practice. Covariance matrices, Hessians in optimization, adjacency matrices of undirected graphs, and distance matrices are all symmetric.]@
 
 The spectral properties of real symmetric matrices are exceptionally clean. Every eigenvalue is real — no complex eigenvalues can appear. Eigenvectors corresponding to distinct eigenvalues are automatically orthogonal. And [the spectral theorem guarantees](https://linearalgebranotes.com/eigen/spectral-theorem#definition) that every real symmetric matrix can be diagonalized by an orthogonal matrix: $A = Q D Q^T$ where $Q$ is orthogonal and $D$ is diagonal. This is a much stronger conclusion than ordinary diagonalizability, which requires only an invertible change-of-basis matrix.
 
@@ -1436,7 +1503,13 @@ A symmetric matrix is called positive definite if $\\mathbf{x}^T A \\mathbf{x} >
 @academic[formula_callout:skew_symmetric_matrix_definition|Skew-Symmetric Matrix Definition|$$A^T = -A$$]@
 @academic[formulas_link:/linear-algebra/formulas#skew-symmetric_matrix_definition]@
 
-Setting $i = j$ forces $a_{ii} = -a_{ii}$, so every diagonal entry must be zero.
+@academic[fact,id:skew-zero-diagonal:A skew-symmetric matrix has zeros on its diagonal
+The definition says nothing about the diagonal, yet it fixes it. On the diagonal, $A^T = -A$ reads $a_{ii} = -a_{ii}$, so $a_{ii} = 0$.
+---
+builton: Skew-symmetric matrix | /linear-algebra/definitions#skew_symmetric_matrix
+builton: Main diagonal | /linear-algebra/definitions#main_diagonal
+similar: Only the zero matrix is both symmetric and skew-symmetric | #sym-and-skew
+summary: On the diagonal, $A^T = -A$ reads $a_{ii} = -a_{ii}$, so $a_{ii} = 0$.]@
 
 Every square matrix admits [a unique decomposition into a symmetric part and a skew-symmetric part](https://linearalgebranotes.com/matrices/symmetric-matrix#rule-decomposition):
 
@@ -1454,10 +1527,14 @@ similar: A symmetric matrix must be square | #symmetric-square-only
 ===
 Uniqueness rests on the fact beside this text. If $A = S_1 + K_1 = S_2 + K_2$ with $S_1, S_2$ symmetric and $K_1, K_2$ skew-symmetric, then $S_1 - S_2 = K_2 - K_1$ is both symmetric and skew-symmetric, so it is the zero matrix and the two splittings agree.]@
 
-@academic[rule_theorem_plain:The eigenvalues of a real skew-symmetric matrix are either zero or purely imaginary — they come in conjugate pairs $\\pm bi$ with real eigenvalues restricted to zero.]@
+@academic[fact,id:skew-eigenvalues-imaginary:The eigenvalues of a real skew-symmetric matrix are zero or purely imaginary
+A matrix of real numbers seems bound to have real eigenvalues. For a real vector $\\mathbf{x}$, though, $\\mathbf{x}^T A\\mathbf{x} = 0$ whenever $A^T = -A$, so $A\\mathbf{x} = \\lambda\\mathbf{x}$ with a real $\\lambda$ gives $\\lambda\\,\\mathbf{x}^T\\mathbf{x} = 0$ and $\\lambda = 0$. The other eigenvalues are purely imaginary and come in conjugate pairs $\\pm bi$.
+---
+builton: Skew-symmetric matrix | /linear-algebra/definitions#skew_symmetric_matrix
+builton: Eigenvalue | /linear-algebra/definitions#eigenvalue
+similar: A skew-symmetric matrix has zeros on its diagonal | #skew-zero-diagonal
+summary: The only real number that can be an eigenvalue of a real skew-symmetric matrix is $0$.]@
 
-@academic[fact,aside:true,width:35%:Skew determinants are perfect squares
-For even order, the determinant of a skew-symmetric matrix is the square of a polynomial in its entries. With $a, b, c, d, e, f$ the six entries above the diagonal of a $4 \\times 4$ one, read row by row, it equals $(af - be + cd)^2$.]@
 
 For matrices of odd order, the determinant is always zero: $\\det(A) = \\det(A^T) = \\det(-A) = (-1)^n \\det(A)$, and when $n$ is odd, this forces $\\det(A) = 0$. For even order, the determinant can be nonzero.`,
     afterProof: `The smallest even case shows what kind of number comes out: $\\det \\begin{pmatrix} 0 & a \\\\ -a & 0 \\end{pmatrix} = a^2$. A $4 \\times 4$ skew-symmetric matrix is fixed by the six entries above its diagonal, since the diagonal is zero and everything below is a negated mirror image. Expanding its determinant by cofactors gives a polynomial of degree four in those six numbers.
@@ -1487,9 +1564,14 @@ The determinant of an orthogonal matrix is $\\pm 1$, since $1 = \\det(I) = \\det
 @academic[formulas_link:/linear-algebra/formulas#orthogonal_matrix_determinant]@`,
     afterProof: `When $\\det(Q) = +1$, the matrix is a rotation. When $\\det(Q) = -1$, it involves a reflection.
 
-@academic[rule_plain:The defining geometric property is that orthogonal matrices preserve lengths: $\\|Q\\mathbf{x}\\| = \\|\\mathbf{x}\\|$ for every vector $\\mathbf{x}$.]@
-
-They also preserve dot products ($Q\\mathbf{x} \\cdot Q\\mathbf{y} = \\mathbf{x} \\cdot \\mathbf{y}$) and therefore angles between vectors. A transformation that preserves all distances and angles is called an isometry, and [the orthogonal matrices are precisely the linear isometries](https://linearalgebranotes.com/matrices/orthogonal-matrix#rule-length-converse).
+@academic[fact,id:orthogonal-preserves-length:An orthogonal matrix never changes the length of a vector
+Multiplying by a matrix usually stretches some vectors and shrinks others. With $Q^T Q = I$ the squared length survives: $\\|Q\\mathbf{x}\\|^2 = (Q\\mathbf{x})^T(Q\\mathbf{x}) = \\mathbf{x}^T Q^T Q\\,\\mathbf{x} = \\mathbf{x}^T\\mathbf{x} = \\|\\mathbf{x}\\|^2$.
+---
+builton: Orthogonal matrix | /linear-algebra/definitions#orthogonal_matrix
+builton: Transpose | /linear-algebra/definitions#transpose
+summary: $\\|Q\\mathbf{x}\\| = \\|\\mathbf{x}\\|$ for every vector $\\mathbf{x}$.
+===
+Orthogonal matrices also preserve dot products ($Q\\mathbf{x} \\cdot Q\\mathbf{y} = \\mathbf{x} \\cdot \\mathbf{y}$) and therefore angles between vectors. A transformation that preserves all distances and angles is called an isometry, and [the orthogonal matrices are precisely the linear isometries](https://linearalgebranotes.com/matrices/orthogonal-matrix#rule-length-converse).]@
 
 @academic[pitfall,aside:true,width:35%:Orthogonal columns without unit length
 Taking $Q^T$ as the inverse of $Q = \\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix}$, whose columns are perpendicular but of length $\\sqrt{2}$, gives $Q^T Q = 2I$, not $I$. Here $Q^{-1} = \\frac{1}{2}Q^T$; dividing $Q$ by $\\sqrt{2}$ makes it orthogonal.
@@ -1509,12 +1591,16 @@ Common examples include rotation matrices in $\\mathbb{R}^2$ and $\\mathbb{R}^3$
 
 The smallest such $k$ is called the index of nilpotency.
 
-@academic[fact,aside:true,width:35%:Squares to zero with no zero entry
-$\\begin{pmatrix} 1 & 1 \\\\ -1 & -1 \\end{pmatrix}^2 = O$, though none of its four entries is zero. Both columns lie on the line through $(1, -1)$, and that line is exactly what the matrix sends to $\\mathbf{0}$, so a second application wipes out everything.]@
 
-The examples that come to mind first are [strictly upper triangular](https://linearalgebranotes.com/matrices/triangular-matrix#rule-nilpotent), with zeros on and below the diagonal. Each multiplication by such a matrix pushes the nonzero entries at least one diagonal further up and to the right, so after at most $n$ steps nothing is left. Seen this way, nilpotency looks like one more pattern of zeros, like the diagonal and triangular conditions earlier on this page, with the zeros spreading a little further at every power.
-
-@academic[rule_theorem_plain:Every eigenvalue of a nilpotent matrix is zero, which forces both the determinant and the trace to vanish.]@
+@academic[fact,id:nilpotent-eigenvalues-zero:Every eigenvalue of a nilpotent matrix is zero
+A nonzero matrix is expected to have some nonzero eigenvalue. If $A\\mathbf{x} = \\lambda\\mathbf{x}$ with $\\mathbf{x} \\neq \\mathbf{0}$, then $A^k\\mathbf{x} = \\lambda^k\\mathbf{x}$, and $A^k = O$ forces $\\lambda^k = 0$, so $\\lambda = 0$. With all eigenvalues zero, the determinant and the trace are zero as well.
+---
+builton: Nilpotent matrix | /linear-algebra/definitions#nilpotent_matrix
+builton: Eigenvalue | /linear-algebra/definitions#eigenvalue
+similar: The eigenvalues of an involutory matrix are $+1$ or $-1$ | #involutory-eigenvalues
+summary: $A^k = O$ leaves $0$ as the only possible eigenvalue.
+===
+The examples that come to mind first are [strictly upper triangular](https://linearalgebranotes.com/matrices/triangular-matrix#rule-nilpotent), with zeros on and below the diagonal. Each multiplication by such a matrix pushes the nonzero entries at least one diagonal further up and to the right, so after at most $n$ steps nothing is left. Seen this way, nilpotency looks like one more pattern of zeros, like the diagonal and triangular conditions earlier on this page, with the zeros spreading a little further at every power.]@
 
 Nilpotent matrices have a useful algebraic consequence: the matrix $I - A$ is always invertible, with inverse given by a finite geometric series:
 
@@ -1547,9 +1633,15 @@ Geometrically, idempotent matrices are [projections](!/linear-algebra/orthogonal
 @academic[formula_callout:involutory_matrix_definition|Involutory Matrix Definition|$$A^2 = I$$]@
 @academic[formulas_link:/linear-algebra/formulas#involutory_matrix_definition]@
 
-@academic[rule_plain:The eigenvalues of an involutory matrix must satisfy $\\lambda^2 = 1$, so they are restricted to $+1$ and $-1$.]@
-
-Reflections are the prototypical example: reflecting twice across the same line or plane returns every vector to its starting point. This is the third of the power conditions, and it constrains the spectrum the same way the other two do — by handing the eigenvalues a polynomial equation they cannot escape.
+@academic[fact,id:involutory-eigenvalues:The eigenvalues of an involutory matrix are $+1$ or $-1$
+An involutory matrix can have any size and many different entries, so a list of only two possible eigenvalues is unexpected. If $A\\mathbf{x} = \\lambda\\mathbf{x}$ with $\\mathbf{x} \\neq \\mathbf{0}$, then $\\mathbf{x} = A^2\\mathbf{x} = \\lambda^2\\mathbf{x}$, so $\\lambda^2 = 1$.
+---
+builton: Involutory matrix | /linear-algebra/definitions#involutory_matrix
+builton: Eigenvalue | /linear-algebra/definitions#eigenvalue
+similar: Every eigenvalue of a nilpotent matrix is zero | #nilpotent-eigenvalues-zero
+summary: $A^2 = I$ gives $\\lambda^2 = 1$ for every eigenvalue.
+===
+Reflections are the prototypical example: reflecting twice across the same line or plane returns every vector to its starting point. This is the third of the power conditions, and it constrains the spectrum the same way the other two do — by handing the eigenvalues a polynomial equation they cannot escape.]@
 
 The matrix $\\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}$ is involutory — it swaps the two coordinates and swapping twice restores the original. It is also a [permutation matrix](!/linear-algebra/matrix/types#12), which is worth noting because the two conditions are independent: this matrix satisfies both, but most permutation matrices are not involutory and most involutory matrices are not permutations.
 
@@ -1578,6 +1670,11 @@ Its columns are [linearly dependent](!/linear-algebra/vector-spaces/linear-indep
 A nonsingular (invertible) matrix has nonzero determinant, full rank, and linearly independent columns and rows. The system $Ax = \\mathbf{b}$ has exactly one solution for every right-hand side, and the [inverse](!/linear-algebra/matrix/inverse) $A^{-1}$ exists.
 
 Any matrix type can be singular or nonsingular depending on its entries. A diagonal matrix is singular if any diagonal entry is zero. A triangular matrix is singular if any diagonal entry is zero. An orthogonal matrix is never singular, since its determinant is $\\pm 1$. A nilpotent matrix is always singular, since all its eigenvalues are zero.
+
+A zero row or a zero column rules out invertibility immediately.
+
+`,
+    contentPitfall: `
 
 @academic[pitfall,aside:true,width:35%:Judging invertibility from the diagonal
 Calling $\\begin{pmatrix} 1 & 2 \\\\ 2 & 4 \\end{pmatrix}$ nonsingular because no diagonal entry is zero misses $\\det = 1 \\cdot 4 - 2 \\cdot 2 = 0$. The diagonal test holds only for diagonal and triangular matrices; this one is singular, its second column twice the first.
@@ -1894,6 +1991,8 @@ $$= \\text{diag}(0, -2)\\,\\text{diag}(2, 0) = O$$`, `The swap $\\begin{pmatrix}
 return {
   props: {
     pageFacts,
+    pageRules,
+    pageTheorems,
     specialCasesData,
     proofStepsData2,
     proofStepsData,
@@ -1921,7 +2020,10 @@ return {
 }
 
 
-export default function MatrixTypesPage({ pageFacts, specialCasesData, proofStepsData2, proofStepsData, pitfallData,permNest, demoUnits, seoData, sectionsContent, introContent, obj8Table, obj12Table, matrixTypeProfiles, faqQuestions, schemas, conceptIntroFigures}) {
+// Picture components the theorem tabs of this page may use.
+const THEOREM_COMPONENTS = { DiagonalScaling, ZeroLineSingular, MatrixSteps }
+
+export default function MatrixTypesPage({ pageFacts, pageRules, pageTheorems, specialCasesData, proofStepsData2, proofStepsData, pitfallData,permNest, demoUnits, seoData, sectionsContent, introContent, obj8Table, obj12Table, matrixTypeProfiles, faqQuestions, schemas, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -2009,8 +2111,20 @@ export default function MatrixTypesPage({ pageFacts, specialCasesData, proofStep
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-diagonal-scales-rows-columns'} id="diagonal-scales-rows-columns" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentPowers,
           <div key={'unit-diagonal'} dangerouslySetInnerHTML={{ __html: demoUnits.diagonal }} />,
           `A diagonal matrix acts on each coordinate separately, stretching it by its own diagonal entry and leaving the others alone.`,
+        ]
+    },
+    {
+        id:'scalar-matrices',
+        title:sectionsContent.objScalar.title,
+        link:sectionsContent.objScalar.link,
+        content:[
+          sectionsContent.objScalar.content,
+          <Theorem key={'thm-commutes-with-all-iff-scalar'} id="commutes-with-all-iff-scalar" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.objScalar.contentConsequently,
         ]
     },
     {
@@ -2134,6 +2248,8 @@ export default function MatrixTypesPage({ pageFacts, specialCasesData, proofStep
         link:sectionsContent.obj10.link,
         content:[
           sectionsContent.obj10.content,
+          <Theorem key={'thm-zero-row-not-invertible'} id="zero-row-not-invertible" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj10.contentPitfall,
           <DiagramFrame
             key={'special-cases-matrix-type-singularity-special-cases'}
             id="matrix-type-singularity-special-cases"
@@ -2214,7 +2330,7 @@ export default function MatrixTypesPage({ pageFacts, specialCasesData, proofStep
 ]
 
   // Facts section goes right before the FAQ, in the side menu too.
-  const pageSections = withFactsSection(genericSections, pageFacts)
+  const pageSections = withFactsSection(withRulesSection(genericSections, pageRules), pageFacts)
 
   return (
    <>

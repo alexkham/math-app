@@ -746,6 +746,8 @@ import linearTransformationDiagrams from '@/app/components/linear-algebra copy/r
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import FAQSection from '@/app/components/page-components/faq-component/FAQSection'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
 
@@ -780,6 +782,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/linear-algebra/transformations')
 const keyWords = [
   "linear transformations",
   "linear map",
@@ -1081,12 +1085,15 @@ Calling $T(x, y) = (x, xy)$ linear because $T(\\mathbf{0}) = \\mathbf{0}$ skips 
 
 The squaring function $T(x) = x^2$ from $\\mathbb{R}$ to $\\mathbb{R}$ fails additivity: $T(1 + 1) = 4$ but $T(1) + T(1) = 2$. The absolute value function $T(x) = |x|$ fails homogeneity: $T(-1 \\cdot 2) = 2$ but $-1 \\cdot T(2) = -2$. Norms $T(\\mathbf{v}) = \\|\\mathbf{v}\\|$ fail additivity by the triangle inequality.
 
-@academic[rule_plain:Affine maps $T(\\mathbf{v}) = A\\mathbf{v} + \\mathbf{b}$ are linear only when $\\mathbf{b} = \\mathbf{0}$.]@
+@academic[fact,id:affine-map-linear-only-without-shift:An affine map is linear only without its shift
+An affine map $T(\\mathbf{v}) = A\\mathbf{v} + \\mathbf{b}$ sends lines to lines, so it looks linear. It is linear only when $\\mathbf{b} = \\mathbf{0}$: otherwise $T(\\mathbf{0}) = \\mathbf{b} \\neq \\mathbf{0}$.
+---
+builton: Linear transformation | /linear-algebra/definitions#linear_transformation
+summary: $A\\mathbf{v} + \\mathbf{b}$ is linear only when $\\mathbf{b} = \\mathbf{0}$.
+===
+The matrix part preserves linearity; the constant shift breaks it. Affine maps are important in geometry and optimization, but they are not linear transformations in the sense used here.]@
 
-The matrix part preserves linearity; the constant shift breaks it. Affine maps are important in geometry and optimization, but they are not linear transformations in the sense used here.
 
-@academic[fact,aside:true,width:35%:One dimension up, translation is linear
-The shear $(x, y, z) \\mapsto (x + b_1 z, \\; y + b_2 z, \\; z)$ of $\\mathbb{R}^3$ is linear, and on the plane $z = 1$ it acts as the translation by $(b_1, b_2)$. Graphics software moves 3D objects the same way, with $4 \\times 4$ matrices.]@
 
 The failure of translation is a real inconvenience in practice. Computer graphics, robotics and surveying all rotate, scale and move objects, and rotations and scalings combine neatly as matrix products, while a translation can never be written as $A\\mathbf{v}$, since $A\\mathbf{0} = \\mathbf{0}$ for every matrix. A long chain of such steps would then have to carry a matrix and a separate shift vector through every product. One way around this is an extra coordinate: the point $(x, y)$ of the plane is stored as $(x, y, 1)$ in $\\mathbb{R}^3$.`,
     before: ``,
@@ -1097,8 +1104,7 @@ The failure of translation is a real inconvenience in practice. Computer graphic
     title: `Examples Beyond Rⁿ`,
     content: `Linear transformations are not limited to matrix multiplication on column vectors. Any function between [vector spaces](!/linear-algebra/vector-spaces/axioms) that respects addition and scaling qualifies.
 
-@academic[fact,aside:true,width:35%:A squared input, yet a linear map
-The map $p(x) \\mapsto p(x^2)$ is linear, although squaring is the standard non-example: $(p + q)(x^2) = p(x^2) + q(x^2)$ and $(cp)(x^2) = c\\,p(x^2)$. Linearity is judged in the function $p$, not in $x$; Koopman used this in 1931 to study nonlinear motion with linear maps.]@
+
 
 Differentiation $T(p) = p'$ on the polynomial space $\\mathcal{P}_n$ is linear: $(p + q)' = p' + q'$ and $(cp)' = cp'$. Integration $T(f) = \\int_a^x f(t)\\,dt$ on $C[a, b]$ is linear by the linearity of the integral. The [transpose](!/linear-algebra/matrix/operations) map $T(A) = A^T$ on $\\mathbb{R}^{n \\times n}$ is linear: $(A + B)^T = A^T + B^T$ and $(cA)^T = cA^T$. The [trace](!/linear-algebra/matrix/trace) $T(A) = \\text{tr}(A)$ from $\\mathbb{R}^{n \\times n}$ to $\\mathbb{R}$ is linear by additivity and scalar homogeneity of the trace.
 
@@ -1146,7 +1152,8 @@ A linear transformation is invertible if and only if it is bijective — both in
   },
   obj7: {
     title: `The Matrix Connection`,
-    content: `@academic[rule_theorem_plain:Every linear transformation $T: \\mathbb{R}^n \\to \\mathbb{R}^m$ can be written as $T(\\mathbf{x}) = A\\mathbf{x}$ for a unique $m \\times n$ [matrix](!/linear-algebra/matrix) $A$ whose columns are the images of the standard basis vectors: $A = [T(\\mathbf{e}_1) \\; T(\\mathbf{e}_2) \\; \\cdots \\; T(\\mathbf{e}_n)]$.]@
+    content: ``,
+    contentAfterRule1: `
 
 @academic[pitfall,aside:true,width:35%:Writing the images as rows
 For $T(x, y) = (2x + y, 3y)$, writing $T(\\mathbf{e}_1) = (2, 0)$ and $T(\\mathbf{e}_2) = (1, 3)$ as rows gives $\\begin{pmatrix} 2 & 0 \\\\ 1 & 3 \\end{pmatrix}$, which sends $(0, 1)$ to $(0, 3)$ instead of $(1, 3)$. As columns they give $A = \\begin{pmatrix} 2 & 1 \\\\ 0 & 3 \\end{pmatrix}$.
@@ -1383,6 +1390,7 @@ $$A\\begin{pmatrix} x \\\\ y \\end{pmatrix} = \\begin{pmatrix} 2x + y \\\\ 3y \\
 
 return {
   props:{
+    pageTheorems,
     specialCasesData,
     pitfallData,
     faqQuestions,
@@ -1406,7 +1414,9 @@ return {
 }
    }
 
-export default function LinearTransformationsPage({ specialCasesData, pitfallData,seoData, sectionsContent, introContent, obj3Table, obj4Table, obj8Table, summaryTable, schemas, demoUnits, conceptIntroFigures, faqQuestions}) {
+const THEOREM_COMPONENTS = { MatrixSteps }
+
+export default function LinearTransformationsPage({ pageTheorems, specialCasesData, pitfallData,seoData, sectionsContent, introContent, obj3Table, obj4Table, obj8Table, summaryTable, schemas, demoUnits, conceptIntroFigures, faqQuestions}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1543,6 +1553,8 @@ $$T(c\\mathbf{u} + d\\mathbf{v}) = cT(\\mathbf{u}) + dT(\\mathbf{v})$$
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-maps-equal-on-spanning-set'} id="maps-equal-on-spanning-set" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-map-defined-on-basis'} id="map-defined-on-basis" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `@academic[punchline:A linear map is nothing more than a free choice of where each basis vector goes.]@`,
         ]
     },
@@ -1560,6 +1572,8 @@ $$T(c\\mathbf{u} + d\\mathbf{v}) = cT(\\mathbf{u}) + dT(\\mathbf{v})$$
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-matrix-of-map-bijection'} id="matrix-of-map-bijection" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule1,
           `@academic[punchline:A matrix is a linear map written down in chosen bases; new bases rewrite the matrix, not the map.]@`,
         ]
     },

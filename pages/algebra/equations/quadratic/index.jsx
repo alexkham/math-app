@@ -622,8 +622,6 @@ When the leading coefficient is not $1$, factoring requires more care. The equat
 
 Factoring is efficient when it works, but it has a fundamental limitation: not every quadratic with rational coefficients factors into binomials with rational entries. The equation $x^2 - 2 = 0$ has solutions $x = \\pm\\sqrt{2}$, which are irrational, so no factorization over the rationals exists. A method that handles every quadratic without exception requires a different approach.
 
-@academic[fact,aside:true,width:35%:Three odd coefficients, no rational roots
-If $a$, $b$ and $c$ are all odd, $ax^2 + bx + c = 0$ has no rational root. An odd $b^2$ leaves remainder $1$ on division by $8$ and $4ac$ leaves $4$, so $b^2 - 4ac$ leaves $5$, a remainder no perfect square has.]@
 
 Whether a search for factors can succeed is decided before it starts. With integer coefficients, a quadratic factors over the rationals exactly when $b^2 - 4ac$, the quantity under the square root in the formula derived below, is a perfect square. For $x^2 - 5x + 6$ it is $25 - 24 = 1$, and the factors exist; for $x^2 - 2$ it is $8$, and no factors with rational entries exist.`,
     before: ``,
@@ -759,8 +757,6 @@ If a quadratic equation must have roots $x_1 = -3$ and $x_2 = 4$, then $x_1 + x_
 
 @academic[rule_corollary_plain:The roots determine the equation uniquely up to a constant multiple.]@
 
-@academic[fact,aside:true,width:35%:A number and its reciprocal share decimals
-The golden ratio $\\varphi \\approx 1.618$ solves $x^2 - x - 1 = 0$, whose roots multiply to $-1$ and add to $1$. So the other root is $-\\frac{1}{\\varphi}$, and $\\varphi - \\frac{1}{\\varphi} = 1$ gives $\\frac{1}{\\varphi} \\approx 0.618$, with exactly the decimals of $\\varphi$.]@
 
 Third — and often overlooked — they can be used to solve quadratic equations directly when the roots are simple integers. Instead of factoring or applying the formula, the question becomes: which two numbers sum to $-\\frac{b}{a}$ and multiply to $\\frac{c}{a}$? For $x^2 - 7x + 10 = 0$, this asks for two numbers summing to $7$ and multiplying to $10$ — namely $2$ and $5$. The roots are read off by inspection. This approach is fastest when applicable but limited: it works only when the roots are obvious enough to spot, which restricts it to quadratics with integer or simple rational solutions. For irrational or complex roots, the formula remains necessary. In practice, Vieta's inspection is essentially a special case of factoring — finding the factorization $(x - x_1)(x - x_2)$ by going through the roots rather than the trinomial — but it is fast enough on simple cases to deserve recognition as a method in its own right.`,
     before: ``,

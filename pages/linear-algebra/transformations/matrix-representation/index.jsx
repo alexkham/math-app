@@ -783,6 +783,8 @@ import laTransformNotationSheet from '@/app/components/infographics/NotationChea
 // FeatureMatrix 2026-11-14: replaces the table obj3Table ("Reading the Matrix"); converted from the table's own cells.
 const fm_obj3Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Shape of A (m × n)","features":[{"id":"c1","name":"Transformation type","type":"text"},{"id":"c2","name":"Geometric action","type":"text"}],"items":[{"id":"r1","name":"m > n (more rows than columns)","values":{"c1":"T: ℝⁿ → ℝᵐ, embedding","c2":"embeds a smaller-dimensional space into a larger one (e.g. 3 × 2 lifts ℝ² into ℝ³)"}},{"id":"r2","name":"m = n (square)","values":{"c1":"T: ℝⁿ → ℝⁿ, linear operator","c2":"maps a space to itself — only operators carry [determinant](!/linear-algebra/determinants), [eigenvalues](!/linear-algebra/eigen), and [trace](!/linear-algebra/matrix/trace)"}},{"id":"r3","name":"m < n (more columns than rows)","values":{"c1":"T: ℝⁿ → ℝᵐ, compression","c2":"compresses a larger-dimensional space into a smaller one (e.g. 2 × 3 flattens ℝ³ into ℝ²)"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 
 // FeatureMatrix 2026-11-14: replaces the table obj8Table ("The Matrix Encodes Everything"); converted from the table's own cells.
 const fm_obj8Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Matrix invariant","features":[{"id":"c1","name":"What it reveals about T","type":"text"},{"id":"c2","name":"Requires","type":"text"}],"items":[{"id":"r1","name":"[rank](!/linear-algebra/matrix/rank)(A)","values":{"c1":"dim of the [image](!/linear-algebra/transformations/image-kernel) of T (how many output directions T can reach)","c2":"any A"}},{"id":"r2","name":"nullity(A)","values":{"c1":"dim of the kernel of T (how many input directions T collapses to zero)","c2":"any A"}},{"id":"r3","name":"det(A)","values":{"c1":"invertibility (det ≠ 0); volume scaling factor |det(A)|; orientation by sign","c2":"square A only"}},{"id":"r4","name":"eigenvalues","values":{"c1":"scaling factors along the invariant directions (eigenvectors)","c2":"square A only"}},{"id":"r5","name":"tr(A)","values":{"c1":"sum of the eigenvalues","c2":"square A only"}},{"id":"r6","name":"[singular values](!/linear-algebra/decompositions/svd)","values":{"c1":"maximum stretching along each orthogonal input direction","c2":"any A"}}]};
@@ -807,6 +809,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/linear-algebra/transformations/matrix-representation')
 const keyWords = [
   "matrix representation linear transformation",
   "standard matrix transformation",
@@ -1254,8 +1258,7 @@ $$[T]_{\\mathcal{C} \\leftarrow \\mathcal{B}} = \\bigl[\\,[T(\\mathbf{v}_1)]_{\\
 @academic[formulas_link:Browse all linear algebra formulas
 /linear-algebra/formulas]@
 
-@academic[fact,aside:true,width:35%:Differentiation is a quarter-turn
-With the basis $\\{\\cos x, \\sin x\\}$, the derivative has matrix $\\begin{pmatrix} 0 & 1 \\\\ -1 & 0 \\end{pmatrix}$, a quarter-turn of the coefficient plane. Two quarter-turns give $-I$, which is $f'' = -f$, and four give $I$: the fourth derivative of $\\sin x$ is $\\sin x$ again.]@
+
 
 [Different bases generally give different matrices](https://linearalgebranotes.com/spaces/change-of-basis#rule-map-change) for the same transformation. The standard matrix for maps between $\\mathbb{R}^n$ and $\\mathbb{R}^m$ is the special case where both bases are standard. For abstract spaces like polynomial or function spaces, there is no "standard" basis in the same sense — every basis choice produces an equally valid, and generally different, matrix representation.
 
@@ -1277,8 +1280,7 @@ $T(x^2) = 2x = 0 \\cdot 1 + 2 \\cdot x$, so column $3$ is $(0, 2)^T$.
 @academic[formula_callout:Worked Example: Differentiation
 $$[T] = \\begin{pmatrix} 0 & 1 & 0 \\\\ 0 & 0 & 2 \\end{pmatrix}$$]@
 
-@academic[fact,aside:true,width:35%:Pascal's triangle shifts polynomials
-On $\\mathcal{P}_3$ the shift $p(x) \\mapsto p(x + 1)$ sends $x^j$ to $(1 + x)^j$, so its matrix has the rows of Pascal's triangle as its columns. Taylor's theorem writes the same map as $I + D + \\frac{1}{2}D^2 + \\frac{1}{6}D^3$, with $D$ the derivative matrix, and the series stops because $D^4 = O$.]@
+
 
 The $2 \\times 3$ shape reflects $\\dim(\\mathcal{P}_1) = 2$ rows and $\\dim(\\mathcal{P}_2) = 3$ columns. The [rank](!/linear-algebra/matrix/rank) is $2$ — differentiation maps $\\mathcal{P}_2$ onto all of $\\mathcal{P}_1$. The [null space](!/linear-algebra/vector-spaces/fundamental-spaces) is one-dimensional, spanned by the constant polynomial $1$ — the only polynomials whose derivative is zero.
 
@@ -1291,7 +1293,8 @@ Differentiation can also be treated as a map from $\\mathcal{P}_3$ to itself, wi
   },
   obj6: {
     title: `Composition Corresponds to Matrix Multiplication`,
-    content: `@academic[rule_theorem_plain:If $T: U \\to V$ has matrix $A$ (relative to appropriate bases) and $S: V \\to W$ has matrix $B$, then the composition $S \\circ T: U \\to W$ has matrix $BA$.]@
+    content: ``,
+    contentAfterRule2: `
 
 [The order matches the composition](https://linearalgebranotes.com/maps/composition-of-linear-maps#rule-matrix): $S$ acts after $T$, and $B$ multiplies from the left. This is why [matrix multiplication](!/linear-algebra/matrix/operations) is defined as it is — the row-times-column rule encodes function composition.
 
@@ -1310,7 +1313,8 @@ The identity transformation $I: V \\to V$ has the [identity matrix](!/linear-alg
     title: `The Identity and the Inverse`,
     content: `The identity transformation $I: V \\to V$ sends every vector to itself. In any basis, its matrix is $I_n$.
 
-@academic[rule_theorem_plain:If $T$ has matrix $A$ and $T$ is invertible, then $T^{-1}$ has matrix $A^{-1}$. The transformation $T$ is invertible if and only if $A$ is [invertible](!/linear-algebra/matrix/inverse) — the geometric and algebraic conditions coincide exactly.]@
+`,
+    contentAfterRule1: `
 
 Composing $T$ with $T^{-1}$ gives the identity, and multiplying $A$ by $A^{-1}$ gives $I$. The [determinant](!/linear-algebra/determinants) test ($\\det(A) \\neq 0$) simultaneously answers whether the transformation is bijective and [whether the matrix has an inverse](https://calculatematrix.com/matrix-calculators/matrix-inverse#about).`,
     before: ``,
@@ -1579,6 +1583,7 @@ $$AB = \\begin{pmatrix} 0 & 0 \\\\ 1 & 0 \\end{pmatrix}$$`, `Which sends $\\math
 
 return {
   props:{
+    pageTheorems,
     standardMatrixSteps,
     pitfallData,
     derivativeMatrixBeforeAfter,
@@ -1602,7 +1607,9 @@ return {
 }
    }
 
-export default function MatrixRepresentationPage({ standardMatrixSteps, pitfallData,seoData, sectionsContent, introContent, obj3Table, obj8Table, transformationDictionary, faqQuestions, schemas, demoUnits, conceptIntroFigures, derivativeMatrixBeforeAfter}) {
+const THEOREM_COMPONENTS = { MatrixSteps }
+
+export default function MatrixRepresentationPage({ pageTheorems, standardMatrixSteps, pitfallData,seoData, sectionsContent, introContent, obj3Table, obj8Table, transformationDictionary, faqQuestions, schemas, demoUnits, conceptIntroFigures, derivativeMatrixBeforeAfter}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1749,6 +1756,13 @@ $$T(\\mathbf{x}) = A\\mathbf{x} \\quad \\text{for every } \\mathbf{x} \\in \\mat
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-equal-maps-equal-matrices'} id="equal-maps-equal-matrices" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-matrix-gives-unique-map'} id="matrix-gives-unique-map" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-matrix-of-map-bijection'} id="matrix-of-map-bijection" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-rank-of-representing-matrix'} id="rank-of-representing-matrix" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-matrix-acts-on-coordinates'} id="matrix-acts-on-coordinates" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-matrix-of-sum-and-multiple'} id="matrix-of-sum-and-multiple" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-hom-isomorphic-to-matrices'} id="hom-isomorphic-to-matrices" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {
@@ -1778,6 +1792,8 @@ $$T(\\mathbf{x}) = A\\mathbf{x} \\quad \\text{for every } \\mathbf{x} \\in \\mat
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-matrix-of-composition'} id="matrix-of-composition" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule2,
                   <div key={'unit-composition'} dangerouslySetInnerHTML={{ __html: demoUnits.composition }} />,
           `Composition of maps and multiplication of matrices are therefore the same operation described in two vocabularies.`,
         ]
@@ -1788,6 +1804,9 @@ $$T(\\mathbf{x}) = A\\mathbf{x} \\quad \\text{for every } \\mathbf{x} \\in \\mat
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-matrix-of-inverse-map'} id="matrix-of-inverse-map" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule1,
+          <Theorem key={'thm-invertible-matrix-isomorphism'} id="invertible-matrix-isomorphism" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <div key={'unit-undoMap'} dangerouslySetInnerHTML={{ __html: demoUnits.undoMap }} />,
           `Undoing a transformation and inverting its matrix are the same act, written in two languages.`,
         ]

@@ -2345,8 +2345,6 @@ Two conventions exist:
 
 - **Convention 2:** $\\text{Arg}(z) \\in [0, 2\\pi)$
 
-@academic[fact,aside:true,width:35%:Every angle choice jumps somewhere
-No rule that picks one argument for every nonzero $z$ can avoid a jump. Follow a point once around the origin and its angle grows by $2\\pi$, so a single-valued choice must drop back by $2\\pi$ somewhere; a convention only decides where.]@
 
 The first convention is more common in advanced mathematics. Under this convention, arguments range from just above $-\\pi$ (pointing almost directly left, slightly below the axis) through $\\pi$ (pointing directly left).
 
@@ -2655,8 +2653,6 @@ $$z_1 \\cdot z_2 = r_1 r_2\\,\\text{cis}(\\theta_1 + \\theta_2)$$
 
 Multiply the moduli and add the arguments. Geometrically, multiplying by $z_2$ scales distances by $r_2$ and rotates by angle $\\theta_2$.
 
-@academic[fact,aside:true,width:35%:Two trig formulas in one product
-The rule says the same product is $\\cos(\\alpha + \\beta) + i\\sin(\\alpha + \\beta)$, so its two parts are the angle-addition formulas of trigonometry. One complex multiplication carries both, and rebuilds them whenever they are forgotten.]@
 
 For two numbers of modulus $1$, the rule can be set against ordinary expansion. Multiplying out $(\\cos\\alpha + i\\sin\\alpha)(\\cos\\beta + i\\sin\\beta)$ term by term, with $i^2 = -1$, gives the real part $\\cos\\alpha\\cos\\beta - \\sin\\alpha\\sin\\beta$ and the imaginary part $\\sin\\alpha\\cos\\beta + \\cos\\alpha\\sin\\beta$. Nothing about angles was used in this expansion, only the algebra of brackets.
 

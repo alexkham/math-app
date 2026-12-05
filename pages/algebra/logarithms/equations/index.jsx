@@ -459,8 +459,6 @@ $$2x + 1 = \\frac{\\ln(12)}{\\ln(5)}$$
 $$2x = \\frac{\\ln(12)}{\\ln(5)} - 1$$
 $$x = \\frac{1}{2}\\left(\\frac{\\ln(12)}{\\ln(5)} - 1\\right) \\approx 0.272$$]@
 
-@academic[fact,aside:true,width:35%:No fraction solves $3^x = 7$
-The answer $\\log_3(7) \\approx 1.771$ is irrational. If it were a fraction $\\frac{p}{q}$, raising $3^{p/q} = 7$ to the power $q$ would give $3^p = 7^q$, but no power of $3$ is divisible by $7$.]@
 
 In both examples the answer is left as a quotient of logarithms or rounded to a decimal, not written as an exact fraction. An exact value appears only when the right side is a recognizable power of the base: $3^x = 81$ gives $x = 4$, and $8^x = 2$ gives $x = \\frac{1}{3}$ because $8^{1/3} = 2$. For $3^x = 7$ the logarithm does the work, and a calculator supplies the digits.
 

@@ -1419,8 +1419,6 @@ The mathematical signature of a discrete distribution is the [probability mass f
 1. **Non-negativity**: $P(X = k) \\geq 0$ for all $k$
 2. **Normalization**: $\\sum_{\\text{all } k} P(X = k) = 1$
 
-@academic[fact,aside:true,width:35%:A discrete variable with no gaps
-List the fractions between $0$ and $1$ as $q_1, q_2, q_3, \\ldots$ and give $q_n$ probability $\\frac{1}{2^n}$. The masses add up to $1$, so this is a discrete distribution, yet between any two of its possible values lie infinitely many more.]@
 
 The support of a discrete distribution — the set of values where $P(X = k) > 0$ — can be **finite** (like rolling a die: $\\{1, 2, 3, 4, 5, 6\\}$) or **countably infinite** (like counting trials until success: $\\{1, 2, 3, \\ldots\\}$). What matters is that you can list the outcomes, even if that list never ends.
 
@@ -2150,8 +2148,6 @@ export default function DiscreteDistributionsPage({ pitfallData,discreteFamilyTr
         lead: `Countable does not mean finite, and it does not mean spaced apart.`,
         content: [
           `The support of a discrete distribution — the set of values where $P(X = k) > 0$ — can be **finite** (like rolling a die: $\\{1, 2, 3, 4, 5, 6\\}$) or **countably infinite** (like counting trials until success: $\\{1, 2, 3, \\ldots\\}$). What matters is that you can list the outcomes, even if that list never ends.`,
-          `@academic[fact,aside:true,width:35%:A discrete variable with no gaps
-List the fractions between $0$ and $1$ as $q_1, q_2, q_3, \\ldots$ and give $q_n$ probability $\\frac{1}{2^n}$. The masses add up to $1$, so this is a discrete distribution, yet between any two of its possible values lie infinitely many more.]@`,
           `The contrast with continuous distributions makes this explicit.`,
         ],
       },

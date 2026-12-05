@@ -350,8 +350,6 @@ $$\\lim_{x \\to a} f(x) = L$$]@
 
 means $x$ approaches $a$ from both directions. Values slightly less than $a$ and values slightly greater than $a$ must both send $f(x)$ toward the same number $L$.
 
-@academic[fact,aside:true,width:35%:Limit $0$ at every point
-Thomae's function of 1875 is $\\frac{1}{q}$ at each fraction $\\frac{p}{q}$ in lowest terms and $0$ at each irrational. Near any point only finitely many fractions have a small denominator, so from both sides the values close in on $0$ everywhere, though at every fraction the function sits above $0$.]@
 
 No superscript appears on the $a$—this absence signals the two-sided requirement. The function must exhibit consistent behavior from the left and from the right. When you trace the graph toward $x = a$ from either direction, both traces must converge to the same $y$-value.
 
@@ -903,8 +901,6 @@ $$\\lim_{x \\to a} f(x) = L$$]@`,
         lead: `The two-sided limit is the default: limit notation with no sign on a means both sides.`,
         content: [
           `No superscript appears on the $a$—this absence signals the two-sided requirement. The function must exhibit consistent behavior from the left and from the right. When you trace the graph toward $x = a$ from either direction, both traces must converge to the same $y$-value.`,
-          `@academic[fact,aside:true,width:35%:Limit $0$ at every point
-Thomae's function of 1875 is $\\frac{1}{q}$ at each fraction $\\frac{p}{q}$ in lowest terms and $0$ at each irrational. Near any point only finitely many fractions have a small denominator, so from both sides the values close in on $0$ everywhere, though at every fraction the function sits above $0$.]@`,
           `Tracing with a finger assumes a graph that can be drawn without lifting the pen. The definition itself asks for less: only that the values on both sides come close to $L$, whatever the graph looks like between them and at $a$ itself.`,
           `The two-sided limit is the default interpretation whenever limit notation appears without further qualification.`,
         ],

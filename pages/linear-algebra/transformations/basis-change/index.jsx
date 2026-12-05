@@ -832,6 +832,9 @@ import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet
 import laTransformNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/linear-algebra-transformations'
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
 
 // FeatureMatrix 2026-11-14: replaces the table obj9Table ("Why Basis Choice Matters"); converted from the table's own cells.
 const fm_obj9Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"New basis","features":[{"id":"c1","name":"Resulting matrix form","type":"text"},{"id":"c2","name":"What it simplifies","type":"text"}],"items":[{"id":"r1","name":"Eigenvector basis (when n indep. eigenvectors exist)","values":{"c1":"diagonal D = diag(λ₁, ..., λₙ)","c2":"matrix powers Aᵏ = PDᵏP⁻¹; exponentials e^(At); differential systems x' = Ax decouple into scalar ODEs"}},{"id":"r2","name":"[Orthonormal](!/linear-algebra/orthogonality/orthogonal-sets) eigenbasis (symmetric A)","values":{"c1":"diagonal D, with P orthogonal (P⁻¹ = Pᵀ)","c2":"[projections](!/linear-algebra/orthogonality/projections), [least-squares](!/linear-algebra/orthogonality/least-squares), numerical stability (condition number κ(P) = 1)"}},{"id":"r3","name":"Jordan basis (when diagonalization fails)","values":{"c1":"block-diagonal Jordan normal form","c2":"canonical representative for defective matrices; isolates each defective eigenvalue into a small block"}},{"id":"r4","name":"Standard basis (default)","values":{"c1":"the original matrix A","c2":"rarely the best choice — the natural starting point but the right basis can convert a hard problem into an easy one"}}]};
@@ -863,6 +866,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/linear-algebra/transformations/basis-change')
 const keyWords = [
   "change of basis",
   "change of basis matrix",
@@ -1300,8 +1305,7 @@ $$A' = P^{-1}AP$$
 where $P = P_{\\mathcal{B} \\leftarrow \\mathcal{C}}$ is the change-of-basis matrix from $\\mathcal{C}$ to $\\mathcal{B}$: $[\\mathbf{v}]_\\mathcal{B} = P[\\mathbf{v}]_\\mathcal{C}$, and its columns are the $\\mathcal{C}$ basis vectors written in $\\mathcal{B}$-coordinates.
 
 [The derivation is direct](https://linearalgebranotes.com/spaces/change-of-basis#rule-map-change). For any vector $\\mathbf{v}$, the transformation in $\\mathcal{B}$-coordinates reads $[T(\\mathbf{v})]_\\mathcal{B} = A[\\mathbf{v}]_\\mathcal{B}$. Converting to $\\mathcal{C}$-coordinates with $P^{-1} = P_{\\mathcal{C} \\leftarrow \\mathcal{B}}$: $[T(\\mathbf{v})]_\\mathcal{C} = P^{-1}[T(\\mathbf{v})]_\\mathcal{B} = P^{-1}A[\\mathbf{v}]_\\mathcal{B} = P^{-1}AP[\\mathbf{v}]_\\mathcal{C}$. Since this holds for every $\\mathbf{v}$, the matrix of $T$ in basis $\\mathcal{C}$ is $P^{-1}AP$.`,
-    afterProof: `@academic[fact,aside:true,width:35%:Every matrix is similar to its transpose
-For every square $A$ there is an invertible $P$ with $A^T = P^{-1}AP$, even though rows and columns trade places. Transposing does not change the rank of $A - \\lambda I$ or of any of its powers, and those ranks are exactly what decides similarity.]@
+    afterProof: `
 
 Two matrices related by $A' = P^{-1}AP$ for some invertible $P$ are called similar. Similarity is an equivalence relation: every matrix is similar to itself ($P = I$), similarity is symmetric ($A' = P^{-1}AP$ implies $A = PA'P^{-1}$), and it is transitive.
 
@@ -1369,7 +1373,8 @@ Equivalently, $D = P^{-1}AP$.
     title: `When Diagonalization Fails`,
     content: `Not every matrix is diagonalizable.
 
-@academic[rule_theorem_plain:A transformation may not have $n$ linearly independent eigenvectors — this happens when the geometric multiplicity of some eigenvalue is strictly less than its algebraic multiplicity.]@
+`,
+    contentAfterRule1: `
 
 For example, $A = \\begin{pmatrix} 2 & 1 \\\\ 0 & 2 \\end{pmatrix}$ has eigenvalue $\\lambda = 2$ with algebraic multiplicity $2$, but the eigenspace is one-dimensional (spanned by $(1, 0)$). [There is no basis of eigenvectors](https://linearalgebranotes.com/eigen/diagonalization#rule-diagonalizable-iff), so $A$ cannot be diagonalized.
 
@@ -1388,8 +1393,8 @@ In such cases, the best achievable form under similarity is the Jordan normal fo
 
 Orthogonal similarity preserves more than ordinary similarity. If $A$ is [symmetric](!/linear-algebra/matrix/types), then $P^TAP$ is also symmetric — a property that ordinary similarity does not guarantee.
 
-@academic[rule_theorem:Spectral Theorem
-The Spectral Theorem states that every real symmetric matrix is orthogonally similar to a diagonal matrix.]@
+`,
+    contentAfterRule1: `
 
 @academic[pitfall,aside:true,width:35%:Transposing before normalizing
 For $A = \\begin{pmatrix} 2 & 1 \\\\ 1 & 2 \\end{pmatrix}$, using $P^T$ as $P^{-1}$ with the eigenvectors $(1, 1)$ and $(1, -1)$, orthogonal but not unit, gives $P^TAP = \\begin{pmatrix} 6 & 0 \\\\ 0 & 2 \\end{pmatrix}$ instead of $D$. Dividing each column by $\\sqrt{2}$ makes $P$ orthogonal, and then $P^TAP = \\begin{pmatrix} 3 & 0 \\\\ 0 & 1 \\end{pmatrix}$.
@@ -1693,6 +1698,7 @@ $$= \\begin{pmatrix} 4 & -1 \\\\ -2 & 3 \\end{pmatrix}$$`],
 
 return {
   props:{
+    pageTheorems,
     proofStepsData,
     pitfallData,
     diagonalBeforeAfter,
@@ -1716,7 +1722,9 @@ return {
 }
    }
 
-export default function BasisChangePage({ proofStepsData, pitfallData,seoData, sectionsContent, introContent, obj4Table, obj9Table, canonicalForms, faqQuestions, schemas, demoUnits, diagonalBeforeAfter, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { MatrixSteps, PlaneVectors }
+
+export default function BasisChangePage({ pageTheorems, proofStepsData, pitfallData,seoData, sectionsContent, introContent, obj4Table, obj9Table, canonicalForms, faqQuestions, schemas, demoUnits, diagonalBeforeAfter, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1806,6 +1814,9 @@ Multiplying $P$ by the standard coordinates of $(3, 1)$ gives $(4, 2)$, but $4(1
         link:sectionsContent.obj2.link,
         content:[
           <ConceptIntro key={'obj2-intro'} data={conceptIntro} />,
+          <Theorem key={'thm-transition-matrix-coordinates'} id="transition-matrix-coordinates" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-transition-matrix-unique'} id="transition-matrix-unique" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-transition-matrix-inverse'} id="transition-matrix-inverse" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to change basis](!/linear-algebra/transformations/methods/change-of-basis) →@`,
         ]
     },
@@ -1839,6 +1850,8 @@ Multiplying $P$ by the standard coordinates of $(3, 1)$ gives $(4, 2)$, but $4(1
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-change-of-basis-formula'} id="change-of-basis-formula" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-similar-iff-same-map'} id="similar-iff-same-map" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'proof-steps-similarity-relation-proof'}
             id="similarity-relation-proof"
@@ -1859,6 +1872,7 @@ Multiplying $P$ by the standard coordinates of $(3, 1)$ gives $(4, 2)$, but $4(1
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-similar-matrices-same-determinant'} id="similar-matrices-same-determinant" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'feature-matrix-basis-change-properties-preserved-similarity-matrix'}
             id="basis-change-properties-preserved-similarity-matrix"
@@ -1886,6 +1900,8 @@ Multiplying $P$ by the standard coordinates of $(3, 1)$ gives $(4, 2)$, but $4(1
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-diagonalizability-criterion'} id="diagonalizability-criterion" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule1,
         ]
     },
     {
@@ -1894,6 +1910,8 @@ Multiplying $P$ by the standard coordinates of $(3, 1)$ gives $(4, 2)$, but $4(1
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-spectral-theorem'} id="spectral-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule1,
         ]
     },
     {

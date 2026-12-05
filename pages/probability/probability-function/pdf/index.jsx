@@ -328,8 +328,6 @@ The total area under the density curve must equal exactly 1.
 
 This is your total probability budget. The entire curve must integrate to 1—no more, no less.
 
-@academic[fact,aside:true,width:35%:A density need not fade far out
-Let $f(x) = n$ on $\\left[n, n + \\frac{1}{n \\cdot 2^n}\\right]$ for each whole number $n \\geq 1$ and $0$ elsewhere. The rectangles have areas $\\frac{1}{2}, \\frac{1}{4}, \\frac{1}{8}, \\ldots$, which add up to $1$, so $f$ is a valid density whose peaks grow without bound far out.]@
 
 On an unbounded support the budget is spread over an infinitely long stretch of the line. The area out there is a sum of infinitely many pieces, one for each unit of length, and normalization only asks that these pieces add up to 1. It says nothing directly about how tall the curve may be at any particular place, near the center or far out in the tail.
 
@@ -805,8 +803,6 @@ Example: $Y = X^2$ for $X > 0$. Then $g^{-1}(y) = \\sqrt{y}$ and $\\frac{d}{dy}\
 @academic[formula_callout:Transformations (Change of Variables)
 $$f_Y(y) = f_X(\\sqrt{y}) \\cdot \\frac{1}{2\\sqrt{y}}$$]@
 
-@academic[fact,aside:true,width:35%:Squares pile up near zero
-If $X$ is uniform on $[0, 1]$, then $Y = X^2$ has density $\\frac{1}{2\\sqrt{y}}$, which grows without bound as $y \\to 0$. A tenth of all the probability lands in $[0, 0.01]$, because $Y \\leq 0.01$ exactly when $X \\leq 0.1$, yet the total area is still $\\int_0^1 \\frac{1}{2\\sqrt{y}}\\,dy = 1$.]@
 
 Take $X$ uniform on $[0, 1]$, so that $f_X = 1$ there and $Y = X^2$ also stays inside $[0, 1]$. Squaring moves every value strictly between $0$ and $1$ downward, and it squeezes the values near $0$ hardest: $0.1$ becomes $0.01$, and $0.01$ becomes $0.0001$. Probability that was spread over a stretch of $x$ values now sits on a much shorter stretch of $y$ values.
 

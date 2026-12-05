@@ -1261,8 +1261,6 @@ Leaving $-3i^2$ as $-3$ in the expansion of $(2 + 3i)(4 - i)$ gives $8 - 2i + 12
 
 Multiplying by a pure real number scales both components proportionally. The product $3(2 + 5i) = 6 + 15i$ stretches the number by factor $3$ without rotating it. Multiplying by $i$ rotates $90°$ counterclockwise: $i(2 + 5i) = 2i + 5i^2 = -5 + 2i$. The [trigonometric form](!/complex-numbers/trigonometric-form) reveals multiplication's full geometric meaning — moduli multiply, arguments add.
 
-@academic[fact,aside:true,width:35%:Squaring builds Pythagorean triples
-For whole numbers $a > b > 0$, the parts of $(a + bi)^2$ are the legs of a right triangle with hypotenuse $a^2 + b^2$, since $|z^2| = |z|^2$: hence $3, 4, 5$ and $5, 12, 13$. Every primitive Pythagorean triple arises from such a square.]@
 
 Squaring is the special case $z_1 = z_2$. For $z = a + bi$ the formula gives $z^2 = (a^2 - b^2) + 2abi$: the real part is a difference of two squares, and the imaginary part is twice the product of the two parts. With whole numbers this gives $(2 + i)^2 = 3 + 4i$, $(3 + 2i)^2 = 5 + 12i$ and $(4 + i)^2 = 15 + 8i$, and the [modulus](!/complex-numbers/absolute-value) of each square is the square of the original modulus: $5$, $13$ and $17$.`,
   after: `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to multiply complex numbers](!/complex-numbers/methods/multiply-complex) →@`,
@@ -1379,8 +1377,6 @@ The inverse exists precisely when $|z|^2 \\neq 0$, which occurs exactly when $z 
 
 Geometrically, $z^{-1}$ lies on the same ray from the origin as $\\bar{z}$, but at distance $1/|z|$ rather than $|z|$. Inversion reflects across the real axis and rescales the [modulus](!/complex-numbers/absolute-value) to its reciprocal.
 
-@academic[fact,aside:true,width:35%:Reciprocals bend lines into circles
-Inverting every number $1 + ti$ on a vertical line gives points of one circle: $\\frac{1}{1 + ti} - \\frac{1}{2} = \\frac{(1 - ti)^2}{2(1 + t^2)}$ always has modulus $\\frac{1}{2}$. In general, taking reciprocals sends lines and circles to lines and circles.]@
 
 Inversion moves whole sets of points, not only single numbers. Take the vertical line of numbers $1 + ti$, with $t$ running through all real values, and invert each one. The point $1$ stays where it is, $1 + i$ goes to $\\frac{1}{2} - \\frac{1}{2}i$ and $1 - i$ goes to $\\frac{1}{2} + \\frac{1}{2}i$, while points far up or far down the line land ever closer to $0$.
 
@@ -1840,8 +1836,6 @@ Combine: $= (8 + 3) + (-2 + 12)i = 11 + 10i$]@`,
           `The steps give the product as a number. The picture below shows what the same operation does in the plane.`,
           <div key={'unit-mul'} dangerouslySetInnerHTML={{ __html: demoUnits.mul }} />,
           `The four-term expansion hides a rotation; the trigonometric form reveals it.`,
-          `@academic[fact,aside:true,width:35%:Squaring builds Pythagorean triples
-For whole numbers $a > b > 0$, the parts of $(a + bi)^2$ are the legs of a right triangle with hypotenuse $a^2 + b^2$, since $|z^2| = |z|^2$: hence $3, 4, 5$ and $5, 12, 13$. Every primitive Pythagorean triple arises from such a square.]@`,
           `Squaring is the special case $z_1 = z_2$. For $z = a + bi$ the formula gives $z^2 = (a^2 - b^2) + 2abi$: the real part is a difference of two squares, and the imaginary part is twice the product of the two parts. With whole numbers this gives $(2 + i)^2 = 3 + 4i$, $(3 + 2i)^2 = 5 + 12i$ and $(4 + i)^2 = 15 + 8i$, and the [modulus](!/complex-numbers/absolute-value) of each square is the square of the original modulus: $5$, $13$ and $17$.`,
         ],
       },

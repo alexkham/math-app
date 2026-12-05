@@ -2390,8 +2390,6 @@ $$\\sin\\theta = \\frac{\\text{side opposite to }\\theta}{\\text{hypotenuse}}$$
 
 This ratio is bounded above by 1 (the hypotenuse is always the longest side) and is positive for any acute angle. The right-triangle definition is restricted to $0 < \\theta < \\frac{\\pi}{2}$; the [unit circle](!/trigonometry/unit-circle) extends the function to every real number by reinterpreting $\\sin\\theta$ as the $y$-coordinate of the point on the circle at angle $\\theta$.
 
-@academic[fact,aside:true,width:35%:Sine began as half a bowstring
-Indian astronomers tabulated the half-chord of a circle, the vertical leg in the unit circle picture, and called it jyā, a bowstring. Arabic copied it as jb, written without vowels and later read as jayb, a fold or pocket, which Latin translated as sinus.]@
 
 Once extended, the domain of sine becomes the entire real line, and its range is the closed interval $[-1, 1]$. The function equals zero whenever the terminal side of $\\theta$ lies on the $x$-axis — at $\\theta = n\\pi$ for every integer $n$. It reaches its maximum of $1$ at $\\theta = \\frac{\\pi}{2} + 2n\\pi$ and its minimum of $-1$ at $\\theta = \\frac{3\\pi}{2} + 2n\\pi$.
 
@@ -2621,8 +2619,6 @@ The range of secant mirrors that of cosecant: $(-\\infty, -1] \\cup [1, \\infty)
 
 Secant is an even function: $\\sec(-\\theta) = \\frac{1}{\\cos(-\\theta)} = \\frac{1}{\\cos\\theta} = \\sec\\theta$, since cosine is even. Its period is $2\\pi$.
 
-@academic[fact,aside:true,width:35%:Named after lines on the circle
-For an acute $\\theta$, the line tangent to the unit circle at $(1, 0)$ meets the terminal side at height $\\tan\\theta$, and the segment from the centre to that point, part of a secant line, has length $\\sec\\theta$. Thomas Fincke named both functions after these lines in 1583. Their right triangle, with legs $1$ and $\\tan\\theta$, is where $1 + \\tan^2\\theta = \\sec^2\\theta$ comes from.]@
 
 The Pythagorean identity $1 + \\tan^2\\theta = \\sec^2\\theta$ connects secant directly to tangent. This relationship is heavily used in the simplification of [identities](!/trigonometry/identities) and in calculus, where $\\sec^2\\theta$ appears as the derivative of $\\tan\\theta$ and $\\sec\\theta\\tan\\theta$ appears as the derivative of $\\sec\\theta$.
 
@@ -3247,8 +3243,6 @@ $$\\sin\\theta = \\frac{\\text{side opposite to }\\theta}{\\text{hypotenuse}}$$
           <div key={'unit-sin'} dangerouslySetInnerHTML={{ __html: demoUnits.sin }} />,
           `The graph of the sine function is nothing more than this leg length plotted against the angle.`,
           `Because the sine function is continuous, bounded, periodic, and smooth, it serves as the prototype for modeling any oscillating quantity. The general sinusoidal model $y = A\\sin(Bx - C) + D$ modifies amplitude, period, phase, and baseline, but the underlying behavior is always that of the sine function.`,
-          `@academic[fact,aside:true,width:35%:Sine began as half a bowstring
-Indian astronomers tabulated the half-chord of a circle, the vertical leg in the unit circle picture, and called it jyā, a bowstring. Arabic copied it as jb, written without vowels and later read as jayb, a fold or pocket, which Latin translated as sinus.]@`,
         ],
       },
       {

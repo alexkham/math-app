@@ -366,8 +366,6 @@ Both forms define the same quantity. The first emphasizes the increment $h$; the
 Reading $\\frac{d^2y}{dx^2}$ as $\\left(\\frac{dy}{dx}\\right)^2$ turns $y = x^3$ into $(3x^2)^2 = 9x^4$. Differentiating twice gives $\\frac{d^2y}{dx^2} = 6x$.
 [Read more](!#pitfall-squaring-the-first-derivative)]@
 
-@academic[fact,aside:true,width:35%:Newton's dots against Leibniz's d
-In 1712 a Royal Society committee ruled that Newton came first; its report was drafted by Newton himself, then the Society's President. British mathematicians kept his dots for a century, until Cambridge students led by Charles Babbage campaigned for "pure D-ism" against "the Dot-age of the University".]@
 
 @span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[See All Calculus Symbols and Notations](!/math-symbols/calculus) →@`,
     before: ``,

@@ -1989,6 +1989,14 @@ import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb'
 import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import IntroSection from '@/app/components/page-components/section/IntroContentSection'
 import Sections from '@/app/components/page-components/section/Sections'
+import { withFactsSection } from '@/app/components/page-components/facts/FactsList'
+import { withRulesSection } from '@/app/components/page-components/rules/RulesList'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import ColumnCombination from '@/app/components/page-components/rules/pictures/ColumnCombination'
+import EchelonRows from '@/app/components/page-components/rules/pictures/EchelonRows'
+import RankByPivots from '@/app/components/page-components/rules/pictures/RankByPivots'
+import PivotFreeColumns from '@/app/components/page-components/rules/pictures/PivotFreeColumns'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 import SectionTableOfContents from '@/app/components/page-components/section/SectionTableofContents'
 import '../../../pages.css'
 import Head from 'next/head'
@@ -2047,6 +2055,11 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageFacts } = await import('@/app/utils/getPageFacts.mjs')
+  const pageFacts = getPageFacts('/linear-algebra/matrix/rank')
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageRules, pageTheorems } = await getPageRuleData('/linear-algebra/matrix/rank')
+
 const keyWords = [
   'matrix rank',
   'rank of a matrix',
@@ -2628,15 +2641,13 @@ The row rank is the dimension of the row space — the subspace of $\\mathbb{R}^
 
 [A fundamental theorem](https://linearalgebranotes.com/matrices/rank#rule-row-column) states that these two numbers are always equal:
 
-@academic[formula_callout:Column Rank and Row Rank
-$$\\text{column rank of } A = \\text{row rank of } A$$]@
+`,
+    contentCommon: `
 
 This common value is called the rank of $A$, written $\\text{rank}(A)$ or $\\text{rk}(A)$.
 
-@academic[fact,aside:true,width:35%:A million entries, rank 2
-The $1000 \\times 1000$ matrix holding $1, 2, \\ldots, 1{,}000{,}000$ in reading order has rank $2$. Each row is the first row plus a multiple of the all-ones row, and each column is the first column plus a multiple of the all-ones column.]@
 
-The equality is not obvious. The columns live in $\\mathbb{R}^m$ and the rows live in $\\mathbb{R}^n$ — two different spaces, potentially of different dimensions. The proof goes through row reduction: [elementary row operations do not change the row space](https://linearalgebranotes.com/spaces/row-space#rule-elimination-keeps), and in [reduced row echelon form](!/linear-algebra/linear-systems/echelon-form), the number of nonzero rows (row rank) equals the number of pivot columns (column rank). Since row operations preserve both counts, the equality holds for the original matrix.
+The equality is not obvious. The columns live in $\\mathbb{R}^m$ and the rows live in $\\mathbb{R}^n$ — two different spaces, potentially of different dimensions. The reason is that both quantities are unchanged by row reduction and that, for a matrix in echelon form, both equal the number of pivots.
 
 @academic[punchline:Rows and columns live in different spaces, yet they always hold the same number of independent directions.]@`,
     before: ``,
@@ -2645,7 +2656,10 @@ The equality is not obvious. The columns live in $\\mathbb{R}^m$ and the rows li
   },
   obj3: {
     title: `Computing Rank via Row Reduction`,
-    content: `The standard method for finding the rank of a matrix is to [reduce it to row echelon form and count the pivot positions](https://calculatematrix.com/matrix-calculators/matrix-rank#formula).
+    content: `The standard method for finding the rank of a matrix is to [reduce it to row echelon form and count the pivot positions](https://calculatematrix.com/matrix-calculators/matrix-rank#formula). Row operations do not change the row space, and once the matrix is in echelon form, the count is justified by the lemma below.
+
+`,
+    contentWorked: `
 
 ## Worked Example
 
@@ -2699,7 +2713,8 @@ When $A$ is square ($m = n$) and has full rank $n$, both conditions hold simulta
     title: `Rank and Linear Systems`,
     content: `The solvability of a [linear system](!/linear-algebra/linear-systems) $Ax = \\mathbf{b}$ is determined entirely by [comparing the rank of the coefficient matrix](https://calculatematrix.com/linear-systems/consistency-checker#algorithm) $A$ with the rank of the augmented matrix $[A \\mid \\mathbf{b}]$.
 
-@academic[rule_theorem_plain:A solution exists if and only if $\\text{rank}(A) = \\text{rank}([A \\mid \\mathbf{b}])$.]@
+`,
+    contentColumnSpace: `
 
 This condition means that $\\mathbf{b}$ lies in the column space of $A$ — it can be expressed as a linear combination of the columns.
 
@@ -2722,6 +2737,9 @@ There is no scenario with a finite number of solutions greater than one. A linea
 
 @academic[formula_callout:The Rank-Nullity Theorem
 $$\\text{rank}(A) + \\text{nullity}(A) = n$$]@
+
+`,
+    contentColumns: `
 
 @academic[pitfall,aside:true,width:35%:Subtracting the rank from the rows
 Using the number of rows gives a $2 \\times 4$ matrix of rank $2$ a nullity of $2 - 2 = 0$. But $A\\mathbf{x} = \\mathbf{0}$ has $4$ unknowns, so the nullity is $4 - 2 = 2$.
@@ -2756,7 +2774,12 @@ This is a restatement of the equality of row rank and column rank.
 @academic[formula_callout:rank_product_inequality|Rank Product Inequality|$$\\text{rank}(AB) \\leq \\min(\\text{rank}(A), \\text{rank}(B))$$]@
 @academic[formulas_link:/linear-algebra/formulas#rank_product_inequality]@
 
-Multiplying by a matrix can collapse dimensions but cannot create new independent directions. There is also a lower bound due to Sylvester's inequality:
+Multiplying by a matrix can collapse dimensions but cannot create new independent directions. The precise reason is a statement about columns.
+
+`,
+    contentSylvester: `
+
+There is also a lower bound due to Sylvester's inequality:
 
 @academic[formula_callout:sylvester_rank_inequality|Sylvester Rank Inequality|$$\\text{rank}(A) + \\text{rank}(B) - n \\leq \\text{rank}(AB)$$]@
 @academic[formulas_link:/linear-algebra/formulas#sylvester_rank_inequality]@
@@ -2802,8 +2825,6 @@ The rank of $A^T A$ equals the rank of $A$:
 @academic[formula_callout:gram_rank_identity|Gram Rank Identity|$$\\text{rank}(A^T A) = \\text{rank}(A)$$]@
 @academic[formulas_link:/linear-algebra/formulas#gram_rank_identity]@
 
-@academic[fact,aside:true,width:35%:Complex entries break this identity
-For $A = \\begin{pmatrix} 1 \\\\ i \\end{pmatrix}$, $A^T A = 1 + i^2 = 0$, so the rank drops from $1$ to $0$. The step $\\mathbf{x}^T A^T A \\mathbf{x} = \\|A\\mathbf{x}\\|^2$ needs real entries; complex matrices use the conjugate transpose instead, with $\\text{rank}(A^* A) = \\text{rank}(A)$.]@
 
 [This follows from the fact](https://linearalgebranotes.com/matrices/rank#rule-gram) that the null spaces of $A$ and $A^T A$ are identical: $A\\mathbf{x} = \\mathbf{0}$ implies $A^T A \\mathbf{x} = \\mathbf{0}$, and conversely $A^T A \\mathbf{x} = \\mathbf{0}$ implies $\\mathbf{x}^T A^T A \\mathbf{x} = \\|A\\mathbf{x}\\|^2 = 0$, so $A\\mathbf{x} = \\mathbf{0}$. By the rank-nullity theorem, equal nullities with the same $n$ give equal ranks.
 
@@ -2820,7 +2841,8 @@ The column space of $A$ is the span of the columns, a subspace of $\\mathbb{R}^m
 
 These four subspaces split into two pairs of [orthogonal](!/linear-algebra/orthogonality) complements.
 
-@academic[rule_theorem_plain:In $\\mathbb{R}^n$, the row space and the null space are orthogonal complements: every vector in $\\mathbb{R}^n$ can be uniquely decomposed into a row-space component and a null-space component, and the two are perpendicular.]@
+`,
+    contentPairs: `
 
 In $\\mathbb{R}^m$, the column space and the left null space form the analogous pair.
 
@@ -3036,7 +3058,8 @@ const schemas = {
         example: 'a $5 \\times 3$ matrix with rank $2$ has one redundant column, in the span of the other two',
       },
     ],
-  };  // TheoremCard data (rank-nullity-apply); every fact is from the section text
+  };
+  // TheoremCard data (rank-nullity-apply); every fact is from the section text
   const rankNullityApply = {
     header: { kicker: 'Rank', title: 'The Rank–Nullity Theorem', lede: 'Pivot columns and free columns share the $n$ columns of $A$.' },
     theorem: {
@@ -3162,6 +3185,9 @@ $$\\begin{pmatrix} 1 & 2 & 1 \\\\ 0 & 1 & 3 \\\\ 0 & 0 & 0 \\end{pmatrix}$$`, `W
 
    return {
   props: {
+    pageFacts,
+    pageRules,
+    pageTheorems,
     rankTrace,
     specialCasesData,
     formulaSummaryData,
@@ -3194,7 +3220,10 @@ const figureTheme = { title: '#06357A', parentBg: '#06357A', accent: '#2563EB', 
 
 const theoremTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' }
 
-export default function MatrixRankPage({ rankTrace, specialCasesData, formulaSummaryData, pitfallData,rankNullityApply, rankCases, seoData, sectionsContent, introContent, obj5Table, specialRanks, obj9Table, summaryTable, rankProperties, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+// Picture components the theorem tabs of this page may use.
+const THEOREM_COMPONENTS = { ColumnCombination, EchelonRows, RankByPivots, PivotFreeColumns, MatrixSteps }
+
+export default function MatrixRankPage({ pageFacts, pageRules, pageTheorems, rankTrace, specialCasesData, formulaSummaryData, pitfallData,rankNullityApply, rankCases, seoData, sectionsContent, introContent, obj5Table, specialRanks, obj9Table, summaryTable, rankProperties, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -3242,6 +3271,13 @@ export default function MatrixRankPage({ rankTrace, specialCasesData, formulaSum
         id: 'kind',
         lead: `Rank is a single whole number per matrix, sitting between 0 and the shorter side.`,
         content: [
+          `@academic[fact,id:rank-at-most-min:An $m \\times n$ matrix has rank at most $\\min(m, n)$
+A wide matrix has many columns, so its rank looks like it could be large. But rank counts independent columns and also independent rows: the two numbers are always equal. There are only $n$ columns and only $m$ rows, so the rank cannot pass either number.
+---
+builton: Rank | /linear-algebra/definitions#rank
+builton: Row space | /linear-algebra/definitions#row_space
+builton: Column space | /linear-algebra/definitions#column_space
+summary: Rank counts both independent rows and independent columns, so it cannot pass $m$ or $n$.]@`,
           `@academic[pitfall,aside:true,width:35%:Checking rows only in pairs
 Concluding rank $3$ because no row of $\\begin{pmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 6 \\\\ 7 & 8 & 9 \\end{pmatrix}$ is a multiple of another misses combinations of several rows. Row $3$ is $2 \\cdot$ row $2 -$ row $1$, so the rank is $2$.
 [Read more](!#pitfall-checking-rows-only-in-pairs)]@`,
@@ -3303,6 +3339,8 @@ Concluding rank $3$ because no row of $\\begin{pmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 6
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-row-rank-equals-column-rank'} id="row-rank-equals-column-rank" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentCommon,
         ]
     },
     {
@@ -3311,6 +3349,8 @@ Concluding rank $3$ because no row of $\\begin{pmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 6
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-echelon-nonzero-rows-basis'} id="echelon-nonzero-rows-basis" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentWorked,
           <DiagramFrame
             key={'obj3-row-trace'}
             id="rank-row-reduction-trace"
@@ -3353,6 +3393,8 @@ Concluding rank $3$ because no row of $\\begin{pmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 6
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-solution-exists-iff-ranks-equal'} id="solution-exists-iff-ranks-equal" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentColumnSpace,
           <DiagramFrame
             key={'feature-matrix-rank-rank-linear-systems-matrix'}
             id="rank-rank-linear-systems-matrix"
@@ -3370,8 +3412,11 @@ Concluding rank $3$ because no row of $\\begin{pmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 6
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-rank-nullity-theorem'} id="rank-nullity-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentColumns,
           <div key={'unit-rankNullity'} dangerouslySetInnerHTML={{ __html: demoUnits.rankNullity }} />,
-          `Every input dimension is accounted for exactly once: it either survives into the image or collapses into the kernel.`,          <DiagramFrame
+          `Every input dimension is accounted for exactly once: it either survives into the image or collapses into the kernel.`,
+          <DiagramFrame
             key={'obj6-theorem'}
             id="rank-nullity-apply"
             title="Rank–nullity, applied"
@@ -3390,6 +3435,8 @@ Concluding rank $3$ because no row of $\\begin{pmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 6
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-columns-of-product-combinations'} id="columns-of-product-combinations" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentSylvester,
           <DiagramFrame
             key={'obj7-diagram'}
             id="rank-properties"
@@ -3423,6 +3470,8 @@ Concluding rank $3$ because no row of $\\begin{pmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 6
         link:sectionsContent.obj9.link,
         content:[
           sectionsContent.obj9.content,
+          <Theorem key={'thm-null-space-orthogonal-to-row-space'} id="null-space-orthogonal-to-row-space" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj9.contentPairs,
           <DiagramFrame
             key={'feature-matrix-rank-rank-four-fundamental-subspaces-matrix'}
             id="rank-rank-four-fundamental-subspaces-matrix"
@@ -3555,6 +3604,9 @@ Concluding rank $3$ because no row of $\\begin{pmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 6
 
 ]
 
+  // Facts section goes right before the FAQ, in the side menu too.
+  const pageSections = withFactsSection(withRulesSection(genericSections, pageRules), pageFacts)
+
   return (
    <>
 <Head>
@@ -3609,7 +3661,7 @@ Concluding rank $3$ because no row of $\\begin{pmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 6
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Rank of a Matrix</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={pageSections}
     showSecondaryNav={true}
          secondaryNavMode="siblings"  // or "children"
          secondaryNavTitle="More in this Section"
@@ -3628,7 +3680,7 @@ Concluding rank $3$ because no row of $\\begin{pmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 6
         />
    <br/>
    <br/>
-   <Sections sections={genericSections}/>
+   <Sections sections={pageSections}/>
    <br/>
    <br/>
    <br/>

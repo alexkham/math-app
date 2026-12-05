@@ -413,8 +413,6 @@ Denominator zeros are values where $Q(x) = 0$.
 
 Even for $\\frac{P(x)}{Q(x)} \\leq 0$, a denominator zero is excluded because the expression does not exist there.
 
-@academic[fact,aside:true,width:35%:Changing sign without passing zero
-$\\frac{1}{x}$ is $-1$ at $x = -1$ and $1$ at $x = 1$, yet it is never $0$: it jumps across the wall at $x = 0$. A polynomial cannot do this, since its graph has no breaks, so it must pass through $0$ to change sign.]@
 
 Both types of critical points go on the sign chart. Both create interval boundaries. The expression can change sign at either type. The difference appears only at the endpoint-inclusion step: numerator zeros may be included, denominator zeros are always excluded.
 

@@ -1048,8 +1048,6 @@ The additive rules, stated formally:
 $$P(A^c) = 1 - P(A)$$
 /probability/formulas#complement_rule]@
 
-@academic[fact,aside:true,width:35%:Four rolls win, twenty-four lose
-At least one six in $4$ rolls has probability $1 - \\left(\\frac{5}{6}\\right)^4 \\approx 0.518$, but at least one double six in $24$ rolls of two dice only $1 - \\left(\\frac{35}{36}\\right)^{24} \\approx 0.491$. Gamblers expected equal odds, since $\\frac{4}{6} = \\frac{24}{36}$; this puzzle of the Chevalier de Méré reached Pascal in 1654.]@
 
 The complement rule is most useful when an event is awkward to describe directly but its opposite is simple. "At least one six in several rolls of a die" covers many cases: one six, two sixes, and so on up to a six on every roll. Its complement, "no six at all", is a single case, and for $n$ independent rolls its probability is the product $\\left(\\frac{5}{6}\\right)^n$. The same method works for any target and any number of trials, for example a double six when two dice are rolled together, with $\\frac{35}{36}$ in place of $\\frac{5}{6}$.
 

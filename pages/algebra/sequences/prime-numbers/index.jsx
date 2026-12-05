@@ -389,8 +389,6 @@ $$\\pi(n) \\approx \\frac{n}{\\ln n}$$
 
 as $n$ grows large. The approximation improves in relative terms: the ratio $\\frac{\\pi(n)}{n / \\ln n}$ approaches $1$.
 
-@academic[fact,aside:true,width:35%:A hundred composites in a row
-The numbers $101! + 2, 101! + 3, \\ldots, 101! + 101$ are $100$ consecutive composites, because $k$ divides $101! + k$ for every $k$ from $2$ to $101$. The same trick gives a prime-free run of any length.]@
 
 The practical interpretation is that near a large number $n$, roughly one in every $\\ln n$ integers is prime. Near $n = 1{,}000{,}000$, the average gap between consecutive primes is about $\\ln(10^6) \\approx 13.8$. Near $n = 10^{12}$, it is about $27.6$. Primes spread further apart on average but never disappear.
 
@@ -405,8 +403,6 @@ The prime number theorem was conjectured by Gauss and Legendre in the late 18th 
 
 **Mersenne primes** have the form $2^p - 1$, where $p$ itself must be prime (though not every prime $p$ produces a Mersenne prime). The first Mersenne primes are $3, 7, 31, 127$ (corresponding to $p = 2, 3, 5, 7$). The exponent $p = 11$ gives $2^{11} - 1 = 2047 = 23 \\times 89$, which is composite. The largest known primes are typically Mersenne primes, found by specialized search algorithms.
 
-@academic[fact,aside:true,width:35%:Why a 17-gon can be drawn
-A regular polygon with a prime number $p$ of sides can be drawn with ruler and compass exactly when $p - 1$ is a power of $2$, that is, when $p$ is a Fermat prime. So the $17$-gon, found by Gauss at $18$, can be drawn, but the $7$-gon cannot.]@
 
 **Fermat primes** have the form $2^{2^n} + 1$. Only five are known: $3, 5, 17, 257, 65537$ (for $n = 0, 1, 2, 3, 4$). Fermat conjectured that all numbers of this form are prime; Euler disproved this by showing $2^{2^5} + 1 = 4294967297 = 641 \\times 6700417$.
 

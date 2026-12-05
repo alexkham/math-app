@@ -408,8 +408,6 @@ If $a < 0$: the expression is negative everywhere except at $x = r$, where it is
 @academic[example:Example
 Consider $x^2 - 6x + 9 > 0$. The discriminant is $36 - 36 = 0$, and the expression factors as $(x - 3)^2$. This is positive for all $x \\neq 3$ and zero at $x = 3$. The solution is $(-\\infty, 3) \\cup (3, \\infty)$, the entire real line minus one point.]@
 
-@academic[fact,aside:true,width:35%:Why the square wins on area
-A rectangle with perimeter $20$ and one side $x$ has area $x(10 - x)$, and $25 - x(10 - x) = (x - 5)^2 \\geq 0$. So no rectangle with that perimeter beats the $5 \\times 5$ square, and only the square reaches $25$.]@
 
 The same perfect square settles questions that do not look like inequalities at first. When an expression can be rewritten as a constant minus a square, $k - (x - r)^2$, it can never be larger than $k$, because the square is never negative, and it equals $k$ only at $x = r$. The claim that $k$ is the largest value is then just the inequality $(x - r)^2 \\geq 0$, the $\\Delta = 0$ case of this section with $a > 0$.`,
     before: ``,
@@ -434,8 +432,6 @@ The equation $x^2 + x + 1 = 0$ has $\\Delta = 1 - 4 = -3 < 0$, and since $a = 1 
 
 No sign chart is needed in this case. The absence of real roots means no critical points exist, so there is only one interval — the entire number line — and its sign is determined by $a$.
 
-@academic[fact,aside:true,width:35%:The discriminant proves Cauchy–Schwarz
-For any numbers $p, q, r, s$, the quadratic $(pt + r)^2 + (qt + s)^2$ in $t$ is never negative, so its discriminant is at most $0$. Written out, that is $(pr + qs)^2 \\leq (p^2 + q^2)(r^2 + s^2)$, the inequality behind $|\\cos\\theta| \\leq 1$ for the angle between two vectors.]@
 
 The reasoning also runs backwards. If a quadratic with $a > 0$ is known to be non-negative for every real $x$, it cannot have two distinct real roots, because it would be negative between them, so its discriminant must satisfy $\\Delta \\leq 0$. A statement about the sign of an expression at every point then becomes a single inequality between its coefficients, with no $x$ left in it.`,
     before: ``,

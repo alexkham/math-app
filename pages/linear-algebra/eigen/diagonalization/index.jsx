@@ -2822,6 +2822,9 @@ import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet
 import laEigenNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/linear-algebra-eigen'
 import ScopeCard from '@/app/components/infographics/ScopeCard/ScopeCard'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
 
 // FeatureMatrix 2026-11-14: replaces the table obj8Table ("Matrix Exponential"); converted from the table's own cells.
 const fm_obj8Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Problem","features":[{"id":"c1","name":"Diagonalized form","type":"text"},{"id":"c2","name":"Closed-form solution","type":"text"}],"items":[{"id":"r1","name":"Matrix power Aᵏ","values":{"c1":"P · diag(λ₁ᵏ, …, λₙᵏ) · P⁻¹","c2":"one inversion + two multiplications, independent of k"}},{"id":"r2","name":"System x′ = Ax","values":{"c1":"decouples into n scalar equations yᵢ′ = λᵢ yᵢ","c2":"x(t) = c₁ e$^{λ₁t}$ v₁ + ⋯ + cₙ e$^{λₙt}$ vₙ"}},{"id":"r3","name":"Recurrence xₙ₊₁ = A xₙ","values":{"c1":"xₙ = P Dⁿ P⁻¹ x₀","c2":"xₙ = c₁ λ₁ⁿ v₁ + ⋯ + cₙ λₙⁿ vₙ; dominant |λ| drives long-term growth"}},{"id":"r4","name":"Matrix exponential e$^{At}$","values":{"c1":"P · diag(e$^{λ₁t}$, …, e$^{λₙt}$) · P⁻¹","c2":"x(t) = e$^{At}$ x₀ for x′ = Ax with x(0) = x₀"}}]};
@@ -2860,6 +2863,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/linear-algebra/eigen/diagonalization')
 const keyWords = [
   "matrix diagonalization",
   "diagonalizable matrix",
@@ -3296,12 +3301,14 @@ In matrix form, finding the constants is a single linear system. Collecting them
 @academic[formula_callout:Recurrence Relations
 $$\\mathbf{x}_n = PD^nP^{-1}\\mathbf{x}_0 = c_1 \\lambda_1^n \\mathbf{v}_1 + c_2 \\lambda_2^n \\mathbf{v}_2 + \\cdots + c_n \\lambda_n^n \\mathbf{v}_n$$]@
 
-@academic[rule_plain:The dominant eigenvalue — the eigenvalue with the largest absolute value — determines the long-term growth rate.]@
+@academic[fact,id:dominant-eigenvalue-growth:The largest eigenvalue decides the long-term growth
+Every eigenvalue takes part in the powers of a matrix, so all of them seem to matter in the long run. The term of $\\lambda_i$ grows like $|\\lambda_i|^n$. As $n \\to \\infty$, the term $c_i \\lambda_i^n \\mathbf{v}_i$ with the largest $|\\lambda_i|$ [dominates all others](https://linearalgebranotes.com/eigen/power-method#rule-convergence).
+---
+builton: Dominant eigenvalue | /linear-algebra/definitions#dominant_eigenvalue
+builton: Eigenvalue | /linear-algebra/definitions#eigenvalue
+summary: The eigenvalue with the largest absolute value sets the long-term growth rate.]@
 
-As $n \\to \\infty$, the term $c_i \\lambda_i^n \\mathbf{v}_i$ with the largest $|\\lambda_i|$ [dominates all others](https://linearalgebranotes.com/eigen/power-method#rule-convergence).
 
-@academic[fact,aside:true,width:35%:Rounding gives every Fibonacci number
-Since $|\\hat{\\phi}^n| \\leq 1$ and $\\sqrt{5} > 2$, the term $\\hat{\\phi}^n/\\sqrt{5}$ is always smaller than $\\frac{1}{2}$ in size. So $F_n$ is simply $\\phi^n/\\sqrt{5}$ rounded to the nearest whole number: $\\phi^{10}/\\sqrt{5} \\approx 55.004$, and $F_{10} = 55$.]@
 
 @academic[example:Example
 The [Fibonacci sequence](!/algebra/sequences/fibonacci) provides a classic application. The recurrence $F_{n+1} = F_n + F_{n-1}$ translates to $\\begin{pmatrix} F_{n+1} \\\\ F_n \\end{pmatrix} = \\begin{pmatrix} 1 & 1 \\\\ 1 & 0 \\end{pmatrix}^n \\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}$. The matrix has eigenvalues $\\phi = \\frac{1 + \\sqrt{5}}{2}$ and $\\hat{\\phi} = \\frac{1 - \\sqrt{5}}{2}$. Diagonalization gives the Binet formula: $F_n = \\frac{\\phi^n - \\hat{\\phi}^n}{\\sqrt{5}}$, a closed-form expression for the $n$-th Fibonacci number.]@
@@ -3363,14 +3370,13 @@ The Jordan form is block diagonal, with each block a Jordan block:
 @academic[formula_callout:When Diagonalization Fails
 $$J_k(\\lambda) = \\begin{pmatrix} \\lambda & 1 & 0 & \\cdots & 0 \\\\ 0 & \\lambda & 1 & \\cdots & 0 \\\\ \\vdots & & \\ddots & \\ddots & \\vdots \\\\ 0 & & & \\lambda & 1 \\\\ 0 & & & & \\lambda \\end{pmatrix}$$]@
 
-@academic[fact,aside:true,width:35%:A millionth makes the shear diagonalizable
-Change the corner entry of $\\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$ to $1.000001$ and the two eigenvalues become distinct, so the matrix diagonalizes. Its eigenvectors $(1, 0)$ and $(1, 0.000001)$ are then almost parallel: the missing eigenvector returns as a near copy of the first.]@
+
 
 A $k \\times k$ Jordan block has the eigenvalue $\\lambda$ on the diagonal and ones on the superdiagonal. A diagonalizable eigenvalue contributes $1 \\times 1$ Jordan blocks. A defective eigenvalue contributes blocks larger than $1 \\times 1$.
 
 The smallest defective matrix is the single block $J_2(1) = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$, the horizontal shear. It slides each point sideways by its height, so the horizontal axis is the only line that keeps its direction, and the repeated eigenvalue $1$ has just one eigenvector, $(1, 0)$.
 
-@academic[rule_theorem_plain:The Jordan form is unique up to the ordering of blocks and is the canonical representative of the similarity class.]@
+The Jordan form is unique up to the ordering of blocks and is the canonical representative of the similarity class.
 
 Powers and exponentials of Jordan blocks can still be computed explicitly, but the formulas involve polynomial correction terms ($t^k e^{\\lambda t}$ instead of just $e^{\\lambda t}$) reflecting the defective structure. The full Jordan theory belongs to advanced linear algebra.`,
     before: ``,
@@ -3712,6 +3718,7 @@ $$3\\,\\mathbf{q}_1\\mathbf{q}_1^T + 1\\,\\mathbf{q}_2\\mathbf{q}_2^T = \\begin{
 
    return {
   props: {
+    pageTheorems,
     diagonalizationAnatomy,
     diagonalizationSteps,
     pitfallData,
@@ -3743,7 +3750,9 @@ $$3\\,\\mathbf{q}_1\\mathbf{q}_1^T + 1\\,\\mathbf{q}_2\\mathbf{q}_2^T = \\begin{
 
 const scopeTheme = { title: '#06357A', accent: '#2563EB', indigoSoft: '#dbeafe', warm: '#B45309' }
 
-export default function DiagonalizationPage({ diagonalizationAnatomy, diagonalizationSteps, pitfallData,diagonalizationScope, odeEigenCases, 
+const THEOREM_COMPONENTS = { MatrixSteps, PlaneVectors }
+
+export default function DiagonalizationPage({ pageTheorems, diagonalizationAnatomy, diagonalizationSteps, pitfallData,diagonalizationScope, odeEigenCases, 
      seoData,
      sectionsContent,
      introContent,
@@ -3824,6 +3833,8 @@ $$A = PDP^{-1}$$]@`,
         link:sectionsContent.obj1.link,
         content:[
           <ConceptIntro key={'obj1-intro'} data={conceptIntro} />,
+          <Theorem key={'thm-map-diagonal-representation'} id="map-diagonal-representation" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-map-diagonalizable-iff-eigenbasis'} id="map-diagonalizable-iff-eigenbasis" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {
@@ -3856,6 +3867,7 @@ $$A = PDP^{-1}$$]@`,
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-diagonalizing-matrix'} id="diagonalizing-matrix" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'obj2-procedure'}
             id="diagonalization-steps"
@@ -3876,6 +3888,12 @@ $$A = PDP^{-1}$$]@`,
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-distinct-eigenvalues-diagonalizable'} id="distinct-eigenvalues-diagonalizable" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-diagonalizable-splits'} id="diagonalizable-splits" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-diagonalizability-criterion'} id="diagonalizability-criterion" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-map-distinct-eigenvalues-diagonalizable'} id="map-distinct-eigenvalues-diagonalizable" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-map-diagonalizable-iff-matrix'} id="map-diagonalizable-iff-matrix" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-map-diagonalizable-splits'} id="map-diagonalizable-splits" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'obj3-factor-anatomy'}
             id="diagonalization-factor-anatomy"
@@ -3977,6 +3995,7 @@ $$A = PDP^{-1}$$]@`,
         link:sectionsContent.obj9.link,
         content:[
           sectionsContent.obj9.content,
+          <Theorem key={'thm-jordan-form-unique'} id="jordan-form-unique" data={pageTheorems} components={THEOREM_COMPONENTS} />,
                   <div key={'unit-fails'} dangerouslySetInnerHTML={{ __html: demoUnits.fails }} />,
           `The Jordan form exists precisely to give these matrices a canonical shape when a diagonal one is out of reach.`,
           <DiagramFrame

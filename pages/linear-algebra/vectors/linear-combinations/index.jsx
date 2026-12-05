@@ -833,6 +833,9 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 // FeatureMatrix 2026-11-14: replaces the table obj5Table ("Trivial and Non-Trivial Combinations"); converted from the table's own cells.
 const fm_obj5Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Combination","features":[{"id":"c1","name":"Coefficient pattern","type":"text"},{"id":"c2","name":"What it produces","type":"text"},{"id":"c3","name":"What it tells you about the vectors","type":"text"}],"items":[{"id":"r1","name":"Trivial","values":{"c1":"every cᵢ = 0","c2":"always the zero vector **0**, regardless of the **v**ᵢ","c3":"nothing — it exists for every set and reveals no structure"}},{"id":"r2","name":"Non-trivial","values":{"c1":"at least one cᵢ ≠ 0","c2":"depends on the vectors and the specific coefficients chosen","c3":"if a non-trivial combination produces **0**, the vectors are linearly [dependent](!/linear-algebra/vector-spaces/linear-independence) — at least one is a combination of the others"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
 
 
 // Skills list 2026-11-14: every skill links to its how-to page in the Methods tier.
@@ -859,6 +862,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/linear-algebra/vectors/linear-combinations')
 const keyWords = [
   "linear combination",
   "linear combination of vectors",
@@ -1185,7 +1190,7 @@ is a linear combination of those vectors. The scalars $c_i$ are called the coeff
 
 The definition imposes no restrictions on the coefficients — they can be positive, negative, or zero. Setting all coefficients to $1$ reduces the linear combination to ordinary vector addition. Using a single vector with one coefficient gives scalar multiplication. Setting all coefficients to zero produces the zero vector. These familiar operations are not separate concepts; they are boundary cases of the same construction.
 
-@academic[rule_plain:A linear combination always produces a vector in the same $\\mathbb{R}^n$ as the inputs.]@
+A linear combination always produces a vector in the same $\\mathbb{R}^n$ as the inputs. See [properties of vector addition](!/linear-algebra/vectors/basic-operations#vector-addition-properties).
 
 Both scalar multiplication and addition preserve the dimension, so no matter how many vectors are combined or what coefficients are chosen, the result remains in the original space.`,
     before: ``,
@@ -1198,8 +1203,7 @@ Both scalar multiplication and addition preserve the dimension, so no matter how
 
 A single nonzero vector $\\mathbf{v}$ generates all its scalar multiples: $c\\mathbf{v}$ for every real number $c$. These fill a line through the origin in the direction of $\\mathbf{v}$. Moving $c$ from $-\\infty$ to $\\infty$ sweeps the entire line, passing through the origin at $c = 0$.
 
-@academic[fact,aside:true,width:35%:Nearly parallel, huge coefficients
-$(1, 0)$ and $(1, 0.001)$ are not parallel, so they span $\\mathbb{R}^2$. But reaching $(0, 1)$ takes $-1000(1, 0) + 1000(1, 0.001)$: the two vectors differ by only $0.001$ sideways, so that difference has to be scaled up a thousand times.]@
+
 
 Two vectors $\\mathbf{u}$ and $\\mathbf{v}$ that are not [parallel](!/linear-algebra/vectors/properties) generate all combinations $c_1\\mathbf{u} + c_2\\mathbf{v}$. Varying both coefficients independently [fills a plane through the origin](https://linearalgebranotes.com/vectors/span#intuition) — the plane that contains both $\\mathbf{u}$ and $\\mathbf{v}$. In $\\mathbb{R}^2$, two non-parallel vectors already span the entire space. In $\\mathbb{R}^3$, they span a flat sheet passing through the origin, leaving one dimension unreached.
 
@@ -1527,6 +1531,7 @@ $$c_1 = 3, \\qquad c_2 = 7 - 6 = 1$$`, `And $3(1, 2) + 1(0, 1) = (3, 7) = \\math
 
   return {
   props: {
+    pageTheorems,
     pitfallData,
     conceptIntroFigures,
     sectionsContent,
@@ -1546,7 +1551,9 @@ $$c_1 = 3, \\qquad c_2 = 7 - 6 = 1$$`, `And $3(1, 2) + 1(0, 1) = (3, 7) = \\math
   }
 }
    }
-export default function LinearCombinationsPage({ pitfallData,seoData, sectionsContent, introContent, obj5Table, combinationForms, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { MatrixSteps, PlaneVectors }
+
+export default function LinearCombinationsPage({ pageTheorems, pitfallData,seoData, sectionsContent, introContent, obj5Table, combinationForms, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1595,11 +1602,9 @@ $$c_1\\mathbf{v}_1 + c_2\\mathbf{v}_2 + \\cdots + c_k\\mathbf{v}_k$$
         id: 'kind',
         lead: `A linear combination is a vector, in the same space as the vectors combined.`,
         content: [
-          `@academic[fact,aside:true,width:35%:Some colours need negative red
-In the colour-matching experiments of the late 1920s behind the 1931 CIE colour standard, observers mixed red, green and blue lights to copy pure colours from a prism. Blue-green light could be matched only by adding red to the target itself, so its recipe has a negative coefficient of red.]@`,
           `The expression is a linear combination of those vectors. The scalars $c_i$ are called the coefficients or weights of the combination. Each term $c_i\\mathbf{v}_i$ is a [scaled](!/linear-algebra/vectors/basic-operations) copy of $\\mathbf{v}_i$, and the full expression adds all the scaled copies together.`,
           `The definition imposes no restrictions on the coefficients — they can be positive, negative, or zero. Setting all coefficients to $1$ reduces the linear combination to ordinary vector addition. Using a single vector with one coefficient gives scalar multiplication. Setting all coefficients to zero produces the zero vector. These familiar operations are not separate concepts; they are [boundary cases of the same construction](https://linearalgebranotes.com/vectors/linear-combination#special-cases).`,
-          `@academic[rule_plain:A linear combination always produces a vector in the same $\\mathbb{R}^n$ as the inputs.]@`,
+          `A linear combination always produces a vector in the same $\\mathbb{R}^n$ as the inputs. See [properties of vector addition](!/linear-algebra/vectors/basic-operations#vector-addition-properties).`,
           `Both scalar multiplication and addition preserve the dimension, so no matter how many vectors are combined or what coefficients are chosen, the result remains in the original space.`,
         ],
       },
@@ -1636,6 +1641,8 @@ In the colour-matching experiments of the late 1920s behind the 1931 CIE colour 
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-parametric-line'} id="parametric-line" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-parametric-plane'} id="parametric-plane" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <div key={'unit-geometry'} dangerouslySetInnerHTML={{ __html: demoUnits.geometry }} />,
           `Whether the coefficients sweep out a line or a plane is decided entirely by the directions of the vectors, not by how many of them there are — the idea the next section names as span.`,
           <DiagramFrame
@@ -1690,6 +1697,7 @@ In the colour-matching experiments of the late 1920s behind the 1931 CIE colour 
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-combination-as-system'} id="combination-as-system" data={pageTheorems} components={THEOREM_COMPONENTS} />,
                   <div key={'unit-columnPicture'} dangerouslySetInnerHTML={{ __html: demoUnits.columnPicture }} />,
           `Row reduction, echelon forms and pivots are the machinery for deciding whether such a walk exists; the question they answer is the one stated here.`,
         ]

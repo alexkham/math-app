@@ -1928,8 +1928,6 @@ If $X_1 \\sim \\text{Exp}(\\lambda_1)$ and $X_2 \\sim \\text{Exp}(\\lambda_2)$ a
 @academic[formula_callout:Special Cases
 $$\\min(X_1, X_2) \\sim \\text{Exp}(\\lambda_1 + \\lambda_2)$$]@
 
-@academic[fact,aside:true,width:35%:Last of 100 bulbs: 5.2 years
-Give 100 bulbs independent exponential lifetimes with a mean of 1 year. The first fails after $\\frac{1}{100}$ of a year on average, the 99 survivors are then as good as new, and the later gaps average $\\frac{1}{99}, \\frac{1}{98}, \\ldots, 1$ year, so the last bulb goes out after $1 + \\frac{1}{2} + \\cdots + \\frac{1}{100} \\approx 5.19$ years.]@
 
 The minimum waiting time has rate equal to the sum of rates. This property is crucial in reliability theory (system fails when first component fails).
 
@@ -2067,8 +2065,6 @@ This relationship (mean = standard deviation) holds for every exponential distri
 @academic[formula_callout:Properties
 $$E[X - t \\mid X > t] = E[X] = \\frac{1}{\\lambda}$$]@
 
-@academic[fact,aside:true,width:35%:You land in a double-length bus gap
-Where buses arrive as a Poisson process, 10 minutes apart on average, a passenger turning up at a random moment waits 10 minutes on average, not 5. The previous bus also left 10 minutes earlier on average, so the gap the passenger lands in averages 20 minutes: long gaps cover more of the clock and catch more arrivals.]@
 
 The expected remaining waiting time equals the original expected waiting time—knowing you've already waited $t$ time units doesn't change your expectation.
 

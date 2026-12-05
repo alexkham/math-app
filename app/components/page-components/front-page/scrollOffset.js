@@ -35,6 +35,8 @@ export function getNavbarHeight() {
 export function getStickyStripHeight() {
   if (typeof document === 'undefined') return FALLBACK_STRIP_H;
   const strip = document.getElementById(TOPIC_STRIP_ID);
+  // On phones the strip is not sticky (see the media rule in SectionFrontPage), so it covers nothing.
+  if (strip && typeof window !== 'undefined' && window.getComputedStyle(strip).position !== 'sticky') return 0;
   const h = strip ? strip.getBoundingClientRect().height : 0;
   return h > 0 ? h : FALLBACK_STRIP_H;
 }

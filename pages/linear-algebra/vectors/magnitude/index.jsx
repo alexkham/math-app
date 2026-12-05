@@ -1232,8 +1232,7 @@ The double-bar notation $\\|\\mathbf{v}\\|$ is standard for the norm. Single bar
 
 In dimensions beyond three, the formula cannot be visualized as a geometric length, but it retains the same algebraic role. It measures how far $\\mathbf{v}$ sits from the origin in the coordinate system of $\\mathbb{R}^n$, generalizing the concept of length purely through algebra.
 
-@academic[fact,aside:true,width:35%:A unit cube with a diagonal of 10
-The far corner $(1, 1, \\ldots, 1)$ lies $\\sqrt{1 + 1 + \\cdots + 1} = \\sqrt{n}$ from the origin, so the diagonal keeps growing with the dimension. In $\\mathbb{R}^{100}$ a cube whose edges all have length $1$ has a diagonal of length $10$.]@
+
 
 The vector whose components all equal $1$ makes a convenient test case. In $\\mathbb{R}^2$ it runs from the origin to the far corner of the unit square, and in $\\mathbb{R}^3$ to the far corner of the unit cube. In $\\mathbb{R}^n$ it joins two opposite corners of the $n$-dimensional unit cube, every edge of which still has length $1$, and its norm comes from the same formula: one squared $1$ for each of the $n$ components.`,
     before: ``,
@@ -1316,8 +1315,7 @@ The standard basis vectors are the most immediate examples. In $\\mathbb{R}^3$:
 @academic[formula_callout:Unit Vectors
 $$\\mathbf{e}_1 = (1, 0, 0), \\quad \\mathbf{e}_2 = (0, 1, 0), \\quad \\mathbf{e}_3 = (0, 0, 1)$$]@
 
-@academic[fact,aside:true,width:35%:In the taxicab norm, $\\pi$ is $4$
-Measured by $\\|\\mathbf{v}\\|_1 = |v_1| + |v_2|$, the unit circle is a square with corners $(\\pm 1, 0)$ and $(0, \\pm 1)$. Each side has taxicab length $1 + 1 = 2$, so circumference over diameter is $\\frac{8}{2} = 4$.]@
+
 
 Each has exactly one component equal to $1$ and the rest equal to $0$, giving a norm of $1$. These unit vectors point along the coordinate axes, and any vector can be decomposed as a [linear combination](!/linear-algebra/vectors/linear-combinations) of them: $\\mathbf{v} = v_1\\mathbf{e}_1 + v_2\\mathbf{e}_2 + v_3\\mathbf{e}_3$.
 
@@ -1346,13 +1344,17 @@ $$\\left\\|\\frac{\\mathbf{v}}{\\|\\mathbf{v}\\|}\\right\\| = \\frac{\\|\\mathbf
 Dividing $\\mathbf{v} = (1, 2, 2)$ by $1 + 4 + 4 = 9$ gives $\\left(\\frac{1}{9}, \\frac{2}{9}, \\frac{2}{9}\\right)$, whose length is $\\frac{1}{3}$, not $1$. Dividing by $\\|\\mathbf{v}\\| = \\sqrt{9} = 3$ gives $\\hat{\\mathbf{v}} = \\left(\\frac{1}{3}, \\frac{2}{3}, \\frac{2}{3}\\right)$.
 [Read more](!#pitfall-dividing-by-the-squared-length)]@
 
-In a computation, [normalization comes down to two steps](https://calculatematrix.com/vector-calculators/unit-vector#algorithm). The length is found first, from the components of $\\mathbf{v}$, and then every component is divided by that one number. The identity above doubles as a check on the result: the squares of the new components must add up to exactly $1$.
-
 Because the scalar $\\frac{1}{\\|\\mathbf{v}\\|}$ is positive, the direction of $\\mathbf{v}$ is preserved — the normalized vector $\\hat{\\mathbf{v}}$ points exactly the same way as $\\mathbf{v}$, just with unit length.
 
-@academic[rule_plain:The zero vector cannot be normalized.]@
-
-It has $\\|\\mathbf{0}\\| = 0$, and dividing by zero is undefined. This is consistent with the geometric fact that the zero vector carries no directional information — there is no "way" it points, so extracting a direction from it is impossible.
+@academic[fact,id:zero-vector-no-normalization:The zero vector cannot be normalized
+Normalizing looks like an operation that works for every vector. The zero vector has $\\|\\mathbf{0}\\| = 0$, and dividing by zero is undefined. This agrees with the geometry: the zero vector carries no directional information, so there is no direction to extract from it.
+---
+builton: Zero vector | /linear-algebra/definitions#zero_vector
+builton: Unit vector | /linear-algebra/definitions#unit_vector
+builton: Magnitude | /linear-algebra/definitions#magnitude
+summary: Normalizing divides by the length, and the zero vector has length $0$.
+===
+In a computation, [normalization comes down to two steps](https://calculatematrix.com/vector-calculators/unit-vector#algorithm). The length is found first, from the components of $\\mathbf{v}$, and then every component is divided by that one number. The identity above doubles as a check on the result: the squares of the new components must add up to exactly $1$.]@
 
 Normalization appears throughout the rest of this section. The angle formula on the [dot product](!/linear-algebra/vectors/dot-product) page involves the quantity $\\frac{\\mathbf{a} \\cdot \\mathbf{b}}{\\|\\mathbf{a}\\|\\|\\mathbf{b}\\|}$, which is the dot product of the two normalized vectors $\\hat{\\mathbf{a}} \\cdot \\hat{\\mathbf{b}}$. Orthogonal projection decomposes a vector relative to a direction, and that direction is specified most cleanly through a unit vector. Whenever a formula isolates the directional component of a vector, normalization is doing the work underneath.`,
     before: ``,

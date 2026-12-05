@@ -1501,8 +1501,6 @@ Here every outcome uses all three steps: a meal has one main, one drink and one 
  
 ## The Independence Condition
  
-@academic[fact,aside:true,width:35%:A cube with 43 quintillion positions
-A Rubik's Cube has $8!$ corner placements, $3^7$ corner twists, $12!$ edge placements and $2^{11}$ edge flips, halved by a parity rule: about $4.3 \\times 10^{19}$ positions. The last twist and the last flip are forced by the others, so they contribute a factor of $1$.]@
 
 The rule requires that the number of options at each step not depend on the choices made at earlier steps. When the option count at a later step shifts based on earlier choices, the multiplication rule does not apply directly and the count must be broken down further — usually by splitting into cases via the addition rule.
  
@@ -1633,8 +1631,6 @@ Among any 5 integers chosen from $\\{1, 2, \\ldots, 8\\}$, at least two come fro
  
 ## One-Sided Nature
  
-@academic[fact,aside:true,width:35%:No compressor shrinks every file
-There are $2^n$ files of $n$ bits but only $2^n - 1$ shorter bit strings, the empty one included. If every file got shorter, two files would share a compressed form, and unpacking could not tell them apart.]@
 
 The pigeonhole principle is asymmetric. It proves that a collision must occur, but says nothing about which container holds it or how to find it. The principle yields existence proofs in number theory, geometry, and combinatorics, often in settings where direct construction is hard or impossible.
  

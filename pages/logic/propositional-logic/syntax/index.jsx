@@ -414,8 +414,7 @@ export async function getStaticProps() {
   definitions:{
     title:`Syntax Definition`,
     description:`@academic[theorem:Formally, syntax is defined as the set of rules specifying the correct formation of symbolic expressions within a logical system. These expressions, when constructed according to these rules, are called well-formed formulas (WFFs). A formula is considered well-formed if it adheres strictly to the prescribed combinations of atomic propositions, logical connectives, and grouping symbols such as parentheses.]@
-@academic[fact,aside:true,width:35%:Ten arrows, 16,796 groupings
-Written without brackets, $P_1 \\to P_2 \\to \\cdots \\to P_{11}$ can be grouped in 16,796 different ways, one for each binary tree with 10 inner nodes. Three letters allow only 2 groupings, five letters already 14.]@
+
 This distinction between syntax and semantics is foundational. While semantics is dealing with the question: "Is this statement true or false?", syntax first asks the more basic but necessary subject: "Is this statement properly formed?" Only when an expression is syntactically correct does it make sense to discuss its truth value or include it in formal proofs.
 
 The importance of syntax lies in its role as the starting point for logical reasoning. Without clear structural rules, logical statements could be ambiguous or meaningless. Syntax ensures that expressions are built consistently and unambiguously, allowing for reliable analysis, proof construction, and formal reasoning.
@@ -439,8 +438,7 @@ svg:`<svg width="1008" height="804" viewBox="0 0 1408 1204" style="fill:none;str
 
 Atomic propositions are the most fundamental units of the language. They are typically represented by uppercase letters such as P, Q, R, and may also include indexed forms like P₁, P₂, etc. Each atomic proposition stands as an indivisible statement that can be either true or false but is not further analyzed within propositional logic itself.
 
-@academic[fact,aside:true,width:35%:Brackets become unnecessary
-Writing each connective before its operands, as Łukasiewicz did in the 1920s, removes the need for parentheses: $((P \\wedge Q) \\to \\neg R)$ becomes CKpqNr, and every such string reads one way only. Reversed, with the connective last, the idea became the entry method of Hewlett-Packard calculators.]@
+
 Logical connectives are the symbols used to combine atomic propositions into more complex expressions. The standard set of connectives includes negation (¬), conjunction (∧), disjunction (∨), implication (→), and biconditional (↔). Each connective corresponds to a specific logical operation, determining how the truth values of simpler components relate to one another in compound statements.
 
 Parentheses (( and )) are included to ensure proper grouping and eliminate ambiguity in the structure of expressions. They clarify the intended order of operations when multiple connectives are present. The precise use of these symbols provides the necessary foundation for the formation rules that govern the construction of well-formed formulas.`,

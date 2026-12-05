@@ -802,6 +802,9 @@ import FAQSection from '@/app/components/page-components/faq-component/FAQSectio
 // FeatureMatrix 2026-11-14: replaces the table obj4Table ("The Four Fundamental Subspaces Revisited"); converted from the table's own cells.
 const fm_obj4Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Ambient space","features":[{"id":"c1","name":"Subspace","type":"text"},{"id":"c2","name":"Its orthogonal complement","type":"text"},{"id":"c3","name":"Dimension sum","type":"text"}],"items":[{"id":"r1","name":"ℝⁿ (the domain)","values":{"c1":"Row(A) — row space of A","c2":"Null(A) — null space of A","c3":"rank(A) + nullity(A) = n"}},{"id":"r2","name":"ℝᵐ (the codomain)","values":{"c1":"Col(A) — column space of A","c2":"Null(Aᵀ) — left null space of A","c3":"rank(A) + (m − rank(A)) = m"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
 
 // FeatureMatrix 2026-11-14: replaces the table obj6Table ("Inner Products"); converted from the table's own cells.
 const fm_obj6Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Inner product","features":[{"id":"c1","name":"Definition","type":"text"},{"id":"c2","name":"Setting","type":"text"},{"id":"c3","name":"What it enables","type":"text"}],"items":[{"id":"r1","name":"Standard dot product","values":{"c1":"u · v = Σ uᵢ vᵢ","c2":"ℝⁿ with Euclidean geometry","c3":"standard lengths, angles, and perpendicularity"}},{"id":"r2","name":"Weighted inner product","values":{"c1":"⟨u, v⟩ = uᵀ W v (W symmetric positive definite)","c2":"ℝⁿ with distorted metric","c3":"ellipsoidal geometry; statistics (e.g. Mahalanobis distance)"}},{"id":"r3","name":"Function-space integral","values":{"c1":"⟨f, g⟩ = ∫ₐ$^{b}$ f(x) g(x) dx","c2":"spaces of square-integrable functions","c3":"Fourier series, orthogonal polynomials, signal decomposition"}}]};
@@ -825,6 +828,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/linear-algebra/orthogonality')
 const keyWords = [
   "orthogonality linear algebra",
   "orthogonal vectors",
@@ -995,14 +1000,18 @@ The zero vector is orthogonal to every vector, since $\\mathbf{0} \\cdot \\mathb
   },
   obj2: {
     title: `Orthogonality in R² and R³`,
-    content: `In $\\mathbb{R}^2$, the vectors $(a, b)$ and $(c, d)$ are orthogonal if and only if $ac + bd = 0$. The pair $(1, 2)$ and $(-2, 1)$ satisfies $1(-2) + 2(1) = 0$, so these vectors are perpendicular.
-
-@academic[rule_plain:Rotating any vector by $90°$ produces an orthogonal partner: $(a, b)$ is orthogonal to $(-b, a)$.]@
+    content: `@academic[fact,id:rotate-90-orthogonal:$(a, b)$ and $(-b, a)$ are always orthogonal
+Finding a perpendicular vector seems to need an equation. In the plane it needs none: $(a, b) \\cdot (-b, a) = -ab + ba = 0$ for all $a$ and $b$. Interchanging the coordinates and changing one sign is a rotation by $90°$.
+---
+builton: Orthogonal vectors | /linear-algebra/definitions#orthogonal_vectors
+builton: Dot product | /linear-algebra/definitions#dot_product
+summary: Rotating $(a, b)$ by $90°$ gives the orthogonal vector $(-b, a)$.
+===
+In $\\mathbb{R}^2$, the vectors $(a, b)$ and $(c, d)$ are orthogonal if and only if $ac + bd = 0$. The pair $(1, 2)$ and $(-2, 1)$ satisfies $1(-2) + 2(1) = 0$, so these vectors are perpendicular.]@
 
 In $\\mathbb{R}^3$, the standard basis vectors $\\mathbf{e}_1 = (1, 0, 0)$, $\\mathbf{e}_2 = (0, 1, 0)$, $\\mathbf{e}_3 = (0, 0, 1)$ are mutually orthogonal — every pair has dot product zero. The [cross product](!/linear-algebra/vectors/cross-product) $\\mathbf{a} \\times \\mathbf{b}$ produces a vector orthogonal to both $\\mathbf{a}$ and $\\mathbf{b}$, constructing perpendicularity from any two non-parallel inputs.
 
-@academic[fact,aside:true,width:35%:No two cube diagonals are perpendicular
-The long diagonals of a cube point along $(\\pm 1, \\pm 1, \\pm 1)$, and the dot product of two such vectors is a sum of three terms $\\pm 1$: an odd number, never $0$. A four-dimensional cube does have four mutually perpendicular diagonals, along $(1, 1, 1, 1)$, $(1, 1, -1, -1)$, $(1, -1, 1, -1)$ and $(1, -1, -1, 1)$.]@
+
 
 Integer examples are easy to find in $\\mathbb{R}^3$ as well. Besides the standard basis, the vectors $(1, 2, 2)$, $(2, 1, -2)$ and $(2, -2, 1)$ are mutually orthogonal: the three pairs have dot products $2 + 2 - 4 = 0$, $2 - 4 + 2 = 0$ and $4 - 2 - 2 = 0$, and all three vectors have the same length $3$.
 
@@ -1022,7 +1031,13 @@ $$W^\\perp = \\{\\mathbf{v} \\in \\mathbb{R}^n : \\mathbf{v} \\cdot \\mathbf{w} 
 @academic[formulas_link:Browse all linear algebra formulas
 /linear-algebra/formulas]@
 
-@academic[rule_theorem_plain:The orthogonal complement is itself a subspace.]@
+@academic[fact,id:orthogonal-complement-subspace:The orthogonal complement is always a subspace
+$U^{\\perp}$ is defined by a condition, not built from vectors, so nothing seems to make it closed. If $\\mathbf{v}$ and $\\mathbf{w}$ are orthogonal to every $\\mathbf{u}$ in $U$, then $(\\mathbf{v} + \\mathbf{w}) \\cdot \\mathbf{u} = 0$ and $(t\\mathbf{v}) \\cdot \\mathbf{u} = 0$ as well, by the linearity of the dot product.
+---
+builton: Orthogonal complement | /linear-algebra/definitions#orthogonal_complement
+builton: Subspace | /linear-algebra/definitions#subspace
+builton: Properties of the dot product | /linear-algebra/orthogonality/inner-product#dot-product-properties
+summary: Sums and multiples of vectors orthogonal to $U$ are orthogonal to $U$.]@
 
 @academic[pitfall,aside:true,width:35%:Calling any perpendicular subspace the complement
 Taking a subspace perpendicular to $W$ as $W^\\perp$: in $\\mathbb{R}^3$ the $y$-axis is perpendicular to the $x$-axis $W$, but the dimensions give $1 + 1 = 2 \\neq 3$. The complement $W^\\perp$ is the whole $yz$-plane, all vectors $(0, b, c)$.
@@ -1035,8 +1050,7 @@ The most important structural consequence is the orthogonal decomposition. Every
 @academic[formula_callout:Orthogonal Complements
 $$\\mathbf{v} = \\mathbf{w} + \\mathbf{w}^\\perp$$]@
 
-@academic[fact,aside:true,width:35%:The double complement can outgrow $W$
-In the space of sequences $(x_1, x_2, \\ldots)$ with $x_1^2 + x_2^2 + \\cdots$ finite, let $W$ hold the sequences with only finitely many nonzero entries. Every $(0, \\ldots, 0, 1, 0, \\ldots)$ lies in $W$, so only $\\mathbf{0}$ is perpendicular to all of $W$: $W^\\perp = \\{\\mathbf{0}\\}$, and $(W^\\perp)^\\perp$ is the whole space, which also holds $(1, \\frac{1}{2}, \\frac{1}{3}, \\ldots)$.]@
+
 
 where $\\mathbf{w} \\in W$ and $\\mathbf{w}^\\perp \\in W^\\perp$. The two components are perpendicular to each other: $\\mathbf{w} \\cdot \\mathbf{w}^\\perp = 0$. This decomposition is the geometric heart of [projection](!/linear-algebra/orthogonality/projections): $\\mathbf{w}$ is the projection of $\\mathbf{v}$ onto $W$, and $\\mathbf{w}^\\perp$ is the residual.
 
@@ -1089,7 +1103,7 @@ These two pairs of complements are the structural backbone of projection and [le
 
 A weighted inner product $\\langle \\mathbf{u}, \\mathbf{v} \\rangle = \\mathbf{u}^T W \\mathbf{v}$ (with $W$ symmetric positive definite) distorts the geometry — circles become ellipses, and "perpendicular" means something different than in the standard dot product. On function spaces, the integral $\\langle f, g \\rangle = \\int_a^b f(x)g(x)\\,dx$ defines orthogonality for functions, leading to Fourier series and orthogonal polynomials.
 
-@academic[rule_theorem_plain:Every inner product induces a norm ($\\|\\mathbf{v}\\| = \\sqrt{\\langle \\mathbf{v}, \\mathbf{v} \\rangle}$), a distance ($d(\\mathbf{u}, \\mathbf{v}) = \\|\\mathbf{u} - \\mathbf{v}\\|$), and the Cauchy-Schwarz inequality ($|\\langle \\mathbf{u}, \\mathbf{v} \\rangle| \\leq \\|\\mathbf{u}\\|\\|\\mathbf{v}\\|$).]@
+Every inner product induces a norm ($\\|\\mathbf{v}\\| = \\sqrt{\\langle \\mathbf{v}, \\mathbf{v} \\rangle}$), a distance ($d(\\mathbf{u}, \\mathbf{v}) = \\|\\mathbf{u} - \\mathbf{v}\\|$), and the Cauchy-Schwarz inequality ($|\\langle \\mathbf{u}, \\mathbf{v} \\rangle| \\leq \\|\\mathbf{u}\\|\\|\\mathbf{v}\\|$). See [the Cauchy-Schwarz inequality](!/linear-algebra/orthogonality/inner-product#cauchy-schwarz).
 
 The entire orthogonality framework — projections, Gram-Schmidt, least squares — works in any inner product space.`,
     before: ``,
@@ -1100,7 +1114,7 @@ The entire orthogonality framework — projections, Gram-Schmidt, least squares 
     title: `Orthogonal and Orthonormal Sets`,
     content: `An [orthogonal set](!/linear-algebra/orthogonality/orthogonal-sets) is a collection of vectors that are pairwise perpendicular: $\\mathbf{v}_i \\cdot \\mathbf{v}_j = 0$ whenever $i \\neq j$. An orthonormal set adds the requirement that each vector has unit length: $\\|\\mathbf{v}_i\\| = 1$.
 
-@academic[rule_theorem_plain:Orthogonal sets of nonzero vectors are automatically [linearly independent](!/linear-algebra/vector-spaces/linear-independence) — no independence check is needed.]@
+Orthogonal sets of nonzero vectors are automatically [linearly independent](!/linear-algebra/vector-spaces/linear-independence) — no independence check is needed. See [orthogonal sets are independent](!/linear-algebra/orthogonality/orthogonal-sets#orthogonal-set-independent).
 
 [The proof is one line](https://linearalgebranotes.com/orthogonality/orthogonal-vectors#rule-independent): if $\\sum c_i \\mathbf{v}_i = \\mathbf{0}$, dotting both sides with $\\mathbf{v}_j$ gives $c_j \\|\\mathbf{v}_j\\|^2 = 0$, forcing $c_j = 0$.
 
@@ -1121,7 +1135,7 @@ The formula relies on both halves of orthonormality. When $\\mathbf{v} = \\sum c
 
 For projection onto a single vector $\\mathbf{a}$: $\\text{proj}_{\\mathbf{a}}\\mathbf{b} = \\frac{\\mathbf{a} \\cdot \\mathbf{b}}{\\mathbf{a} \\cdot \\mathbf{a}}\\mathbf{a}$. [For projection onto a subspace](https://calculatematrix.com/matrix-calculators/projection-matrix#about) with basis matrix $A$: $\\hat{\\mathbf{b}} = A(A^TA)^{-1}A^T\\mathbf{b}$.
 
-@academic[rule_plain:The projection matrix $P = A(A^TA)^{-1}A^T$ is [symmetric](!/linear-algebra/matrix/types) and [idempotent](!/linear-algebra/matrix/types): $P^T = P$ and $P^2 = P$.]@
+The projection matrix $P = A(A^TA)^{-1}A^T$ is [symmetric](!/linear-algebra/matrix/types) and [idempotent](!/linear-algebra/matrix/types): $P^T = P$ and $P^2 = P$. See [properties of the projection matrix](!/linear-algebra/orthogonality/projections#projection-matrix-properties).
 
 The residual $\\mathbf{b} - P\\mathbf{b}$ is orthogonal to $W$ — this is the defining geometric property. And $I - P$ projects onto the orthogonal complement $W^\\perp$.
 
@@ -1409,6 +1423,7 @@ $$= (-\\tfrac{2}{3}, \\tfrac{2}{3}, \\tfrac{2}{3})$$`],
 
 return {
   props:{
+    pageTheorems,
     formulaSummaryData,
     pitfallData,
     faqQuestions,
@@ -1433,7 +1448,9 @@ return {
    }
 
 // export default function OrthogonalityPage({seoData,sectionsContent , introContent}) {
-export default function OrthogonalityPage({ formulaSummaryData, pitfallData,faqQuestions, orthoNest,
+const THEOREM_COMPONENTS = { MatrixSteps, PlaneVectors }
+
+export default function OrthogonalityPage({ pageTheorems, formulaSummaryData, pitfallData,faqQuestions, orthoNest,
   seoData,
   sectionsContent,
   introContent,
@@ -1529,6 +1546,8 @@ $$\\mathbf{u} \\cdot \\mathbf{v} = u_1 v_1 + u_2 v_2 + \\cdots + u_n v_n = 0$$]@
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-orthogonal-to-spanning-set'} id="orthogonal-to-spanning-set" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-orthogonal-decomposition'} id="orthogonal-decomposition" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {

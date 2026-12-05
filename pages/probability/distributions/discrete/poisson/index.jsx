@@ -1046,8 +1046,6 @@ export async function getStaticProps(){
 
 The defining idea is event intensity, not trial structure. [Events](!/probability/events) are assumed to occur randomly but with a stable long-run average frequency. The [random variable](!/probability/random-variables) represents the number of events that occur in any given interval of time, regardless of when they occur within it.
 
-@academic[fact,aside:true,width:35%:Horse kicks follow the formula
-In 1898 Ladislaus Bortkiewicz counted Prussian soldiers killed by horse kicks: 122 deaths in 200 corps-years, $0.61$ per corps per year. With $\\lambda = 0.61$ the formula predicts $108.7$ corps-years with no death and $66.3$ with one; the records show $109$ and $65$.]@
 
 The Poisson distribution is especially effective for representing rare or spontaneous events, and it often arises as an approximation to the [binomial distribution](!/probability/distributions/discrete/binomial) when the number of trials is large and the probability of success is small.
      
@@ -1287,9 +1285,7 @@ Applying the shortcut formula:
 
 @academic[formula_callout:Variance and Standard Deviation
 $$\\mathrm{Var}(X) = (\\lambda^2 + \\lambda) - \\lambda^2 = \\lambda$$]@`,
-      afterProof: `@academic[fact,aside:true,width:35%:Flying bombs passed the variance test
-In 1946 R. D. Clarke split 144 square kilometres of south London into 576 squares and counted 537 V-1 flying bomb hits. The mean per square was $0.93$ and the variance $0.97$, so the clusters people saw were no more than pure chance produces.]@
-
+      afterProof: `
 The result $\\mathrm{Var}(X) = \\lambda$ reveals a remarkable property: **the Poisson distribution's variance equals its mean**. This equality is a hallmark of the Poisson distribution. The single parameter $\\lambda$ completely determines both the center and the spread of the distribution.
 
 This property provides a practical test: if observed count data has variance approximately equal to its mean, the Poisson distribution may be an appropriate model.
@@ -1975,8 +1971,6 @@ export default function PoissonDistributionPage({ proofStepsData3, proofStepsDat
         content: [
           `The Poisson distribution models the number of events occurring in a fixed interval of time or space, when [events](!/probability/events) happen [independently](!/probability/independence) at a constant average rate. Unlike other [discrete distributions](!/probability/distributions/discrete), it does not rely on repeated [Bernoulli trials](!/probability/distributions/discrete#bernoulli) or success–failure experiments.`,
           `The defining idea is event intensity, not trial structure. [Events](!/probability/events) are assumed to occur randomly but with a stable long-run average frequency. The [random variable](!/probability/random-variables) represents the number of events that occur in any given interval of time, regardless of when they occur within it.`,
-          `@academic[fact,aside:true,width:35%:Horse kicks follow the formula
-In 1898 Ladislaus Bortkiewicz counted Prussian soldiers killed by horse kicks: 122 deaths in 200 corps-years, $0.61$ per corps per year. With $\\lambda = 0.61$ the formula predicts $108.7$ corps-years with no death and $66.3$ with one; the records show $109$ and $65$.]@`,
           `The Poisson distribution is especially effective for representing rare or spontaneous events, and it often arises as an approximation to the [binomial distribution](!/probability/distributions/discrete/binomial) when the number of trials is large and the probability of success is small.`,
           `A typical source of such counts is a large group exposed to a small risk: many drivers on one road, many atoms in a radioactive sample, many soldiers in an army. Each member adds an event only rarely and independently of the others, so the number of members and the risk of each one are seldom known exactly. What is recorded is the number of events per year, per hour or per square kilometre, and its long-run average is the only number the model needs.`,
           <div key={'unit-poApprox'} dangerouslySetInnerHTML={{ __html: demoUnits.poApprox }} />,

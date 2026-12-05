@@ -1,15 +1,15 @@
 'use client';
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { TOKENS, UI_TEXT } from '../site-search/searchConfig';
-import { RouteIcon, SearchIcon, SparkIcon } from '../site-search/searchIcons';
+import { CloseIcon, RouteIcon, SearchIcon, SparkIcon } from '../site-search/searchIcons';
 import { useSiteSearch } from '../site-search/SearchProvider';
-import { mediaQuery } from '@/app/lib/breakpoints';
 import { useLearningPath } from './LearningPathProvider';
 import { PATHS_SETTINGS, PATHS_TEXT, fillText } from './pathsConfig';
 import { ProgressRing } from './PathUi';
 
 /**
- * FloatingLauncher: the fixed bar at the bottom right – Search · Ask AI · Learning path.
+ * FloatingLauncher: one round button at the bottom right. A click opens three choices above it –
+ * Search · Ask AI · Learning path. It closes on a choice, a click outside, or Esc.
  * See FloatingLauncherDocs.md. Replaces FloatingAskButton (kept in the repo, no longer rendered).
  *
  *   Search         opens the search dialog in Search mode
@@ -20,7 +20,8 @@ import { ProgressRing } from './PathUi';
  *
  * Position: same as the old pill (right 20px, bottom 84px, above ScrollUpButton). It moves left by the
  * guide's width (--lmc-path-float) and up by the phone bar's height (--lmc-path-bottom).
- * Below 768px the labels are hidden. Hidden while the search dialog or the phone sheet is open.
+ * With an active path the round button carries a small "4/9" step badge.
+ * Hidden while the search dialog or the phone sheet is open.
  */
 
 const LAUNCHER_CSS = `
@@ -29,11 +30,11 @@ const LAUNCHER_CSS = `
 .lmc-path-launch-btn.lmc-path-launch-ask:hover { background: ${TOKENS.brandHover} !important; color: ${TOKENS.white} !important; }
 .lmc-path-launch-btn:focus-visible { outline: 2px solid ${TOKENS.brand}; outline-offset: 2px; }
 .lmc-path-launch-btn.lmc-path-launch-ask:focus-visible { outline-color: ${TOKENS.ink}; }
-@media ${mediaQuery.tabletDown} {
-  .lmc-path-launch-label { display: none !important; }
-  .lmc-path-launch-btn { padding: 0 6px !important; }
-}
-@media (prefers-reduced-motion: reduce) { .lmc-path-launch { transition: none; } }
+.lmc-path-launch-toggle:hover { background: ${TOKENS.brandHover} !important; }
+.lmc-path-launch-toggle:focus-visible { outline: 2px solid ${TOKENS.ink}; outline-offset: 2px; }
+.lmc-path-launch-menu { animation: lmc-path-launch-in 0.16s ease-out; }
+@keyframes lmc-path-launch-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .lmc-path-launch { transition: none; } .lmc-path-launch-menu { animation: none; } }
 `;
 
 function iconCircle(variant) {
@@ -52,6 +53,22 @@ export default function FloatingLauncher() {
   const isMobile = viewport === 'mobile';
   const hidden = search.isOpen || (isMobile && hasActivePath && sheetOpen);
 
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef(null);
+  useEffect(() => {
+    if (!open) return undefined;
+    const onDown = (e) => { if (rootRef.current && !rootRef.current.contains(e.target)) setOpen(false); };
+    const onKey = (e) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('pointerdown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+  useEffect(() => { if (hidden) setOpen(false); }, [hidden]);
+  const choose = (action) => () => { setOpen(false); action(); };
+
   const onPathClick = () => {
     if (!hasActivePath) {
       search.openPaths();
@@ -62,9 +79,9 @@ export default function FloatingLauncher() {
   };
 
   const buttonBase = {
-    height: 46, border: 0, borderRadius: 999, background: 'transparent', display: 'flex', alignItems: 'center', gap: 8,
+    height: 46, border: `1px solid ${TOKENS.line}`, borderRadius: 999, background: TOKENS.white, display: 'flex', alignItems: 'center', gap: 8,
     padding: '0 14px 0 8px', fontSize: 14.5, fontWeight: 650, fontFamily: 'inherit', color: TOKENS.slate,
-    whiteSpace: 'nowrap', cursor: 'pointer',
+    whiteSpace: 'nowrap', cursor: 'pointer', boxShadow: '0 8px 22px rgba(15, 23, 42, 0.16)',
   };
   const stepNumber = currentIndex + 1;
   const stepLine = fillText(PATHS_TEXT.stepOf, { n: stepNumber, total: steps.length });
@@ -73,20 +90,20 @@ export default function FloatingLauncher() {
     <>
       <style dangerouslySetInnerHTML={{ __html: LAUNCHER_CSS }} />
       <div
+        ref={rootRef}
         className="lmc-path-launch"
-        role="group"
-        aria-label={PATHS_TEXT.launcherLabel}
         style={{
           position: 'fixed',
           right: `calc(20px + var(${PATHS_SETTINGS.floatVariable}, 0px))`,
           bottom: `calc(84px + var(${PATHS_SETTINGS.bottomVariable}, 0px))`,
           zIndex: 99990,
-          display: 'flex', alignItems: 'center', height: 54, padding: 4, gap: 2, borderRadius: 999, boxSizing: 'border-box',
-          background: TOKENS.white, border: `1px solid ${TOKENS.line}`, boxShadow: '0 14px 34px rgba(15, 23, 42, 0.18)',
+          display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 10,
           visibility: hidden ? 'hidden' : 'visible', pointerEvents: hidden ? 'none' : 'auto',
         }}
       >
-        <button type="button" className="lmc-path-launch-btn" aria-label={UI_TEXT.modeSearch} aria-haspopup="dialog" title={PATHS_TEXT.launcherSearchTitle} onClick={() => search.openSearch('')} style={buttonBase}>
+        {open && (
+        <div id="lmc-path-launch-menu" className="lmc-path-launch-menu" role="group" aria-label={PATHS_TEXT.launcherLabel} style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 8 }}>
+        <button type="button" className="lmc-path-launch-btn" aria-label={UI_TEXT.modeSearch} aria-haspopup="dialog" title={PATHS_TEXT.launcherSearchTitle} onClick={choose(() => search.openSearch(''))} style={buttonBase}>
           <span style={iconCircle('search')}><SearchIcon size={17} /></span>
           <span className="lmc-path-launch-label">{UI_TEXT.modeSearch}</span>
         </button>
@@ -97,8 +114,8 @@ export default function FloatingLauncher() {
           aria-label={UI_TEXT.askLabel}
           aria-haspopup="dialog"
           title={UI_TEXT.askLabel}
-          onClick={() => search.openAssistant('', 'pill')}
-          style={{ ...buttonBase, background: TOKENS.brand, color: TOKENS.white, boxShadow: TOKENS.pillShadow }}
+          onClick={choose(() => search.openAssistant('', 'pill'))}
+          style={{ ...buttonBase, background: TOKENS.brand, borderColor: TOKENS.brand, color: TOKENS.white }}
         >
           <span style={iconCircle('ask')}><SparkIcon size={17} /></span>
           <span className="lmc-path-launch-label">{UI_TEXT.askLabel}</span>
@@ -111,7 +128,7 @@ export default function FloatingLauncher() {
             aria-label={`${PATHS_TEXT.feature}. ${stepLine}`}
             aria-expanded={isMobile ? sheetOpen : guideMode === 'open'}
             title={PATHS_TEXT.launcherPathTitle}
-            onClick={onPathClick}
+            onClick={choose(onPathClick)}
             style={{ ...buttonBase, color: TOKENS.brand }}
           >
             <span style={{ ...iconCircle('path'), position: 'relative' }}>
@@ -123,11 +140,36 @@ export default function FloatingLauncher() {
             </span>
           </button>
         ) : (
-          <button type="button" className="lmc-path-launch-btn" aria-label={PATHS_TEXT.featurePlural} aria-haspopup="dialog" title={PATHS_TEXT.launcherBrowseTitle} onClick={onPathClick} style={buttonBase}>
+          <button type="button" className="lmc-path-launch-btn" aria-label={PATHS_TEXT.featurePlural} aria-haspopup="dialog" title={PATHS_TEXT.launcherBrowseTitle} onClick={choose(onPathClick)} style={buttonBase}>
             <span style={iconCircle('path')}><RouteIcon size={17} /></span>
             <span className="lmc-path-launch-label">{PATHS_TEXT.featurePlural}</span>
           </button>
         )}
+        </div>
+        )}
+
+        <button
+          type="button"
+          className="lmc-path-launch-toggle"
+          aria-label={PATHS_TEXT.launcherLabel}
+          aria-expanded={open}
+          aria-controls="lmc-path-launch-menu"
+          title={PATHS_TEXT.launcherLabel}
+          onClick={() => setOpen((v) => !v)}
+          style={{
+            position: 'relative', width: 54, height: 54, borderRadius: '50%', border: 0, padding: 0, display: 'grid', placeItems: 'center',
+            background: TOKENS.brand, color: TOKENS.white, boxShadow: TOKENS.pillShadow, cursor: 'pointer', fontFamily: 'inherit',
+          }}
+        >
+          {open ? <CloseIcon size={22} /> : <SparkIcon size={22} />}
+          {hasActivePath && !open && (
+            <span style={{
+              position: 'absolute', top: -6, right: -6, minWidth: 26, height: 20, padding: '0 5px', boxSizing: 'border-box', borderRadius: 999,
+              display: 'grid', placeItems: 'center', background: TOKENS.white, color: TOKENS.brand, border: `1px solid ${TOKENS.line}`,
+              fontSize: 10.5, fontWeight: 700, lineHeight: 1,
+            }}>{stepNumber}/{steps.length}</span>
+          )}
+        </button>
       </div>
     </>
   );

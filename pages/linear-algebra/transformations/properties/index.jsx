@@ -830,6 +830,8 @@ import ScopeCard from '@/app/components/infographics/ScopeCard/ScopeCard'
 // FeatureMatrix 2026-11-14: replaces the table obj4Table ("Disproving Linearity"); converted from the table's own cells.
 const fm_obj4Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Strategy","features":[{"id":"c1","name":"When to reach for it","type":"text"},{"id":"c2","name":"What it catches","type":"text"},{"id":"c3","name":"Example","type":"text"}],"items":[{"id":"r1","name":"Check T(0) = 0","values":{"c1":"first, always — the fastest single test","c2":"constant terms, translations, affine offsets","c3":"T(x) = x + 1: T(0) = 1 ≠ 0"}},{"id":"r2","name":"Scan components for non-linear terms","values":{"c1":"explicit formula T(x₁,…,xₙ) = (f₁,…,fₘ) given","c2":"products, powers > 1, |·|, √, constants","c3":"T(x, y) = (xy, y): product xy disqualifies"}},{"id":"r3","name":"Test additivity with specific u, v","values":{"c1":"formula passes T(0)=0 but has a power or product","c2":"nonlinear interaction between inputs","c3":"T(x,y) = (x², y): T(1,0)+T(1,0) = (2,0) ≠ T(2,0) = (4,0)"}},{"id":"r4","name":"Test homogeneity with specific c","values":{"c1":"formula involves |·| or odd-degree behavior","c2":"nonlinear scaling (often via sign)","c3":"T(x) = |x|: T(−1·2) = 2 ≠ −1·T(2) = −2"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 
 // FeatureMatrix 2026-11-14: replaces the table obj5Table ("Consequences of Linearity"); converted from the table's own cells.
 const fm_obj5Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Identity","features":[{"id":"c1","name":"What it says","type":"text"},{"id":"c2","name":"Source","type":"text"}],"items":[{"id":"r1","name":"T(0) = 0","values":{"c1":"the zero vector always maps to the zero vector","c2":"homogeneity with c = 0"}},{"id":"r2","name":"T(−v) = −T(v)","values":{"c1":"negation is preserved","c2":"homogeneity with c = −1"}},{"id":"r3","name":"T(u − v) = T(u) − T(v)","values":{"c1":"subtraction is preserved","c2":"additivity combined with negation identity"}},{"id":"r4","name":"T(Σ cᵢ vᵢ) = Σ cᵢ T(vᵢ)","values":{"c1":"linear combinations of any length are preserved","c2":"iterating additivity and homogeneity"}},{"id":"r5","name":"[Linear dependence](!/linear-algebra/vector-spaces/linear-independence) is preserved","values":{"c1":"if {vᵢ} is dependent, then {T(vᵢ)} is dependent (independence may be destroyed but never created)","c2":"applying T to a dependence relation Σ cᵢ vᵢ = 0"}}]};
@@ -852,6 +854,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/linear-algebra/transformations/properties')
 const keyWords = [
   "linear transformation properties",
   "linearity conditions",
@@ -1204,8 +1208,7 @@ Additivity: $T(\\mathbf{u} + \\mathbf{v}) = T(\\mathbf{u}) + T(\\mathbf{v})$
 
 Homogeneity: $T(c\\mathbf{v}) = cT(\\mathbf{v})$
 
-@academic[fact,aside:true,width:35%:Linear over $\\mathbb{R}$, not over $\\mathbb{C}$
-With complex scalars, $T(z) = \\bar{z}$ on $\\mathbb{C}$ is additive and keeps every real multiple, yet $T(i \\cdot 1) = -i$ while $i\\,T(1) = i$. With only real scalars, the same map is the reflection $(a, b) \\mapsto (a, -b)$ of the plane, and it is linear.]@
+
 
 Both conditions must hold for every choice of vectors and scalars — not just for specific examples. Verifying linearity on a few particular vectors does not suffice. Disproving linearity requires only a single counterexample: one pair of vectors where additivity fails, or one scalar where homogeneity fails.
 
@@ -1401,7 +1404,8 @@ When both transformations are represented by [matrices](!/linear-algebra/transfo
 
 [The inverse, when it exists, is itself linear](https://linearalgebranotes.com/maps/injective-surjective-isomorphism#rule-inverse-linear). If $T^{-1}(\\mathbf{w}_1) = \\mathbf{v}_1$ and $T^{-1}(\\mathbf{w}_2) = \\mathbf{v}_2$, then $T(c\\mathbf{v}_1 + d\\mathbf{v}_2) = cT(\\mathbf{v}_1) + dT(\\mathbf{v}_2) = c\\mathbf{w}_1 + d\\mathbf{w}_2$, so $T^{-1}(c\\mathbf{w}_1 + d\\mathbf{w}_2) = c\\mathbf{v}_1 + d\\mathbf{v}_2 = cT^{-1}(\\mathbf{w}_1) + dT^{-1}(\\mathbf{w}_2)$.
 
-@academic[rule_theorem_plain:$T$ is invertible if and only if it is bijective: injective (trivial [kernel](!/linear-algebra/transformations/image-kernel)) and surjective (image equals $W$).]@
+`,
+    contentAfterRule1: `
 
 @academic[pitfall,aside:true,width:35%:Stopping at a trivial kernel
 Calling $T(x, y) = (x, y, 0)$ from $\\mathbb{R}^2$ to $\\mathbb{R}^3$ invertible because its kernel is $\\{\\mathbf{0}\\}$ skips surjectivity: no $\\mathbf{v}$ has $T(\\mathbf{v}) = (0, 0, 1)$. Since $2 \\neq 3$, no linear map $\\mathbb{R}^2 \\to \\mathbb{R}^3$ is invertible.
@@ -1413,8 +1417,7 @@ An invertible linear transformation between spaces of the same [dimension](!/lin
 
 The equivalence for equal dimensions is [a counting argument](https://linearalgebranotes.com/spaces/rank-nullity-theorem#rule-linear-maps). [A trivial kernel](https://calculatematrix.com/matrix-calculators/nullspace#rank-nullity) gives $\\dim \\operatorname{im}(T) = \\dim(V)$ by rank–nullity, and a subspace of $W$ with $\\dim(W)$ dimensions must be all of $W$.
 
-@academic[fact,aside:true,width:35%:Hilbert's hotel as a linear map
-Moving every guest up one room is the shift $(x_1, x_2, \\ldots) \\mapsto (0, x_1, x_2, \\ldots)$. Its kernel is $\\{\\mathbf{0}\\}$, yet room 1 stays empty: $(1, 0, 0, \\ldots)$ is never reached. The map is injective but not surjective, from a space to itself.]@
+
 
 Counting of this kind needs the dimensions to be finite numbers. The space of all infinite sequences $(x_1, x_2, x_3, \\ldots)$ of real numbers has no finite basis, and for maps of that space into itself the argument has nothing to count. Polynomials of every degree and continuous functions on an interval form further spaces with no finite basis, and the same caution applies to each of them.`,
     before: ``,
@@ -1708,6 +1711,7 @@ $$[T][S] = \\begin{pmatrix} 0 & -1 \\\\ 0 & 0 \\end{pmatrix}$$`, `Which sends $\
 
 return {
   props:{
+    pageTheorems,
     specialCasesData,
     proofStepsData4,
     proofStepsData3,
@@ -1737,7 +1741,9 @@ return {
 
 const scopeTheme = { title: '#06357A', accent: '#2563EB', indigoSoft: '#dbeafe', warm: '#B45309' }
 
-export default function TransformationPropertiesPage({ specialCasesData, proofStepsData4, proofStepsData3, proofStepsData2, proofStepsData, pitfallData,linearityScope, seoData, sectionsContent, introContent, obj4Table, obj5Table, combinationProperties, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { MatrixSteps }
+
+export default function TransformationPropertiesPage({ pageTheorems, specialCasesData, proofStepsData4, proofStepsData3, proofStepsData2, proofStepsData, pitfallData,linearityScope, seoData, sectionsContent, introContent, obj4Table, obj5Table, combinationProperties, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1793,8 +1799,6 @@ export default function TransformationPropertiesPage({ specialCasesData, proofSt
         id: 'caveat',
         lead: `Whether a map is linear can depend on which numbers count as scalars.`,
         content: [
-          `@academic[fact,aside:true,width:35%:Linear over $\\mathbb{R}$, not over $\\mathbb{C}$
-With complex scalars, $T(z) = \\bar{z}$ on $\\mathbb{C}$ is additive and keeps every real multiple, yet $T(i \\cdot 1) = -i$ while $i\\,T(1) = i$. With only real scalars, the same map is the reflection $(a, b) \\mapsto (a, -b)$ of the plane, and it is linear.]@`,
           `Which numbers count as scalars is part of the definition. On this page the scalars are real numbers, but vector spaces with complex scalars are just as common, and there the $c$ in the homogeneity condition can be $i$ or any other complex number. Additivity does not mention scalars at all, so it reads the same in both settings; homogeneity has to be checked for the larger set of scalars.`,
         ],
       },
@@ -1854,6 +1858,7 @@ With complex scalars, $T(z) = \\bar{z}$ on $\\mathbb{C}$ is additive and keeps e
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-linearity-one-condition'} id="linearity-one-condition" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'special-cases-one-step-test-special-cases'}
             id="one-step-test-special-cases"
@@ -1913,6 +1918,8 @@ With complex scalars, $T(z) = \\bar{z}$ on $\\mathbb{C}$ is additive and keeps e
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-linear-map-zero-and-opposite'} id="linear-map-zero-and-opposite" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-linear-map-keeps-combinations'} id="linear-map-keeps-combinations" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'proof-steps-linear-map-zero-vector-proof'}
             id="linear-map-zero-vector-proof"
@@ -1942,6 +1949,8 @@ With complex scalars, $T(z) = \\bar{z}$ on $\\mathbb{C}$ is additive and keeps e
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-composition-is-linear'} id="composition-is-linear" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-composition-associative'} id="composition-associative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'proof-steps-linear-map-composition-proof'}
             id="linear-map-composition-proof"
@@ -1964,6 +1973,10 @@ With complex scalars, $T(z) = \\bar{z}$ on $\\mathbb{C}$ is additive and keeps e
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-two-sided-inverse-isomorphism'} id="two-sided-inverse-isomorphism" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule1,
+          <Theorem key={'thm-two-sided-inverse-function'} id="two-sided-inverse-function" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-one-sided-inverse-enough'} id="one-sided-inverse-enough" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {
@@ -1972,6 +1985,9 @@ With complex scalars, $T(z) = \\bar{z}$ on $\\mathbb{C}$ is additive and keeps e
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-sum-of-linear-maps'} id="sum-of-linear-maps" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-scalar-multiple-of-linear-map'} id="scalar-multiple-of-linear-map" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-hom-is-vector-space'} id="hom-is-vector-space" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'proof-steps-linear-map-sum-proof'}
             id="linear-map-sum-proof"

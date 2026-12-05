@@ -1888,8 +1888,6 @@ notation: {
   before: ``,
   content: `The [complex plane](!/complex-numbers/geometric-representation) transforms the conjugate from an algebraic rule into a visible action. If $z = a + bi$ corresponds to the point $(a, b)$, then $\\bar{z} = a - bi$ corresponds to $(a, -b)$. The horizontal coordinate stays fixed while the vertical coordinate negates. This is reflection across the real axis.
 
-@academic[fact,aside:true,width:35%:The mirror has no complex derivative
-The map $z \\mapsto \\bar{z}$ is differentiable at no point: its difference quotient $\\frac{\\overline{z + h} - \\bar{z}}{h} = \\frac{\\bar{h}}{h}$ is $1$ for real $h$ and $-1$ for imaginary $h$. A complex derivative can only rotate and scale small shapes, and a mirror turns them over.]@
 
 Picture the real axis as a horizontal mirror. Every point above the axis has a mirror image below; every point below has an image above. The conjugate operation sends each complex number to its reflection. The point $2 + 3i$ at coordinates $(2, 3)$ reflects to $2 - 3i$ at $(2, -3)$. The point $-1 - 4i$ at $(-1, -4)$ reflects to $-1 + 4i$ at $(-1, 4)$.
 
@@ -2014,8 +2012,6 @@ $$z \\in \\mathbb{R} \\iff z = \\overline{z}$$
 @academic[formulas_link:Browse all complex numbers formulas
 /complex-numbers/formulas]@
 
-@academic[fact,aside:true,width:35%:Half of a real signal's spectrum is spare
-For real samples $x_n$, the Fourier transform satisfies $X_{N-k} = \\overline{X_k}$: conjugation leaves each $x_n$ alone and only flips the sign in $e^{-2\\pi i kn/N}$. So $N$ real samples need only about $\\frac{N}{2}$ of the outputs, and fast routines compute just those.]@
 
 For the forward direction, suppose $z$ is real, meaning $z = a + 0i = a$ for some $a \\in \\mathbb{R}$. Then $\\bar{z} = a - 0i = a = z$. The conjugate equals the original.
 

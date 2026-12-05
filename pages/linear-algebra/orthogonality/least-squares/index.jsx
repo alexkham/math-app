@@ -948,6 +948,8 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import laOrthoNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/linear-algebra-orthogonality'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 
 // FeatureMatrix 2026-11-14: replaces the table obj9Table ("Regression as Least Squares"); converted from the table's own cells.
 const fm_obj9Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Linear-algebra object","features":[{"id":"c1","name":"Statistics / regression name","type":"text"},{"id":"c2","name":"Symbol and role","type":"text"}],"items":[{"id":"r1","name":"Coefficient matrix","values":{"c1":"design matrix / predictor matrix","c2":"X — rows = observations, columns = features (with an intercept column of 1s)"}},{"id":"r2","name":"Vector of unknowns","values":{"c1":"coefficient (parameter) vector","c2":"β — parameters to be estimated"}},{"id":"r3","name":"Right-hand side","values":{"c1":"response vector","c2":"y — observed outcomes"}},{"id":"r4","name":"Least-squares solution","values":{"c1":"estimated coefficients","c2":"β̂ = (XᵀX)⁻¹ Xᵀ y"}},{"id":"r5","name":"[Projection](!/linear-algebra/orthogonality/projections) matrix P","values":{"c1":"hat matrix","c2":"P = X(XᵀX)⁻¹Xᵀ — puts the \"hat\" on y"}},{"id":"r6","name":"Projection of b onto Col(A)","values":{"c1":"fitted values","c2":"ŷ = P y = X β̂"}},{"id":"r7","name":"Residual vector","values":{"c1":"residual (errors)","c2":"e = y − ŷ = (I − P) y"}},{"id":"r8","name":"Squared residual length","values":{"c1":"residual sum of squares (RSS)","c2":"‖e‖² = Σᵢ (yᵢ − ŷᵢ)²"}},{"id":"r9","name":"Fraction of length captured by projection (centered)","values":{"c1":"coefficient of determination","c2":"R² — fraction of variation in y explained by the model"}}]};
@@ -981,6 +983,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/linear-algebra/orthogonality/least-squares')
 const keyWords = [
   "least squares",
   "least squares solution",
@@ -1348,8 +1352,7 @@ const ciMissTable = ciTableOpen(['line', 'misses at x = 0, 1, 2', 'sum of square
 const sectionsContent = {
   obj1: {
     title: `The Problem`,
-    content: `@academic[fact,aside:true,width:35%:A lost asteroid found again
-Ceres, discovered on 1 January 1801, was followed for about six weeks before it vanished in the Sun's glare. The 24-year-old Gauss fitted an orbit to those few observations, Ceres was found again on 31 December 1801 close to his prediction, and least squares was part of the method he published in 1809.]@
+    content: `
 
 The [system](!/linear-algebra/linear-systems) $A\\mathbf{x} = \\mathbf{b}$ may have no solution — $\\mathbf{b}$ may not lie in the [column space](!/linear-algebra/vector-spaces/fundamental-spaces) of $A$. This is typical when the system is overdetermined: more equations than unknowns, with the equations imposing contradictory constraints.
 
@@ -1425,7 +1428,7 @@ The orthogonality condition $A^T\\mathbf{r} = \\mathbf{0}$ — the residual is p
 
 These are the normal equations. They form a square $n \\times n$ system regardless of the shape of $A$.
 
-@academic[rule_plain:The [matrix](!/linear-algebra/matrix) $A^TA$ is always [symmetric](!/linear-algebra/matrix/types) and positive semi-definite.]@
+The [matrix](!/linear-algebra/matrix) $A^TA$ is always [symmetric](!/linear-algebra/matrix/types) and positive semi-definite. See [why this product is symmetric](!/linear-algebra/matrix/types#ata-symmetric).
 
 When $A$ has full column rank (the columns are [linearly independent](!/linear-algebra/vector-spaces/linear-independence)), $A^TA$ is positive definite and [invertible](!/linear-algebra/matrix/inverse), giving [a unique least-squares solution](https://linearalgebranotes.com/orthogonality/least-squares#rule-unique):
 
@@ -1476,8 +1479,7 @@ The design matrix gains a third column:
 @academic[formula_callout:Worked Example: Fitting a Parabola
 $$A = \\begin{pmatrix} 1 & 1 & 1 \\\\ 1 & 2 & 4 \\\\ 1 & 3 & 9 \\\\ 1 & 4 & 16 \\end{pmatrix}$$]@
 
-@academic[fact,aside:true,width:35%:The best parabola is a straight line
-For these four points the least-squares parabola is $y = 1.8x$ again, with $c_2 = 0$. The line's residuals $(0.2, -0.6, 0.6, -0.2)$ are already perpendicular to the new column $(1, 4, 9, 16)$, so the extra freedom has nothing to fix.]@
+
 
 The normal equations $A^TA\\hat{\\mathbf{c}} = A^T\\mathbf{y}$ now form a $3 \\times 3$ system. The machinery is identical — only the model matrix changes. A higher-degree model provides a fit at least as close (the residual sum of squares cannot increase when the model gains flexibility), but it also risks fitting noise rather than signal.
 
@@ -1501,7 +1503,7 @@ Writing $P = Q^TQ$ gives $I_n$, which is $n \\times n$ and for $m > n$ cannot ev
 
 With orthonormal columns the middle factor $A^TA = Q^TQ$ drops out of the formula, and no inverse is left to compute. The projection becomes $P\\mathbf{b} = Q(Q^T\\mathbf{b})$: the entries of $Q^T\\mathbf{b}$ are the dot products of $\\mathbf{b}$ with the columns of $Q$, and $Q$ uses them as weights on those same columns.
 
-@academic[rule_plain:The projection matrix is [symmetric](!/linear-algebra/matrix/types) ($P^T = P$) and [idempotent](!/linear-algebra/matrix/types) ($P^2 = P$).]@
+The projection matrix is [symmetric](!/linear-algebra/matrix/types) ($P^T = P$) and [idempotent](!/linear-algebra/matrix/types) ($P^2 = P$). See [properties of the projection matrix](!/linear-algebra/orthogonality/projections#projection-matrix-properties).
 
 [The complementary matrix](https://linearalgebranotes.com/maps/projection-matrix#rule-complement) $I - P$ projects onto the orthogonal complement $\\text{Col}(A)^\\perp$ and extracts the residual: $\\mathbf{r} = (I - P)\\mathbf{b}$.
 
@@ -1523,7 +1525,7 @@ The pseudoinverse satisfies $A^+A = I_n$ (it is a left inverse of $A$), but $AA^
 
 When $A$ does not have full column rank, the Moore-Penrose pseudoinverse $A^+$ is defined through the [singular value decomposition](!/linear-algebra/decompositions/svd): if $A = U\\Sigma V^T$, then $A^+ = V\\Sigma^+ U^T$, where $\\Sigma^+$ inverts the nonzero singular values and transposes the shape.
 
-@academic[rule_theorem_plain:The Moore-Penrose pseudoinverse gives the minimum-norm least-squares solution — the $\\hat{\\mathbf{x}}$ of smallest length among all minimizers of $\\|A\\mathbf{x} - \\mathbf{b}\\|$.]@`,
+The Moore-Penrose pseudoinverse gives the minimum-norm least-squares solution — the $\\hat{\\mathbf{x}}$ of smallest length among all minimizers of $\\|A\\mathbf{x} - \\mathbf{b}\\|$.`,
     before: ``,
     after: ``,
     link: ``,
@@ -1563,9 +1565,11 @@ The projection matrix $P = X(X^TX)^{-1}X^T$ is called the hat matrix in statisti
   },
   obj10: {
     title: `The Minimum Error`,
-    content: `@academic[rule_theorem_plain:The least-squares error $\\|\\mathbf{r}\\| = \\|\\mathbf{b} - A\\hat{\\mathbf{x}}\\|$ is the distance from $\\mathbf{b}$ to the column space of $A$.]@
-
-It is the length of the [orthogonal](!/linear-algebra/orthogonality) component of $\\mathbf{b}$ with respect to $\\text{Col}(A)$.
+    content: `@academic[fact,id:least-squares-error-distance:The least-squares error is the distance from $\\mathbf{b}$ to the column space
+The error looks like a by-product of a computation. It is a distance. $A\\hat{\\mathbf{x}}$ is the orthogonal projection of $\\mathbf{b}$ on the column space of $A$, the point of that space closest to $\\mathbf{b}$. The error is the length of the [orthogonal](!/linear-algebra/orthogonality) component of $\\mathbf{b}$ with respect to $\\text{Col}(A)$.
+---
+builton: Orthogonal complement | /linear-algebra/definitions#orthogonal_complement
+summary: $\\|\\mathbf{b} - A\\hat{\\mathbf{x}}\\|$ is the shortest distance from $\\mathbf{b}$ to $\\operatorname{Col}(A)$.]@
 
 By the Pythagorean theorem, since $\\hat{\\mathbf{b}} = A\\hat{\\mathbf{x}}$ and $\\mathbf{r} = \\mathbf{b} - \\hat{\\mathbf{b}}$ are perpendicular:
 
@@ -1852,6 +1856,7 @@ $$A^T\\mathbf{y} = \\begin{pmatrix} 9 \\\\ 13 \\end{pmatrix}$$`, `Solving gives 
 
   return {
   props:{
+    pageTheorems,
     leastSquaresGramStrip,
     pitfallData,
     normalEqCases,
@@ -1878,7 +1883,9 @@ $$A^T\\mathbf{y} = \\begin{pmatrix} 9 \\\\ 13 \\end{pmatrix}$$`, `Solving gives 
 // export default function LeastSquaresPage({seoData,sectionsContent , introContent}) {
 const figureTheme = { title: '#06357A', parentBg: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
-export default function LeastSquaresPage({ leastSquaresGramStrip, pitfallData,normalEqCases, 
+const THEOREM_COMPONENTS = { MatrixSteps }
+
+export default function LeastSquaresPage({ pageTheorems, leastSquaresGramStrip, pitfallData,normalEqCases, 
   seoData,
   sectionsContent,
   introContent,
@@ -1937,8 +1944,6 @@ $$\\hat{\\mathbf{x}} = \\arg\\min_{\\mathbf{x}} \\|A\\mathbf{x} - \\mathbf{b}\\|
         id: 'kind',
         lead: `It is an approximate solution that always exists — the best available when no exact one does.`,
         content: [
-          `@academic[fact,aside:true,width:35%:A lost asteroid found again
-Ceres, discovered on 1 January 1801, was followed for about six weeks before it vanished in the Sun's glare. The 24-year-old Gauss fitted an orbit to those few observations, Ceres was found again on 31 December 1801 close to his prediction, and least squares was part of the method he published in 1809.]@`,
           <div key={'unit-noExactSolution'} dangerouslySetInnerHTML={{ __html: demoUnits.noExactSolution }} />,
           `An inconsistent system is not the end of the problem; it is the reason least squares exists.`,
         ],
@@ -2071,6 +2076,7 @@ Ceres, discovered on 1 January 1801, was followed for about six weeks before it 
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-pseudoinverse-min-norm'} id="pseudoinverse-min-norm" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {

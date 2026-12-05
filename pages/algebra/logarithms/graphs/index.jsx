@@ -214,8 +214,6 @@ const sectionsContent = {
     title: `The Basic Shape`,
     content: `The graph of $y = \\log_a(x)$ for $a > 1$ rises slowly from left to right. Starting from extreme negative $y$-values near the $y$-axis, the curve crosses through $(1, 0)$, continues through $(a, 1)$, and extends upward without bound as $x$ increases.
 
-@academic[fact,aside:true,width:35%:A googol to reach height 100
-Height $100$ on $y = \\log_{10}(x)$ is reached only at $x = 10^{100}$, a googol, since $\\log_{10}(10^{100}) = 100$. That $x$ is far beyond the roughly $10^{80}$ atoms estimated in the observable universe.]@
 
 The curve is concave down throughout — it bends toward the $x$-axis. Growth slows as $x$ increases: the gap between $\\log_a(10)$ and $\\log_a(100)$ equals the gap between $\\log_a(1)$ and $\\log_a(10)$.
 
@@ -402,8 +400,6 @@ In the example, the asymptote was read first and turned straight into the argume
     title: `Inverse Relationship with Exponential Graphs`,
     content: `@academic[rule_theorem_plain:The graphs of $y = \\log_a(x)$ and $y = a^x$ are reflections of each other across the line $y = x$.]@
 
-@academic[fact,aside:true,width:35%:Base $\\sqrt{2}$ meets its logarithm twice
-$y = 2^x$ and $y = \\log_2(x)$ never meet, because $2^x > x$ for every $x$. With the smaller base $\\sqrt{2}$ the curves cross twice, at $(2, 2)$ and $(4, 4)$, since $(\\sqrt{2})^2 = 2$ and $(\\sqrt{2})^4 = 4$.]@
 
 Every point $(p, q)$ on the logarithmic curve corresponds to a point $(q, p)$ on the exponential curve. The curves intersect the line $y = x$ at the same location only if $a^c = c$ for some $c$.
 
@@ -836,8 +832,6 @@ export default function GraphsPage({ gsFigures, logFromGraphSteps, pitfallData,s
         id: 'kind',
         lead: `It is a slowly rising, bending curve that keeps climbing without bound.`,
         content: [
-          `@academic[fact,aside:true,width:35%:A googol to reach height 100
-Height $100$ on $y = \\log_{10}(x)$ is reached only at $x = 10^{100}$, a googol, since $\\log_{10}(10^{100}) = 100$. That $x$ is far beyond the roughly $10^{80}$ atoms estimated in the observable universe.]@`,
           `The curve is concave down throughout — it bends toward the $x$-axis. Growth slows as $x$ increases: the gap between $\\log_a(10)$ and $\\log_a(100)$ equals the gap between $\\log_a(1)$ and $\\log_a(10)$.`,
           `In base $10$ the steps are easy to read off the axis: $\\log_{10}(10) = 1$, $\\log_{10}(100) = 2$ and $\\log_{10}(1000) = 3$. Each new unit of height needs one more zero on $x$, so the horizontal distance covered by each unit grows from $9$ to $90$ to $900$.`,
           <div key={'unit-doubling'} dangerouslySetInnerHTML={{ __html: demoUnits.doubling }} />,

@@ -1529,8 +1529,6 @@ $$P(n,r) = \\frac{n!}{(n-r)!}.$$]@
 
 Variants of the basic problem cover arrangements with repetition allowed, arrangements containing identical items, circular arrangements, and arrangements with positional constraints.
 
-@academic[fact,aside:true,width:35%:A shuffled deck is almost surely new
-A deck has $52! \\approx 8 \\times 10^{67}$ orders. Even a billion shuffles a second since the Big Bang would deal fewer than $10^{27}$ decks, so a well-shuffled deck is almost certainly in an order no deck has ever had.]@
 
 Factorials grow faster than any exponential $c^n$. Each item added to a row multiplies the number of arrangements by the new length of the row: $5! = 120$, $10! = 3{,}628{,}800$, and $20!$ is already above $2 \\times 10^{18}$. A standard deck of cards is a row of $52$ distinct items, and every shuffle produces one of its $52!$ orders.
 

@@ -1313,8 +1313,6 @@ On a restricted domain $[a, b]$, the two endpoint outputs $f(a)$ and $f(b)$ alwa
 
 End behavior determines whether the range extends to infinity. If $f(x) \\to \\infty$ as $x \\to \\infty$, the range has no upper bound. If $f(x) \\to -\\infty$ as $x \\to -\\infty$, the range has no lower bound.
 
-@academic[fact,aside:true,width:35%:Never zero, yet no smallest output
-The two-variable polynomial $x^2 + (xy - 1)^2$ is never $0$: $x = 0$ leaves $(-1)^2 = 1$, and $x \\neq 0$ makes $x^2 > 0$. Yet $y = \\frac{1}{x}$ with $x \\to 0$ drives it toward $0$, so its range is $(0, \\infty)$, which no one-variable polynomial can have.]@
 
 Horizontal asymptotes suggest range boundaries. If $f(x) \\to 2$ as $x \\to \\infty$, the value $2$ is approached but may or may not be achieved. Whether $2$ is in the range requires further analysis — checking if any $x$ actually produces $f(x) = 2$.
 
@@ -1332,8 +1330,6 @@ Trace the graph and observe: what is the lowest point? What is the highest point
 
 Solid dots at endpoints indicate included values. If the highest point on the graph is a solid dot at $y = 5$, then $5$ is in the range. Use a bracket.
 
-@academic[fact,aside:true,width:35%:Every interval reaches every number
-Conway's base-13 function takes every real value on every interval, however short, so cutting its domain down to $(0, 0.001)$ leaves its range all of $\\mathbb{R}$. It reads its output from the tail of the input's base-13 digits, and every interval holds numbers with every possible tail.]@
 
 Open dots indicate excluded values. If the graph approaches but never reaches $y = 5$, the range excludes $5$. Use a parenthesis.
 

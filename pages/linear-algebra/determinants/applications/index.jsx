@@ -1017,6 +1017,8 @@ import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet
 import laDeterminantsNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/linear-algebra-determinants'
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 
 // FeatureMatrix 2026-11-14: replaces the table obj6Table ("Vandermonde and Structured Determinants"); converted from the table's own cells.
 const fm_obj6Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Family","features":[{"id":"c1","name":"Structure","type":"text"},{"id":"c2","name":"Determinant formula","type":"text"},{"id":"c3","name":"Key property / use","type":"text"}],"items":[{"id":"r1","name":"Vandermonde","values":{"c1":"entry Vᵢⱼ = xᵢ$^{j-1}$; columns are 1, x, x², …, xⁿ⁻¹","c2":"∏$_{i < j}$ (xⱼ − xᵢ)","c3":"nonzero iff nodes are distinct → unique polynomial interpolation"}},{"id":"r2","name":"Circulant","values":{"c1":"each row is a cyclic shift of the first row (c₀, c₁, …, cₙ₋₁)","c2":"∏ₖ₌₀ⁿ⁻¹ p(ωᵏ), where p(x) = Σ cⱼ x$^{j}$ and ω = e$^{2πi/n}$","c3":"diagonalized by the discrete Fourier transform"}},{"id":"r3","name":"Hilbert","values":{"c1":"entry Hᵢⱼ = 1 / (i + j − 1)","c2":"closed form involving products of factorials; shrinks rapidly with n","c3":"notoriously ill-conditioned; benchmark for numerical sensitivity"}},{"id":"r4","name":"Tridiagonal","values":{"c1":"nonzero entries only on the main diagonal and the two adjacent diagonals","c2":"three-term recurrence Dₙ = aₙ Dₙ₋₁ − bₙ cₙ Dₙ₋₂","c3":"O(n) computation — much faster than general methods"}}]};
@@ -1047,6 +1049,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/linear-algebra/determinants/applications')
 const keyWords = [
   "Cramer's rule",
   "adjugate inverse formula",
@@ -1542,10 +1546,6 @@ The solution is $x_1 = -23/(-15) = 23/15$, $x_2 = 1/(-15) = -1/15$, $x_3 = -26/(
 
 ## Theoretical Significance
 
-@academic[rule_corollary_plain:Cramer's rule proves that each solution component is a rational function of the matrix entries and the right-hand side entries.]@
-
-@academic[fact,aside:true,width:35%:Maclaurin had the rule first
-Colin Maclaurin's Treatise of Algebra, printed in 1748, two years after his death, already solves systems in 2 and 3 unknowns this way. Cramer's book of 1750 stated the rule for any number of unknowns, with a rule for the signs, and his name stuck.]@
 
 This has consequences in pure algebra and in sensitivity analysis, where it shows how solutions respond to perturbations in the data. As a computational method, however, it requires $n + 1$ determinant evaluations, making it [far more expensive](https://linearalgebranotes.com/systems/cramers-rule#cost) than [Gaussian elimination](!/linear-algebra/linear-systems/gaussian-elimination) for large systems.
 
@@ -1774,8 +1774,8 @@ Each column corresponds to one function, and each row raises the order of differ
 
 ## The Independence Test
 
-@academic[rule_theorem:Wronskian Test
-If $W(f_1, \\dots, f_n)(x_0) \\neq 0$ at some point $x_0$, then the functions $f_1, \\dots, f_n$ are linearly independent on any interval containing $x_0$.]@
+`,
+    contentAfterRule1: `
 
 The logic mirrors the matrix case: a nonzero determinant means the "columns" — here the function-derivative profiles — are linearly independent.
 
@@ -1833,12 +1833,13 @@ The product formula: $(x_2 - x_1)(x_3 - x_1)(x_3 - x_2) = (2 - 1)(4 - 1)(4 - 2) 
 
 ## Why It Matters
 
-@academic[rule_corollary_plain:The Vandermonde determinant is nonzero precisely when all nodes are distinct.]@
-
-@academic[fact,aside:true,width:35%:$b^2 - 4c$ is a squared Vandermonde
-For $x^2 + bx + c$ with roots $r_1, r_2$, the discriminant $b^2 - 4c$ equals $(r_2 - r_1)^2$, the square of the $2 \\times 2$ Vandermonde determinant of the roots. For every polynomial with leading coefficient $1$, the discriminant is the squared Vandermonde of its roots, which is why it is zero exactly at a repeated root.]@
-
-This guarantees that a polynomial of degree at most $n - 1$ is uniquely determined by its values at $n$ distinct points — the theoretical foundation of [polynomial interpolation](https://calculatematrix.com/linear-systems/polynomial-interpolation#about). It also appears in the theory of symmetric polynomials and in the derivation of various discrete orthogonality relations.
+@academic[fact,id:vandermonde-distinct-nodes:A Vandermonde determinant is zero exactly when two nodes are equal
+A determinant made of powers looks hard to predict. It equals the product of all the differences $x_j - x_i$ with $i < j$, and a product is zero exactly when one of its factors is zero. So the determinant vanishes when two nodes coincide, and only then.
+---
+builton: Determinant | /linear-algebra/definitions#determinant
+summary: The Vandermonde determinant is nonzero precisely when all nodes are distinct.
+===
+Distinct nodes guarantee that a polynomial of degree at most $n - 1$ is uniquely determined by its values at $n$ distinct points — the theoretical foundation of [polynomial interpolation](https://calculatematrix.com/linear-systems/polynomial-interpolation#about). It also appears in the theory of symmetric polynomials and in the derivation of various discrete orthogonality relations.]@
 
 Exchanging two nodes exchanges two rows of $V$, so the determinant changes sign. Its square does not change at all: $\\det(V)^2$ stays the same under every reordering of the nodes, which makes it a symmetric polynomial in them. When the nodes are the roots of a polynomial, any symmetric polynomial in the roots can be rewritten in terms of the coefficients, without solving for the roots.
 
@@ -2087,6 +2088,7 @@ $$= (\\lambda - 2)(\\lambda - 5)$$`, `With the eigenvalues $2$ and $5$.`],
 
    return {
   props: {
+    pageTheorems,
     pitfallData,
     wronskianSteps,
     demoUnits,
@@ -2110,7 +2112,9 @@ $$= (\\lambda - 2)(\\lambda - 5)$$`, `With the eigenvalues $2$ and $5$.`],
    }
 
 
-   export default function DeterminantApplicationsPage({ pitfallData,
+const THEOREM_COMPONENTS = { MatrixSteps }
+
+   export default function DeterminantApplicationsPage({ pageTheorems, pitfallData,
      seoData,
      sectionsContent,
      introContent,
@@ -2211,12 +2215,14 @@ $$\\det(A_3) = \\det\\begin{pmatrix} 1 & 0 & 5 \\\\ -1 & 3 & 0 \\\\ 2 & 1 & 3 \\
 The solution is $x_1 = -23/(-15) = 23/15$, $x_2 = 1/(-15) = -1/15$, $x_3 = -26/(-15) = 26/15$.`,
           `## Theoretical Significance
 
-@academic[rule_corollary_plain:Cramer's rule proves that each solution component is a rational function of the matrix entries and the right-hand side entries.]@
-
-@academic[fact,aside:true,width:35%:Maclaurin had the rule first
-Colin Maclaurin's Treatise of Algebra, printed in 1748, two years after his death, already solves systems in 2 and 3 unknowns this way. Cramer's book of 1750 stated the rule for any number of unknowns, with a rule for the signs, and his name stuck.]@
-
-This has consequences in pure algebra and in sensitivity analysis, where it shows how solutions respond to perturbations in the data. As a computational method, however, it requires $n + 1$ determinant evaluations, making it far more expensive than [Gaussian elimination](!/linear-algebra/linear-systems/gaussian-elimination) for large systems.
+@academic[fact,id:cramer-rational:Each solution component is a rational function of the data
+Solving a system looks like a process, not a formula. By Cramer's rule each $x_k$ is one determinant divided by another, and a determinant is built from the entries by additions and multiplications alone. So the solution is reached with the four operations of arithmetic: no roots and no limits can appear.
+---
+builton: Cramer's rule | /linear-algebra/definitions#cramers_rule
+builton: Determinant | /linear-algebra/definitions#determinant
+summary: By Cramer's rule each unknown is a quotient of two determinants of the data.
+===
+The formula has consequences in pure algebra and in sensitivity analysis, where it shows how solutions respond to perturbations in the data. As a computational method, however, it requires $n + 1$ determinant evaluations, making it far more expensive than [Gaussian elimination](!/linear-algebra/linear-systems/gaussian-elimination) for large systems.]@
 
 The ratios in the rule were written down before determinants had a name or a notation. Early statements spelled out each numerator and each denominator as a sum of signed products of coefficients, six products for three unknowns, and left the reader to follow the pattern of signs to larger systems. The theory of determinants later grew out of exactly these sums.`,
           <DiagramFrame
@@ -2253,6 +2259,7 @@ The ratios in the rule were written down before determinants had a name or a not
         link:sectionsContent.obj1.link,
         content:[
           <ConceptIntro key={'obj1-intro'} data={conceptIntro} />,
+          <Theorem key={'thm-cramers-rule'} id="cramers-rule" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to solve a system with Cramer's rule](!/linear-algebra/linear-systems/methods/cramers-rule) →@`,
         ]
     },
@@ -2286,6 +2293,7 @@ The ratios in the rule were written down before determinants had a name or a not
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-inverse-columns-solve'} id="inverse-columns-solve" data={pageTheorems} components={THEOREM_COMPONENTS} />,
                   <div key={'unit-adjugate'} dangerouslySetInnerHTML={{ __html: demoUnits.adjugate }} />,
           `The same warning applies here: exact, illuminating, and far too expensive to use beyond small matrices.`,
         ]
@@ -2315,6 +2323,8 @@ The ratios in the rule were written down before determinants had a name or a not
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-wronskian-test'} id="wronskian-test" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule1,
           <DiagramFrame
             key={'obj5-diagram'}
             id="wronskian-steps"

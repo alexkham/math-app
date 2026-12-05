@@ -1706,8 +1706,6 @@ $$\\binom{m+n}{r} = \\sum_{k=0}^{r} \\binom{m}{k} \\binom{n}{r-k}.$$
 @academic[formulas_link:Browse all combinatorics formulas
 /combinatorics/formulas]@
 
-@academic[fact,aside:true,width:35%:Found in China in 1303
-Zhu Shijie wrote this identity in his Jade Mirror of the Four Unknowns in 1303, together with a drawing of the triangle. Vandermonde published it in 1772, about 470 years later, and the name stayed with him.]@
 
 Choosing $r$ items from the disjoint union of an $m$-set and an $n$-set partitions according to how many of the chosen items come from each side.
 
@@ -1766,8 +1764,6 @@ The diagonals of the triangle hold familiar sequences:
 • The third contains the triangular numbers $1, 3, 6, 10, \\ldots$
 • The fourth contains the tetrahedral numbers $1, 4, 10, 20, \\ldots$
 
-@academic[fact,aside:true,width:35%:Odd entries draw Sierpiński's triangle
-Shade the odd entries and the triangle fills with blank triangles inside blank triangles, the fractal Sierpiński described in 1915. By Lucas' theorem, $\\binom{n}{k}$ is odd exactly when every binary digit $1$ of $k$ is also a $1$ of $n$, so in row $64 = 1000000_2$ only the two end entries are odd.]@
 
 Sums along the shallow diagonals — diagonals that move one step down and one step left at each entry — produce the Fibonacci numbers.
 

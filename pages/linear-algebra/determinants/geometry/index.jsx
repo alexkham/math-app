@@ -820,6 +820,9 @@ import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet
 import laDeterminantsNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/linear-algebra-determinants'
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import AreaScaling from '@/app/components/page-components/rules/pictures/AreaScaling'
 
 // FeatureMatrix 2026-11-14: replaces the table obj7Table ("Area and Volume Formulas from Determinants"); converted from the table's own cells.
 const fm_obj7Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Shape","features":[{"id":"c1","name":"Formula","type":"text"},{"id":"c2","name":"Matrix columns","type":"text"}],"items":[{"id":"r1","name":"Parallelogram (2D)","values":{"c1":"|det(A)|","c2":"the two spanning vectors u, v"}},{"id":"r2","name":"Triangle (2D)","values":{"c1":"½ · |det(A)|","c2":"edge vectors from one vertex to the other two"}},{"id":"r3","name":"Parallelepiped (3D)","values":{"c1":"|det(A)|","c2":"the three spanning vectors a, b, c"}},{"id":"r4","name":"Tetrahedron (3D)","values":{"c1":"⅙ · |det(A)|","c2":"edge vectors from one vertex to the other three"}}]};
@@ -847,6 +850,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/linear-algebra/determinants/geometry')
 
   const keyWords = [
   "geometric interpretation determinant",
@@ -1282,14 +1287,14 @@ When $\\det(A) = 0$, the map collapses at least one dimension entirely. The imag
   },
   obj4: {
     title: `Orientation`,
-    content: `The sign of the determinant carries information that the absolute value discards.
-
-@academic[rule_plain:A positive determinant means the linear map preserves the orientation of $\\mathbb{R}^n$; a negative determinant means it reverses orientation.]@
-
-@academic[fact,aside:true,width:35%:A left hand turns right through 4D
-No rotation of space turns a left glove into a right one, since every rotation has determinant $+1$ and a mirror has $-1$. With a fourth axis it works: the half-turn $\\operatorname{diag}(-1, 1, 1, -1)$ in the plane of axes $1$ and $4$ has determinant $+1$, yet on ordinary space it acts as the mirror $x_1 \\mapsto -x_1$.]@
-
-In two dimensions, orientation is the sense of rotation. A positively oriented pair of vectors goes counterclockwise; a negatively oriented pair goes clockwise. A linear map with $\\det(A) > 0$ sends every counterclockwise pair to another counterclockwise pair. A map with $\\det(A) < 0$ flips counterclockwise to clockwise.
+    content: `@academic[fact,id:negative-det-reverses-orientation:A negative determinant means the map reverses orientation
+The sign of a number seems to say nothing about shape. For the determinant it does. Interchanging two columns of $A$ changes the sign of $\\det A$ and mirrors the figure that the columns span, so a negative value marks a map that turns a counterclockwise order into a clockwise one. A positive determinant keeps the orientation of $\\mathbb{R}^n$.
+---
+builton: Determinant | /linear-algebra/definitions#determinant
+builton: Orientation | /linear-algebra/definitions#orientation
+summary: $\\det A > 0$ keeps orientation, $\\det A < 0$ reverses it.
+===
+The sign of the determinant carries information that the absolute value discards. In two dimensions, orientation is the sense of rotation. A positively oriented pair of vectors goes counterclockwise; a negatively oriented pair goes clockwise. A linear map with $\\det(A) > 0$ sends every counterclockwise pair to another counterclockwise pair. A map with $\\det(A) < 0$ flips counterclockwise to clockwise.]@
 
 In three dimensions, orientation is handedness. The standard basis is right-handed. A transformation with positive determinant sends right-handed triples to right-handed triples; a transformation with negative determinant sends them to left-handed triples.
 
@@ -1312,7 +1317,7 @@ When $\\det(A) = 0$, orientation is undefined. The map crushes the space down to
 
 The [multiplicative property](!/linear-algebra/determinants/properties) $\\det(AB) = \\det(A)\\det(B)$ [takes on a clean geometric reading](https://linearalgebranotes.com/matrices/determinant#rule-product) in this context.
 
-@academic[rule_plain:Composing two linear maps multiplies their volume-scaling factors: if $A$ scales volumes by $|\\det(A)|$ and $B$ scales by $|\\det(B)|$, then $AB$ scales by $|\\det(A)| \\cdot |\\det(B)|$.]@
+By [the product rule](!/linear-algebra/determinants/properties#det-of-product), composing two linear maps multiplies their volume-scaling factors: if $A$ scales volumes by $|\\det(A)|$ and $B$ scales by $|\\det(B)|$, then $AB$ scales by $|\\det(A)| \\cdot |\\det(B)|$.
 
 The orientation effects compose as well — two orientation-reversing maps compose to an orientation-preserving one, matching the sign rule $(-1)(-1) = +1$.
 
@@ -1378,8 +1383,7 @@ Given four vertices in $\\mathbb{R}^3$, pick one as the origin and form the thre
 @academic[formula_callout:tetrahedron_volume_via_determinant|Tetrahedron Volume via Determinant|$$V = \\frac{1}{6} \\left| \\det\\!\\begin{pmatrix} \\mathbf{e}_1 & \\mathbf{e}_2 & \\mathbf{e}_3 \\end{pmatrix} \\right|$$]@
 @academic[formulas_link:/linear-algebra/formulas#tetrahedron_volume_via_determinant]@
 
-@academic[fact,aside:true,width:35%:Empty of grid points, yet any volume
-A triangle whose only points with whole-number coordinates are its three corners always has area $\\frac{1}{2}$. In space this fails: the tetrahedron with corners $(0,0,0)$, $(1,0,0)$, $(0,1,0)$, $(1,1,r)$ holds no other such point, yet its determinant is $r$ and its volume $\\frac{r}{6}$, as large as wanted.]@
+
 
 where $\\mathbf{e}_1, \\mathbf{e}_2, \\mathbf{e}_3$ are the edge vectors arranged as columns. The factor $\\frac{1}{6}$ arises because [a tetrahedron occupies one-sixth of the parallelepiped](https://linearalgebranotes.com/vectors/scalar-triple-product#facts) spanned by its three edges.
 
@@ -1719,6 +1723,7 @@ $$\\frac{1}{2}\\left|\\det\\begin{pmatrix} 3 & 2 \\\\ 4 & -1 \\end{pmatrix}\\rig
 
    return {
   props: {
+    pageTheorems,
     pitfallData,
     signedAreaCases,
     detSignCases,
@@ -1745,7 +1750,9 @@ $$\\frac{1}{2}\\left|\\det\\begin{pmatrix} 3 & 2 \\\\ 4 & -1 \\end{pmatrix}\\rig
 
  const figureTheme = { title: '#06357A', parentBg: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
-export default function DeterminantGeometryPage({ pitfallData,signedAreaCases, detSignCases, detScaleCases, 
+const THEOREM_COMPONENTS = { MatrixSteps, AreaScaling }
+
+export default function DeterminantGeometryPage({ pageTheorems, pitfallData,signedAreaCases, detSignCases, detScaleCases, 
    seoData,
    sectionsContent,
    introContent,
@@ -1890,6 +1897,7 @@ For $A = \\begin{pmatrix} 1 & 3 \\\\ 4 & 0 \\end{pmatrix}$, the determinant is $
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-det-volume-scaling'} id="det-volume-scaling" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrameV2
             key={'obj3-diagram'}
             id="determinant-volume-scaling-cases"

@@ -1889,8 +1889,6 @@ Speed is the size of the velocity, $|s'(t)|$; it carries no direction, while vel
 
 The third derivative $s'''(t)$ is jerk: the rate of change of acceleration. Jerk is felt physically as a sudden push or lurch—smooth motion has low jerk, while abrupt starts and stops produce high jerk. Elevator design, roller coaster engineering, and vehicle ride comfort all involve controlling jerk.
 
-@academic[fact,aside:true,width:35%:Why bends start with a spiral
-Joining straight track directly to a circular bend would make the sideways acceleration jump from $0$ to $\\frac{v^2}{R}$ in an instant, an infinite jerk. Railways and highways insert a spiral whose curvature grows in proportion to distance, so the acceleration builds at a steady rate.]@
 
 Jerk also appears where the speed never changes. A train running at constant speed $v$ along straight track has no acceleration at all. On a circular bend of radius $R$ it has a sideways acceleration of $\\frac{v^2}{R}$, directed toward the centre of the circle, which passengers feel as a push toward the outside of the bend. Somewhere between the straight and the bend that acceleration has to appear, and the rate at which it appears is a jerk.
 
@@ -2018,8 +2016,6 @@ $$\\frac{d^n}{dx^n}[x^m] = \\frac{m!}{(m-n)!}\\, x^{m-n} \\quad (n \\leq m)$$
 
 The coefficient $\\frac{m!}{(m-n)!}$ is the falling factorial, counting the multipliers accumulated over $n$ applications of the power rule.
 
-@academic[fact,aside:true,width:35%:Half a derivative brings in $\\pi$
-With factorials extended to fractions, $\\left(\\frac{1}{2}\\right)! = \\frac{\\sqrt{\\pi}}{2}$, and the formula gives $\\frac{d^{1/2}}{dx^{1/2}}[x] = \\frac{2\\sqrt{x}}{\\sqrt{\\pi}}$. Applying the same half-derivative once more gives exactly $1$, the ordinary derivative of $x$.]@
 
 Once the pattern is written as a single formula, the order $n$ looks like any other number in it. The question of what a derivative of order $\\frac{1}{2}$ would mean was asked almost as soon as the notation existed: in 1695 L'Hôpital put it to Leibniz in a letter, and Leibniz answered that it led to a paradox from which useful consequences would one day be drawn. An answer needs factorials of numbers that are not whole, and the gamma function supplies them.
 

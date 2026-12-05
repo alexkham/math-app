@@ -128,8 +128,6 @@ const ciTwoRulesTable = ciTableOpen(['position n', 'rule 1: double each time', '
 
 Formally, a sequence is a function $f: \\mathbb{N} \\to \\mathbb{R}$ — it takes a natural number and returns a real number. The function viewpoint makes precise what "ordered list" means: two sequences are equal exactly when $a_n = b_n$ for every index $n$.
 
-@academic[fact,aside:true,width:35%:$1, 2, 4, 8, 16$, then $31$
-Mark $n$ points on a circle and join every pair by a chord, with no three chords meeting at one point. For $n = 1$ to $5$ the circle falls into $1, 2, 4, 8, 16$ regions, but for $n = 6$ into $31$: the count is $\\binom{n}{4} + \\binom{n}{2} + 1$, not $2^{n-1}$.]@
 
 A sequence can be **finite** (a fixed number of terms, such as $3, 7, 11, 15$) or **infinite** (continuing without end, such as $1, 4, 9, 16, \\ldots$). The ellipsis signals that the pattern continues, though what "the pattern" is must be stated explicitly — the sequence $1, 2, 4, \\ldots$ could be [powers](!/algebra/powers) of $2$, or the start of something else entirely.
 
@@ -181,8 +179,6 @@ A **recursive** definition computes each term from one or more previous terms, t
 
 The trade-off is direct access versus structural transparency. An explicit formula lets you jump to any term instantly. A recursive rule reveals how the sequence builds on itself — each term emerges from the ones before it — but forces you to compute terms in order.
 
-@academic[fact,aside:true,width:35%:A simple rule no one can prove ends
-Halve an even term; triple an odd term and add $1$. Started at $27$, this recursion climbs as high as $9232$ and needs $111$ steps to reach $1$, and no one has proved that every starting value reaches $1$ at all.]@
 
 Some sequences admit both forms. The [arithmetic sequence](!/algebra/sequences/arithmetic) $2, 5, 8, 11, \\ldots$ can be written explicitly as $a_n = 3n - 1$ or recursively as $a_1 = 2$, $a_n = a_{n-1} + 3$. Others, like the sequence of [prime numbers](!/algebra/sequences/prime-numbers), have no known closed-form expression and resist explicit formulation entirely.
 
@@ -692,8 +688,6 @@ export default function SequencesPage({ pitfallData,formulaSummaryData,faqQuesti
         lead: `A sequence can stop after finitely many terms or go on forever — and "…" only works once the rule is known.`,
         content: [
           `A sequence can be **finite** (a fixed number of terms, such as $3, 7, 11, 15$) or **infinite** (continuing without end, such as $1, 4, 9, 16, \\ldots$). The ellipsis signals that the pattern continues, though what "the pattern" is must be stated explicitly — the sequence $1, 2, 4, \\ldots$ could be [powers](!/algebra/powers) of $2$, or the start of something else entirely.`,
-          `@academic[fact,aside:true,width:35%:$1, 2, 4, 8, 16$, then $31$
-Mark $n$ points on a circle and join every pair by a chord, with no three chords meeting at one point. For $n = 1$ to $5$ the circle falls into $1, 2, 4, 8, 16$ regions, but for $n = 6$ into $31$: the count is $\\binom{n}{4} + \\binom{n}{2} + 1$, not $2^{n-1}$.]@`,
         ],
       },
       {

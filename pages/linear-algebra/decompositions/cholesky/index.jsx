@@ -1798,6 +1798,8 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import laDecompNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/linear-algebra-decompositions'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 
 
 
@@ -1819,6 +1821,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/linear-algebra/decompositions/cholesky')
 const keyWords = [
   "Cholesky decomposition",
   "Cholesky factorization",
@@ -2161,8 +2165,6 @@ const sectionsContent = {
 
 where $L$ is lower [triangular](!/linear-algebra/matrix/types) with strictly positive diagonal entries. The matrix $L$ is the Cholesky factor — the matrix "square root" of $A$ in the sense that $A$ is reconstructed by multiplying $L$ by its own [transpose](!/linear-algebra/matrix/operations).
 
-@academic[rule_theorem_plain:The factorization is unique: for a given symmetric positive definite $A$, there is exactly one lower triangular $L$ with positive diagonal satisfying $A = LL^T$.]@
-
 The convention can also be written $A = R^TR$ with $R = L^T$ upper triangular — the choice between lower and upper is a matter of convention.`,
     before: ``,
     after: ``,
@@ -2234,7 +2236,8 @@ The convention can also be written $A = R^TR$ with $R = L^T$ upper triangular �
   },
   obj2: {
     title: `Existence: Symmetric Positive Definite Matrices`,
-    content: `@academic[rule_theorem_plain:The Cholesky factorization exists if and only if $A$ is symmetric and positive definite.]@
+    content: ``,
+    contentAfterRule1: `
 
 Symmetry means $A = A^T$. Positive definiteness means $\\mathbf{x}^TA\\mathbf{x} > 0$ for every nonzero vector $\\mathbf{x}$.
 
@@ -2321,12 +2324,15 @@ For large symmetric positive definite systems, Cholesky is the fastest direct so
   },
   obj6: {
     title: `No Pivoting Needed`,
-    content: `@academic[rule_theorem_plain:Unlike LU, the Cholesky algorithm never requires row swaps. Positive definiteness guarantees that the quantity under the square root is strictly positive at every step — no zero or negative pivots can occur.]@
-
-@academic[fact,aside:true,width:35%:The diagonal of $A$ caps every entry of $L$
-The diagonal of $LL^T = A$ reads $a_{ii} = l_{i1}^2 + l_{i2}^2 + \\cdots + l_{ii}^2$, a sum of squares, so no entry in row $i$ of $L$ can exceed $\\sqrt{a_{ii}}$ in size. The numbers cannot grow out of control, which is why skipping row swaps costs no accuracy.]@
-
-This makes the algorithm simpler (no [permutation matrix](!/linear-algebra/matrix/types#12) to track), more stable (no near-zero pivots to amplify errors), and more predictable (the algorithm either runs to completion or breaks down, with no ambiguity).
+    content: `@academic[fact,id:cholesky-no-permutation-matrix:Cholesky needs no permutation matrix
+LU factorization often comes with a permutation matrix, $PA = LU$. Cholesky has none: for a positive definite matrix the quantity under the square root is strictly positive at every step, so the order of the rows never has to change.
+---
+builton: Cholesky factorization | /linear-algebra/definitions#cholesky_factorization
+builton: Positive definite matrix | /linear-algebra/definitions#positive_definite_matrix
+builton: LU decomposition | /linear-algebra/definitions#lu_decomposition
+summary: Cholesky factors a positive definite matrix without any permutation.
+===
+This makes the algorithm simpler (no [permutation matrix](!/linear-algebra/matrix/types#12) to track), more stable (no near-zero pivots to amplify errors), and more predictable (the algorithm either runs to completion or breaks down, with no ambiguity).]@
 
 If the algorithm encounters a non-positive value under the square root, the matrix is not positive definite. The breakdown happens at the first index $j$ where the leading $j \\times j$ principal submatrix fails to be positive definite. This makes Cholesky an efficient positive definiteness test: [attempt the factorization and check whether it succeeds](https://calculatematrix.com/matrix-calculators/cholesky-decomposition#how-to-use).
 
@@ -2339,7 +2345,8 @@ If the algorithm encounters a non-positive value under the square root, the matr
     title: `Cholesky as a Positive Definiteness Test`,
     content: `The Cholesky algorithm tests positive definiteness as a side effect of factoring.
 
-@academic[rule_theorem_plain:If $A = LL^T$ completes with all diagonal entries of $L$ strictly positive, $A$ is positive definite. If the algorithm breaks down at any step, $A$ is not positive definite.]@
+`,
+    contentAfterRule2: `
 
 This is often more practical than computing all [eigenvalues](!/linear-algebra/eigen) (also $O(n^3)$ but with a larger constant) or checking all leading principal minors (which requires $n$ [determinant](!/linear-algebra/determinants) computations).
 
@@ -2352,8 +2359,7 @@ The test is binary: the factorization either succeeds or fails. When it succeeds
     title: `Where Cholesky Appears`,
     content: `Symmetric positive definite matrices appear throughout applied mathematics, and Cholesky is the default solver for all of them.
 
-@academic[fact,aside:true,width:35%:Invented for surveyors' least squares
-André-Louis Cholesky, a French artillery officer and surveyor, devised the method by 1910 to solve the normal equations of least-squares adjustments in map-making. He was killed in the First World War in 1918, and a fellow officer published the method in 1924.]@
+
 
 The [normal equations](!/linear-algebra/orthogonality/least-squares) $A^TA\\hat{\\mathbf{x}} = A^T\\mathbf{b}$ produce a symmetric positive definite matrix $A^TA$ (when $A$ has full column [rank](!/linear-algebra/matrix/rank)). Cholesky on $A^TA$ [solves least squares](https://calculatematrix.com/linear-systems/least-squares-solver#algorithm), though [QR](!/linear-algebra/decompositions/qr) is preferred for numerical stability.
 
@@ -2366,7 +2372,8 @@ Stiffness matrices in finite element analysis are symmetric positive definite. N
   },
   obj9: {
     title: `Cholesky and LU: The Relationship`,
-    content: `@academic[rule_theorem_plain:For a symmetric positive definite matrix, [LU](!/linear-algebra/decompositions/lower-upper) factorization without pivoting always succeeds and produces $A = L_U D L_U^T$, where $L_U$ is unit lower triangular and $D$ is diagonal with positive entries.]@
+    content: ``,
+    contentAfterRule3: `
 
 This is the $LDL^T$ decomposition.
 
@@ -2688,6 +2695,7 @@ $$x_1 = \\frac{0 - 1 + 1}{2} = 0$$`, `And $A(0, 1, 1)^T = (0, 6, 7)^T = \\mathbf
 
   return {
   props:{
+    pageTheorems,
     choleskyFactorAnatomy,
     choleskyLoop,
     pitfallData,
@@ -2712,7 +2720,9 @@ $$x_1 = \\frac{0 - 1 + 1}{2} = 0$$`, `And $A(0, 1, 1)^T = (0, 6, 7)^T = \\mathbf
    }
 const hierarchyTheme = { title: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
-export default function PageTemplate({ choleskyFactorAnatomy, choleskyLoop, pitfallData,choleskyLevels, 
+const THEOREM_COMPONENTS = { MatrixSteps }
+
+export default function PageTemplate({ pageTheorems, choleskyFactorAnatomy, choleskyLoop, pitfallData,choleskyLevels, 
   seoData,
   sectionsContent,
   introContent,
@@ -2762,7 +2772,7 @@ export default function PageTemplate({ choleskyFactorAnatomy, choleskyLoop, pitf
         id: 'kind',
         lead: `The Cholesky factor is a single matrix, and there is only one of it.`,
         content: [
-          `@academic[rule_theorem_plain:The factorization is unique: for a given symmetric positive definite $A$, there is exactly one lower triangular $L$ with positive diagonal satisfying $A = LL^T$.]@`,
+          <Theorem key={'thm-cholesky-unique'} id="cholesky-unique" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `The convention can also be written $A = R^TR$ with $R = L^T$ upper triangular — the choice between lower and upper is a matter of convention.`,
           <div key={'unit-choleskyDone'} dangerouslySetInnerHTML={{ __html: demoUnits.choleskyDone }} />,
           `A symmetric positive definite matrix is exactly one that can be written this way.`,
@@ -2825,6 +2835,8 @@ export default function PageTemplate({ choleskyFactorAnatomy, choleskyLoop, pitf
         title:sectionsContent.obj2.title,
         link:sectionsContent.obj2.link,
         content:[
+          <Theorem key={'thm-cholesky-exists'} id="cholesky-exists" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
           sectionsContent.obj2.content,
           <DiagramFrame
             key={'obj2-diagram'}
@@ -2897,6 +2909,8 @@ export default function PageTemplate({ choleskyFactorAnatomy, choleskyLoop, pitf
         title:sectionsContent.obj7.title,
         link:sectionsContent.obj7.link,
         content:[
+          <Theorem key={'thm-cholesky-definiteness-test'} id="cholesky-definiteness-test" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule2,
           sectionsContent.obj7.content,
                   <div key={'unit-test'} dangerouslySetInnerHTML={{ __html: demoUnits.test }} />,
           `Testing by attempting the factorisation is cheaper than computing eigenvalues and gives a definite answer either way.`,
@@ -2915,6 +2929,8 @@ export default function PageTemplate({ choleskyFactorAnatomy, choleskyLoop, pitf
         title:sectionsContent.obj9.title,
         link:sectionsContent.obj9.link,
         content:[
+          <Theorem key={'thm-ldlt-without-pivoting'} id="ldlt-without-pivoting" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj9.contentAfterRule3,
           sectionsContent.obj9.content,
           <DiagramFrameV2
             key={'obj9-diagram'}

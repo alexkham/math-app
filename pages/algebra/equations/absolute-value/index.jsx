@@ -619,8 +619,6 @@ Squaring both sides removes all absolute value bars at once, producing the equat
     title: `Equations with Multiple Absolute Value Terms`,
     content: `Equations containing two or more absolute value terms — such as $|x - 1| + |x + 3| = 8$ — cannot be handled by a single case split. Each absolute value expression changes its behavior at a critical point where the expression inside equals zero, and the equation must be analyzed separately on each interval defined by these critical points.
 
-@academic[fact,aside:true,width:35%:A whole interval of solutions
-Between $-3$ and $1$ the two distances always add up to $4$, the gap between the critical points. So $|x - 1| + |x + 3| = 4$ is solved by every $x$ in $[-3, 1]$: infinitely many solutions from two linear pieces.]@
 
 For $|x - 1| + |x + 3| = 8$, the critical points are $x = 1$ and $x = -3$. These divide the number line into three intervals: $x < -3$, $-3 \\leq x \\leq 1$, and $x > 1$. On each interval, every absolute value expression has a definite sign, so the piecewise definition removes the bars entirely.
 

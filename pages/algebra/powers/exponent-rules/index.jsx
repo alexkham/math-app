@@ -621,8 +621,6 @@ Counting factors shows why the exponents multiply. The power $(x^3)^4$ is four c
 
 This rule must not be confused with stacked exponents. The notation $a^{m^n}$ means $a^{(m^n)}$, evaluated from the top down — it is not the same as $(a^m)^n = a^{mn}$. For example, $2^{3^2} = 2^9 = 512$, while $(2^3)^2 = 2^6 = 64$.
 
-@academic[fact,aside:true,width:35%:A tower of five 2s
-Grouped from the bottom, five $2$s give $(((2^2)^2)^2)^2 = 2^{16} = 65536$. Stacked as a tower, the same five $2$s give $2^{65536}$, a number with 19,729 digits: each level becomes the exponent of the next.]@
 
 The gap between the two readings widens quickly as more exponents are stacked. With four $2$s, grouping from the bottom gives $((2^2)^2)^2 = 2^{2 \\cdot 2 \\cdot 2} = 2^8 = 256$, because the power of a power rule only multiplies the exponents. Read from the top, the stack gives $2^{2^{2^2}} = 2^{2^4} = 2^{16} = 65536$, because each result becomes the exponent of the level below it.
 

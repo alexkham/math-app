@@ -2001,8 +2001,6 @@ $$e^{i\\theta} = \\cos\\theta + i\\sin\\theta$$
 
 The formula asserts an equality between an exponential expression and a trigonometric one. On the left, the base $e$ — the fundamental constant of calculus, approximately $2.71828$ — is raised to an imaginary power $i\\theta$. On the right, ordinary cosine and sine combine with the [imaginary unit](!/complex-numbers/imaginary-numbers) to form a complex number.
 
-@academic[fact,aside:true,width:35%:$i^i$ is a real number
-Raising both sides of $e^{i\\pi/2} = i$ to the power $i$ gives $i^i = e^{i \\cdot i\\pi/2} = e^{-\\pi/2} \\approx 0.2079$. The other angles of $i$, $\\frac{\\pi}{2} + 2\\pi k$, give infinitely many values $e^{-\\pi/2 - 2\\pi k}$, and every one of them is real.]@
 
 The equation holds for every real value of $\\theta$. When $\\theta = 0$, both sides equal $1$. When $\\theta = \\pi/2$, the left side is $e^{i\\pi/2}$ and the right side is $\\cos(\\pi/2) + i\\sin(\\pi/2) = 0 + i = i$. The formula claims these are equal, and they are.
 
@@ -2066,8 +2064,6 @@ $$e^{i\\pi} + 1 = 0$$
 
 Each constant emerged from different mathematical needs: $e$ from growth and limits, $i$ from algebraic completeness, $\\pi$ from measurement of circles, $1$ and $0$ from the structure of arithmetic itself. That a single equation links all five suggests deep unity beneath apparently disparate branches of mathematics.
 
-@academic[fact,aside:true,width:35%:The logarithm of $-1$ was once disputed
-Leibniz and Johann Bernoulli argued in letters over $\\ln(-1)$, and Bernoulli held that it was $0$, like $\\ln 1$. Euler settled it with this identity: $e^{i\\pi} = -1$ makes $\\ln(-1) = i\\pi$, and adding full turns gives infinitely many values $i\\pi + 2\\pi k i$.]@
 
 Mathematicians and physicists routinely cite Euler's identity as the most beautiful formula ever discovered. Richard Feynman called its parent, Euler's formula, "the most remarkable formula in mathematics." The equation appears on countless posters, t-shirts, and tattoos — a rare piece of abstract mathematics that captures popular imagination.
 

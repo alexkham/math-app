@@ -1977,9 +1977,7 @@ Inverse trigonometric identities like $\\sin^{-1}(x) + \\cos^{-1}(x) = \\frac{\\
 
      product_sum:{
       title:'Product-to-Sum Identities',
-      before:`@academic[fact,aside:true,width:35%:Multiplying with cosines
-In the 1580s, before logarithms, Tycho Brahe's observatory multiplied long numbers with $\\cos a \\cos b = \\frac{1}{2}\\left(\\cos(a - b) + \\cos(a + b)\\right)$. Each factor is read as a cosine from a table; two look-ups, an addition and a halving then give the product.]@
-
+      before:`
 Product-to-Sum Identities transform products of trigonometric functions into sums or differences of simpler trigonometric expressions. They're special because they convert multiplication (which is complex) into addition (which is simpler), essentially "unpacking" products into linear combinations. These identities arise from algebraically manipulating angle sum and difference formulas.
       
       `,
@@ -1992,9 +1990,7 @@ Product-to-Sum Identities transform products of trigonometric functions into sum
 
      sum_product:{
       title:`Sum-to-Product Identities`,
-      before:`@academic[fact,aside:true,width:35%:Piano tuners listen to this identity
-Notes of $440$ and $444$ hertz played together give $2\\cos(4\\pi t)\\sin(884\\pi t)$: one $442$-hertz tone whose loudness swells and fades $4$ times a second. Tuners count these beats and turn the peg until they stop.]@
-
+      before:`
 Sum-to-Product Identities convert sums and differences of trigonometric functions into products of simpler expressions. They're special because they perform the reverse operation of product-to-sum identities, transforming linear combinations into multiplicative forms. These identities emerge from reversing the algebraic manipulation of angle sum formulas. They're valuable for factoring trigonometric expressions, solving equations where products reveal common factors, analyzing wave interference where constructive and destructive patterns create amplitude modulation, and in acoustics for understanding how combined frequencies create beats and harmonics.
       
       `,

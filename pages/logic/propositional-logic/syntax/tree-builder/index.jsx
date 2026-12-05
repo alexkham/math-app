@@ -272,8 +272,7 @@ The analyze button forces a fresh parse and rebuild of the syntax tree and truth
 
     obj7: {
       title: `What Is a Syntax Tree in Logic?`,
-      content: `@academic[fact,aside:true,width:35%:Frege's formulas branched like trees
-In his 1879 Begriffsschrift, Frege wrote formulas not in a line but as diagrams of strokes, each conditional splitting into an upper and a lower branch. The nesting showed at a glance, yet readers found it hard, and the one-line notation of Peano and Russell replaced it.]@
+      content: `
 
 A syntax tree, also called a parse tree or formation tree, is a data structure that represents the grammatical structure of a well-formed formula. In **propositional logic**, every compound proposition can be decomposed into a tree whose internal nodes are logical connectives and whose leaves are atomic propositions.
 

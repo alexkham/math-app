@@ -880,6 +880,8 @@ import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet
 import laEigenNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/linear-algebra-eigen'
 import TheoremCard from '@/app/components/infographics/TheoremCard/TheoremCard'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 
 // FeatureMatrix 2026-11-14: replaces the table obj3Table ("Computing the Characteristic Polynomial: 2×2"); converted from the table's own cells.
 const fm_obj3Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Discriminant Δ = tr(A)² − 4·det(A)","features":[{"id":"c1","name":"Eigenvalue type","type":"text"},{"id":"c2","name":"Independent real eigenvectors","type":"text"}],"items":[{"id":"r1","name":"Δ > 0","values":{"c1":"two distinct real eigenvalues","c2":"2 — always [diagonalizable](!/linear-algebra/eigen/diagonalization)"}},{"id":"r2","name":"Δ = 0","values":{"c1":"one repeated real eigenvalue","c2":"1 or 2 — diagonalizable only when A = λ · I (otherwise defective)"}},{"id":"r3","name":"Δ < 0","values":{"c1":"[complex](!/linear-algebra/eigen/complex) conjugate pair a ± bi","c2":"0 real (one conjugate pair of complex eigenvectors over ℂ)"}}]};
@@ -915,6 +917,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/linear-algebra/eigen/characteristic-equation')
 const keyWords = [
   "characteristic equation",
   "characteristic polynomial",
@@ -1331,7 +1335,7 @@ It is a polynomial of degree $n$ in the variable $\\lambda$.
 
 For an $n \\times n$ matrix, $p(\\lambda)$ has degree $n$ with leading term $(-1)^n \\lambda^n$. The constant term is $p(0) = \\det(A)$ — the determinant of the matrix itself. The coefficient of $\\lambda^{n-1}$ is $(-1)^{n-1}\\text{tr}(A)$, [connecting the next-to-leading term](https://linearalgebranotes.com/eigen/characteristic-polynomial#rule-trace-coefficient) to the [trace](!/linear-algebra/matrix/trace).
 
-@academic[rule_theorem_plain:The eigenvalues are precisely the roots of $p(\\lambda) = 0$.]@
+[The eigenvalues are precisely the roots](!#eigenvalue-iff-det-zero) of $p(\\lambda) = 0$.
 
 [Every root is an eigenvalue, and every eigenvalue is a root](https://linearalgebranotes.com/eigen/characteristic-polynomial#rule-roots). The characteristic polynomial packages the entire eigenvalue structure of the matrix into a single algebraic expression.`,
     before: ``,
@@ -1386,11 +1390,15 @@ For $A = \\begin{pmatrix} 2 & 1 & 0 \\\\ 0 & 3 & 1 \\\\ 0 & 0 & 1 \\end{pmatrix}
 @academic[formula_callout:Computing the Characteristic Polynomial: 3×3
 $$p(\\lambda) = (2 - \\lambda)(3 - \\lambda)(1 - \\lambda)$$]@
 
-The eigenvalues are $\\lambda = 1, 2, 3$ — readable directly from the diagonal.
-
-@academic[rule_plain:For triangular matrices, the characteristic polynomial always factors as the product of the diagonal terms, making the eigenvalues visible by inspection.]@
-
-For non-triangular $3 \\times 3$ matrices, [the cubic must be factored](https://calculatematrix.com/matrix-calculators/eigenvalues#algorithm) by finding rational roots (testing factors of the constant term), by inspection, or by the cubic formula.`,
+@academic[fact,id:triangular-eigenvalues-diagonal:The eigenvalues of a triangular matrix are its diagonal entries
+Finding eigenvalues usually means solving a polynomial equation. For a triangular matrix nothing has to be solved: $A - \\lambda I$ is triangular as well, so its determinant is the product $(a_{11} - \\lambda) \\cdots (a_{nn} - \\lambda)$, and the roots can be read from the diagonal.
+---
+builton: Eigenvalue | /linear-algebra/definitions#eigenvalue
+builton: Triangular matrix | /linear-algebra/definitions#triangular_matrix
+builton: The determinant of a triangular matrix | /linear-algebra/determinants/properties#det-triangular
+summary: For a triangular matrix the characteristic polynomial is already factored.
+===
+The eigenvalues are $\\lambda = 1, 2, 3$ — readable directly from the diagonal. For non-triangular $3 \\times 3$ matrices, [the cubic must be factored](https://calculatematrix.com/matrix-calculators/eigenvalues#algorithm) by finding rational roots (testing factors of the constant term), by inspection, or by the cubic formula.]@`,
     before: ``,
     after: ``,
     link: ``,
@@ -1399,11 +1407,9 @@ For non-triangular $3 \\times 3$ matrices, [the cubic must be factored](https://
     title: `Larger Matrices`,
     content: `For an $n \\times n$ matrix, the characteristic polynomial has degree $n$, and finding its roots becomes increasingly difficult as $n$ grows.
 
-@academic[rule_theorem:Abel–Ruffini theorem
-There is no general closed-form formula for roots of polynomials of degree $5$ or higher (Abel-Ruffini theorem), so explicit factoring is limited to small matrices or matrices with special structure.]@
+`,
+    contentAfterRule1: `So the roots of a characteristic polynomial can be found by hand only for small matrices or matrices with special structure.
 
-@academic[fact,aside:true,width:35%:Root finders compute eigenvalues
-Every polynomial $\\lambda^n + c_{n-1}\\lambda^{n-1} + \\cdots + c_0$ is, up to sign, the characteristic polynomial of its companion matrix: $1$s just below the diagonal and $-c_0, \\ldots, -c_{n-1}$ down the last column. The roots functions of MATLAB and NumPy run the idea backwards, finding a polynomial's roots as that matrix's eigenvalues.]@
 
 [Diagonal](!/linear-algebra/matrix/types) and [triangular](!/linear-algebra/matrix/types) matrices are immediate: the eigenvalues are the diagonal entries. Block triangular matrices factor block by block: the characteristic polynomial is the product of the characteristic polynomials of the diagonal blocks.
 
@@ -1418,7 +1424,7 @@ For general large matrices, eigenvalues are computed numerically by iterative al
 
 If $p(\\lambda) = (\\lambda - 2)^3(\\lambda + 1)$, then $\\lambda = 2$ has algebraic multiplicity $3$ and $\\lambda = -1$ has algebraic multiplicity $1$. The algebraic multiplicities of all eigenvalues sum to $n$ — the degree of the polynomial — when complex roots are included.
 
-@academic[rule_theorem_plain:The algebraic multiplicity is an upper bound for the geometric multiplicity: $1 \\leq m_g(\\lambda) \\leq m_a(\\lambda)$.]@
+[The algebraic multiplicity is an upper bound for the geometric multiplicity](!#geometric-le-algebraic): $1 \\leq m_g(\\lambda) \\leq m_a(\\lambda)$.
 
 @academic[pitfall,aside:true,width:35%:Assuming a double root gives two eigenvectors
 Counting a double root as two independent eigenvectors fails for $A = \\begin{pmatrix} 2 & 1 \\\\ 0 & 2 \\end{pmatrix}$: $p(\\lambda) = (\\lambda - 2)^2$, but $A - 2I = \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$ has only one free variable. The eigenspace $E_2$ is the line through $(1, 0)^T$, so $m_a = 2$ while $m_g = 1$.
@@ -1463,8 +1469,6 @@ In both cases the reduced matrix keeps a single nonzero row, which encodes one e
 
 where $O$ is the zero matrix and $\\lambda$ is replaced by $A$ (with constant terms multiplied by $I$).
 
-@academic[fact,aside:true,width:35%:Cayley checked only two sizes
-Cayley published the theorem in 1858 after checking it for $2 \\times 2$ and $3 \\times 3$ matrices, and wrote that a general proof did not seem necessary. Hamilton had met the quaternion case earlier; the first proof for every size came from Frobenius in 1878.]@
 
 For example, if $p(\\lambda) = \\lambda^2 - 5\\lambda + 6$, then $A^2 - 5A + 6I = O$. This can be rearranged to express $A^{-1}$ as a polynomial in $A$: $A^{-1} = \\frac{1}{6}(5I - A)$ (provided $\\det(A) = 6 \\neq 0$). More generally, [the Cayley-Hamilton theorem guarantees](https://linearalgebranotes.com/eigen/cayley-hamilton-theorem#rule-inverse-polynomial) that, whenever $A$ is invertible, $A^{-1}$ can be written as a polynomial in $A$ of degree at most $n - 1$.
 
@@ -1740,6 +1744,7 @@ $$A\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix} = \\begin{pmatrix} 5 \\\\ 10 \\end{p
 
    return {
   props: {
+    pageTheorems,
     findEigenvectorSteps,
     pitfallData,
       cayleyHamiltonApply,
@@ -1764,7 +1769,9 @@ $$A\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix} = \\begin{pmatrix} 5 \\\\ 10 \\end{p
    }
 const theoremTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' }
 
-export default function CharacteristicEquationPage({ findEigenvectorSteps, pitfallData,cayleyHamiltonApply, 
+const THEOREM_COMPONENTS = { MatrixSteps }
+
+export default function CharacteristicEquationPage({ pageTheorems, findEigenvectorSteps, pitfallData,cayleyHamiltonApply, 
   seoData,
   sectionsContent,
   introContent,
@@ -1847,6 +1854,7 @@ export default function CharacteristicEquationPage({ findEigenvectorSteps, pitfa
         link:sectionsContent.obj1.link,
         content:[
           <ConceptIntro key={'obj1-intro'} data={conceptIntro} />,
+          <Theorem key={'thm-eigenvalue-iff-det-zero'} id="eigenvalue-iff-det-zero" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {
@@ -1917,6 +1925,8 @@ export default function CharacteristicEquationPage({ findEigenvectorSteps, pitfa
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-abel-ruffini'} id="abel-ruffini" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule1,
           <DiagramFrame
             key={'feature-matrix-eigenvalues-by-structure'}
             id="eigenvalues-by-matrix-structure"
@@ -1935,6 +1945,7 @@ export default function CharacteristicEquationPage({ findEigenvectorSteps, pitfa
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-geometric-le-algebraic'} id="geometric-le-algebraic" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <div key={'unit-repeatedRoot'} dangerouslySetInnerHTML={{ __html: demoUnits.repeatedRoot }} />,
           `Algebraic multiplicity counts the root; how many independent eigenvectors it brings is a separate question.`,
         ]

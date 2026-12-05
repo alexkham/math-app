@@ -3019,6 +3019,16 @@ import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb'
 import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import IntroSection from '@/app/components/page-components/section/IntroContentSection'
 import Sections from '@/app/components/page-components/section/Sections'
+import { withFactsSection } from '@/app/components/page-components/facts/FactsList'
+import { withRulesSection } from '@/app/components/page-components/rules/RulesList'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import InverseRoutes from '@/app/components/page-components/rules/pictures/InverseRoutes'
+import InverseTwice from '@/app/components/page-components/rules/pictures/InverseTwice'
+import RowEquivalence from '@/app/components/page-components/rules/pictures/RowEquivalence'
+import ReducesToIdentity from '@/app/components/page-components/rules/pictures/ReducesToIdentity'
+import ConditionMap from '@/app/components/page-components/rules/theorem/ConditionMap'
+import CancelFactor from '@/app/components/page-components/rules/pictures/CancelFactor'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 import SectionTableOfContents from '@/app/components/page-components/section/SectionTableofContents'
 import '../../../pages.css'
 import Head from 'next/head'
@@ -3080,6 +3090,11 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageFacts } = await import('@/app/utils/getPageFacts.mjs')
+  const pageFacts = getPageFacts('/linear-algebra/matrix/inverse')
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageRules, pageTheorems } = await getPageRuleData('/linear-algebra/matrix/inverse')
+
 const keyWords = [
   'inverse matrix',
   'matrix inverse',
@@ -3675,13 +3690,9 @@ For $A = \\begin{pmatrix} 1 & 3 \\\\ 2 & 7 \\end{pmatrix}$, the determinant is $
     title: `When Does the Inverse Exist?`,
     content: `The invertible matrix theorem [collects a list of conditions that are all equivalent](https://linearalgebranotes.com/matrices/invertible-matrix-theorem#rule-imt) for an $n \\times n$ matrix $A$. Each approaches invertibility from a different angle — algebraic, geometric, computational, spectral — but they are all either simultaneously true or simultaneously false.
 
-@academic[formula_callout:invertible_matrix_theorem|Invertible Matrix Theorem|$$\\begin{aligned} \\text{For } A \\in \\mathbb{R}^{n \\times n}, \\text{ the following are equivalent:} & \\\\ (1)\\ A \\text{ is invertible} \\quad (2)\\ \\det(A) \\neq 0 \\quad (3)\\ \\operatorname{rank}(A) = n & \\\\ (4)\\ \\text{columns of } A \\text{ are linearly independent} & \\\\ (5)\\ \\text{rows of } A \\text{ are linearly independent} & \\\\ (6)\\ \\text{columns of } A \\text{ span } \\mathbb{R}^n \\quad (7)\\ \\text{columns form a basis of } \\mathbb{R}^n & \\\\ (8)\\ A\\mathbf{x} = \\mathbf{0} \\text{ has only the trivial solution} & \\\\ (9)\\ A\\mathbf{x} = \\mathbf{b} \\text{ has a unique solution for every } \\mathbf{b} & \\\\ (10)\\ \\operatorname{Null}(A) = \\{\\mathbf{0}\\} & \\\\ (11)\\ \\operatorname{rref}(A) = I \\quad (12)\\ A \\text{ is a product of elementary matrices} & \\\\ (13)\\ 0 \\text{ is not an eigenvalue of } A & \\end{aligned}$$]@
+`,
+    contentPower: `
 @academic[formulas_link:/linear-algebra/formulas#invertible_matrix_theorem]@
-
-@academic[fact,aside:true,width:35%:A random matrix is invertible
-Fill a matrix with numbers drawn at random from an interval and it is invertible with probability $1$: the singular ones all satisfy the one equation $\\det(A) = 0$, a surface with no volume in the space of entries. With entries only $0$ or $1$ the odds turn: just $6$ of the $16$ such $2 \\times 2$ matrices are invertible.]@
-
-$A$ is invertible. The [determinant](!/linear-algebra/determinants) $\\det(A) \\neq 0$. The [rank](!/linear-algebra/matrix/rank) of $A$ equals $n$. The columns of $A$ are [linearly independent](!/linear-algebra/vector-spaces/linear-independence). The rows of $A$ are linearly independent. The columns of $A$ [span](!/linear-algebra/vector-spaces/span) $\\mathbb{R}^n$. The columns of $A$ form a [basis](!/linear-algebra/vector-spaces/basis) for $\\mathbb{R}^n$. The homogeneous system $Ax = \\mathbf{0}$ has only the trivial solution. The system $Ax = \\mathbf{b}$ has a unique solution for every $\\mathbf{b} \\in \\mathbb{R}^n$. The [null space](!/linear-algebra/vector-spaces/fundamental-spaces) of $A$ is $\\{\\mathbf{0}\\}$. The [reduced row echelon form](!/linear-algebra/linear-systems/echelon-form) of $A$ is $I$. The matrix $A$ is a product of elementary matrices. Zero is not an [eigenvalue](!/linear-algebra/eigen) of $A$.
 
 The power of this theorem is that proving any one condition automatically establishes all the others. Checking the determinant is often the fastest single test, but in large-scale computation, rank determination via row reduction is more practical.`,
     before: ``,
@@ -3696,6 +3707,9 @@ The power of this theorem is that proving any one condition automatically establ
 @academic[formulas_link:/linear-algebra/formulas#inverse_via_row_reduction]@
 
 [Each row operation is left-multiplication by an elementary matrix](https://linearalgebranotes.com/matrices/elementary-matrix#rule-left-multiplication). If the sequence of operations is $E_1, E_2, \\dots, E_k$, then $E_k \\cdots E_2 E_1 A = I$, which means $A^{-1} = E_k \\cdots E_2 E_1$. Applying the same operations to $I$ produces exactly this product.
+
+`,
+    contentWorked: `
 
 ## Worked Example
 
@@ -3730,8 +3744,6 @@ Reading the right half once the left half is triangular, after the second step, 
 
 The reduction ran in two stages. The first two steps cleared the entries below the diagonal and left an upper triangular left half with ones on the diagonal. The last two steps worked upward from row $3$ and cleared the entries above the diagonal, and every operation was applied to the whole row of six entries. Multiplying $A$ by the final right half returns $I$, which confirms the result.
 
-@academic[rule_plain:If at any point during reduction the left half develops a row of all zeros, $A$ is singular and no inverse exists.]@
-
 To compute the inverse of a specific matrix with each step shown, use the [matrix calculator](!/linear-algebra/calculators/matrix).`,
     before: ``,
     after: ``,
@@ -3761,14 +3773,16 @@ For $3 \\times 3$ and larger matrices, [the adjugate formula remains exact and f
     title: `Properties of the Inverse`,
     content: `The inverse satisfies a collection of identities that mirror and extend the familiar rules for reciprocals of real numbers.
 
-Applying the inverse twice recovers the original:
+The inverse has the following basic properties.
 
-@academic[formula_callout:inverse_involution|Inverse Involution|$$(A^{-1})^{-1} = A$$]@
+`,
+    contentReverse: `
 @academic[formulas_link:/linear-algebra/formulas#inverse_involution]@
 
 [The inverse of a product reverses the order](https://linearalgebranotes.com/matrices/inverse#rule-product):
 
-@academic[formula_callout:inverse_of_product|Inverse of Product|$$(AB)^{-1} = B^{-1} A^{-1}$$]@
+`,
+    contentAfterProduct: `
 @academic[formulas_link:/linear-algebra/formulas#inverse_of_product]@
 
 @academic[pitfall,aside:true,width:35%:Keeping the order in a product
@@ -3807,6 +3821,22 @@ This follows immediately from the [multiplicative property](!/linear-algebra/det
     after: ``,
     link: ``,
   },
+  objCancel: {
+    title: `Cancellation`,
+    content: `For real numbers, $ab = ac$ and $a \\neq 0$ imply $b = c$. The analogous implication fails for matrices. For
+$$A = \\begin{pmatrix} 1 & 2 \\\\ 2 & 4 \\end{pmatrix}, \\quad B = \\begin{pmatrix} 2 & -4 \\\\ -1 & 2 \\end{pmatrix}, \\quad C = O,$$
+one has $AB = O = AC$, although $A \\neq O$ and $B \\neq C$. Thus a nonzero matrix cannot, in general, be cancelled.
+
+The appropriate hypothesis is invertibility.
+
+`,
+    contentEquations: `
+
+The same reasoning is used to solve matrix equations. If $A$ is invertible, the equation $AX = M$ has the unique solution $X = A^{-1}M$, and the equation $XA = M$ has the unique solution $X = MA^{-1}$. In general, $A^{-1}M \\neq MA^{-1}$.`,
+    before: ``,
+    after: ``,
+    link: ``,
+  },
   obj7: {
     title: `Solving Systems with the Inverse`,
     content: `When $A$ is invertible, the system $Ax = \\mathbf{b}$ has the unique solution
@@ -3825,7 +3855,14 @@ The formula $\\mathbf{x} = A^{-1}\\mathbf{b}$ is most valuable as a theoretical 
   },
   obj8: {
     title: `Inverses of Special Matrix Types`,
-    content: `Several matrix types have inverses with guaranteed structure, and some are trivially cheap to compute.
+    content: `@academic[fact,id:identity-self-inverse:$I$ is its own inverse
+Inverses usually take work to find. For the identity there is nothing to do: $I \\cdot I = I$ is exactly the condition $AB = BA = I$ with $A = B = I$. It plays the role of the number $1$, and $1^{-1} = 1$.
+---
+builton: Identity matrix | /linear-algebra/definitions#identity_matrix
+builton: Inverse matrix | /linear-algebra/definitions#inverse_matrix
+similar: Only a square matrix can have an inverse | #inverse-square-only
+===
+Several matrix types have inverses with guaranteed structure, and some are trivially cheap to compute. The cheapest case of all is the identity, whose inverse needs no computation.]@
 
 A [diagonal](!/linear-algebra/matrix/types) matrix $D = \\text{diag}(d_1, \\dots, d_n)$ is invertible if and only if every diagonal entry is nonzero, and its inverse simply reciprocates each entry:
 
@@ -3882,8 +3919,6 @@ The inverse is not the entry-by-entry reciprocal. The matrix $A^{-1}$ is not obt
     title: `When Not to Compute the Inverse`,
     content: `The formula $\\mathbf{x} = A^{-1}\\mathbf{b}$ is clean on paper but misleading as a computational strategy. In almost every practical setting, solving $Ax = \\mathbf{b}$ by row reduction or LU decomposition is faster and more numerically stable than computing $A^{-1}$ first and then multiplying.
 
-@academic[fact,aside:true,width:35%:Fractions in, trillions out
-The Hilbert matrix, with entries $\\frac{1}{i + j - 1}$, has an inverse made entirely of whole numbers, and for the $10 \\times 10$ one the largest is $3{,}480{,}673{,}996{,}800$. Rounding errors in the entries get multiplied by numbers that large, so a computer carrying 16 digits can lose about 13 of them.]@
 
 Row reduction requires roughly $\\frac{2}{3}n^3$ operations to factor a system. Computing the full inverse requires roughly $2n^3$ operations — three times the cost — and introduces additional rounding error in floating-point arithmetic. When multiple systems with the same $A$ need to be solved, the LU factorization should be computed once and reused, not replaced by an explicit inverse.
 
@@ -4224,6 +4259,9 @@ $$A^{-1} = \\frac{1}{1}\\operatorname{adj}(A) = \\begin{pmatrix} 2 & -1 \\\\ -5 
 
   return {
   props: {
+    pageFacts,
+    pageRules,
+    pageTheorems,
     inverseRowReductionTrace,
     inverseRowReductionSteps,
     proofStepsData2,
@@ -4255,7 +4293,10 @@ $$A^{-1} = \\frac{1}{1}\\operatorname{adj}(A) = \\begin{pmatrix} 2 & -1 \\\\ -5 
    }
 
 
-export default function MatrixInversePage({ inverseRowReductionTrace, inverseRowReductionSteps, proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,inverseMethodDecision, inverse2x2Strip, seoData, sectionsContent, introContent, invertibilityRing, inverseProperties, specialInverses, obj9Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+// Picture components the theorem tabs of this page may use.
+const THEOREM_COMPONENTS = { InverseRoutes, InverseTwice, RowEquivalence, ReducesToIdentity, ConditionMap, CancelFactor, MatrixSteps }
+
+export default function MatrixInversePage({ pageFacts, pageRules, pageTheorems, inverseRowReductionTrace, inverseRowReductionSteps, proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,inverseMethodDecision, inverse2x2Strip, seoData, sectionsContent, introContent, invertibilityRing, inverseProperties, specialInverses, obj9Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -4312,7 +4353,15 @@ export default function MatrixInversePage({ inverseRowReductionTrace, inverseRow
         lead: `What is lost: many nonzero matrices have no inverse, and only square matrices can have one.`,
         content: [
           `Every nonzero number has a reciprocal, but the matrix with rows $(1, 2)$ and $(2, 4)$ is not zero and still has no inverse — its second row is a multiple of the first. Which matrices are invertible is settled in [when does the inverse exist](!/linear-algebra/matrix/inverse#3).`,
-          `The inverse is defined only for square matrices. A rectangular matrix cannot satisfy $AA^{-1} = A^{-1}A = I$ because $\\text{rank}(A) \\le \\min(m, n)$, so at least one of the products ($m \\times m$ or $n \\times n$) has rank too low to be an identity. One-sided inverses (left or right) can exist for rectangular matrices with full column or full row [rank](!/linear-algebra/matrix/rank), but the two-sided inverse is a strictly square concept.`,
+          `@academic[fact,id:inverse-square-only:Only a square matrix can have an inverse
+An inverse must give $AB = I$ and $BA = I$. If $A$ is $m \\times n$ with $m < n$, then $BA$ is $n \\times n$ but its rank is at most $m$, so it cannot be $I_n$. The same argument works for $m > n$ with $AB$.
+---
+builton: Inverse matrix | /linear-algebra/definitions#inverse_matrix
+builton: Rank | /linear-algebra/definitions#rank
+similar: $I$ is its own inverse | #identity-self-inverse
+summary: For a non-square $A$, one of $AB$ and $BA$ has rank too low to be an identity.]@
+
+One-sided inverses (left or right) can exist for rectangular matrices with full column or full row [rank](!/linear-algebra/matrix/rank), but the two-sided inverse is a strictly square concept.`,
         ],
       },
       {
@@ -4380,6 +4429,8 @@ export default function MatrixInversePage({ inverseRowReductionTrace, inverseRow
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-invertible-matrix-theorem'} id="invertible-matrix-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentPower,
           <DiagramFrame
             key={'obj3-diagram'}
             id="invertibility-equivalence"
@@ -4398,6 +4449,8 @@ export default function MatrixInversePage({ inverseRowReductionTrace, inverseRow
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-row-equivalence-invertible-factor'} id="row-equivalence-invertible-factor" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentWorked,
           <DiagramFrame
             key={'obj4-row-trace'}
             id="inverse-row-reduction-trace"
@@ -4440,6 +4493,10 @@ export default function MatrixInversePage({ inverseRowReductionTrace, inverseRow
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-inverse-properties'} id="inverse-of-inverse-transpose-scalar" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentReverse,
+          <Theorem key={'thm-inverse-of-product'} id="inverse-of-product" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterProduct,
           <DiagramFrame
             key={'proof-steps-inverse-of-product-proof'}
             id="inverse-of-product-proof"
@@ -4472,6 +4529,16 @@ export default function MatrixInversePage({ inverseRowReductionTrace, inverseRow
             <PropertyLawCard data={inverseProperties} theme="navy" />
           </DiagramFrame>,
           `@academic[punchline:The inverse follows the rules of reciprocals except that order matters: to undo a product, undo the last factor first.]@`,
+        ]
+    },
+    {
+        id:'cancellation',
+        title:sectionsContent.objCancel.title,
+        link:sectionsContent.objCancel.link,
+        content:[
+          sectionsContent.objCancel.content,
+          <Theorem key={'thm-cancellation-invertible'} id="cancellation-invertible" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.objCancel.contentEquations,
         ]
     },
     {
@@ -4638,6 +4705,9 @@ export default function MatrixInversePage({ inverseRowReductionTrace, inverseRow
 
 ]
 
+  // Facts section goes right before the FAQ, in the side menu too.
+  const pageSections = withFactsSection(withRulesSection(genericSections, pageRules), pageFacts)
+
   return (
    <>
  <Head>
@@ -4692,7 +4762,7 @@ export default function MatrixInversePage({ inverseRowReductionTrace, inverseRow
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Inverse of a Matrix</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={pageSections}
     showSecondaryNav={true}
          secondaryNavMode="siblings"  // or "children"
          secondaryNavTitle="More in this Section"
@@ -4711,7 +4781,7 @@ export default function MatrixInversePage({ inverseRowReductionTrace, inverseRow
         />
    <br/>
    <br/>
-   <Sections sections={genericSections}/>
+   <Sections sections={pageSections}/>
    <br/>
    <br/>
    <br/>

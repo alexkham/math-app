@@ -952,6 +952,8 @@ import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet
 import laSystemsNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/linear-algebra-linear-systems'
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 
 // FeatureMatrix 2026-11-14: replaces the table obj10Table ("Computational Cost"); converted from the table's own cells.
 const fm_obj10Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Phase or method (n × n system)","features":[{"id":"c1","name":"Approximate operation count","type":"text"},{"id":"c2","name":"Comment","type":"text"}],"items":[{"id":"r1","name":"Forward elimination (produces REF)","values":{"c1":"~ (2/3) n³","c2":"dominant cost of Gaussian elimination"}},{"id":"r2","name":"Back substitution after REF","values":{"c1":"~ n²","c2":"negligible compared to forward elimination"}},{"id":"r3","name":"Gauss-Jordan (forward + backward to RREF)","values":{"c1":"~ n³","c2":"backward pass adds up to roughly 50% to the forward pass"}},{"id":"r4","name":"Computing [A⁻¹](!/linear-algebra/matrix/inverse) explicitly, then x = A⁻¹b","values":{"c1":"~ 2 n³","c2":"roughly 3× the cost of direct elimination"}},{"id":"r5","name":"[Cramer's rule](!/linear-algebra/determinants/applications)","values":{"c1":"(n + 1) determinants, each O(n³) via row reduction","c2":"orders of magnitude slower than elimination for large n; cofactor-expansion routes are O(n!), astronomically slow"}}]};
@@ -989,6 +991,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/linear-algebra/linear-systems/gaussian-elimination')
 const keyWords = [
   "Gaussian elimination",
   "row reduction",
@@ -1346,8 +1350,7 @@ const ciStairTable = ciTableOpen(['original system', 'equivalent staircase syste
 const sectionsContent = {
   obj1: {
     title: `The Goal`,
-    content: `@academic[fact,aside:true,width:35%:Elimination on a counting board
-The Chinese Nine Chapters on the Mathematical Art, compiled by the 1st century AD, lays out a system as columns of rods on a board, in effect an augmented matrix, and eliminates column against column, some 1,700 years before Gauss. The subtractions produce negative numbers, so the same chapter gives rules for them.]@
+    content: `
 
 The input is an augmented matrix $[A \\mid \\mathbf{b}]$ representing a linear system $A\\mathbf{x} = \\mathbf{b}$. The output is an equivalent system — [one with exactly the same solution set](https://linearalgebranotes.com/systems/elementary-row-operations#rule-solution-set) — in a form simple enough that the solution can be read off directly or obtained with minimal effort.
 
@@ -1371,7 +1374,7 @@ Row scaling ($kR_i \\to R_i$, $k \\neq 0$): multiply every entry in a row by a n
 
 Row addition ($R_i + cR_j \\to R_i$): add $c$ times row $j$ to row $i$, replacing row $i$ with the result. This is the operation that actually eliminates entries — by choosing $c$ appropriately, a targeted entry becomes zero.
 
-@academic[rule_theorem_plain:Each operation is reversible: swapping the same pair undoes the swap, scaling by $1/k$ undoes scaling by $k$, and subtracting $c$ times row $j$ from row $i$ undoes the addition. Reversibility guarantees that no solutions are created or lost.]@
+Each operation is reversible: swapping the same pair undoes the swap, scaling by $1/k$ undoes scaling by $k$, and subtracting $c$ times row $j$ from row $i$ undoes the addition. Reversibility guarantees that no solutions are created or lost. See [the rule on elementary operations](!#elementary-changes-equivalent).
 
 Each operation also corresponds to left-multiplication by an [elementary matrix](!/linear-algebra/matrix/operations), connecting the algorithm to the theory of [matrix factorization](!/linear-algebra/decompositions).`,
     before: ``,
@@ -1439,7 +1442,7 @@ Move one column to the right and one row down, and repeat the process on the sub
 
 The number of pivots equals the [rank](!/linear-algebra/matrix/rank) of the coefficient matrix. Pivot columns correspond to determined variables (pivot variables) whose values are fixed once the free variables are assigned. Free columns correspond to free variables (parameters) that can take any real value.
 
-@academic[rule_theorem_plain:If every column of $A$ is a pivot column, the system has no free variables and the solution (if it exists) is unique. If at least one column is free, the solution set (if nonempty) is infinite, parametrized by the free variables.]@
+If every column of $A$ is a pivot column, the system has no free variables and the solution (if it exists) is unique. If at least one column is free, the solution set (if nonempty) is infinite, parametrized by the free variables. See [the number of solutions](!/linear-algebra/linear-systems/solvability#number-of-solutions).
 
 The distinction between pivot and free columns is the structural core of the algorithm — it determines both the form and the dimension of the solution set.`,
     before: ``,
@@ -1579,8 +1582,7 @@ These costs are dramatically better than the alternatives for large systems. [Cr
     title: `Partial Pivoting`,
     content: `In exact arithmetic, any nonzero entry can serve as a pivot. In floating-point arithmetic, the choice matters. A very small pivot amplifies rounding errors — dividing by a number close to zero magnifies any imprecision in the numerator.
 
-@academic[fact,aside:true,width:35%:One tiny pivot, a wrong answer
-Solve $10^{-20}x_1 + x_2 = 1$, $x_1 + x_2 = 2$ in double precision without a swap: the multiplier $10^{20}$ swamps the second row, and the computer returns $x_1 = 0$, although the true value is $1$ to twenty decimal places. Swapping the rows first gives $x_1 = x_2 = 1$.]@
+
 
 Partial pivoting addresses this by modifying the pivot selection step. At each stage, instead of using whatever nonzero entry happens to sit in the pivot position, the algorithm scans the entries below (and including) the current position in the pivot column and swaps the row with the largest absolute value into the pivot position. [This keeps the multipliers](https://linearalgebranotes.com/systems/partial-pivoting#rule-multipliers-bounded) $-a_{ij}/a_{pj}$ small, which limits the accumulation of rounding error.
 
@@ -1922,6 +1924,7 @@ $$\\xrightarrow{R_2 - 2R_1} \\left(\\begin{array}{cc|c} 1 & 1 & 2 \\\\ 0 & 0 & 0
 
 return {
   props:{
+    pageTheorems,
     backSubstitutionSteps,
     uniqueSolutionTrace,
     pitfallData,
@@ -1947,7 +1950,9 @@ return {
    }
 
 // export default function PageTemplate({seoData,sectionsContent , introContent}) {
-export default function GaussianEliminationPage({ backSubstitutionSteps, uniqueSolutionTrace, pitfallData,rowOperationTree, 
+const THEOREM_COMPONENTS = { MatrixSteps }
+
+export default function GaussianEliminationPage({ pageTheorems, backSubstitutionSteps, uniqueSolutionTrace, pitfallData,rowOperationTree, 
   seoData,
   sectionsContent,
   introContent,
@@ -2002,8 +2007,6 @@ export default function GaussianEliminationPage({ backSubstitutionSteps, uniqueS
         lead: `Going further, to reduced row echelon form, makes the solution visible without back substitution.`,
         content: [
           `Optionally, the reduction can continue to reduced row echelon form (RREF), where each leading entry is $1$ and is the only nonzero entry in its column. In RREF, the solution is visible by inspection.`,
-          `@academic[fact,aside:true,width:35%:Elimination on a counting board
-The Chinese Nine Chapters on the Mathematical Art, compiled by the 1st century AD, lays out a system as columns of rods on a board, in effect an augmented matrix, and eliminates column against column, some 1,700 years before Gauss. The subtractions produce negative numbers, so the same chapter gives rules for them.]@`,
         ],
       },
       {
@@ -2035,6 +2038,7 @@ The Chinese Nine Chapters on the Mathematical Art, compiled by the 1st century A
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-elementary-changes-equivalent'} id="elementary-changes-equivalent" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'feature-matrix-gaussian-elimination-three-elementary-row-matrix'}
             id="gaussian-elimination-three-elementary-row-matrix"

@@ -1228,8 +1228,6 @@ export async function getStaticProps(){
     title: `What is a Function`,
     content: `A function is a rule that assigns exactly one output to each input. The input is a value chosen from some allowed set, the output is the value the rule produces, and the defining requirement is uniqueness: each input yields one and only one output.
 
-@academic[fact,aside:true,width:35%:Almost no function has a formula
-Formulas are finite strings of symbols, so they can be listed one by one; the functions from $\\mathbb{R}$ to $\\mathbb{R}$ cannot. Nearly every function pairs inputs with outputs in a way no formula can write.]@
 
 This uniqueness is what separates functions from more general relationships. A relationship might associate a single input with multiple outputs — given a person's age, there could be many people with that age. A function cannot do this. Given an input, the output is determined completely. There is no ambiguity, no choice, no list of possibilities.
 
@@ -1249,8 +1247,6 @@ Multiple inputs can share the same output — both $f(2)$ and $f(-2)$ equal $5$ 
 
 The relation $\\{(1, 2), (1, 3), (2, 5)\\}$ is not a function because the input $1$ is paired with two different outputs, $2$ and $3$. There is no single answer to "what output does $1$ produce?" The relation $\\{(1, 2), (2, 3), (3, 5)\\}$ is a function because each input appears exactly once.
 
-@academic[fact,aside:true,width:35%:Only 27 of 512 relations are functions
-On the set $\\{1, 2, 3\\}$ a relation may include any of the $9$ possible pairs, so there are $2^9 = 512$ relations. A function picks exactly one output for each of the $3$ inputs, which leaves $3^3 = 27$, about one in nineteen.]@
 
 The equation $x^2 + y^2 = 1$ defines a relation: the set of all points on the unit circle. But it is not a function of $x$, because most $x$-values correspond to two $y$-values. At $x = 0$, both $y = 1$ and $y = -1$ satisfy the equation. A function would have to choose one or the other.
 
@@ -1848,8 +1844,6 @@ export default function FunctionsBasicsPage({ gsFigures, pitfallData,functionTop
         lead: `The rule works in one direction only: one input gives one output, but one output may come from many inputs.`,
         content: [
           `Multiple inputs can share the same output — both $f(2)$ and $f(-2)$ equal $5$ in the example above — and this is perfectly acceptable. The restriction runs only one direction: one input, one output. The reverse, one output coming from multiple inputs, is allowed.`,
-          `@academic[fact,aside:true,width:35%:Almost no function has a formula
-Formulas are finite strings of symbols, so they can be listed one by one; the functions from $\\mathbb{R}$ to $\\mathbb{R}$ cannot. Nearly every function pairs inputs with outputs in a way no formula can write.]@`,
           `Rules that allow several outputs are relations, compared with functions in [functions vs relations](!/functions/basics#2).`,
         ],
       },

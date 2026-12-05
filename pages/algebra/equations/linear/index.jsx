@@ -337,9 +337,7 @@ These two properties generate every valid algebraic step in the solution of a li
 
   obj3: {
     title: `Solving Single-Step and Multi-Step Equations`,
-    content: `@academic[fact,aside:true,width:35%:Algebra is named after this step
-The word algebra comes from al-jabr, Arabic for restoring, in al-Khwarizmi's ninth-century book on equations. It named exactly this move: a subtracted term is removed from one side by adding it to both sides.]@
-
+    content: `
 A single-step equation requires exactly one application of the properties of equality. The equation $x - 9 = 4$ is solved by adding $9$ to both sides, yielding $x = 13$. The equation $-5x = 40$ is solved by dividing both sides by $-5$, yielding $x = -8$. In each case, one operation undoes the one operation binding the variable.
 
 Multi-step equations demand a sequence of operations. Consider $4x - 7 = 2x + 11$. The variable appears on both sides and constants are mixed in. The strategy proceeds in stages: gather all variable terms on one side and all constant terms on the other, then isolate the variable.

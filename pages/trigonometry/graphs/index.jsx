@@ -1530,8 +1530,6 @@ Five key points define one period of the sine curve:
 - $\\left(\\frac{3\\pi}{2}, -1\\right)$ — minimum
 - $(2\\pi, 0)$ — ending zero
 
-@academic[fact,aside:true,width:35%:A slanted cut through a paper tube
-Roll a sheet of paper into a tube, cut through it with one straight slanted cut, and unroll it: the cut edge is a sine wave. Around the tube the height of the cut rises and falls as the sine of the angle, and unrolling turns each angle $\\theta$ into a distance $r\\theta$ along the paper.]@
 
 These five points, evenly spaced at intervals of $\\frac{\\pi}{2}$, are the skeleton of the graph. Connecting them with a smooth curve (not straight lines — the curve has a specific rounded shape, concave down from $0$ to $\\pi$ and concave up from $\\pi$ to $2\\pi$) produces the sine wave.
 
@@ -1638,8 +1636,6 @@ For tangent and cotangent, the form is the same — $y = A\\tan(Bx - C) + D$ —
 
 When $|A| > 1$, the wave is stretched vertically — it oscillates over a larger range. When $0 < |A| < 1$, the wave is compressed — it oscillates over a smaller range. The maximum value of the function is $D + |A|$ and the minimum is $D - |A|$.
 
-@academic[fact,aside:true,width:35%:Silence from an upside-down copy
-Noise-cancelling headphones pick up the outside sound with a microphone and play it back with $A = -1$. Every peak of the noise meets an equal valley, since $\\sin x + (-\\sin x) = 0$, so the two cancel; steady low hums cancel best, because a tiny electronic delay is a small part of their long period.]@
 
 When $A$ is negative, the graph is reflected across the midline. The wave is inverted: what was a peak becomes a valley, and vice versa. For sine, this means the graph starts by going downward instead of upward. For cosine, it starts at a minimum instead of a maximum. The amplitude is still $|A|$ — amplitude measures distance, which is always non-negative.
 
@@ -2438,8 +2434,6 @@ export default function GraphsPage({ pitfallData,formulaSummaryData,phaseShiftBe
         lead: `A shift that repeats some values is not necessarily a period.`,
         content: [
           `Shifting by $\\pi$ keeps the zeros: $\\sin(0 + \\pi) = 0 = \\sin 0$. But $\\sin(\\frac{\\pi}{2} + \\pi) = -1$ while $\\sin\\frac{\\pi}{2} = 1$, so $\\pi$ is not a period.`,
-          `@academic[fact,aside:true,width:35%:A slanted cut through a paper tube
-Roll a sheet of paper into a tube, cut through it with one straight slanted cut, and unroll it: the cut edge is a sine wave. Around the tube the height of the cut rises and falls as the sine of the angle, and unrolling turns each angle $\\theta$ into a distance $r\\theta$ along the paper.]@`,
         ],
       },
       {

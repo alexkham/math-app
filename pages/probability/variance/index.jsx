@@ -1485,8 +1485,6 @@ This measure gives us our first quantitative tool for describing not where a dis
       content:`
 Variance captures how spread out a [random variable's](!/probability/random-variables) outcomes are around its [expected value](!/probability/expected-value). It quantifies the degree of fluctuation, inconsistency, or variability we can expect from the random process.
 
-@academic[fact,aside:true,width:35%:The widest spread on an interval
-A variable that never leaves $[a, b]$ has variance at most $\\frac{(b-a)^2}{4}$, so a score out of 10 has $\\sigma \\le 5$. Only a fair coin between the two ends reaches it: no value lies farther than $\\frac{b-a}{2}$ from the midpoint.]@
 
 When a [random variable](!/probability/random-variables) has low variance, its outcomes cluster tightly near the [mean (expected value)](!/probability/expected-value). Most realizations fall close to what we expect. When variance is high, outcomes scatter widely—some fall far above the mean, others far below, creating unpredictability in individual observations.
 
@@ -1707,8 +1705,6 @@ square:{
       content:`
 The definition of variance requires squaring each deviation before averaging. This choice is not arbitrary—it serves several mathematical and practical purposes.
 
-@academic[fact,aside:true,width:35%:No centre beats the mean
-Measured by squared distance, the mean is the closest single point to $X$: $E[(X - c)^2] = \\mathrm{Var}(X) + (\\mu - c)^2$, so any other centre $c$ adds the square of its miss. The variance is the smallest average that any centre can achieve.]@
 
 First, squaring prevents cancellation. If we simply averaged the raw deviations $(X - \\mu)$ without squaring, positive and negative deviations would cancel each other out, always yielding zero. Squaring ensures all deviations contribute positively to the measure.
 

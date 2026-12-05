@@ -809,8 +809,6 @@ $$g(x) \\leq f(x) \\leq h(x) \\text{ near } a, \\; \\lim_{x \\to a} g(x) = \\lim
 @academic[formulas_link:Browse all limit formulas
 /calculus/formulas]@
 
-@academic[fact,aside:true,width:35%:Archimedes squeezed $\\pi$ with polygons
-Archimedes trapped a circle between an inscribed and a circumscribed $96$-sided polygon, whose perimeters he could compute. That pinned $\\pi$ between $\\frac{223}{71} \\approx 3.1408$ and $\\frac{22}{7} \\approx 3.1429$ more than 2,200 years ago.]@
 
 The function $f$ is trapped between two functions that converge to the same limit. It has nowhere to go but $L$.
 
@@ -827,8 +825,6 @@ The same idea pins down numbers as well as functions. A quantity that cannot be 
     content: `
 Every rule requires component limits to exist. When they don't, the rule cannot be applied directly.
 
-@academic[fact,aside:true,width:35%:Two missing limits can add up to one
-$\\lfloor x \\rfloor$ and $\\lfloor -x \\rfloor$ both jump at $0$, so neither has a limit there, yet for every non-integer $x$ their sum is $-1$. One missing limit cannot be rescued this way: if $f$ and $f + g$ both have limits, so does $g = (f + g) - f$.]@
 
 A failed condition only silences the rule. The rule then gives no value for the limit of the combination, but it does not rule out that such a limit exists either. The combination has to be examined on its own terms, as a single expression rather than as a sum or product of parts.
 

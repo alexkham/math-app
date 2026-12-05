@@ -556,8 +556,6 @@ The formula reveals structure that raw listing obscures. A number with many smal
 
 The same idea says how to build a number with many factors and keep it small: use the smallest primes, and give the larger exponents to the smaller primes. Swapping two exponents so that the larger one sits on the smaller prime keeps the factor count and makes the number smaller: $2 \\cdot 3^2 = 18$ and $2^2 \\cdot 3 = 12$ both have $6$ factors.
 
-@academic[fact,aside:true,width:35%:$720720$ has $240$ factors
-$720720 = 2^4 \\cdot 3^2 \\cdot 5 \\cdot 7 \\cdot 11 \\cdot 13$ has $(4 + 1)(2 + 1)(1 + 1)^4 = 240$ factors, and no smaller number has as many. It is also the smallest number divisible by every whole number from $1$ to $16$.]@
 
 A number with more factors than every smaller number is called highly composite. The first few are $1, 2, 4, 6, 12, 24, 36, 48, 60, 120$, each of them built from the smallest primes with exponents that never increase from one prime to the next. The number $60$, for example, is the smallest number with $12$ factors. Srinivasa Ramanujan studied these numbers in a long paper published in 1915.`,
     before: ``,
@@ -573,9 +571,7 @@ A number with more factors than every smaller number is called highly composite.
 
 @academic[example:Example
 For $n = 12$: the divisors are $1, 2, 3, 4, 6, 12$, and $\\sigma(12) = 1 + 2 + 3 + 4 + 6 + 12 = 28$.]@`,
-    afterFigure: `@academic[fact,aside:true,width:35%:Every even perfect number has one shape
-When $2^p - 1$ is prime, $n = 2^{p-1}(2^p - 1)$ is perfect, since $\\sigma(n) = (2^p - 1) \\cdot 2^p = 2n$; this gives $6$, $28$, $496$ and $8{,}128$. Euclid proved this around 300 BC, and about 2,000 years later Euler showed that every even perfect number has this shape.]@
-
+    afterFigure: `
 @academic[example:Example
 For $n = 6$: the divisors are $1, 2, 3, 6$, and $\\sigma(6) = 1 + 2 + 3 + 6 = 12$. The sum of all divisors is twice the number — but more revealing is that the sum of the proper divisors is $1 + 2 + 3 = 6$, equal to $n$ itself. This makes $6$ a perfect number.]@
 

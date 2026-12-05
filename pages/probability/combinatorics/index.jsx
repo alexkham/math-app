@@ -974,8 +974,6 @@ Standard probability experiments require explicit outcome definitions.
 The same physical experiment can require different counting rules depending on how outcomes are defined.  
 Probability errors often originate from defining the outcome space incorrectly before counting.
 
-@academic[fact,aside:true,width:35%:Photons count without order
-Two photons in two states behave as if the three unordered arrangements were equally likely, each $\\frac{1}{3}$ instead of $\\frac{1}{4}$, $\\frac{1}{2}$, $\\frac{1}{4}$, because identical particles have no first and second (Boseâ€“Einstein statistics). Electrons go further: two of them never share a state.]@
 
 The choice becomes sharper when the objects themselves cannot be told apart. Put two particles into two possible states. Listed in order there are four arrangements, (first, first), (first, second), (second, first) and (second, second); listed without order only three remain: both in the first state, one in each, or both in the second. Coins and dice can always be told apart, at least in principle, so for them the four ordered arrangements are the equally likely ones.
 `,
@@ -1405,9 +1403,7 @@ Under these conditions, probability values are determined entirely by counting â
           >
             <FeatureMatrix data={fm_obj4Table} />
           </DiagramFrame>,
-          `@academic[fact,aside:true,width:35%:Three right of four proves nothing
-A taster guessing at random picks all $4$ milk-first cups with probability $\\frac{1}{70}$, since $\\binom{8}{4} = 70$, but gets at least $3$ right with probability $\\frac{17}{70}$, about one time in four. R. A. Fisher used this count in 1935 to argue that only a perfect score is convincing.]@
-
+          `
 The hypergeometric count also judges claims of skill. In a tasting test, $8$ cups of tea are prepared, $4$ with the milk poured in first and $4$ with the tea poured in first, and the taster, told that there are four of each, picks out the $4$ cups believed to be milk-first. Each possible answer is an unordered selection of $4$ cups out of $8$, and the number of milk-first cups among them is the hypergeometric count of the second row of the table: $4$ items drawn without replacement from $8$, of which $4$ are of the marked type.`,
         ]
     },

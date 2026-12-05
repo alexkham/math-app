@@ -338,8 +338,6 @@ $$\\sqrt[4]{48} = \\sqrt[4]{16 \\cdot 3} = \\sqrt[4]{16} \\cdot \\sqrt[4]{3} = 2
 
 The process uses the product rule from [radical rules](!/algebra/roots/radical-rules). Factor the radicand, separate into two radicals, simplify the perfect power.
 
-@academic[fact,aside:true,width:35%:Most square roots are already simplest
-Of the numbers from $1$ to $100$, $61$ have no square factor other than $1$, so their square roots cannot be simplified. Over all whole numbers the share tends to $\\frac{6}{\\pi^2} \\approx 0.608$: each prime $p$ rules out the multiples of $p^2$, and the product of all the factors $1 - \\frac{1}{p^2}$ equals $\\frac{6}{\\pi^2}$.]@
 
 Not every radicand contains a perfect power to extract. In $30 = 2 \\cdot 3 \\cdot 5$ no prime appears twice, so no factor of $30$ other than $1$ is a perfect square, and $\\sqrt{30}$ is already in simplest form. A square root can be simplified exactly when some prime appears at least twice in the factorization of its radicand.
 
@@ -512,8 +510,6 @@ The result:
 @academic[formula_callout:Rationalizing Higher-Index Denominators
 $$\\frac{\\sqrt[3]{4} - \\sqrt[3]{2} + 1}{3}$$]@
 
-@academic[fact,aside:true,width:35%:A reciprocal with no fraction left
-When $a - b^n = 1$, the denominator disappears entirely. For $\\sqrt[3]{2} - 1$ the product is $2 - 1 = 1$, so $\\frac{1}{\\sqrt[3]{2} - 1} = \\sqrt[3]{4} + \\sqrt[3]{2} + 1 \\approx 3.85$, a plain sum of roots.]@
 
 The same idea works for any index. The factorization $x^n - b^n = (x - b)(x^{n-1} + x^{n-2}b + \\cdots + b^{n-1})$ supplies a multiplier for a denominator $\\sqrt[n]{a} - b$: with $x = \\sqrt[n]{a}$, the product becomes the rational number $a - b^n$. The multiplier has $n$ terms, so the higher the index, the longer the numerator.
 

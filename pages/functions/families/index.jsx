@@ -2516,8 +2516,6 @@ $$f(x) = ax^2 + bx + c$$
 
 where $a \\neq 0$. The [graph](!/functions/graphs) is a parabola.
 
-@academic[fact,aside:true,width:35%:All parabolas are one shape
-Shrinking $y = x^2$ to $\\frac{1}{100}$ of its size in both directions gives exactly $y = 100x^2$, since $(x, x^2)$ lands on $\\left(\\frac{x}{100}, \\frac{x^2}{100}\\right)$. A narrow parabola is a wide one seen from farther away.]@
 
 When $a > 0$, the parabola opens upward with a minimum at the vertex. When $a < 0$, it opens downward with a maximum at the vertex. Larger $|a|$ makes the parabola narrower; smaller $|a|$ makes it wider.
 
@@ -2588,8 +2586,6 @@ When $a > 0$, the function falls on the far left and rises on the far right. Whe
 
 It may have one, two, or three real zeros depending on its specific coefficients.
 
-@academic[fact,aside:true,width:35%:Only three cubic shapes
-Every transformation $a(b(x - h))^3 + k$ of $x^3$ is flat at its centre and never turns, so neither $x^3 - 3x$ nor $x^3 + x$ comes from the parent. After stretches, shifts and reflections, every cubic is one of three: $x^3$, $x^3 - x$ or $x^3 + x$.]@
 
 Cubics have at most two turning points (local maximum and minimum). Some cubics, like $f(x) = x^3$, have no turning points — they increase throughout.
 

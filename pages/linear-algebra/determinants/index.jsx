@@ -671,6 +671,8 @@ import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb'
 import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import IntroSection from '@/app/components/page-components/section/IntroContentSection'
 import Sections from '@/app/components/page-components/section/Sections'
+import { withFactsSection } from '@/app/components/page-components/facts/FactsList'
+import { withRulesSection } from '@/app/components/page-components/rules/RulesList'
 import SectionTableOfContents from '@/app/components/page-components/section/SectionTableofContents'
 import '../../pages.css'
 import Head from 'next/head'
@@ -690,6 +692,8 @@ import FAQSection from '@/app/components/page-components/faq-component/FAQSectio
 // FeatureMatrix 2026-11-14: replaces the table obj8Table ("How Row Operations Affect the Determinant"); converted from the table's own cells.
 const fm_obj8Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Row operation","features":[{"id":"c1","name":"Effect on det(A)","type":"text"},{"id":"c2","name":"Adjustment when reading off det from triangular form","type":"text"}],"items":[{"id":"r1","name":"Swap two rows","values":{"c1":"multiplies det by −1","c2":"flip the sign once per swap"}},{"id":"r2","name":"Multiply a row by k ≠ 0","values":{"c1":"multiplies det by k","c2":"divide the final product by k"}},{"id":"r3","name":"Add a multiple of one row to another","values":{"c1":"leaves det unchanged","c2":"no adjustment"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary: How to Compute a Determinant"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Method","features":[{"id":"c1","name":"Formula / approach","type":"text"},{"id":"c2","name":"Best for","type":"text"},{"id":"c3","name":"Cost","type":"text"}],"items":[{"id":"r1","name":"2×2 formula","values":{"c1":"ad − bc","c2":"every 2×2 case — direct, no tricks needed","c3":"O(1)"}},{"id":"r2","name":"3×3 (first-row expansion or Sarrus)","values":{"c1":"sum of three 2×2 dets with alternating signs; or downward minus upward diagonal products","c2":"3×3 only; Sarrus does not generalize","c3":"O(1)"}},{"id":"r3","name":"Cofactor expansion","values":{"c1":"Σ (−1)$^{i+j}$ aᵢⱼ Mᵢⱼ along any row or column","c2":"small matrices, especially when a row or column has many zeros","c3":"O(n!)"}},{"id":"r4","name":"Row reduction","values":{"c1":"reduce to triangular form, multiply the diagonal, adjust for tracked swaps and scalings","c2":"any matrix 4×4 or larger; the standard general-purpose method","c3":"O(n³)"}}]};
@@ -721,6 +725,11 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageFacts } = await import('@/app/utils/getPageFacts.mjs')
+  const pageFacts = getPageFacts('/linear-algebra/determinants')
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageRules, pageTheorems } = await getPageRuleData('/linear-algebra/determinants')
+
 const keyWords = [
   "determinant",
   "matrix determinant",
@@ -990,10 +999,8 @@ where $M_{1j}$ is the determinant of the $(n-1) \\times (n-1)$ submatrix obtaine
 
 A crucial fact is that the expansion need not use the first row.
 
-@academic[rule_theorem_plain:Expanding along any row or any column gives the same result.]@
+[Expanding along any row or any column gives the same result](!/linear-algebra/determinants/cofactors#cofactor-expansion).
 
-@academic[fact,aside:true,width:35%:Drop the signs and it gets hard
-Fully expanded, the determinant is a sum of $n!$ signed products. Remove every minus sign and the result is the permanent: row additions now change its value, elimination fails, and the best known methods still take more than $2^n$ steps against the determinant's $n^3$.]@
 
 The signed sub-determinants $(-1)^{i+j} M_{ij}$ are called [cofactors](!/linear-algebra/determinants/cofactors), and the freedom to choose the expansion axis is what makes the formula practical: a row or column with many zeros dramatically reduces the number of terms.
 
@@ -1008,7 +1015,7 @@ The recursive nature of this definition means the computational cost grows facto
     title: `Singular and Nonsingular Matrices`,
     content: `The value $\\det(A) = 0$ marks a sharp dividing line. A square matrix with zero determinant is called singular; a square matrix with nonzero determinant is called nonsingular or invertible.
 
-@academic[rule_theorem_plain:When $\\det(A) = 0$, the columns of $A$ are [linearly dependent](!/linear-algebra/vector-spaces/linear-independence) — at least one column can be written as a linear combination of the others.]@
+When $\\det(A) = 0$, the columns of $A$ are [linearly dependent](!/linear-algebra/vector-spaces/linear-independence) — at least one column can be written as a linear combination of the others. This is part of [the invertible matrix theorem](!/linear-algebra/matrix/inverse#invertible-matrix-theorem).
 
 The homogeneous system $Ax = \\mathbf{0}$ [has nontrivial solutions](https://linearalgebranotes.com/systems/homogeneous-systems#rule-nontrivial-iff), the rank of $A$ is strictly less than $n$, and the matrix maps $\\mathbb{R}^n$ onto a lower-dimensional subspace. Geometrically, the transformation collapses at least one dimension, flattening regions of positive volume down to zero volume.
 
@@ -1122,7 +1129,7 @@ The complete set of algebraic [properties](!/linear-algebra/determinants/propert
 
 In two dimensions, $|\\det(A)|$ equals the area of the parallelogram spanned by the columns of $A$. In three dimensions, $|\\det(A)|$ equals [the volume of the parallelepiped spanned by the three column vectors](https://linearalgebranotes.com/vectors/scalar-triple-product#rule-volume), which also equals the scalar triple product $\\mathbf{a} \\cdot (\\mathbf{b} \\times \\mathbf{c})$.
 
-@academic[rule_theorem_plain:In $n$ dimensions, $|\\det(A)|$ is the factor by which the map $x \\mapsto Ax$ scales $n$-dimensional volumes.]@
+In $n$ dimensions, $|\\det(A)|$ is [the factor by which the map scales volumes](!/linear-algebra/determinants/geometry#det-volume-scaling): the map $x \\mapsto Ax$ multiplies every $n$-dimensional volume by it.
 
 The sign carries its own meaning. A positive determinant means the transformation preserves orientation — counterclockwise stays counterclockwise in $\\mathbb{R}^2$, right-handed stays right-handed in $\\mathbb{R}^3$. A negative determinant means orientation is reversed. A zero determinant means the image is lower-dimensional: a $3 \\times 3$ transformation with $\\det = 0$ maps all of $\\mathbb{R}^3$ onto a plane, a line, or a point.
 
@@ -1135,8 +1142,6 @@ Rotation matrices always have determinant $+1$. Reflection matrices always have 
     title: `Determinant-Based Formulas`,
     content: `The determinant is not only a diagnostic tool — it provides closed-form expressions for quantities that might otherwise require iterative procedures.
 
-@academic[fact,aside:true,width:35%:Determinants came before matrices
-Seki Takakazu in Japan in 1683 and Leibniz in Europe in 1693 each found them while eliminating unknowns from systems of equations, as the expression that decides whether the equations can hold together. Matrices became objects of their own only in the 1850s, more than 150 years later.]@
 
 [Cramer's rule](https://linearalgebranotes.com/systems/cramers-rule#rule-cramer) solves a [linear system](!/linear-algebra/linear-systems) $Ax = \\mathbf{b}$ by expressing each component of the solution as a ratio of two determinants: $x_i = \\det(A_i)/\\det(A)$, where $A_i$ is $A$ with its $i$-th column replaced by $\\mathbf{b}$. [The adjugate formula](https://linearalgebranotes.com/matrices/adjugate#rule-inverse-formula) gives the inverse of $A$ as $A^{-1} = \\frac{1}{\\det(A)} \\operatorname{adj}(A)$, writing every entry of the inverse explicitly in terms of cofactors. In the $2 \\times 2$ case, this reduces to the familiar swap-and-negate formula.
 
@@ -1446,6 +1451,9 @@ $$\\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix}, \\quad 1 \\cdot 1 = 1$$`],
 
   return {
   props: {
+    pageFacts,
+    pageRules,
+    pageTheorems,
     determinantMethodSelector,
     pitfallData,
     faqQuestions,
@@ -1471,7 +1479,9 @@ $$\\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix}, \\quad 1 \\cdot 1 = 1$$`],
    }
 const figureTheme = { title: '#06357A', parentBg: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
-export default function DeterminantsPage({ determinantMethodSelector, pitfallData,faqQuestions, detRowOpTree, singularCases,
+const THEOREM_COMPONENTS = { MatrixSteps }
+
+export default function DeterminantsPage({ pageFacts, pageRules, pageTheorems, determinantMethodSelector, pitfallData,faqQuestions, detRowOpTree, singularCases,
   seoData,
   sectionsContent,
   introContent,
@@ -1529,7 +1539,16 @@ export default function DeterminantsPage({ determinantMethodSelector, pitfallDat
       {
         id: 'kind',
         lead: `A determinant is a number, and only square matrices have one.`,
-        content: `It is one real number (or complex number, if the entries are complex) attached to the whole matrix. It is defined only for square matrices — a rectangular matrix has no determinant. The notation $|A|$ is widespread but potentially confusing, since the same vertical bars denote absolute value for real numbers and modulus for complex numbers. When there is any risk of ambiguity, $\\det(A)$ is preferred.`,
+        content: `It is one real number (or complex number, if the entries are complex) attached to the whole matrix.
+
+@academic[fact,id:det-square-only:The determinant is defined only for square matrices
+It feels like any table of numbers should have one. But the determinant measures how a map scales area or volume, and only an $n \\times n$ matrix maps $\\mathbb{R}^n$ to itself, so only then is there a single scale factor to measure.
+---
+builton: Determinant | /linear-algebra/definitions#determinant
+builton: Square matrix | /linear-algebra/definitions#square_matrix
+summary: Only a square matrix maps a space to itself, so only then is there one scale factor.]@
+
+The notation $|A|$ is widespread but potentially confusing, since the same vertical bars denote absolute value for real numbers and modulus for complex numbers. When there is any risk of ambiguity, $\\det(A)$ is preferred.`,
       },
       {
         id: 'caveat',
@@ -1579,6 +1598,15 @@ export default function DeterminantsPage({ determinantMethodSelector, pitfallDat
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-sign-multiplicative'} id="sign-multiplicative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-transposition-swap-values'} id="transposition-swap-values" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-permutation-product-of-transpositions'} id="permutation-product-of-transpositions" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-sign-of-inverse-permutation'} id="sign-of-inverse-permutation" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-volume-function-alternating'} id="volume-function-alternating" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-volume-function-formula'} id="volume-function-formula" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-volume-function-transpose'} id="volume-function-transpose" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-volume-function-exists'} id="volume-function-exists" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-determinant-unique-volume-function'} id="determinant-unique-volume-function" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {
@@ -1741,6 +1769,9 @@ export default function DeterminantsPage({ determinantMethodSelector, pitfallDat
 
 ]
 
+  // Facts section goes right before the FAQ, in the side menu too.
+  const pageSections = withFactsSection(withRulesSection(genericSections, pageRules), pageFacts)
+
   return (
    <>
  <Head>
@@ -1795,7 +1826,7 @@ export default function DeterminantsPage({ determinantMethodSelector, pitfallDat
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Determinants</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={pageSections}
     showSecondaryNav={true}
          secondaryNavMode="siblings"  // or "children"
          secondaryNavTitle="More in this Section"
@@ -1814,7 +1845,7 @@ export default function DeterminantsPage({ determinantMethodSelector, pitfallDat
         />
    <br/>
    <br/>
-   <Sections sections={genericSections}/>
+   <Sections sections={pageSections}/>
    <br/>
    <br/>
    <br/>

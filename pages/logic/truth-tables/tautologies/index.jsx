@@ -517,8 +517,6 @@ This is the law of excluded middle (tertium non datur), one of the three classic
 
 The truth table has only two rows (P = T and P = F), and the result is T in both. When P is true, the first disjunct holds. When P is false, ¬P is true and the second disjunct holds.
 
-@academic[fact,aside:true,width:35%:Intuitionists cannot refute it
-Intuitionistic logic does not prove P ∨ ¬P, yet it proves ¬¬(P ∨ ¬P): if P ∨ ¬P were false, P would be false, and then ¬P would make P ∨ ¬P true. Glivenko showed in 1929 that every tautology of propositional logic survives in this form, with ¬¬ in front.]@
 
 The law of excluded middle is accepted in classical logic but rejected in intuitionistic logic, where asserting P ∨ ¬P requires a constructive proof of one disjunct. This distinction is fundamental to the philosophy of mathematics and the foundations of constructive reasoning.
 
@@ -592,8 +590,6 @@ Modus ponens is the engine of forward reasoning. Given a known fact P and a rule
       title: `P → (Q → P): Positive Antecedent Principle`,
       content: `This [tautology](!/logic/propositional-logic/semantics/tautology) states that if P is true, then P is implied by any proposition Q. The nested [implication](!/logic/propositional-logic/semantics/implication) Q → P holds whenever P is true, regardless of Q&apos;s truth value, because a true consequent makes any conditional true.
 
-@academic[fact,aside:true,width:35%:A tautology that is also a program
-Read as a type, P → (Q → P) describes a function that takes a value x, then a second value y, ignores y and returns x. Haskell's built-in const has exactly this type, a -> b -> a: under the Curry–Howard correspondence, proofs of implications are programs.]@
 
 When P is true, Q → P is true (true consequent). When P is false, the outer implication P → (Q → P) is vacuously true (false antecedent). Either way, the formula holds.
 

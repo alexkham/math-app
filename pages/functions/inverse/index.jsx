@@ -2373,8 +2373,6 @@ A horizontal asymptote of $f$ becomes a vertical asymptote of $f^{-1}$.
 
 A vertical asymptote of $f$ becomes a horizontal asymptote of $f^{-1}$.
 
-@academic[fact,aside:true,width:35%:Increasing graphs cross their inverse on $y = x$
-When $f$ is increasing, $f$ and $f^{-1}$ meet only on the mirror: a crossing at $(a, b)$ off it means $f(a) = b$ and $f(b) = a$, so the larger input would give the smaller output. The decreasing $-x^3$ does meet its inverse off the line, at $(1, -1)$ and $(-1, 1)$.]@
 
 If $f$ is increasing, $f^{-1}$ is increasing. If $f$ is decreasing, $f^{-1}$ is decreasing.
 
@@ -2435,8 +2433,6 @@ Temperature conversion: $F(C) = \\frac{9}{5}C + 32$ converts Celsius to Fahrenhe
 
 Encoding and decoding: An encryption function scrambles data; the decryption function (its inverse) recovers the original. Without an inverse, decryption would be impossible.
 
-@academic[fact,aside:true,width:35%:ROT13 decodes itself
-A shift of $13$ is its own inverse: two shifts move each letter $26$ places, once round the alphabet. One rule both hides and reveals a text, which is why Usenet readers used ROT13 to hide spoilers and joke punchlines.]@
 
 A simple example is the shift cipher, used by Julius Caesar. Each letter moves a fixed number of places along the alphabet, wrapping from Z back to A, so with a shift of $3$ the word CAT becomes FDW. Decoding is the inverse function: it moves every letter $3$ places back.
 

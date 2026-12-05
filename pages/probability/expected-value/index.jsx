@@ -1276,8 +1276,6 @@ $$E\\!\\left[E[X \\mid Y]\\right] = E[X]$$
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
-@academic[fact,aside:true,width:35%:An infinite average from a fair coin
-Toss a coin until the first head; a head on toss $k$ pays $2^k$ dollars, with probability $\\frac{1}{2^k}$. Every term $2^k \\cdot \\frac{1}{2^k}$ adds $1$, so $E[X]$ is infinite, yet half of all games pay just 2 dollars.]@
 
 **When Expected Value Exists**  
 Expected value is not guaranteed to be finite for every distribution. Some distributions, such as the Cauchy distribution, have no defined expected value because the integral diverges. This reminds us that expectation is a mathematical quantity that depends on the shape and behavior of the probability function.
@@ -1305,8 +1303,6 @@ $$E[aX + bY] = a\\,E[X] + b\\,E[Y]$$
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
-@academic[fact,aside:true,width:35%:Nearly fifteen rolls to see every face
-Rolling a die until all six faces have appeared takes $14.7$ rolls on average. The waits for the six new faces have means $\\frac{6}{6}, \\frac{6}{5}, \\ldots, \\frac{6}{1}$, and linearity adds them: $6\\left(1 + \\frac{1}{2} + \\cdots + \\frac{1}{6}\\right) = 14.7$.]@
 
 The same idea extends to any number of variables: $E(X1 + X2 + ... + Xn) = E(X1) + E(X2) + ... + E(Xn)$. This property allows complicated expressions to be handled piece by piece, turning difficult problems into simple ones whose individual expectations are easy to compute. Because of this, linearity of expectation is one of the most widely used tools in probability.
 

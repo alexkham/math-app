@@ -329,8 +329,7 @@ In each of these formulas the negation sign stands in front of a parenthesis, so
       title:'Contradictions that are not laws',
       description: `While some contradictions are negations of fundamental logical laws, not all **contradictions** represent the negation of logical laws. A law in logic is a fundamental principle that defines how logical operations behave, often used in formal proofs and reasoning systems.
           
-@academic[fact,aside:true,width:35%:Twenty-four entries, one formula
-$P \\land \\neg P$ and $Q \\land \\neg Q$ share no letter, yet they are equivalent: in all four rows of $(P, Q)$ both columns read F. Up to equivalence, all 24 entries of the table below are one and the same formula, $\\bot$.]@
+
       However, some **contradictions** are simply well-formed logical statements that always evaluate to false without being the direct negation of a fundamental principle.
       
       These non-law contradictions may still be useful in proofs, particularly in proof by contradiction methods (reductio ad absurdum), but they do not represent the negation of core logical rules like De Morgan's Laws or the Law of Excluded Middle. Instead, they are often the result of specific logical constructions or transformations that yield contradictory results.
@@ -341,8 +340,7 @@ $P \\land \\neg P$ and $Q \\land \\neg Q$ share no letter, yet they are equivale
     },
     contradiction_vs_tautology:{
       title:'Contradiction vs Tautology',
-      description: `@academic[fact,aside:true,width:35%:From a contradiction, anything follows
-$(P \\land \\neg P) \\to Q$ is a tautology whatever $Q$ says, even "the moon is made of cheese": its left side is never true, so no row can make the implication false. This is the principle of explosion, ex falso quodlibet.]@
+      description: `
 In propositional logic, tautologies and contradictions represent opposite ends of logical certainty. 
       While [tautology](!/logic/propositional-logic/semantics/tautology) is a logical formula that always evaluates to true, no matter what truth values are assigned to its variables, a contradiction, in contrast, is always false regardless of its variables' values.
       These concepts are perfect mirrors of each other - applying negation to a [tautology](!/logic/propositional-logic/semantics/tautology) produces a contradiction, and negating a contradiction creates a [tautology](!/logic/propositional-logic/semantics/tautology). 

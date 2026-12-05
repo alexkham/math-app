@@ -1198,8 +1198,6 @@ $$E[X] = n \\cdot \\frac{K}{N}$$
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
-@academic[fact,aside:true,width:35%:Counting a lake's fish by tagging
-Ecologists tag $K = 100$ fish and release them; a later catch of $n = 50$ holds $k = 5$ tagged ones. Setting $5 = 50 \\cdot \\frac{100}{N}$ estimates the lake at $N = 1000$ fish, without catching them all.]@
 
 The result $E[X] = n \\cdot \\frac{K}{N}$ captures the intuition that the expected proportion of successes in the sample matches the proportion in the population. If you sample $n$ items from a population where the success rate is $\\frac{K}{N}$, you expect $n \\cdot \\frac{K}{N}$ successes on average.
 
@@ -1306,8 +1304,6 @@ For the hypergeometric distribution, the mode depends on the parameters $N$, $K$
 
 The mode is $\\lfloor \\frac{(n+1)(K+1)}{N+2} \\rfloor$
 
-@academic[fact,aside:true,width:35%:A ticket most likely matches nothing
-In a 6-from-49 lottery ($N = 49$, $K = n = 6$) the mode is $\\lfloor \\frac{7 \\cdot 7}{51} \\rfloor = 0$: a ticket matches none of the drawn numbers 43.6% of the time, and all six once in 13,983,816 tickets.]@
 
 **Intuition:** The mode sits near the [expected value](!/probability/expected-value) $\\frac{nK}{N}$, representing the most likely number of successes when sampling without replacement. Unlike the [binomial](!/probability/distributions/discrete/binomial) where trials are independent, the hypergeometric mode reflects how depletion of the population affects the probability distribution.
 

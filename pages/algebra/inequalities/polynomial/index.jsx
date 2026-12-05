@@ -523,8 +523,6 @@ For odd degree with $a_n > 0$: the polynomial is negative far to the left and po
 
 For odd degree with $a_n < 0$: the polynomial is positive far to the left and negative far to the right. The signs are reversed from the previous case.
 
-@academic[fact,aside:true,width:35%:Odd degree always has a root
-Every polynomial of odd degree has at least one real root, because a graph with no breaks cannot pass from one side of the axis to the other without meeting it. So an odd-degree $P(x) > 0$ never holds for every $x$, as $x^2 + 1 > 0$ does.]@
 
 In both odd-degree cases the two outer intervals carry opposite signs: far to the left the polynomial lies on one side of the axis, and far to the right on the other. In both even-degree cases the two ends lie on the same side. Between the two ends, the graph of a polynomial runs along the whole number line with no breaks or jumps.
 

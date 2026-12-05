@@ -1591,6 +1591,8 @@ import laEigenNotationSheet from '@/app/components/infographics/NotationCheatShe
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import ConceptCompare from '@/app/components/infographics/ConceptCompare/ConceptCompare'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 
 // FeatureMatrix 2026-11-14: replaces the table obj7Table ("Dynamical Systems Interpretation"); converted from the table's own cells.
 const fm_obj7Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Regime","features":[{"id":"c1","name":"Discrete: xₙ₊₁ = A xₙ","type":"text"},{"id":"c2","name":"Continuous: x′ = A x","type":"text"}],"items":[{"id":"r1","name":"Stable (converging)","values":{"c1":"|λ| < 1 → trajectory spirals inward to the origin","c2":"Re(λ) < 0 → damped oscillation decaying to zero"}},{"id":"r2","name":"Marginally stable","values":{"c1":"|λ| = 1 → trajectory stays on a closed curve","c2":"Re(λ) = 0 → sustained oscillation at constant amplitude"}},{"id":"r3","name":"Unstable (diverging)","values":{"c1":"|λ| > 1 → trajectory spirals outward without bound","c2":"Re(λ) > 0 → oscillation with exponentially growing amplitude"}}]};
@@ -1613,6 +1615,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/linear-algebra/eigen/complex')
 const keyWords = [
   "complex eigenvalues",
   "complex eigenvectors",
@@ -2035,8 +2039,7 @@ One consequence for odd-dimensional real matrices: [at least one eigenvalue must
   },
   obj3: {
     title: `The 2×2 Case in Detail`,
-    content: `@academic[fact,aside:true,width:35%:No crystal has fivefold symmetry
-A rotation that maps a plane lattice onto itself has integer entries in a basis of lattice vectors, so its trace $2\\cos\\theta$ is an integer (in space, $1 + 2\\cos\\theta$). For a complex pair that leaves only $\\theta = 60°$, $90°$ or $120°$: crystals allow 6-, 4- and 3-fold turns, never the $72°$ turn of 5-fold symmetry.]@
+    content: `
 
 A $2 \\times 2$ real matrix with complex eigenvalues $\\lambda = a \\pm bi$ (where $b \\neq 0$) acts, in a suitable real basis, as a rotation composed with a scaling. The eigenvalues have modulus $r = \\sqrt{a^2 + b^2}$ and argument $\\theta$ with $\\cos\\theta = a/r$, $\\sin\\theta = b/r$ (this is $\\arctan(b/a)$ only when $a > 0$).
 
@@ -2110,8 +2113,7 @@ A $3 \\times 3$ matrix with eigenvalues $5$ and $1 \\pm 2i$ has real canonical f
 @academic[formula_callout:Complex Eigenvalues in Larger Matrices
 $$\\begin{pmatrix} 5 & 0 & 0 \\\\ 0 & 1 & -2 \\\\ 0 & 2 & 1 \\end{pmatrix}$$]@
 
-@academic[fact,aside:true,width:35%:Only 8 of 100 eigenvalues are real
-A $100 \\times 100$ matrix with independent, normally distributed entries has on average only about $8.4$ real eigenvalues; the other $90$ or so pair off into $2 \\times 2$ blocks. The expected number of real eigenvalues grows only like $\\sqrt{2n/\\pi}$ (Edelman, Kostlan and Shub, 1994).]@
+
 
 The real canonical form is the real analogue of [diagonalization](!/linear-algebra/eigen/diagonalization): for a matrix diagonalizable over $\\mathbb{C}$ it achieves the simplest possible real matrix that is similar to $A$, with the block structure directly reflecting the eigenvalue spectrum; otherwise larger real Jordan blocks appear.
 
@@ -2132,15 +2134,15 @@ Judging $\\mathbf{x}_{n+1} = A\\mathbf{x}_n$ by the sign of the real part calls 
 
 In [the continuous system](https://calculatematrix.com/matrix-calculators/matrix-exponential#uses) $\\mathbf{x}' = A\\mathbf{x}$, an eigenvalue $\\lambda = a + bi$ contributes a term $e^{at}(\\cos bt, \\sin bt)$ to the solution. The real part $a$ determines exponential growth ($a > 0$) or decay ($a < 0$). The imaginary part $b$ determines the oscillation frequency. When $a = 0$, the oscillation is sustained. When $a < 0$, it is damped. When $a > 0$, it grows without bound.
 
-@academic[rule_theorem_plain:Stability of a linear system reduces to eigenvalue analysis: the system is stable if and only if every eigenvalue has negative real part (continuous) or modulus less than $1$ (discrete).]@`,
+Stability of a linear system reduces to eigenvalue analysis: the system is stable if and only if every eigenvalue has negative real part (continuous) or modulus less than $1$ (discrete).`,
     before: ``,
     after: ``,
     link: ``,
   },
   obj8: {
     title: `The Fundamental Theorem of Algebra Connection`,
-    content: `@academic[rule_theorem:Fundamental Theorem of Algebra
-Over $\\mathbb{C}$, every polynomial of degree $n$ factors completely into $n$ linear factors.]@
+    content: ``,
+    contentAfterRule1: `
 
 This means every $n \\times n$ matrix — real or complex — has exactly $n$ eigenvalues [counted with algebraic multiplicity](https://linearalgebranotes.com/eigen/algebraic-and-geometric-multiplicity#rule-total) when the [characteristic polynomial](!/linear-algebra/eigen/characteristic-equation) is factored over $\\mathbb{C}$.
 
@@ -2440,6 +2442,7 @@ $$\\operatorname{Re}(\\lambda) = \\frac{1}{2} > 0$$`, `And the discrete system i
 
   return {
   props: {
+    pageTheorems,
     pitfallData,
       realVsComplexField,
     realCanonicalBeforeAfter,
@@ -2467,7 +2470,9 @@ $$\\operatorname{Re}(\\lambda) = \\frac{1}{2} > 0$$`, `And the discrete system i
 
 const compareTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' }
 
-  export default function ComplexEigenvaluesPage({ pitfallData,realVsComplexField, 
+const THEOREM_COMPONENTS = { MatrixSteps }
+
+  export default function ComplexEigenvaluesPage({ pageTheorems, pitfallData,realVsComplexField, 
     realCanonicalBeforeAfter,
     seoData,
     sectionsContent,
@@ -2651,6 +2656,7 @@ const compareTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold:
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-stability-and-eigenvalues'} id="stability-and-eigenvalues" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'feature-matrix-complex-dynamical-systems-interpretation-matrix'}
             id="complex-dynamical-systems-interpretation-matrix"
@@ -2670,6 +2676,8 @@ const compareTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold:
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-fundamental-theorem-of-algebra'} id="fundamental-theorem-of-algebra" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule1,
           <DiagramFrame
             key={'obj8-compare'}
             id="real-vs-complex-eigen"

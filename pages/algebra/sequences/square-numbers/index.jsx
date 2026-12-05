@@ -298,8 +298,6 @@ Consecutive perfect squares are always [coprime](!/arithmetic/divisibility): $\\
 
 The number of perfect squares up to $N$ is $\\lfloor \\sqrt{N} \\rfloor$. Perfect squares become increasingly sparse — the gap between $n^2$ and $(n+1)^2$ is $2n + 1$, which grows linearly. Among the first $100$ integers, $10$ are perfect squares; among the first $10{,}000$, only $100$ are.
 
-@academic[fact,aside:true,width:35%:Odd tens digits only before a 6
-A perfect square with an odd tens digit always ends in $6$, as $16$, $196$ and $576$ do, and every square ending in $6$ has an odd tens digit. Squares leave only the remainders $0, 1, 4, 5, 9$ and $16$ on division by $20$, and only $16$ has an odd tens digit.]@
 
 The last two digits are restricted as well. A number and the number $50$ larger have squares ending in the same two digits, since $(n + 50)^2 = n^2 + 100n + 2500$, and the same holds for $n$ and $50 - n$. The squares of $0$ to $25$ therefore produce every possible ending, and only $22$ of the $100$ endings from $00$ to $99$ ever occur: $00, 01, 04, 09, 16, 21, 24, 25, 29, 36, \\ldots$`,
     before: ``,
@@ -333,8 +331,6 @@ This formula contrasts with the [triangular number](!/algebra/sequences/triangul
 
 Stacked cannonballs show the sum in solid form. A square pyramid of balls with an $n \\times n$ layer at the bottom, an $(n-1) \\times (n-1)$ layer above it, and so on up to a single ball at the top holds exactly $1^2 + 2^2 + \\cdots + n^2$ balls: $55$ for a pyramid $5$ layers high and $385$ for one $10$ layers high.
 
-@academic[fact,aside:true,width:35%:A pyramid that flattens into a square
-A pyramid of cannonballs $24$ layers high holds $\\frac{24 \\cdot 25 \\cdot 49}{6} = 100 \\cdot 49 = 70^2$ balls, so it can be laid out flat as a $70 \\times 70$ square. Apart from a single ball, it is the only such pyramid: G. N. Watson proved this in 1918.]@
 
 For large $n$ the count is close to $\\frac{n^3}{3}$, because the formula expands to $\\frac{n(n+1)(2n+1)}{6} = \\frac{n^3}{3} + \\frac{n^2}{2} + \\frac{n}{6}$. The leading term $\\frac{n^3}{3}$ is the volume of a solid pyramid with an $n \\times n$ base and height $n$, and the balls overshoot it by $\\frac{n^2}{2} + \\frac{n}{6}$: for $n = 10$, that is $385 - 333\\frac{1}{3} = 51\\frac{2}{3}$.
 

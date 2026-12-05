@@ -632,8 +632,6 @@ The case-splitting method is the alternative: consider the signs of $f(x)$ and $
     title: `Geometric Interpretation`,
     content: `Absolute value measures distance on the number line, and this interpretation turns every absolute value inequality into a geometric statement about proximity or separation. The reading of $|a - b|$ as the distance between $a$ and $b$ is set out on the [absolute value](!/algebra/absolute-value) page.
 
-@academic[fact,aside:true,width:35%:Calculus is written in this language
-A function $f$ is continuous at $a$ when every $\\varepsilon > 0$ has a $\\delta > 0$ such that $|x - a| < \\delta$ forces $|f(x) - f(a)| < \\varepsilon$. Both conditions are distance inequalities of exactly this kind: an interval around a centre.]@
 
 The inequality $|x - a| < d$ asks: which points lie within distance $d$ of $a$? The answer is the open interval $(a - d, a + d)$, centered at $a$ with radius $d$. The inequality $|x - 5| < 3$ describes all points within $3$ units of $5$: the interval $(2, 8)$.
 

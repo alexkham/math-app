@@ -851,6 +851,8 @@ import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb'
 import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import IntroSection from '@/app/components/page-components/section/IntroContentSection'
 import Sections from '@/app/components/page-components/section/Sections'
+import { withFactsSection } from '@/app/components/page-components/facts/FactsList'
+import { withRulesSection } from '@/app/components/page-components/rules/RulesList'
 import SectionTableOfContents from '@/app/components/page-components/section/SectionTableofContents'
 import React from 'react'
 import '../../../pages.css'
@@ -875,6 +877,8 @@ import laSystemsNotationSheet from '@/app/components/infographics/NotationCheatS
 // FeatureMatrix 2026-11-14: replaces the table obj2Table ("When Do Nontrivial Solutions Exist?"); converted from the table's own cells.
 const fm_obj2Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Setting","features":[{"id":"c1","name":"Condition for nontrivial solutions to A x = 0","type":"text"},{"id":"c2","name":"Equivalent statements","type":"text"}],"items":[{"id":"r1","name":"General m × n matrix","values":{"c1":"rank(A) < n","c2":"nullity(A) > 0; at least one free variable in the echelon form of A"}},{"id":"r2","name":"Square n × n matrix","values":{"c1":"det(A) = 0","c2":"A is singular; A is not [invertible](!/linear-algebra/matrix/inverse); columns are linearly dependent"}},{"id":"r3","name":"Wide matrix (n > m)","values":{"c1":"always — nontrivial solutions guaranteed","c2":"rank(A) ≤ m < n, so n − rank(A) ≥ n − m ≥ 1 free variables remain"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 
 // FeatureMatrix 2026-11-14: replaces the table obj7Table ("Homogeneous vs. Non-Homogeneous"); converted from the table's own cells.
 const fm_obj7Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Aspect","features":[{"id":"c1","name":"Homogeneous: A x = 0","type":"text"},{"id":"c2","name":"Non-homogeneous: A x = b, b ≠ 0","type":"text"}],"items":[{"id":"r1","name":"Always consistent?","values":{"c1":"yes — the trivial solution x = 0 always works","c2":"no — depends on whether b ∈ Col(A)"}},{"id":"r2","name":"Solution set","values":{"c1":"Null(A) — a subspace passing through the origin","c2":"xₚ + Null(A) — an affine flat shifted away from the origin"}},{"id":"r3","name":"Superposition","values":{"c1":"closed: any linear combination of solutions is a solution","c2":"not closed: A(x₁ + x₂) = 2b ≠ b"}},{"id":"r4","name":"When uniquely solvable","values":{"c1":"always uniquely \"solvable\" — only the trivial solution when rank(A) = n","c2":"when rank(A) = rank([A | b]) = n"}},{"id":"r5","name":"Number of solutions","values":{"c1":"just the trivial one, or infinitely many (never zero, never finite > 1)","c2":"zero, one, or infinitely many"}}]};
@@ -901,6 +905,11 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageFacts } = await import('@/app/utils/getPageFacts.mjs')
+  const pageFacts = getPageFacts('/linear-algebra/linear-systems/homogeneous')
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageRules, pageTheorems } = await getPageRuleData('/linear-algebra/linear-systems/homogeneous')
+
 
   const keyWords = [
   "homogeneous linear system",
@@ -1226,7 +1235,7 @@ $$A\\mathbf{x} = \\mathbf{0}$$]@
 
 The augmented matrix is $[A \\mid \\mathbf{0}]$. Since the last column is all zeros, row operations on the augmented matrix never produce a contradictory row $[0 \\; \\cdots \\; 0 \\mid d]$ with $d \\neq 0$.
 
-@academic[rule_theorem_plain:A homogeneous system is always consistent.]@
+
 
 The vector $\\mathbf{x} = \\mathbf{0}$ satisfies every equation — this is the trivial solution. It always exists. The central question for a homogeneous system is never &quot;does a solution exist?&quot; but &quot;does a nontrivial solution exist?&quot;`,
     before: ``,
@@ -1275,10 +1284,8 @@ The vector $\\mathbf{x} = \\mathbf{0}$ satisfies every equation — this is the 
 
   obj2: {
     title: `When Do Nontrivial Solutions Exist?`,
-    content: `@academic[rule_theorem_plain:Nontrivial solutions to $A\\mathbf{x} = \\mathbf{0}$ exist if and only if the [rank](!/linear-algebra/matrix/rank) of $A$ is less than $n$, the number of unknowns.]@
+    content: `Nontrivial solutions to $A\\mathbf{x} = \\mathbf{0}$ exist if and only if the [rank](!/linear-algebra/matrix/rank) of $A$ is less than $n$, the number of unknowns. See [the rank-nullity theorem](!/linear-algebra/matrix/rank#rank-nullity-theorem).
 
-@academic[fact,aside:true,width:35%:Balancing a reaction is a homogeneous system
-Balancing $a\\,\\text{C}_3\\text{H}_8 + b\\,\\text{O}_2 \\to c\\,\\text{CO}_2 + d\\,\\text{H}_2\\text{O}$ gives one equation per element and one unknown per molecule. Three elements against four unknowns force a nontrivial solution, and its smallest whole-number point $(1, 5, 3, 4)$ is the balanced equation.]@
 
 When $\\text{rank}(A) < n$, at least one free variable appears in the [echelon form](!/linear-algebra/linear-systems/echelon-form), and that free variable [parametrizes a family of nonzero solutions](https://linearalgebranotes.com/systems/homogeneous-systems#rule-nontrivial-iff).
 
@@ -1305,14 +1312,20 @@ The rank of an $m \\times n$ matrix cannot exceed $m$, and when $m < n$, the ran
 @academic[formula_callout:The Solution Set Is the Null Space
 $$\\text{Null}(A) = \\{\\mathbf{x} \\in \\mathbb{R}^n : A\\mathbf{x} = \\mathbf{0}\\}$$]@
 
-@academic[rule_theorem_plain:The null space is a [subspace](!/linear-algebra/vector-spaces/subspaces) of $\\mathbb{R}^n$.]@
-
-It contains $\\mathbf{0}$, and it is closed under addition and scalar multiplication: if $A\\mathbf{u} = \\mathbf{0}$ and $A\\mathbf{v} = \\mathbf{0}$, then $A(\\mathbf{u} + \\mathbf{v}) = \\mathbf{0}$ and $A(c\\mathbf{u}) = \\mathbf{0}$.
+@academic[fact,id:homogeneous-solutions-subspace:The solutions of a homogeneous system form a subspace
+The solutions of an equation are usually just a set. Here they are more. The set contains $\\mathbf{0}$, and it is closed under addition and scalar multiplication: if $A\\mathbf{u} = \\mathbf{0}$ and $A\\mathbf{v} = \\mathbf{0}$, then $A(\\mathbf{u} + \\mathbf{v}) = \\mathbf{0}$ and $A(c\\mathbf{u}) = \\mathbf{0}$.
+---
+builton: Null space | /linear-algebra/definitions#null_space
+builton: Subspace | /linear-algebra/definitions#subspace
+builton: Homogeneous system | /linear-algebra/definitions#homogeneous_system
+summary: The null space of $A$ is a subspace of $\\mathbb{R}^n$.]@
 
 The [dimension](!/linear-algebra/vector-spaces/dimension) of the null space is the nullity:
 
 @academic[formula_callout:homogeneous_solution_space_dimension|Homogeneous Solution Space Dimension|$$\\dim(\\text{Null}(A)) = n - \\text{rank}(A)$$]@
 @academic[formulas_link:/linear-algebra/formulas#homogeneous_solution_space_dimension]@
+
+This is the [rank-nullity theorem](!/linear-algebra/matrix/rank#rank-nullity-theorem), stated with its meaning and an example on the rank page.
 
 @academic[pitfall,aside:true,width:35%:Subtracting the rank from the number of equations
 Computing the nullity as $m - \\text{rank}(A)$ gives $3 - 3 = 0$ for a $3 \\times 5$ matrix of rank $3$, wrongly ruling out nontrivial solutions. The nullity counts unknowns: $n - \\text{rank}(A) = 5 - 3 = 2$.
@@ -1361,8 +1374,6 @@ Each basis vector can be tested against the original matrix $A$, since row opera
 @academic[formula_callout:Parametric Vector Form
 $$\\mathbf{x} = t_1\\mathbf{v}_1 + t_2\\mathbf{v}_2 + \\cdots + t_k\\mathbf{v}_k$$]@
 
-@academic[fact,aside:true,width:35%:Loops in a circuit are free variables
-Kirchhoff's current law is $A\\mathbf{x} = \\mathbf{0}$ with one equation per junction and one unknown current per wire. In a connected circuit the rank is the number of junctions minus one, so the parameters number wires minus junctions plus one: the count of windows in a flat circuit diagram, by Euler's formula.]@
 
 where $\\mathbf{v}_1, \\dots, \\mathbf{v}_k$ are the basis vectors found by the algorithm above and $t_1, \\dots, t_k$ are free parameters ranging over all real numbers. The number of parameters $k = n - \\text{rank}(A)$ is the nullity.
 
@@ -1379,9 +1390,6 @@ When $k = 0$, the only solution is $\\mathbf{x} = \\mathbf{0}$. When $k = 1$, th
 @academic[formula_callout:The Superposition Principle
 $$A(c_1\\mathbf{x}_1 + c_2\\mathbf{x}_2) = c_1 A\\mathbf{x}_1 + c_2 A\\mathbf{x}_2 = c_1\\mathbf{0} + c_2\\mathbf{0} = \\mathbf{0}$$]@`,
     afterProof: `This is precisely the statement that the solution set is a [subspace](!/linear-algebra/vector-spaces/subspaces) — it is closed under addition and scalar multiplication. [The superposition principle](https://linearalgebranotes.com/systems/system-of-linear-equations#rule-superposition) is the reason the general solution is a linear combination of basis vectors, and it is the reason the null space has the clean structure of a [vector space](!/linear-algebra/vector-spaces) rather than an arbitrary collection of points.
-
-@academic[rule:Superposition principle
-Superposition holds only for homogeneous systems.]@
 
 For a non-homogeneous system $A\\mathbf{x} = \\mathbf{b}$ with $\\mathbf{b} \\neq \\mathbf{0}$, [the sum of two solutions is generally not a solution](https://linearalgebranotes.com/systems/structure-of-the-solution-set#rule-not-subspace): $A(\\mathbf{x}_1 + \\mathbf{x}_2) = \\mathbf{b} + \\mathbf{b} = 2\\mathbf{b} \\neq \\mathbf{b}$.
 
@@ -1401,7 +1409,7 @@ where $\\mathbf{x}_h \\in \\text{Null}(A)$ is a solution to the homogeneous syst
 
 This decomposition has two immediate consequences.
 
-@academic[rule_corollary_plain:If the null space is trivial ($\\text{nullity} = 0$), the non-homogeneous system has at most one solution — either $\\mathbf{x}_p$ alone or nothing. If the null space is nontrivial ($\\text{nullity} > 0$), then either $A\\mathbf{x} = \\mathbf{b}$ has no solution or it has infinitely many — there is no middle ground.]@
+If the null space is trivial ($\\text{nullity} = 0$), the non-homogeneous system has at most one solution — either $\\mathbf{x}_p$ alone or nothing. If the null space is nontrivial ($\\text{nullity} > 0$), then either $A\\mathbf{x} = \\mathbf{b}$ has no solution or it has infinitely many — there is no middle ground.
 
 The [solution set](!/linear-algebra/linear-systems/solvability) of $A\\mathbf{x} = \\mathbf{b}$ is therefore a translated copy of the null space: the null space shifted by $\\mathbf{x}_p$. The homogeneous system determines the shape and dimension of the solution set; the particular solution determines its position.`,
     before: ``,
@@ -1410,9 +1418,14 @@ The [solution set](!/linear-algebra/linear-systems/solvability) of $A\\mathbf{x}
   },
   obj8: {
     title: `Homogeneous Systems and Linear Independence`,
-    content: `@academic[rule_theorem_plain:Testing whether vectors $\\mathbf{v}_1, \\dots, \\mathbf{v}_k$ are [linearly independent](!/linear-algebra/vector-spaces/linear-independence) is equivalent to checking whether the homogeneous system $A\\mathbf{c} = \\mathbf{0}$ has only the trivial solution, where $A = [\\mathbf{v}_1 \\; \\mathbf{v}_2 \\; \\cdots \\; \\mathbf{v}_k]$.]@
-
-The equation $c_1\\mathbf{v}_1 + c_2\\mathbf{v}_2 + \\cdots + c_k\\mathbf{v}_k = \\mathbf{0}$ is literally the system $A\\mathbf{c} = \\mathbf{0}$. If the null space of $A$ is trivial, the only solution is $\\mathbf{c} = \\mathbf{0}$ and the vectors are independent. If the null space is nontrivial, some nonzero $\\mathbf{c}$ satisfies the equation, providing an explicit dependence relation — the entries of $\\mathbf{c}$ are the coefficients that express one vector as a combination of the others.
+    content: `@academic[fact,id:independence-is-homogeneous-system:Linear independence is a question about a homogeneous system
+Independence sounds like a property of the vectors alone. It is a statement about a system: with the vectors as the columns of $A$, asking whether they are independent is asking whether $A\\mathbf{c} = \\mathbf{0}$ has only the trivial solution, and row reduction decides that.
+---
+builton: Linear independence | /linear-algebra/definitions#linear_independence
+builton: Homogeneous system | /linear-algebra/definitions#homogeneous_system
+summary: The vectors are independent exactly when $A\\mathbf{c} = \\mathbf{0}$ has only the trivial solution.
+===
+The equation $c_1\\mathbf{v}_1 + c_2\\mathbf{v}_2 + \\cdots + c_k\\mathbf{v}_k = \\mathbf{0}$ is literally the system $A\\mathbf{c} = \\mathbf{0}$. If the null space of $A$ is trivial, the only solution is $\\mathbf{c} = \\mathbf{0}$ and the vectors are independent. If the null space is nontrivial, some nonzero $\\mathbf{c}$ satisfies the equation, providing an explicit dependence relation — the entries of $\\mathbf{c}$ are the coefficients that express one vector as a combination of the others.]@
 
 This is the computational link between homogeneous systems and independence. Row reducing $A$ and checking for free variables is [the standard algorithm for deciding independence](https://calculatematrix.com/vector-calculators/linear-independence#algorithm), and the null-space basis vectors encode the dependence relations when they exist.`,
     before: ``,
@@ -1734,6 +1747,9 @@ $$= (\\lambda - 1)(\\lambda - 3) = 0$$`, `So $\\lambda = 1$ and $\\lambda = 3$. 
 
 return {
   props:{
+    pageFacts,
+    pageRules,
+    pageTheorems,
     nullSpaceTrace,
     nullSpaceSteps,
     specialCasesData,
@@ -1761,7 +1777,9 @@ return {
 
 // export default function PageTemplate({seoData,sectionsContent , introContent}) {
 
-export default function HomogeneousSystemsPage({ nullSpaceTrace, nullSpaceSteps, specialCasesData, proofStepsData, pitfallData,
+const THEOREM_COMPONENTS = { MatrixSteps }
+
+export default function HomogeneousSystemsPage({ pageFacts, pageRules, pageTheorems, nullSpaceTrace, nullSpaceSteps, specialCasesData, proofStepsData, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -1800,7 +1818,12 @@ export default function HomogeneousSystemsPage({ nullSpaceTrace, nullSpaceSteps,
         lead: `The zero solution is forced: putting zeros into a system whose right side is zero always balances.`,
         content: [
           `The augmented matrix is $[A \\mid \\mathbf{0}]$. Since the last column is all zeros, row operations on the augmented matrix never produce a contradictory row $[0 \\; \\cdots \\; 0 \\mid d]$ with $d \\neq 0$.`,
-          `@academic[rule_theorem_plain:A homogeneous system is always consistent.]@`,
+          `@academic[fact,id:homogeneous-always-solvable:$A\\mathbf{x} = \\mathbf{0}$ always has at least one solution
+Some systems have no solution at all. A homogeneous one never does that: $\\mathbf{x} = \\mathbf{0}$ works for every $A$, since $A\\mathbf{0} = \\mathbf{0}$, and no row reduction is needed to see it.
+---
+builton: Homogeneous system | /linear-algebra/definitions#homogeneous_system
+builton: Consistent system | /linear-algebra/definitions#consistent_system
+summary: $\\mathbf{x} = \\mathbf{0}$ works for every $A$.]@`,
         ],
       },
       {
@@ -1872,6 +1895,8 @@ $$A\\mathbf{x} = \\mathbf{0}$$]@`,
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-more-unknowns-nontrivial'} id="more-unknowns-nontrivial" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-square-homogeneous-dichotomy'} id="square-homogeneous-dichotomy" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'feature-matrix-homogeneous-when-do-nontrivial-solutions-matrix'}
             id="homogeneous-when-do-nontrivial-solutions-matrix"
@@ -1950,6 +1975,7 @@ $$A\\mathbf{x} = \\mathbf{0}$$]@`,
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-superposition'} id="superposition" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'proof-steps-superposition-principle-proof'}
             id="superposition-principle-proof"
@@ -1970,6 +1996,7 @@ $$A\\mathbf{x} = \\mathbf{0}$$]@`,
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-homogeneous-decides-uniqueness'} id="homogeneous-decides-uniqueness" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <div key={'unit-solutionSet'} dangerouslySetInnerHTML={{ __html: demoUnits.solutionSet }} />,
           `Solving Ax = b therefore splits into two jobs: find one solution, and find the null space.`,
           <DiagramFrame
@@ -2060,6 +2087,9 @@ $$A\\mathbf{x} = \\mathbf{0}$$]@`,
         ]
     },
 ]
+
+  // Facts section goes right before the FAQ, in the side menu too.
+  const pageSections = withFactsSection(withRulesSection(genericSections, pageRules), pageFacts)
 
   return (
    <>
@@ -2159,7 +2189,7 @@ $$A\\mathbf{x} = \\mathbf{0}$$]@`,
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Homogeneous Systems of Equations</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={pageSections}
     showSecondaryNav={true}
          secondaryNavMode="siblings"  // or "children"
          secondaryNavTitle="More in this Section"
@@ -2178,7 +2208,7 @@ $$A\\mathbf{x} = \\mathbf{0}$$]@`,
         />
    <br/>
    <br/>
-   <Sections sections={genericSections}/>
+   <Sections sections={pageSections}/>
    <br/>
    <br/>
    <br/>

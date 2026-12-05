@@ -3309,8 +3309,7 @@ The factorization captures the entire elimination process in a reusable form. In
   },
   obj2: {
     title: `Construction from Gaussian Elimination`,
-    content: `@academic[fact,aside:true,width:35%:An astronomer saw the product first
-Elimination was in use for centuries before anyone wrote it as a product of two triangular matrices. The Polish astronomer Tadeusz Banachiewicz did so in 1938, and Alan Turing's 1948 paper on rounding errors recast elimination as $A = LDU$.]@
+    content: `
 
 Gaussian elimination is usually carried out as a list of row operations on an augmented matrix, used once to reach a solution and then set aside. [Read as matrix multiplications instead](https://linearalgebranotes.com/matrices/lu-decomposition#rule-existence), the same operations turn the procedure into a statement about $A$ itself: a product of two triangular matrices.
 
@@ -3949,8 +3948,7 @@ export default function LUDecompositionPage({ paLuAnatomy, proofStepsData, pitfa
           </DiagramFrame>,
                   <div key={'unit-pivoting'} dangerouslySetInnerHTML={{ __html: demoUnits.pivoting }} />,
           `In practice pivoting is used even when it is not strictly required, because small pivots damage accuracy long before they reach zero.`,
-          `@academic[fact,aside:true,width:35%:The doubling bound is reached
-For the matrix with $1$ on the diagonal and in the last column and $-1$ everywhere below the diagonal, partial pivoting never swaps, and the last pivot doubles at every step to $2^{n-1}$. At $n = 60$, solving with it in double precision gives answers wrong in the first digit, although the matrix is well conditioned.]@
+          `
 
 Bounding the multipliers is not the same as bounding the entries. Each elimination step replaces an entry by itself minus a multiplier times an entry of the pivot row, and with every multiplier at most $1$ in size, the largest entry in the remaining rows can at most double. Over the $n - 1$ steps of an $n \\times n$ factorization, that allows growth by a factor of up to $2^{n-1}$.
 

@@ -1971,6 +1971,8 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import laVectorsNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/linear-algebra-vectors'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary of Cross Product Uses"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Result","features":[{"id":"c1","name":"Formula","type":"text"},{"id":"c2","name":"What it captures","type":"text"}],"items":[{"id":"r1","name":"Area of a parallelogram","values":{"c1":"&Vert;a × b&Vert; = &Vert;a&Vert; &Vert;b&Vert; sin θ","c2":"size of the region spanned by a and b"}},{"id":"r2","name":"Perpendicular direction","values":{"c1":"a × b &perp; a and a × b &perp; b","c2":"a vector normal to the plane of a and b"}},{"id":"r3","name":"[Test for parallelism](!/linear-algebra/vectors/properties)","values":{"c1":"a × b = 0 ⇔ a &parallel; b","c2":"detects when two vectors are collinear"}},{"id":"r4","name":"Right-handed orientation","values":{"c1":"i × j = k (by convention)","c2":"resolves the two-normal ambiguity"}},{"id":"r5","name":"Volume of a parallelepiped","values":{"c1":"|a · (b × c)|","c2":"volume of the box with edges a, b, c (without the absolute value, the signed volume)"}},{"id":"r6","name":"Test for coplanarity","values":{"c1":"a · (b × c) = 0","c2":"detects when three vectors lie in one plane"}},{"id":"r7","name":"Vector triple product","values":{"c1":"a × (b × c) = (a · c)b − (a · b)c","c2":"reduces a nested cross product to a sum of scaled vectors"}}]};
@@ -1997,6 +1999,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/linear-algebra/vectors/cross-product')
 
   const keyWords = [
   "cross product",
@@ -2506,8 +2510,7 @@ Swapping the two factors in any of these pairs flips the sign:
 @academic[formula_callout:Standard Basis Cross Products
 $$\\mathbf{j} \\times \\mathbf{i} = -\\mathbf{k}, \\quad \\mathbf{k} \\times \\mathbf{j} = -\\mathbf{i}, \\quad \\mathbf{i} \\times \\mathbf{k} = -\\mathbf{j}$$]@
 
-@academic[fact,aside:true,width:35%:Dot and cross began as one product
-Hamilton's quaternion units obey this same table, $ij = k$ and $ji = -k$, except that $i^2 = -1$ instead of $0$. Multiplying two quaternions with no real part gives $-\\mathbf{a} \\cdot \\mathbf{b}$ plus $\\mathbf{a} \\times \\mathbf{b}$; the dot and cross products were later split out of that one product.]@
+
 
 The organizing principle is a directed loop $\\mathbf{i} \\to \\mathbf{j} \\to \\mathbf{k} \\to \\mathbf{i}$. Traversing it in the forward direction yields a positive basis vector; going against the loop negates the outcome. Any basis vector crossed with a copy of itself gives $\\mathbf{0}$: $\\mathbf{i} \\times \\mathbf{i} = \\mathbf{j} \\times \\mathbf{j} = \\mathbf{k} \\times \\mathbf{k} = \\mathbf{0}$.
 
@@ -2542,7 +2545,7 @@ $$\\text{Area} = \\|\\mathbf{a} \\times \\mathbf{b}\\|$$
 
 At $\\theta = \\frac{\\pi}{2}$ the sine reaches $1$ and the parallelogram attains its largest possible area for those two lengths — a rectangle. At $\\theta = 0$ or $\\theta = \\pi$ the sine vanishes, the two sides collapse onto the same line, and the enclosed area drops to zero.
 
-@academic[rule_theorem_plain:The direction of $\\mathbf{a} \\times \\mathbf{b}$ sits at a right angle to both $\\mathbf{a}$ and $\\mathbf{b}$ simultaneously.]@
+The direction of $\\mathbf{a} \\times \\mathbf{b}$ sits at a right angle to both $\\mathbf{a}$ and $\\mathbf{b}$ simultaneously.
 
 [An algebraic confirmation](https://linearalgebranotes.com/vectors/cross-product#rule-perpendicular) is straightforward: evaluate $\\mathbf{a} \\cdot (\\mathbf{a} \\times \\mathbf{b})$ and $\\mathbf{b} \\cdot (\\mathbf{a} \\times \\mathbf{b})$ component by component, and both [dot products](!/linear-algebra/vectors/dot-product) reduce to zero. The cross product therefore solves a problem that no other operation in the section addresses — it constructs a direction that exits the plane spanned by two given vectors.`,
     before: ``,
@@ -2705,8 +2708,7 @@ A zero determinant means the parallelepiped has been flattened — the three vec
     title: `Dot Product vs Cross Product`,
     content: `The two multiplication operations available for vectors occupy complementary niches, and contrasting them sharpens the purpose of each.
 
-@academic[fact,aside:true,width:35%:Only 3 and 7 dimensions allow it
-A product that distributes over sums, stands perpendicular to both factors and has length $\\|\\mathbf{a}\\|\\,\\|\\mathbf{b}\\|\\sin\\theta$ exists, beyond the trivial cases, only in $\\mathbb{R}^3$ and $\\mathbb{R}^7$. By a theorem of Hurwitz, such products come from number systems of dimension 4 and 8, the quaternions and the octonions.]@
+
 
 At the most basic level, they differ in what comes out: the dot product delivers a number, while the cross product delivers a vector. They also differ in scope — the component-wise sum of products behind the dot product generalizes to any $\\mathbb{R}^n$, whereas the cross product's reliance on three-component determinants confines it to $\\mathbb{R}^3$.
 
@@ -2976,6 +2978,7 @@ $$= -2(\\mathbf{a} \\times \\mathbf{b})$$`, `With $\\mathbf{a} = \\mathbf{i}$ an
 
    return {
   props: {
+    pageTheorems,
     formulaSummaryData,
     pitfallData,
     demoUnits,
@@ -2998,7 +3001,9 @@ $$= -2(\\mathbf{a} \\times \\mathbf{b})$$`, `With $\\mathbf{a} = \\mathbf{i}$ an
   }
 }
    }
-export default function CrossProductPage({ formulaSummaryData, pitfallData,
+const THEOREM_COMPONENTS = { MatrixSteps }
+
+export default function CrossProductPage({ pageTheorems, formulaSummaryData, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -3155,6 +3160,7 @@ Expanding with $+$ on the $\\mathbf{j}$ term gives $(1, 2, 3) \\times (4, 5, 6) 
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-cross-product-orthogonal'} id="cross-product-orthogonal" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <div key={'unit-crossOrientation'} dangerouslySetInnerHTML={{ __html: demoUnits.crossOrientation }} />,
           `The magnitude formula fixes how long a × b is; the right-hand rule is the only thing that fixes which way it points.`,
         ]

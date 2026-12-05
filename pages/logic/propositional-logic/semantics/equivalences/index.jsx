@@ -1046,8 +1046,7 @@ key={1}
  sectionsContent.laws.after,
  <div key={'unit-absorption'} dangerouslySetInnerHTML={{ __html: demoUnits.absorption }} />,
  `Equivalent formulas always shade the same region: that is equivalence seen as a picture.`,
- `@academic[fact,aside:true,width:35%:Every law has a mirror image
-In any valid equivalence built from $\\neg$, $\\land$ and $\\lor$, swapping $\\land$ with $\\lor$ and $\\text{true}$ with $\\text{false}$ gives another valid equivalence. Negating both sides and pushing the negations inward with De Morgan's laws turns a law into its mirror, so every law proved gives a second one free.]@
+ `
 Most of the laws in the list come in pairs. The identity, domination, idempotent, commutative, associative, distributive and absorption laws, and De Morgan's laws, each have one version with $\\lor$ and one with $\\land$, and inside each pair the constants $\\text{true}$ and $\\text{false}$ trade places as well. The law of excluded middle and the law of non-contradiction form such a pair too, even though they carry different names. Only the double negation law, which contains neither connective, stands alone.`,
 
 ]
@@ -1077,8 +1076,7 @@ sectionsContent.pitfallBoxes.conditional,
   />
 </DiagramFrame>,
 sectionsContent.conditional.after,
-`@academic[fact,aside:true,width:35%:One connective is enough
-NAND, $p \\uparrow q \\equiv \\neg (p \\land q)$, can express every other connective: $\\neg p \\equiv p \\uparrow p$ and $p \\land q \\equiv (p \\uparrow q) \\uparrow (p \\uparrow q)$, and $\\neg$ with $\\land$ already give the rest. Peirce found this around 1880 but never published it; today it lets whole chips be built from NAND gates alone.]@
+`
 Rows 1, 3 and 4 of the table translate between the arrow and the other connectives: $p \\to q$ becomes $\\neg p \\lor q$, $p \\lor q$ becomes $\\neg p \\to q$, and $p \\land q$ becomes $\\neg (p \\to \\neg q)$. With these rewrites, any formula can be expressed using only $\\neg$ and $\\to$, and the remaining connectives become shorthand for longer formulas. Many logic textbooks start from such a small set of connectives and define all the others through equivalences like these. The fewer connectives a system starts from, the fewer cases its proofs about formulas have to cover.`,
 ]
           },

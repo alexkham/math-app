@@ -8348,6 +8348,8 @@ import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet
 import laDecompNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/linear-algebra-decompositions'
 import TheoremCard from '@/app/components/infographics/TheoremCard/TheoremCard'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 
 // FeatureMatrix 2026-11-14: replaces the table obj9Table ("SVD and Norms"); converted from the table's own cells.
 const fm_obj9Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Quantity","features":[{"id":"c1","name":"Formula via singular values","type":"text"},{"id":"c2","name":"Interpretation","type":"text"}],"items":[{"id":"r1","name":"Operator (spectral) norm ‖A‖₂","values":{"c1":"σ₁","c2":"maximum stretching factor on the unit ball"}},{"id":"r2","name":"[Frobenius norm](!/linear-algebra/matrix/trace) ‖A‖$_{F}$","values":{"c1":"√(σ₁² + σ₂² + ··· + σᵣ²)","c2":"total \"energy\" — root-sum-of-squares of singular values"}},{"id":"r3","name":"Condition number κ(A)","values":{"c1":"σ₁ / σᵣ","c2":"sensitivity to perturbation: κ = 10ᵏ loses ~k digits"}}]};
@@ -8375,6 +8377,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/linear-algebra/decompositions/svd')
 const keyWords = [
   "singular value decomposition",
   "SVD",
@@ -8882,7 +8886,8 @@ The matrix $\\Sigma^+$ is formed by reciprocating each nonzero singular value an
 
 The pseudoinverse satisfies four defining properties: $AA^+A = A$, $A^+AA^+ = A^+$, $(AA^+)^T = AA^+$, $(A^+A)^T = A^+A$.
 
-@academic[rule_theorem_plain:For a full-rank overdetermined system ($m > n$, rank $= n$), $A^+\\mathbf{b}$ gives the [least-squares](!/linear-algebra/orthogonality/least-squares) solution. For a rank-deficient system, $A^+\\mathbf{b}$ gives the minimum-norm least-squares solution — the solution of smallest length among all minimizers of $\\|A\\mathbf{x} - \\mathbf{b}\\|$.]@
+`,
+    contentAfterRule1: `
 
 @academic[pitfall,aside:true,width:35%:Keeping U and V in place
 Writing $U\\Sigma^+V^T$ instead of $V\\Sigma^+U^T$: for $A = \\begin{pmatrix} 0 & 2 \\\\ 0 & 0 \\end{pmatrix}$, with $\\mathbf{u}_1 = \\mathbf{e}_1$, $\\mathbf{v}_1 = \\mathbf{e}_2$ and $\\sigma_1 = 2$, it gives $\\begin{pmatrix} 0 & 1/2 \\\\ 0 & 0 \\end{pmatrix}$, and then $AA^+A = O$. The pseudoinverse is $\\begin{pmatrix} 0 & 0 \\\\ 1/2 & 0 \\end{pmatrix}$.
@@ -8902,11 +8907,10 @@ Assembling $A^+$ takes three steps: reciprocate the nonzero singular values, tra
 
 This is [the Eckart-Young-Mirsky theorem](https://linearalgebranotes.com/eigen/singular-value-decomposition#rule-eckart-young).
 
-@academic[rule_theorem:Eckart–Young–Mirsky theorem
-Among all matrices of rank at most $k$, $A_k$ is the closest to $A$.]@
+`,
+    contentAfterRule2: `
 
-@academic[fact,aside:true,width:35%:Published in a psychology journal
-Eckart and Young proved in 1936 that truncating the SVD gives the closest lower-rank matrix, in the first volume of Psychometrika. Psychologists needed it for factor analysis: explaining a large table of test scores by a few underlying abilities.]@
+
 
 The approximation error equals $\\sigma_{k+1}$ (the first discarded singular value) in the operator norm, and $\\sqrt{\\sigma_{k+1}^2 + \\cdots + \\sigma_r^2}$ in the Frobenius norm.
 
@@ -8947,7 +8951,8 @@ The singular values are the natural measuring tool for matrices, just as eigenva
   },
   obj10: {
     title: `SVD and the Spectral Decomposition`,
-    content: `@academic[rule_corollary_plain:For a symmetric positive semi-definite matrix $A$ with eigenvalues $\\lambda_1 \\geq \\cdots \\geq \\lambda_n \\geq 0$, the [spectral decomposition](!/linear-algebra/decompositions/spectral) $A = QDQ^T$ is also the SVD: $U = V = Q$ and $\\Sigma = D$.]@
+    content: ``,
+    contentAfterRule3: `
 
 The singular values are the eigenvalues.
 
@@ -8969,8 +8974,7 @@ For non-symmetric or rectangular matrices, the eigendecomposition does not apply
 @academic[formula_callout:svd_outer_product_form|SVD Outer Product Form|$$A = \\sum_{i=1}^{r} \\sigma_i \\, \\mathbf{u}_i \\mathbf{v}_i^T$$]@
 @academic[formulas_link:/linear-algebra/formulas#svd_outer_product_form]@
 
-@academic[fact,aside:true,width:35%:A million dollars for a low-rank guess
-The Netflix Prize data held about 100 million ratings from 480,189 users of 17,770 films, so under 1.2% of the table was filled. Fitting the known ratings with a short sum of rank-one terms, called SVD by the contestants, was central to the entry that won the one-million-dollar prize in 2009.]@
+
 
 Each term $\\sigma_i \\mathbf{u}_i\\mathbf{v}_i^T$ is an $m \\times n$ rank-one matrix. The singular value $\\sigma_i$ weights its contribution. The terms are ordered by importance: the first term captures the most of $A$ (in the norm sense), the second captures the most of the remainder, and so on.
 
@@ -9335,6 +9339,7 @@ $$\\approx 5.83$$`],
 
   return {
   props:{
+    pageTheorems,
     svdGeometricAnatomy,
     svdSteps,
     specialCasesData,
@@ -9364,7 +9369,9 @@ $$\\approx 5.83$$`],
 
 const theoremTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' }
 
-export default function SVDPage({ svdGeometricAnatomy, svdSteps, specialCasesData, pitfallData,eckartYoungApply, svdNest, 
+const THEOREM_COMPONENTS = { MatrixSteps }
+
+export default function SVDPage({ pageTheorems, svdGeometricAnatomy, svdSteps, specialCasesData, pitfallData,eckartYoungApply, svdNest, 
   seoData,
   sectionsContent,
   introContent,
@@ -9588,6 +9595,9 @@ export default function SVDPage({ svdGeometricAnatomy, svdSteps, specialCasesDat
         title:sectionsContent.obj7.title,
         link:sectionsContent.obj7.link,
         content:[
+          <Theorem key={'thm-pseudoinverse-full-rank-least-squares'} id="pseudoinverse-full-rank-least-squares" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-pseudoinverse-min-norm'} id="pseudoinverse-min-norm" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule1,
           sectionsContent.obj7.content,
           `@academic[punchline:The pseudoinverse inverts the matrix on every direction it keeps and sends the directions it cannot reach to zero.]@`,
         ]
@@ -9598,6 +9608,8 @@ export default function SVDPage({ svdGeometricAnatomy, svdSteps, specialCasesDat
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-eckart-young-mirsky'} id="eckart-young-mirsky" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule2,
           `@academic[punchline:How fast the singular values fall decides how few numbers can stand in for the whole matrix.]@`,          <DiagramFrame
             key={'obj8-theorem'}
             id="eckart-young-apply"
@@ -9633,6 +9645,8 @@ export default function SVDPage({ svdGeometricAnatomy, svdSteps, specialCasesDat
         title:sectionsContent.obj10.title,
         link:sectionsContent.obj10.link,
         content:[
+          <Theorem key={'thm-psd-spectral-equals-svd'} id="psd-spectral-equals-svd" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj10.contentAfterRule3,
           sectionsContent.obj10.content,
           <DiagramFrameV2
             key={'obj10-diagram'}

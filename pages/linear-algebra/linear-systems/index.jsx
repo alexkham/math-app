@@ -688,6 +688,9 @@ import renderFunctionPlotV4 from '@/app/utils/illustrations/functions/graphs/fun
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import FAQSection from '@/app/components/page-components/faq-component/FAQSection'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
 
 // MethodComparison 2026-11-14: replaces the FeatureMatrix of obj10Table ("Solution Methods Beyond Row Reduction"); from the section text and that table.
 const methodComparisonData = {
@@ -746,6 +749,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/linear-algebra/linear-systems')
 
  const keyWords = [
   "systems of linear equations",
@@ -976,7 +981,7 @@ Infinitely many solutions: the system is consistent but underdetermined. The con
 
 There is no fourth option.
 
-@academic[rule_theorem_plain:A linear system never has exactly two solutions, or ten, or any finite number greater than one.]@
+A linear system never has exactly two solutions, or ten, or any finite number greater than one. See [the number of solutions](!/linear-algebra/linear-systems/solvability#number-of-solutions).
 
 [The proof is simple](https://linearalgebranotes.com/systems/system-of-linear-equations#rule-three-outcomes): if $\\mathbf{x}_1$ and $\\mathbf{x}_2$ are both solutions with $\\mathbf{x}_1 \\neq \\mathbf{x}_2$, then $\\mathbf{x}_1 + t(\\mathbf{x}_2 - \\mathbf{x}_1)$ is a solution for every $t \\in \\mathbb{R}$, producing infinitely many.
 
@@ -993,8 +998,7 @@ In practice [the outcome is read from the augmented matrix after row reduction](
     title: `Geometric Interpretation`,
     content: `Each equation in a linear system defines a hyperplane in $\\mathbb{R}^n$. The solution set is the intersection of all $m$ hyperplanes.
 
-@academic[fact,aside:true,width:35%:A ten-thousandth moves the answer to $(1, 1)$
-The lines $x + y = 2$ and $x + 1.0001y = 2$ meet at $(2, 0)$. Change the second right-hand side to $2.0001$ and they meet at $(1, 1)$: the lines differ in direction by less than $0.003^\\circ$, so a tiny shift of one slides the crossing point far along the other.]@
+
 
 For two equations in two unknowns, each equation is a line in $\\mathbb{R}^2$. Two distinct non-parallel lines meet at exactly one point — a unique solution. Parallel lines never meet — no solution. Coincident lines (the same line described twice) overlap entirely — infinitely many solutions.
 
@@ -1002,7 +1006,7 @@ For three equations in three unknowns, each equation is a plane in $\\mathbb{R}^
 
 In higher dimensions the geometry is harder to visualize but the classification persists. The rank of the coefficient matrix counts how many hyperplanes cut independently — each independent equation reduces the dimension of the intersection by one.
 
-@academic[rule_theorem_plain:If the rank is $r$ and the system is consistent, the solution set has dimension $n - r$.]@`,
+If the rank is $r$ and the system is consistent, the solution set has dimension $n - r$. See [the rank-nullity theorem](!/linear-algebra/matrix/rank#rank-nullity-theorem).`,
     before: ``,
     after: ``,
     link: ``,
@@ -1013,7 +1017,7 @@ In higher dimensions the geometry is harder to visualize but the classification 
 
 Swapping two rows ($R_i \\leftrightarrow R_j$) reorders the equations. Multiplying a row by a nonzero scalar ($kR_i \\to R_i$) rescales an equation. Adding a multiple of one row to another ($R_i + cR_j \\to R_i$) replaces one equation with a combination of two equations.
 
-@academic[rule_theorem_plain:Each operation is reversible: a swap undoes itself, scaling by $k$ is reversed by scaling by $1/k$, and adding $c$ times row $j$ to row $i$ is reversed by subtracting $c$ times row $j$ from row $i$. Reversibility guarantees that the solution set is unchanged — no solutions are created or destroyed.]@
+Each operation is reversible: a swap undoes itself, scaling by $k$ is reversed by scaling by $1/k$, and adding $c$ times row $j$ to row $i$ is reversed by subtracting $c$ times row $j$ from row $i$. Reversibility guarantees that the solution set is unchanged — no solutions are created or destroyed. See [elementary operations keep the solutions](!/linear-algebra/linear-systems/gaussian-elimination#elementary-changes-equivalent).
 
 @academic[pitfall,aside:true,width:35%:Leaving the right-hand side unchanged
 Applying $R_2 - 2R_1 \\to R_2$ to the coefficients only turns $\\left(\\begin{array}{cc|c} 1 & 1 & 3 \\\\ 2 & 1 & 4 \\end{array}\\right)$ into a second row $(0, -1 \\mid 4)$, giving $y = -4$, $x = 7$. On the full row it is $(0, -1 \\mid -2)$, so $y = 2$ and $x = 1$.
@@ -1032,7 +1036,7 @@ Row echelon form (REF) has a staircase pattern: the leading entry of each row is
 
 Reduced row echelon form (RREF) goes further: each leading entry is $1$ and is the only nonzero entry in its column. In RREF, [the solution is visible by inspection](https://calculatematrix.com/matrix-calculators/rref#example) — each pivot variable is already isolated.
 
-@academic[rule_theorem_plain:The RREF of any matrix is unique. Different sequences of row operations always arrive at the same RREF.]@
+The RREF of any matrix is unique. Different sequences of row operations always arrive at the same RREF. See [the reduced row echelon form](!/linear-algebra/linear-systems/echelon-form#rref-exists-unique).
 
 This uniqueness makes the pivot positions intrinsic to the matrix: the [rank](!/linear-algebra/matrix/rank), the free variables, and the solvability verdict all follow from the pivot structure. The full treatment of both forms, including how to read solutions from each, is on the [echelon form](!/linear-algebra/linear-systems/echelon-form) page.`,
     before: ``,
@@ -1045,7 +1049,9 @@ This uniqueness makes the pivot positions intrinsic to the matrix: the [rank](!/
 
 Nontrivial solutions exist if and only if the rank of $A$ is less than $n$. If the system has more unknowns than equations ($n > m$), [nontrivial solutions are guaranteed](https://linearalgebranotes.com/systems/homogeneous-systems#rule-more-unknowns) — the rank cannot exceed $m$, which is less than $n$.
 
-@academic[rule_theorem_plain:The solution set of a homogeneous system is the [null space](!/linear-algebra/vector-spaces/fundamental-spaces) of $A$: a [subspace](!/linear-algebra/vector-spaces/subspaces) of $\\mathbb{R}^n$ with dimension $n - \\text{rank}(A)$.]@
+The solution set of a homogeneous system is the [null space](!/linear-algebra/vector-spaces/fundamental-spaces) of $A$: a [subspace](!/linear-algebra/vector-spaces/subspaces) of $\\mathbb{R}^n$ with dimension $n - \\text{rank}(A)$.
+
+The dimension formula is the [rank-nullity theorem](!/linear-algebra/matrix/rank#rank-nullity-theorem).
 
 The superposition principle holds — any linear combination of solutions is again a solution — which is why the solution set has the clean structure of a vector space rather than an arbitrary collection of points.
 
@@ -1386,6 +1392,7 @@ $$(x, y) = (2, 0) + t(-1, 1) = (2 - t, \\; t)$$`],
 
 return {
   props:{
+    pageTheorems,
     specialCasesData,
     pitfallData,
     faqQuestions,
@@ -1413,7 +1420,9 @@ return {
 // export default function PageTemplate({seoData,sectionsContent , introContent}) {
 const figureTheme = { title: '#06357A', parentBg: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
-export default function LinearSystemsPage({ specialCasesData, pitfallData,faqQuestions, solutionMethodTree, linesGeometryCases,
+const THEOREM_COMPONENTS = { MatrixSteps, PlaneVectors }
+
+export default function LinearSystemsPage({ pageTheorems, specialCasesData, pitfallData,faqQuestions, solutionMethodTree, linesGeometryCases,
   seoData,
   sectionsContent,
   introContent,
@@ -1546,6 +1555,7 @@ $$a_{m1}x_1 + a_{m2}x_2 + \\cdots + a_{mn}x_n = b_m$$]@`,
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-solution-sets-geometry'} id="solution-sets-geometry" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'obj5-diagram'}
             id="two-lines-solution-cases"

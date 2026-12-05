@@ -2316,6 +2316,9 @@ import TheoremCard from '@/app/components/infographics/TheoremCard/TheoremCard'
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary: Count vs. Dimension"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"k vectors in an n-dimensional space","features":[{"id":"c1","name":"Can be independent?","type":"text"},{"id":"c2","name":"Can span?","type":"text"},{"id":"c3","name":"Can be a basis?","type":"text"}],"items":[{"id":"r1","name":"k < n (too few)","values":{"c1":"possible — the set can always be extended to a [basis](!/linear-algebra/vector-spaces/basis) by adding n − k vectors","c2":"impossible — the span is a proper subspace of dimension ≤ k","c3":"impossible — cannot span"}},{"id":"r2","name":"k = n (the boundary)","values":{"c1":"iff the set is independent","c2":"iff the set spans","c3":"independence and spanning collapse — either condition alone implies the other, and the set is a basis"}},{"id":"r3","name":"k > n (too many)","values":{"c1":"impossible — the set is automatically [dependent](!/linear-algebra/vector-spaces/linear-independence)","c2":"possible if the set contains n independent vectors","c3":"impossible — always has redundancy; k − n vectors can be removed"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
 
 
 // Skills list 2026-11-14: every skill links to its how-to page in the Methods tier.
@@ -2339,6 +2342,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/linear-algebra/vector-spaces/dimension')
 const keyWords = [
   "dimension vector space",
   "dimension linear algebra",
@@ -2925,8 +2930,8 @@ By convention, the zero space $\\{\\mathbf{0}\\}$ has dimension $0$. Its only "b
 
   obj2: {
     title: `The Basis Size Theorem`,
-    content: `@academic[rule_theorem:Basis Size Theorem
-If a vector space $V$ has a basis with $n$ elements, then every basis for $V$ has exactly $n$ elements.]@
+    content: ``,
+    contentAfterRule1: `
 
 [The proof rests on two supporting facts](https://linearalgebranotes.com/spaces/dimension#rule-exchange). First, in a space spanned by $n$ vectors, any set of more than $n$ vectors is [dependent](!/linear-algebra/vector-spaces/linear-independence). Second, any [spanning](!/linear-algebra/vector-spaces/span) set contains at least as many vectors as any independent set.
 
@@ -2958,8 +2963,6 @@ The space $C[a, b]$ of continuous functions on $[a, b]$ is also infinite-dimensi
 
 In finite-dimensional spaces, the theory is clean and complete. [Every independent set can be extended to a basis](https://linearalgebranotes.com/spaces/basis-extension#rule-extension). Every spanning set can be reduced to one. The dimension is a finite integer that governs the entire structure of the space.
 
-@academic[fact,aside:true,width:35%:Sequences need uncountably many directions
-A real sequence has one entry for each of $1, 2, 3, \\ldots$, yet the space of all real sequences has no countable basis. The sequences $(1, t, t^2, \\ldots)$, one for each real $t$, are independent by the Vandermonde determinant, and no independent set is larger than a basis.]@
 
 In infinite-dimensional spaces, the situation is more delicate. Bases still exist (assuming the axiom of choice), but they are called Hamel bases and are often unwieldy — a Hamel basis for $C[0, 1]$ is uncountable and cannot be written down explicitly. In practice, infinite-dimensional spaces are handled with topological tools: Schauder bases (which allow infinite convergent sums), Hilbert space theory, and functional analysis.
 
@@ -2998,7 +3001,8 @@ An independent set of fewer than $n$ vectors can always be extended to a basis b
     title: `Dimension and Spanning`,
     content: `Dimension also constrains spanning sets from the other direction.
 
-@academic[rule_theorem_plain:In an $n$-dimensional space, any set of fewer than $n$ vectors cannot [span](!/linear-algebra/vector-spaces/span) the space.]@
+`,
+    contentAfterRule1: `
 
 The span has dimension at most $k < n$, so it is a proper [subspace](!/linear-algebra/vector-spaces/subspaces) — some vectors in $V$ are unreachable. In $\\mathbb{R}^3$, two vectors can span at most a plane, never all of $\\mathbb{R}^3$.
 
@@ -3061,7 +3065,12 @@ $$V = W_1 \\oplus W_2 \\iff V = W_1 + W_2 \\text{ and } W_1 \\cap W_2 = \\{\\mat
 @academic[formulas_link:Browse all linear algebra formulas
 /linear-algebra/formulas]@
 
-@academic[rule_theorem_plain:Every vector in a direct sum has a unique decomposition as $\\mathbf{w}_1 + \\mathbf{w}_2$ with $\\mathbf{w}_1 \\in W_1$ and $\\mathbf{w}_2 \\in W_2$.]@
+@academic[fact,id:direct-sum-unique-split:A vector of a direct sum splits in one way only
+A direct sum looks like any other sum of subspaces. The difference is in the parts: every vector of $W_1 \\oplus W_2$ splits as $\\mathbf{w}_1 + \\mathbf{w}_2$ in one way only, because $W_1 \\cap W_2 = \\{\\mathbf{0}\\}$ leaves no room for a second split.
+---
+builton: Direct sum | /linear-algebra/definitions#direct_sum
+builton: Subspace | /linear-algebra/definitions#subspace
+summary: In $W_1 \\oplus W_2$ every vector has exactly one split $\\mathbf{w}_1 + \\mathbf{w}_2$.]@
 
 For direct sums, [the dimension formula collapses to plain addition](https://linearalgebranotes.com/spaces/dimension-formula-for-sums#rule-direct-iff-dimensions-add):
 
@@ -3072,8 +3081,6 @@ $$V = W_1 \\oplus W_2 \\Rightarrow \\dim(V) = \\dim(W_1) + \\dim(W_2)$$
 @academic[formulas_link:Browse all linear algebra formulas
 /linear-algebra/formulas]@
 
-@academic[fact,aside:true,width:35%:Three lines in a plane break the count
-Three different lines through the origin of $\\mathbb{R}^2$ meet pairwise only at $\\mathbf{0}$, so the set pattern predicts $1 + 1 + 1 - 0 - 0 - 0 + 0 = 3$. Their sum is the plane, of dimension $2$: any two of the lines already span it, third line included.]@
 
 @academic[example:Example
 For example, in $\\mathbb{R}^3$, let $W_1$ be the $xy$-plane (dimension $2$) and $W_2$ be the $z$-axis (dimension $1$). Their intersection is $\\{\\mathbf{0}\\}$, so $\\dim(W_1 + W_2) = 2 + 1 - 0 = 3$. The sum is all of $\\mathbb{R}^3$, and the decomposition $\\mathbb{R}^3 = W_1 \\oplus W_2$ splits every vector into its $xy$-component and its $z$-component.]@
@@ -3109,7 +3116,8 @@ The rank-nullity theorem is the fundamental bridge between abstract dimension th
   },
   obj10: {
     title: `Dimension and Isomorphism`,
-    content: `@academic[rule_theorem_plain:Two finite-dimensional vector spaces over the same field are isomorphic — structurally identical as vector spaces — if and only if they have the same dimension.]@
+    content: ``,
+    contentAfterRule1: `
 
 The forward direction is straightforward: an isomorphism maps a [basis](!/linear-algebra/vector-spaces) to a basis, preserving the count. The reverse direction is the deeper fact: given any two $n$-dimensional spaces $V$ and $W$, choosing a basis for each creates coordinate maps $V \\to \\mathbb{R}^n$ and $W \\to \\mathbb{R}^n$. Composing one with the inverse of the other gives a direct isomorphism $V \\to W$.
 
@@ -3459,6 +3467,7 @@ $$A = \\begin{pmatrix} 1 & 0 & 2 & 0 & 1 \\\\ 0 & 1 & 3 & 1 & 0 \\\\ 1 & 1 & 5 &
 
 return {
   props:{
+    pageTheorems,
     rankNullityDimensionBar,
     formulaSummaryData,
     pitfallData,
@@ -3493,7 +3502,9 @@ const hierarchyTheme = { title: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
 const theoremTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' }
 
-export default function DimensionPage({ rankNullityDimensionBar, formulaSummaryData, pitfallData,basisSizeChain, finiteInfiniteDimension, setSizeLevels, subspaceDimLevels, seoData, sectionsContent, introContent, standardDimensions, subspaceSums, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { MatrixSteps, PlaneVectors }
+
+export default function DimensionPage({ pageTheorems, rankNullityDimensionBar, formulaSummaryData, pitfallData,basisSizeChain, finiteInfiniteDimension, setSizeLevels, subspaceDimLevels, seoData, sectionsContent, introContent, standardDimensions, subspaceSums, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -3599,7 +3610,10 @@ $$\\dim(V) = |\\mathcal{B}| \\quad \\text{for any basis } \\mathcal{B} \\text{ o
         title:sectionsContent.obj2.title,
         link:sectionsContent.obj2.link,
         content:[
-          sectionsContent.obj2.content,          <DiagramFrame
+          sectionsContent.obj2.content,
+          <Theorem key={'thm-basis-size-theorem'} id="basis-size-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
+          <DiagramFrame
             key={'obj2-theorem'}
             id="basis-size-chain"
             title="The Basis Size Theorem: the two inequalities"
@@ -3634,6 +3648,8 @@ $$\\dim(V) = |\\mathcal{B}| \\quad \\text{for any basis } \\mathcal{B} \\text{ o
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-finite-field-size'} id="finite-field-size" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-complex-space-as-real'} id="complex-space-as-real" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `The two cases side by side, as this section describes them.`,
           <DiagramFrame
             key={'obj4-comparison'}
@@ -3660,6 +3676,8 @@ $$\\dim(V) = |\\mathcal{B}| \\quad \\text{for any basis } \\mathcal{B} \\text{ o
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-basis-size-theorem'} id="basis-size-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule1,
           <DiagramFrameV2
             key={'obj6-diagram'}
             id="set-size-dimension-pyramid"
@@ -3676,6 +3694,7 @@ $$\\dim(V) = |\\mathcal{B}| \\quad \\text{for any basis } \\mathcal{B} \\text{ o
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-dimension-of-subspace'} id="dimension-of-subspace" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrameV2
             key={'obj7-diagram'}
             id="subspace-dimension-ladder"
@@ -3693,6 +3712,8 @@ $$\\dim(V) = |\\mathcal{B}| \\quad \\text{for any basis } \\mathcal{B} \\text{ o
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-dimension-formula'} id="dimension-formula" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-direct-sum-dimension'} id="direct-sum-dimension" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'obj8-diagram'}
             id="subspace-sums"
@@ -3731,6 +3752,8 @@ $$\\dim(V) = |\\mathcal{B}| \\quad \\text{for any basis } \\mathcal{B} \\text{ o
         link:sectionsContent.obj10.link,
         content:[
           sectionsContent.obj10.content,
+          <Theorem key={'thm-isomorphic-iff-same-dimension'} id="isomorphic-iff-same-dimension" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj10.contentAfterRule1,
         ]
     },
     {

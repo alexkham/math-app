@@ -1187,8 +1187,6 @@ We can verify this by summing the PMF:
 $$P(X \\leq k) = \\sum_{i=1}^{k} (1-p)^{i-1}p = p\\sum_{i=0}^{k-1} (1-p)^i = p \\cdot \\frac{1-(1-p)^k}{1-(1-p)} = 1-(1-p)^k$$]@`,
      afterProof: `**Monotonic Property**: As $k$ increases, $(1-p)^k$ decreases toward 0, so $F_X(k)$ increases toward 1, which reflects the increasing certainty that success will eventually occur.
 
-@academic[fact,aside:true,width:35%:Zero in 300 caps the rate near 1%
-If $n$ trials all fail, any $p$ above $\\frac{3}{n}$ would have made that run less than 5% likely, since $\\left(1 - \\frac{3}{n}\\right)^n < e^{-3} \\approx 0.05$. So no side effect in 300 patients makes a rate above 1% implausible.]@
 
 The same tail can be read in the other direction. Suppose $p$ is unknown and $n$ trials have been run with no success at all. Each candidate value of $p$ gives that run the probability $(1-p)^n$, which is tiny when $p$ is large, so a long run of failures rules out the larger values of $p$ and leaves only the small ones as believable.
   `,

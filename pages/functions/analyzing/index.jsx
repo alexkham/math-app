@@ -1459,8 +1459,6 @@ The table below collects the three sign cases with their graphical and algebraic
     title: `Locating Extrema from Graph`,
     content: `Extrema are the high and low points of a function — the peaks and valleys where the output reaches notable values.
 
-@academic[fact,aside:true,width:35%:A local maximum at every point
-The floor function $\\lfloor x \\rfloor$, which rounds down to a whole number, never decreases, yet every input is a local maximum. Between whole numbers the graph is flat, and near a whole number $n$ the values are $n - 1$ and $n$, none above $\\lfloor n \\rfloor = n$.]@
 
 A local maximum occurs at $x = c$ if $f(c)$ is greater than or equal to all nearby function values. On the graph, this appears as a peak — the curve rises to a high point and then descends. The value $f(c)$ is the local maximum value.
 

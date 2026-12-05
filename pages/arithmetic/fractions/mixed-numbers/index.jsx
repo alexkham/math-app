@@ -953,8 +953,6 @@ const keyWords = [
     title: `What Is a Mixed Number`,
     content: `A mixed number consists of two parts written together: a whole number and a proper fraction. The whole number counts complete units, while the fraction accounts for the remaining partial unit. In $5\\frac{2}{3}$, the whole part is 5 and the fractional part is $\\frac{2}{3}$.
 
-@academic[fact,aside:true,width:35%:Wall Street priced in mixed numbers
-Until 2001, US stock prices were quoted as mixed numbers of dollars, such as $25\\frac{3}{8}$, in eighths and from 1997 in sixteenths. When the New York Stock Exchange finished its switch to decimals on 29 January 2001, its smallest price step fell from $\\frac{1}{16}$ of a dollar, 6.25 cents, to 1 cent.]@
 
 Mixed numbers arise naturally in measurement and everyday contexts. A length of $3\\frac{1}{2}$ inches, a recipe calling for $2\\frac{1}{4}$ cups, or a time of $1\\frac{1}{2}$ hours all use mixed number notation because it communicates quantity more intuitively than the equivalent improper fractions $\\frac{7}{2}$, $\\frac{9}{4}$, and $\\frac{3}{2}$.
 
@@ -1099,8 +1097,6 @@ To compute $2\\frac{1}{2} \\times 3\\frac{1}{3}$, convert to $\\frac{5}{2} \\tim
 
 Attempting to multiply whole parts and fractional parts separately produces incorrect results.
 
-@academic[fact,aside:true,width:35%:Squaring $7\\frac{1}{2}$ in your head
-Multiply $7$ by the next whole number, $8$, and attach $\\frac{1}{4}$: $7\\frac{1}{2} \\times 7\\frac{1}{2} = 56\\frac{1}{4}$. It works for every whole $n$, because the two cross terms add up to one more $n$: $(n + \\frac{1}{2})^2 = n(n + 1) + \\frac{1}{4}$.]@
 
 The four terms of such a product show up clearly when both factors are the same. In $7\\frac{1}{2} \\times 7\\frac{1}{2} = (7 + \\frac{1}{2})(7 + \\frac{1}{2})$, the wholes give $7 \\times 7 = 49$, the halves give $\\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4}$, and each of the two cross terms $7 \\times \\frac{1}{2}$ gives $3\\frac{1}{2}$.
 
@@ -1512,8 +1508,6 @@ export default function MixedNumbersPage({ improperToMixedSteps, pitfallData,seo
         lead: `A mixed number is one number in two parts — another way to write an improper fraction.`,
         content: [
           `$2\\frac{3}{4}$ and $\\frac{11}{4}$ are the same point on the number line; only the spelling differs. Every improper fraction has exactly one mixed-number spelling, and every mixed number has one improper-fraction spelling.`,
-          `@academic[fact,aside:true,width:35%:Wall Street priced in mixed numbers
-Until 2001, US stock prices were quoted as mixed numbers of dollars, such as $25\\frac{3}{8}$, in eighths and from 1997 in sixteenths. When the New York Stock Exchange finished its switch to decimals on 29 January 2001, its smallest price step fell from $\\frac{1}{16}$ of a dollar, 6.25 cents, to 1 cent.]@`,
         ],
       },
       {

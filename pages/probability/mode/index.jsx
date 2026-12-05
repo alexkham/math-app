@@ -615,8 +615,6 @@ Examples: [Normal](!/probability/distributions/continuous/normal), [Binomial](!/
 
 **Bimodal**: Two distinct peaks with equal or nearly equal height.
 
-@academic[fact,aside:true,width:35%:Adult heights have only one peak
-Men's and women's heights pooled together give a single hump, not two. An equal mix of two normal curves with spread $\\sigma$ dips in the middle only when the means are more than $2\\sigma$ apart, and the gap between the average heights of men and women is smaller than that.]@
 
 This often indicates a mixture of two underlying populations or processes. Data from two separate groups (morning commuters vs evening commuters, weekday traffic vs weekend traffic) can produce bimodal patterns.
 

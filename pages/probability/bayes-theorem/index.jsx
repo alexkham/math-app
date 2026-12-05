@@ -969,8 +969,6 @@ export async function getStaticProps(){
       content:`
 Bayes' theorem appears in situations where we observe something directly, but care about something that is not directly visible. We see evidence, data, or outcomes, while the underlying cause or explanation remains uncertain.
 
-@academic[fact,aside:true,width:35%:Switching doors wins two times in three
-You pick door 1 of three, and the host, who knows where the car is, opens door 3 to show a goat. Switching to door 2 wins with probability $\\frac{2}{3}$: a car behind door 2 forces him to open door 3, while a car behind door 1 leaves him a free choice he makes only half the time.]@
 
 In many problems, the probability of observing evidence given a cause is easier to assess than the probability of the cause given the evidence. This asymmetry creates a gap: we know how likely the evidence is under different scenarios, but we want to reason in the opposite direction.
 
@@ -1143,8 +1141,6 @@ An item belongs to one of several categories, and we observe some of its feature
 **3. When intuition fails**  
 People often judge likelihoods by focusing only on how striking an observation is, ignoring how common the underlying situations are. Bayes' theorem corrects this by forcing both aspects to be considered together.
 
-@academic[fact,aside:true,width:35%:Most doctors answered 95%, not 2%
-In a 1978 study at Harvard Medical School, the most common answer to this question was 95%, and only 11 of 60 doctors and students gave the right one, about 2%. Out of 1,000 people, 1 is ill, while about 50 healthy people also test positive.]@
 
 A classic screening question shows the effect. A disease affects one person in a thousand, and a test always detects it but also gives a false positive to 5% of healthy people. A person with no symptoms tests positive. How likely is it that this person has the disease? The striking observation is the positive result; the common situation is being healthy.
 
@@ -1427,8 +1423,6 @@ export default function BayesPage({bayesAnatomy, bayesFoundationLevels,
         lead: `Bayes' theorem is a rule for updating a probability when evidence arrives.`,
         content: [
           `Before the test, the chance of disease was $1\\%$; after a positive result it is about $17\\%$. The same kind of update decides the well-known game-show puzzle below, where the host's choice of door is the evidence.`,
-          `@academic[fact,aside:true,width:35%:Switching doors wins two times in three
-You pick door 1 of three, and the host, who knows where the car is, opens door 3 to show a goat. Switching to door 2 wins with probability $\\frac{2}{3}$: a car behind door 2 forces him to open door 3, while a car behind door 1 leaves him a free choice he makes only half the time.]@`,
         ],
       },
       {

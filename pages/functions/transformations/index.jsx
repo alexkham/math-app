@@ -2484,8 +2484,6 @@ For $f(x) = x^2$, the function $g(x) = 3x^2$ stretches the parabola vertically b
 
 For $f(x) = \\sin(x)$, the function $g(x) = \\frac{1}{2}\\sin(x)$ compresses the wave vertically. The amplitude decreases from $1$ to $\\frac{1}{2}$.
 
-@academic[fact,aside:true,width:35%:Stretching an exponential slides it
-Since $8 \\cdot 2^x = 2^{x + 3}$, stretching $y = 2^x$ vertically by $8$ gives the same graph as moving it $3$ units left. For an exponential, every vertical scaling by a positive factor is a horizontal shift.]@
 
 For $f(x) = 2^x$, the function $g(x) = 8 \\cdot 2^x$ stretches the curve vertically by a factor of $8$. The $y$-intercept moves from $(0, 1)$ to $(0, 8)$ and every height is multiplied by $8$, while the horizontal asymptote $y = 0$ stays where it is, since $8 \\cdot 0 = 0$.
 

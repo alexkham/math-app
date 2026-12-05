@@ -423,8 +423,6 @@ From the base side: $0^n = 0$ for every positive $n$. As $n$ decreases toward ze
 
 From the exponent side: $a^0 = 1$ for every nonzero $a$. As $a$ decreases toward zero, each value is $1$. Following this pattern to $a = 0$ suggests $0^0 = 1$.
 
-@academic[fact,aside:true,width:35%:Computers keep both answers
-The floating-point standard IEEE 754 has two power functions. pow gives $0^0 = 1$, as algebra does; powr is built from $e^{y \\ln x}$, and since $0 \\cdot \\ln 0$ has no value, it reports $0^0$ as an invalid operation.]@
 
 Both patterns are valid within their own domains. Neither generalizes cleanly to the point where base and exponent are simultaneously zero. The result depends on which direction you approach from — and that dependence is precisely what makes $0^0$ problematic.
 
@@ -466,8 +464,6 @@ The function $f(x) = x^x$ approaches $1$ as $x \\to 0^+$. Evaluated along this p
 
 But the function $g(x) = 0^x$ equals $0$ for every positive $x$ and approaches $0$ as $x \\to 0^+$. Along this path, $0^0$ appears to equal $0$.
 
-@academic[fact,aside:true,width:35%:$x^x$ dips before it reaches 1
-On the way from $x = 1$ down to $0$, $x^x$ does not climb steadily toward $1$. It first falls to about $0.692$ at $x = \\frac{1}{e} \\approx 0.368$, where the derivative $x^x(\\ln x + 1)$ is zero, and only then rises back toward $1$.]@
 
 Other paths yield still other values. The expression $f(x, y) = x^y$ can be guided toward $0^0$ along curves that produce any non-negative limit. The destination depends on the route — the hallmark of an indeterminate form.
 

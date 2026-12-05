@@ -844,6 +844,9 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import laTransformNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/linear-algebra-transformations'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
 
 // FeatureMatrix 2026-11-14: replaces the table obj7Table ("Dimension Constraints"); converted from the table's own cells.
 const fm_obj7Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Dimension relation","features":[{"id":"c1","name":"Injective possible?","type":"verdict"},{"id":"c2","name":"Surjective possible?","type":"verdict"},{"id":"c3","name":"Bijective possible?","type":"verdict"},{"id":"c4","name":"Forced consequence","type":"text"}],"items":[{"id":"r1","name":"dim(V) < dim(W)","values":{"c1":"yes","c2":"no","c3":"no","c4":"image is a proper subspace of W"}},{"id":"r2","name":"dim(V) = dim(W)","values":{"c1":"yes","c2":"yes","c3":"yes","c4":"injective ⇔ surjective ⇔ bijective (one check establishes all three)"}},{"id":"r3","name":"dim(V) > dim(W)","values":{"c1":"no","c2":"yes","c3":"no","c4":"kernel forced to have dim ≥ dim(V) − dim(W)"}}]};
@@ -873,6 +876,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/linear-algebra/transformations/image-kernel')
 const keyWords = [
   "image linear transformation",
   "kernel linear transformation",
@@ -1234,7 +1239,7 @@ $$\\text{Im}(T) = \\{T(\\mathbf{v}) : \\mathbf{v} \\in V\\} \\subseteq W$$
 @academic[formulas_link:Browse all linear algebra formulas
 /linear-algebra/formulas]@
 
-@academic[rule_theorem_plain:The image is a [subspace](!/linear-algebra/vector-spaces/subspaces) of $W$.]@
+
 
 It contains $T(\\mathbf{0}) = \\mathbf{0}$, and if $T(\\mathbf{u})$ and $T(\\mathbf{v})$ are in the image, then so is $cT(\\mathbf{u}) + dT(\\mathbf{v}) = T(c\\mathbf{u} + d\\mathbf{v})$ — [closure under both operations follows from linearity](https://linearalgebranotes.com/maps/image#rule-subspace).
 
@@ -1256,7 +1261,8 @@ $$\\ker(T) = \\{\\mathbf{v} \\in V : T(\\mathbf{v}) = \\mathbf{0}\\} \\subseteq 
 @academic[formulas_link:Browse all linear algebra formulas
 /linear-algebra/formulas]@
 
-@academic[rule_theorem_plain:The kernel is a [subspace](!/linear-algebra/vector-spaces/subspaces) of $V$.]@
+`,
+    contentAfterRule1: `
 
 It contains $\\mathbf{0}$ (since $T(\\mathbf{0}) = \\mathbf{0}$), and if $T(\\mathbf{u}) = \\mathbf{0}$ and $T(\\mathbf{v}) = \\mathbf{0}$, then $T(c\\mathbf{u} + d\\mathbf{v}) = cT(\\mathbf{u}) + dT(\\mathbf{v}) = \\mathbf{0}$, so $c\\mathbf{u} + d\\mathbf{v} \\in \\ker(T)$.
 
@@ -1323,7 +1329,8 @@ $$T \\text{ injective} \\iff \\ker(T) = \\{\\mathbf{0}\\}$$
 /linear-algebra/formulas]@
 
 [The proof is short](https://linearalgebranotes.com/maps/injective-surjective-isomorphism#rule-kernel-test). If $T(\\mathbf{u}) = T(\\mathbf{v})$, then $T(\\mathbf{u} - \\mathbf{v}) = T(\\mathbf{u}) - T(\\mathbf{v}) = \\mathbf{0}$, so $\\mathbf{u} - \\mathbf{v} \\in \\ker(T)$. If the kernel is trivial, $\\mathbf{u} - \\mathbf{v} = \\mathbf{0}$ and $\\mathbf{u} = \\mathbf{v}$.`,
-    afterProof: `@academic[rule_theorem_plain:For matrix transformations, injectivity is equivalent to full column rank: $\\text{rank}(A) = n$.]@
+    afterProof: ``,
+    afterProofAfterRule1: `
 
 This means every column is a pivot column, no free variables exist in $A\\mathbf{x} = \\mathbf{0}$, the columns are [linearly independent](!/linear-algebra/vector-spaces/linear-independence), and the [determinant](!/linear-algebra/determinants) is nonzero (in the square case).
 
@@ -1336,7 +1343,8 @@ Injectivity means the transformation preserves distinctness — no two different
     title: `Surjectivity`,
     content: `A linear transformation $T: V \\to W$ is surjective (onto) if $\\text{Im}(T) = W$ — every vector in the codomain is the image of some vector in the domain.
 
-@academic[rule_theorem_plain:For matrix transformations, surjectivity is equivalent to full row rank: $\\text{rank}(A) = m$.]@
+`,
+    contentAfterRule2: `
 
 This means every row contains a pivot, the column space is all of $\\mathbb{R}^m$, and the [system](!/linear-algebra/linear-systems) $A\\mathbf{x} = \\mathbf{b}$ has a solution for every right-hand side $\\mathbf{b}$.
 
@@ -1436,12 +1444,12 @@ Both answers come from one reduction, but they are read off in different places.
 @academic[formula_callout:The Fundamental Decomposition
 $$V = \\ker(T) \\oplus (\\text{a complement of } \\ker(T))$$]@
 
-@academic[rule_theorem_plain:The transformation $T$ kills everything in the kernel and maps the complement bijectively onto the image.]@
+`,
+    contentAfterRule3: `
 
 Every vector $\\mathbf{v} \\in V$ splits as $\\mathbf{v} = \\mathbf{v}_k + \\mathbf{v}_c$ where $\\mathbf{v}_k \\in \\ker(T)$ and $\\mathbf{v}_c$ is in the complement. Then $T(\\mathbf{v}) = T(\\mathbf{v}_c)$, and the restriction of $T$ to the complement is a bijection onto $\\text{Im}(T)$.
 
-@academic[fact,aside:true,width:35%:The $+ C$ of calculus is a kernel
-On functions defined on an interval, differentiation is linear, and its kernel is the constant functions, since only constants have derivative $0$. So two antiderivatives of the same $f$ differ by a kernel element, and the $+ C$ in $\\int f\\,dx = F + C$ is that kernel added to one answer.]@
+
 
 For matrix transformations, the [four fundamental subspaces](!/linear-algebra/vector-spaces/fundamental-spaces) provide the natural complement: the row space of $A$ is [the orthogonal complement of the null space](https://linearalgebranotes.com/orthogonality/orthogonal-complement#rule-fundamental) in $\\mathbb{R}^n$, and $A$ maps the row space bijectively onto the column space. The null-space component is destroyed; the row-space component survives intact.
 
@@ -1714,6 +1722,7 @@ $$(-1, 0, -1, 1, 0), \\qquad (0, -1, -1, 0, 1)$$`],
 
 return {
   props:{
+    pageTheorems,
     rankNullityMapBar,
     imageKernelSubspaces,
     imageKernelSteps,
@@ -1739,7 +1748,9 @@ return {
 }
    }
 
-export default function ImageKernelPage({ rankNullityMapBar, imageKernelSubspaces, imageKernelSteps, proofStepsData, pitfallData,seoData, sectionsContent, introContent, obj4Table, obj7Table, imageKernelPairs, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { MatrixSteps, PlaneVectors }
+
+export default function ImageKernelPage({ pageTheorems, rankNullityMapBar, imageKernelSubspaces, imageKernelSteps, proofStepsData, pitfallData,seoData, sectionsContent, introContent, obj4Table, obj7Table, imageKernelPairs, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1768,7 +1779,7 @@ export default function ImageKernelPage({ rankNullityMapBar, imageKernelSubspace
         id: 'forcing',
         lead: `The outputs are forced to form a subspace: sums and multiples of outputs are again outputs.`,
         content: [
-          `@academic[rule_theorem_plain:The image is a [subspace](!/linear-algebra/vector-spaces/subspaces) of $W$.]@`,
+          <Theorem key={'thm-image-is-subspace'} id="image-is-subspace" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `It contains $T(\\mathbf{0}) = \\mathbf{0}$, and if $T(\\mathbf{u})$ and $T(\\mathbf{v})$ are in the image, then so is $cT(\\mathbf{u}) + dT(\\mathbf{v}) = T(c\\mathbf{u} + d\\mathbf{v})$ — closure under both operations follows from linearity.`,
         ],
       },
@@ -1817,6 +1828,9 @@ $$\\text{Im}(T) = \\{T(\\mathbf{v}) : \\mathbf{v} \\in V\\} \\subseteq W$$
         link:sectionsContent.obj1.link,
         content:[
           <ConceptIntro key={'obj1-intro'} data={conceptIntro} />,
+          <Theorem key={'thm-image-of-subspace'} id="image-of-subspace" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-image-spanned-by-images'} id="image-spanned-by-images" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-image-kernel-of-matrix-map'} id="image-kernel-of-matrix-map" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {
@@ -1825,6 +1839,8 @@ $$\\text{Im}(T) = \\{T(\\mathbf{v}) : \\mathbf{v} \\in V\\} \\subseteq W$$
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-kernel-is-subspace'} id="kernel-is-subspace" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
                   <div key={'unit-kernel'} dangerouslySetInnerHTML={{ __html: demoUnits.kernel }} />,
           `A kernel containing only the origin is what injectivity means, which is why the two properties are so often checked together.`,
         ]
@@ -1859,6 +1875,8 @@ $$\\text{Im}(T) = \\{T(\\mathbf{v}) : \\mathbf{v} \\in V\\} \\subseteq W$$
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-injective-iff-trivial-kernel'} id="injective-iff-trivial-kernel" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-injective-keeps-independence'} id="injective-keeps-independence" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'proof-steps-injectivity-kernel-criterion-proof'}
             id="injectivity-kernel-criterion-proof"
@@ -1870,6 +1888,8 @@ $$\\text{Im}(T) = \\{T(\\mathbf{v}) : \\mathbf{v} \\in V\\} \\subseteq W$$
           >
             <ProofSteps data={proofStepsData} variant="chain" />
           </DiagramFrame>,
+          <Theorem key={'thm-injective-iff-full-column-rank'} id="injective-iff-full-column-rank" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.afterProofAfterRule1,
           sectionsContent.obj3.afterProof,
         ]
     },
@@ -1878,6 +1898,8 @@ $$\\text{Im}(T) = \\{T(\\mathbf{v}) : \\mathbf{v} \\in V\\} \\subseteq W$$
         title:sectionsContent.obj4.title,
         link:sectionsContent.obj4.link,
         content:[
+          <Theorem key={'thm-onto-iff-full-row-rank'} id="onto-iff-full-row-rank" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule2,
           sectionsContent.obj4.content,
           <DiagramFrame
             key={'feature-matrix-image-kernel-surjectivity-matrix'}
@@ -1896,6 +1918,11 @@ $$\\text{Im}(T) = \\{T(\\mathbf{v}) : \\mathbf{v} \\in V\\} \\subseteq W$$
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-inverse-of-isomorphism'} id="inverse-of-isomorphism" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-isomorphic-same-dimension'} id="isomorphic-same-dimension" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-same-dimension-isomorphic'} id="same-dimension-isomorphic" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-isomorphic-to-fn'} id="isomorphic-to-fn" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-isomorphic-iff-same-dimension'} id="isomorphic-iff-same-dimension" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `@academic[punchline:Between finite-dimensional spaces of the same dimension, one-to-one and onto stand or fall together, so checking either one settles both.]@`,
         ]
     },
@@ -1905,6 +1932,7 @@ $$\\text{Im}(T) = \\{T(\\mathbf{v}) : \\mathbf{v} \\in V\\} \\subseteq W$$
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-dimension-theorem-for-maps'} id="dimension-theorem-for-maps" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'obj6-dimension-ledger'}
             id="rank-nullity-map-bar"
@@ -1924,6 +1952,7 @@ $$\\text{Im}(T) = \\{T(\\mathbf{v}) : \\mathbf{v} \\in V\\} \\subseteq W$$
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-equal-dimension-isomorphism-test'} id="equal-dimension-isomorphism-test" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'feature-matrix-image-kernel-dimension-constraints-matrix'}
             id="image-kernel-dimension-constraints-matrix"
@@ -1959,6 +1988,8 @@ $$\\text{Im}(T) = \\{T(\\mathbf{v}) : \\mathbf{v} \\in V\\} \\subseteq W$$
         title:sectionsContent.obj9.title,
         link:sectionsContent.obj9.link,
         content:[
+          <Theorem key={'thm-kernel-complement-onto-image'} id="kernel-complement-onto-image" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj9.contentAfterRule3,
           sectionsContent.obj9.content,
           <DiagramFrame
             key={'obj9-subspace-map'}

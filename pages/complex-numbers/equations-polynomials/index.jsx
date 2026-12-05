@@ -1265,9 +1265,7 @@ $$p(z) = a_n(z - z_1)(z - z_2) \\cdots (z - z_n)$$
 /complex-numbers/formulas]@
 
 where $a_n$ is the leading coefficient and $z_1, z_2, \\ldots, z_n$ are the $n$ roots (possibly with repetitions). A polynomial of degree $n$ has exactly $n$ roots in $\\mathbb{C}$, counted with multiplicity.`,
-      afterProof: `@academic[fact,aside:true,width:35%:Gauss stated it with real factors only
-Gauss's 1799 doctoral thesis, written at 22, states the theorem without complex numbers: every real polynomial splits into real factors of degree one or two. Pairing each non-real root with its conjugate gives exactly those quadratic factors.]@
-
+      afterProof: `
 This completeness property means $\\mathbb{C}$ is algebraically closed. Every polynomial equation solvable anywhere is solvable in $\\mathbb{C}$. No further extension of the number system is needed to find polynomial roots — complex numbers are the final destination.
 
 The theorem's proof lies beyond elementary methods, requiring tools from analysis or topology. But its implications pervade all of algebra: we can always factor polynomials, always find roots, always reduce polynomial equations to products of linear factors over $\\mathbb{C}$.`,
@@ -1539,8 +1537,6 @@ This geometric approach often simplifies what algebraic manipulation would make 
 
 **Control Theory:** A dynamical system's stability hinges on the roots of its characteristic polynomial. If all roots have negative real parts (lying in the left half-plane), the system is stable — disturbances decay over time. Roots with positive real parts indicate instability — small perturbations grow without bound. Control engineers reshape root locations through feedback to achieve desired stability margins.
 
-@academic[fact,aside:true,width:35%:Three roots share every border point
-Run Newton's method on $z^3 = 1$ and colour each starting point by the root it reaches. Cayley settled the case of two roots in 1879, where a straight line splits the plane; with three roots the regions meet in a fractal, and every border point touches all three.]@
 
 **Numerical Root Finding:** Software finds the roots of a polynomial $p$ by iteration rather than by formula. Newton's method starts from a guess $z_0$ and repeats $z_{k+1} = z_k - \\frac{p(z_k)}{p'(z_k)}$; close to a simple root, each step roughly doubles the number of correct digits. The rule works unchanged with complex numbers, so a complex starting point can lead to a complex root.
 

@@ -426,8 +426,7 @@ export default function ImplicationPage({demoUnits, implicationLaws ,introConten
           `And to conclude this discussion, **the rule of thumb with logical implication is that whenever the hypothesis is false-the overall expression evaluates to true.**`,
           <div key={'unit-impliesRegion'} dangerouslySetInnerHTML={{ __html: demoUnits.impliesRegion }} />,
           `The only unshaded piece is P true and Q false: the one row of the table where P → Q is false.`,
-          `@academic[fact,aside:true,width:35%:Most people turn the wrong cards
-In Wason's 1966 card test, four cards show E, K, 4 and 7, and the rule says that a card with a vowel on one side has an even number on the other. Only E and 7 can hide a broken rule, yet fewer than 1 person in 10 picks that pair; the usual choice is E alone, or E and 4.]@
+          `
 This single false row also decides how a conditional is tested. To check a claim of the form "if $P$, then $Q$" against real cases, the only cases worth examining are those that could turn out to have $P$ true and $Q$ false: cases where $P$ is known to hold, and cases where $Q$ is known to fail. A case with $P$ false, or with $Q$ already true, cannot break the claim, whatever it turns out to contain. Looking for cases that agree with the claim proves nothing; only a search for the false row can test it.`,
           `<br id='tt_self'></br>`,
           `A special case worth noting is $p \\rightarrow p$, where the **antecedent** and the **consequent** are the same proposition. This implication is always true  (it is a [tautology](!/logic/propositional-logic/semantics/tautology)), as seen directly in the truth table:`,
@@ -506,8 +505,7 @@ Logical implication also underpins **proof by contradiction**, where the assumpt
                 key={3}
                 copyableFields="formula"
               />,
-              `@academic[fact,aside:true,width:35%:One direction always holds
-For any two statements, $(p \\to q) \\lor (q \\to p)$ is a tautology: if $q$ is true, $p \\to q$ is true, and if $q$ is false, $q \\to p$ is true. So of "the Moon is made of cheese" and "Paris is in France", one implies the other.]@
+              `
 Rows 1 and 3 of the table compare an implication with its rearrangements: the contrapositive $\\neg q \\to \\neg p$ always agrees with $p \\to q$, while the inverse $\\neg p \\to \\neg q$ can be false when $p \\to q$ is true. The arrow is not a statement about causes, or about any connection between the meanings of $p$ and $q$. Its truth value depends only on the truth values of its two parts. That is what makes it easy to compute, and it also leads to laws that sound strange when read in everyday language.`,
               `These rules are particularly useful for transforming, simplifying, or interpreting logical statements involving conditional relationships.`,
               `Read more about [laws of propositional logic](!/logic/propositional-logic/laws) on dedicated page.`

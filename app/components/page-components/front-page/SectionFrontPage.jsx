@@ -1185,7 +1185,7 @@ const EqualGrid = ({ children }) => {
   return (
     <div>
       {rows.map((row, ri) => (
-        <div key={ri} style={{ display: 'grid', gridTemplateColumns: `repeat(${row.length}, 1fr)`, gap: 16, marginBottom: ri < rows.length - 1 ? 16 : 0 }}>
+        <div key={ri} className="sfp-equal-row" style={{ display: 'grid', gridTemplateColumns: `repeat(${row.length}, 1fr)`, gap: 16, marginBottom: ri < rows.length - 1 ? 16 : 0 }}>
           {row}
         </div>
       ))}
@@ -1296,14 +1296,14 @@ const SectionHeader = ({ title, badge, link, linkText }) => {
   const t = useTheme();
   const [hover, setHover] = useState(false);
   return (
-    <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginBottom: 20, paddingBottom: 12, borderBottom: `2px solid ${t.headerBorderColor}` }}>
-      <h2 style={{ fontFamily: "'Source Serif 4', Georgia, serif", fontSize: '2.19rem', fontWeight: 700, color: t.headingColor, margin: 0 }}>{title}</h2>
+    <div style={{ display: 'flex', alignItems: 'baseline', flexWrap: 'wrap', gap: 12, marginBottom: 20, paddingBottom: 12, borderBottom: `2px solid ${t.headerBorderColor}` }}>
+      <h2 className="sfp-h2" style={{ fontFamily: "'Source Serif 4', Georgia, serif", fontSize: '2.19rem', fontWeight: 700, color: t.headingColor, margin: 0 }}>{title}</h2>
       {badge && <span style={{ fontSize: 15, fontWeight: 600, padding: '3px 10px', borderRadius: 20, background: t.badgeBg, color: t.badgeColor }}>{badge}</span>}
       {link && (
         <a href={link} style={{
           marginLeft: 'auto', fontSize: 14, fontWeight: 700, color: '#fff', textDecoration: 'none',
           background: hover ? t.buttonBgHover : t.buttonBg, padding: '7px 18px', borderRadius: 6,
-          transition: 'all 0.15s', whiteSpace: 'nowrap',
+          transition: 'all 0.15s',
           transform: hover ? 'translateY(-1px)' : 'none',
           boxShadow: hover ? `0 3px 10px ${t.buttonBgHover}40` : 'none',
         }} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
@@ -1344,7 +1344,7 @@ const SectionNav = ({ sections, currentIndex }) => {
   };
   const scrollTo = (id) => { const el = document.getElementById(id); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - getAnchorScrollOffset(10), behavior: 'smooth' }); };
   return (
-    <div style={{ display: 'flex', justifyContent: 'space-between', padding: '12px 0', marginTop: 10, borderTop: '1px solid #ebebeb' }}>
+    <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, padding: '12px 0', marginTop: 10, borderTop: '1px solid #ebebeb' }}>
       {hasPrev ? <button style={btn} {...hover} onClick={() => scrollTo(sections[currentIndex - 1].id)}>&larr; Prev: {sections[currentIndex - 1].title}</button> : <span />}
       <button style={btn} {...hover} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>&uarr; Back to Top</button>
       {hasNext ? <button style={btn} {...hover} onClick={() => scrollTo(sections[currentIndex + 1].id)}>Next: {sections[currentIndex + 1].title} &rarr;</button> : <span />}
@@ -1471,7 +1471,7 @@ const AccordionGroup = ({ title, count, intro, defaultOpen, children }) => {
       </div>
       <div style={{
         display: open ? 'grid' : 'none',
-        gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 10,
+        gridTemplateColumns: 'repeat(auto-fill, minmax(min(240px, 100%), 1fr))', gap: 10,
         padding: '12px 14px', borderTop: '1px solid #eef0f3',
       }}>
         {intro && <div style={{ gridColumn: '1 / -1', fontSize: 13.5, color: t.textSecondary, lineHeight: 1.55, padding: '2px 2px 4px' }}>{intro}</div>}
@@ -1605,8 +1605,8 @@ const ArticleBlock = ({ article }) => {
   const { title, content } = typeof article === 'string' ? { title: null, content: article } : article;
   if (!isNonEmpty(content) && !content) return null;
   return (
-    <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 48px' }}>
-      <div style={{ background: t.articleBg, border: `1px solid ${t.articleBorder}`, borderRadius: 10, padding: '32px 40px', margin: '28px 0 8px' }}>
+    <div className="sfp-pad" style={{ maxWidth: 1200, margin: '0 auto', padding: '0 48px' }}>
+      <div className="sfp-article-card" style={{ background: t.articleBg, border: `1px solid ${t.articleBorder}`, borderRadius: 10, padding: '32px 40px', margin: '28px 0 8px' }}>
         <div style={{ width: 40, height: 3, background: t.articleAccent, borderRadius: 2, marginBottom: 16 }} />
         {title && <h3 style={{ fontFamily: "'Source Serif 4', Georgia, serif", fontSize: '1.4rem', fontWeight: 700, color: t.articleHeading, marginBottom: 12 }}>{title}</h3>}
         <div style={{ fontFamily: "'Source Serif 4', Georgia, serif", fontSize: '1.1rem', lineHeight: 1.8, color: t.articleText }}>
@@ -1765,7 +1765,7 @@ const StandaloneSection = ({ section, sections, currentIndex }) => (
     <SectionIntro section={section} />
     <AugmentSlot section={section} position="before" />
     {section.formulas?.length > 0 && (
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 10, margin: '16px 0' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(200px, 100%), 1fr))', gap: 10, margin: '16px 0' }}>
         {section.formulas.map((f, i) => <FormulaChip key={i} label={f.title} tex={f.formula} />)}
       </div>
     )}
@@ -1824,7 +1824,7 @@ const renderers = {
 const SectionsContainer = ({ sections, sectionData }) => {
   const t = useTheme();
   return (
-    <div style={{ maxWidth: 1200, margin: '0 auto', padding: '40px 48px 80px', background: t.contentBg }}>
+    <div className="sfp-pad" style={{ maxWidth: 1200, margin: '0 auto', padding: '40px 48px 80px', background: t.contentBg }}>
       {sections.map((section, index) => {
         if (section.custom?.mode === 'replace') {
           return <ProseSection key={section.id} section={section} sections={sections} currentIndex={index} />;
@@ -1887,7 +1887,7 @@ const Sidebar = ({ sections, subtopics, brandName, brandSub, open, onToggle, sid
 
   return (
     <aside ref={ref} style={{ position: 'fixed', left: 0, top: navH, width: open ? SIDEBAR_EXPANDED : SIDEBAR_COLLAPSED, height: `calc(100vh - ${navH}px)`, background: t.sidebarBg, zIndex: 90, display: 'flex', flexDirection: 'column', transition: 'width 0.3s cubic-bezier(0.4,0,0.2,1)', overflow: 'hidden', boxShadow: open ? '4px 0 24px rgba(0,0,0,0.15)' : 'none' }}>
-      <style dangerouslySetInnerHTML={{ __html: `.sfp-sidebar-nav::-webkit-scrollbar{display:none}.markdown-link{color:#2563eb;text-decoration:none;font-weight:600}` }} />
+      <style dangerouslySetInnerHTML={{ __html: `.sfp-sidebar-nav::-webkit-scrollbar{display:none}.markdown-link{color:#2563eb;text-decoration:none;font-weight:600}@media (max-width:767px){.sfp-pad{padding-left:14px!important;padding-right:14px!important}.sfp-article-card{padding:20px 16px!important}.sfp-equal-row{grid-template-columns:minmax(0,1fr)!important}.sfp-h2{font-size:1.6rem!important;overflow-wrap:anywhere}.sfp-strip-link{white-space:normal!important}#${TOPIC_STRIP_ID}{position:static!important}}` }} />
       <button style={{ width: '100%', height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(255,255,255,0.6)', flexShrink: 0, borderBottom: '1px solid rgba(255,255,255,0.08)' }}
         onClick={() => onToggle(!open)} aria-label="Toggle sidebar"
         onMouseEnter={(e) => { e.currentTarget.style.color = '#fff'; e.currentTarget.style.background = 'rgba(255,255,255,0.06)'; }}
@@ -1930,7 +1930,7 @@ const StripLink = ({ id, icon, label, onClick }) => {
   const base = { display: 'flex', alignItems: 'center', gap: 6, padding: '10px 16px', textDecoration: 'none', fontSize: 16.25, fontWeight: 600, whiteSpace: 'nowrap', borderBottom: '2px solid transparent', transition: 'all 0.15s', color: t.stripTextColor };
   const hov = { color: t.stripActiveColor, background: t.stripActiveBg, borderBottomColor: t.stripActiveBorder };
   return (
-    <a href={`#${id}`} style={{ ...base, ...(h ? hov : {}) }} onClick={(e) => onClick(e, id)} onMouseEnter={() => setH(true)} onMouseLeave={() => setH(false)}>
+    <a className="sfp-strip-link" href={`#${id}`} style={{ ...base, ...(h ? hov : {}) }} onClick={(e) => onClick(e, id)} onMouseEnter={() => setH(true)} onMouseLeave={() => setH(false)}>
       {icon && <span style={{ display: 'flex', alignItems: 'center', opacity: 0.5 }}><NavIcon icon={icon} size={16} color="currentColor" /></span>}
       {label}
     </a>
@@ -1941,7 +1941,7 @@ const TopicStrip = ({ sections }) => {
   const navH = useNavbarHeight();
   const scrollTo = (e, id) => { e.preventDefault(); const el = document.getElementById(id); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - getAnchorScrollOffset(10), behavior: 'smooth' }); };
   return (
-    <nav id={TOPIC_STRIP_ID} style={{ background: '#fff', borderBottom: '1px solid #e0e0e0', padding: '0 48px', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 0, position: 'sticky', top: navH, zIndex: 50, boxShadow: '0 1px 3px rgba(0,0,0,0.04)' }}>
+    <nav id={TOPIC_STRIP_ID} className="sfp-pad" style={{ background: '#fff', borderBottom: '1px solid #e0e0e0', padding: '0 48px', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 0, position: 'sticky', top: navH, zIndex: 50, boxShadow: '0 1px 3px rgba(0,0,0,0.04)' }}>
       {sections.map((sec) => <StripLink key={sec.id} id={sec.id} icon={sec.navIcon} label={sec.title} onClick={scrollTo} />)}
     </nav>
   );

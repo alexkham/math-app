@@ -1331,8 +1331,6 @@ Geometrically, this says the direct path from $-z_2$ to $z_1$ never exceeds the 
 
 The verification proceeds systematically. Addition in $\\mathbb{C}$ is commutative: $z_1 + z_2 = z_2 + z_1$ for any pair of complex numbers. It is also associative: $(z_1 + z_2) + z_3 = z_1 + (z_2 + z_3)$. An additive identity exists — the number $0 + 0i$ satisfies $z + 0 = z$ for every $z$. Every complex number possesses an additive inverse: the negative $-z = -a - bi$ fulfills $z + (-z) = 0$.
 
-@academic[fact,aside:true,width:35%:Pairs multiply, triples cannot
-Hamilton spent years trying to multiply triples $a + bi + cj$ the way $\\mathbb{C}$ multiplies pairs, and it cannot be done: any product of triples that distributes over sums and real multiples has two nonzero factors whose product is $0$. In 1843 he succeeded with four parts, the quaternions, whose products depend on the order of the factors.]@
 
 Multiplication follows parallel rules. The operation is commutative and associative. The multiplicative identity $1 + 0i$ satisfies $z \\cdot 1 = z$. Every nonzero complex number has a multiplicative inverse $z^{-1}$ such that $z \\cdot z^{-1} = 1$. The formula for this inverse employs the [conjugate](!/complex-numbers/complex-conjugate): $z^{-1} = \\frac{\\bar{z}}{|z|^2} = \\frac{a - bi}{a^2 + b^2}$.
 
@@ -1370,8 +1368,6 @@ Division works inversely — moduli divide, arguments subtract. These elegant ru
   before: ``,
   content: `The [trigonometric form](!/complex-numbers/trigonometric-form) $r\\text{cis}\\theta$ simplifies multiplication beautifully, but an even more elegant representation exists. In the eighteenth century, Leonhard Euler discovered a remarkable connection between exponential functions and trigonometry that would reshape mathematics forever: the identity $e^{i\\theta} = \\cos\\theta + i\\sin\\theta$.
 
-@academic[fact,aside:true,width:35%:Compounding at an imaginary rate
-The number $e$ is the limit of $(1 + \\frac{1}{n})^n$, and the same recipe with $i\\pi$ gives $(1 + \\frac{i\\pi}{n})^n \\to -1$. Each factor turns the point by an angle close to $\\frac{\\pi}{n}$ and barely stretches it, so $n$ factors make a half-turn; for $n = 100$ the result is already about $-1.05$.]@
 
 This equation appears almost magical at first glance. The left side involves raising a real number to an imaginary power — an operation with no obvious meaning. Yet when we extend the exponential function into the complex domain through its infinite series expansion, the formula emerges naturally. The real parts collect to form cosine, the imaginary parts assemble into sine, and the equality holds for every real angle $\\theta$.
 

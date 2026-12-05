@@ -1397,8 +1397,6 @@ $$a^2 = b^2 + c^2 - 2bc\\cos A$$]@
 @academic[formula_callout:The Law of Cosines
 $$b^2 = a^2 + c^2 - 2ac\\cos B$$]@
 
-@academic[fact,aside:true,width:35%:Euclid had this law without cosines
-Book II of Euclid's Elements, about 300 BC, states it as Propositions 12 and 13, for obtuse and acute angles separately. In place of $-2ab\\cos C$ it adds or subtracts twice a rectangle: one side times the projection of the other side onto it.]@
 
 Each form involves one angle and all three sides. The formula generalizes the Pythagorean theorem: when $C = 90°$, $\\cos C = 0$, and the equation reduces to $c^2 = a^2 + b^2$. The correction term $-2ab\\cos C$ accounts for the deviation from a right angle. When $C < 90°$ (acute), $\\cos C > 0$, and $c^2 < a^2 + b^2$. When $C > 90°$ (obtuse), $\\cos C < 0$, and $c^2 > a^2 + b^2$.
 
@@ -1565,8 +1563,6 @@ The two area formulas — the SAS form and Heron&apos;s formula — sit side by 
 
 **Navigation.** A ship or aircraft determines its position by measuring bearings (angles) to two known landmarks. The triangle formed by the vessel and the two landmarks is solved using the Law of Sines (typically an AAS or ASA configuration), yielding the distances from the vessel to each landmark.
 
-@academic[fact,aside:true,width:35%:Everest was measured from 100 miles away
-In 1849–50 the Great Trigonometrical Survey of India sighted Peak XV from six stations on the plains of Bihar, more than 100 miles off, and its triangles gave 29,002 feet, announced in 1856. The modern height, 8,848.86 m or about 29,032 feet, is only 30 feet more.]@
 
 **Physics and engineering.** Forces acting at angles are resolved using the Law of Cosines. Two forces of known magnitudes acting at a known angle produce a resultant whose magnitude is computed by treating the force vectors as sides of a triangle — the Law of Cosines gives the resultant magnitude, and the Law of Sines gives the angle the resultant makes with each component force.
 

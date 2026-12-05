@@ -859,6 +859,9 @@ import laSpacesNotationSheet from '@/app/components/infographics/NotationCheatSh
 // FeatureMatrix 2026-11-14: replaces the table obj7Table ("The Row Space"); converted from the table's own cells.
 const fm_obj7Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Aspect","features":[{"id":"c1","name":"Null space Null(A)","type":"text"},{"id":"c2","name":"Column space Col(A)","type":"text"},{"id":"c3","name":"Row space Row(A)","type":"text"}],"items":[{"id":"r1","name":"Definition","values":{"c1":"{ x : Ax = 0 }","c2":"{ Ax : x ∈ ℝⁿ } = Span of columns","c3":"Span of rows = Col(Aᵀ)"}},{"id":"r2","name":"Lives in","values":{"c1":"ℝⁿ","c2":"ℝᵐ","c3":"ℝⁿ"}},{"id":"r3","name":"Dimension","values":{"c1":"nullity = n − r","c2":"rank r","c3":"rank r (same as Col)"}},{"id":"r4","name":"Reader question it answers","values":{"c1":"what inputs does A annihilate? (information lost)","c2":"is Ax = b solvable? (set of reachable outputs)","c3":"what is the total reach of the rows? (also equals Col(A) dim)"}},{"id":"r5","name":"Basis from row reduction","values":{"c1":"parametric form of Ax = 0; one vector per free variable","c2":"original columns of A at pivot positions (not RREF columns)","c3":"nonzero rows of the echelon form"}},{"id":"r6","name":"Orthogonal complement (in its ambient space)","values":{"c1":"row space Row(A), in ℝⁿ","c2":"left null space Null(Aᵀ), in ℝᵐ","c3":"null space Null(A), in ℝⁿ"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
 
 // FeatureMatrix 2026-11-14: replaces the table obj8Table ("Subspaces from Operations"); converted from the table's own cells.
 const fm_obj8Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Operation on W₁, W₂ ⊆ V","features":[{"id":"c1","name":"Always a subspace?","type":"verdict"},{"id":"c2","name":"Reason / formula","type":"text"}],"items":[{"id":"r1","name":"Intersection W₁ ∩ W₂","values":{"c1":"yes","c2":"closure inherits from both — anything in both stays in both under + and scaling"}},{"id":"r2","name":"Union W₁ ∪ W₂","values":{"c1":"no","c2":"in general not: u ∈ W₁ ∖ W₂ and v ∈ W₂ ∖ W₁ give u + v in neither (exception: one is contained in the other)"}},{"id":"r3","name":"Sum W₁ + W₂ = { w₁ + w₂ }","values":{"c1":"yes","c2":"smallest subspace containing both; dim(W₁ + W₂) = dim(W₁) + dim(W₂) − dim(W₁ ∩ W₂)"}},{"id":"r4","name":"Direct sum W₁ ⊕ W₂ (when W₁ ∩ W₂ = {0})","values":{"c1":"yes","c2":"special case of sum; every v ∈ W₁ ⊕ W₂ has a unique decomposition v = w₁ + w₂"}}]};
@@ -883,6 +886,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/linear-algebra/vector-spaces/subspaces')
 const keyWords = [
   "subspaces linear algebra",
   "subspace test",
@@ -1354,12 +1359,12 @@ Every other subspace lies strictly between these two extremes: it contains $\\ma
   },
   obj4: {
     title: `Subspaces of R² and R³`,
-    content: `@academic[rule_theorem_plain:The subspaces of $\\mathbb{R}^2$ are completely classified: $\\{\\mathbf{0}\\}$, lines through the origin, and $\\mathbb{R}^2$ itself.]@
+    content: ``,
+    contentAfterRule1: `
 
 There is nothing else. Every line through the origin has the form $\\{t\\mathbf{v} : t \\in \\mathbb{R}\\}$ for some nonzero vector $\\mathbf{v}$, and it is straightforward to verify that this set is closed under addition and scalar multiplication.
 
-@academic[fact,aside:true,width:35%:Lines through the eye look like points
-To an eye at the origin, a whole line through the origin is seen end-on as a single point, and a plane through it as a single line. Projective geometry makes this a definition: the points of the projective plane are the lines through the origin of $\\mathbb{R}^3$, and its lines are the planes through the origin.]@
+
 
 The subspaces of $\\mathbb{R}^3$ are: $\\{\\mathbf{0}\\}$, lines through the origin (dimension $1$), planes through the origin (dimension $2$), and $\\mathbb{R}^3$ itself (dimension $3$).
 
@@ -1402,7 +1407,8 @@ It is the set of all possible outputs of the [linear transformation](!/linear-al
 
 The column space is a subspace because the span of any set of vectors is always a subspace. Its dimension equals the [rank](!/linear-algebra/matrix/rank) of $A$.
 
-@academic[rule_theorem_plain:The column space answers the solvability question: the system $A\\mathbf{x} = \\mathbf{b}$ has a solution if and only if $\\mathbf{b}$ lies in $\\text{Col}(A)$.]@
+`,
+    contentAfterRule1: `
 
 If $\\mathbf{b}$ is a linear combination of the columns of $A$, [the coefficients in that combination are a solution vector](https://linearalgebranotes.com/systems/consistency#rule-column-space) $\\mathbf{x}$. If $\\mathbf{b}$ is not in the column space, no solution exists.
 
@@ -1420,7 +1426,8 @@ $$\\text{Row}(A) = \\text{Col}(A^T)$$]@
 
 The row space lives in $\\mathbb{R}^n$ and has dimension equal to the rank of $A$ — the same dimension as the column space, despite the two spaces living in different ambient spaces.
 
-@academic[rule_theorem_plain:A key property is that elementary row operations do not change the row space.]@
+`,
+    contentAfterRule2: `
 
 Each row operation replaces rows with linear combinations of existing rows, so every row of the echelon form lies in the span of the original rows, and vice versa. The nonzero rows of the echelon form therefore provide a basis for the row space.
 
@@ -1435,8 +1442,7 @@ The row space and the null space together account for all of $\\mathbb{R}^n$. Th
 
 The intersection of two subspaces $W_1$ and $W_2$ [is always a subspace](https://linearalgebranotes.com/spaces/subspace#rule-intersection). If $\\mathbf{u}$ and $\\mathbf{v}$ both lie in $W_1 \\cap W_2$, then $\\mathbf{u} + \\mathbf{v}$ lies in $W_1$ (since $W_1$ is a subspace) and in $W_2$ (since $W_2$ is a subspace), so it lies in $W_1 \\cap W_2$. The same argument works for scalar multiples. The intersection can be anything from $\\{\\mathbf{0}\\}$ (if the two subspaces share only the zero vector) to one of the original subspaces (if one contains the other).
 
-@academic[fact,aside:true,width:35%:Finitely many subspaces never fill $\\mathbb{R}^n$
-Not even a million proper subspaces cover $\\mathbb{R}^n$: each is a flat slice of zero volume, and finitely many zero volumes add up to zero. With scalars $0$ and $1$ and arithmetic mod $2$ this fails, since that plane has only four points and its three lines through the origin cover them all.]@
+
 
 [The union of two subspaces is almost never a subspace](https://linearalgebranotes.com/spaces/subspace#rule-union). If $\\mathbf{u} \\in W_1 \\setminus W_2$ and $\\mathbf{v} \\in W_2 \\setminus W_1$, the sum $\\mathbf{u} + \\mathbf{v}$ always lies in neither $W_1$ nor $W_2$, violating closure. The only exception is when one subspace contains the other.
 
@@ -1462,9 +1468,14 @@ When $W_1 \\cap W_2 = \\{\\mathbf{0}\\}$, the sum is called a direct sum, writte
   },
   obj9: {
     title: `Solution Sets and Subspaces`,
-    content: `@academic[rule_theorem_plain:The solution set of a [linear system](!/linear-algebra/linear-systems) $A\\mathbf{x} = \\mathbf{b}$ is a subspace only when $\\mathbf{b} = \\mathbf{0}$.]@
-
-In that case, the solution set is the null space of $A$, which passes the subspace test as shown above.
+    content: `@academic[fact,id:solution-set-subspace-only-for-zero:A solution set is a subspace only when the right-hand side is zero
+One might expect every solution set to be a subspace, since the solution sets of homogeneous systems are. The right-hand side decides: for $\\mathbf{b} \\neq \\mathbf{0}$ the zero vector is not a solution, because $A\\mathbf{0} = \\mathbf{0} \\neq \\mathbf{b}$, and a set without $\\mathbf{0}$ is never a subspace.
+---
+builton: Subspace | /linear-algebra/definitions#subspace
+builton: Homogeneous system | /linear-algebra/definitions#homogeneous_system
+summary: The solution set of $A\\mathbf{x} = \\mathbf{b}$ is a subspace only when $\\mathbf{b} = \\mathbf{0}$.
+===
+In that case, the solution set is the null space of $A$, which passes the subspace test as shown above.]@
 
 When $\\mathbf{b} \\neq \\mathbf{0}$, the solution set is not a subspace. It does not contain $\\mathbf{0}$ (since $A\\mathbf{0} = \\mathbf{0} \\neq \\mathbf{b}$), and it is not closed under addition or scalar multiplication in general. However, the solution set has a clean geometric description in terms of subspaces.
 
@@ -1743,6 +1754,7 @@ const schemas = {
 
 return {
   props:{
+    pageTheorems,
     subspaceTestSelector,
     proofStepsData,
     pitfallData,
@@ -1768,7 +1780,9 @@ return {
 
    }
 
-export default function SubspacesPage({ subspaceTestSelector, proofStepsData, pitfallData,subspaceOpNest, seoData, sectionsContent, introContent, obj7Table, obj8Table, subspaceRecognition, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { MatrixSteps, PlaneVectors }
+
+export default function SubspacesPage({ pageTheorems, subspaceTestSelector, proofStepsData, pitfallData,subspaceOpNest, seoData, sectionsContent, introContent, obj7Table, obj8Table, subspaceRecognition, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1875,6 +1889,8 @@ export default function SubspacesPage({ subspaceTestSelector, proofStepsData, pi
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-subspace-test'} id="subspace-test" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-subspace-test-one-condition'} id="subspace-test-one-condition" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'obj2-test-selector'}
             id="subspace-test-selector"
@@ -1904,6 +1920,8 @@ export default function SubspacesPage({ subspaceTestSelector, proofStepsData, pi
         title:sectionsContent.obj4.title,
         link:sectionsContent.obj4.link,
         content:[
+          <Theorem key={'thm-subspaces-of-r2'} id="subspaces-of-r2" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule1,
           sectionsContent.obj4.content,
                   <div key={'unit-geometry'} dangerouslySetInnerHTML={{ __html: demoUnits.geometry }} />,
           `Anything that misses the origin — a line offset from it, a shifted plane — fails the test before any closure question is asked.`,
@@ -1946,6 +1964,8 @@ export default function SubspacesPage({ subspaceTestSelector, proofStepsData, pi
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-combination-as-system'} id="combination-as-system" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule1,
                   <div key={'unit-colspace'} dangerouslySetInnerHTML={{ __html: demoUnits.colspace }} />,
           `Ax = b is solvable exactly when b is a combination of these pivot columns.`,
         ]
@@ -1955,6 +1975,8 @@ export default function SubspacesPage({ subspaceTestSelector, proofStepsData, pi
         title:sectionsContent.obj7.title,
         link:sectionsContent.obj7.link,
         content:[
+          <Theorem key={'thm-row-operations-keep-row-space'} id="row-operations-keep-row-space" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule2,
           sectionsContent.obj7.content,
           <DiagramFrame
             key={'feature-matrix-subspaces-row-space-matrix'}
@@ -1973,6 +1995,14 @@ export default function SubspacesPage({ subspaceTestSelector, proofStepsData, pi
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-intersection-of-subspaces'} id="intersection-of-subspaces" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-sum-of-two-subspaces'} id="sum-of-two-subspaces" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-sum-of-subspaces'} id="sum-of-subspaces" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-sum-smallest-subspace'} id="sum-smallest-subspace" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-direct-sum-intersection'} id="direct-sum-intersection" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-direct-sum-zero'} id="direct-sum-zero" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-direct-sum-several-intersection'} id="direct-sum-several-intersection" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-direct-sum-several-zero'} id="direct-sum-several-zero" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'feature-matrix-subspaces-subspaces-operations-matrix'}
             id="subspaces-subspaces-operations-matrix"
