@@ -63,6 +63,7 @@ const equationsMethods = {
     {
       id: 'linear-equations',
       slug: 'linear-equations',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="21.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">3x &#8722; 5 = 10</text><text x="40" y="34.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">3x = 15</text><text x="40" y="47.0" font-family="Georgia,serif" font-size="9.5" fill="#854F0B" text-anchor="middle" font-style="italic">x = 5</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">undo each step</text></svg>`,
       name: 'How to solve a linear equation',
       description: 'Simplify each side, collect the unknown on one side, then isolate it.',
       uses: ['distributive law', 'properties of equality'],
@@ -177,6 +178,7 @@ const equationsMethods = {
     {
       id: 'linear-equations-with-fractions',
       slug: 'linear-equations-with-fractions',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="21.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">x/2 + x/3 = 5</text><text x="40" y="34.0" font-family="Georgia,serif" font-size="8.0" fill="#042C53" text-anchor="middle" font-style="italic">&#215;6: 3x + 2x = 30</text><text x="40" y="47.0" font-family="Georgia,serif" font-size="9.5" fill="#854F0B" text-anchor="middle" font-style="italic">x = 6</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">clear the fractions</text></svg>`,
       name: 'How to solve a linear equation with fractions',
       description: 'Multiply every term by the least common denominator, then solve the whole-number equation.',
       uses: ['least common denominator', 'linear equations'],
@@ -281,6 +283,7 @@ const equationsMethods = {
     {
       id: 'literal-equations',
       slug: 'literal-equations',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="21.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">A = &#189; b h</text><text x="40" y="34.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">2A = b h</text><text x="40" y="47.0" font-family="Georgia,serif" font-size="9.5" fill="#854F0B" text-anchor="middle" font-style="italic">h = 2A / b</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">solve for one letter</text></svg>`,
       name: 'How to solve a literal equation for a variable',
       description: 'Rearrange a formula for one letter, treating every other letter as a number.',
       uses: ['properties of equality', 'factoring out a variable'],
@@ -385,6 +388,7 @@ const equationsMethods = {
     {
       id: 'quadratic-factoring',
       slug: 'quadratic-factoring',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="21.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">x&#178; &#8722; 5x + 6 = 0</text><text x="40" y="34.0" font-family="Georgia,serif" font-size="7.111111111111111" fill="#042C53" text-anchor="middle" font-style="italic">(x &#8722; 2)(x &#8722; 3) = 0</text><text x="40" y="47.0" font-family="Georgia,serif" font-size="9.5" fill="#854F0B" text-anchor="middle" font-style="italic">x = 2, 3</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">factor, then zero product</text></svg>`,
       name: 'How to solve a quadratic equation by factoring',
       description: 'Set it to zero, factor, set each factor to zero.',
       uses: ['factoring trinomials', 'zero product property'],
@@ -491,6 +495,7 @@ const equationsMethods = {
     {
       id: 'quadratic-formula',
       slug: 'quadratic-formula',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="26" font-family="Georgia,serif" font-size="6" fill="#042C53" text-anchor="middle" font-style="italic">x = (&#8722;b &#177; &#8730;(b&#178;&#8722;4ac))/2a</text><line x1="10" y1="56" x2="70" y2="56" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40" y1="34" x2="40" y2="64" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><path d="M10.0 32.1 L10.8 33.5 L11.5 34.9 L12.2 36.2 L13.0 37.5 L13.8 38.7 L14.5 39.9 L15.2 41.1 L16.0 42.2 L16.8 43.4 L17.5 44.4 L18.2 45.5 L19.0 46.5 L19.8 47.4 L20.5 48.4 L21.2 49.3 L22.0 50.1 L22.8 51.0 L23.5 51.7 L24.2 52.5 L25.0 53.2 L25.8 53.9 L26.5 54.6 L27.2 55.2 L28.0 55.8 L28.8 56.3 L29.5 56.8 L30.2 57.3 L31.0 57.7 L31.8 58.1 L32.5 58.5 L33.2 58.8 L34.0 59.1 L34.8 59.4 L35.5 59.6 L36.2 59.8 L37.0 60.0 L37.8 60.1 L38.5 60.2 L39.2 60.2 L40.0 60.2 L40.8 60.2 L41.5 60.2 L42.2 60.1 L43.0 60.0 L43.8 59.8 L44.5 59.6 L45.2 59.4 L46.0 59.1 L46.8 58.8 L47.5 58.5 L48.2 58.1 L49.0 57.7 L49.8 57.3 L50.5 56.8 L51.2 56.3 L52.0 55.8 L52.8 55.2 L53.5 54.6 L54.2 53.9 L55.0 53.2 L55.8 52.5 L56.5 51.7 L57.2 51.0 L58.0 50.1 L58.8 49.3 L59.5 48.4 L60.2 47.4 L61.0 46.5 L61.8 45.5 L62.5 44.4 L63.2 43.4 L64.0 42.2 L64.8 41.1 L65.5 39.9 L66.2 38.7 L67.0 37.5 L67.8 36.2 L68.5 34.9 L69.2 33.5 L70.0 32.1" fill="none" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21.026334038989724" cy="49.0" r="2.2" fill="#854F0B"/><circle cx="58.97366596101028" cy="49.0" r="2.2" fill="#854F0B"/></svg>`,
       name: 'How to use the quadratic formula',
       description: 'Read off a, b, c and substitute; works for every quadratic, factorable or not.',
       uses: ['quadratic formula', 'discriminant'],
@@ -603,6 +608,7 @@ const equationsMethods = {
     {
       id: 'completing-the-square',
       slug: 'completing-the-square',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="26" height="26" fill="#E6F1FB" stroke="#185FA5"/><rect x="34" y="8" width="14" height="26" fill="#FDF0D5" stroke="#854F0B"/><rect x="8" y="34" width="26" height="14" fill="#FDF0D5" stroke="#854F0B"/><rect x="34" y="34" width="14" height="14" fill="#ffffff" stroke="#854F0B" stroke-dasharray="2,1.5"/><text x="21" y="25" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">x&#178;</text><text x="41" y="25" font-family="Georgia,serif" font-size="5.5" fill="#042C53" text-anchor="middle" font-style="italic">3x</text><text x="21" y="44" font-family="Georgia,serif" font-size="5.5" fill="#042C53" text-anchor="middle" font-style="italic">3x</text><text x="41" y="44" font-family="Georgia,serif" font-size="5.5" fill="#854F0B" text-anchor="middle" font-style="italic">+9</text><text x="40" y="66" font-family="Georgia,serif" font-size="6.6" fill="#042C53" text-anchor="middle" font-style="italic">x&#178; + 6x = (x + 3)&#178; &#8722; 9</text></svg>`,
       name: 'How to complete the square',
       description: 'Turn $x^2 + bx$ into a perfect square to solve a quadratic or find its vertex.',
       uses: ['perfect square trinomials', 'square root property'],
@@ -720,6 +726,7 @@ const equationsMethods = {
     {
       id: 'discriminant',
       slug: 'discriminant',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="12" width="22" height="28" rx="3" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.8"/><path d="M5.0 14.0 L5.2 15.1 L5.5 16.1 L5.8 17.1 L6.0 18.1 L6.2 19.0 L6.5 19.9 L6.8 20.8 L7.0 21.7 L7.2 22.5 L7.5 23.3 L7.8 24.1 L8.0 24.9 L8.2 25.6 L8.5 26.3 L8.8 27.0 L9.0 27.7 L9.2 28.3 L9.5 28.9 L9.8 29.5 L10.0 30.0 L10.2 30.5 L10.5 31.0 L10.8 31.5 L11.0 31.9 L11.2 32.3 L11.5 32.7 L11.8 33.1 L12.0 33.4 L12.2 33.7 L12.5 34.0 L12.8 34.3 L13.0 34.5 L13.2 34.7 L13.5 34.9 L13.8 35.0 L14.0 35.1 L14.2 35.2 L14.5 35.3 L14.8 35.3 L15.0 35.3 L15.2 35.3 L15.5 35.3 L15.8 35.2 L16.0 35.1 L16.2 35.0 L16.5 34.9 L16.8 34.7 L17.0 34.5 L17.2 34.3 L17.5 34.0 L17.8 33.7 L18.0 33.4 L18.2 33.1 L18.5 32.7 L18.8 32.3 L19.0 31.9 L19.2 31.5 L19.5 31.0 L19.8 30.5 L20.0 30.0 L20.2 29.5 L20.5 28.9 L20.8 28.3 L21.0 27.7 L21.2 27.0 L21.5 26.3 L21.8 25.6 L22.0 24.9 L22.2 24.1 L22.5 23.3 L22.8 22.5 L23.0 21.7 L23.2 20.8 L23.5 19.9 L23.8 19.0 L24.0 18.1 L24.2 17.1 L24.5 16.1 L24.8 15.1 L25.0 14.0" fill="none" stroke="#27500A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><line x1="5" y1="30.0" x2="25" y2="30.0" stroke="#9DB8D6" stroke-width="0.7" stroke-linecap="round"/><rect x="29" y="12" width="22" height="28" rx="3" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.8"/><path d="M30.0 10.0 L30.2 10.0 L30.5 10.7 L30.8 11.7 L31.0 12.7 L31.2 13.7 L31.5 14.6 L31.8 15.5 L32.0 16.3 L32.2 17.2 L32.5 18.0 L32.8 18.8 L33.0 19.5 L33.2 20.3 L33.5 21.0 L33.8 21.7 L34.0 22.3 L34.2 22.9 L34.5 23.5 L34.8 24.1 L35.0 24.7 L35.2 25.2 L35.5 25.7 L35.8 26.1 L36.0 26.6 L36.2 27.0 L36.5 27.4 L36.8 27.7 L37.0 28.1 L37.2 28.4 L37.5 28.7 L37.8 28.9 L38.0 29.1 L38.2 29.3 L38.5 29.5 L38.8 29.7 L39.0 29.8 L39.2 29.9 L39.5 29.9 L39.8 30.0 L40.0 30.0 L40.2 30.0 L40.5 29.9 L40.8 29.9 L41.0 29.8 L41.2 29.7 L41.5 29.5 L41.8 29.3 L42.0 29.1 L42.2 28.9 L42.5 28.7 L42.8 28.4 L43.0 28.1 L43.2 27.7 L43.5 27.4 L43.8 27.0 L44.0 26.6 L44.2 26.1 L44.5 25.7 L44.8 25.2 L45.0 24.7 L45.2 24.1 L45.5 23.5 L45.8 22.9 L46.0 22.3 L46.2 21.7 L46.5 21.0 L46.8 20.3 L47.0 19.5 L47.2 18.8 L47.5 18.0 L47.8 17.2 L48.0 16.3 L48.2 15.5 L48.5 14.6 L48.8 13.7 L49.0 12.7 L49.2 11.7 L49.5 10.7 L49.8 10.0 L50.0 10.0" fill="none" stroke="#185FA5" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><line x1="30" y1="30.0" x2="50" y2="30.0" stroke="#9DB8D6" stroke-width="0.7" stroke-linecap="round"/><rect x="54" y="12" width="22" height="28" rx="3" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.8"/><path d="M56.0 10.0 L56.2 10.0 L56.5 10.0 L56.8 10.1 L57.0 11.0 L57.2 11.9 L57.5 12.7 L57.8 13.5 L58.0 14.2 L58.2 14.9 L58.5 15.7 L58.8 16.3 L59.0 17.0 L59.2 17.6 L59.5 18.2 L59.8 18.8 L60.0 19.3 L60.2 19.9 L60.5 20.3 L60.8 20.8 L61.0 21.3 L61.2 21.7 L61.5 22.1 L61.8 22.4 L62.0 22.7 L62.2 23.1 L62.5 23.3 L62.8 23.6 L63.0 23.8 L63.2 24.0 L63.5 24.2 L63.8 24.3 L64.0 24.5 L64.2 24.5 L64.5 24.6 L64.8 24.7 L65.0 24.7 L65.2 24.7 L65.5 24.6 L65.8 24.5 L66.0 24.5 L66.2 24.3 L66.5 24.2 L66.8 24.0 L67.0 23.8 L67.2 23.6 L67.5 23.3 L67.8 23.1 L68.0 22.7 L68.2 22.4 L68.5 22.1 L68.8 21.7 L69.0 21.3 L69.2 20.8 L69.5 20.3 L69.8 19.9 L70.0 19.3 L70.2 18.8 L70.5 18.2 L70.8 17.6 L71.0 17.0 L71.2 16.3 L71.5 15.7 L71.8 14.9 L72.0 14.2 L72.2 13.5 L72.5 12.7 L72.8 11.9 L73.0 11.0 L73.2 10.1 L73.5 10.0 L73.8 10.0 L74.0 10.0" fill="none" stroke="#854F0B" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><line x1="55" y1="30.0" x2="75" y2="30.0" stroke="#9DB8D6" stroke-width="0.7" stroke-linecap="round"/><text x="15" y="48" font-family="Georgia,serif" font-size="5.5" fill="#27500A" text-anchor="middle" font-style="italic">&#916; &gt; 0</text><text x="40" y="48" font-family="Georgia,serif" font-size="5.5" fill="#185FA5" text-anchor="middle" font-style="italic">&#916; = 0</text><text x="65" y="48" font-family="Georgia,serif" font-size="5.5" fill="#854F0B" text-anchor="middle" font-style="italic">&#916; &lt; 0</text><text x="40" y="64" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">&#916; = b&#178; &#8722; 4ac</text><text x="40" y="75" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">how many roots?</text></svg>`,
       name: 'How to use the discriminant',
       description: 'Compute $b^2 - 4ac$ to count and classify the roots without solving.',
       uses: ['discriminant', 'quadratic formula'],
@@ -826,6 +833,7 @@ const equationsMethods = {
     {
       id: 'polynomial-equations',
       slug: 'polynomial-equations',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="30" x2="72" y2="30" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40" y1="8" x2="40" y2="52" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><path d="M8.0 56.0 L8.8 56.0 L9.6 54.4 L10.4 51.1 L11.2 47.9 L12.0 45.0 L12.8 42.3 L13.6 39.8 L14.4 37.4 L15.2 35.3 L16.0 33.3 L16.8 31.5 L17.6 29.9 L18.4 28.4 L19.2 27.1 L20.0 26.0 L20.8 25.0 L21.6 24.1 L22.4 23.3 L23.2 22.7 L24.0 22.2 L24.8 21.8 L25.6 21.6 L26.4 21.4 L27.2 21.3 L28.0 21.4 L28.8 21.5 L29.6 21.7 L30.4 21.9 L31.2 22.2 L32.0 22.6 L32.8 23.1 L33.6 23.6 L34.4 24.1 L35.2 24.7 L36.0 25.3 L36.8 26.0 L37.6 26.7 L38.4 27.4 L39.2 28.0 L40.0 28.7 L40.8 29.5 L41.6 30.1 L42.4 30.8 L43.2 31.5 L44.0 32.1 L44.8 32.7 L45.6 33.3 L46.4 33.8 L47.2 34.3 L48.0 34.7 L48.8 35.1 L49.6 35.4 L50.4 35.7 L51.2 35.8 L52.0 35.9 L52.8 35.9 L53.6 35.8 L54.4 35.6 L55.2 35.2 L56.0 34.8 L56.8 34.3 L57.6 33.6 L58.4 32.8 L59.2 31.9 L60.0 30.8 L60.8 29.6 L61.6 28.2 L62.4 26.7 L63.2 25.0 L64.0 23.1 L64.8 21.1 L65.6 18.9 L66.4 16.5 L67.2 13.9 L68.0 11.1 L68.8 8.1 L69.6 4.8 L70.4 4.0 L71.2 4.0" fill="none" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17.55223880597015" cy="30" r="2.2" fill="#854F0B"/><circle cx="41.43283582089552" cy="30" r="2.2" fill="#854F0B"/><circle cx="60.537313432835816" cy="30" r="2.2" fill="#854F0B"/><text x="40" y="66" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle">factor, then find all roots</text></svg>`,
       name: 'How to solve a polynomial equation',
       description: 'Factor out what you can, find a rational root, divide it out, repeat until quadratic.',
       uses: ['rational root theorem', 'synthetic division', 'factoring'],
@@ -951,6 +959,7 @@ const equationsMethods = {
     {
       id: 'rational-equations',
       slug: 'rational-equations',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="21.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">1/x + 1/2 = 1</text><text x="40" y="34.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">&#215;2x: 2 + x = 2x</text><text x="40" y="47.0" font-family="Georgia,serif" font-size="9.142857142857142" fill="#854F0B" text-anchor="middle" font-style="italic">x = 2  (x &#8800; 0)</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">multiply by the LCD</text></svg>`,
       name: 'How to solve a rational equation',
       description: 'Note the excluded values, multiply by the LCD, solve, then reject excluded answers.',
       uses: ['LCD', 'factoring', 'domain'],
@@ -1076,6 +1085,7 @@ const equationsMethods = {
     {
       id: 'absolute-value-equations',
       slug: 'absolute-value-equations',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="30" x2="72" y2="30" stroke="#9DB8D6" stroke-width="1.1" stroke-linecap="round"/><line x1="14.0" y1="28" x2="14.0" y2="32" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="22.666666666666664" y1="28" x2="22.666666666666664" y2="32" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="31.333333333333332" y1="28" x2="31.333333333333332" y2="32" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40.0" y1="28" x2="40.0" y2="32" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="48.666666666666664" y1="28" x2="48.666666666666664" y2="32" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="57.333333333333336" y1="28" x2="57.333333333333336" y2="32" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="66.0" y1="28" x2="66.0" y2="32" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><circle cx="16" cy="30" r="2.8" fill="#854F0B"/><circle cx="52" cy="30" r="2.8" fill="#854F0B"/><path d="M34 24 Q25 14 16 24" fill="none" stroke="#185FA5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 24 Q43 14 52 24" fill="none" stroke="#185FA5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="50" font-family="Georgia,serif" font-size="9" fill="#042C53" text-anchor="middle" font-style="italic">|x &#8722; 3| = 6</text><text x="40" y="63" font-family="Georgia,serif" font-size="8.5" fill="#854F0B" text-anchor="middle" font-style="italic">x = &#8722;3 or 9</text><text x="40" y="75" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">split into two cases</text></svg>`,
       name: 'How to solve an absolute value equation',
       description: 'Isolate the bars, split into two cases, solve each, check.',
       uses: ['definition of absolute value', 'linear equations'],
@@ -1182,6 +1192,7 @@ const equationsMethods = {
     {
       id: 'systems-substitution',
       slug: 'systems-substitution',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="32" x2="72" y2="32" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40" y1="8" x2="40" y2="56" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="10" y1="54" x2="70" y2="14" stroke="#185FA5" stroke-width="1.4" stroke-linecap="round"/><line x1="10" y1="18" x2="70" y2="50" stroke="#854F0B" stroke-width="1.4" stroke-linecap="round"/><circle cx="40" cy="34" r="2.6" fill="#27500A"/><text x="40" y="70" font-family="Georgia,serif" font-size="6.8" fill="#185FA5" text-anchor="middle">solve one, substitute</text></svg>`,
       name: 'How to solve a system of equations by substitution',
       description: 'Solve one equation for one variable and substitute it into the other.',
       uses: ['linear equations', 'substitution'],
@@ -1286,6 +1297,7 @@ const equationsMethods = {
     {
       id: 'systems-elimination',
       slug: 'systems-elimination',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="18" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">2x + y = 7</text><text x="40" y="30" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">x &#8722; y = 2</text><line x1="18" y1="35" x2="62" y2="35" stroke="#185FA5" stroke-width="1" stroke-linecap="round"/><text x="12" y="30" font-family="Georgia,serif" font-size="8" fill="#854F0B" text-anchor="middle">+</text><text x="40" y="47" font-family="Georgia,serif" font-size="9" fill="#854F0B" text-anchor="middle" font-style="italic">3x = 9</text><text x="40" y="62" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">x = 3, y = 1</text><text x="40" y="75" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">add to cancel a variable</text></svg>`,
       name: 'How to solve a system of equations by elimination',
       description: 'Scale the equations so one variable has opposite coefficients, then add.',
       uses: ['linear equations', 'linear combinations'],
@@ -1392,6 +1404,7 @@ const equationsMethods = {
     {
       id: 'which-quadratic-method',
       slug: 'which-quadratic-method',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="6" width="68" height="14" rx="4" fill="#185FA5" stroke="#185FA5" stroke-width="0.9"/><text x="40" y="15.5" font-family="Georgia,serif" font-size="5.6" fill="#ffffff" text-anchor="middle" font-weight="700">ax&#178; + bx + c = 0</text><line x1="40" y1="20" x2="18.666666666666664" y2="34" stroke="#B5D4F4" stroke-width="1.2" stroke-linecap="round"/><rect x="9.999999999999998" y="34" width="17.333333333333332" height="13" rx="3" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.9"/><text x="18.666666666666664" y="42.8" font-family="Georgia,serif" font-size="5.6" fill="#042C53" text-anchor="middle">factor</text><line x1="40" y1="20" x2="40.0" y2="34" stroke="#B5D4F4" stroke-width="1.2" stroke-linecap="round"/><rect x="31.333333333333336" y="34" width="17.333333333333332" height="13" rx="3" fill="#FDF0D5" stroke="#FAC775" stroke-width="0.9"/><text x="40.0" y="42.8" font-family="Georgia,serif" font-size="5.6" fill="#042C53" text-anchor="middle">formula</text><line x1="40" y1="20" x2="61.33333333333333" y2="34" stroke="#B5D4F4" stroke-width="1.2" stroke-linecap="round"/><rect x="52.666666666666664" y="34" width="17.333333333333332" height="13" rx="3" fill="#E9F3DD" stroke="#97C459" stroke-width="0.9"/><text x="61.33333333333333" y="42.8" font-family="Georgia,serif" font-size="5.6" fill="#042C53" text-anchor="middle">square</text><text x="40" y="62" font-family="Georgia,serif" font-size="7" fill="#185FA5" text-anchor="middle">which method?</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">decision guide</text></svg>`,
       name: 'Which method should I use to solve a quadratic?',
       description: 'A decision tree: factoring, completing the square, the formula, or just the discriminant.',
       uses: 'leads to 4 methods',
@@ -1474,6 +1487,7 @@ const equationsMethods = {
     {
       id: 'mixture-problems',
       slug: 'mixture-problems',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><path d="M4 14 L8 40 L20 40 L24 14" fill="#85B7EB" fill-opacity="0.5" stroke="#185FA5" stroke-width="1.1"/><text x="14" y="32" font-family="Georgia,serif" font-size="5.5" fill="#042C53" text-anchor="middle">10%</text><text x="30" y="30" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle">+</text><path d="M32 14 L36 40 L48 40 L52 14" fill="#FAC775" fill-opacity="0.5" stroke="#185FA5" stroke-width="1.1"/><text x="42" y="32" font-family="Georgia,serif" font-size="5.5" fill="#042C53" text-anchor="middle">40%</text><text x="58" y="30" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle">=</text><rect x="62" y="22" width="14" height="18" rx="2" fill="#E9F3DD" stroke="#97C459" stroke-width="0.9"/><text x="69" y="33" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle">?</text><text x="40" y="60" font-family="Georgia,serif" font-size="7.5" fill="#042C53" text-anchor="middle" font-style="italic">0.1x + 0.4y = c(x + y)</text><text x="40" y="73" font-family="Georgia,serif" font-size="6.2" fill="#185FA5" text-anchor="middle">mixture problems</text></svg>`,
       name: 'How to solve mixture problems',
       description: 'Solutions, blends and investments: one equation for the amount, one for the content.',
       level: 'applied',
@@ -1565,6 +1579,7 @@ const equationsMethods = {
     {
       id: 'distance-rate-time-problems',
       slug: 'distance-rate-time-problems',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="22" width="14" height="7" rx="2" fill="#FAC775" stroke="#042C53" stroke-width="0.8"/><circle cx="11" cy="30" r="1.6" fill="#042C53"/><circle cx="19" cy="30" r="1.6" fill="#042C53"/><line x1="24" y1="26" x2="68" y2="26" stroke="#185FA5" stroke-width="1.2" stroke-dasharray="3,2" stroke-linecap="round"/><polygon points="68,23 68,29 72,26" fill="#185FA5"/><text x="46" y="20" font-family="Georgia,serif" font-size="7" fill="#185FA5" text-anchor="middle" font-style="italic">d = r &#183; t</text><text x="40" y="60" font-family="Georgia,serif" font-size="7.5" fill="#042C53" text-anchor="middle" font-style="italic">d = r t</text><text x="40" y="73" font-family="Georgia,serif" font-size="6.2" fill="#185FA5" text-anchor="middle">distance, rate, time</text></svg>`,
       name: 'How to solve distance, rate and time problems',
       description: 'Trains, cars, boats in a current: one d = rt line per traveller, linked by the story.',
       level: 'applied',
@@ -1653,6 +1668,7 @@ const equationsMethods = {
     {
       id: 'work-rate-problems',
       slug: 'work-rate-problems',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="16" width="20" height="24" rx="3" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.9"/><text x="20" y="31" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">1/a</text><text x="40" y="31" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle">+</text><rect x="50" y="16" width="20" height="24" rx="3" fill="#FDF0D5" stroke="#854F0B" stroke-width="0.9"/><text x="60" y="31" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">1/b</text><text x="40" y="60" font-family="Georgia,serif" font-size="7.5" fill="#042C53" text-anchor="middle" font-style="italic">1/a + 1/b = 1/t</text><text x="40" y="73" font-family="Georgia,serif" font-size="6.2" fill="#185FA5" text-anchor="middle">work-rate problems</text></svg>`,
       name: 'How to solve work-rate problems',
       description: 'Pipes, painters, printers: rates add, and a rate is one job per time.',
       level: 'applied',
@@ -1741,6 +1757,7 @@ const equationsMethods = {
     {
       id: 'age-problems',
       slug: 'age-problems',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="22" cy="24" r="9" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.2"/><text x="22" y="27" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">x</text><circle cx="58" cy="24" r="9" fill="#FDF0D5" stroke="#854F0B" stroke-width="1.2"/><text x="58" y="27" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle" font-style="italic">x+6</text><text x="40" y="42" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">in 4 years</text><text x="40" y="60" font-family="Georgia,serif" font-size="7.5" fill="#042C53" text-anchor="middle" font-style="italic">(x + 4) + (x + 10) = 30</text><text x="40" y="73" font-family="Georgia,serif" font-size="6.2" fill="#185FA5" text-anchor="middle">age problems</text></svg>`,
       name: 'How to solve age problems',
       description: 'Ages now, in the past and in the future: everyone gains the same number of years.',
       level: 'applied',

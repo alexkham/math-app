@@ -779,6 +779,10 @@ import demoUnitFrame from '@/app/components/demo-unit/demoUnitFrame'
 import renderFunctionPlotV4 from '@/app/utils/illustrations/functions/graphs/functionPlot.v4'
 import modPieWheelDiagrams from '@/app/components/arithmetic/visualizers/modPieWheelDiagrams'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import NumberLine from '@/app/components/page-components/rules/pictures/NumberLine'
+import ModClock from '@/app/components/page-components/rules/pictures/ModClock'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import ProcedureV2 from '@/app/components/infographics/ProcedureV2/ProcedureV2'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
@@ -811,6 +815,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/arithmetic/modulo/negative-numbers')
 
  const keyWords = [
   "modulo negative numbers",
@@ -1399,6 +1405,7 @@ const schemas = {
 
 return {
   props:{
+    pageTheorems,
     truncatedSteps,
     specialCasesData,
     pitfallData,
@@ -1422,7 +1429,9 @@ return {
    }
 
 
-export default function NegativeNumbersPage({ truncatedSteps, specialCasesData, pitfallData,seoData, sectionsContent, introContent, obj4Table, obj11Table, summaryTable, faqQuestions, schemas, demoUnits}) {
+const THEOREM_COMPONENTS = { MatrixSteps, ModClock, NumberLine }
+
+export default function NegativeNumbersPage({ pageTheorems, truncatedSteps, specialCasesData, pitfallData,seoData, sectionsContent, introContent, obj4Table, obj11Table, summaryTable, faqQuestions, schemas, demoUnits}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1473,6 +1482,7 @@ export default function NegativeNumbersPage({ truncatedSteps, specialCasesData, 
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-integer-division-with-remainder'} id="integer-division-with-remainder" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'feature-matrix-negative-numbers-floored-division-round-matrix'}
             id="negative-numbers-floored-division-round-matrix"
@@ -1490,6 +1500,7 @@ export default function NegativeNumbersPage({ truncatedSteps, specialCasesData, 
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-truncated-floored-congruent'} id="truncated-floored-congruent" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     // {

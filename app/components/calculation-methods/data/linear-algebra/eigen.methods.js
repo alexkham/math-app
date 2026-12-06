@@ -26,6 +26,7 @@ const eigenMethods = {
     {
       id: 'characteristic-polynomial',
       slug: 'characteristic-polynomial',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="18" width="70" height="30" rx="4" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.9"/><text x="40" y="27.5" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">det(A &#8722; &#955;I)</text><text x="40" y="40.5" font-family="Georgia,serif" font-size="5.818181818181818" fill="#042C53" text-anchor="middle" font-style="italic">= &#955;&#178; &#8722; (tr A)&#955; + det A</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">characteristic polynomial</text></svg>`,
       name: 'How to find the characteristic polynomial',
       description: 'Subtract $\\lambda$ down the diagonal, take $\\det(A - \\lambda I)$ and expand it into a polynomial in $\\lambda$.',
       uses: ['determinant', 'trace', 'cofactor expansion'],
@@ -161,6 +162,7 @@ const eigenMethods = {
     {
       id: 'eigenvalues',
       slug: 'eigenvalues',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="18" width="70" height="30" rx="4" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.9"/><text x="40" y="27.5" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">&#955;&#178; &#8722; 5&#955; + 6 = 0</text><text x="40" y="40.5" font-family="Georgia,serif" font-size="9.5" fill="#854F0B" text-anchor="middle" font-style="italic">&#955; = 2, 3</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">roots of the polynomial</text></svg>`,
       name: 'How to find eigenvalues',
       description: 'Solve the characteristic equation $\\det(A - \\lambda I) = 0$ and check the roots against the trace and determinant.',
       uses: ['characteristic equation', 'factoring', 'trace and determinant check'],
@@ -298,6 +300,7 @@ const eigenMethods = {
     {
       id: 'eigenvectors',
       slug: 'eigenvectors',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="52" x2="72" y2="52" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="20" y1="8" x2="20" y2="60" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="20" y1="52" x2="36.87888602197451" y2="36.99654575824488" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round"/><polygon points="38.0,36.0 36.4,39.9 34.0,37.1" fill="#185FA5"/><line x1="20" y1="52" x2="56.88213802971235" y2="19.00019228920474" stroke="#854F0B" stroke-width="1.2" stroke-linecap="round"/><polygon points="58.0,18.0 56.4,21.9 54.0,19.2" fill="#854F0B"/><text x="40" y="74" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">solve (A &#8722; &#955;I)v = 0</text></svg>`,
       name: 'How to find eigenvectors',
       description: 'For each eigenvalue, row reduce $A - \\lambda I$ and solve $(A - \\lambda I)\\mathbf{v} = \\mathbf{0}$ for a nonzero $\\mathbf{v}$.',
       uses: ['null space', 'row reduction', 'check Av = λv'],
@@ -438,6 +441,7 @@ const eigenMethods = {
     {
       id: 'eigenspace-basis',
       slug: 'eigenspace-basis',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><polygon points="8,48 46,58 72,30 34,20" fill="#E6F1FB" stroke="#185FA5" stroke-width="1"/><line x1="40" y1="40" x2="56.576975052924226" y2="34.474341649025256" stroke="#854F0B" stroke-width="1.6" stroke-linecap="round"/><polygon points="58.0,34.0 55.0,36.9 53.8,33.5" fill="#854F0B"/><line x1="40" y1="40" x2="30.871857290578646" y2="27.220600206810104" stroke="#27500A" stroke-width="1.6" stroke-linecap="round"/><polygon points="30.0,26.0 33.7,28.0 30.7,30.1" fill="#27500A"/><text x="40" y="72" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">basis of N(A &#8722; &#955;I)</text></svg>`,
       name: 'How to find a basis for an eigenspace',
       description: 'Row reduce $A - \\lambda I$, write the null space in parametric form and take one vector per free variable.',
       uses: ['null space', 'free variables', 'rank–nullity'],
@@ -557,6 +561,7 @@ const eigenMethods = {
     {
       id: 'diagonalizability-check',
       slug: 'diagonalizability-check',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="10" width="64" height="36" rx="4" fill="#ffffff" stroke="#185FA5" stroke-width="1"/><text x="40" y="24" font-family="Georgia,serif" font-size="5.6" fill="#042C53" text-anchor="middle" font-style="italic">geometric = algebraic</text><text x="40" y="36" font-family="Georgia,serif" font-size="6.2" fill="#185FA5" text-anchor="middle">multiplicity for each &#955;</text><text x="40" y="62" font-family="Georgia,serif" font-size="6.4" fill="#185FA5" text-anchor="middle">enough eigenvectors?</text></svg>`,
       name: 'How to check if a matrix is diagonalizable',
       description: 'Compare algebraic and geometric multiplicity for every eigenvalue; $n$ distinct eigenvalues settle it at once.',
       uses: ['eigenvalues', 'rank of A − λI', 'multiplicities'],
@@ -695,6 +700,7 @@ const eigenMethods = {
     {
       id: 'diagonalization',
       slug: 'diagonalization',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="2.0" y="20.0" width="6.4" height="6.4" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="8.4" y="20.0" width="6.4" height="6.4" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="14.8" y="20.0" width="6.4" height="6.4" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="2.0" y="26.4" width="6.4" height="6.4" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="8.4" y="26.4" width="6.4" height="6.4" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="14.8" y="26.4" width="6.4" height="6.4" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="2.0" y="32.8" width="6.4" height="6.4" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="8.4" y="32.8" width="6.4" height="6.4" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="14.8" y="32.8" width="6.4" height="6.4" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><text x="11.600000000000001" y="17" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle" font-style="italic">A</text><text x="25" y="32" font-family="Georgia,serif" font-size="9" fill="#042C53" text-anchor="middle">=</text><rect x="29.0" y="20.0" width="6.4" height="6.4" fill="#ffffff" stroke="#185FA5" stroke-width="0.8"/><rect x="35.4" y="20.0" width="6.4" height="6.4" fill="#ffffff" stroke="#185FA5" stroke-width="0.8"/><rect x="41.8" y="20.0" width="6.4" height="6.4" fill="#ffffff" stroke="#185FA5" stroke-width="0.8"/><rect x="29.0" y="26.4" width="6.4" height="6.4" fill="#ffffff" stroke="#185FA5" stroke-width="0.8"/><rect x="35.4" y="26.4" width="6.4" height="6.4" fill="#ffffff" stroke="#185FA5" stroke-width="0.8"/><rect x="41.8" y="26.4" width="6.4" height="6.4" fill="#ffffff" stroke="#185FA5" stroke-width="0.8"/><rect x="29.0" y="32.8" width="6.4" height="6.4" fill="#ffffff" stroke="#185FA5" stroke-width="0.8"/><rect x="35.4" y="32.8" width="6.4" height="6.4" fill="#ffffff" stroke="#185FA5" stroke-width="0.8"/><rect x="41.8" y="32.8" width="6.4" height="6.4" fill="#ffffff" stroke="#185FA5" stroke-width="0.8"/><text x="38.6" y="17" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle" font-style="italic">P</text><rect x="50.7" y="20.0" width="6.4" height="6.4" fill="#FAC775" stroke="#185FA5" stroke-width="0.8"/><rect x="57.1" y="20.0" width="6.4" height="6.4" fill="#ffffff" stroke="#185FA5" stroke-width="0.8"/><rect x="63.5" y="20.0" width="6.4" height="6.4" fill="#ffffff" stroke="#185FA5" stroke-width="0.8"/><rect x="50.7" y="26.4" width="6.4" height="6.4" fill="#ffffff" stroke="#185FA5" stroke-width="0.8"/><rect x="57.1" y="26.4" width="6.4" height="6.4" fill="#FAC775" stroke="#185FA5" stroke-width="0.8"/><rect x="63.5" y="26.4" width="6.4" height="6.4" fill="#ffffff" stroke="#185FA5" stroke-width="0.8"/><rect x="50.7" y="32.8" width="6.4" height="6.4" fill="#ffffff" stroke="#185FA5" stroke-width="0.8"/><rect x="57.1" y="32.8" width="6.4" height="6.4" fill="#ffffff" stroke="#185FA5" stroke-width="0.8"/><rect x="63.5" y="32.8" width="6.4" height="6.4" fill="#FAC775" stroke="#185FA5" stroke-width="0.8"/><text x="60.300000000000004" y="17" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle" font-style="italic">D</text><text x="40" y="62" font-family="Georgia,serif" font-size="9" fill="#042C53" text-anchor="middle" font-style="italic">A = P D P&#8315;&#185;</text><text x="40" y="74" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle">eigenvectors in P</text></svg>`,
       name: 'How to diagonalize a matrix',
       description: 'Put eigenvectors in the columns of $P$ and eigenvalues on the diagonal of $D$, then check $AP = PD$.',
       uses: ['eigenvalues', 'eigenvectors', 'inverse matrix'],
@@ -824,6 +830,7 @@ const eigenMethods = {
     {
       id: 'matrix-powers-diagonalization',
       slug: 'matrix-powers-diagonalization',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="18" width="70" height="30" rx="4" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.9"/><text x="40" y="27.5" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">A&#7503; = P D&#7503; P&#8315;&#185;</text><text x="40" y="40.5" font-family="Georgia,serif" font-size="8.0" fill="#042C53" text-anchor="middle" font-style="italic">D&#7503;: power each &#955;</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">powers made easy</text></svg>`,
       name: 'How to compute matrix powers by diagonalization',
       description: 'Write $A = PDP^{-1}$, raise only the diagonal entries of $D$ to the power and multiply back.',
       uses: ['diagonalization', 'powers of a diagonal matrix', 'recurrences'],
@@ -960,6 +967,7 @@ const eigenMethods = {
     {
       id: 'complex-eigenvalues',
       slug: 'complex-eigenvalues',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="10" y1="34.0" x2="70" y2="34.0" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40.0" y1="8" x2="40.0" y2="60" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><text x="69" y="32.0" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="end">Re</text><text x="42.0" y="12" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="start">Im</text><circle cx="40" cy="34" r="20" fill="none" stroke="#C9D9EC" stroke-width="0.9"/><circle cx="55.32088886237956" cy="21.144247806269213" r="2.6" fill="#854F0B"/><circle cx="55.32088886237956" cy="46.85575219373079" r="2.6" fill="#854F0B"/><text x="40" y="74" font-family="Georgia,serif" font-size="9" fill="#042C53" text-anchor="middle" font-style="italic">&#955; = a &#177; bi</text></svg>`,
       name: 'How to find complex eigenvalues and eigenvectors',
       description: 'A negative discriminant gives $\\lambda = a \\pm bi$; one complex eigenvector gives the real rotation-scaling form.',
       uses: ['discriminant', 'complex arithmetic', 'real canonical form'],

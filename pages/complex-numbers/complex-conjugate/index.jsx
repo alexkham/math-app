@@ -1289,9 +1289,18 @@ import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet
 import complexNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/complex-numbers'
 import ConceptCompare from '@/app/components/infographics/ConceptCompare/ConceptCompare'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "The conjugate z̄ = a − bi flips the sign of the imaginary part, which is a reflection across the real axis. The page covers the definition, its geometric meaning, the fundamental properties, the identity z·z̄ = |z|², division by multiplying with the conjugate, and why real polynomials have roots in conjugate pairs.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="36.0" x2="72" y2="36.0" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40.0" y1="6" x2="40.0" y2="66" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><text x="71" y="34.0" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="end">Re</text><text x="42.0" y="10" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="start">Im</text><line x1="63.400000000000006" y1="18" x2="63.400000000000006" y2="54" stroke="#9DB8D6" stroke-width="1" stroke-dasharray="2,1.5" stroke-linecap="round"/><circle cx="63.400000000000006" cy="18" r="2.6" fill="#185FA5"/><circle cx="63.400000000000006" cy="54" r="2.6" fill="#854F0B"/><text x="59.400000000000006" y="20" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="end" font-style="italic">a + bi</text><text x="59.400000000000006" y="56" font-family="Georgia,serif" font-size="6" fill="#854F0B" text-anchor="end" font-style="italic">a &#8722; bi</text><text x="40" y="76" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle">mirror in the real axis</text></svg>`,
+}
+
 // FeatureMatrix 2026-11-14: replaces the table obj1Table ("Summary: What z̄ Tells You About z"); converted from the table's own cells.
 const fm_obj1Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"z","features":[{"id":"c1","name":"Category","type":"text"},{"id":"c2","name":"z̄","type":"text"},{"id":"c3","name":"Note","type":"text"}],"items":[{"id":"r1","name":"3 + 2i","values":{"c1":"general complex (Q1)","c2":"3 − 2i","c3":"imaginary part flips sign"}},{"id":"r2","name":"−1 − 4i","values":{"c1":"general complex (Q3)","c2":"−1 + 4i","c3":"negative imaginary becomes positive"}},{"id":"r3","name":"5","values":{"c1":"real","c2":"5","c3":"unchanged — z̄ = z for every real z"}},{"id":"r4","name":"7i","values":{"c1":"pure imaginary","c2":"−7i","c3":"z̄ = −z for every pure imaginary z"}},{"id":"r5","name":"0","values":{"c1":"zero (both real and pure imag.)","c2":"0","c3":"the unique fixed point of every reflection"}},{"id":"r6","name":"(1⁄2) + (√3⁄2)i","values":{"c1":"on the unit circle (|z| = 1)","c2":"(1⁄2) − (√3⁄2)i","c3":"here z̄ also equals z⁻¹"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
 import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table obj5Table ("Classification Theorems"); converted from the table's own cells.
@@ -1315,6 +1324,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/complex-numbers/complex-conjugate')
 const keyWords = [
   "complex conjugate",
   "conjugate of complex number",
@@ -2114,7 +2125,8 @@ Without the conjugate, no systematic method converts complex quotients to standa
     obj8: {
   title: `Conjugate Pairs in Polynomials`,
   before: ``,
-  content: `@academic[rule_theorem_plain:Polynomials with real coefficients exhibit remarkable structure in their complex roots: non-real roots always appear in conjugate pairs.]@
+  content: ``,
+  contentAfterRule1: `
 
 If $z_0$ solves the equation, so does $\\bar{z_0}$.
 
@@ -2599,6 +2611,7 @@ const schemas = {
 
   return {
   props:{
+    pageTheorems,
     specialCasesData,
     proofStepsData5,
     proofStepsData4,
@@ -2634,7 +2647,9 @@ const schemas = {
 
 const compareTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' }
 
-export default function ComplexConjugatePage({ specialCasesData, proofStepsData5, proofStepsData4, proofStepsData3, proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,conjugateVsNegation, 
+const THEOREM_COMPONENTS = { MatrixSteps, PlaneVectors }
+
+export default function ComplexConjugatePage({ pageTheorems, specialCasesData, proofStepsData5, proofStepsData4, proofStepsData3, proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,conjugateVsNegation, 
   seoData,
   sectionsContent,
   introContent,
@@ -2806,6 +2821,7 @@ $$\\overline{z} = a - bi \\quad \\text{for} \\;\\; z = a + bi$$
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-conjugate-properties'} id="conjugate-properties" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'proof-steps-conjugate-of-a-sum-proof'}
             id="conjugate-of-a-sum-proof"
@@ -2836,6 +2852,7 @@ $$\\overline{z} = a - bi \\quad \\text{for} \\;\\; z = a + bi$$
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-conjugate-and-modulus'} id="conjugate-and-modulus" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'proof-steps-conjugate-modulus-identity-proof'}
             id="conjugate-modulus-identity-proof"
@@ -2932,6 +2949,8 @@ $$\\overline{z} = a - bi \\quad \\text{for} \\;\\; z = a + bi$$
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-conjugate-root-theorem'} id="conjugate-root-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule1,
           <DiagramFrame
             key={'proof-steps-conjugate-root-theorem-proof'}
             id="conjugate-root-theorem-proof"

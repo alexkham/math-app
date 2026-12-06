@@ -98,6 +98,7 @@ const trigonometryMethods = {
     {
       id: 'unit-circle-values',
       slug: 'unit-circle-values',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="32" r="24" fill="none" stroke="#185FA5" stroke-width="1.3"/><line x1="10" y1="32" x2="70" y2="32" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40" y1="6" x2="40" y2="58" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40" y1="32" x2="60.78460969082653" y2="20.0" stroke="#854F0B" stroke-width="1.3" stroke-linecap="round"/><circle cx="60.78460969082653" cy="20.0" r="2.3" fill="#854F0B"/><text x="40" y="70" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">(cos &#952;, sin &#952;)</text></svg>`,
       name: 'How to find trig values with the unit circle',
       description: 'Any standard angle: reduce it, find the quadrant and reference angle, attach the sign.',
       uses: ['reference angle', 'quadrant signs'],
@@ -204,6 +205,7 @@ const trigonometryMethods = {
     {
       id: 'exact-values',
       slug: 'exact-values',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><polygon points="16,52 60,52 60,20" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.3"/><text x="64" y="38" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="start" font-style="italic">3</text><text x="38" y="62" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">4</text><text x="34" y="32" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">5</text><text x="40" y="74" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">sin = 3/5 &#8594; cos = 4/5</text></svg>`,
       name: 'How to find all trig values from one given value',
       description: 'Given $\\sin\\theta$ (or any one value) and the quadrant, find the other five.',
       uses: ['Pythagorean identity', 'reference triangle'],
@@ -324,6 +326,7 @@ const trigonometryMethods = {
     {
       id: 'solve-right-triangle',
       slug: 'solve-right-triangle',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><polygon points="12,54 66,54 66,16" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.4"/><rect x="60" y="48" width="6" height="6" rx="0" fill="none" stroke="#185FA5" stroke-width="1"/><path d="M24 54 A12 12 0 0 0 22.2 46.7" fill="none" stroke="#854F0B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="28" y="50" font-family="Georgia,serif" font-size="7" fill="#854F0B" text-anchor="middle" font-style="italic">&#952;</text><text x="40" y="72" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-weight="700">SOH CAH TOA</text></svg>`,
       name: 'How to solve a right triangle',
       description: 'Find every missing side and angle from two pieces of information with SOH-CAH-TOA.',
       uses: ['sine, cosine, tangent ratios', 'Pythagoras'],
@@ -427,6 +430,7 @@ const trigonometryMethods = {
     {
       id: 'law-of-sines',
       slug: 'law-of-sines',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><polygon points="10,54 70,54 30,14" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.4"/><text x="40" y="70" font-family="Georgia,serif" font-size="7.5" fill="#042C53" text-anchor="middle" font-style="italic">a/sin A = b/sin B</text></svg>`,
       name: 'How to use the law of sines',
       description: 'Two angles and a side (AAS, ASA): each side over the sine of its opposite angle is the same.',
       uses: ['law of sines', 'angle sum'],
@@ -531,6 +535,7 @@ const trigonometryMethods = {
     {
       id: 'law-of-cosines',
       slug: 'law-of-cosines',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><polygon points="10,54 70,54 30,14" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.4"/><text x="40" y="70" font-family="Georgia,serif" font-size="6.8" fill="#042C53" text-anchor="middle" font-style="italic">c&#178; = a&#178;+b&#178;&#8722;2ab cos C</text></svg>`,
       name: 'How to use the law of cosines',
       description: 'Two sides and the included angle (SAS), or three sides (SSS).',
       uses: ['law of cosines', 'inverse cosine'],
@@ -650,6 +655,7 @@ const trigonometryMethods = {
     {
       id: 'ambiguous-case',
       slug: 'ambiguous-case',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="54" x2="72" y2="54" stroke="#185FA5" stroke-width="1.3" stroke-linecap="round"/><line x1="8" y1="54" x2="30" y2="16" stroke="#185FA5" stroke-width="1.3" stroke-linecap="round"/><line x1="30" y1="16" x2="46" y2="54" stroke="#854F0B" stroke-width="1.2" stroke-linecap="round"/><line x1="30" y1="16" x2="62" y2="54" stroke="#854F0B" stroke-width="1.2" stroke-linecap="round"/><text x="40" y="70" font-family="Georgia,serif" font-size="6.8" fill="#042C53" text-anchor="middle" font-style="italic">SSA: 0, 1 or 2 triangles</text></svg>`,
       name: 'How to handle the ambiguous case (SSA)',
       description: 'Two sides and a non-included angle: zero, one or two triangles.',
       uses: ['law of sines', 'height test'],
@@ -757,6 +763,7 @@ const trigonometryMethods = {
     {
       id: 'triangle-area',
       slug: 'triangle-area',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><polygon points="10,54 70,54 30,14" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.4"/><polygon points="10,54 70,54 30,14" fill="#FAC775" fill-opacity="0.4"/><text x="40" y="70" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">&#189; ab sin C</text></svg>`,
       name: 'How to find the area of a triangle with trigonometry',
       description: 'Half the product of two sides and the sine of the included angle, or Heron with three sides.',
       uses: ['SAS area formula', "Heron's formula"],
@@ -876,6 +883,7 @@ const trigonometryMethods = {
     {
       id: 'graph-sine-cosine',
       slug: 'graph-sine-cosine',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="31" x2="72" y2="31" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="8" y1="10" x2="8" y2="52" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><path d="M8.0 31.0 L8.8 29.8 L9.6 28.5 L10.4 27.3 L11.2 26.1 L12.0 25.0 L12.8 23.8 L13.6 22.8 L14.4 21.7 L15.2 20.8 L16.0 19.9 L16.8 19.0 L17.6 18.3 L18.4 17.6 L19.2 17.0 L20.0 16.4 L20.8 16.0 L21.6 15.7 L22.4 15.4 L23.2 15.3 L24.0 15.3 L24.8 15.3 L25.6 15.4 L26.4 15.7 L27.2 16.0 L28.0 16.4 L28.8 17.0 L29.6 17.6 L30.4 18.3 L31.2 19.0 L32.0 19.9 L32.8 20.8 L33.6 21.7 L34.4 22.8 L35.2 23.8 L36.0 25.0 L36.8 26.1 L37.6 27.3 L38.4 28.5 L39.2 29.8 L40.0 31.0 L40.8 32.2 L41.6 33.5 L42.4 34.7 L43.2 35.9 L44.0 37.0 L44.8 38.2 L45.6 39.2 L46.4 40.3 L47.2 41.2 L48.0 42.1 L48.8 43.0 L49.6 43.7 L50.4 44.4 L51.2 45.0 L52.0 45.6 L52.8 46.0 L53.6 46.3 L54.4 46.6 L55.2 46.7 L56.0 46.8 L56.8 46.7 L57.6 46.6 L58.4 46.3 L59.2 46.0 L60.0 45.6 L60.8 45.0 L61.6 44.4 L62.4 43.7 L63.2 43.0 L64.0 42.1 L64.8 41.2 L65.6 40.3 L66.4 39.2 L67.2 38.2 L68.0 37.0 L68.8 35.9 L69.6 34.7 L70.4 33.5 L71.2 32.2 L72.0 31.0" fill="none" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="66" font-family="Georgia,serif" font-size="6.8" fill="#042C53" text-anchor="middle" font-style="italic">y = A sin(B(x &#8722; C)) + D</text></svg>`,
       name: 'How to graph a sine or cosine function',
       description: 'Read amplitude, period, phase shift and midline from $y = A\\sin(B(x - C)) + D$, then plot five key points.',
       uses: ['amplitude', 'period', 'phase shift', 'midline'],
@@ -985,6 +993,7 @@ const trigonometryMethods = {
     {
       id: 'graph-tangent',
       slug: 'graph-tangent',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="31" x2="72" y2="31" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40" y1="10" x2="40" y2="52" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="24" y1="10" x2="24" y2="52" stroke="#854F0B" stroke-width="0.9" stroke-dasharray="2,1.5" stroke-linecap="round"/><line x1="56" y1="10" x2="56" y2="52" stroke="#854F0B" stroke-width="0.9" stroke-dasharray="2,1.5" stroke-linecap="round"/><path d="M26.2 56.0 L26.6 56.0 L26.9 54.6 L27.3 52.0 L27.6 49.8 L28.0 48.1 L28.3 46.5 L28.7 45.2 L29.0 44.1 L29.3 43.1 L29.7 42.2 L30.0 41.4 L30.4 40.7 L30.7 40.0 L31.1 39.4 L31.4 38.9 L31.7 38.4 L32.1 37.9 L32.4 37.4 L32.8 37.0 L33.1 36.6 L33.5 36.2 L33.8 35.9 L34.2 35.5 L34.5 35.2 L34.8 34.9 L35.2 34.6 L35.5 34.3 L35.9 34.0 L36.2 33.7 L36.6 33.5 L36.9 33.2 L37.2 32.9 L37.6 32.7 L37.9 32.4 L38.3 32.2 L38.6 32.0 L39.0 31.7 L39.3 31.5 L39.7 31.2 L40.0 31.0 L40.3 30.8 L40.7 30.5 L41.0 30.3 L41.4 30.0 L41.7 29.8 L42.1 29.6 L42.4 29.3 L42.8 29.1 L43.1 28.8 L43.4 28.5 L43.8 28.3 L44.1 28.0 L44.5 27.7 L44.8 27.4 L45.2 27.1 L45.5 26.8 L45.8 26.5 L46.2 26.1 L46.5 25.8 L46.9 25.4 L47.2 25.0 L47.6 24.6 L47.9 24.1 L48.3 23.6 L48.6 23.1 L48.9 22.6 L49.3 22.0 L49.6 21.3 L50.0 20.6 L50.3 19.8 L50.7 18.9 L51.0 17.9 L51.3 16.8 L51.7 15.5 L52.0 13.9 L52.4 12.2 L52.7 10.0 L53.1 7.4 L53.4 6.0 L53.8 6.0" fill="none" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="66" font-family="Georgia,serif" font-size="7" fill="#185FA5" text-anchor="middle">asymptotes at &#177;&#960;/2</text></svg>`,
       name: 'How to graph a tangent function',
       description: 'Find the period and the asymptotes, mark the zero and the two quarter points, draw each branch.',
       uses: ['period', 'vertical asymptotes'],
@@ -1090,6 +1099,7 @@ const trigonometryMethods = {
     {
       id: 'inverse-trig-values',
       slug: 'inverse-trig-values',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="10" y1="34" x2="70" y2="34" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40" y1="8" x2="40" y2="60" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><path d="M15.0 56.7 L15.6 53.5 L16.2 52.1 L16.9 51.1 L17.5 50.2 L18.1 49.4 L18.8 48.7 L19.4 48.0 L20.0 47.4 L20.6 46.8 L21.2 46.2 L21.9 45.7 L22.5 45.2 L23.1 44.7 L23.8 44.2 L24.4 43.8 L25.0 43.3 L25.6 42.8 L26.2 42.4 L26.9 42.0 L27.5 41.6 L28.1 41.1 L28.8 40.7 L29.4 40.3 L30.0 39.9 L30.6 39.6 L31.2 39.2 L31.9 38.8 L32.5 38.4 L33.1 38.0 L33.8 37.6 L34.4 37.3 L35.0 36.9 L35.6 36.5 L36.2 36.2 L36.9 35.8 L37.5 35.4 L38.1 35.1 L38.8 34.7 L39.4 34.4 L40.0 34.0 L40.6 33.6 L41.2 33.3 L41.9 32.9 L42.5 32.6 L43.1 32.2 L43.8 31.8 L44.4 31.5 L45.0 31.1 L45.6 30.7 L46.2 30.4 L46.9 30.0 L47.5 29.6 L48.1 29.2 L48.8 28.8 L49.4 28.4 L50.0 28.1 L50.6 27.7 L51.2 27.3 L51.9 26.9 L52.5 26.4 L53.1 26.0 L53.8 25.6 L54.4 25.2 L55.0 24.7 L55.6 24.2 L56.2 23.8 L56.9 23.3 L57.5 22.8 L58.1 22.3 L58.8 21.8 L59.4 21.2 L60.0 20.6 L60.6 20.0 L61.2 19.3 L61.9 18.6 L62.5 17.8 L63.1 16.9 L63.8 15.9 L64.4 14.5 L65.0 11.3" fill="none" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="74" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">arcsin &#189; = &#960;/6</text></svg>`,
       name: 'How to evaluate inverse trig functions',
       description: 'Find the one angle in the restricted range; compositions with a right triangle.',
       uses: ['restricted ranges', 'reference triangle'],
@@ -1210,6 +1220,7 @@ const trigonometryMethods = {
     {
       id: 'trig-inequalities',
       slug: 'trig-inequalities',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="29" x2="72" y2="29" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="8" y1="10" x2="8" y2="48" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><rect x="13.3" y="21.7" width="21.3" height="2.5" fill="#FAC775"/><path d="M8.0 29.0 L8.8 27.9 L9.6 26.7 L10.4 25.6 L11.2 24.5 L12.0 23.4 L12.8 22.4 L13.6 21.4 L14.4 20.4 L15.2 19.5 L16.0 18.7 L16.8 17.9 L17.6 17.2 L18.4 16.5 L19.2 16.0 L20.0 15.5 L20.8 15.1 L21.6 14.8 L22.4 14.6 L23.2 14.4 L24.0 14.4 L24.8 14.4 L25.6 14.6 L26.4 14.8 L27.2 15.1 L28.0 15.5 L28.8 16.0 L29.6 16.5 L30.4 17.2 L31.2 17.9 L32.0 18.7 L32.8 19.5 L33.6 20.4 L34.4 21.4 L35.2 22.4 L36.0 23.4 L36.8 24.5 L37.6 25.6 L38.4 26.7 L39.2 27.9 L40.0 29.0 L40.8 30.1 L41.6 31.3 L42.4 32.4 L43.2 33.5 L44.0 34.6 L44.8 35.6 L45.6 36.6 L46.4 37.6 L47.2 38.5 L48.0 39.3 L48.8 40.1 L49.6 40.8 L50.4 41.5 L51.2 42.0 L52.0 42.5 L52.8 42.9 L53.6 43.2 L54.4 43.4 L55.2 43.6 L56.0 43.6 L56.8 43.6 L57.6 43.4 L58.4 43.2 L59.2 42.9 L60.0 42.5 L60.8 42.0 L61.6 41.5 L62.4 40.8 L63.2 40.1 L64.0 39.3 L64.8 38.5 L65.6 37.6 L66.4 36.6 L67.2 35.6 L68.0 34.6 L68.8 33.5 L69.6 32.4 L70.4 31.3 L71.2 30.1 L72.0 29.0" fill="none" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><line x1="8" y1="21.692307692307693" x2="72" y2="21.692307692307693" stroke="#9DB8D6" stroke-width="0.9" stroke-dasharray="2,1.5" stroke-linecap="round"/><text x="40" y="62" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">sin x &gt; &#189;</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">answer as intervals</text></svg>`,
       name: 'How to solve a trigonometric inequality',
       description: 'Solve the matching equation, then read the intervals off the unit circle or the graph.',
       uses: ['trig equations', 'unit circle', 'periodicity'],
@@ -1315,6 +1326,7 @@ const trigonometryMethods = {
     {
       id: 'which-triangle-law',
       slug: 'which-triangle-law',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="6" width="68" height="14" rx="4" fill="#185FA5" stroke="#185FA5" stroke-width="0.9"/><text x="40" y="15.5" font-family="Georgia,serif" font-size="5.6" fill="#ffffff" text-anchor="middle" font-weight="700">which law?</text><line x1="40" y1="20" x2="18.666666666666664" y2="34" stroke="#B5D4F4" stroke-width="1.2" stroke-linecap="round"/><rect x="9.999999999999998" y="34" width="17.333333333333332" height="13" rx="3" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.9"/><text x="18.666666666666664" y="42.8" font-family="Georgia,serif" font-size="4.6" fill="#042C53" text-anchor="middle">right: SOH</text><line x1="40" y1="20" x2="40.0" y2="34" stroke="#B5D4F4" stroke-width="1.2" stroke-linecap="round"/><rect x="31.333333333333336" y="34" width="17.333333333333332" height="13" rx="3" fill="#FDF0D5" stroke="#FAC775" stroke-width="0.9"/><text x="40.0" y="42.8" font-family="Georgia,serif" font-size="5.6" fill="#042C53" text-anchor="middle">sines</text><line x1="40" y1="20" x2="61.33333333333333" y2="34" stroke="#B5D4F4" stroke-width="1.2" stroke-linecap="round"/><rect x="52.666666666666664" y="34" width="17.333333333333332" height="13" rx="3" fill="#E9F3DD" stroke="#97C459" stroke-width="0.9"/><text x="61.33333333333333" y="42.8" font-family="Georgia,serif" font-size="5.6" fill="#042C53" text-anchor="middle">cosines</text><text x="40" y="62" font-family="Georgia,serif" font-size="7" fill="#185FA5" text-anchor="middle">which method?</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">decision guide</text></svg>`,
       name: 'Which method should I use to solve a triangle?',
       description: 'A decision tree from what you know about the triangle to the method that solves it.',
       uses: 'leads to 5 methods',
@@ -1409,6 +1421,7 @@ const trigonometryMethods = {
     {
       id: 'heights-distances-problems',
       slug: 'heights-distances-problems',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="54" x2="72" y2="54" stroke="#042C53" stroke-width="1.2" stroke-linecap="round"/><rect x="58" y="16" width="10" height="38" rx="0" fill="#E6F1FB" stroke="#185FA5" stroke-width="1"/><line x1="14" y1="54" x2="58" y2="18" stroke="#854F0B" stroke-width="1.2" stroke-dasharray="2,1.5" stroke-linecap="round"/><path d="M24 54 A10 10 0 0 0 22.4 48.3" fill="none" stroke="#854F0B" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><text x="30" y="50" font-family="Georgia,serif" font-size="6.5" fill="#854F0B" text-anchor="middle" font-style="italic">&#952;</text><text x="40" y="70" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">h = d tan &#952;</text></svg>`,
       name: 'How to solve height and distance problems',
       description: 'Angles of elevation and depression: draw the right triangle, pick the ratio, solve.',
       level: 'applied',
@@ -1498,6 +1511,7 @@ const trigonometryMethods = {
     {
       id: 'bearings-problems',
       slug: 'bearings-problems',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="32" r="20" fill="none" stroke="#9DB8D6" stroke-width="1"/><text x="40" y="10" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle">N</text><line x1="40" y1="32" x2="40" y2="12" stroke="#185FA5" stroke-width="1" stroke-linecap="round"/><line x1="40" y1="32" x2="54.87113495793968" y2="18.987756911802776" stroke="#854F0B" stroke-width="1.5" stroke-linecap="round"/><polygon points="56.0,18.0 54.4,21.9 52.0,19.1" fill="#854F0B"/><path d="M40 22 A10 10 0 0 1 47 25" fill="none" stroke="#27500A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><text x="46" y="20" font-family="Georgia,serif" font-size="5.5" fill="#27500A" text-anchor="middle" font-style="italic">50&#176;</text><text x="40" y="68" font-family="Georgia,serif" font-size="6.6" fill="#185FA5" text-anchor="middle">clockwise from north</text></svg>`,
       name: 'How to solve bearing problems',
       description: 'Navigation: turn bearings into angles of a triangle, then use the triangle laws.',
       level: 'applied',

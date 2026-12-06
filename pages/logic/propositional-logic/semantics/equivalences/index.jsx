@@ -423,6 +423,8 @@
 
 
 import SkillsToLearn from '@/app/components/infographics/SkillsToLearn/SkillsToLearn'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import RuleTruthTable from '@/app/components/page-components/rules/pictures/TruthTable'
 import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb'
 import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import '../../../../pages.css'
@@ -462,6 +464,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/logic/propositional-logic/semantics/equivalences')
 
   const keyWords=[
       'logic', 'propositional logic', 'logic equivalence','laws of logical equivalenece'
@@ -909,6 +913,7 @@ const faqQuestions = {
 
   return {
     props:{
+      pageTheorems,
     pitfallData,
       negatedConditionalSteps,
       demoUnits,
@@ -925,7 +930,9 @@ const faqQuestions = {
   }
 }
 
-export default function EquivalencesPage({ pitfallData,demoUnits, conceptIntroFigures, negatedConditionalSteps, verify ,biconditionalEquivalences ,logicalLaws ,logicalEquivalences,
+const THEOREM_COMPONENTS = { TruthTable: RuleTruthTable }
+
+export default function EquivalencesPage({ pageTheorems,  pitfallData,demoUnits, conceptIntroFigures, negatedConditionalSteps, verify ,biconditionalEquivalences ,logicalLaws ,logicalEquivalences,
   sectionsContent,keyWords ,introContent ,faqQuestions}) {
 
 
@@ -1041,6 +1048,25 @@ export default function EquivalencesPage({ pitfallData,demoUnits, conceptIntroFi
 <MyList data={logicalLaws}
 key={1}
  boxed={true} color={'blue'} compact={true} type={'dot'} width={'300px'}/>,
+          <Theorem key={'thm-or-idempotent'} id="or-idempotent" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-and-idempotent'} id="and-idempotent" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-or-associative'} id="or-associative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-and-associative'} id="and-associative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-or-commutative'} id="or-commutative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-and-commutative'} id="and-commutative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-or-distributes-over-and'} id="or-distributes-over-and" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-and-distributes-over-or'} id="and-distributes-over-or" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-or-identity'} id="or-identity" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-and-identity'} id="and-identity" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-or-domination'} id="or-domination" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-and-domination'} id="and-domination" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-double-negation'} id="double-negation" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-excluded-middle'} id="excluded-middle" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-non-contradiction'} id="non-contradiction" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-negation-of-true'} id="negation-of-true" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-negation-of-false'} id="negation-of-false" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-de-morgan-or'} id="de-morgan-or" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-de-morgan-and'} id="de-morgan-and" data={pageTheorems} components={THEOREM_COMPONENTS} />,
  sectionsContent.pitfallBoxes.laws,
 
  sectionsContent.laws.after,
@@ -1060,6 +1086,7 @@ Most of the laws in the list come in pairs. The identity, domination, idempotent
 key={2}
 copyableFields={'equivalence'}
 includedFields={['name','equivalence','explanation']}/>,
+          <Theorem key={'thm-conditional-as-disjunction'} id="conditional-as-disjunction" data={pageTheorems} components={THEOREM_COMPONENTS} />,
 sectionsContent.pitfallBoxes.conditional,
 <DiagramFrame
   key={'conditional-diagram'}

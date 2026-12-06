@@ -720,6 +720,12 @@ import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import SetDiagram from '@/app/components/infographics/SetDiagram/SetDiagram'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "The three axioms that all of probability theory is built on: non-negativity, normalization and additivity for disjoint events. The page explains why probability needs axioms, what each axiom says, the rules that follow directly from them, and what the axioms deliberately do not assume.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="64" height="64" rx="4" fill="#ffffff" stroke="#185FA5" stroke-width="1.2"/><rect x="8" y="8" width="4" height="64" fill="#185FA5"/><rect x="16" y="13" width="27.6" height="8" rx="2" fill="#185FA5"/><text x="29.8" y="19" font-family="Georgia,serif" font-size="4.8" fill="#ffffff" text-anchor="middle" font-weight="700">AXIOMS</text><text x="42" y="36" font-family="Georgia,serif" font-size="5.8" fill="#042C53" text-anchor="middle" font-style="italic">P(A) &#8805; 0,  P(&#937;) = 1</text><text x="42" y="50" font-family="Georgia,serif" font-size="5.8" fill="#042C53" text-anchor="middle" font-style="italic">P(A&#8746;B) = P(A)+P(B)</text><line x1="16" y1="58" x2="66" y2="58" stroke="#B5D4F4" stroke-width="0.8" stroke-linecap="round"/><text x="41" y="67" font-family="Georgia,serif" font-size="5.5" fill="#185FA5" text-anchor="middle">for disjoint A, B</text></svg>`,
+}
+
 // SetDiagram (operations + probability) 2026-11-15: the section's two-dice example, A = first die shows 6, B = second die shows 6.
 const setDiagramTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309', circle: '#06357A', setLabel: '#06357A', hatch: '#06357A', pickInk: '#B45309' };
 const unionRuleDiagram = {

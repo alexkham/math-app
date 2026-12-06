@@ -625,6 +625,12 @@ import FormulaAnatomy from '@/app/components/infographics/FormulaAnatomy/Formula
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import SetDiagram from '@/app/components/infographics/SetDiagram/SetDiagram'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "Conditional probability P(A | B) measures the chance of A once you know that B happened. The page explains conditioning as restricting the sample space, gives the formula and notation, shows tree and table representations with examples, contrasts conditioning with independence, and lists the common mistakes.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="8" width="68" height="48" rx="3" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.8"/><circle cx="32" cy="32" r="16" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.2"/><circle cx="48" cy="32" r="16" fill="none" stroke="#854F0B" stroke-width="1.2"/><defs><clipPath id="pcB"><circle cx="48" cy="32" r="16"/></clipPath></defs><g clip-path="url(#pcB)"><circle cx="32" cy="32" r="16" fill="#FAC775"/></g><circle cx="32" cy="32" r="16" fill="none" stroke="#185FA5" stroke-width="1.2"/><circle cx="48" cy="32" r="16" fill="none" stroke="#854F0B" stroke-width="1.4"/><text x="22" y="30" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">A</text><text x="58" y="30" font-family="Georgia,serif" font-size="7" fill="#854F0B" text-anchor="middle" font-style="italic">B</text><text x="40" y="70" font-family="Georgia,serif" font-size="10" fill="#042C53" text-anchor="middle" font-style="italic">P(A | B)</text></svg>`,
+}
+
 // SetDiagram (operations + probability + conditions) 2026-11-15: the page's two-dice example, A = first die even (18 of 36), B = sum 8 (5 of 36), both = 3 of 36.
 const setDiagramTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309', circle: '#06357A', setLabel: '#06357A', hatch: '#06357A', pickInk: '#B45309' };
 const bothDirectionsDiagram = {

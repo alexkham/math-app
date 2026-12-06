@@ -16,6 +16,11 @@ import { processContent } from '@/app/utils/contentProcessor'
 import { getRelatedTools } from '@/app/utils/getRelatedTools'
 import ToolLinks from '@/app/components/graph-studio/pages/ToolLinks.jsx'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "Calculate any power of i instantly. Enter an exponent, positive, negative or zero, and watch the four-step cycle i, −1, −i, 1 in a live diagram while the division-by-4 method runs step by step. A reference table lists every result from i⁰ to i¹⁰⁰, and the page explains why the powers repeat every four steps.",
+}
+
 
 
 export async function getStaticProps(){

@@ -4,6 +4,7 @@
 const hubMeta = {
   name: 'Rules of Probability',
   hubDescription: 'The working toolkit of probability: axiomatic bounds, complement and difference rules, addition and inclusion-exclusion, multiplication and chain rules, the law of total probability, and the Bayes theorem — each stated formally and illustrated.',
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="64" height="64" rx="4" fill="#ffffff" stroke="#185FA5" stroke-width="1.2"/><rect x="8" y="8" width="4" height="64" fill="#185FA5"/><rect x="16" y="13" width="24.0" height="8" rx="2" fill="#185FA5"/><text x="28.0" y="19" font-family="Georgia,serif" font-size="4.8" fill="#ffffff" text-anchor="middle" font-weight="700">RULES</text><text x="42" y="36" font-family="Georgia,serif" font-size="5.8" fill="#042C53" text-anchor="middle" font-style="italic">P(A&#7580;) = 1 &#8722; P(A)</text><text x="42" y="50" font-family="Georgia,serif" font-size="5.8" fill="#042C53" text-anchor="middle" font-style="italic">P(A&#8745;B) = P(A)P(B|A)</text><line x1="16" y1="58" x2="66" y2="58" stroke="#B5D4F4" stroke-width="0.8" stroke-linecap="round"/><text x="41" y="67" font-family="Georgia,serif" font-size="5.5" fill="#185FA5" text-anchor="middle">complement, addition</text></svg>`,
 }
 
 // import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb';

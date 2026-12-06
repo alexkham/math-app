@@ -627,6 +627,11 @@ import TaxonomyOutline from '@/app/components/infographics/TaxonomyOutline/Taxon
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="20" font-family="Georgia,serif" font-size="10" fill="#042C53" text-anchor="middle">A = {1, 2, 3}</text><circle cx="28" cy="46" r="14" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.2"/><circle cx="23" cy="42" r="3.5" fill="#85B7EB" stroke="#0C447C" stroke-width="1"/><circle cx="32" cy="42" r="3.5" fill="#FAC775" stroke="#854F0B" stroke-width="1"/><circle cx="28" cy="51" r="3.5" fill="#97C459" stroke="#27500A" stroke-width="1"/><circle cx="58" cy="46" r="3.5" fill="#D3D1C7" stroke="#B4B2A9" stroke-width="1"/><text x="58" y="38" font-family="Georgia,serif" font-size="6" fill="#042C53" text-anchor="middle">4</text><text x="28" y="68" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">2 &#8712; A</text><text x="58" y="68" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">4 &#8713; A</text></svg>`,
+}
+
 // FormulaSheet (grouped) 2026-11-19: replaces the table relationshipsTable from the shared set-theory summaries (relationships between sets: equality, inequality, subsets, supersets, disjoint sets, complement: notation, explanation, examples); wording taken from the table.
 const setRelationshipsSheet = {
   groups: [

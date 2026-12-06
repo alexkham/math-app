@@ -1378,6 +1378,12 @@ import ProofSteps from '@/app/components/infographics/ProofSteps/ProofSteps'
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
 import ConceptCompare from '@/app/components/infographics/ConceptCompare/ConceptCompare'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "The inverse z⁻¹ = z̄ / |z|² is the number that multiplies with z to give 1. The page explains why the formula works, its geometric meaning, its properties, how it differs from the conjugate, why zero has no inverse, and how division by z is multiplication by z⁻¹, with worked examples.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="36.0" x2="72" y2="36.0" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40.0" y1="6" x2="40.0" y2="66" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><text x="71" y="34.0" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="end">Re</text><text x="42.0" y="10" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="start">Im</text><circle cx="40" cy="36" r="16" fill="none" stroke="#C9D9EC" stroke-width="0.8"/><line x1="40" y1="36" x2="61.29795315151379" y2="21.0870126548728" stroke="#185FA5" stroke-width="1.3" stroke-linecap="round"/><line x1="40" y1="36" x2="48.19152044288992" y2="41.73576436351046" stroke="#854F0B" stroke-width="1.3" stroke-linecap="round"/><circle cx="61.29795315151379" cy="21.0870126548728" r="2.4" fill="#185FA5"/><circle cx="48.19152044288992" cy="41.73576436351046" r="2.4" fill="#854F0B"/><text x="63.29795315151379" y="21.0870126548728" font-family="Georgia,serif" font-size="7" fill="#185FA5" text-anchor="start" font-style="italic">z</text><text x="51.19152044288992" y="46.73576436351046" font-family="Georgia,serif" font-size="7" fill="#854F0B" text-anchor="start" font-style="italic">1/z</text><text x="40" y="76" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">z&#8315;&#185; = z&#772; / |z|&#178;</text></svg>`,
+}
+
 // ConceptCompare (versus) 2026-11-18: replaces the table obj7Table (conjugate and multiplicative inverse, aspect by aspect); cells taken from the table.
 const conjugateVsInverseTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' }
 const conjugateVsInverse = {
@@ -1419,6 +1425,9 @@ import complexNotationSheet from '@/app/components/infographics/NotationCheatShe
 // FeatureMatrix 2026-11-14: replaces the table obj6Table ("Properties of Multiplicative Inverse"); converted from the table's own cells.
 const fm_obj6Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Property","features":[{"id":"c1","name":"Formula","type":"text"},{"id":"c2","name":"Meaning","type":"text"}],"items":[{"id":"r1","name":"Double inversion","values":{"c1":"(z⁻¹)⁻¹ = z","c2":"inverting twice returns the original number"}},{"id":"r2","name":"Inverse of a product","values":{"c1":"(z₁ · z₂)⁻¹ = z₁⁻¹ · z₂⁻¹","c2":"to invert a product, invert each factor"}},{"id":"r3","name":"Commute with conjugation","values":{"c1":"(z̄)⁻¹ = z⁻¹","c2":"conjugate-then-invert equals invert-then-conjugate"}},{"id":"r4","name":"Modulus inverts","values":{"c1":"|z⁻¹| = 1 ⁄ |z|","c2":"distance from origin flips reciprocally"}},{"id":"r5","name":"Argument negates","values":{"c1":"arg(z⁻¹) = −arg(z)","c2":"direction reflects across the real axis"}},{"id":"r6","name":"Powers and negative exponents","values":{"c1":"(zⁿ)⁻¹ = (z⁻¹)ⁿ = z⁻ⁿ","c2":"negative exponents behave consistently for complex bases"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
 import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary: Worked Examples of z⁻¹"); converted from the table's own cells.
@@ -1444,6 +1453,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/complex-numbers/multiplicative-inverse')
 const keyWords = [
   "multiplicative inverse complex number",
   "reciprocal complex number",
@@ -2296,7 +2307,8 @@ $$z^{-1} = \\frac{\\overline{z}}{|z|^2}$$]@
 
 When are they equal? Only when $|z|^2 = 1$, meaning $|z| = 1$.
 
-@academic[rule_corollary_plain:On the unit circle, $z^{-1} = \\overline{z}$.]@
+`,
+  contentAfterRule3: `
 
 For $z = \\frac{3}{5} + \\frac{4}{5}i$, which has modulus $1$, the inverse and conjugate are both $\\frac{3}{5} - \\frac{4}{5}i$. Off the unit circle, they always differ.`,
   before: ``,
@@ -2307,7 +2319,8 @@ For $z = \\frac{3}{5} + \\frac{4}{5}i$, which has modulus $1$, the inverse and c
 
 obj8: {
   title: `Why Zero Has No Multiplicative Inverse`,
-  content: `@academic[rule_theorem_plain:Zero is the sole complex number without a multiplicative inverse.]@
+  content: ``,
+  contentAfterRule2: `
 
 No complex number $w$ satisfies $0 \\cdot w = 1$.
 
@@ -2363,7 +2376,8 @@ For detailed coverage of division and other arithmetic, see [operations](!/compl
 
 obj10: {
   title: `Uniqueness`,
-  content: `@academic[rule_theorem_plain:Every nonzero complex number has exactly one multiplicative inverse.]@
+  content: ``,
+  contentAfterRule1: `
 
 Existence is established by the formula: for any $z = a + bi$ with $z \\neq 0$, the number $z^{-1} = \\frac{\\overline{z}}{|z|^2}$ satisfies $z \\cdot z^{-1} = 1$. Since $z \\neq 0$, at least one of $a$ or $b$ is nonzero, so $|z|^2 = a^2 + b^2 > 0$ and the formula is well-defined.
 
@@ -2750,6 +2764,7 @@ const schemas = {
 
   return {
   props:{
+    pageTheorems,
     proofStepsData2,
     proofStepsData,
     formulaSummaryData,
@@ -2780,7 +2795,9 @@ const schemas = {
 
 const figureTheme = { title: '#06357A', parentBg: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
-export default function MultiplicativeInversePage({ proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,realInverseCases, complexInverseCases, 
+const THEOREM_COMPONENTS = { MatrixSteps, PlaneVectors }
+
+export default function MultiplicativeInversePage({ pageTheorems, proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,realInverseCases, complexInverseCases, 
   seoData,
   sectionsContent,
   introContent,
@@ -2901,6 +2918,7 @@ $$z^{-1} = \\frac{3 - 4i}{25} = \\frac{3}{25} - \\frac{4}{25}i$$]@`,
         link:sectionsContent.obj2.link,
         content:[
           <ConceptIntro key={'obj2-intro'} data={conceptIntro} />,
+          <Theorem key={'thm-inverse-formula'} id="inverse-formula" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {
@@ -2987,6 +3005,8 @@ $$z^{-1} = \\frac{3 - 4i}{25} = \\frac{3}{25} - \\frac{4}{25}i$$]@`,
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-unit-circle-inverse'} id="unit-circle-inverse" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule3,
           <DiagramFrame
             key={'concept-compare-conjugate-vs-inverse'}
             id="conjugate-vs-multiplicative-inverse"
@@ -3005,6 +3025,8 @@ $$z^{-1} = \\frac{3 - 4i}{25} = \\frac{3}{25} - \\frac{4}{25}i$$]@`,
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-zero-not-invertible'} id="zero-not-invertible" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule2,
           <div key={'unit-divByZero'} dangerouslySetInnerHTML={{ __html: demoUnits.divByZero }} />,
           `The same is true of 0⁻¹ = 1/0: with z₁ = 1 the figure stays empty, because no w gives 0 · w = 1.`,
         ]
@@ -3025,6 +3047,8 @@ $$z^{-1} = \\frac{3 - 4i}{25} = \\frac{3}{25} - \\frac{4}{25}i$$]@`,
         link:sectionsContent.obj10.link,
         content:[
           sectionsContent.obj10.content,
+          <Theorem key={'thm-multiplicative-inverse-unique'} id="multiplicative-inverse-unique" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj10.contentAfterRule1,
           <DiagramFrame
             key={'proof-steps-complex-inverse-uniqueness-proof'}
             id="complex-inverse-uniqueness-proof"

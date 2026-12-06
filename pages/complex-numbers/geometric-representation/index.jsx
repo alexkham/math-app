@@ -849,9 +849,17 @@ import complexMultiplicationDiagrams from '@/app/components/calculators/complex-
 import renderFunctionPlotV2 from '@/app/utils/illustrations/functions/graphs/functionPlot.v2'
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
+
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "Complex numbers as points and vectors on the complex plane (Argand diagram). The page shows how to plot a + bi on the real and imaginary axes, read numbers as vectors, see the conjugate as a reflection and operations as geometric moves, and explains why complex numbers cannot be ordered.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="35.0" x2="72" y2="35.0" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40.0" y1="6" x2="40.0" y2="64" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><text x="71" y="33.0" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="end">Re</text><text x="42.0" y="10" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="start">Im</text><line x1="40" y1="35" x2="67" y2="13.400000000000002" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round"/><polygon points="65,11.900000000000002 65,17.900000000000002 69,14.900000000000002" fill="#185FA5"/><line x1="67" y1="13.400000000000002" x2="67" y2="35" stroke="#9DB8D6" stroke-width="0.9" stroke-dasharray="2,1.5" stroke-linecap="round"/><line x1="67" y1="13.400000000000002" x2="40" y2="13.400000000000002" stroke="#9DB8D6" stroke-width="0.9" stroke-dasharray="2,1.5" stroke-linecap="round"/><text x="67" y="43" font-family="Georgia,serif" font-size="7" fill="#185FA5" text-anchor="middle" font-style="italic">a</text><text x="35" y="15.400000000000002" font-family="Georgia,serif" font-size="7" fill="#185FA5" text-anchor="middle" font-style="italic">b</text><circle cx="67" cy="13.400000000000002" r="2.4" fill="#854F0B"/><text x="40" y="76" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle">points and vectors</text></svg>`,
+}
 
 // FormulaSheet (grouped) 2026-11-18: replaces the table summaryTable (algebraic object or operation and its geometric meaning in the complex plane); the twelve rows and their wording come from the table, grouped into four families.
 const algebraToGeometrySheet = {
@@ -909,6 +917,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/complex-numbers/geometric-representation')
 
  const keyWords = [
   "complex plane",
@@ -1195,8 +1205,6 @@ obj0: {
 
 The correspondence is direct: the complex number $z = a + bi$ maps to the point with coordinates $(a, b)$. The number $4 + 3i$ becomes the point $(4, 3)$, located four units right of the origin and three units up. The number $-2 + i$ becomes $(-2, 1)$, sitting in the second quadrant.
 
-@academic[rule_plain:Every complex number finds a home at exactly one point, and every point in the plane represents exactly one complex number.]@
-
 This visualization carries a historical name: the Argand diagram, honoring Jean-Robert Argand, who published the geometric interpretation in 1806. Other mathematicians including Caspar Wessel and Carl Friedrich Gauss developed similar ideas independently. The plane itself is called the complex plane, and its two axes receive names reflecting their contents — the real axis runs horizontally, the imaginary axis runs vertically.
 
 The identification of complex numbers with points transforms algebra into geometry. Questions about numbers become questions about locations. Properties of operations become properties of movements. The entire machinery of coordinate geometry — distance, angle, reflection, rotation — applies immediately to complex arithmetic, providing visual intuition that pure symbolism cannot offer.`,
@@ -1296,7 +1304,8 @@ The reflection perspective explains several algebraic facts geometrically. Takin
 
 Complex numbers refuse such arrangement.
 
-@academic[rule_theorem_plain:No consistent definition of "less than" extends from $\\mathbb{R}$ to $\\mathbb{C}$ while preserving the essential properties we expect from an ordering.]@
+`,
+  contentAfterRule1: `
 
 The question "Is $3 + 2i$ greater than $1 + 5i$?" has no meaningful answer. Neither number dominates the other in any standard sense.
 
@@ -1642,6 +1651,7 @@ const schemas = {
 
   return {
   props:{
+    pageTheorems,
     specialCasesData,
     pitfallData,
     demoUnits,
@@ -1665,7 +1675,9 @@ const schemas = {
 }
    }
 
-export default function GeometricRepresentationPage({ specialCasesData, pitfallData,
+const THEOREM_COMPONENTS = { MatrixSteps }
+
+export default function GeometricRepresentationPage({ pageTheorems, specialCasesData, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -1708,7 +1720,12 @@ export default function GeometricRepresentationPage({ specialCasesData, pitfallD
         id: 'definition',
         kind: 'definition',
         statement: `The [complex plane](!/complex-numbers/definitions#complex_plane) adds one new direction, at right angles to the number line. The horizontal axis carries the real part, the vertical axis carries the imaginary part, and the number $a + bi$ is the point $(a, b)$.`,
-        formula: `@academic[rule_plain:Every complex number finds a home at exactly one point, and every point in the plane represents exactly one complex number.]@`,
+        formula: `@academic[fact,id:complex-numbers-are-points:Complex numbers and points of the plane match one to one
+A complex number is one object, a point needs two coordinates. The match is exact: $a + bi$ goes to the point $(a, b)$, and every point $(a, b)$ comes from exactly one number, $a + bi$.
+---
+builton: Complex plane | /complex-numbers/definitions#complex_plane
+builton: Complex number | /complex-numbers/definitions#complex_number
+summary: $a + bi \\leftrightarrow (a, b)$ is a one-to-one match of $\\mathbb{C}$ with the plane.]@`,
         footer: `So $2 + 3i$ is the point $(2, 3)$: two units right, three units up — the way two numbers on a map, east and north, fix a single place.`,
       },
       {
@@ -1833,6 +1850,8 @@ export default function GeometricRepresentationPage({ specialCasesData, pitfallD
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-no-order-on-c'} id="no-order-on-c" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule1,
         ]
     },
     {

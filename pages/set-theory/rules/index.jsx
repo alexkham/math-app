@@ -1,584 +1,252 @@
-import SkillsToLearn from '@/app/components/infographics/SkillsToLearn/SkillsToLearn'
-import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb';
-import OperaSidebar from '@/app/components/nav-bar/OperaSidebar';
-import GenericNavbar from '@/app/components/nav-bar2/GenericNavbar';
-import ScrollUpButton from '@/app/components/scroll-up-button/ScrollUpButton';
-import React from 'react';
-import '../../pages.css';
-import SectionTableOfContents from '@/app/components/page-components/section/SectionTableofContents';
-import IntroSection from '@/app/components/page-components/section/IntroContentSection';
-import Sections from '@/app/components/page-components/section/Sections';
-import ExpandableTable from '@/app/components/generic-table/ExpandableTable';
-import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
-import demoUnitFrame from '@/app/components/demo-unit/demoUnitFrame'
-import twoSetsLawsVennDiagrams from '@/app/components/venn-diagrams/twoSetsLawsVennDiagrams'
-import threeSetsLawsVennDiagrams from '@/app/components/venn-diagrams/3-sets/threeSetsLawsVennDiagrams'
-import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
-import SetDiagram from '@/app/components/infographics/SetDiagram/SetDiagram'
+// pages/set-theory/rules/index.jsx
+// Rules hub for set theory: theorems, lemmas, corollaries, claims and named rules (topics: laws, subsets and relationships, cardinality).
+// Data: app/api/db/rules/set-theory/ (one file per sub-section, joined by index.js)
+// Body: MethodsExplorer (v8 schema). Items are built in getStaticProps.
 
+import React from 'react'
+import Head from 'next/head'
+import '@/pages/pages.css'
+import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb'
+import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
+import MethodsExplorer from '@/app/components/examples/methods-explorer/MethodsExplorer'
+import { processContent } from '@/app/utils/contentProcessor'
+// Pictures used by the rules (the same ones as on the lesson pages)
+import AreaScaling from '@/app/components/page-components/rules/pictures/AreaScaling'
+import AssociativeRoutes from '@/app/components/page-components/rules/pictures/AssociativeRoutes'
+import CancelFactor from '@/app/components/page-components/rules/pictures/CancelFactor'
+import ColumnCombination from '@/app/components/page-components/rules/pictures/ColumnCombination'
+import DiagonalScaling from '@/app/components/page-components/rules/pictures/DiagonalScaling'
+import DistributiveRoutes from '@/app/components/page-components/rules/pictures/DistributiveRoutes'
+import EchelonRows from '@/app/components/page-components/rules/pictures/EchelonRows'
+import ElementaryFactors from '@/app/components/page-components/rules/pictures/ElementaryFactors'
+import IdentitySides from '@/app/components/page-components/rules/pictures/IdentitySides'
+import InverseRoutes from '@/app/components/page-components/rules/pictures/InverseRoutes'
+import InverseTwice from '@/app/components/page-components/rules/pictures/InverseTwice'
+import PivotFreeColumns from '@/app/components/page-components/rules/pictures/PivotFreeColumns'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import PowerGrouping from '@/app/components/page-components/rules/pictures/PowerGrouping'
+import ProductLine from '@/app/components/page-components/rules/pictures/ProductLine'
+import ProductRoutes from '@/app/components/page-components/rules/pictures/ProductRoutes'
+import RankByPivots from '@/app/components/page-components/rules/pictures/RankByPivots'
+import ReducesToIdentity from '@/app/components/page-components/rules/pictures/ReducesToIdentity'
+import RowEquivalence from '@/app/components/page-components/rules/pictures/RowEquivalence'
+import RowOperationRoutes from '@/app/components/page-components/rules/pictures/RowOperationRoutes'
+import ScalarTransposeRoutes from '@/app/components/page-components/rules/pictures/ScalarTransposeRoutes'
+import SumRoutes from '@/app/components/page-components/rules/pictures/SumRoutes'
+import SumShape from '@/app/components/page-components/rules/pictures/SumShape'
+import TransposeTwice from '@/app/components/page-components/rules/pictures/TransposeTwice'
+import ZeroLineSingular from '@/app/components/page-components/rules/pictures/ZeroLineSingular'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
+import ConditionMap from '@/app/components/page-components/rules/theorem/ConditionMap'
+import MatrixShapes from '@/app/components/page-components/rules/theorem/MatrixShapes'
 
-// Skills list 2026-11-14: every skill links to its how-to page in the Methods tier.
-const skillsToLearn = {
-  title: false,
-  lede: "Each skill opens its step-by-step method page.",
-  groups: [
-    { title: "Set theory methods", items: [
-      { skill: "Prove a set identity", href: "/set-theory/methods/prove-set-identities", desc: "Prove that two set expressions are equal: show each side is a subset of the other, or rewrite one side with the laws of set algebra.", level: "composite" },
-      { skill: "Find the union of two sets", href: "/set-theory/methods#union", desc: "The question asks for the elements in one set **or** the other, or both: $A \\cup B$, \"in at least one of the sets\", \"everyone on either team\".", level: "atomic" },
-      { skill: "Find the intersection of two sets", href: "/set-theory/methods#intersection", desc: "The question asks for the elements in **both** sets: $A \\cap B$, \"common to\", \"in $A$ and in $B$\". If nothing is shared, the answer is $\\emptyset$.", level: "atomic" },
-      { skill: "Find the complement of a set", href: "/set-theory/methods#complement", desc: "The question asks for everything **not** in a set, relative to a universal set $U$: $A^c$, \"not in $A$\", \"outside the circle\". Without a stated $U$ the complement is not defined.", level: "atomic" },
-      { skill: "Find the difference of two sets", href: "/set-theory/methods#difference", desc: "The question asks for the elements of one set that are **not** in another: $A \\setminus B$ (also written $A - B$), \"in $A$ but not in $B$\". Order matters.", level: "atomic" },
-    ] },
-  ],
-  hub: { href: "/set-theory/methods", label: "All set theory methods" },
-};
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  name: "Set Theory Rules",
+  hubDescription: "All laws, theorems and corollaries of set theory on one page, grouped by topic: the laws of set algebra, subsets and relationships, cardinality. Each rule gives its exact statement, an explanation with a Venn diagram or picture, a proof and a link to the lesson where it is used.",
 
-// SetDiagram (identity) 2026-11-15: both sides of each law built step by step. Laws, formulas and explanations are the page's own.
-const setDiagramTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309', circle: '#06357A', setLabel: '#06357A', hatch: '#06357A', pickInk: '#B45309' };
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="64" height="64" rx="4" fill="#ffffff" stroke="#185FA5" stroke-width="1.2"/><rect x="8" y="8" width="4" height="64" fill="#185FA5"/><rect x="16" y="13" width="20.4" height="8" rx="2" fill="#185FA5"/><text x="26.2" y="19" font-family="Georgia,serif" font-size="4.8" fill="#ffffff" text-anchor="middle" font-weight="700">LAWS</text><text x="42" y="36" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">(A &#8746; B)&#7580; =</text><text x="42" y="50" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">A&#7580; &#8745; B&#7580;</text><line x1="16" y1="58" x2="66" y2="58" stroke="#B5D4F4" stroke-width="0.8" stroke-linecap="round"/><text x="41" y="67" font-family="Georgia,serif" font-size="5.5" fill="#185FA5" text-anchor="middle">law · meaning</text></svg>`,
+}
 
-const deMorganBothSides = {
-  sets: [{ id: 'A' }, { id: 'B' }],
-  universe: 'U',
-  laws: [
-    { name: 'De Morgan’s Law for Union', formula: '$(A \\cup B)^c = A^c \\cap B^c$', explanation: 'The complement of a union is the intersection of the complements.',
-      left: { label: '$(A \\cup B)^c$', steps: [{ label: '$A \\cup B$', regions: ['A', 'AB', 'B'] }, { label: '$(A \\cup B)^c$', regions: [''] }] },
-      right: { label: '$A^c \\cap B^c$', steps: [{ label: '$A^c$', regions: ['B', ''] }, { label: '$B^c$', regions: ['A', ''] }, { label: '$A^c \\cap B^c$', regions: [''] }] } },
-    { name: 'De Morgan’s Law for Intersection', formula: '$(A \\cap B)^c = A^c \\cup B^c$', explanation: 'The complement of an intersection is the union of the complements.',
-      left: { label: '$(A \\cap B)^c$', steps: [{ label: '$A \\cap B$', regions: ['AB'] }, { label: '$(A \\cap B)^c$', regions: ['A', 'B', ''] }] },
-      right: { label: '$A^c \\cup B^c$', steps: [{ label: '$A^c$', regions: ['B', ''] }, { label: '$B^c$', regions: ['A', ''] }, { label: '$A^c \\cup B^c$', regions: ['A', 'B', ''] }] } },
-  ],
-};
+const SITE = 'https://www.learnmathclass.com'
 
-const distributiveBothSides = {
-  sets: [{ id: 'A' }, { id: 'B' }, { id: 'C' }],
-  universe: 'U',
-  laws: [
-    { name: 'Distributive Law of Union over Intersection', formula: '$A \\cup (B \\cap C) = (A \\cup B) \\cap (A \\cup C)$', explanation: 'Union distributes over intersection.',
-      left: { label: '$A \\cup (B \\cap C)$', steps: [{ label: '$B \\cap C$', regions: ['BC', 'ABC'] }, { label: '$A \\cup (B \\cap C)$', regions: ['A', 'AB', 'AC', 'BC', 'ABC'] }] },
-      right: { label: '$(A \\cup B) \\cap (A \\cup C)$', steps: [{ label: '$A \\cup B$', regions: ['A', 'B', 'AB', 'AC', 'BC', 'ABC'] }, { label: '$A \\cup C$', regions: ['A', 'C', 'AB', 'AC', 'BC', 'ABC'] }, { label: '$(A \\cup B) \\cap (A \\cup C)$', regions: ['A', 'AB', 'AC', 'BC', 'ABC'] }] } },
-    { name: 'Distributive Law of Intersection over Union', formula: '$A \\cap (B \\cup C) = (A \\cap B) \\cup (A \\cap C)$', explanation: 'Intersection distributes over union.',
-      left: { label: '$A \\cap (B \\cup C)$', steps: [{ label: '$B \\cup C$', regions: ['B', 'C', 'AB', 'AC', 'BC', 'ABC'] }, { label: '$A \\cap (B \\cup C)$', regions: ['AB', 'AC', 'ABC'] }] },
-      right: { label: '$(A \\cap B) \\cup (A \\cap C)$', steps: [{ label: '$A \\cap B$', regions: ['AB', 'ABC'] }, { label: '$A \\cap C$', regions: ['AC', 'ABC'] }, { label: '$(A \\cap B) \\cup (A \\cap C)$', regions: ['AB', 'AC', 'ABC'] }] } },
-  ],
-};
+// Components a rule may show on the hub (rule.visual.component, or { component } values in rule.hubTabs).
+// Import and add any component here. Built in already: TeX, Refs, InfoCell, AssumesCallout, NumberedSteps, SeeAlso.
+const RULE_COMPONENTS = { VennRegions, AreaScaling, AssociativeRoutes, CancelFactor, ColumnCombination, DiagonalScaling, DistributiveRoutes, EchelonRows, ElementaryFactors, IdentitySides, InverseRoutes, InverseTwice, PivotFreeColumns, PlaneVectors, PowerGrouping, ProductLine, ProductRoutes, RankByPivots, ReducesToIdentity, RowEquivalence, RowOperationRoutes, ScalarTransposeRoutes, SumRoutes, SumShape, TransposeTwice, ZeroLineSingular, MatrixSteps, ConditionMap, MatrixShapes, FunctionGraph }
 
-export async function getStaticProps(){
+// Pilot: keep out of the index until the hub has enough rules.
+const HUB_INDEXED = false
 
-    // Surfaced on the /set-theory hub via buildSectionData extraction.
-    const hubMeta = {
-      name: 'Set Theory Rules',
-      hubDescription: 'The laws of the algebra of sets collected in one reference: idempotent, associative, commutative, distributive, identity, domination, absorption, complement and De Morgan laws — each stated as a formula for both union and intersection, with a plain-language explanation of what the law permits.',
-    }
+const KIND_LABEL = { axiom: 'Axiom', theorem: 'Theorem', lemma: 'Lemma', corollary: 'Corollary', claim: 'Claim', rule: 'Rule' }
 
-    const setAlgebraLawsData = {
-        "Idempotent Laws": [
-          {
-            law: "Idempotent Law for Union",
-            formula: "$A \\cup A = A$",
-            explanation: "A set unioned with itself remains the same set."
-          },
-          {
-            law: "Idempotent Law for Intersection",
-            formula: "$A \\cap A = A$",
-            explanation: "A set intersected with itself remains the same set."
-          }
-        ],
-      
-        "Associative Laws": [
-          {
-            law: "Associative Law for Union",
-            formula: "$(A \\cup B) \\cup C = A \\cup (B \\cup C)$",
-            explanation: "Grouping of sets under union does not affect the result."
-          },
-          {
-            law: "Associative Law for Intersection",
-            formula: "$(A \\cap B) \\cap C = A \\cap (B \\cap C)$",
-            explanation: "Grouping of sets under intersection does not affect the result."
-          }
-        ],
-      
-        "Commutative Laws": [
-          {
-            law: "Commutative Law for Union",
-            formula: "$A \\cup B = B \\cup A$",
-            explanation: "The order of sets in a union does not affect the result."
-          },
-          {
-            law: "Commutative Law for Intersection",
-            formula: "$A \\cap B = B \\cap A$",
-            explanation: "The order of sets in an intersection does not affect the result."
-          }
-        ],
-      
-        "Distributive Laws": [
-          {
-            law: "Distributive Law of Union over Intersection",
-            formula: "$A \\cup (B \\cap C) = (A \\cup B) \\cap (A \\cup C)$",
-            explanation: "Union distributes over intersection."
-          },
-          {
-            law: "Distributive Law of Intersection over Union",
-            formula: "$A \\cap (B \\cup C) = (A \\cap B) \\cup (A \\cap C)$",
-            explanation: "Intersection distributes over union."
-          }
-        ],
-      
-        "Identity Laws": [
-          {
-            law: "Identity Law for Union",
-            formula: "$A \\cup \\emptyset = A$",
-            explanation: "The union of a set with the empty set is the set itself."
-          },
-          {
-            law: "Identity Law for Intersection",
-            formula: "$A \\cap U = A$",
-            explanation: "The intersection of a set with the universal set is the set itself."
-          },
-          {
-            law: "Annihilation Law for Intersection",
-            formula: "$A \\cap \\emptyset = \\emptyset$",
-            explanation: "The intersection of a set with the empty set is the empty set."
-          },
-          {
-            law: "Annihilation Law for Union",
-            formula: "$A \\cup U = U$",
-            explanation: "The union of a set with the universal set is the universal set."
-          }
-        ],
-      
-        "Complement Laws": [
-          {
-            law: "Complement Law for Union",
-            formula: "$A \\cup A^c = U$",
-            explanation: "A set unioned with its complement gives the universal set."
-          },
-          {
-            law: "Complement Law for Intersection",
-            formula: "$A \\cap A^c = \\emptyset$",
-            explanation: "A set intersected with its complement gives the empty set."
-          },
-          {
-            law: "Complement of Universal Set",
-            formula: "$U^c = \\emptyset$",
-            explanation: "The complement of the universal set is the empty set."
-          },
-          {
-            law: "Complement of Empty Set",
-            formula: "$\\emptyset^c = U$",
-            explanation: "The complement of the empty set is the universal set."
-          },
-          {
-            law: "Double Complement Law (Involution)",
-            formula: "$(A^c)^c = A$",
-            explanation: "Taking the complement twice returns the original set."
-          }
-        ],
-      
-        "De Morgan’s Laws": [
-          {
-            law: "De Morgan’s Law for Union",
-            formula: "$(A \\cup B)^c = A^c \\cap B^c$",
-            explanation: "The complement of a union is the intersection of the complements."
-          },
-          {
-            law: "De Morgan’s Law for Intersection",
-            formula: "$(A \\cap B)^c = A^c \\cup B^c$",
-            explanation: "The complement of an intersection is the union of the complements."
-          }
-        ]
-      };
+const humanise = (slug) => {
+  const w = String(slug || '').replace(/-/g, ' ')
+  return w.charAt(0).toUpperCase() + w.slice(1)
+}
 
+// { label, url } → SeeAlso item
+const seeAlso = (links = []) => links.filter((l) => l && l.label).map((l) => ({ text: l.label, url: l.url || '#' }))
 
-    
-  const sectionsContent={
-
-    idempotent:{
-      title:`Idempotent Laws`,
-      content:``,
-      before:``,
-      after:``,
-  
-  
-    },
-    associative:{
-      title:`Associative Laws`,
-      content:``,
-      before:``,
-      after:``,
-  
-    },
-  
-    commutative:{
-  
-      title:`Commutative Laws`,
-      content:``,
-      before:``,
-      after:``,
-  
-    },
-    distributive:{
-      title:`Distributive Laws`,
-      content:``,
-      before:``,
-      after:``,
-  
-    },
-
-
-    identity:{
-  
-      title:`Identity Laws`,
-      content:``,
-      before:``,
-      after:``,
-  
-    },
-    complement:{
-  
-        title:`Complement Laws`,
-        content:``,
-        before:``,
-        after:``,
-    
-      },
-      de_morgan:{
-  
-        title:`De Morgan’s Laws`,
-        content:``,
-        before:``,
-        after:``,
-    
-      }
-  
-  }
-
-  const introContent = {
-    id: 'intro',
-    content: `Every law below is written in five marks, and the tables assume you already read them.
-
-$A \\cup B$ is the **union** — everything in either set. $A \\cap B$ is the **intersection** — only what is in both. The two are set out at [set operations](!/set-theory/operations#notation), which also explains why the cup opens upward and the cap down.
-
-$\\emptyset$ is the **empty set**, the one with no members, and $U$ is the **universal set**, everything currently under discussion. Both are defined at [set basics](!/set-theory/basics#2). $U$ is not fixed: it is whatever the problem says it is, which is what makes the complement below depend on it.
-
-$A^c$ is the **complement** of $A$ — everything in $U$ that is not in $A$. This site also writes it $A'$ on the [Venn tools](!/set-theory/visual-tools/two-sets-basic-venn), and $\\overline{A}$ appears in other texts; all three mean the same set.
-
-Read that way, each law states that two different routes through these operations land on the same set.`,
-  }
-
-      // Operation A demonstration units: a frozen law state from the laws tools,
-  // an explanation panel, and the tool link, in one frame. Built here and
-  // rendered as content-array items. Only the two non-obvious laws: for the
-  // others both sides paint the same trivially-shaded region, which restates
-  // the formula in shapes.
-  const demoUnits = {
-    deMorgan: demoUnitFrame({
-      svg: twoSetsLawsVennDiagrams['dm-u'],
-      caption: '(A &#8746; B)&#8242; = A&#8242; &#8745; B&#8242;, frozen',
-      text: 'Both sides paint the same region &#8212; everything outside both circles. The complement of a union keeps only what lies in neither set, which is exactly what is outside <em>A</em> and also outside <em>B</em>. Check the second De Morgan law, and every other two-set identity, on the',
-      href: '/set-theory/visual-tools/two-sets-laws-venn',
-      linkText: 'two-set laws explorer',
-    }),
-    distributive: demoUnitFrame({
-      svg: threeSetsLawsVennDiagrams['dist-i-over-u'],
-      caption: 'A &#8745; (B &#8746; C) = (A &#8745; B) &#8746; (A &#8745; C), frozen',
-      text: 'Both sides paint the same two lenses: the part of <em>A</em> that overlaps <em>B</em>, and the part of <em>A</em> that overlaps <em>C</em>. Intersection spreads across a union the way multiplication spreads across a sum. Step through the other three-set identities on the',
-      href: '/set-theory/visual-tools/three-sets-laws-venn',
-      linkText: 'three-set laws explorer',
-    }),
-  };
-
+// Rule entry (data file) → MethodsExplorer item (v8 schema)
+//   summary    prose statement ($math$ allowed)              card + detail header
+//   statement  r.formula: pure LaTeX, optional               "Statement" box, display math
+//   whenToUse  r.whenToUse: string or { text, refs }         "When to use" box (conditions)
+//   notation   r.notation: string or { text, refs }          "Notation" box
+//   kind       meta chip and "Kind" filter
+//   fields     tabs, in this order:
+//                explanation "Explanation" tab, first, open by default: the lesson's Meaning text and pictures,
+//                            Example and Watch out of every point (from r.display)
+//                r.proof     "Proof" tab (r.proofIdea: "Proof idea" tab, for theorems beyond the course)
+//                r.tabs      sections from the lesson page (`+++ Label`): Proof, Example, …
+//                r.converse  "Converse" tab: does the reverse statement hold
+//                r.hubTabs   { Label: value } hub-only tabs; a value is text, a { component, props }
+//                            descriptor, or an array of both. Same label replaces the page tab.
+//                r.visual    { component, props } → "Visual" tab
+//                Links       SeeAlso blocks: Proof uses (r.uses: rule ids), Used by (built from all r.uses),
+//                            Related definitions, Similar, In the lesson
+// The hub opens a rule from its address: /set-theory/rules#<rule id>.
+// The lesson's explanation of the rule (r.display): for each point its Meaning text and pictures,
+// then its Example and Watch out, under a small heading. Same data as the lesson page.
+const explanation = (r) => {
+  const sts = (r.display && r.display.statements) || []
+  const out = []
+  sts.forEach((st) => {
+    const tabs = (st.tabs || []).filter((t) => t && t.content)
+    if (!tabs.length) return
+    if (sts.length > 1 && st.label) out.push(`**${st.label}**`)
+    tabs.forEach((t) => {
+      if (t.title && t.title !== 'Meaning') out.push(`**${t.title}**`)
+      out.push(...(Array.isArray(t.content) ? t.content : [t.content]))
+    })
+  })
+  return out
+}
+const ruleLink = (rule) => ({ text: rule.name, url: `#${rule.id}` })
+const toItem = (r, groupLabels, categoryLabels, byId, usedBy) => {
+  const kind = KIND_LABEL[r.kind] ? r.kind : 'rule'
+  const group = r.group || (r.category || '').split('/')[0]
+  const category = r.category || group
+  const fields = {}
+  const expl = explanation(r)
+  if (expl.length) fields['Explanation'] = expl
+  if (r.proof) fields['Proof'] = r.proof
+  if (r.proofIdea) fields['Proof idea'] = r.proofIdea
+  ;(r.tabs || []).forEach((t) => { if (t && t.label && t.text) fields[t.label] = t.text })
+  if (r.converse) fields['Converse'] = r.converse
+  Object.entries(r.hubTabs || {}).forEach(([label, value]) => { fields[label] = value })
+  if (r.visual && r.visual.component) fields['Visual'] = { component: r.visual.component, props: r.visual.props || {} }
+  const links = []
+  const uses = (r.uses || []).map((id) => byId[id]).filter(Boolean)
+  if (uses.length) links.push({ component: 'SeeAlso', props: { label: 'Proof uses', items: uses.map(ruleLink) } })
+  const users = (usedBy[r.id] || []).map((id) => byId[id]).filter(Boolean)
+  if (users.length) links.push({ component: 'SeeAlso', props: { label: 'Used by', items: users.map(ruleLink) } })
+  if (r.builtOn && r.builtOn.length) links.push({ component: 'SeeAlso', props: { label: 'Related definitions', items: seeAlso(r.builtOn) } })
+  if (r.similar && r.similar.length) links.push({ component: 'SeeAlso', props: { label: 'Similar', items: seeAlso(r.similar) } })
+  if (r.lesson && r.lesson.url) links.push({ component: 'SeeAlso', props: { label: 'In the lesson', items: [{ text: r.lesson.label || 'Open the lesson', url: r.lesson.url }] } })
+  if (links.length) fields['Links'] = links
   return {
-      props:{
-        demoUnits,
-        sectionsContent,
-        setAlgebraLawsData,
-        introContent,
-      }
-    }
+    id: r.id,
+    name: r.name,
+    summary: r.statement || r.summary || '',
+    ...(r.formula ? { statement: r.formula } : {}),
+    ...(r.whenToUse ? { whenToUse: r.whenToUse } : {}),
+    ...(r.notation ? { notation: r.notation } : {}),
+    kind: KIND_LABEL[kind],
+    categories: [
+      groupLabels[group] || humanise(group),
+      ...(category !== group ? [categoryLabels[category] || humanise(category.split('/').slice(1).join(' '))] : []),
+    ],
+    tags: r.tags || [],
+    fields,
   }
-  
+}
 
-export default function SetTheoryRulesPage({demoUnits,sectionsContent,setAlgebraLawsData,introContent}) {
+export async function getStaticProps() {
+  const { default: data } = await import('@/app/api/db/rules/set-theory/index.js')
 
+  const groupLabels = Object.fromEntries(data.groups.map((g) => [g.id, g.label]))
+  const categoryLabels = Object.fromEntries((data.categories || []).map((c) => [c.id, c.label]))
+  const byId = Object.fromEntries(data.rules.map((r) => [r.id, r]))
+  const usedBy = {}
+  data.rules.forEach((r) => (r.uses || []).forEach((id) => { (usedBy[id] = usedBy[id] || []).push(r.id) }))
+  const items = data.rules.filter((r) => !r.nolist).map((r) => toItem(r, groupLabels, categoryLabels, byId, usedBy))
 
-    
-  const setTheoryRulesSections=[
-    {
-        id:'idempotent',
-        title:sectionsContent.idempotent.title,
-        link:'',
-        content:[
-            // <ExpandableTable/>
-            <div key={1} style={{marginLeft:'50px',marginRight:'50px'}}>
-            <ExpandableTable key={12}
-            data={setAlgebraLawsData[sectionsContent.idempotent.title]}
-             displayColumns={ ["law", "formula", "explanation"]}
-             copyableFields={["formula"]}
-             includedFields={ ["law", "formula", "explanation"]} />
-             </div> ,
-        ]
-    },
-    {
-        id:'associative',
-        title:sectionsContent.associative.title,
-        link:'',
-        content:[
-            <div key={2} style={{marginLeft:'50px',marginRight:'50px'}}>
-            <ExpandableTable key={12}
-            data={setAlgebraLawsData[sectionsContent.associative.title]}
-             displayColumns={ ["law", "formula", "explanation"]}
-             copyableFields={["formula"]}
-             includedFields={ ["law", "formula", "explanation"]} />
-             </div> ,
-        ]
-    },
-    {
-        id:'commutative',
-        title:sectionsContent.commutative.title,
-        link:'',
-        content:[
-            <div key={3} style={{marginLeft:'50px',marginRight:'50px'}}>
-            <ExpandableTable key={12}
-            data={setAlgebraLawsData[sectionsContent.commutative.title]}
-             displayColumns={ ["law", "formula", "explanation"]}
-             copyableFields={["formula"]}
-             includedFields={ ["law", "formula", "explanation"]} />
-             </div> ,
-        ]
-    },
-    {
-        id:'distributive',
-        title:sectionsContent.distributive.title,
-        link:'',
-        content:[
-            <div key={4} style={{marginLeft:'50px',marginRight:'50px'}}>
-            <ExpandableTable key={12}
-            data={setAlgebraLawsData[sectionsContent.distributive.title]}
-             displayColumns={ ["law", "formula", "explanation"]}
-             copyableFields={["formula"]}
-             includedFields={ ["law", "formula", "explanation"]} />
-             </div> ,
-            <div key={'unit-distributive'} dangerouslySetInnerHTML={{ __html: demoUnits.distributive }} />,
-            `Union spreads across intersection as well, which has no counterpart in ordinary arithmetic.`,
-            <DiagramFrame
-              key={'set-diagram-distributive'}
-              id="distributive-laws-both-sides"
-              title="Distributive laws, side by side"
-              source="/set-theory/rules"
-              before="Build each side of a distributive law one step at a time. Both sides end on the same regions."
-            >
-              <SetDiagram data={distributiveBothSides} variant="identity" theme={setDiagramTheme} />
-            </DiagramFrame>,
-        ]
-    },
-    {
-        id:'identity',
-        title:sectionsContent.identity.title,
-        link:'',
-        content:[
-            <div key={5} style={{marginLeft:'50px',marginRight:'50px'}}>
-            <ExpandableTable key={12}
-            data={setAlgebraLawsData[sectionsContent.identity.title]}
-             displayColumns={ ["law", "formula", "explanation"]}
-             copyableFields={["formula"]}
-             includedFields={ ["law", "formula", "explanation"]} />
-             </div> ,
-        ]
-    },
-    {
-        id:'complement',
-        title:sectionsContent.complement.title,
-        link:'',
-        content:[
-            <div key={6} style={{marginLeft:'50px',marginRight:'50px'}}>
-            <ExpandableTable key={12}
-            data={setAlgebraLawsData[sectionsContent.complement.title]}
-             displayColumns={ ["law", "formula", "explanation"]}
-             copyableFields={["formula"]}
-             includedFields={ ["law", "formula", "explanation"]} />
-             </div> ,
-        ]
-    },
-    {
-        id:'de_morgan',
-        title:sectionsContent.de_morgan.title,
-        link:'',
-        content:[
-            <div key={7} style={{marginLeft:'50px',marginRight:'50px'}}>
-            <ExpandableTable key={12}
-            data={setAlgebraLawsData[sectionsContent.de_morgan.title]}
-             displayColumns={ ["law", "formula", "explanation"]}
-             copyableFields={["formula"]}
-             includedFields={ ["law", "formula", "explanation"]} />
-             </div> ,
-            <div key={'unit-deMorgan'} dangerouslySetInnerHTML={{ __html: demoUnits.deMorgan }} />,
-            `The same exchange runs the other way: the complement of an intersection is the union of the complements.`,
-            <DiagramFrame
-              key={'set-diagram-de-morgan'}
-              id="de-morgan-laws-both-sides"
-              title="De Morgan’s laws, side by side"
-              source="/set-theory/rules"
-              before="Build each side of a De Morgan law one step at a time. Both sides end on the same regions."
-            >
-              <SetDiagram data={deMorganBothSides} variant="identity" theme={setDiagramTheme} />
-            </DiagramFrame>,
-        ]
-    },
-    {
-        id:'skills',
-        title:'Skills You Should Learn',
-        link:``,
-        content:[
-          <SkillsToLearn key={'skills-to-learn'} data={skillsToLearn} />,
-        ]
-    },
-]
+  const url = data.hubPath
 
+  const seoData = {
+    title: 'Set Theory Rules and Theorems | Learn Math Class',
+    description:
+      'Theorems, lemmas, corollaries and claims of set theory, grouped by topic, each with its statement, explanation, proof and a link to the lesson where it is used.',
+    keywords: ['set theory laws', 'De Morgan laws', 'distributive law of sets', 'inclusion-exclusion principle', 'Cantor theorem', 'subset properties'].join(', '),
+    url,
+    robots: HUB_INDEXED ? 'index, follow' : 'noindex, follow',
+  }
 
-    // const setAlgebraLawsData = {
-    //     "Idempotent Laws": [
-    //       {
-    //         law: "Idempotent Law for Union",
-    //         formula: "$A \\cup A = A$",
-    //         explanation: "A set unioned with itself remains the same set."
-    //       },
-    //       {
-    //         law: "Idempotent Law for Intersection",
-    //         formula: "$A \\cap A = A$",
-    //         explanation: "A set intersected with itself remains the same set."
-    //       }
-    //     ],
-      
-    //     "Associative Laws": [
-    //       {
-    //         law: "Associative Law for Union",
-    //         formula: "$(A \\cup B) \\cup C = A \\cup (B \\cup C)$",
-    //         explanation: "Grouping of sets under union does not affect the result."
-    //       },
-    //       {
-    //         law: "Associative Law for Intersection",
-    //         formula: "$(A \\cap B) \\cap C = A \\cap (B \\cap C)$",
-    //         explanation: "Grouping of sets under intersection does not affect the result."
-    //       }
-    //     ],
-      
-    //     "Commutative Laws": [
-    //       {
-    //         law: "Commutative Law for Union",
-    //         formula: "$A \\cup B = B \\cup A$",
-    //         explanation: "The order of sets in a union does not affect the result."
-    //       },
-    //       {
-    //         law: "Commutative Law for Intersection",
-    //         formula: "$A \\cap B = B \\cap A$",
-    //         explanation: "The order of sets in an intersection does not affect the result."
-    //       }
-    //     ],
-      
-    //     "Distributive Laws": [
-    //       {
-    //         law: "Distributive Law of Union over Intersection",
-    //         formula: "$A \\cup (B \\cap C) = (A \\cup B) \\cap (A \\cup C)$",
-    //         explanation: "Union distributes over intersection."
-    //       },
-    //       {
-    //         law: "Distributive Law of Intersection over Union",
-    //         formula: "$A \\cap (B \\cup C) = (A \\cap B) \\cup (A \\cap C)$",
-    //         explanation: "Intersection distributes over union."
-    //       }
-    //     ],
-      
-    //     "Identity Laws": [
-    //       {
-    //         law: "Identity Law for Union",
-    //         formula: "$A \\cup \\emptyset = A$",
-    //         explanation: "The union of a set with the empty set is the set itself."
-    //       },
-    //       {
-    //         law: "Identity Law for Intersection",
-    //         formula: "$A \\cap U = A$",
-    //         explanation: "The intersection of a set with the universal set is the set itself."
-    //       },
-    //       {
-    //         law: "Annihilation Law for Intersection",
-    //         formula: "$A \\cap \\emptyset = \\emptyset$",
-    //         explanation: "The intersection of a set with the empty set is the empty set."
-    //       },
-    //       {
-    //         law: "Annihilation Law for Union",
-    //         formula: "$A \\cup U = U$",
-    //         explanation: "The union of a set with the universal set is the universal set."
-    //       }
-    //     ],
-      
-    //     "Complement Laws": [
-    //       {
-    //         law: "Complement Law for Union",
-    //         formula: "$A \\cup A^c = U$",
-    //         explanation: "A set unioned with its complement gives the universal set."
-    //       },
-    //       {
-    //         law: "Complement Law for Intersection",
-    //         formula: "$A \\cap A^c = \\emptyset$",
-    //         explanation: "A set intersected with its complement gives the empty set."
-    //       },
-    //       {
-    //         law: "Complement of Universal Set",
-    //         formula: "$U^c = \\emptyset$",
-    //         explanation: "The complement of the universal set is the empty set."
-    //       },
-    //       {
-    //         law: "Complement of Empty Set",
-    //         formula: "$\\emptyset^c = U$",
-    //         explanation: "The complement of the empty set is the universal set."
-    //       },
-    //       {
-    //         law: "Double Complement Law (Involution)",
-    //         formula: "$(A^c)^c = A$",
-    //         explanation: "Taking the complement twice returns the original set."
-    //       }
-    //     ],
-      
-    //     "De Morgan’s Laws": [
-    //       {
-    //         law: "De Morgan’s Law for Union",
-    //         formula: "$(A \\cup B)^c = A^c \\cap B^c$",
-    //         explanation: "The complement of a union is the intersection of the complements."
-    //       },
-    //       {
-    //         law: "De Morgan’s Law for Intersection",
-    //         formula: "$(A \\cap B)^c = A^c \\cup B^c$",
-    //         explanation: "The complement of an intersection is the union of the complements."
-    //       }
-    //     ]
-    //   };
+  const schemas = {
+    learningResource: {
+      '@context': 'https://schema.org',
+      '@type': 'LearningResource',
+      name: 'Set Theory Rules and Theorems',
+      description: seoData.description,
+      url: `${SITE}${url}`,
+      educationalLevel: 'High School, College',
+      learningResourceType: 'Reference',
+      about: { '@type': 'Thing', name: 'Set Theory' },
+      inLanguage: 'en',
+    },
+    breadcrumb: {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE },
+        { '@type': 'ListItem', position: 2, name: 'Set Theory', item: `${SITE}/set-theory` },
+        { '@type': 'ListItem', position: 3, name: 'Rules', item: `${SITE}${url}` },
+      ],
+    },
+  }
 
-      
+  return { props: { items, seoData, schemas } }
+}
+
+const intro =
+  "The theorems, lemmas, corollaries and claims of set theory. Each one has its statement, an explanation with a picture, its proof, the [definitions](!/set-theory/definitions) it is built on, and a link to the lesson where it is used."
+
+export default function SetTheoryRulesPage({ items, seoData, schemas }) {
   return (
     <>
-    <GenericNavbar/>
-    <br/>
-    <br/>
-    <br/>
-    <br/>
-   <OperaSidebar
-           side='right'
-           // topOffset='55px'
-           sidebarWidth='35px'
-           panelWidth='200px'
-           iconColor='white'
-           panelBackgroundColor='#f2f2f2'
-         />
-    <Breadcrumb/>
-    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Set Theory Rules</h1>
-    <br/>
-    <SectionTableOfContents sections={setTheoryRulesSections}/>
-    <br/>
-    <IntroSection id={introContent.id} content={introContent.content}/>
-    <br/>
-    <Sections sections={setTheoryRulesSections}/>
-    <br/>
-    <ScrollUpButton/>
+      <Head>
+        <title>{seoData.title}</title>
+        <meta name="description" content={seoData.description} />
+        <meta name="keywords" content={seoData.keywords} />
+        <link rel="canonical" href={`${SITE}${seoData.url}`} />
+        <meta property="og:title" content={seoData.title} />
+        <meta property="og:description" content={seoData.description} />
+        <meta property="og:url" content={`${SITE}${seoData.url}`} />
+        <meta property="og:type" content="article" />
+        <meta property="og:site_name" content="Learn Math Class" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content={seoData.title} />
+        <meta name="twitter:description" content={seoData.description} />
+        <meta name="robots" content={seoData.robots} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.learningResource) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.breadcrumb) }} />
+      </Head>
+      <br />
+      <br />
+      <br />
+      <br />
+      <OperaSidebar side="right" sidebarWidth="45px" panelWidth="200px" iconColor="white" panelBackgroundColor="#f2f2f2" />
+      <Breadcrumb />
+      <br />
+      {/* Full width: only the title and the intro keep a reading width. 70px on the right leaves room for the sidebar. */}
+      <div style={{ padding: '0 70px 80px 24px', color: '#1f2937' }}>
+        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+          <h1 style={{ fontSize: '32px', lineHeight: 1.2, margin: '0 0 10px' }}>Set Theory Rules and Theorems</h1>
+          <p style={{ fontSize: '16.5px', lineHeight: 1.6, margin: '0 0 18px' }}>{processContent(intro)}</p>
+        </div>
+        {items.length === 0 ? (
+          <p style={{ fontSize: '15px', color: '#64748b' }}>No rules yet.</p>
+        ) : (
+          <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
+          <MethodsExplorer
+            items={items}
+            title="Set theory rules"
+            searchPlaceholder="Search rules..."
+            primarySidebarLabel="Topic"
+            metaChips={[{ key: 'kind', label: 'Kind' }]}
+            componentMap={RULE_COMPONENTS}
+            defaultView="tabs"
+            secondaryFacets={[
+              { key: 'kind', label: 'Kind' },
+              { key: 'categories', from: 'rest', label: 'Lesson', multi: true },
+              { key: 'tags', label: 'Tags', multi: true },
+            ]}
+          />
+          </div>
+        )}
+      </div>
     </>
   )
 }

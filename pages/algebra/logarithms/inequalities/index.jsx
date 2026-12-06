@@ -18,6 +18,12 @@ import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import IntervalLine from '@/app/components/infographics/IntervalLine/IntervalLine'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "How to solve logarithmic inequalities. The page shows when the direction is kept (base greater than 1) and when it flips (base between 0 and 1), handles logs on both sides and combined logs, domain restrictions and compound inequalities, and reads the solutions from graphs.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="32" x2="72" y2="32" stroke="#9DB8D6" stroke-width="1.1" stroke-linecap="round"/><line x1="14.0" y1="30" x2="14.0" y2="34" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="22.666666666666664" y1="30" x2="22.666666666666664" y2="34" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="31.333333333333332" y1="30" x2="31.333333333333332" y2="34" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40.0" y1="30" x2="40.0" y2="34" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="48.666666666666664" y1="30" x2="48.666666666666664" y2="34" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="57.333333333333336" y1="30" x2="57.333333333333336" y2="34" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="66.0" y1="30" x2="66.0" y2="34" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="30" y1="32" x2="74" y2="32" stroke="#854F0B" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="32" r="2.6" fill="#ffffff" stroke="#854F0B" stroke-width="1.3"/><text x="40" y="52" font-family="Georgia,serif" font-size="9" fill="#042C53" text-anchor="middle" font-style="italic">log&#8322; x &gt; 3</text><text x="40" y="64" font-family="Georgia,serif" font-size="6.4" fill="#854F0B" text-anchor="middle">base &lt; 1 flips the sign</text></svg>`,
+}
+
 // CaseGraph 2026-11-09: "Where the reversed direction comes from" (graph), from the page's own text. Holds functions, so it lives here, not in getStaticProps.
 const caseGraphData = {
     theme: { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309', curve: '#06357A', solutionLine: '#B45309', rootStroke: '#06357A', rootLabel: '#06357A', posDot: '#2563EB', negDot: '#B45309' },

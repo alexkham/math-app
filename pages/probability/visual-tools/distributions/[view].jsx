@@ -3531,6 +3531,7 @@ schemas: {
     },
 
     'uniform-continuous': {
+      hubDescription: "A calculator for the continuous uniform distribution on [a, b]. Set the bounds and the interval you care about to get the probability, with the flat PDF and the straight-line CDF drawn so you can see the area that the answer represents.",
       componentName: 'ContinuousUniformDistributionExplorer',
       title: 'Continuous Uniform Distribution Calculator | Equal Density Calculator | Learn Math Class',
       description: 'Calculate continuous uniform probabilities over intervals [a,b]. Interactive bounds control with constant PDF visualization and linear CDF display.',

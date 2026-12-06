@@ -992,8 +992,19 @@ import renderFixedPoints from '@/app/utils/illustrations/combinatorics/permutati
 import renderVennCount from '@/app/utils/illustrations/combinatorics/counting/vennCount'
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import SetDiagram from '@/app/components/infographics/SetDiagram/SetDiagram'
+
+// Surfaced on the /combinatorics hub via buildSectionData extraction.
+// First match wins: keep this above every other name / hubDescription.
+const hubMeta = {
+  name: "Inclusion-Exclusion Principle",
+  hubDescription: "How to count the union of overlapping sets without counting anything twice. The page builds the formula from two sets to three sets and then to the general n-set case, shows the complementary form for counting elements in none of the sets, and applies it to derangements and other worked examples, with the common pitfalls flagged.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="30" cy="34" r="20" fill="#85B7EB" fill-opacity="0.35" stroke="#0C447C" stroke-width="1.2"/><circle cx="50" cy="34" r="20" fill="#97C459" fill-opacity="0.35" stroke="#27500A" stroke-width="1.2"/><path d="M40 16.7 A20 20 0 0 1 40 51.3 A20 20 0 0 1 40 16.7 Z" fill="#FAC775" stroke="#854F0B" stroke-width="1"/><text x="22" y="38" font-family="Georgia,serif" font-size="10" fill="#042C53" text-anchor="middle" font-style="italic">A</text><text x="58" y="38" font-family="Georgia,serif" font-size="10" fill="#042C53" text-anchor="middle" font-style="italic">B</text><text x="40" y="72" font-family="Georgia,serif" font-size="7.5" fill="#042C53" text-anchor="middle" font-style="italic">|A|+|B|&#8722;|A&#8745;B|</text></svg>`,
+}
 
 // SetDiagram (count) 2026-11-15: the Three Sets example, integers 1 to 100 divisible by 2, 3, 5.
 // Term values are the page's (50, 33, 20, 16, 10, 6, 3); region sizes follow from them and add up to 100.
@@ -1042,6 +1053,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/combinatorics/inclusion-exclusion')
 
   const keyWords = [
     'inclusion exclusion principle',
@@ -1448,12 +1461,8 @@ Each number in the calculation describes a different group of students. The 18 a
   obj2: {
     title: `Three Sets`,
     content: `
-For three sets, the same logic extends with one more correction:
-
-@academic[formula_callout:Inclusion-Exclusion Principle (Three Sets)
-$$|A \\cup B \\cup C| = |A| + |B| + |C| - |A \\cap B| - |A \\cap C| - |B \\cap C| + |A \\cap B \\cap C|.$$
-/combinatorics/formulas#inclusion-exclusion_principle_three_sets]@
-
+For three sets, the same logic extends with one more correction:`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all combinatorics formulas
 /combinatorics/formulas]@
 
@@ -1485,12 +1494,8 @@ For $n$ sets $A_1, A_2, \\ldots, A_n$:
 @academic[formula_callout:The General Formula
 $$\\left| \\bigcup_{i=1}^{n} A_i \\right| = \\sum_{i} |A_i| - \\sum_{i<j} |A_i \\cap A_j| + \\sum_{i<j<k} |A_i \\cap A_j \\cap A_k| - \\cdots + (-1)^{n+1} |A_1 \\cap A_2 \\cap \\cdots \\cap A_n|.$$]@
 
-In compact form,
-
-@academic[formula_callout:Inclusion-Exclusion Principle (General)
-$$\\left| \\bigcup_{i=1}^{n} A_i \\right| = \\sum_{k=1}^{n} (-1)^{k+1} \\sum_{1 \\le i_1 < i_2 < \\cdots < i_k \\le n} |A_{i_1} \\cap A_{i_2} \\cap \\cdots \\cap A_{i_k}|.$$
-/combinatorics/formulas#inclusion-exclusion_principle_general]@
-
+In compact form,`,
+  contentAfterRule3: `
 @academic[formulas_link:Browse all combinatorics formulas
 /combinatorics/formulas]@
 
@@ -1534,12 +1539,8 @@ With many sets the full formula is long: ten sets already give $2^{10} - 1 = 102
   obj4: {
     title: `The Complementary Form`,
     content: `
-Often the question is not how many elements belong to some of the $A_i$, but how many belong to none of them. If $U$ is a universal set containing all candidate elements, the elements outside every $A_i$ form the intersection of the complements:
-
-@academic[formula_callout:Inclusion-Exclusion Complementary Form
-$$\\left| \\overline{A_1} \\cap \\overline{A_2} \\cap \\cdots \\cap \\overline{A_n} \\right| = |U| - \\left| A_1 \\cup A_2 \\cup \\cdots \\cup A_n \\right|.$$
-/combinatorics/formulas#inclusion-exclusion_complementary_form]@
-
+Often the question is not how many elements belong to some of the $A_i$, but how many belong to none of them. If $U$ is a universal set containing all candidate elements, the elements outside every $A_i$ form the intersection of the complements:`,
+  contentAfterRule4: `
 @academic[formulas_link:Browse all combinatorics formulas
 /combinatorics/formulas]@
 
@@ -1582,12 +1583,8 @@ The total number of permutations is $n!$. Applying the complementary form of inc
 @academic[formula_callout:Application: Counting Derangements
 $$!n = n! - \\binom{n}{1}(n-1)! + \\binom{n}{2}(n-2)! - \\cdots + (-1)^n \\binom{n}{n} \\cdot 0!.$$]@
 
-Simplifying each term using $\\binom{n}{k}(n-k)! = \\frac{n!}{k!}$ gives the explicit derangement formula:
-
-@academic[formula_callout:Derangement
-$$!n = n! \\sum_{k=0}^{n} \\frac{(-1)^k}{k!}.$$
-/combinatorics/formulas#derangement]@
-
+Simplifying each term using $\\binom{n}{k}(n-k)! = \\frac{n!}{k!}$ gives the explicit derangement formula:`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all combinatorics formulas
 /combinatorics/formulas]@
 
@@ -1620,12 +1617,8 @@ These are the integers from 1 to 100 that share no prime factor with 30.
 How many functions from a set of size $n$ to a set of size $k$ are surjective (every element of the codomain has at least one preimage)?
 
 
-For each element $i$ of the codomain, let $A_i$ be the set of functions that miss $i$ — that is, no element of the domain maps to $i$. A surjective function avoids every $A_i$. The size of any $j$-fold intersection $A_{i_1} \\cap \\cdots \\cap A_{i_j}$ is $(k-j)^n$, since the domain elements may map freely to the remaining $k-j$ codomain elements. The total count of functions is $k^n$. By inclusion–exclusion:
-
-@academic[formula_callout:Surjective Functions Count
-$$\\#\\{\\text{surjections } [n] \\to [k]\\} = \\sum_{j=0}^{k} (-1)^j \\binom{k}{j} (k-j)^n.$$
-/combinatorics/formulas#surjective_functions_count]@
-
+For each element $i$ of the codomain, let $A_i$ be the set of functions that miss $i$ — that is, no element of the domain maps to $i$. A surjective function avoids every $A_i$. The size of any $j$-fold intersection $A_{i_1} \\cap \\cdots \\cap A_{i_j}$ is $(k-j)^n$, since the domain elements may map freely to the remaining $k-j$ codomain elements. The total count of functions is $k^n$. By inclusion–exclusion:`,
+  contentAfterRule5: `
 @academic[formulas_link:Browse all combinatorics formulas
 /combinatorics/formulas]@
 
@@ -1926,6 +1919,7 @@ const schemas = {
 
    return {
       props:{
+        pageTheorems,
     proofStepsData2,
     proofStepsData,
     formulaSummaryData,
@@ -1950,7 +1944,9 @@ const schemas = {
     }
    }
 
-export default function InclusionExclusionPage({ proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj6Table, capstoneTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { MatrixSteps, VennRegions }
+
+export default function InclusionExclusionPage({ pageTheorems,  proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj6Table, capstoneTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1990,9 +1986,7 @@ export default function InclusionExclusionPage({ proofStepsData2, proofStepsData
         statement: `The [inclusion-exclusion principle](!/combinatorics/definitions#inclusion_exclusion_principle) counts a union by adding the sizes of the sets and correcting for the overlaps; for two sets, $|A \\cup B| = |A| + |B| - |A \\cap B|$.`,
         formula: [
           `For two sets $A$ and $B$, the size of the union is`,
-          `@academic[formula_callout:Inclusion-Exclusion Principle (Two Sets)
-$$|A \\cup B| = |A| + |B| - |A \\cap B|.$$
-/combinatorics/formulas#inclusion-exclusion_principle_two_sets]@`,
+          <Theorem key={'thm-ie-two-sets'} id="ie-two-sets" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `@academic[formulas_link:Browse all combinatorics formulas
 /combinatorics/formulas]@`,
           `The [set symbols](!/math-symbols/set-theory) in the formula read naturally: $\\cup$ is union, $\\cap$ is intersection, and $|A|$ is the number of elements in $A$.`,
@@ -2056,6 +2050,8 @@ Writing $18 + 15 - 7 - 7 = 19$ drops the 7 students who take both languages alto
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-ie-three-sets'} id="ie-three-sets" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule2,
           <div key={'unit-centreEmptied'} dangerouslySetInnerHTML={{ __html: demoUnits.centreEmptied }} />,
           `Add the triple intersection back and every region reads exactly 1: each element of the union is counted once.`,
           <DiagramFrame
@@ -2076,6 +2072,8 @@ Writing $18 + 15 - 7 - 7 = 19$ drops the 7 students who take both languages alto
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-ie-general'} id="ie-general" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule3,
           <DiagramFrame
             key={'proof-steps-inclusion-exclusion-signs-proof'}
             id="inclusion-exclusion-signs-proof"
@@ -2096,6 +2094,8 @@ Writing $18 + 15 - 7 - 7 = 19$ drops the 7 students who take both languages alto
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-ie-complementary'} id="ie-complementary" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule4,
           <div key={'unit-complementUnion'} dangerouslySetInnerHTML={{ __html: demoUnits.complementUnion }} />,
           `With more sets the picture is the same: the region outside all the circles, found by subtracting the union from U.`,
         ]
@@ -2106,6 +2106,8 @@ Writing $18 + 15 - 7 - 7 = 19$ drops the 7 students who take both languages alto
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-derangement-formula'} id="derangement-formula" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule1,
           <DiagramFrame
             key={'proof-steps-derangement-formula-steps'}
             id="derangement-formula-steps"
@@ -2128,6 +2130,8 @@ Writing $18 + 15 - 7 - 7 = 19$ drops the 7 students who take both languages alto
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-surjections-count'} id="surjections-count" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule5,
           <DiagramFrame
             key={'feature-matrix-inclusion-exclusion-worked-examples-matrix'}
             id="inclusion-exclusion-worked-examples-matrix"

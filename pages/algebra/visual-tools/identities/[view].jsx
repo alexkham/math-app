@@ -39,6 +39,7 @@ export async function getStaticProps({ params }) {
   const viewConfig = {
 
     'square-of-sum': {
+      hubDescription: "An animated visual proof of (a + b)² = a² + 2ab + b². A square of side a + b is cut into a square a², a square b² and two a × b rectangles, so you can see where the middle term 2ab comes from. Change a and b to watch the pieces resize while the identity holds.",
       component: 'SquareOfSum',
       title: "Square of a Sum (a+b)² - Visual Proof | Learn Math Class",
       description: "Interactive visual proof of (a+b)² = a² + 2ab + b² through animated geometric dissection.",
@@ -217,6 +218,7 @@ The right panel shows the four written steps. Each step is greyed out until reac
     },
 
     'square-of-difference': {
+      hubDescription: "An animated visual proof of (a − b)² = a² − 2ab + b². Starting from a square of side a, the tool removes two a × b strips and adds back the overlap b², so you can see why b² is added at the end. Change a and b to watch the pieces resize while the identity holds.",
       component: 'SquareOfDifference',
       title: "Square of a Difference (a-b)² - Visual Proof | Learn Math Class",
       description: "Interactive visual proof of (a-b)² = a² - 2ab + b² through animated geometric dissection.",
@@ -401,6 +403,7 @@ The right panel shows the four written steps with the current step highlighted a
     },
 
     'square-of-trinomial': {
+      hubDescription: "An animated visual proof of (a + b + c)² = a² + b² + c² + 2ab + 2ac + 2bc. A square of side a + b + c is split into a 3 × 3 grid of pieces: three squares on the diagonal and three matching pairs of rectangles, which give the doubled terms.",
       component: 'SquareOfTrinomial',
       title: "Square of a Trinomial (a+b+c)² - Visual Proof | Learn Math Class",
       description: "Interactive visual proof of (a+b+c)² expansion through a 3x3 grid of pieces.",
@@ -587,6 +590,7 @@ The right panel lists the four written steps with the current step highlighted.`
     },
 
     'difference-of-squares': {
+      hubDescription: "An animated visual proof of a² − b² = (a + b)(a − b). A small square b² is cut out of a large square a², and the remaining L-shape is sliced and rearranged into a single rectangle with sides a + b and a − b.",
       component: 'DifferenceOfSquares',
       title: "Difference of Squares a² - b² - Visual Proof | Learn Math Class",
       description: "Interactive visual proof of a² - b² = (a+b)(a-b) through geometric slice and rearrange.",

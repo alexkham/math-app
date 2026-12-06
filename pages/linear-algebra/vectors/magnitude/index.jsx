@@ -823,6 +823,12 @@ import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet
 import laVectorsNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/linear-algebra-vectors'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "The magnitude (norm) of a vector measures its length. The page gives the formula in two, three and n dimensions, the properties of the norm including the triangle inequality, the distance between vectors, unit vectors and how to normalize a vector.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="14" y1="52" x2="56.76065898578868" y2="22.845005236962265" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round"/><polygon points="58.0,22.0 55.9,25.6 53.8,22.6" fill="#185FA5"/><line x1="14" y1="52" x2="58" y2="52" stroke="#9DB8D6" stroke-width="0.8" stroke-dasharray="2,1.5" stroke-linecap="round"/><line x1="58" y1="22" x2="58" y2="52" stroke="#9DB8D6" stroke-width="0.8" stroke-dasharray="2,1.5" stroke-linecap="round"/><text x="30" y="32" font-family="Georgia,serif" font-size="8" fill="#854F0B" text-anchor="middle" font-style="italic">|v|</text><text x="40" y="70" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">|v| = &#8730;(x&#178; + y&#178;)</text></svg>`,
+}
+
 
 // Skills list 2026-11-14: every skill links to its how-to page in the Methods tier.
 const skillsToLearn = {

@@ -13,6 +13,14 @@ import { CLEAN } from '@/app/components/calculation-methods/cleanTheme'
 import { processContent } from '@/app/utils/contentProcessor'
 import combinatoricsMethods from '@/app/components/calculation-methods/data/combinatorics/combinatorics.methods'
 
+// Surfaced on the /combinatorics hub via buildSectionData extraction.
+// First match wins: keep this above every other name / hubDescription.
+const hubMeta = {
+  name: "Combinatorics Methods",
+  hubDescription: "Step-by-step how-to pages for every counting task: permutations, arrangements with repetition or identical items, circular seatings, combinations with and without repetition, binomial expansions and specific terms, inclusion-exclusion, complementary counting and derangements. Two guides help you choose the right formula and solve counting word problems.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="6" fill="#185FA5"/><text x="14" y="17" font-family="Georgia,serif" font-size="7" fill="#ffffff" text-anchor="middle" font-weight="700">1</text><rect x="24" y="8" width="46" height="12" rx="2" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.8"/><text x="27" y="16" font-family="Georgia,serif" font-size="5.8" fill="#042C53" text-anchor="start">read n and r</text><line x1="14" y1="20" x2="14" y2="28" stroke="#B5D4F4" stroke-width="1"/><circle cx="14" cy="34" r="6" fill="#185FA5"/><text x="14" y="37" font-family="Georgia,serif" font-size="7" fill="#ffffff" text-anchor="middle" font-weight="700">2</text><rect x="24" y="28" width="46" height="12" rx="2" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.8"/><text x="27" y="36" font-family="Georgia,serif" font-size="5.8" fill="#042C53" text-anchor="start">order? repeat?</text><line x1="14" y1="40" x2="14" y2="48" stroke="#B5D4F4" stroke-width="1"/><circle cx="14" cy="54" r="6" fill="#185FA5"/><text x="14" y="57" font-family="Georgia,serif" font-size="7" fill="#ffffff" text-anchor="middle" font-weight="700">3</text><rect x="24" y="48" width="46" height="12" rx="2" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.8"/><text x="27" y="56" font-family="Georgia,serif" font-size="5.8" fill="#042C53" text-anchor="start">apply formula</text><path d="M58 70 l4 4 l9 -9" fill="none" stroke="#27500A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="6" y="75" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="start">step by step</text></svg>`,
+}
+
 const SITE = 'https://www.learnmathclass.com'
 
 // Hub is released separately from its leaves; flip to true once it meets the release criteria.

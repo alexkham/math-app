@@ -972,6 +972,9 @@ import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMa
 import ProofSteps from '@/app/components/infographics/ProofSteps/ProofSteps'
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
 
 // FeatureMatrix 2026-11-14: replaces the table obj4Table ("Vieta's Formulas"); converted from the table's own cells.
 const fm_obj4Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Degree","features":[{"id":"c1","name":"Monic polynomial","type":"text"},{"id":"c2","name":"Sum of roots","type":"text"},{"id":"c3","name":"Product of roots","type":"text"},{"id":"c4","name":"Middle symmetric sums","type":"text"}],"items":[{"id":"r1","name":"Quadratic","values":{"c1":"z² + bz + c","c2":"z₁ + z₂ = −b","c3":"z₁ · z₂ = c","c4":null}},{"id":"r2","name":"Cubic","values":{"c1":"z³ + bz² + cz + d","c2":"z₁ + z₂ + z₃ = −b","c3":"z₁z₂z₃ = −d","c4":"z₁z₂ + z₁z₃ + z₂z₃ = c"}},{"id":"r3","name":"Quartic","values":{"c1":"z⁴ + bz³ + cz² + dz + e","c2":"Σz_i = −b","c3":"z₁z₂z₃z₄ = e","c4":"Σ z_i z_j = c (pairs); Σ z_i z_j z_k = −d (triples)"}},{"id":"r4","name":"General n","values":{"c1":"zⁿ + aₙ₋₁zⁿ⁻¹ + … + a₀","c2":"−aₙ₋₁","c3":"(−1)ⁿ · a₀","c4":"k-th symmetric sum = (−1)ᵏ · aₙ₋ₖ"}}]};
@@ -994,6 +997,7 @@ const fm_obj5Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563E
 const hubMeta = {
   name: 'Complex Polynomial Equations',
   hubDescription: 'Every non-constant polynomial finds its roots in the complex numbers: the Fundamental Theorem of Algebra, complete factorization into linear terms, Vieta formulas linking roots to coefficients, conjugate-pair symmetry of real polynomials, and equation-solving techniques that combine algebra with the geometry of the complex plane.',
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="32.0" x2="72" y2="32.0" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40.0" y1="6" x2="40.0" y2="58" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><text x="71" y="30.0" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="end">Re</text><text x="42.0" y="10" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="start">Im</text><circle cx="20.0" cy="32" r="2.6" fill="#185FA5"/><circle cx="52.0" cy="16" r="2.6" fill="#854F0B"/><circle cx="52.0" cy="48" r="2.6" fill="#854F0B"/><text x="40" y="70" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">x&#179; + &#8230; = 0</text><text x="40" y="78" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">every root lives in &#8450;</text></svg>`,
 }
 
 // Skills list 2026-11-14: every skill links to its how-to page in the Methods tier.
@@ -1024,6 +1028,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/complex-numbers/equations-polynomials')
 
  const keyWords = [
   "polynomial equations complex numbers",
@@ -1375,7 +1381,8 @@ The key step uses $\\overline{a_k} = a_k$ since each coefficient is real, and th
 Now suppose $p(z_0) = 0$. Then $\\overline{p(z_0)} = \\bar{0} = 0$, so $p(\\bar{z_0}) = 0$. The conjugate is also a root.`,
       afterProof: `Consequences abound. A real quadratic with complex roots has the form $(z - z_0)(z - \\bar{z_0})$ with conjugate pair $z_0, \\bar{z_0}$. This product expands to $z^2 - 2\\text{Re}(z_0)z + |z_0|^2$, a real quadratic as expected.
 
-@academic[rule_corollary_plain:A real polynomial of odd degree must have at least one real root.]@
+`,
+  afterProofAfterRule1: `
 
 Complex roots pair off, consuming an even number of the $n$ roots. With $n$ odd, at least one root remains unpaired — and an unpaired root of a real polynomial must be real (otherwise its conjugate would also be a root).
 
@@ -1931,6 +1938,7 @@ const schemas = {
 
   return {
   props:{
+    pageTheorems,
     solveZnSteps,
     proofStepsData2,
     proofStepsData,
@@ -1959,7 +1967,9 @@ const schemas = {
    }
 
 
-export default function EquationsPolynomialsPage({ solveZnSteps, proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,complexEquationDecision, 
+const THEOREM_COMPONENTS = { MatrixSteps, PlaneVectors }
+
+export default function EquationsPolynomialsPage({ pageTheorems, solveZnSteps, proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,complexEquationDecision, 
   seoData,
   sectionsContent,
   introContent,
@@ -2061,6 +2071,7 @@ export default function EquationsPolynomialsPage({ solveZnSteps, proofStepsData2
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-fundamental-theorem'} id="fundamental-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrameV2
             key={'proof-steps-fundamental-theorem-factorization-steps'}
             id="fundamental-theorem-factorization-steps"
@@ -2082,6 +2093,8 @@ export default function EquationsPolynomialsPage({ solveZnSteps, proofStepsData2
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-linear-factorization'} id="linear-factorization" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-factorization-with-multiplicities'} id="factorization-with-multiplicities" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <div key={'unit-cubeUnity'} dangerouslySetInnerHTML={{ __html: demoUnits.cubeUnity }} />,
           `Over ℂ every factor is linear; over ℝ a conjugate pair stays joined as one quadratic factor.`,
         ]
@@ -2092,6 +2105,7 @@ export default function EquationsPolynomialsPage({ solveZnSteps, proofStepsData2
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-vieta-formulas'} id="vieta-formulas" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrameV2
             key={'feature-matrix-equations-polynomials-vieta-s-formulas-matrix'}
             id="equations-polynomials-vieta-s-formulas-matrix"
@@ -2109,6 +2123,7 @@ export default function EquationsPolynomialsPage({ solveZnSteps, proofStepsData2
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-conjugate-root-theorem'} id="conjugate-root-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrameV2
             key={'proof-steps-conjugate-root-theorem-polynomials-proof'}
             id="conjugate-root-theorem-polynomials-proof"
@@ -2121,6 +2136,8 @@ export default function EquationsPolynomialsPage({ solveZnSteps, proofStepsData2
             <ProofSteps data={proofStepsData2} variant="chain" />
           </DiagramFrameV2>,
           sectionsContent.obj5.afterProof,
+          <Theorem key={'thm-odd-degree-real-root'} id="odd-degree-real-root" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.afterProofAfterRule1,
           <DiagramFrameV2
             key={'feature-matrix-equations-polynomials-polynomials-real-coefficients-matrix'}
             id="equations-polynomials-polynomials-real-coefficients-matrix"

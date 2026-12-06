@@ -843,6 +843,10 @@ import renderFunctionPlotV4 from '@/app/utils/illustrations/functions/graphs/fun
 import modPieWheelDiagrams from '@/app/components/arithmetic/visualizers/modPieWheelDiagrams'
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import NumberLine from '@/app/components/page-components/rules/pictures/NumberLine'
+import ModClock from '@/app/components/page-components/rules/pictures/ModClock'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import ProcedureV2 from '@/app/components/infographics/ProcedureV2/ProcedureV2'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
@@ -873,6 +877,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/arithmetic/modulo/operations')
 
   const keyWords = [
   "modular arithmetic",
@@ -1100,19 +1106,10 @@ obj2: {
   title: `The Core Principle`,
   content: `The power of modular arithmetic comes from one fact: reducing numbers before, during, or after an operation all produce the same final remainder.
 
-This means large numbers can be replaced by their remainders at any stage of a calculation without affecting the outcome. The formal statement, in the [congruence notation](!/arithmetic/modulo#5) of the parent page: if $a \\equiv a' \\pmod{n}$ and $b \\equiv b' \\pmod{n}$, then:
-
-@academic[formula_callout:The Core Principle
-$$a + b \\equiv a' + b' \\pmod{n}$$]@
-
-@academic[formula_callout:The Core Principle
-$$a - b \\equiv a' - b' \\pmod{n}$$]@
-
-@academic[formula_callout:The Core Principle
-$$a \\cdot b \\equiv a' \\cdot b' \\pmod{n}$$]@
-
-In words: replacing any number with a congruent one does not change the remainder of the result. The product $89 \\times 76$ modulo $9$ does not require computing $6{,}764$ first — replacing $89$ with $8$ and $76$ with $4$ gives $32$, and $32 \\bmod 9 = 5$. The answer is the same either way.
-
+This means large numbers can be replaced by their remainders at any stage of a calculation without affecting the outcome. The formal statement, in the [congruence notation](!/arithmetic/modulo#5) of the parent page: if $a \\equiv a' \\pmod{n}$ and $b \\equiv b' \\pmod{n}$, then:`,
+  contentAfterRule1: `
+In words: replacing any number with a congruent one does not change the remainder of the result. The product $89 \\times 76$ modulo $9$ does not require computing $6{,}764$ first — replacing $89$ with $8$ and $76$ with $4$ gives $32$, and $32 \\bmod 9 = 5$. The answer is the same either way.`,
+  contentAfterRule1AfterRule2: `
 This principle is what makes modular arithmetic practical. Without it, every computation would require handling the full-size numbers and reducing only at the end.`,
   before: ``,
   after: ``,
@@ -1219,7 +1216,8 @@ At $3^6$, the remainder returns to $1$. From here: $3^{10} = 3^6 \\cdot 3^4 \\eq
 
 obj7: {
   title: `Detecting Cycles in Powers`,
-  content: `@academic[rule_theorem_plain:Because $\\bmod n$ confines remainders to a finite set, the sequence of remainders $a^1, a^2, a^3, \\ldots \\bmod n$ must eventually repeat.]@
+  content: ``,
+  contentAfterRule3: `
 
 Once a remainder reappears, the entire pattern cycles from that point forward.
 
@@ -1258,9 +1256,14 @@ Modular division requires a different tool: the modular inverse. The inverse of 
 
 obj9: {
   title: `Last Digit Problems`,
-  content: `@academic[rule_plain:The last digit of any number is that number $\\bmod 10$.]@
-
-Finding the last digit of a large [power](!/algebra/powers) reduces to modular exponentiation with $n = 10$.
+  content: `@academic[fact,id:last-digit-is-remainder-mod-10:The last digit is the remainder mod 10
+Reading off the last digit looks like a matter of writing, not of arithmetic. It is a remainder: a whole number $a \\geq 0$ is $10q + d$, where $d$ is its last digit and $0 \\leq d \\leq 9$, so $d = a \\bmod 10$.
+---
+builton: Remainder | /arithmetic/definitions#remainder
+builton: Modulus | /arithmetic/definitions#modulus
+summary: For $a \\geq 0$, the last digit of $a$ is $a \\bmod 10$.
+===
+Finding the last digit of a large [power](!/algebra/powers) reduces to modular exponentiation with $n = 10$.]@
 
 @academic[example:Example
 Find the last digit of $7^{100}$. The powers of $7 \\bmod 10$ cycle: $7, 9, 3, 1, 7, 9, 3, 1, \\ldots$ with period $4$.
@@ -1710,6 +1713,7 @@ const schemas = {
 
 return {
   props:{
+    pageTheorems,
     modPowerSteps,
     modMultiplySteps,
     modSubtractSteps,
@@ -1739,7 +1743,9 @@ return {
 
 
 
-export default function OperationsPage({ modPowerSteps, modMultiplySteps, modSubtractSteps, modAddSteps, proofStepsData, formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj7Table, obj9Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { MatrixSteps, ModClock, NumberLine }
+
+export default function OperationsPage({ pageTheorems, modPowerSteps, modMultiplySteps, modSubtractSteps, modAddSteps, proofStepsData, formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj7Table, obj9Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1780,6 +1786,7 @@ export default function OperationsPage({ modPowerSteps, modMultiplySteps, modSub
           `Add $9 + 7$ in ordinary arithmetic and the answer is $16$. Add $9 + 7$ modulo $10$ and the answer is $6$ — the sum wraps past $9$ and cycles back. The number $16$ and the number $6$ are different on the number line, but they are the same in the world of $\\bmod 10$.`,
           `The mental model is a clock with $n$ hours. On a $10$-hour clock, moving $7$ steps forward from $9$ lands on $6$, not $16$. On a $12$-hour clock, $10 + 5 = 3$, not $15$. The numbers wrap around whenever they reach the modulus.`,
           `This wrap-around is not an approximation or a shortcut — it is a self-contained arithmetic system with its own rules, and those rules are precise enough to produce exact answers to problems that would be impractical to solve on the full number line.`,
+          <Theorem key={'thm-closure-mod-n'} id="closure-mod-n" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <div key={'unit-within'} dangerouslySetInnerHTML={{ __html: demoUnits.within }} />,
           `The core principle in the next section is why reducing early and reducing late give the same slot.`,
         ],
@@ -1826,6 +1833,11 @@ export default function OperationsPage({ modPowerSteps, modMultiplySteps, modSub
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-congruence-respects-operations'} id="congruence-respects-operations" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-congruence-respects-subtraction'} id="congruence-respects-subtraction" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
+          <Theorem key={'thm-remainder-of-sum-and-product'} id="remainder-of-sum-and-product" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1AfterRule2,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to do modular arithmetic](!/arithmetic/methods/modular-arithmetic) →@`,
         ]
     },
@@ -1887,6 +1899,8 @@ export default function OperationsPage({ modPowerSteps, modMultiplySteps, modSub
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-power-remainders-cycle'} id="power-remainders-cycle" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule3,
           <DiagramFrame
             key={'feature-matrix-operations-detecting-cycles-powers-matrix'}
             id="operations-detecting-cycles-powers-matrix"

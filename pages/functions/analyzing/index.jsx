@@ -999,6 +999,12 @@ import FunctionAnalysis from '@/app/components/infographics/FunctionAnalysis/Fun
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import Taxonomy from '@/app/components/infographics/Taxonomy/Taxonomy'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "How to read everything a graph tells you about a function. The page walks through a systematic analysis: domain and range, intervals of increase and decrease, where the function is positive, negative or zero, extrema, symmetry, periodicity and end behavior, with real-world graphs and a complete analysis at a glance.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="40" x2="72" y2="40" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="10" y1="8" x2="10" y2="58" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><path d="M10.0 62.0 L10.8 61.6 L11.5 56.8 L12.3 52.4 L13.1 48.2 L13.9 44.3 L14.7 40.7 L15.4 37.5 L16.2 34.4 L17.0 31.7 L17.8 29.2 L18.5 26.9 L19.3 24.9 L20.1 23.2 L20.9 21.6 L21.6 20.3 L22.4 19.2 L23.2 18.2 L23.9 17.5 L24.7 17.0 L25.5 16.6 L26.3 16.4 L27.1 16.3 L27.8 16.4 L28.6 16.7 L29.4 17.1 L30.2 17.6 L30.9 18.2 L31.7 18.9 L32.5 19.7 L33.2 20.6 L34.0 21.6 L34.8 22.7 L35.6 23.9 L36.4 25.0 L37.1 26.3 L37.9 27.6 L38.7 28.9 L39.5 30.3 L40.2 31.6 L41.0 33.0 L41.8 34.4 L42.6 35.7 L43.3 37.1 L44.1 38.4 L44.9 39.7 L45.6 41.0 L46.4 42.1 L47.2 43.3 L48.0 44.4 L48.8 45.4 L49.5 46.3 L50.3 47.1 L51.1 47.8 L51.9 48.4 L52.6 48.9 L53.4 49.3 L54.2 49.6 L54.9 49.7 L55.7 49.6 L56.5 49.4 L57.3 49.0 L58.1 48.5 L58.8 47.8 L59.6 46.8 L60.4 45.7 L61.1 44.4 L61.9 42.8 L62.7 41.1 L63.5 39.1 L64.2 36.8 L65.0 34.3 L65.8 31.6 L66.6 28.5 L67.3 25.3 L68.1 21.7 L68.9 17.8 L69.7 13.6 L70.5 9.2 L71.2 4.4 L72.0 4.0" fill="none" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26.90909090909091" cy="16.33333333333333" r="2.2" fill="#854F0B"/><circle cx="55.09090909090909" cy="49.66666666666667" r="2.2" fill="#27500A"/><text x="26" y="13" font-family="Georgia,serif" font-size="6" fill="#854F0B" text-anchor="middle" font-style="italic">max</text><text x="56" y="57" font-family="Georgia,serif" font-size="6" fill="#27500A" text-anchor="middle" font-style="italic">min</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">increase, decrease, extrema</text></svg>`,
+}
+
 const tx_extremaKinds = {
   theme: { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' },
   facets: [
@@ -1069,7 +1075,14 @@ const skillsToLearn = {
   hub: { href: "/functions/methods", label: "All functions methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/functions/analyzing')
 
   const keyWords=[
     'analyzing functions',
@@ -1544,7 +1557,8 @@ The function may oscillate without settling: $f(x)$ bounces between values witho
 
 To read end behavior from a graph, examine the far left and far right. Does the curve rise, fall, level off, or oscillate?
 
-@academic[rule_plain:For polynomials, end behavior depends on the leading term.]@
+`,
+  contentAfterRule1: `
 
 The function $f(x) = -2x^3 + 5x^2 - x + 1$ behaves like $-2x^3$ for large $|x|$: rising on the left, falling on the right.
 
@@ -2001,6 +2015,7 @@ const faqQuestions = {
 
    return {
       props:{
+        pageTheorems,
     pitfallData,
     signProfile,
     demoUnits,
@@ -2036,7 +2051,9 @@ const siteTheme = {
   panelSoft: '#eff6ff', panelSofter: '#f8fafc', indigoSoft: '#dbeafe', warmSoft: '#fef3c7',
 }
 
-export default function AnalyzingFunctionsPage({ pitfallData,signProfile, 
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
+
+export default function AnalyzingFunctionsPage({ pageTheorems,  pitfallData,signProfile, 
   seoData,
   cubicProfile,
   sectionsContent,
@@ -2184,6 +2201,8 @@ export default function AnalyzingFunctionsPage({ pitfallData,signProfile,
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-end-behavior'} id="end-behavior" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule1,
           <DiagramFrame
             key={'feature-matrix-analyzing-end-behavior-graph-matrix'}
             id="analyzing-end-behavior-graph-matrix"

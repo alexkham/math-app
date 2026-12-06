@@ -25,6 +25,10 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import arithmeticNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/arithmetic'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import NumberLine from '@/app/components/page-components/rules/pictures/NumberLine'
+import ModClock from '@/app/components/page-components/rules/pictures/ModClock'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import ConceptMap from '@/app/components/infographics/ConceptMap/ConceptMap'
 
@@ -57,6 +61,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/arithmetic/divisibility')
 
  const keyWords = [
   "divisibility",
@@ -408,15 +414,12 @@ Divisibility scales with multiplication. If $a \\mid b$, then $a \\mid (b \\cdot
 
 obj4: {
   title: `Divisibility and Remainders`,
-  content: `For any integers $a$ and $n$ with $n > 0$, the division algorithm guarantees:
-
-@academic[formula_callout:Divisibility and Remainders
-$$a = n \\cdot q + r, \\qquad 0 \\leq r < n$$]@
-
+  content: `For any integers $a$ and $n$ with $n > 0$, the division algorithm guarantees:`,
+  contentAfterRule1: `
 The integer $q$ is the quotient — how many complete copies of $n$ fit into $a$. The integer $r$ is the remainder — what is left after those copies are removed.
 
-Divisibility corresponds to the case $r = 0$. When the remainder vanishes, the division is exact and $n \\mid a$. When $r \\neq 0$, the division is inexact and $n \\nmid a$.
-
+Divisibility corresponds to the case $r = 0$. When the remainder vanishes, the division is exact and $n \\mid a$. When $r \\neq 0$, the division is inexact and $n \\nmid a$.`,
+  contentAfterRule1AfterRule2: `
 The operation that extracts $r$ directly is [modulo](!/arithmetic/modulo). The statement $a \\bmod n = 0$ is the computational form of $n \\mid a$. The statement $a \\bmod n \\neq 0$ is the computational form of $n \\nmid a$. Divisibility poses the question; modulo computes the answer.
 
 To find the remainder of any division quickly, use the [modulo calculator](!/calculators/modulo-calculator).`,
@@ -481,14 +484,14 @@ obj7: {
   title: `Prime Numbers`,
   content: `A prime number is an integer greater than $1$ whose only factors are $1$ and itself. The number $7$ is prime — no integer other than $1$ and $7$ divides it. The number $12$ is not prime — it has factors $2, 3, 4$, and $6$ beyond $1$ and $12$.
 
-Primes are the atoms of multiplication. Every integer greater than $1$ is either prime or can be built by multiplying primes together. The number $12 = 2^2 \\cdot 3$ is assembled from the primes $2$ and $3$. The number $30 = 2 \\cdot 3 \\cdot 5$ from three primes.
-
+Primes are the atoms of multiplication. Every integer greater than $1$ is either prime or can be built by multiplying primes together. The number $12 = 2^2 \\cdot 3$ is assembled from the primes $2$ and $3$. The number $30 = 2 \\cdot 3 \\cdot 5$ from three primes.`,
+  contentAfterRule3: `
 @academic[pitfall,aside:true,width:35%:Taking odd numbers for primes
 Calling $9$, $15$ or $91$ prime because they are odd misses $9 = 3 \\cdot 3$, $15 = 3 \\cdot 5$ and $91 = 7 \\cdot 13$. Being odd only rules out the factor $2$; an odd number still has to be tested against the odd primes.
 [Read more](!#pitfall-taking-odd-numbers-for-primes)]@
 
-The first primes are $2, 3, 5, 7, 11, 13, 17, 19, 23, 29, \\ldots$ — an infinite sequence with no largest member. The number $2$ is the only even prime; every other even number is divisible by $2$ and therefore composite.
-
+The first primes are $2, 3, 5, 7, 11, 13, 17, 19, 23, 29, \\ldots$ — an infinite sequence with no largest member. The number $2$ is the only even prime; every other even number is divisible by $2$ and therefore composite.`,
+  contentAfterRule3AfterRule4: `
 The number $1$ is not prime. It has only one factor (itself), while the definition requires exactly two. Excluding $1$ is not a technicality — it is necessary to preserve the uniqueness of prime factorization.
 
 To test whether a specific number is prime, use the [prime number checker](!/arithmetic/calculators/prime-calculator).
@@ -501,14 +504,14 @@ To test whether a specific number is prime, use the [prime number checker](!/ari
 
 obj8: {
   title: `Prime Factorization`,
-  content: `@academic[rule_theorem:Fundamental Theorem of Arithmetic
-The Fundamental Theorem of Arithmetic guarantees that every integer greater than $1$ can be expressed as a product of primes, and that this expression is unique up to the order of the factors.]@
+  content: ``,
+  contentAfterRule5: `
 
 
 The number $360$ factors as $2^3 \\cdot 3^2 \\cdot 5$. No other combination of primes produces $360$. The number $84$ factors as $2^2 \\cdot 3 \\cdot 7$. The factorization is a fingerprint — it identifies the number completely.
 
-Uniqueness is the deeper half of the theorem. Existence is easy: any composite factor can be split again until only primes remain, as the factor tree for $360$ further down shows. That two different ways of splitting always end with the same primes needs a proof, and the proof rests on one property of primes: a prime that divides a product $a \\cdot b$ divides $a$ or divides $b$.
-
+Uniqueness is the deeper half of the theorem. Existence is easy: any composite factor can be split again until only primes remain, as the factor tree for $360$ further down shows. That two different ways of splitting always end with the same primes needs a proof, and the proof rests on one property of primes: a prime that divides a product $a \\cdot b$ divides $a$ or divides $b$.`,
+  contentAfterRule5AfterRule6: `
 Prime factorization reveals the divisor structure of a number. The number of factors of $n = p_1^{a_1} \\cdot p_2^{a_2} \\cdots$ is $(a_1 + 1)(a_2 + 1) \\cdots$ — a formula that reads the answer directly from the exponents.
 
 @academic[pitfall,aside:true,width:35%:Multiplying the exponents
@@ -535,11 +538,8 @@ The least common multiple runs in the opposite direction. It is the smallest pos
 @academic[example:Example
 For $4$ and $6$, the multiples of $4$ are $4, 8, 12, 16, \\ldots$ and the multiples of $6$ are $6, 12, 18, \\ldots$. The smallest number in both lists is $12$, so $\\text{lcm}(4, 6) = 12$.]@
 
-The two quantities are linked by a clean identity:
-
-@academic[formula_callout:GCD and LCM
-$$a \\cdot b = \\gcd(a, b) \\cdot \\text{lcm}(a, b)$$]@
-
+The two quantities are linked by a clean identity:`,
+  contentAfterRule7: `
 For $4$ and $6$: $4 \\cdot 6 = 24$, and $\\gcd(4,6) \\cdot \\text{lcm}(4,6) = 2 \\cdot 12 = 24$.
 
 @academic[pitfall,aside:true,width:35%:Multiplying to get the LCM
@@ -873,6 +873,7 @@ const schemas = {
 
 return {
   props:{
+    pageTheorems,
     formulaSummaryData,
     pitfallData,
     demoUnits,
@@ -902,7 +903,9 @@ fsMainObj6,
 
 
 
-export default function DivisibilityPage({ formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj2Table, 
+const THEOREM_COMPONENTS = { MatrixSteps, ModClock, NumberLine }
+
+export default function DivisibilityPage({ pageTheorems, formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj2Table, 
   obj3Table, summaryTable, obj1SvgExact, obj1SvgFails, obj3SvgScale, 
   obj4SvgRemainder, faqQuestions, schemas,fsMainObj6, demoUnits, conceptIntroFigures}) {
 
@@ -1090,6 +1093,10 @@ Reading $3 \\mid 12$ as $3 \\div 12 = 0.25$ makes a true statement look false. T
     link:sectionsContent.obj4.link,
     content:[
       sectionsContent.obj4.content,
+      <Theorem key={'thm-integer-division-with-remainder'} id="integer-division-with-remainder" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+      sectionsContent.obj4.contentAfterRule1,
+      <Theorem key={'thm-remainder-zero-iff-divides'} id="remainder-zero-iff-divides" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+      sectionsContent.obj4.contentAfterRule1AfterRule2,
       <div key={'obj4-svg-remainder'} style={tableWrapStyle}
            dangerouslySetInnerHTML={{ __html: obj4SvgRemainder }} />,
               <div key={'unit-remainder'} dangerouslySetInnerHTML={{ __html: demoUnits.remainder }} />,
@@ -1132,6 +1139,10 @@ Reading $3 \\mid 12$ as $3 \\div 12 = 0.25$ makes a true statement look false. T
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-prime-or-product-of-primes'} id="prime-or-product-of-primes" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule3,
+          <Theorem key={'thm-infinitely-many-primes'} id="infinitely-many-primes" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule3AfterRule4,
                   <div key={'unit-primes'} dangerouslySetInnerHTML={{ __html: demoUnits.primes }} />,
           `Primes are the atoms the next section builds every other integer from.`,
         ]
@@ -1142,6 +1153,10 @@ Reading $3 \\mid 12$ as $3 \\div 12 = 0.25$ makes a true statement look false. T
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-fundamental-theorem-of-arithmetic'} id="fundamental-theorem-of-arithmetic" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule5,
+          <Theorem key={'thm-prime-divides-product'} id="prime-divides-product" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule5AfterRule6,
                   <div key={'unit-tree360'} dangerouslySetInnerHTML={{ __html: demoUnits.tree360 }} />,
           `Splitting 360 as 10 · 36 first gives a different tree but the same six prime leaves.`,
         ]
@@ -1152,6 +1167,8 @@ Reading $3 \\mid 12$ as $3 \\div 12 = 0.25$ makes a true statement look false. T
         link:sectionsContent.obj9.link,
         content:[
           sectionsContent.obj9.content,
+          <Theorem key={'thm-gcd-times-lcm'} id="gcd-times-lcm" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj9.contentAfterRule7,
                   <div key={'unit-gcd'} dangerouslySetInnerHTML={{ __html: demoUnits.gcd }} />,
           `The GCD and LCM pages develop each method in full, including the one this picture runs.`,
         ]

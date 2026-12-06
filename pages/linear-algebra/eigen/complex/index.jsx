@@ -1594,6 +1594,12 @@ import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
 import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "Real matrices can have complex eigenvalues, and they always come in conjugate pairs. The page explains when complex eigenvalues appear, reads a pair as a rotation and a scaling, works the 2×2 case in detail with complex eigenvectors, the real canonical form, larger matrices and the meaning for dynamical systems.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="10" y1="34.0" x2="70" y2="34.0" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40.0" y1="8" x2="40.0" y2="60" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><text x="69" y="32.0" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="end">Re</text><text x="42.0" y="12" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="start">Im</text><circle cx="40" cy="34" r="20" fill="none" stroke="#C9D9EC" stroke-width="0.9"/><circle cx="55.32088886237956" cy="21.144247806269213" r="2.6" fill="#854F0B"/><circle cx="55.32088886237956" cy="46.85575219373079" r="2.6" fill="#854F0B"/><text x="40" y="74" font-family="Georgia,serif" font-size="9" fill="#042C53" text-anchor="middle" font-style="italic">&#955; = a &#177; bi</text></svg>`,
+}
+
 // FeatureMatrix 2026-11-14: replaces the table obj7Table ("Dynamical Systems Interpretation"); converted from the table's own cells.
 const fm_obj7Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Regime","features":[{"id":"c1","name":"Discrete: xₙ₊₁ = A xₙ","type":"text"},{"id":"c2","name":"Continuous: x′ = A x","type":"text"}],"items":[{"id":"r1","name":"Stable (converging)","values":{"c1":"|λ| < 1 → trajectory spirals inward to the origin","c2":"Re(λ) < 0 → damped oscillation decaying to zero"}},{"id":"r2","name":"Marginally stable","values":{"c1":"|λ| = 1 → trajectory stays on a closed curve","c2":"Re(λ) = 0 → sustained oscillation at constant amplitude"}},{"id":"r3","name":"Unstable (diverging)","values":{"c1":"|λ| > 1 → trajectory spirals outward without bound","c2":"Re(λ) > 0 → oscillation with exponentially growing amplitude"}}]};
 
@@ -2356,7 +2362,8 @@ const schemas = {
       { id: 'stayed', badge: 'What stayed', tone: 'warm',
         body: 'The map and its eigenvalues 2 ± i; every entry stays real.' },
     ],
-  };  // ConceptCompare data (real-vs-complex-eigen); every fact is from the section text
+  };
+  // ConceptCompare data (real-vs-complex-eigen); every fact is from the section text
   const realVsComplexField = {
     header: { kicker: 'Complex eigenvalues', title: 'Over $\\mathbb{R}$ vs over $\\mathbb{C}$', lede: 'The choice of field decides how far the characteristic polynomial factors.' },
     concepts: [

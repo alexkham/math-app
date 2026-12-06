@@ -52,7 +52,7 @@ export async function getStaticProps(){
 - [Complement](!/set-theory/definitions#complement) — $A'$, elements in $U$ but not in $A$
 - [Set difference](!/set-theory/definitions#set_difference) — $A \\setminus B$, elements in $A$ but not in $B$
 - [Symmetric difference](!/set-theory/definitions#symmetric_difference) — $A \\triangle B \\triangle C$, elements in an odd number of $A$, $B$, $C$
-- [De Morgan's laws (three sets)](!/set-theory/rules#de_morgan) — $(A \\cup B \\cup C)' = A' \\cap B' \\cap C'$ and $(A \\cap B \\cap C)' = A' \\cup B' \\cup C'$
+- [De Morgan's laws (three sets)](!/set-theory/rules#de-morgan-union) — $(A \\cup B \\cup C)' = A' \\cap B' \\cap C'$ and $(A \\cap B \\cap C)' = A' \\cup B' \\cup C'$
 - [Region](!/set-theory/venn-diagrams#4) — one of the eight disjoint pieces a three-circle [Venn diagram](!/set-theory/venn-diagrams) divides the universe into
 `,
       before: ``,
@@ -233,7 +233,7 @@ For comprehensive treatment, see **set laws and identities**.`,
 
 **[Venn Diagrams](!/set-theory/venn-diagrams)** — overview of one-set, two-set, and three-set diagrams, drawing conventions, and when each is appropriate.
 
-**[De Morgan's Laws](!/set-theory/rules#de_morgan)** — algebraic proofs of the two-set and three-set forms and the generalization to arbitrary collections of sets.
+**[De Morgan's Laws](!/set-theory/rules#de-morgan-union)** — algebraic proofs of the two-set and three-set forms and the generalization to arbitrary collections of sets.
 
 [Two-Set Venn Diagram](!/set-theory/visual-tools/two-sets-basic-venn) — the simpler two-circle case with four regions; useful for first exposure to the visual approach.
 

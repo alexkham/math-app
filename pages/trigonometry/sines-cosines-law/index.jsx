@@ -919,6 +919,12 @@ import CaseSplit from '@/app/components/infographics/CaseSplit/CaseSplit'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import SWOTAnalysisV2 from '@/app/components/infographics/SWOTAnalysisV2/SWOTAnalysisV2'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "How to solve triangles without a right angle. The page covers the law of sines and when to use it, the ambiguous SSA case, the law of cosines and when to use it, how to choose between the two laws, triangle area with trigonometry and Heron's formula, and applications.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><polygon points="10,60 70,60 30,16" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.4" stroke-linejoin="round"/><text x="7" y="66" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">A</text><text x="73" y="66" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">B</text><text x="30" y="12" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">C</text><text x="40" y="67" font-family="Georgia,serif" font-size="7" fill="#854F0B" text-anchor="middle" font-style="italic">c</text><text x="55" y="36" font-family="Georgia,serif" font-size="7" fill="#854F0B" text-anchor="middle" font-style="italic">a</text><text x="16" y="36" font-family="Georgia,serif" font-size="7" fill="#854F0B" text-anchor="middle" font-style="italic">b</text><text x="40" y="77" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">a/sin A = b/sin B</text></svg>`,
+}
+
 const sw_lawApplications = {
   center: { name: 'The two laws', sub: 'distances and angles found indirectly' },
   quadrants: [

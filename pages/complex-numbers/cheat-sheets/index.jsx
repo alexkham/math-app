@@ -13,6 +13,7 @@ export async function getStaticProps(){
 const hubMeta = {
   name: 'Complex Numbers Cheat Sheets',
   hubDescription: 'Compact reference sheets for complex numbers: the key definitions, the three forms, operation rules, conjugate and modulus identities, and the De Moivre machinery — everything condensed for quick lookup during homework and exams.',
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="6" width="64" height="68" rx="4" fill="#ffffff" stroke="#185FA5" stroke-width="1.2"/><rect x="12" y="12" width="56" height="11" rx="2" fill="#E6F1FB"/><text x="40" y="20" font-family="Georgia,serif" font-size="6.3" fill="#042C53" text-anchor="middle" font-style="italic">i&#178; = &#8722;1</text><rect x="12" y="27" width="56" height="11" rx="2" fill="#FDF0D5"/><text x="40" y="35" font-family="Georgia,serif" font-size="6.3" fill="#042C53" text-anchor="middle" font-style="italic">z&#772; = a &#8722; bi</text><rect x="12" y="42" width="56" height="11" rx="2" fill="#E6F1FB"/><text x="40" y="50" font-family="Georgia,serif" font-size="6.3" fill="#042C53" text-anchor="middle" font-style="italic">1/z = z&#772; / |z|&#178;</text><rect x="12" y="57" width="56" height="11" rx="2" fill="#FDF0D5"/><text x="40" y="65" font-family="Georgia,serif" font-size="5.0" fill="#042C53" text-anchor="middle" font-style="italic">e&#8305;&#7615; = cos &#952; + i sin &#952;</text></svg>`,
 }
 
 const keyWords = [

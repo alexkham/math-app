@@ -570,6 +570,12 @@ import TaxonomyOutline from '@/app/components/infographics/TaxonomyOutline/Taxon
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import SetDiagram from '@/app/components/infographics/SetDiagram/SetDiagram'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "Events are the sets of outcomes that probability is assigned to. The page covers sample spaces and events, the types of events, the set-theoretic view with union, intersection and complement, relations between events such as disjoint and independent events, conditional events and the event patterns that appear in problems.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="64" height="48" rx="4" fill="#ffffff" stroke="#185FA5" stroke-width="1.1"/><text x="14" y="16" font-family="Georgia,serif" font-size="8" fill="#185FA5" text-anchor="start" font-style="italic">&#937;</text><ellipse cx="40" cy="32" rx="14" ry="13" fill="#FAC775" fill-opacity="0.45" stroke="#854F0B" stroke-width="1.1"/><circle cx="22" cy="24" r="2" fill="#042C53"/><circle cx="34" cy="24" r="2" fill="#042C53"/><circle cx="46" cy="24" r="2" fill="#042C53"/><circle cx="58" cy="24" r="2" fill="#042C53"/><circle cx="22" cy="40" r="2" fill="#042C53"/><circle cx="34" cy="40" r="2" fill="#042C53"/><circle cx="46" cy="40" r="2" fill="#042C53"/><circle cx="58" cy="40" r="2" fill="#042C53"/><text x="40" y="70" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">event A &#8838; &#937;</text></svg>`,
+}
+
 // SetDiagram (operations + probability) 2026-11-15: the page's die example, A = {2, 4, 6} (even) and B = {4, 5, 6} (at least 4).
 const setDiagramTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309', circle: '#06357A', setLabel: '#06357A', hatch: '#06357A', pickInk: '#B45309' };
 const overlappingEventsDiagram = {

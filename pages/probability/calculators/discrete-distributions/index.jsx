@@ -21,6 +21,11 @@ import ToolDemoPlayer from '@/app/components/demo-player/ToolDemoPlayer'
 import { processContent } from '@/app/utils/contentProcessor'
 import ToolLinks from '@/app/components/graph-studio/pages/ToolLinks.jsx'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "Probability calculators for six discrete distributions: binomial, Poisson, geometric, negative binomial, hypergeometric and discrete uniform. Pick a query type, enter the parameters and get the probability with a PMF chart and the main statistics of the distribution.",
+}
+
 // the six calculators of the frame (module scope, so the frame's tab state is not reset by a re-render of the page or of a demo)
 const DISTRIBUTION_COMPONENTS = [
   { id: 1, name: 'Discrete Uniform Distribution Calculator', key: 'uniform', component: DiscreteUniformCalculator },

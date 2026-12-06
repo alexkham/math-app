@@ -20,6 +20,12 @@ import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "Negative and zero exponents, and why a⁻ⁿ = 1/aⁿ and a⁰ = 1. The page extends the pattern of powers below zero, defines negative exponents and their notation, handles double negatives and reciprocals, checks that the laws still hold, and works through simplifying examples.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="26" font-family="Georgia,serif" font-size="12" fill="#042C53" text-anchor="middle" font-style="italic">2&#8315;&#179; = 1/2&#179;</text><text x="40" y="46" font-family="Georgia,serif" font-size="10" fill="#854F0B" text-anchor="middle" font-style="italic">= 1/8</text><text x="40" y="66" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle">flip to the denominator</text></svg>`,
+}
+
 // FeatureMatrix 2026-11-14: replaces the table obj5Table ("Verifying the Laws Still Hold"); converted from the table's own cells.
 const fm_obj5Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Law","features":[{"id":"c1","name":"Expression","type":"text"},{"id":"c2","name":"Step-by-step","type":"text"},{"id":"c3","name":"Result (rule gives)","type":"text"}],"items":[{"id":"r1","name":"Product (both negative)","values":{"c1":"a⁻² · a⁻³","c2":"(1 ⁄ a²) · (1 ⁄ a³) = 1 ⁄ a⁵","c3":"a⁻⁵ ✓"}},{"id":"r2","name":"Product (mixed signs)","values":{"c1":"a³ · a⁻⁵","c2":"a³ · (1 ⁄ a⁵) = a³ ⁄ a⁵ = 1 ⁄ a²","c3":"a⁻² ✓"}},{"id":"r3","name":"Power of a power","values":{"c1":"(a⁻²)³","c2":"(1 ⁄ a²)³ = 1 ⁄ a⁶","c3":"a⁻⁶ ✓"}}]};
 

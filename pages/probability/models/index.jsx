@@ -753,6 +753,11 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="28" r="14" fill="#FAC775" stroke="#854F0B" stroke-width="1.3"/><text x="24" y="32" font-family="Georgia,serif" font-size="10" fill="#854F0B" text-anchor="middle" font-weight="700">H</text><rect x="44" y="14" width="28" height="28" rx="5" fill="#ffffff" stroke="#185FA5" stroke-width="1.3"/><circle cx="52" cy="22" r="2.2" fill="#042C53"/><circle cx="64" cy="22" r="2.2" fill="#042C53"/><circle cx="58" cy="28" r="2.2" fill="#042C53"/><circle cx="52" cy="34" r="2.2" fill="#042C53"/><circle cx="64" cy="34" r="2.2" fill="#042C53"/><text x="40" y="62" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">&#937;, events, P</text><text x="40" y="74" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle">models of chance</text></svg>`,
+}
+
 // FeatureMatrix 2026-11-14: replaces the table componentsTable ("What all Probability Models Have in Common"); converted from the table's own cells.
 const fm_componentsTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Component","features":[{"id":"c1","name":"What it specifies","type":"text"},{"id":"c2","name":"Standard notation","type":"text"}],"items":[{"id":"r1","name":"[Sample space](!/probability/sample-space)","values":{"c1":"the set of all possible outcomes the experiment may produce","c2":"S or &Omega;"}},{"id":"r2","name":"[Events](!/probability/events)","values":{"c1":"collections of outcomes treated as meaningful — subsets of the sample space","c2":"E (also written ℱ)"}},{"id":"r3","name":"Probability measure","values":{"c1":"numerical weights expressing how likely each event is","c2":"P"}}]};
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'

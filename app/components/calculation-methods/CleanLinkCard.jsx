@@ -10,13 +10,19 @@ import { LevelChip } from './cleanParts';
 
 export default function CleanLinkCard(props) {
   const { data = {} } = props;
-  const { id, name, subtitle, description, uses, level, tag, meta, href, planned = false } = data;
+  const { id, name, subtitle, description, uses, level, tag, meta, href, planned = false, hubSvg } = data;
   const [hover, setHover] = useState(false);
 
   const usesText = Array.isArray(uses) ? uses.join(' · ') : uses;
   const active = hover && !planned;
 
-  const content = (
+  // Card icon (methods data field `hubSvg`, also used on the section hub).
+  // The stored SVG is drawn at 160px; it is shown here at 64px.
+  const icon = hubSvg
+    ? hubSvg.replace(/width="\d+" height="\d+"/, 'width="64" height="64"')
+    : null;
+
+  const text = (
     <>
       <span style={{ fontWeight: 600, color: CLEAN.title, fontSize: '15.5px', lineHeight: 1.35 }}>
         {processContent(name)}
@@ -48,6 +54,19 @@ export default function CleanLinkCard(props) {
       </span>
     </>
   );
+
+  const content = icon ? (
+    <span style={{ display: 'flex', gap: '14px', alignItems: 'flex-start', flex: 1 }}>
+      <span
+        aria-hidden="true"
+        style={{ flex: '0 0 64px', width: 64, height: 64, borderRadius: 8, background: '#fafafa', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}
+        dangerouslySetInnerHTML={{ __html: icon }}
+      />
+      <span style={{ display: 'flex', flexDirection: 'column', gap: '6px', flex: 1, minWidth: 0, alignSelf: 'stretch' }}>
+        {text}
+      </span>
+    </span>
+  ) : text;
 
   const style = {
     display: 'flex',

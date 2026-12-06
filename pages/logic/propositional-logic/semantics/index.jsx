@@ -14,6 +14,12 @@ import FAQSection from '@/app/components/page-components/faq-component/FAQSectio
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "How truth values give meaning to formulas. The page covers truth assignments and how a formula is evaluated, contingencies, tautologies and contradictions, logical equivalence and logical implication, with interactive tools for checking them and the common pitfalls.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="10" width="28" height="26" rx="3" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.9"/><text x="22" y="21" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">p = T</text><text x="22" y="31" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">q = F</text><line x1="38" y1="23" x2="48" y2="23" stroke="#185FA5" stroke-width="1.4" stroke-linecap="round"/><polygon points="48,20 48,26 52,23" fill="#185FA5"/><rect x="54" y="12" width="20" height="22" rx="3" fill="#E9F3DD" stroke="#97C459" stroke-width="0.9"/><text x="64" y="27" font-family="Georgia,serif" font-size="11" fill="#27500A" text-anchor="middle" font-weight="700">T</text><text x="40" y="52" font-family="Georgia,serif" font-size="10" fill="#042C53" text-anchor="middle" font-style="italic">p &#8744; q</text><text x="40" y="66" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">truth values give meaning</text></svg>`,
+}
+
 // MistakeFix batch 11, 2026-11-03: the "Common Pitfalls" entries, moved word for word into the MistakeFix data (trace layout).
 const pitfallData = {
   mistakes: [
@@ -115,35 +121,35 @@ Each section is supported by examples, truth tables, and conceptual explanations
  }
 
  const keyWords = [
-   '{{KEYWORD_1}}',
-   '{{KEYWORD_2}}',
-   '{{KEYWORD_3}}', 
-   '{{KEYWORD_4}}',
-   '{{KEYWORD_5}}',
-   '{{KEYWORD_6}}',
-   '{{KEYWORD_7}}',
-   '{{KEYWORD_8}}',
-   '{{KEYWORD_9}}'
+   'propositional logic semantics',
+   'truth values',
+   'truth assignment',
+   'tautology',
+   'contradiction',
+   'contingency',
+   'logical equivalence',
+   'logical implication',
+   'truth tables'
  ]
 
  const canonicalUrl = 'https://www.learnmathclass.com/logic/propositional-logic/semantics'
  const lastModified = new Date().toISOString()
 
- const pageTitle = "Semantics"
- const pageDescription = "{{PAGE_DESCRIPTION}}"
+ const pageTitle = "Propositional Logic Semantics: Truth Values, Tautologies, Equivalence | Learn Math Class"
+ const pageDescription = "Semantics of propositional logic: how truth values are assigned, tautologies, contradictions and contingencies, logical equivalence and logical implication."
 
  const structuredData = {
    "@context": "https://schema.org",
    "@type": "WebPage",
-   "name": "{{STRUCTURED_DATA_NAME}}",
-   "description": "{{STRUCTURED_DATA_DESCRIPTION}}",
+   "name": "Propositional Logic Semantics",
+   "description": pageDescription,
    "keywords": keyWords.join(", "),
    "url": canonicalUrl,
    "dateModified": lastModified,
    "inLanguage": "en-US",
    "mainEntity": {
      "@type": "Article",
-     "name": "{{ARTICLE_NAME}}",
+     "name": "Propositional Logic Semantics",
      "dateModified": lastModified,
      "author": {
        "@type": "Organization",

@@ -1185,6 +1185,12 @@ import TopDownTree from '@/app/components/infographics/TopDownTree/TopDownTree'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import Taxonomy from '@/app/components/infographics/Taxonomy/Taxonomy'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "The key properties of the six trigonometric functions: periodicity, even and odd symmetry, boundedness, zeros, continuity and discontinuities, monotonicity on principal intervals and extrema, with a table of the period, parity and range of each function.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="32" x2="72" y2="32" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="8" y1="14" x2="8" y2="50" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><path d="M8.0 32.0 L8.8 29.8 L9.6 27.7 L10.4 25.7 L11.2 23.9 L12.0 22.2 L12.8 20.8 L13.6 19.7 L14.4 18.8 L15.2 18.3 L16.0 18.2 L16.8 18.3 L17.6 18.8 L18.4 19.7 L19.2 20.8 L20.0 22.2 L20.8 23.9 L21.6 25.7 L22.4 27.7 L23.2 29.8 L24.0 32.0 L24.8 34.2 L25.6 36.3 L26.4 38.3 L27.2 40.1 L28.0 41.8 L28.8 43.2 L29.6 44.3 L30.4 45.2 L31.2 45.7 L32.0 45.8 L32.8 45.7 L33.6 45.2 L34.4 44.3 L35.2 43.2 L36.0 41.8 L36.8 40.1 L37.6 38.3 L38.4 36.3 L39.2 34.2 L40.0 32.0 L40.8 29.8 L41.6 27.7 L42.4 25.7 L43.2 23.9 L44.0 22.2 L44.8 20.8 L45.6 19.7 L46.4 18.8 L47.2 18.3 L48.0 18.2 L48.8 18.3 L49.6 18.8 L50.4 19.7 L51.2 20.8 L52.0 22.2 L52.8 23.9 L53.6 25.7 L54.4 27.7 L55.2 29.8 L56.0 32.0 L56.8 34.2 L57.6 36.3 L58.4 38.3 L59.2 40.1 L60.0 41.8 L60.8 43.2 L61.6 44.3 L62.4 45.2 L63.2 45.7 L64.0 45.8 L64.8 45.7 L65.6 45.2 L66.4 44.3 L67.2 43.2 L68.0 41.8 L68.8 40.1 L69.6 38.3 L70.4 36.3 L71.2 34.2 L72.0 32.0" fill="none" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 56 L8 59 L40 59 L40 56" fill="none" stroke="#854F0B" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><text x="24" y="67" font-family="Georgia,serif" font-size="6.5" fill="#854F0B" text-anchor="middle" font-style="italic">period 2&#960;</text><text x="40" y="77" font-family="Georgia,serif" font-size="6.2" fill="#185FA5" text-anchor="middle">periodic and bounded</text></svg>`,
+}
+
 const tx_trigBoundedness = {
   theme: { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309', sketchCurve: '#06357A', sketchDot: '#B45309' },
   tree: {

@@ -1,4 +1,6 @@
 import SkillsToLearn from '@/app/components/infographics/SkillsToLearn/SkillsToLearn'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import RuleTruthTable from '@/app/components/page-components/rules/pictures/TruthTable'
 import Head from 'next/head'
 import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb'
 import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
@@ -14,6 +16,12 @@ import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import ProofSteps from '@/app/components/infographics/ProofSteps/ProofSteps'
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
+
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "A tautology is a formula that is true in every row of its truth table. The page shows the key tautologies as interactive truth tables: the law of excluded middle, modus ponens, hypothetical and disjunctive syllogism, conjunction elimination and more, the patterns behind valid reasoning.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="6" width="60" height="62" rx="3" fill="#ffffff" stroke="#185FA5" stroke-width="1.1"/><rect x="10.0" y="6" width="20.0" height="11" fill="#185FA5"/><text x="20.0" y="14" font-family="Georgia,serif" font-size="6.5" fill="#ffffff" text-anchor="middle" font-weight="700">p</text><rect x="30.0" y="6" width="20.0" height="11" fill="#185FA5"/><text x="40.0" y="14" font-family="Georgia,serif" font-size="5.6" fill="#ffffff" text-anchor="middle" font-weight="700">&#172;p</text><rect x="50.0" y="6" width="20.0" height="11" fill="#185FA5"/><text x="60.0" y="14" font-family="Georgia,serif" font-size="5.6" fill="#ffffff" text-anchor="middle" font-weight="700">p&#8744;&#172;p</text><rect x="10.0" y="17.0" width="20.0" height="25.5" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.5"/><text x="20.0" y="32.15" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">T</text><rect x="30.0" y="17.0" width="20.0" height="25.5" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.5"/><text x="40.0" y="32.15" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">F</text><rect x="50.0" y="17.0" width="20.0" height="25.5" fill="#E9F3DD" stroke="#B5D4F4" stroke-width="0.5"/><text x="60.0" y="32.15" font-family="Georgia,serif" font-size="6.5" fill="#27500A" text-anchor="middle" font-weight="700">T</text><rect x="10.0" y="42.5" width="20.0" height="25.5" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.5"/><text x="20.0" y="57.65" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">F</text><rect x="30.0" y="42.5" width="20.0" height="25.5" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.5"/><text x="40.0" y="57.65" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">T</text><rect x="50.0" y="42.5" width="20.0" height="25.5" fill="#E9F3DD" stroke="#B5D4F4" stroke-width="0.5"/><text x="60.0" y="57.65" font-family="Georgia,serif" font-size="6.5" fill="#27500A" text-anchor="middle" font-weight="700">T</text><text x="40" y="76" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle">always true</text></svg>`,
+}
 
 
 // Skills list 2026-11-14: every skill links to its how-to page in the Methods tier.
@@ -33,7 +41,9 @@ const skillsToLearn = {
   hub: { href: "/logic/methods", label: "All logic methods" },
 };
 
-export default function TautologiesTruthTablesPage({ proofStepsData2, proofStepsData, formulaSummaryData, pitfallData, seoData, keyWords, tautologyExplanations, menuItems, sectionsContent, faqQuestions, schemas }) {
+const THEOREM_COMPONENTS = { TruthTable: RuleTruthTable }
+
+export default function TautologiesTruthTablesPage({ pageTheorems,  proofStepsData2, proofStepsData, formulaSummaryData, pitfallData, seoData, keyWords, tautologyExplanations, menuItems, sectionsContent, faqQuestions, schemas }) {
 
     const tautologyOperators = {
         'P ∨ ¬P': { 
@@ -129,32 +139,47 @@ export default function TautologiesTruthTablesPage({ proofStepsData2, proofSteps
         id: '1',
         title: sectionsContent.obj1.title,
         link: sectionsContent.obj1.link,
-        content: [sectionsContent.obj1.content,
+        content: [
+          sectionsContent.obj1.content,
+          <Theorem key={'thm-negation-of-tautology'} id="negation-of-tautology" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj1.contentAfterRule2,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to check whether a formula is a tautology](!/logic/methods/tautology-check) →@`]
       },
       {
         id: '2',
         title: sectionsContent.obj2.title,
         link: sectionsContent.obj2.link,
-        content: [sectionsContent.obj2.content]
+        content: [
+          sectionsContent.obj2.content,
+        ]
       },
       {
         id: '3',
         title: sectionsContent.obj3.title,
         link: sectionsContent.obj3.link,
-        content: [sectionsContent.obj3.content]
+        content: [
+          sectionsContent.obj3.content,
+          <Theorem key={'thm-excluded-middle'} id="excluded-middle" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule1,
+        ]
       },
       {
         id: '4',
         title: sectionsContent.obj4.title,
         link: sectionsContent.obj4.link,
-        content: [sectionsContent.obj4.content]
+        content: [
+          sectionsContent.obj4.content,
+        ]
       },
       {
         id: '5',
         title: sectionsContent.obj5.title,
         link: sectionsContent.obj5.link,
-        content: [sectionsContent.obj5.content]
+        content: [
+          sectionsContent.obj5.content,
+          <Theorem key={'thm-conjunction-elimination'} id="conjunction-elimination" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule3,
+        ]
       },
       {
         id: '6',
@@ -162,6 +187,7 @@ export default function TautologiesTruthTablesPage({ proofStepsData2, proofSteps
         link: sectionsContent.obj6.link,
         content: [
           sectionsContent.obj6.content,
+          <Theorem key={'thm-law-of-syllogism'} id="law-of-syllogism" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'proof-steps-hypothetical-syllogism-tautology-proof'}
             id="hypothetical-syllogism-tautology-proof"
@@ -180,13 +206,19 @@ export default function TautologiesTruthTablesPage({ proofStepsData2, proofSteps
         id: '7',
         title: sectionsContent.obj7.title,
         link: sectionsContent.obj7.link,
-        content: [sectionsContent.obj7.content]
+        content: [
+          sectionsContent.obj7.content,
+          <Theorem key={'thm-law-of-detachment'} id="law-of-detachment" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule5,
+        ]
       },
       {
         id: '8',
         title: sectionsContent.obj8.title,
         link: sectionsContent.obj8.link,
-        content: [sectionsContent.obj8.content]
+        content: [
+          sectionsContent.obj8.content,
+        ]
       },
       {
         id: '9',
@@ -212,13 +244,19 @@ export default function TautologiesTruthTablesPage({ proofStepsData2, proofSteps
         id: '10',
         title: sectionsContent.obj10.title,
         link: sectionsContent.obj10.link,
-        content: [sectionsContent.obj10.content]
+        content: [
+          sectionsContent.obj10.content,
+          <Theorem key={'thm-disjunctive-syllogism'} id="disjunctive-syllogism" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj10.contentAfterRule4,
+        ]
       },
       {
         id: '11',
         title: sectionsContent.obj11.title,
         link: sectionsContent.obj11.link,
-        content: [sectionsContent.obj11.content]
+        content: [
+          sectionsContent.obj11.content,
+        ]
       },
       {
           id:'formula-summary',
@@ -350,6 +388,8 @@ export default function TautologiesTruthTablesPage({ proofStepsData2, proofSteps
 }
 
 export async function getStaticProps() {
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/logic/truth-tables/tautologies')
   const keyWords = [
     'tautology truth table',
     'logical tautology',
@@ -470,7 +510,8 @@ export async function getStaticProps() {
 
 Tautologies are also called logically valid formulas. They represent logical truths — statements whose truth depends entirely on their logical structure, not on the meaning of their components.
 
-@academic[rule_corollary_plain:The negation of a tautology is a [contradiction](!/logic/propositional-logic/semantics/contradiction) (always false), and vice versa.]@
+`,
+  contentAfterRule2: `
 
 Tautologies play a central role in formal logic: they define the valid inference rules, establish equivalences between formulas, and serve as the axioms of many deductive systems. Recognizing tautologies is essential for constructing sound mathematical proofs.
 
@@ -510,8 +551,8 @@ These patterns are the building blocks of deductive reasoning. Each corresponds 
     },
     obj3: {
       title: `P ∨ ¬P: Law of Excluded Middle`,
-      content: `@academic[rule:Law of excluded middle
-The formula P ∨ ¬P states that for any proposition P, either P is true or its negation ¬P is true. There is no third option.]@
+      content: ``,
+  contentAfterRule1: `
 
 This is the law of excluded middle (tertium non datur), one of the three classical laws of thought alongside the law of non-[contradiction](!/logic/propositional-logic/semantics/contradiction) and the law of identity.
 
@@ -538,8 +579,8 @@ This result does not mean that there is a meaningful logical relationship betwee
     },
     obj5: {
       title: `(P ∧ Q) → P: Conjunction Elimination`,
-      content: `@academic[rule:Conjunction elimination
-The formula (P ∧ Q) → P states that if both P and Q are true, then P is true.]@
+      content: ``,
+  contentAfterRule3: `
 
 This is the simplification rule (or conjunction elimination): from a conjunction, either conjunct can be inferred.
 
@@ -570,8 +611,8 @@ In a longer proof the links of a chain are often established far apart, in separ
     },
     obj7: {
       title: `((P → Q) ∧ P) → Q: Modus Ponens`,
-      content: `@academic[rule:Modus Ponens
-Modus ponens is the most fundamental rule of inference in deductive logic: if P → Q is true and P is true, then Q must be true.]@
+      content: ``,
+  contentAfterRule5: `
 
 The Latin name means "method of affirming" — by affirming the antecedent, we affirm the consequent.
 
@@ -610,8 +651,8 @@ The proof is straightforward: if P is false, both P → Q and P → R are vacuou
     },
     obj10: {
       title: `((P ∨ Q) ∧ ¬P) → Q: Disjunctive Syllogism`,
-      content: `@academic[rule:Disjunctive Syllogism
-Disjunctive syllogism states: if at least one of P or Q is true, and P is false, then Q must be true.]@
+      content: ``,
+  contentAfterRule4: `
 
 The disjunction guarantees one disjunct, the negation eliminates one, and the remaining disjunct is forced.
 
@@ -851,6 +892,7 @@ The cards open with the law of excluded middle and implication comparability, th
 
   return {
     props: {
+      pageTheorems,
     proofStepsData2,
     proofStepsData,
     formulaSummaryData,

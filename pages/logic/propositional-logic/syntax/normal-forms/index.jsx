@@ -126,6 +126,8 @@
 
 
 import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import RuleTruthTable from '@/app/components/page-components/rules/pictures/TruthTable'
 import NormalFormsConverter from '@/app/components/logic-calculator/normal-form-converters/NormalFormsConverter'
 import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import GenericNavbar from '@/app/components/nav-bar2/GenericNavbar'
@@ -138,6 +140,8 @@ import SectionTableOfContents from '@/app/components/page-components/section/Sec
 import FAQSection from '@/app/components/page-components/faq-component/FAQSection'
 
 export async function getStaticProps() {
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/logic/propositional-logic/syntax/normal-forms')
 
   const keyWords = [
     'DNF converter',
@@ -277,7 +281,8 @@ A formula with many true rows produces a long DNF but a short CNF. A formula tha
       title: `Minterms and Maxterms`,
       content: `A **minterm** is a conjunction of literals where every variable appears exactly once, either positive or negated.
 
-@academic[rule_plain:Because each variable is fixed to a specific truth value, a minterm is true for exactly one row of the truth table and false for all others.]@
+`,
+      contentAfterRule: `
 
 DNF is the disjunction of all minterms corresponding to true rows.
 
@@ -415,6 +420,7 @@ Normal forms also appear in other areas of mathematics and computer science. Dat
 
   return {
     props: {
+      pageTheorems,
       dnfExplanations,
       cnfExplanations,
       sectionsContent,
@@ -431,7 +437,9 @@ Normal forms also appear in other areas of mathematics and computer science. Dat
   }
 }
 
-export default function NormalFormsConverterPage({
+const THEOREM_COMPONENTS = { TruthTable: RuleTruthTable }
+
+export default function NormalFormsConverterPage({ pageTheorems, 
   seoData,
   dnfExplanations,
   cnfExplanations,
@@ -440,11 +448,18 @@ export default function NormalFormsConverterPage({
   schemas
 }) {
 
+  // Rule widgets placed inside a section, after its `content` (the section's text continues in `contentAfterRule`).
+  const RULE_WIDGETS = {
+    obj8: [
+      <Theorem key={'thm-minterm-true-in-one-row'} id="minterm-true-in-one-row" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+    ],
+  }
+
   const genericSections = Object.keys(sectionsContent).filter(key => key !== 'faq').map((key, index) => ({
     id: `${index + 1}`,
     title: sectionsContent[key].title,
     link: sectionsContent[key].link,
-    content: [sectionsContent[key].content]
+    content: [sectionsContent[key].content, ...(RULE_WIDGETS[key] || []), ...(sectionsContent[key].contentAfterRule ? [sectionsContent[key].contentAfterRule] : [])]
   }))
 
   // faq: rendered component — must be built here, not in getStaticProps

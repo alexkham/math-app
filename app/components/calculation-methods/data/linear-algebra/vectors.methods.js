@@ -118,6 +118,7 @@ const vectorsMethods = {
     {
       id: 'dot-product',
       slug: 'dot-product',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="21.0" font-family="Georgia,serif" font-size="5.818181818181818" fill="#042C53" text-anchor="middle" font-style="italic">(1, 2, 3) &#183; (4, 0, &#8722;1)</text><text x="40" y="34.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">= 4 + 0 &#8722; 3</text><text x="40" y="47.0" font-family="Georgia,serif" font-size="9.5" fill="#854F0B" text-anchor="middle" font-style="italic">= 1</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">multiply and add</text></svg>`,
       name: 'How to compute the dot product',
       description: 'Multiply matching components and add; or use the two lengths and the angle between them.',
       uses: ['component products', 'lengths and angle'],
@@ -245,6 +246,7 @@ const vectorsMethods = {
     {
       id: 'angle-between-vectors',
       slug: 'angle-between-vectors',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="50" x2="62.5" y2="50.0" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round"/><polygon points="64.0,50.0 60.2,51.8 60.2,48.2" fill="#185FA5"/><line x1="12" y1="50" x2="44.87524321695236" y2="20.99243245563027" stroke="#854F0B" stroke-width="1.6" stroke-linecap="round"/><polygon points="46.0,20.0 44.4,23.9 42.0,21.1" fill="#854F0B"/><path d="M24 50 A12 12 0 0 0 21 42" fill="none" stroke="#27500A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="30" y="45" font-family="Georgia,serif" font-size="7" fill="#27500A" text-anchor="middle" font-style="italic">&#952;</text><text x="40" y="66" font-family="Georgia,serif" font-size="7.5" fill="#042C53" text-anchor="middle" font-style="italic">cos &#952; = u&#183;v / |u||v|</text></svg>`,
       name: 'How to find the angle between two vectors',
       description: 'Divide the dot product by the product of the lengths, then take the inverse cosine.',
       uses: ['dot product', 'magnitude', 'inverse cosine'],
@@ -358,6 +360,7 @@ const vectorsMethods = {
     {
       id: 'cross-product',
       slug: 'cross-product',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><polygon points="16,54 46,54 60,40 30,40" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.9"/><line x1="16" y1="54" x2="44.5" y2="54.0" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round"/><polygon points="46.0,54.0 42.2,55.8 42.2,52.2" fill="#185FA5"/><line x1="16" y1="54" x2="28.939339828220177" y2="41.06066017177982" stroke="#854F0B" stroke-width="1.6" stroke-linecap="round"/><polygon points="30.0,40.0 28.6,44.0 26.0,41.4" fill="#854F0B"/><line x1="16" y1="54" x2="16.0" y2="15.5" stroke="#27500A" stroke-width="1.6" stroke-linecap="round"/><polygon points="16.0,14.0 17.8,17.8 14.2,17.8" fill="#27500A"/><text x="40" y="72" font-family="Georgia,serif" font-size="6.4" fill="#185FA5" text-anchor="middle">determinant with i, j, k</text></svg>`,
       name: 'How to compute the cross product',
       description: 'Expand a 3×3 determinant with i, j, k in the top row; mind the minus sign on the middle term.',
       uses: ['determinant expansion', 'right-hand rule'],
@@ -498,6 +501,7 @@ const vectorsMethods = {
     {
       id: 'vector-projection',
       slug: 'vector-projection',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="52" x2="72" y2="28" stroke="#9DB8D6" stroke-width="1" stroke-linecap="round"/><line x1="14" y1="50" x2="39.121764169233465" y2="15.216018842599821" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round"/><polygon points="40.0,14.0 39.3,18.1 36.3,16.0" fill="#185FA5"/><line x1="14" y1="50" x2="48.59550623364643" y2="37.026685162382584" stroke="#854F0B" stroke-width="1.6" stroke-linecap="round"/><polygon points="50.0,36.5 47.1,39.5 45.8,36.1" fill="#854F0B"/><line x1="40" y1="14" x2="50" y2="36.5" stroke="#27500A" stroke-width="0.9" stroke-dasharray="2,1.5" stroke-linecap="round"/><text x="40" y="66" font-family="Georgia,serif" font-size="9" fill="#854F0B" text-anchor="middle" font-style="italic">proj&#7525; u</text></svg>`,
       name: 'How to project one vector onto another',
       description: 'Scale the target vector by the dot product over its squared length; the rest is perpendicular.',
       uses: ['dot product', 'scalar multiplication'],
@@ -626,6 +630,7 @@ const vectorsMethods = {
     {
       id: 'linear-combinations',
       slug: 'linear-combinations',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="14" y1="54" x2="32.563260572168275" y2="48.431021828349515" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round"/><polygon points="34.0,48.0 30.9,50.8 29.9,47.3" fill="#185FA5"/><line x1="14" y1="54" x2="21.442913985468845" y2="35.392715036327886" stroke="#854F0B" stroke-width="1.6" stroke-linecap="round"/><polygon points="22.0,34.0 22.3,38.2 18.9,36.8" fill="#854F0B"/><line x1="34" y1="48" x2="41.44291398546884" y2="29.39271503632789" stroke="#854F0B" stroke-width="1" stroke-linecap="round"/><polygon points="42.0,28.0 42.3,32.2 38.9,30.8" fill="#854F0B"/><line x1="14" y1="54" x2="40.90080976256055" y2="29.020676649050916" stroke="#27500A" stroke-width="1.6" stroke-linecap="round"/><polygon points="42.0,28.0 40.5,31.9 38.0,29.2" fill="#27500A"/><text x="40" y="70" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">b = c&#8321;u + c&#8322;v</text></svg>`,
       name: 'How to write a vector as a linear combination',
       description: 'Find the weights c₁, c₂, … by solving one linear equation per component.',
       uses: ['vector equation', 'row reduction'],

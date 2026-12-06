@@ -21,6 +21,12 @@ import TopDownTree from '@/app/components/infographics/TopDownTree/TopDownTree'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import Taxonomy from '@/app/components/infographics/Taxonomy/Taxonomy'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "When the derivative exists and when it does not. The page gives the definition of differentiability, proves that differentiability implies continuity, shows how derivatives fail at corners, cusps, vertical tangents and discontinuities, and covers one-sided derivatives, differentiability on intervals and a few surprising examples.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="52" x2="72" y2="52" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40" y1="10" x2="40" y2="58" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><path d="M8.0 15.8 L8.8 16.8 L9.6 17.9 L10.4 18.9 L11.2 20.0 L12.0 21.0 L12.8 22.1 L13.6 23.2 L14.4 24.2 L15.2 25.3 L16.0 26.3 L16.8 27.4 L17.6 28.4 L18.4 29.5 L19.2 30.5 L20.0 31.6 L20.8 32.7 L21.6 33.7 L22.4 34.8 L23.2 35.8 L24.0 36.9 L24.8 37.9 L25.6 39.0 L26.4 40.0 L27.2 41.1 L28.0 42.2 L28.8 43.2 L29.6 44.3 L30.4 45.3 L31.2 46.4 L32.0 47.4 L32.8 48.5 L33.6 49.6 L34.4 50.6 L35.2 51.7 L36.0 52.7 L36.8 53.8 L37.6 54.8 L38.4 55.9 L39.2 56.9 L40.0 58.0 L40.8 56.9 L41.6 55.9 L42.4 54.8 L43.2 53.8 L44.0 52.7 L44.8 51.7 L45.6 50.6 L46.4 49.6 L47.2 48.5 L48.0 47.4 L48.8 46.4 L49.6 45.3 L50.4 44.3 L51.2 43.2 L52.0 42.2 L52.8 41.1 L53.6 40.0 L54.4 39.0 L55.2 37.9 L56.0 36.9 L56.8 35.8 L57.6 34.8 L58.4 33.7 L59.2 32.7 L60.0 31.6 L60.8 30.5 L61.6 29.5 L62.4 28.4 L63.2 27.4 L64.0 26.3 L64.8 25.3 L65.6 24.2 L66.4 23.2 L67.2 22.1 L68.0 21.0 L68.8 20.0 L69.6 18.9 L70.4 17.9 L71.2 16.8 L72.0 15.8" fill="none" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="52" r="2.6" fill="#854F0B"/><text x="40" y="68" font-family="Georgia,serif" font-size="6.8" fill="#854F0B" text-anchor="middle" font-style="italic">corner: no derivative</text><text x="40" y="77" font-family="Georgia,serif" font-size="5.8" fill="#185FA5" text-anchor="middle">smooth means differentiable</text></svg>`,
+}
+
 const tx_discontinuitiesBlocking = {
   theme: { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309', sketchCurve: '#06357A', sketchDot: '#B45309' },
   tree: {

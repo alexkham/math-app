@@ -2139,6 +2139,28 @@ function MethodsExplorer({
     return () => window.removeEventListener('keydown', handler);
   });
 
+  // Open an item from the address: page#item-id expands that item in inline mode and scrolls to it.
+  useEffect(() => {
+    const go = () => {
+      const id = decodeURIComponent((window.location.hash || '').slice(1));
+      if (!id || !items.some(i => i.id === id)) return;
+      setSearch('');
+      setCatFilter(new Set());
+      setSecFilters({});
+      setMode('inline');
+      setOpenId(null);
+      setExpandedId(id);
+      // Scroll after the cards have settled: the card that was open closes and the list shrinks.
+      [80, 350].forEach((ms) => setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ block: 'start' });
+      }, ms));
+    };
+    go();
+    window.addEventListener('hashchange', go);
+    return () => window.removeEventListener('hashchange', go);
+  }, [items]);
+
   useEffect(() => {
     const overlayOpen = (mode === 'modal' || mode === 'drawer' || mode === 'lightbox') && openId != null;
     if (overlayOpen) {
@@ -2389,6 +2411,8 @@ function MethodsExplorer({
     return (
       <article
         key={item.id}
+        id={item.id}
+        style={{ scrollMarginTop: 110 }}
         className={`te-card${expanded ? ' expanded' : ''}`}
         onClick={() => !expanded && openItem(item.id)}
       >

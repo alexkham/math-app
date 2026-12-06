@@ -16,6 +16,12 @@ import BeforeAfter from '@/app/components/infographics/BeforeAfter/BeforeAfter'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import Taxonomy from '@/app/components/infographics/Taxonomy/Taxonomy'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "Polynomials from definition to graph. The page explains what is and is not a polynomial, the vocabulary of terms, coefficients and degree, classification by degree, standard form and evaluation, then surveys operations, factoring, roots and zeros, graphing and the key theorems.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="24" font-family="Georgia,serif" font-size="12" fill="#042C53" text-anchor="middle" font-style="italic">3x&#179; &#8722; 2x + 5</text><path d="M16 30 Q20 36 28 34" fill="none" stroke="#854F0B" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><text x="14" y="44" font-family="Georgia,serif" font-size="6.5" fill="#854F0B" text-anchor="start" font-style="italic">degree 3</text><text x="60" y="44" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle" font-style="italic">terms</text><text x="40" y="66" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle">standard form</text></svg>`,
+}
+
 const tx_polynomialDegrees = {
   theme: { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309', sketchCurve: '#06357A', sketchDot: '#B45309' },
   options: { stepMinWidth: 100 },
@@ -47,6 +53,9 @@ import PropertySheet from '@/app/components/infographics/PropertySheet/PropertyS
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import FAQSection from '@/app/components/page-components/faq-component/FAQSection'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
 import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 import { GraphSliders } from '@/app/components/graph-studio/lesson'
 import { scenePicture } from '@/app/components/graph-studio/lesson-build'
@@ -104,6 +113,8 @@ const notPolynomialCards = {
 }
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/polynomials')
 const keyWords = [
   "polynomials",
   "polynomial definition",
@@ -419,8 +430,6 @@ The expression $3x^4 - 2x^2 + 5x - 7$ is a polynomial. So is $x^2 + 1$. So is th
 
 Certain expressions fail to qualify. The expression $x^{-2} + 3$ contains a negative exponent and is not a polynomial. The expression $\\sqrt{x} + 1$ involves a fractional exponent ($x^{1/2}$) and is not a polynomial. The expression $\\frac{1}{x} + 4$ places the variable in a denominator, equivalent to $x^{-1}$, and is not a polynomial. The expression $2^x$ has the variable in the exponent rather than the base and is not a polynomial. Each of these violates the requirement that exponents be non-negative integers.
 
-@academic[rule_theorem_plain:Polynomials are closed under addition, subtraction, and multiplication — combining two polynomials through these [operations](!/algebra/polynomials/operations) always produces another polynomial.]@
-
 Division, however, can break the pattern: $\\frac{x^2 + 1}{x}$ is not a polynomial.`,
     before: ``,
     after: ``,
@@ -598,8 +607,7 @@ A polynomial of degree $n$ has at most $n$ roots. A quadratic has at most two, a
 
 Not all roots are real numbers. The polynomial $x^2 + 1$ has no real roots, but it has two complex roots: $x = i$ and $x = -i$.
 
-@academic[rule_theorem:Fundamental Theorem of Algebra
-The Fundamental Theorem of Algebra guarantees that every polynomial of degree $n \\geq 1$ has exactly $n$ roots when counted with multiplicity over the complex numbers.]@`,
+`,
   before: ``,
   after: `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[Finding Roots](!/algebra/polynomials/roots) →@`,
   link: '/algebra/polynomials/roots',
@@ -613,7 +621,8 @@ The Fundamental Theorem of Algebra guarantees that every polynomial of degree $n
 
 The shape of the curve depends on the polynomial's degree. Linear polynomials produce straight lines. Quadratics produce parabolas. Higher-degree polynomials develop additional bends called turning points.
 
-@academic[rule_theorem_plain:A polynomial of degree $n$ has at most $n - 1$ turning points, so a cubic can bend at most twice and a quartic at most three times.]@
+`,
+  contentAfterRule2: `
 
 End behavior describes what happens as $x$ moves toward $\\infty$ or $-\\infty$. The leading term controls this — for large values of $x$, all other terms become negligible. A polynomial with a positive leading coefficient and even degree rises on both ends. An odd-degree polynomial with a positive leading coefficient falls to the left and rises to the right. The leading coefficient and degree together determine all four possible end behavior patterns.
 
@@ -922,6 +931,7 @@ $$= -27 + 6 + 4 = -17$$`, `The remainder is $-17$.`],
   }
   return {
   props:{
+    pageTheorems,
     gsFigures,
     specialCasesData,
     pitfallData,
@@ -949,7 +959,9 @@ $$= -27 + 6 + 4 = -17$$`, `The remainder is $-17$.`],
 
 
 
-export default function PolynomialsPage({ gsFigures, specialCasesData, pitfallData,faqQuestions, seoData,sectionsContent, introContent, obj1Table, obj2Table, obj11Table, summaryTable, schemas, demoUnits, factoringBeforeAfter, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { MatrixSteps, FunctionGraph }
+
+export default function PolynomialsPage({ pageTheorems, gsFigures, specialCasesData, pitfallData,faqQuestions, seoData,sectionsContent, introContent, obj1Table, obj2Table, obj11Table, summaryTable, schemas, demoUnits, factoringBeforeAfter, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1008,7 +1020,7 @@ $$a_nx^n + a_{n-1}x^{n-1} + \\cdots + a_2x^2 + a_1x + a_0$$]@`,
         lead: `Polynomials form a family that adding, subtracting and multiplying never leave.`,
         content: [
           `The expression $3x^4 - 2x^2 + 5x - 7$ is a polynomial. So is $x^2 + 1$. So is the constant $5$, which can be written as $5x^0$. The simplest polynomial is just a number; the most complex have no upper limit on degree or number of terms.`,
-          `@academic[rule_theorem_plain:Polynomials are closed under addition, subtraction, and multiplication — combining two polynomials through these [operations](!/algebra/polynomials/operations) always produces another polynomial.]@`,
+          <Theorem key={'thm-closure'} id="closure" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `Division, however, can break the pattern: $\\frac{x^2 + 1}{x}$ is not a polynomial.`,
           `@academic[punchline:A polynomial uses only whole-number powers of the variable; a negative, fractional or variable exponent puts an expression outside the family.]@`,
         ],
@@ -1117,6 +1129,7 @@ $$a_nx^n + a_{n-1}x^{n-1} + \\cdots + a_2x^2 + a_1x + a_0$$]@`,
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-evaluation-respects-operations'} id="evaluation-respects-operations" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <div key={'unit-evaluate'} dangerouslySetInnerHTML={{ __html: demoUnits.evaluate }} />,
           `Evaluating at many inputs and joining the points is the most basic way to sketch the graph.`,
         ]
@@ -1158,6 +1171,7 @@ $$a_nx^n + a_{n-1}x^{n-1} + \\cdots + a_2x^2 + a_1x + a_0$$]@`,
         link:sectionsContent.obj9.link,
         content:[
           sectionsContent.obj9.content,
+          <Theorem key={'thm-fundamental-theorem'} id="fundamental-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {
@@ -1166,6 +1180,8 @@ $$a_nx^n + a_{n-1}x^{n-1} + \\cdots + a_2x^2 + a_1x + a_0$$]@`,
         link:sectionsContent.obj10.link,
         content:[
           sectionsContent.obj10.content,
+          <Theorem key={'thm-turning-points-bound'} id="turning-points-bound" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj10.contentAfterRule2,
           <GraphSliders key={'gs-endBehavior'} picture={gsFigures.endBehavior} caption={"Move the leading coefficient $a$ in $y = ax^3 + x^2 - 2x$. For $a > 0$ the graph falls on the left and rises on the right; for $a \u003c 0$ the ends swap. At $a = 0$ the degree drops to $2$ and both ends rise."} calculatorHref="/functions/calculators/graphing-calculator" />,
           "The middle of the graph changes in its own way, but the two ends obey the leading term alone. One sign decides both of them.", /* gs-remark: the closing words after the small graph */
         ]

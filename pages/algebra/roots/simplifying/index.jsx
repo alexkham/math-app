@@ -19,6 +19,12 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import PropertySheet from '@/app/components/infographics/PropertySheet/PropertySheet'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "How to bring a radical to simplest form. The page sets out the three criteria for simplest form, factors out perfect powers with numbers and variables, rationalizes monomial, binomial and higher-index denominators, and reduces the index where possible.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="26" font-family="Georgia,serif" font-size="13" fill="#042C53" text-anchor="middle" font-style="italic">&#8730;72 = 6&#8730;2</text><text x="40" y="44" font-family="Georgia,serif" font-size="9" fill="#854F0B" text-anchor="middle" font-style="italic">1/&#8730;2 = &#8730;2/2</text><text x="40" y="64" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle">simplest form</text></svg>`,
+}
+
 // FeatureMatrix 2026-11-14: replaces the table obj2Table ("Factoring Out Perfect Powers"); converted from the table's own cells.
 const fm_obj2Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Index","features":[{"id":"c1","name":"Perfect powers to look for","type":"text"},{"id":"c2","name":"Worked extraction","type":"text"}],"items":[{"id":"r1","name":"Square root (n = 2)","values":{"c1":"4, 9, 16, 25, 36, 49, 64, 81, 100, …","c2":"√72 = √(36 · 2) = 6√2"}},{"id":"r2","name":"Cube root (n = 3)","values":{"c1":"8, 27, 64, 125, 216, …","c2":"∛54 = ∛(27 · 2) = 3∛2"}},{"id":"r3","name":"nth root (general)","values":{"c1":"any aⁿ for that specific n (e.g., for n = 4: 16, 81, 256, …)","c2":"⁴√48 = ⁴√(16 · 3) = 2⁴√3"}}]};
 import Procedure from '@/app/components/infographics/ProcedureV2/ProcedureV2'

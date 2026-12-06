@@ -1301,8 +1301,17 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import complexNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/complex-numbers'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import SWOTAnalysisV2 from '@/app/components/infographics/SWOTAnalysisV2/SWOTAnalysisV2'
+
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "The additive inverse −z = −a − bi is the number that adds to z to give zero. The page covers the definition and notation, its geometric meaning as a reflection through the origin, its properties, how it differs from the conjugate, the zero case, its uniqueness and its role in subtraction.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="36.0" x2="72" y2="36.0" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40.0" y1="6" x2="40.0" y2="66" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><text x="71" y="34.0" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="end">Re</text><text x="42.0" y="10" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="start">Im</text><line x1="17.5" y1="52.2" x2="62.5" y2="19.8" stroke="#9DB8D6" stroke-width="1" stroke-dasharray="2,1.5" stroke-linecap="round"/><circle cx="62.5" cy="19.8" r="2.6" fill="#185FA5"/><circle cx="17.5" cy="52.2" r="2.6" fill="#854F0B"/><text x="64.5" y="17.8" font-family="Georgia,serif" font-size="8" fill="#185FA5" text-anchor="start" font-style="italic">z</text><text x="15.5" y="59.2" font-family="Georgia,serif" font-size="8" fill="#854F0B" text-anchor="end" font-style="italic">&#8722;z</text><text x="40" y="76" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">z + (&#8722;z) = 0</text></svg>`,
+}
 
 const sw_additiveInverseViews = {
   center: { name: 'From $z$ to $-z$', sub: 'four descriptions of the same transformation' },
@@ -1385,6 +1394,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/complex-numbers/additive-inverse')
 
   const keyWords = [
   "additive inverse complex number",
@@ -2052,9 +2063,14 @@ obj4: {
   title: `Geometric Interpretation`,
   content: `In the [complex plane](!/complex-numbers/geometric-representation), a complex number $z = a + bi$ corresponds to the point $(a, b)$. Its additive inverse $-z = -a - bi$ corresponds to the point $(-a, -b)$. The relationship between these two points reveals a clean geometric picture.
 
-@academic[rule_plain:The additive inverse is the reflection of $z$ through the origin.]@
-
-Not across the real axis, not across the imaginary axis, but through the origin itself — the single point where both axes intersect. If $z$ lies in the first quadrant, $-z$ lies in the third. If $z$ lies in the second quadrant, $-z$ lies in the fourth. The origin sits exactly midway between any number and its additive inverse.
+@academic[fact,id:additive-inverse-reflects-through-origin:The additive inverse is a reflection through the origin
+Changing the sign of a complex number looks like an algebraic step only. In the plane it is a half turn: $-z$ lies on the other side of the origin, at the same distance as $z$.
+---
+builton: Additive inverse | /complex-numbers/definitions#additive_inverse
+builton: Complex plane | /complex-numbers/definitions#complex_plane
+summary: $-z$ is the reflection of $z$ through the origin.
+===
+Not across the real axis, not across the imaginary axis, but through the origin itself — the single point where both axes intersect. If $z$ lies in the first quadrant, $-z$ lies in the third. If $z$ lies in the second quadrant, $-z$ lies in the fourth. The origin sits exactly midway between any number and its additive inverse.]@
 
 The [modulus](!/complex-numbers/absolute-value) remains unchanged under this reflection:
 
@@ -2215,7 +2231,8 @@ For detailed coverage of subtraction and other arithmetic, see [operations](!/co
 
 obj9: {
   title: `Uniqueness`,
-  content: `@academic[rule_theorem_plain:Every complex number has exactly one additive inverse.]@
+  content: ``,
+  contentAfterRule1: `
 
 Not zero inverses, not two inverses — precisely one.
 
@@ -2528,6 +2545,7 @@ const schemas = {
 
   return {
   props:{
+    pageTheorems,
     proofStepsData,
     formulaSummaryData,
     pitfallData,
@@ -2554,7 +2572,9 @@ const schemas = {
 
 
 
-export default function AdditiveInversePage({ proofStepsData, formulaSummaryData, pitfallData,
+const THEOREM_COMPONENTS = { MatrixSteps, PlaneVectors }
+
+export default function AdditiveInversePage({ pageTheorems, proofStepsData, formulaSummaryData, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -2777,6 +2797,8 @@ $$-z = -a - bi \\quad \\text{for} \\;\\; z = a + bi$$
         link:sectionsContent.obj9.link,
         content:[
           sectionsContent.obj9.content,
+          <Theorem key={'thm-additive-inverse-unique'} id="additive-inverse-unique" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj9.contentAfterRule1,
           <DiagramFrame
             key={'proof-steps-complex-additive-inverse-uniqueness-proof'}
             id="complex-additive-inverse-uniqueness-proof"

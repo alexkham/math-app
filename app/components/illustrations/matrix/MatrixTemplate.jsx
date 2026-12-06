@@ -417,6 +417,7 @@ function buildSpec(scene, content) {
  * ========================================================================== */
 
 function pickCellSize(size, maxRows, maxCols) {
+  if (size && typeof size === 'object') return { ...TOKENS.cell.md, ...size }; // custom cell size, e.g. wider cells for text
   if (size && size !== 'auto') return TOKENS.cell[size];
   const dim = Math.max(maxRows, maxCols);
   if (dim <= 4) return TOKENS.cell.md;

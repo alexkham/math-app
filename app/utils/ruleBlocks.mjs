@@ -283,3 +283,8 @@ export const pageRules = (source, { theorems = {} } = {}) => {
     .map((x) => x.r)
     .filter((r) => !seen.has(r.id) && seen.add(r.id));
 };
+
+// Ids of the <Theorem id="..."> widgets on a page (comments removed). Their data lives in the rules
+// files (app/api/db/rules/<section>/), not on the page; the page only places them.
+export const pageTheoremIds = (raw) =>
+  [...stripComments(String(raw || '')).matchAll(/<Theorem\b[^>]*?\bid="([^"]+)"/g)].map((m) => m[1]);

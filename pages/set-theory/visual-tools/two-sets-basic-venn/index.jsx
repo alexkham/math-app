@@ -50,7 +50,7 @@ export async function getStaticProps(){
 - [Symmetric difference](!/set-theory/definitions#symmetric_difference) — $A \\triangle B$, elements in exactly one of $A$ or $B$
 - [Subset](!/set-theory/definitions#subset) — $A \\subseteq B$ when every element of $A$ is also in $B$
 - [Disjoint sets](!/set-theory/definitions#disjoint_sets) — sets that share no elements, $A \\cap B = \\emptyset$
-- [De Morgan's laws](!/set-theory/rules#de_morgan) — $(A \\cup B)' = A' \\cap B'$ and $(A \\cap B)' = A' \\cup B'$
+- [De Morgan's laws](!/set-theory/rules#de-morgan-union) — $(A \\cup B)' = A' \\cap B'$ and $(A \\cap B)' = A' \\cup B'$
 `,
       before: ``,
       after: `
@@ -207,7 +207,7 @@ For algebraic proofs, the general $n$-set form, and applications to propositiona
 
 **[Venn Diagrams](!/set-theory/venn-diagrams)** — overview of one-set, two-set, and three-set diagrams, drawing conventions, and when each is appropriate.
 
-**[De Morgan's Laws](!/set-theory/rules#de_morgan)** — algebraic proofs of both two-set laws and the generalization to arbitrary collections of sets.
+**[De Morgan's Laws](!/set-theory/rules#de-morgan-union)** — algebraic proofs of both two-set laws and the generalization to arbitrary collections of sets.
 
 **[Set Relations](!/set-theory/relationships)** — definitions of subset, [proper subset](!/set-theory/subsets#2), disjoint sets, and equal sets, with examples.
 

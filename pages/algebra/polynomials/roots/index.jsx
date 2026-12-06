@@ -23,9 +23,19 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import polyEqIneqNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/algebra-polynomials-equations-inequalities'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
 import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 import { GraphSliders } from '@/app/components/graph-studio/lesson'
 import { scenePicture } from '@/app/components/graph-studio/lesson-build'
+
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "The roots of a polynomial and how to find them. The page covers the link between roots and factors, how many roots a polynomial has, multiplicity, finding roots by factoring, the quadratic formula, the Rational Root Theorem and synthetic division, real versus complex roots, roots on the graph and the sum and product of roots.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="34" x2="72" y2="34" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40" y1="8" x2="40" y2="56" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><path d="M9.6 60.0 L10.4 60.0 L11.2 59.9 L12.0 56.1 L12.8 52.5 L13.6 49.2 L14.4 46.1 L15.2 43.3 L16.0 40.7 L16.8 38.3 L17.6 36.1 L18.4 34.1 L19.2 32.4 L20.0 30.8 L20.8 29.4 L21.6 28.2 L22.4 27.1 L23.2 26.2 L24.0 25.5 L24.8 24.9 L25.6 24.5 L26.4 24.2 L27.2 24.0 L28.0 23.9 L28.8 23.9 L29.6 24.1 L30.4 24.3 L31.2 24.7 L32.0 25.1 L32.8 25.6 L33.6 26.1 L34.4 26.7 L35.2 27.4 L36.0 28.1 L36.8 28.8 L37.6 29.6 L38.4 30.4 L39.2 31.2 L40.0 32.0 L40.8 32.8 L41.6 33.6 L42.4 34.4 L43.2 35.2 L44.0 35.9 L44.8 36.6 L45.6 37.3 L46.4 37.9 L47.2 38.4 L48.0 38.9 L48.8 39.3 L49.6 39.7 L50.4 39.9 L51.2 40.1 L52.0 40.1 L52.8 40.0 L53.6 39.8 L54.4 39.5 L55.2 39.1 L56.0 38.5 L56.8 37.8 L57.6 36.9 L58.4 35.8 L59.2 34.6 L60.0 33.2 L60.8 31.6 L61.6 29.9 L62.4 27.9 L63.2 25.7 L64.0 23.3 L64.8 20.7 L65.6 17.9 L66.4 14.8 L67.2 11.5 L68.0 7.9 L68.8 4.1 L69.6 4.0 L70.4 4.0" fill="none" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19.37985665862904" cy="34" r="2.3" fill="#854F0B"/><circle cx="40.0" cy="34" r="2.3" fill="#854F0B"/><circle cx="60.620143341370955" cy="34" r="2.3" fill="#854F0B"/><text x="40" y="70" font-family="Georgia,serif" font-size="9" fill="#042C53" text-anchor="middle" font-style="italic">p(r) = 0</text></svg>`,
+}
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary: Root-Finding Methods at a Glance"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Method","features":[{"id":"c1","name":"When it applies","type":"text"},{"id":"c2","name":"What it produces","type":"text"},{"id":"c3","name":"Limitation","type":"text"}],"items":[{"id":"r1","name":"Factoring","values":{"c1":"polynomial factors cleanly over the integers","c2":"all roots directly readable from the factors","c3":"not every polynomial factors over the integers"}},{"id":"r2","name":"Quadratic formula","values":{"c1":"degree 2 polynomial (or a quadratic factor)","c2":"both roots exactly (real or complex)","c3":"degree 2 only"}},{"id":"r3","name":"Rational Root Theorem","values":{"c1":"polynomial with integer coefficients, any degree","c2":"finite candidate list ± p ⁄ q to test for rational roots","c3":"misses irrational and complex roots"}},{"id":"r4","name":"Synthetic division","values":{"c1":"testing a candidate root and reducing degree","c2":"remainder (= P(r)) and reduced quotient in one pass","c3":"requires a candidate; chains best with RRT"}}]};
@@ -62,6 +72,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/polynomials/roots')
 
   const keyWords = [
   "roots of a polynomial",
@@ -377,7 +389,8 @@ To find the roots of a specific polynomial of degree four or less, use the [poly
   title: `Roots and Factors`,
   content: `Roots and factors encode the same information in different forms. The connection between them is one of the most important relationships in algebra.
 
-@academic[rule_theorem_plain:If $r$ is a root of $P(x)$, then $(x - r)$ is a [factor](!/algebra/polynomials/factoring) of $P(x)$. This means $P(x)$ can be written as $(x - r) \\cdot Q(x)$ for some polynomial $Q(x)$ of degree one less than $P(x)$. The converse holds as well — if $(x - r)$ divides $P(x)$ evenly, then $r$ is a root.]@
+`,
+  contentAfterRule1: `
 
 The polynomial $x^2 - 5x + 6$ factors as $(x - 2)(x - 3)$. The factors immediately reveal the roots: $x = 2$ and $x = 3$. No further calculation is needed. Factored form makes roots visible at a glance.
 
@@ -401,8 +414,8 @@ A polynomial of degree $n$ has at most $n$ real roots. A quadratic can have at m
 
 The Fundamental Theorem of Algebra sharpens this.
 
-@academic[rule_theorem:Fundamental Theorem of Algebra
-Over the [complex numbers](!/complex-numbers), every polynomial of degree $n \\geq 1$ has exactly $n$ roots when counted with multiplicity.]@
+`,
+  contentAfterRule2: `
 
 A degree $5$ polynomial always has exactly five complex roots — some may be real, some may involve $i$, and some may repeat, but the count is always five.
 
@@ -427,7 +440,8 @@ A root with multiplicity $1$ is called a simple root. A root with multiplicity g
 
 Multiplicity carries geometric meaning.
 
-@academic[rule_plain:At a simple root (odd multiplicity $1$), the [graph](!/algebra/polynomials/graphing) crosses the x-axis. At a root with even multiplicity, the graph touches the x-axis but turns back without crossing. At a root with odd multiplicity $3$ or higher, the graph crosses but with a visible flattening near the intercept.]@
+`,
+  contentAfterRule4: `
 
 The higher the multiplicity, the flatter the curve at that root.
 
@@ -479,7 +493,8 @@ For $x^2 - 5x + 6$, applying the formula with $a = 1$, $b = -5$, $c = 6$ gives $
 
 The expression under the square root, $\\Delta = b^2 - 4ac$, is called the discriminant. It determines the nature of the roots without computing them.
 
-@academic[rule_theorem_plain:When $\\Delta > 0$, the quadratic has two distinct real roots. When $\\Delta = 0$, it has one repeated real root — the parabola touches the x-axis at exactly one point. When $\\Delta < 0$, no real roots exist; the two roots are [complex conjugates](!/complex-numbers/complex-conjugate) of the form $a + bi$ and $a - bi$.]@
+`,
+  contentAfterRule5: `
 
 The discriminant provides a quick classification. Before solving, computing $\\Delta$ reveals whether to expect two real answers, one repeated answer, or a pair of complex numbers. For $x^2 + 2x + 5$, the discriminant is $4 - 20 = -16 < 0$, so the roots are complex: $x = -1 \\pm 2i$.`,
   before: ``,
@@ -491,8 +506,8 @@ The discriminant provides a quick classification. Before solving, computing $\\D
   title: `Finding Roots — Rational Root Theorem`,
   content: `When a polynomial has integer coefficients, the [Rational Root Theorem](!/algebra/polynomials/rules) narrows the search for rational roots to a finite list of candidates.
 
-@academic[rule_theorem:Rational Root Theorem
-If $P(x) = a_nx^n + \\cdots + a_1x + a_0$ has a rational root $\\frac{p}{q}$ in lowest terms, then $p$ divides the constant term $a_0$ and $q$ divides the leading coefficient $a_n$.]@
+`,
+  contentAfterRule3: `
 
 This constraint produces a manageable set of possibilities.
 
@@ -539,8 +554,8 @@ The row of coefficients is the only input synthetic division uses. The powers of
   title: `Real vs. Complex Roots`,
   content: `The roots of a polynomial fall into two categories: real roots, which lie on the number line, and complex roots, which involve the imaginary unit $i$.
 
-@academic[rule_theorem:Conjugate pair rule
-A polynomial with real coefficients may have complex roots, but they always arrive in [conjugate pairs](!/complex-numbers/complex-conjugate). If $a + bi$ is a root (with $b \\neq 0$), then $a - bi$ is also a root.]@
+`,
+  contentAfterRule6: `
 
 This pairing is not optional — it follows directly from the algebra of conjugates applied to the polynomial's coefficients.
 
@@ -958,6 +973,7 @@ $$\\pm 1, \\pm 2, \\pm 3, \\pm 4, \\pm 6, \\pm 12, \\pm \\frac{1}{2}, \\pm \\fra
   }
   return {
   props:{
+    pageTheorems,
     gsFigures,
     syntheticRootsSteps,
     rationalRootSteps,
@@ -986,7 +1002,9 @@ $$\\pm 1, \\pm 2, \\pm 3, \\pm 4, \\pm 6, \\pm 12, \\pm \\frac{1}{2}, \\pm \\fra
 }
    }
 
-export default function RootsPage({ gsFigures, syntheticRootsSteps, rationalRootSteps, pitfallData,rootMethodTree, cubicFactoringSteps, realComplexBeforeAfter, seoData, sectionsContent, introContent, obj4Table, obj6Table, obj12Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { MatrixSteps, FunctionGraph, PlaneVectors }
+
+export default function RootsPage({ pageTheorems, gsFigures, syntheticRootsSteps, rationalRootSteps, pitfallData,rootMethodTree, cubicFactoringSteps, realComplexBeforeAfter, seoData, sectionsContent, introContent, obj4Table, obj6Table, obj12Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1101,6 +1119,8 @@ Consider $P(x) = x^2 - 5x + 6$. Testing $x = 2$ gives $P(2) = 4 - 10 + 6 = 0$. T
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-factor-theorem'} id="factor-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
           <GraphSliders key={'gs-rootsAndFactors'} picture={gsFigures.rootsAndFactors} caption={"The factors of $y = (x - p)(x - q)$ put the roots at $x = p$ and $x = q$. Move $p$ and $q$ and the crossing points follow; set them equal and the graph only touches the axis."} calculatorHref="/functions/calculators/graphing-calculator" />,
           "Each factor owns one crossing point. Read the factors and you have read the roots.", /* gs-remark: the closing words after the small graph */
         ]
@@ -1111,6 +1131,9 @@ Consider $P(x) = x^2 - 5x + 6$. Testing $x = 2$ gives $P(2) = 4 - 10 + 6 = 0$. T
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-at-most-n-roots'} id="at-most-n-roots" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-fundamental-theorem'} id="fundamental-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule2,
           <GraphSliders key={'gs-howManyRoots'} picture={gsFigures.howManyRoots} caption={"A quadratic has at most two real roots. Move $c$ in $y = x^2 + c$: below $0$ the graph crosses the axis twice, at $c = 0$ it touches once, and above $0$ it does not reach the axis, because both roots are then complex."} calculatorHref="/functions/calculators/graphing-calculator" />,
           "The roots do not vanish when the graph lifts off the axis. They leave the number line and become a complex pair, so the count stays at two.", /* gs-remark: the closing words after the small graph */
         ]
@@ -1123,6 +1146,12 @@ Consider $P(x) = x^2 - 5x + 6$. Testing $x = 2$ gives $P(2) = 4 - 10 + 6 = 0$. T
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-power-divides-degree'} id="power-divides-degree" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-multiplicity-criterion'} id="multiplicity-criterion" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-factorization-with-multiplicities'} id="factorization-with-multiplicities" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-simple-root-derivative'} id="simple-root-derivative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-multiplicity-crossing'} id="multiplicity-crossing" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule4,
           <DiagramFrame
             key={'feature-matrix-roots-multiplicity-matrix'}
             id="roots-multiplicity-matrix"
@@ -1166,6 +1195,8 @@ Consider $P(x) = x^2 - 5x + 6$. Testing $x = 2$ gives $P(2) = 4 - 10 + 6 = 0$. T
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-discriminant-roots'} id="discriminant-roots" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule5,
           <DiagramFrame
             key={'feature-matrix-roots-finding-roots-quadratic-formula-matrix'}
             id="roots-finding-roots-quadratic-formula-matrix"
@@ -1184,6 +1215,8 @@ Consider $P(x) = x^2 - 5x + 6$. Testing $x = 2$ gives $P(2) = 4 - 10 + 6 = 0$. T
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-rational-root-theorem'} id="rational-root-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule3,
           <DiagramFrame
             key={'obj7-procedure'}
             id="rational-root-search-steps"
@@ -1220,6 +1253,8 @@ Consider $P(x) = x^2 - 5x + 6$. Testing $x = 2$ gives $P(2) = 4 - 10 + 6 = 0$. T
         link:sectionsContent.obj9.link,
         content:[
           sectionsContent.obj9.content,
+          <Theorem key={'thm-conjugate-root'} id="conjugate-root" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj9.contentAfterRule6,
           <DiagramFrame
             key={'obj9-diagram'}
             id="real-complex-before-after"
@@ -1251,6 +1286,7 @@ Consider $P(x) = x^2 - 5x + 6$. Testing $x = 2$ gives $P(2) = 4 - 10 + 6 = 0$. T
         link:sectionsContent.obj11.link,
         content:[
           sectionsContent.obj11.content,
+          <Theorem key={'thm-vieta'} id="vieta" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
 

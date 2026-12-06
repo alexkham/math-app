@@ -21,7 +21,21 @@ export async function getStaticProps(){
     hubDescription: 'Interactive explorers for every standard counting scenario: full, partial, circular and repetition permutations, combinations, partitions, distributions, weak and strong compositions, and the Pascal triangle — each one animated and adjustable so the formula and the arrangement it counts stay visibly connected.',
   }
 
-  const keyWords=['','','','','']
+  const keyWords = [
+    'combinatorics visual tools',
+    'combinatorics visualizer',
+    'permutation visualizer',
+    'combination visualizer',
+    'circular permutation visualizer',
+    'stars and bars visualizer',
+    'weak composition',
+    'strong composition',
+    'partition into groups',
+    'distribution into cells',
+    'pascal triangle interactive',
+    'interactive combinatorics',
+    'learn combinatorics visually',
+  ]
 
   // •
 
@@ -226,11 +240,11 @@ const toolsData = await buildToolIndexData('/combinatorics/visual-tools')
          introContent,
          toolsData,
           seoData: {
-        title: "Title | Learn Math Class",
-        description: "Metadescription",
+        title: "Combinatorics Visual Tools: Interactive Counting Visualizers | Learn Math Class",
+        description: "Free interactive combinatorics visualizers: permutations, combinations, circular arrangements, partitions, distributions, stars and bars, and Pascal's triangle, built step by step.",
         keywords: keyWords.join(", "),
         url: "/combinatorics/visual-tools",
-         name: "name"
+        name: "Combinatorics Visual Tools"
       },
         
        }

@@ -1,4 +1,6 @@
 import SkillsToLearn from '@/app/components/infographics/SkillsToLearn/SkillsToLearn'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import RuleTruthTable from '@/app/components/page-components/rules/pictures/TruthTable'
 import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb'
 import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import TruthTable from '@/app/components/logic-calculator/truth-tables/TruthTable'
@@ -17,6 +19,12 @@ import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
 import BeforeAfter from '@/app/components/infographics/BeforeAfter/BeforeAfter'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "Interactive truth tables for the conditional P → Q and its related forms: converse, inverse, contrapositive and the negated versions. The page shows which forms are equivalent, which common inferences are fallacies, and how the contrapositive is used in proofs.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="6" width="60" height="62" rx="3" fill="#ffffff" stroke="#185FA5" stroke-width="1.1"/><rect x="10.0" y="6" width="20.0" height="11" fill="#185FA5"/><text x="20.0" y="14" font-family="Georgia,serif" font-size="6.5" fill="#ffffff" text-anchor="middle" font-weight="700">p</text><rect x="30.0" y="6" width="20.0" height="11" fill="#185FA5"/><text x="40.0" y="14" font-family="Georgia,serif" font-size="6.5" fill="#ffffff" text-anchor="middle" font-weight="700">q</text><rect x="50.0" y="6" width="20.0" height="11" fill="#185FA5"/><text x="60.0" y="14" font-family="Georgia,serif" font-size="5.6" fill="#ffffff" text-anchor="middle" font-weight="700">p&#8594;q</text><rect x="10.0" y="17.0" width="20.0" height="12.8" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.5"/><text x="20.0" y="25.775" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">T</text><rect x="30.0" y="17.0" width="20.0" height="12.8" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.5"/><text x="40.0" y="25.775" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">T</text><rect x="50.0" y="17.0" width="20.0" height="12.8" fill="#E9F3DD" stroke="#B5D4F4" stroke-width="0.5"/><text x="60.0" y="25.775" font-family="Georgia,serif" font-size="6.5" fill="#27500A" text-anchor="middle" font-weight="700">T</text><rect x="10.0" y="29.8" width="20.0" height="12.8" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.5"/><text x="20.0" y="38.525" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">T</text><rect x="30.0" y="29.8" width="20.0" height="12.8" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.5"/><text x="40.0" y="38.525" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">F</text><rect x="50.0" y="29.8" width="20.0" height="12.8" fill="#FDF0D5" stroke="#B5D4F4" stroke-width="0.5"/><text x="60.0" y="38.525" font-family="Georgia,serif" font-size="6.5" fill="#854F0B" text-anchor="middle" font-weight="700">F</text><rect x="10.0" y="42.5" width="20.0" height="12.8" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.5"/><text x="20.0" y="51.275" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">F</text><rect x="30.0" y="42.5" width="20.0" height="12.8" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.5"/><text x="40.0" y="51.275" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">T</text><rect x="50.0" y="42.5" width="20.0" height="12.8" fill="#E9F3DD" stroke="#B5D4F4" stroke-width="0.5"/><text x="60.0" y="51.275" font-family="Georgia,serif" font-size="6.5" fill="#27500A" text-anchor="middle" font-weight="700">T</text><rect x="10.0" y="55.2" width="20.0" height="12.8" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.5"/><text x="20.0" y="64.025" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">F</text><rect x="30.0" y="55.2" width="20.0" height="12.8" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.5"/><text x="40.0" y="64.025" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">F</text><rect x="50.0" y="55.2" width="20.0" height="12.8" fill="#E9F3DD" stroke="#B5D4F4" stroke-width="0.5"/><text x="60.0" y="64.025" font-family="Georgia,serif" font-size="6.5" fill="#27500A" text-anchor="middle" font-weight="700">T</text><text x="40" y="76" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle">p &#8594; q</text></svg>`,
+}
 
 
 // Skills list 2026-11-14: every skill links to its how-to page in the Methods tier.
@@ -37,7 +45,9 @@ const skillsToLearn = {
   hub: { href: "/logic/methods", label: "All logic methods" },
 };
 
-export default function ImplicationsTruthTablesPage({ formulaSummaryData, pitfallData,conditionalFormTree, contrapositiveBeforeAfter, demoUnits,  seoData, keyWords, implicationExplanations, menuItems, sectionsContent, faqQuestions, schemas }) {
+const THEOREM_COMPONENTS = { TruthTable: RuleTruthTable }
+
+export default function ImplicationsTruthTablesPage({ pageTheorems,  formulaSummaryData, pitfallData,conditionalFormTree, contrapositiveBeforeAfter, demoUnits,  seoData, keyWords, implicationExplanations, menuItems, sectionsContent, faqQuestions, schemas }) {
 
     const implicationOperators = {
         'P→Q': { symbol: 'P→Q', func: (a, b) => !a || b },
@@ -53,14 +63,18 @@ export default function ImplicationsTruthTablesPage({ formulaSummaryData, pitfal
         id: '1',
         title: sectionsContent.obj1.title,
         link: sectionsContent.obj1.link,
-        content: [sectionsContent.obj1.content,
+        content: [
+          sectionsContent.obj1.content,
+          <Theorem key={'thm-false-hypothesis-conditional'} id="false-hypothesis-conditional" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj1.contentAfterRule4,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to build a truth table](!/logic/methods/truth-table) →@`]
       },
       {
         id: '2',
         title: sectionsContent.obj2.title,
         link: sectionsContent.obj2.link,
-        content: [sectionsContent.obj2.content,
+        content: [
+          sectionsContent.obj2.content,
           <div key={'unit-conditionalSquare'} dangerouslySetInnerHTML={{ __html: demoUnits.conditionalSquare }} />,
           `Proving ¬Q → ¬P proves P → Q; proving Q → P proves nothing about it.`,
           <DiagramFrame
@@ -78,32 +92,45 @@ export default function ImplicationsTruthTablesPage({ formulaSummaryData, pitfal
         id: '3',
         title: sectionsContent.obj3.title,
         link: sectionsContent.obj3.link,
-        content: [sectionsContent.obj3.content,
+        content: [
+          sectionsContent.obj3.content,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to negate a conditional statement](!/logic/methods/negate-implication) →@`]
       },
       {
         id: '4',
         title: sectionsContent.obj4.title,
         link: sectionsContent.obj4.link,
-        content: [sectionsContent.obj4.content]
+        content: [
+          sectionsContent.obj4.content,
+          <Theorem key={'thm-converse-not-equivalent'} id="converse-not-equivalent" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule2,
+        ]
       },
       {
         id: '5',
         title: sectionsContent.obj5.title,
         link: sectionsContent.obj5.link,
-        content: [sectionsContent.obj5.content]
+        content: [
+          sectionsContent.obj5.content,
+        ]
       },
       {
         id: '6',
         title: sectionsContent.obj6.title,
         link: sectionsContent.obj6.link,
-        content: [sectionsContent.obj6.content]
+        content: [
+          sectionsContent.obj6.content,
+        ]
       },
       {
         id: '7',
         title: sectionsContent.obj7.title,
         link: sectionsContent.obj7.link,
-        content: [sectionsContent.obj7.content]
+        content: [
+          sectionsContent.obj7.content,
+          <Theorem key={'thm-inverse-not-equivalent'} id="inverse-not-equivalent" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule3,
+        ]
       },
       {
         id: '8',
@@ -111,6 +138,8 @@ export default function ImplicationsTruthTablesPage({ formulaSummaryData, pitfal
         link: sectionsContent.obj8.link,
         content: [
           sectionsContent.obj8.content,
+          <Theorem key={'thm-contrapositive-equivalence'} id="contrapositive-equivalence" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule1,
           <DiagramFrame
             key={'obj8-diagram'}
             id="contrapositive-before-after"
@@ -256,6 +285,8 @@ export default function ImplicationsTruthTablesPage({ formulaSummaryData, pitfal
 }
 
 export async function getStaticProps() {
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/logic/truth-tables/implications')
   const keyWords = [
     'implication truth table',
     'logical implication',
@@ -353,7 +384,8 @@ The material conditional is false in exactly one case: when the antecedent is tr
 
 The "vacuous truth" cases — where P is false and the implication is true regardless of Q — are often counterintuitive at first but are essential for consistency in formal logic.
 
-@academic[rule_plain:A false hypothesis cannot invalidate a conditional statement.]@
+`,
+  contentAfterRule4: `
 
 @academic[pitfall,aside:true,width:35%:Making P → Q false when P is false
 Marking P → Q as F in the row P = F, Q = T, because the "if" part did not happen, gives the column of P ↔ Q instead. In that row P → Q is T; its only F row is P = T, Q = F.
@@ -398,7 +430,8 @@ Material implication is used throughout mathematics to express theorems, definit
       title: `Q → P: The Converse`,
       content: `The converse Q → P reverses the roles of antecedent and consequent. If the original [implication](!/logic/propositional-logic/semantics/implication) says "if it rains then the ground is wet," the converse says "if the ground is wet then it rained."
 
-@academic[rule_theorem_plain:The converse is not logically equivalent to the original: P → Q and Q → P have different truth tables.]@
+`,
+  contentAfterRule2: `
 
 The converse is false when Q is true and P is false — the opposite falsifying case from the original.
 
@@ -440,7 +473,8 @@ The truth table shows that P → ¬Q is false only when both P and Q are true �
       title: `¬P → ¬Q: The Inverse`,
       content: `The inverse ¬P → ¬Q reads "if not P then not Q." By material implication, ¬P → ¬Q ≡ P ∨ ¬Q.
 
-@academic[rule_theorem_plain:The inverse is not logically equivalent to the original [implication](!/logic/propositional-logic/semantics/implication) P → Q.]@
+`,
+  contentAfterRule3: `
 
 However, the inverse is logically equivalent to the converse Q → P. This follows from the contrapositive relationship: the contrapositive of Q → P is ¬P → ¬Q, and contrapositives are always equivalent.
 
@@ -451,7 +485,8 @@ The inverse is false when P is false and Q is true. Confusing the inverse with t
     },
     obj8: {
       title: `¬Q → ¬P: The Contrapositive`,
-      content: `@academic[rule_theorem_plain:The contrapositive ¬Q → ¬P is logically equivalent to P → Q.]@
+      content: ``,
+  contentAfterRule1: `
 
 Their truth tables are identical: both are false only when P is true and Q is false (equivalently, when ¬Q is true and ¬P is false).
 
@@ -712,6 +747,7 @@ The original implication comes first, followed by the converse, the two forms wi
 
   return {
     props: {
+      pageTheorems,
     formulaSummaryData,
     pitfallData,
     conditionalFormTree,

@@ -1569,6 +1569,12 @@ import TaxonomyOutline from '@/app/components/infographics/TaxonomyOutline/Taxon
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import SWOTAnalysisV2 from '@/app/components/infographics/SWOTAnalysisV2/SWOTAnalysisV2'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "The properties that describe how a function behaves: even and odd symmetry, one-to-one, onto and bijective functions, increasing, decreasing and monotonic behavior, boundedness, local and absolute extrema, continuity and its breaks, asymptotes, end behavior and periodicity.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="8" width="34" height="40" rx="3" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.8"/><line x1="6" y1="38" x2="36" y2="38" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="21" y1="10" x2="21" y2="44" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><path d="M6.0 10.5 L6.4 12.0 L6.8 13.4 L7.1 14.8 L7.5 16.2 L7.9 17.5 L8.2 18.8 L8.6 20.1 L9.0 21.3 L9.4 22.5 L9.8 23.6 L10.1 24.7 L10.5 25.8 L10.9 26.8 L11.2 27.8 L11.6 28.8 L12.0 29.7 L12.4 30.6 L12.8 31.4 L13.1 32.2 L13.5 33.0 L13.9 33.7 L14.2 34.4 L14.6 35.1 L15.0 35.7 L15.4 36.3 L15.8 36.8 L16.1 37.3 L16.5 37.8 L16.9 38.2 L17.2 38.6 L17.6 39.0 L18.0 39.3 L18.4 39.6 L18.8 39.8 L19.1 40.0 L19.5 40.2 L19.9 40.3 L20.2 40.4 L20.6 40.5 L21.0 40.5 L21.4 40.5 L21.8 40.4 L22.1 40.3 L22.5 40.2 L22.9 40.0 L23.3 39.8 L23.6 39.6 L24.0 39.3 L24.4 39.0 L24.8 38.6 L25.1 38.2 L25.5 37.8 L25.9 37.3 L26.2 36.8 L26.6 36.3 L27.0 35.7 L27.4 35.1 L27.8 34.4 L28.1 33.7 L28.5 33.0 L28.9 32.2 L29.2 31.4 L29.6 30.6 L30.0 29.7 L30.4 28.8 L30.8 27.8 L31.1 26.8 L31.5 25.8 L31.9 24.7 L32.2 23.6 L32.6 22.5 L33.0 21.3 L33.4 20.1 L33.8 18.8 L34.1 17.5 L34.5 16.2 L34.9 14.8 L35.2 13.4 L35.6 12.0 L36.0 10.5" fill="none" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="21" y="56" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle">even</text><rect x="42" y="8" width="34" height="40" rx="3" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.8"/><line x1="44" y1="27" x2="74" y2="27" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="59" y1="10" x2="59" y2="44" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><path d="M44.0 44.9 L44.4 43.6 L44.8 42.4 L45.1 41.2 L45.5 40.1 L45.9 39.0 L46.2 38.0 L46.6 37.1 L47.0 36.2 L47.4 35.4 L47.8 34.6 L48.1 33.8 L48.5 33.2 L48.9 32.5 L49.2 31.9 L49.6 31.4 L50.0 30.9 L50.4 30.4 L50.8 30.0 L51.1 29.6 L51.5 29.2 L51.9 28.9 L52.2 28.6 L52.6 28.4 L53.0 28.1 L53.4 27.9 L53.8 27.8 L54.1 27.6 L54.5 27.5 L54.9 27.4 L55.2 27.3 L55.6 27.2 L56.0 27.1 L56.4 27.1 L56.8 27.1 L57.1 27.0 L57.5 27.0 L57.9 27.0 L58.2 27.0 L58.6 27.0 L59.0 27.0 L59.4 27.0 L59.8 27.0 L60.1 27.0 L60.5 27.0 L60.9 27.0 L61.2 26.9 L61.6 26.9 L62.0 26.9 L62.4 26.8 L62.8 26.7 L63.1 26.6 L63.5 26.5 L63.9 26.4 L64.2 26.2 L64.6 26.1 L65.0 25.9 L65.4 25.6 L65.8 25.4 L66.1 25.1 L66.5 24.8 L66.9 24.4 L67.2 24.0 L67.6 23.6 L68.0 23.1 L68.4 22.6 L68.8 22.1 L69.1 21.5 L69.5 20.8 L69.9 20.2 L70.2 19.4 L70.6 18.6 L71.0 17.8 L71.4 16.9 L71.8 16.0 L72.1 15.0 L72.5 13.9 L72.9 12.8 L73.2 11.6 L73.6 10.4 L74.0 9.1" fill="none" stroke="#854F0B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="59" y="56" font-family="Georgia,serif" font-size="6.5" fill="#854F0B" text-anchor="middle">odd</text><text x="40" y="72" font-family="Georgia,serif" font-size="6.2" fill="#185FA5" text-anchor="middle">even and odd symmetry</text></svg>`,
+}
+
 const sw_increasingDecreasing = {
   center: { name: 'On an interval', sub: 'for any $a < b$ in it' },
   axes: { cols: ['strict: equal outputs not allowed', 'flat segments permitted'], rows: ['graph rises', 'graph falls'] },
@@ -1683,7 +1689,14 @@ const skillsToLearn = {
   hub: { href: "/functions/methods", label: "All functions methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/functions/properties')
 
   const keyWords=[
     'properties of functions',
@@ -2445,8 +2458,6 @@ To test algebraically: substitute $-x$ for $x$, simplify, and compare to $f(x)$ 
 
 Most functions fall into the third category. The function $f(x) = x^2 + x$ satisfies $f(-x) = x^2 - x$, which equals neither $f(x)$ nor $-f(x)$.
 
-@academic[rule_plain:For a function to be even or odd, its domain must be symmetric about the origin — if $x$ is in the domain, so is $-x$.]@
-
 @academic[pitfall,aside:true,width:35%:Judging by the exponents alone
 Calling $f(x) = x^3 + 1$ odd because its power is odd fails the test: $f(-x) = -x^3 + 1$, while $-f(x) = -x^3 - 1$. The constant does not change sign, so $f$ is neither even nor odd.
 [Read more](!#pitfall-judging-by-the-exponents-alone)]@
@@ -2490,7 +2501,8 @@ The function $f(x) = x^2$ is not one-to-one on $(-\\infty, \\infty)$. Both $f(3)
 
 The horizontal line test identifies one-to-one functions graphically. If every horizontal line intersects the graph at most once, the function is one-to-one. If any horizontal line crosses twice or more, it is not.
 
-@academic[rule_theorem_plain:One-to-one functions are precisely those that have [inverse functions](!/functions/inverse).]@
+`,
+  contentAfterRule1: `
 
 @academic[pitfall,aside:true,width:35%:Confusing one-to-one with being a function
 Since each input of $f(x) = |x|$ has one output, $f$ is called one-to-one. That is only the function condition; one-to-one asks about outputs, and $f(-2) = f(2) = 2$, so $|x|$ is not one-to-one.
@@ -2532,7 +2544,8 @@ The function $f(x) = x^2$ from $\\mathbb{R}$ to $\\mathbb{R}$ is neither one-to-
 
 The function $f(x) = x^2$ from $[0, \\infty)$ to $[0, \\infty)$ is bijective. Restricting the domain made it one-to-one; restricting the codomain to match the range made it onto.
 
-@academic[rule_theorem_plain:Bijective functions have [inverses](!/functions/inverse) that are also bijective.]@
+`,
+  contentAfterRule2: `
 
 The inverse reverses the pairing: if $f(a) = b$, then $f^{-1}(b) = a$. Both functions establish the same one-to-one correspondence, just read in opposite directions.
 
@@ -2634,8 +2647,8 @@ Absolute extrema are the overall champions — the highest peak and lowest valle
 
 Not every function has absolute extrema. The function $f(x) = x$ on $(-\\infty, \\infty)$ has no maximum or minimum — it extends without bound in both directions. The function $f(x) = 1/x$ on $(0, 1)$ approaches infinity as $x \\to 0^+$ and approaches $1$ as $x \\to 1^-$, but achieves neither limit.
 
-@academic[rule_theorem:Extreme Value Theorem
-On a closed, bounded interval, a continuous function always achieves both an absolute maximum and an absolute minimum.]@
+`,
+  contentAfterRule3: `
 
 This is the Extreme Value Theorem. The extrema occur either at local extrema within the interval or at the endpoints.
 
@@ -2663,8 +2676,8 @@ A function is continuous on an interval if it is continuous at every point in th
 
 Polynomials are continuous everywhere. Rational functions are continuous wherever defined — at every point except where the denominator is zero. Exponential, logarithmic, and trigonometric functions are continuous on their domains.
 
-Continuity guarantees certain behaviors. A continuous function on a closed interval achieves its maximum and minimum values. A function continuous on an interval that is negative at one point of that interval and positive at another must cross zero somewhere in between (Intermediate Value Theorem).
-
+Continuity guarantees certain behaviors. A continuous function on a closed interval achieves its maximum and minimum values. A function continuous on an interval that is negative at one point of that interval and positive at another must cross zero somewhere in between (Intermediate Value Theorem).`,
+  contentAfterRule4: `
 Most functions encountered in elementary mathematics are continuous on their domains. Discontinuities, when they occur, are special events worth noting and classifying.`,
     before: ``,
     after: ``,
@@ -2773,7 +2786,8 @@ The multiplicity of a zero refers to how many times the corresponding factor app
 
 Multiplicity affects graph behavior.
 
-@academic[rule_plain:A zero of odd multiplicity crosses the axis — the graph passes through. A zero of even multiplicity touches the axis and turns back — the graph bounces off.]@
+`,
+  contentAfterRule5: `
 
 Zeros are fundamental in equation solving, factoring, and sign analysis. Knowing where the function equals zero divides the domain into intervals where the function is positive or negative.`,
     before: ``,
@@ -3281,6 +3295,7 @@ const faqQuestions = {
   }
    return {
       props:{
+        pageTheorems,
     gsFigures,
     formulaSummaryData,
     pitfallData,
@@ -3312,7 +3327,9 @@ const faqQuestions = {
 
 const theoremTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' }
 
-export default function PropertiesPage({ gsFigures, formulaSummaryData, pitfallData,evtCard, localExtremaProfile, functionPropertiesOutline, 
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
+
+export default function PropertiesPage({ pageTheorems,  gsFigures, formulaSummaryData, pitfallData,evtCard, localExtremaProfile, functionPropertiesOutline, 
   seoData,
   sectionsContent,
   introContent,
@@ -3404,7 +3421,12 @@ $$f(-x) = -f(x) \\quad \\text{for all } x \\in \\text{Dom}(f)$$
         id: 'caveat',
         lead: `The domain must be symmetric, and odd powers alone do not make a function odd.`,
         content: [
-          `@academic[rule_plain:For a function to be even or odd, its domain must be symmetric about the origin — if $x$ is in the domain, so is $-x$.]@`,
+          `@academic[fact,id:even-odd-symmetric-domain:Even and odd functions need a symmetric domain
+Whether a function is even or odd seems to depend only on its formula. But the tests compare $f(-x)$ with $f(x)$, so $f(-x)$ must exist whenever $f(x)$ does. $x^2$ on $[0, 5]$ is neither even nor odd, because $-1$ is not in its domain.
+---
+builton: Even function | /functions/definitions#even_function
+builton: Odd function | /functions/definitions#odd_function
+summary: If $x$ is in the domain, $-x$ must be too.]@`,
           `@academic[pitfall,aside:true,width:35%:Judging by the exponents alone
 Calling $f(x) = x^3 + 1$ odd because its power is odd fails the test: $f(-x) = -x^3 + 1$, while $-f(x) = -x^3 - 1$. The constant does not change sign, so $f$ is neither even nor odd.
 [Read more](!#pitfall-judging-by-the-exponents-alone)]@`,
@@ -3460,6 +3482,8 @@ Calling $f(x) = x^3 + 1$ odd because its power is odd fails the test: $f(-x) = -
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-invertible-iff-bijective'} id="invertible-iff-bijective" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule1,
                   <div key={'unit-oneToOne'} dangerouslySetInnerHTML={{ __html: demoUnits.oneToOne }} />,
           `One-to-one is exactly the property an inverse needs.`,
         ]
@@ -3480,6 +3504,9 @@ Calling $f(x) = x^3 + 1$ odd because its power is odd fails the test: $f(-x) = -
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-inverse-of-bijection-bijective'} id="inverse-of-bijection-bijective" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-composition-one-to-one-onto'} id="composition-one-to-one-onto" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule2,
           <DiagramFrame
             key={'feature-matrix-properties-bijective-functions-matrix'}
             id="properties-bijective-functions-matrix"
@@ -3575,6 +3602,8 @@ Calling $f(x) = x^3 + 1$ odd because its power is odd fails the test: $f(-x) = -
         link:sectionsContent.obj10.link,
         content:[
           sectionsContent.obj10.content,
+          <Theorem key={'thm-extreme-value-theorem'} id="extreme-value-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj10.contentAfterRule3,
           <DiagramFrame
             key={'feature-matrix-properties-absolute-extrema-matrix'}
             id="properties-absolute-extrema-matrix"
@@ -3584,16 +3613,6 @@ Calling $f(x) = x^3 + 1$ odd because its power is odd fails the test: $f(-x) = -
           >
             <FeatureMatrix data={fm_obj10Table} />
           </DiagramFrame>,
-          <DiagramFrame
-            key={'obj10-theorem'}
-            id="extreme-value-theorem-card"
-            title="The Extreme Value Theorem"
-            source="/functions/properties"
-            before={`The theorem has two hypotheses. The card shows what each one rules out.`}
-            after={`With both hypotheses in place, the candidates are short: the turning points inside the interval and its two ends.`}
-          >
-            <TheoremCard data={evtCard} variant="card" theme={theoremTheme} />
-          </DiagramFrame>,
         ]
     },
     {
@@ -3602,6 +3621,8 @@ Calling $f(x) = x^3 + 1$ odd because its power is odd fails the test: $f(-x) = -
         link:sectionsContent.obj11.link,
         content:[
           sectionsContent.obj11.content,
+          <Theorem key={'thm-intermediate-value-theorem'} id="intermediate-value-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj11.contentAfterRule4,
           <GraphSteps key={'gs-threeBreaks'} steps={gsFigures.threeBreaks} caption={"One continuous graph, then the three kinds of break: a jump, a hole, an explosion to infinity."} calculatorHref="/functions/calculators/graphing-calculator" />,
           "Three different ways to break, and each one fails a different part of the definition. The first picture is the only one that could be drawn without lifting the pencil.", /* gs-remark: the closing words after the small graph */
         ]
@@ -3669,6 +3690,8 @@ Calling $f(x) = x^3 + 1$ odd because its power is odd fails the test: $f(-x) = -
         link:sectionsContent.obj16.link,
         content:[
           sectionsContent.obj16.content,
+          <Theorem key={'thm-multiplicity-crossing'} id="multiplicity-crossing" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj16.contentAfterRule5,
           <div key={'unit-multiplicity'} dangerouslySetInnerHTML={{ __html: demoUnits.multiplicity }} />,
           `Reading the multiplicities tells you how the graph meets the axis before you plot a single point.`,
         ]

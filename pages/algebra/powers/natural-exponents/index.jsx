@@ -22,6 +22,12 @@ import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "Where exponents begin: aⁿ as repeated multiplication. The page covers the definition and notation, how the sign behaves with negative bases, and the five laws for natural exponents (product, quotient, power of a power, of a product and of a quotient), with worked examples.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="22" font-family="Georgia,serif" font-size="14" fill="#042C53" text-anchor="middle" font-style="italic">2&#8308;</text><text x="40" y="42" font-family="Georgia,serif" font-size="9" fill="#042C53" text-anchor="middle" font-style="italic">2 &#183; 2 &#183; 2 &#183; 2 = 16</text><text x="40" y="64" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle">repeated multiplication</text></svg>`,
+}
+
 // FeatureMatrix 2026-11-14: replaces the table obj8Table ("Worked Examples"); converted from the table's own cells.
 const fm_obj8Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Expression","features":[{"id":"c1","name":"Approach (laws used)","type":"text"},{"id":"c2","name":"Result","type":"text"}],"items":[{"id":"r1","name":"3² · 3⁵","values":{"c1":"product: 3²⁺⁵","c2":"3⁷ = 2187"}},{"id":"r2","name":"x⁸ ⁄ x³","values":{"c1":"quotient: x$^{8 - 3}$","c2":"x⁵"}},{"id":"r3","name":"(2x³)⁴","values":{"c1":"power of a product + power of a power: 2⁴ · (x³)⁴","c2":"16 x¹²"}},{"id":"r4","name":"(a²b)³ ⁄ (a⁴b²)","values":{"c1":"power of a product to numerator, then quotient per variable","c2":"a² b"}},{"id":"r5","name":"(3x² ⁄ y)³ · y⁴","values":{"c1":"power of a quotient, then quotient with y⁴","c2":"27 x⁶ y"}}]};
 

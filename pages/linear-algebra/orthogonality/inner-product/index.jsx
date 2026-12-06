@@ -930,6 +930,12 @@ import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet
 import laOrthoNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/linear-algebra-orthogonality'
 import TheoremCard from '@/app/components/infographics/TheoremCard/TheoremCard'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "The inner product generalizes the dot product and brings length, distance and angle to any vector space. The page covers the dot product and its properties, length, distance and the angle between vectors, the Cauchy-Schwarz and triangle inequalities, general inner products with their three axioms, and the Pythagorean theorem.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="14" y1="50" x2="60.5" y2="50.0" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round"/><polygon points="62.0,50.0 58.2,51.8 58.2,48.2" fill="#185FA5"/><line x1="14" y1="50" x2="39.0541110623583" y2="19.1641710001744" stroke="#854F0B" stroke-width="1.6" stroke-linecap="round"/><polygon points="40.0,18.0 39.0,22.1 36.2,19.8" fill="#854F0B"/><path d="M24 50 A10 10 0 0 0 20.3 42.2" fill="none" stroke="#27500A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><text x="29" y="45" font-family="Georgia,serif" font-size="6.5" fill="#27500A" text-anchor="middle" font-style="italic">&#952;</text><text x="40" y="66" font-family="Georgia,serif" font-size="7.5" fill="#042C53" text-anchor="middle" font-style="italic">u &#183; v = |u||v| cos &#952;</text></svg>`,
+}
+
 // FeatureMatrix 2026-11-14: replaces the table obj10Table ("The Pythagorean Theorem"); converted from the table's own cells.
 const fm_obj10Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Relation","features":[{"id":"c1","name":"Statement","type":"text"},{"id":"c2","name":"When equality holds","type":"text"},{"id":"c3","name":"What it provides","type":"text"}],"items":[{"id":"r1","name":"Cauchy–Schwarz inequality","values":{"c1":"|⟨u, v⟩| ≤ ‖u‖ · ‖v‖","c2":"u and v are parallel (one is a scalar multiple of the other)","c3":"legitimacy of the angle formula: −1 ≤ cos θ ≤ 1; bounds on inner products in any inner product space"}},{"id":"r2","name":"Triangle inequality","values":{"c1":"‖u + v‖ ≤ ‖u‖ + ‖v‖","c2":"u and v point in the same direction (one is a non-negative multiple of the other)","c3":"the induced distance d(u, v) = ‖u − v‖ satisfies the metric axioms"}},{"id":"r3","name":"Pythagorean theorem","values":{"c1":"u ⊥ v ⟹ ‖u + v‖² = ‖u‖² + ‖v‖²","c2":"always (the statement is an equality, not an inequality, valid whenever u ⊥ v)","c3":"cross terms vanish; lengths add additively across orthogonal directions, making orthogonal decompositions clean"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
@@ -1742,7 +1748,8 @@ const schemas = {
       href: '/linear-algebra/visual-tools/vector-magnitude',
       linkText: 'magnitude visualizer',
     }),
-  };  // TheoremCard data (pythagorean-theorem-card); every fact is from the section text
+  };
+  // TheoremCard data (pythagorean-theorem-card); every fact is from the section text
   const pythagoreanCard = {
     header: { kicker: 'Inner product', title: 'The Pythagorean Theorem', lede: 'Click the hypothesis to see what it does and what breaks without it.' },
     theorem: {
@@ -2142,7 +2149,8 @@ export default function InnerProductPage({ pageTheorems, specialCasesData, proof
             related={false}
           >
             <FeatureMatrix data={fm_obj10Table} />
-          </DiagramFrame>,          <DiagramFrame
+          </DiagramFrame>,
+          <DiagramFrame
             key={'obj10-theorem'}
             id="pythagorean-theorem-card"
             title="The Pythagorean Theorem for vectors"

@@ -20,6 +20,12 @@ import BeforeAfter from '@/app/components/infographics/BeforeAfter/BeforeAfter'
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "Fractional exponents as another way to write roots. The page covers unit fraction exponents, general and negative rational exponents, converting between radical and exponent form, domain restrictions, the laws of exponents with rationals, and when each form is easier to use.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="26" font-family="Georgia,serif" font-size="12" fill="#042C53" text-anchor="middle" font-style="italic">a&#185;&#8260;&#8319; = &#8319;&#8730;a</text><text x="40" y="46" font-family="Georgia,serif" font-size="9" fill="#854F0B" text-anchor="middle" font-style="italic">a&#7504;&#8260;&#8319; = (&#8319;&#8730;a)&#7504;</text><text x="40" y="66" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle">two ways to write roots</text></svg>`,
+}
+
 // FeatureMatrix 2026-11-14: replaces the table obj9Table ("When to Use Which Form"); converted from the table's own cells.
 const fm_obj9Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Task","features":[{"id":"c1","name":"Preferred form","type":"text"},{"id":"c2","name":"Reason","type":"text"}],"items":[{"id":"r1","name":"Numerical evaluation","values":{"c1":"Radical","c2":"direct, intuitive: √16 reads as &ldquo;the square root of 16&rdquo;"}},{"id":"r2","name":"Expressing final answers","values":{"c1":"Radical","c2":"conventional notation in most contexts; the index is visually prominent"}},{"id":"r3","name":"Algebraic manipulation","values":{"c1":"Exponent","c2":"standard fraction arithmetic on the exponents"}},{"id":"r4","name":"Combining different indices","values":{"c1":"Exponent","c2":"a common denominator unifies them in one step"}},{"id":"r5","name":"[Solving radical equations](!/algebra/roots/equations)","values":{"c1":"Exponent","c2":"the same exponent laws apply; isolating the base is mechanical"}}]};
 

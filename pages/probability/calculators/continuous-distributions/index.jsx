@@ -353,6 +353,11 @@ import ExplanationDetails from '@/app/components/ExplanationDetails'
 import ToolDemoPlayer from '@/app/components/demo-player/ToolDemoPlayer'
 import { processContent } from '@/app/utils/contentProcessor'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "Probability calculators for the normal, exponential and continuous uniform distributions. Pick a query type, P(X < x), P(X > x) or a range P(x₁ < X < x₂), enter the parameters, and read the answer as a shaded area under the PDF curve, with z-scores for the normal distribution.",
+}
+
 // the three calculators of the frame (module scope, so the frame's tab state is not reset by a re-render)
 const CONTINUOUS_COMPONENTS = [
   { id: 1, name: 'Continuous Uniform Distribution Calculator', key: 'uniform', component: ContinuousUniformCalculator },

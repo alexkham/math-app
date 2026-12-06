@@ -282,6 +282,7 @@ export async function getStaticProps({ params }) {
 
   const viewConfig = {
     'markov': {
+      hubDescription: "An interactive view of Markov's inequality P(X ≥ a) ≤ E[X]/a across nine distributions. Move the threshold a and compare the bound with the actual tail probability, to see when the bound is close and when it is loose.",
       component: 'MarkovInequality',
       title: "Markov Inequality Visualizer - Interactive Probability Bounds | Learn Math Class",
       description: "Interactive Markov inequality tool showing P(X ≥ a) ≤ E[X]/a across 9 distributions. Compare bounds to actual tail probabilities in real time.",

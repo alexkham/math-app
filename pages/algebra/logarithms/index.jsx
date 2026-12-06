@@ -703,6 +703,12 @@ import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMa
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import FAQSection from '@/app/components/page-components/faq-component/FAQSection'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "The logarithm answers the question: to what power must the base be raised? The page goes from the definition and the restrictions on base and argument to key values, the inverse identities, common and natural logs, properties, rules, logarithmic equations and inequalities, and graphs.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="24" font-family="Georgia,serif" font-size="12" fill="#042C53" text-anchor="middle" font-style="italic">log&#8322; 8 = 3</text><text x="40" y="42" font-family="Georgia,serif" font-size="10" fill="#185FA5" text-anchor="middle" font-style="italic">&#8660;  2&#179; = 8</text><text x="40" y="66" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle">the exponent you need</text></svg>`,
+}
+
 // FeatureMatrix 2026-11-14: replaces the table obj2Table ("Restrictions on Base and Argument"); converted from the table's own cells.
 const fm_obj2Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Forbidden case","features":[{"id":"c1","name":"Why it fails","type":"text"},{"id":"c2","name":"Example of breakdown","type":"text"}],"items":[{"id":"r1","name":"Base a < 0","values":{"c1":"most non-integer exponents produce complex or undefined values","c2":"(−2)^(1⁄2) is not a real number"}},{"id":"r2","name":"Base a = 0","values":{"c1":"0ᶜ = 0 for every c > 0; no exponent yields any other output","c2":"log₀(5) has no solution"}},{"id":"r3","name":"Base a = 1","values":{"c1":"1ᶜ = 1 for every c; one logarithm would have to represent every number","c2":"log₁(7) is incoherent"}},{"id":"r4","name":"Argument b ≤ 0","values":{"c1":"aᶜ is positive when a > 0; cannot equal zero or a negative number","c2":"log₂(−4), log₃(0) undefined"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'

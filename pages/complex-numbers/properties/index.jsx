@@ -1352,6 +1352,12 @@ import TopDownTree from '@/app/components/infographics/TopDownTree/TopDownTree'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import ConceptCompare from '@/app/components/infographics/ConceptCompare/ConceptCompare'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "The rules that govern complex arithmetic: the field axioms, the properties of the conjugate, the modulus and the argument, the triangle inequality and algebraic closure. The page also shows what complex numbers lack compared with the reals, above all an order, with a summary of what each operation does to z̄, |z| and arg z.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="8" width="60" height="30" rx="4" fill="#ffffff" stroke="#185FA5" stroke-width="1.1"/><text x="40" y="20" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">&#8450; is a field</text><text x="40" y="32" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle">+, &#215;, inverses</text><rect x="10" y="44" width="60" height="18" rx="4" fill="#FDF0D5" stroke="#FAC775" stroke-width="1"/><text x="40" y="56" font-family="Georgia,serif" font-size="7" fill="#854F0B" text-anchor="middle" font-style="italic">no order: i &gt; 0 ?</text><text x="40" y="74" font-family="Georgia,serif" font-size="5.8" fill="#185FA5" text-anchor="middle">rules of complex arithmetic</text></svg>`,
+}
+
 // ConceptCompare (versus) 2026-11-18: replaces the table obj3Table (field axioms of the complex numbers: additive form and multiplicative form of each axiom group); cells taken from the table.
 const fieldAxiomsTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' }
 const fieldAxiomsCompare = {
@@ -1387,6 +1393,9 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 // FeatureMatrix 2026-11-14: replaces the table obj7Table ("Algebraic Closure"); converted from the table's own cells.
 const fm_obj7Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Question","features":[{"id":"c1","name":"ℝ (real numbers)","type":"text"},{"id":"c2","name":"ℂ (complex numbers)","type":"text"}],"items":[{"id":"r1","name":"Algebraically closed?","values":{"c1":"✗ No","c2":"✓ Yes"}},{"id":"r2","name":"Every non-constant polynomial has a root in the field?","values":{"c1":"Not always — e.g., x² + 1 = 0 has no real root","c2":"Always — guaranteed by the Fundamental Theorem of Algebra"}},{"id":"r3","name":"Degree-n polynomial factors completely into n linear factors?","values":{"c1":"Not always (some factors remain irreducible quadratics)","c2":"Always: p(z) = aₙ(z − r₁)(z − r₂)⋯(z − rₙ)"}},{"id":"r4","name":"Number of roots of a degree-n polynomial","values":{"c1":"0 to n","c2":"exactly n (counting multiplicity)"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary: Operation Effects on Conjugate, Modulus, and Argument"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Operation","features":[{"id":"c1","name":"Conjugate behaves as…","type":"text"},{"id":"c2","name":"Modulus behaves as…","type":"text"},{"id":"c3","name":"Argument behaves as…","type":"text"}],"items":[{"id":"r1","name":"Sum z₁ + z₂","values":{"c1":"z̄₁ + z̄₂","c2":"|z₁ + z₂| ≤ |z₁| + |z₂| (triangle inequality)","c3":"no simple rule"}},{"id":"r2","name":"Difference z₁ − z₂","values":{"c1":"z̄₁ − z̄₂","c2":"|z₁ − z₂| ≥ |&thinsp;|z₁| − |z₂|&thinsp;| (reverse triangle inequality)","c3":"no simple rule"}},{"id":"r3","name":"Product z₁ · z₂","values":{"c1":"z̄₁ · z̄₂","c2":"|z₁| · |z₂|","c3":"arg(z₁) + arg(z₂)"}},{"id":"r4","name":"Quotient z₁ / z₂","values":{"c1":"z̄₁ / z̄₂","c2":"|z₁| / |z₂|","c3":"arg(z₁) − arg(z₂)"}},{"id":"r5","name":"Power zⁿ","values":{"c1":"(z̄)ⁿ","c2":"|z|ⁿ","c3":"n · arg(z) (De Moivre)"}},{"id":"r6","name":"Conjugation z̄","values":{"c1":"z (double conjugate)","c2":"|z| (unchanged)","c3":"−arg(z)"}}]};
@@ -1409,6 +1418,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/complex-numbers/properties')
 
   const keyWords = [
   "complex number properties",
@@ -2366,7 +2377,8 @@ The real numbers are ordered. Given distinct $a, b \\in \\mathbb{R}$, either $a 
 
 No such ordering exists for $\\mathbb{C}$.
 
-@academic[rule_theorem_plain:There is no way to define "$<$" on complex numbers that remains consistent with the field operations.]@
+`,
+  contentAfterRule1: `
 
 ## Why Ordering Fails
 
@@ -2718,6 +2730,7 @@ const schemas = {
 
   return {
   props:{
+    pageTheorems,
     pitfallData,
     complexOperationProperties,
     complexPropertyTree,
@@ -2742,7 +2755,9 @@ const schemas = {
    }
 
 
-export default function PropertiesPage({ pitfallData,complexOperationProperties, complexPropertyTree, 
+const THEOREM_COMPONENTS = { MatrixSteps, PlaneVectors }
+
+export default function PropertiesPage({ pageTheorems, pitfallData,complexOperationProperties, complexPropertyTree, 
   seoData,
   sectionsContent,
   introContent,
@@ -2856,6 +2871,8 @@ export default function PropertiesPage({ pitfallData,complexOperationProperties,
         link:sectionsContent.obj2.link,
         content:[
           <ConceptIntro key={'obj2-intro'} data={conceptIntro} />,
+          <Theorem key={'thm-c-field'} id="c-field" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-c-from-extension'} id="c-from-extension" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {
@@ -2881,6 +2898,7 @@ export default function PropertiesPage({ pitfallData,complexOperationProperties,
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-conjugate-properties'} id="conjugate-properties" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {
@@ -2889,6 +2907,7 @@ export default function PropertiesPage({ pitfallData,complexOperationProperties,
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-modulus-properties'} id="modulus-properties" data={pageTheorems} components={THEOREM_COMPONENTS} />,
                   <div key={'unit-modulus'} dangerouslySetInnerHTML={{ __html: demoUnits.modulus }} />,
           `Each property of the modulus is a statement about lengths in the plane.`,
         ]
@@ -2909,6 +2928,7 @@ export default function PropertiesPage({ pitfallData,complexOperationProperties,
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-fundamental-theorem'} id="fundamental-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'feature-matrix-properties-algebraic-closure-matrix'}
             id="properties-algebraic-closure-matrix"
@@ -2926,6 +2946,8 @@ export default function PropertiesPage({ pitfallData,complexOperationProperties,
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-no-order-on-c'} id="no-order-on-c" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule1,
         ]
     },
     {

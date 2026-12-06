@@ -2579,6 +2579,12 @@ import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
 import SetDiagram from '@/app/components/infographics/SetDiagram/SetDiagram'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "Cardinality measures the size of a set. The page covers finite and infinite sets, countable sets such as the integers and rationals, uncountable sets such as the reals with Cantor's diagonal argument, cardinality notation, and how to compare the sizes of infinite sets.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><ellipse cx="40" cy="30" rx="26" ry="16" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.2"/><circle cx="24" cy="30" r="4.5" fill="#85B7EB" stroke="#0C447C" stroke-width="1"/><circle cx="35" cy="30" r="4.5" fill="#FAC775" stroke="#854F0B" stroke-width="1"/><circle cx="46" cy="30" r="4.5" fill="#97C459" stroke="#27500A" stroke-width="1"/><circle cx="57" cy="30" r="4.5" fill="#E6F1FB" stroke="#185FA5" stroke-width="1"/><text x="40" y="62" font-family="Georgia,serif" font-size="11" fill="#042C53" text-anchor="middle" font-style="italic">|A| = 4</text><text x="40" y="75" font-family="Georgia,serif" font-size="5.5" fill="#185FA5" text-anchor="middle">finite, countable, uncountable</text></svg>`,
+}
+
 // SetDiagram (count) 2026-11-15: the Finite Sets example, A = {1, 2, 3, 4}, B = {2, 4, 5}, C = {4, 5, 6}.
 // Term values are the page's; region sizes follow from the three sets (only A: 1, 3; A and B: 2; B and C: 5; only C: 6; all three: 4).
 const setDiagramTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309', circle: '#06357A', setLabel: '#06357A', hatch: '#06357A', pickInk: '#B45309' };
@@ -2605,8 +2611,10 @@ import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaShee
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import setTheoryNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/set-theory'
-import TheoremCard from '@/app/components/infographics/TheoremCard/TheoremCard'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary: A Hierarchy of Cardinalities"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Cardinality","features":[{"id":"c1","name":"Description","type":"text"},{"id":"c2","name":"Representative set(s)","type":"text"}],"items":[{"id":"r1","name":"0","values":{"c1":"empty","c2":"∅ (the only set with this cardinality)"}},{"id":"r2","name":"finite n (n ∈ ℕ)","values":{"c1":"bounded element count","c2":"{1, 2, ..., n}; the English alphabet (n = 26)"}},{"id":"r3","name":"ℵ₀ (aleph-null)","values":{"c1":"countably infinite — the smallest infinite cardinality","c2":"ℕ, ℤ, ℚ; the even integers"}},{"id":"r4","name":"𝔠 = 2$^{ℵ₀}$ (continuum)","values":{"c1":"uncountable; the size of the real line","c2":"ℝ; any interval (a, b); 𝒫(ℕ)"}},{"id":"r5","name":"2$^{𝔠}$, 2$^{(2^{𝔠})}$, ...","values":{"c1":"strictly larger uncountable cardinalities (by Cantor's theorem)","c2":"𝒫(ℝ); 𝒫(𝒫(ℝ)); the hierarchy continues without end"}}]};
@@ -2640,6 +2648,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/set-theory/cardinality')
 const keyWords = [
   "cardinality of sets",
   "cardinality definition",
@@ -2837,21 +2847,13 @@ Examples of finite sets:
 
 - Any [subset](!/set-theory/subsets) of a finite set is finite
 
-The cardinality of a finite union of finite sets satisfies the inclusion-exclusion principle:
-
-@academic[formula_callout:Inclusion-Exclusion - Two Sets
-$$|A \\cup B| = |A| + |B| - |A \\cap B|$$
-/set-theory/formulas#inclusion-exclusion_-_two_sets]@
-
+The cardinality of a finite union of finite sets satisfies the inclusion-exclusion principle:`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all set theory formulas
 /set-theory/formulas]@
 
-The correction term $|A \\cap B|$ accounts for elements counted twice when the sets overlap. The pattern extends to three sets by alternating between adding singles, subtracting pairwise intersections, and adding back the triple intersection:
-
-@academic[formula_callout:Inclusion-Exclusion - Three Sets
-$$|A \\cup B \\cup C| = |A| + |B| + |C| - |A \\cap B| - |A \\cap C| - |B \\cap C| + |A \\cap B \\cap C|$$
-/set-theory/formulas#inclusion-exclusion_-_three_sets]@
-
+The correction term $|A \\cap B|$ accounts for elements counted twice when the sets overlap. The pattern extends to three sets by alternating between adding singles, subtracting pairwise intersections, and adding back the triple intersection:`,
+  contentAfterRule2AfterRule3: `
 @academic[formulas_link:Browse all set theory formulas
 /set-theory/formulas]@
 
@@ -2862,12 +2864,8 @@ Stopping after the pairs gives $4 + 3 + 3 - 2 - 1 - 2 = 5$: the element 4 is add
 @academic[example:Example
 For a concrete case, take $A = \\{1, 2, 3, 4\\}$, $B = \\{2, 4, 5\\}$ and $C = \\{4, 5, 6\\}$. The singles are $4$, $3$ and $3$, and the pairwise intersections $\\{2, 4\\}$, $\\{4\\}$ and $\\{4, 5\\}$ have sizes $2$, $1$ and $2$. The element $4$ is the only one that lies in all three sets. The union is $\\{1, 2, 3, 4, 5, 6\\}$, with six elements, and each of the seven terms of the formula uses one of these counts.]@
 
-When the sets share no elements, the correction terms vanish and the cardinality simply adds:
-
-@academic[formula_callout:Cardinality of Disjoint Union
-$$|A \\cup B| = |A| + |B| \\quad \\text{when } A \\cap B = \\emptyset$$
-/set-theory/formulas#cardinality_of_disjoint_union]@
-
+When the sets share no elements, the correction terms vanish and the cardinality simply adds:`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all set theory formulas
 /set-theory/formulas]@
     `,
@@ -2934,7 +2932,8 @@ Walking the diagonals of the grid gives the start of such a list: $1, \\frac{1}{
 
 A set is called countable if it is either finite or countably infinite. Some authors reserve "countable" for countably infinite sets only — context determines the convention.
 
-@academic[rule_theorem_plain:The union of countably many countable sets remains countable.]@
+`,
+  contentAfterRule4: `
 
 This is why $\\mathbb{Q}$ is countable: it is a countable union of countable sets (rationals with each fixed denominator).
     `,
@@ -2947,7 +2946,8 @@ This is why $\\mathbb{Q}$ is countable: it is a countable union of countable set
     content: `
 A set is uncountable if it is infinite but not countable — its elements cannot be listed in a sequence that covers them all.
 
-@academic[rule_theorem_plain:The real numbers $\\mathbb{R}$ are uncountable.]@
+`,
+  contentAfterRule5: `
 
 
 Cantor's diagonal argument proves this: assume a listing of all real numbers between $0$ and $1$ exists. Construct a new number by making its $n$-th decimal digit different from the $n$-th digit of the $n$-th number in the list, using only digits other than $0$ and $9$ so that no number with two decimal forms (such as $0.4999\\ldots = 0.5$) can slip through. This new number differs from every listed number, contradicting the assumption that the list was complete.
@@ -3013,15 +3013,11 @@ Taking the injection $n \\mapsto n$ from $\\mathbb{N}$ into $\\mathbb{Q}$, which
 
 Sending each natural number to itself is an injection from $\\mathbb{N}$ into $\\mathbb{Z}$, so $|\\mathbb{N}| \\leq |\\mathbb{Z}|$. In the opposite direction, giving each integer its position in the listing $0, 1, -1, 2, -2, \\ldots$ from the section on countable sets is an injection from $\\mathbb{Z}$ into $\\mathbb{N}$, so $|\\mathbb{Z}| \\leq |\\mathbb{N}|$ as well. Two sets with injections running both ways are exactly the situation of the theorem below.
 
-@academic[rule_theorem:Cantor–Schröder–Bernstein Theorem
-The Cantor-Schröder-Bernstein theorem states: if $|A| \\leq |B|$ and $|B| \\leq |A|$, then $|A| = |B|$.]@
+`,
+  contentAfterRule6: `
 
-Cantor's theorem establishes a fundamental inequality for any set $A$:
-
-@academic[formula_callout:Cantor Theorem
-$$|A| < |\\mathcal{P}(A)|$$
-/set-theory/formulas#cantor_theorem]@
-
+Cantor's theorem establishes a fundamental inequality for any set $A$:`,
+  contentAfterRule6AfterRule7: `
 @academic[formulas_link:Browse all set theory formulas
 /set-theory/formulas]@
 
@@ -3368,6 +3364,7 @@ const schemas = {
 
   return {
   props: {
+    pageTheorems,
     formulaSummaryData,
     pitfallData,
       csbCard,
@@ -3397,7 +3394,9 @@ const hierarchyTheme = { title: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
 const theoremTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' }
 
-export default function CardinalityPage({ formulaSummaryData, pitfallData,csbCard, cardinalityLevels, seoData, sectionsContent, introContent, obj5Table, obj6Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { MatrixSteps, VennRegions }
+
+export default function CardinalityPage({ pageTheorems,  formulaSummaryData, pitfallData,csbCard, cardinalityLevels, seoData, sectionsContent, introContent, obj5Table, obj6Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -3495,6 +3494,12 @@ Reading $|\\{\\emptyset\\}|$ as $0$, or $|\\{\\{1, 2\\}, 3\\}|$ as $3$, counts w
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-inclusion-exclusion-two'} id="inclusion-exclusion-two" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule2,
+          <Theorem key={'thm-inclusion-exclusion-three'} id="inclusion-exclusion-three" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule2AfterRule3,
+          <Theorem key={'thm-disjoint-union-count'} id="disjoint-union-count" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
           <div key={'unit-inclusion-exclusion'} dangerouslySetInnerHTML={{ __html: demoUnits.inclusionExclusion }} />,
           <DiagramFrame
             key={'set-diagram-three-set-count'}
@@ -3525,6 +3530,8 @@ Reading $|\\{\\emptyset\\}|$ as $0$, or $|\\{\\{1, 2\\}, 3\\}|$ as $3$, counts w
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-countable-union-countable'} id="countable-union-countable" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule4,
           <div key={'unit-countingRationals'} dangerouslySetInnerHTML={{ __html: demoUnits.countingRationals }} />,
           `A set is countable precisely when some walk like this reaches every one of its elements.`,
         ]
@@ -3538,6 +3545,8 @@ Reading $|\\{\\emptyset\\}|$ as $0$, or $|\\{\\{1, 2\\}, 3\\}|$ as $3$, counts w
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-reals-uncountable'} id="reals-uncountable" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule5,
           <div key={'unit-cantorDiagonal'} dangerouslySetInnerHTML={{ __html: demoUnits.cantorDiagonal }} />,
           `Whatever list is proposed, the diagonal construction produces a real number it leaves out.`,
           `@academic[punchline:No list can hold every real number: some infinities are strictly larger than others.]@`,
@@ -3584,6 +3593,10 @@ Reading $|\\{\\emptyset\\}|$ as $0$, or $|\\{\\{1, 2\\}, 3\\}|$ as $3$, counts w
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-cantor-schroeder-bernstein'} id="cantor-schroeder-bernstein" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule6,
+          <Theorem key={'thm-cantor-theorem'} id="cantor-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule6AfterRule7,
           <DiagramFrame
             key={'feature-matrix-cardinality-comparing-cardinalities-matrix'}
             id="cardinality-comparing-cardinalities-matrix"
@@ -3594,16 +3607,6 @@ Reading $|\\{\\emptyset\\}|$ as $0$, or $|\\{\\{1, 2\\}, 3\\}|$ as $3$, counts w
             <FeatureMatrix data={fm_obj6Table} />
           </DiagramFrame>,
           `@academic[punchline:Infinite sizes are settled by pairings, not by appearances, and there is always a bigger one.]@`,
-          <DiagramFrame
-            key={'obj6-theorem'}
-            id="cantor-schroder-bernstein-card"
-            title="The Cantor–Schröder–Bernstein Theorem"
-            source="/set-theory/cardinality"
-            before={`Two injections running in opposite directions are enough. The card states the theorem hypothesis by hypothesis.`}
-            after={`This is how $|\\mathbb{N}| = |\\mathbb{Z}|$ follows from the two injections above without building the bijection by hand.`}
-          >
-            <TheoremCard data={csbCard} variant="card" theme={theoremTheme} />
-          </DiagramFrame>,
         ]
     },
     {

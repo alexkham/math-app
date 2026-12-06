@@ -21,6 +21,12 @@ import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet
 import sequencesNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/algebra-sequences'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "Sequences and the patterns behind them. The page covers notation, explicit and recursive definitions, then the main families: arithmetic, geometric and harmonic sequences, Fibonacci numbers, triangular and square numbers and prime numbers, with a formula summary.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="10" y1="58" x2="70" y2="58" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><rect x="11.0" y="54.61538461538461" width="6.571428571428571" height="3.384615384615385" rx="1" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="19.57142857142857" y="54.61538461538461" width="6.571428571428571" height="3.384615384615385" rx="1" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="28.142857142857142" y="51.230769230769226" width="6.571428571428571" height="6.76923076923077" rx="1" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="36.714285714285715" y="47.84615384615385" width="6.571428571428571" height="10.153846153846155" rx="1" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="45.285714285714285" y="41.07692307692308" width="6.571428571428571" height="16.923076923076923" rx="1" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="53.857142857142854" y="30.92307692307692" width="6.571428571428571" height="27.07692307692308" rx="1" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="62.42857142857143" y="14.0" width="6.571428571428571" height="44.0" rx="1" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><text x="40" y="72" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">a&#8321;, a&#8322;, a&#8323;, &#8230;</text></svg>`,
+}
+
 
 // Skills list 2026-11-14: every skill links to its how-to page in the Methods tier.
 const skillsToLearn = {

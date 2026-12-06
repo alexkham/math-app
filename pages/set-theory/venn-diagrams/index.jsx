@@ -310,7 +310,7 @@
 
 // 3. If the shaded regions match exactly, the identity holds
 
-// Verifying [De Morgan's law](!/set-theory/rules#de-morgans-laws) $(A \\cup B)^c = A^c \\cap B^c$:
+// Verifying [De Morgan's law](!/set-theory/rules#de-morgan-union) $(A \\cup B)^c = A^c \\cap B^c$:
 
 // - Left side: shade $A \\cup B$ (both circles), then take the complement (shade everything outside)
 
@@ -318,7 +318,7 @@
 
 // - Both sides produce the same shaded region — the area outside both circles
 
-// Verifying the [distributive law](!/set-theory/rules#distributive-laws) $A \\cap (B \\cup C) = (A \\cap B) \\cup (A \\cap C)$:
+// Verifying the [distributive law](!/set-theory/rules#intersection-distributes-over-union) $A \\cap (B \\cup C) = (A \\cap B) \\cup (A \\cap C)$:
 
 // - Left side: shade $B \\cup C$, then restrict to the part inside $A$
 
@@ -784,8 +784,17 @@ import threeSetsVennDiagrams from '@/app/components/venn-diagrams/3-sets/threeSe
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import demoUnitFrame from '@/app/components/demo-unit/demoUnitFrame'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
+
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "How to draw and read Venn diagrams for two and three sets. The page shows how to shade the regions for union, intersection, complement and difference, and how to use the diagrams to check set identities such as De Morgan's laws.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="28" r="15" fill="#85B7EB" fill-opacity="0.28"/><circle cx="48" cy="28" r="15" fill="#97C459" fill-opacity="0.28"/><circle cx="40" cy="42" r="15" fill="#FAC775" fill-opacity="0.28"/><path d="M40 15.6 A15 15 0 0 1 47.5 41 A15 15 0 0 1 32.5 41 A15 15 0 0 1 40 15.6 Z" fill="none"/><defs><clipPath id="stc1"><circle cx="32" cy="28" r="15"/></clipPath><clipPath id="stc2"><circle cx="48" cy="28" r="15"/></clipPath></defs><g clip-path="url(#stc1)"><g clip-path="url(#stc2)"><circle cx="40" cy="42" r="15" fill="#854F0B" fill-opacity="0.75"/></g></g><circle cx="32" cy="28" r="15" fill="none" stroke="#0C447C" stroke-width="1"/><circle cx="48" cy="28" r="15" fill="none" stroke="#27500A" stroke-width="1"/><circle cx="40" cy="42" r="15" fill="none" stroke="#854F0B" stroke-width="1"/><text x="22" y="20" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">A</text><text x="58" y="20" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">B</text><text x="40" y="66" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">C</text><text x="40" y="76" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle" font-style="italic">A &#8745; B &#8745; C</text></svg>`,
+}
 
 // FeatureMatrix 2026-11-14: replaces the table obj3Table ("Three-Set Venn Diagrams"); converted from the table's own cells.
 const fm_obj3Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Region (formal)","features":[{"id":"c1","name":"In A? In B? In C?","type":"text"},{"id":"c2","name":"Description","type":"text"}],"items":[{"id":"r1","name":"A ∩ B ∩ C","values":{"c1":"✓ ✓ ✓","c2":"central region — in all three sets"}},{"id":"r2","name":"A ∩ B ∩ C$^{c}$","values":{"c1":"✓ ✓ ✗","c2":"in A and B but not C"}},{"id":"r3","name":"A ∩ C ∩ B$^{c}$","values":{"c1":"✓ ✗ ✓","c2":"in A and C but not B"}},{"id":"r4","name":"B ∩ C ∩ A$^{c}$","values":{"c1":"✗ ✓ ✓","c2":"in B and C but not A"}},{"id":"r5","name":"A ∩ B$^{c}$ ∩ C$^{c}$","values":{"c1":"✓ ✗ ✗","c2":"in A only"}},{"id":"r6","name":"B ∩ A$^{c}$ ∩ C$^{c}$","values":{"c1":"✗ ✓ ✗","c2":"in B only"}},{"id":"r7","name":"C ∩ A$^{c}$ ∩ B$^{c}$","values":{"c1":"✗ ✗ ✓","c2":"in C only"}},{"id":"r8","name":"A$^{c}$ ∩ B$^{c}$ ∩ C$^{c}$","values":{"c1":"✗ ✗ ✗","c2":"outside all three circles"}}]};
@@ -814,6 +823,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/set-theory/venn-diagrams')
 const keyWords = [
   "venn diagram",
   "venn diagram sets",
@@ -1151,7 +1162,7 @@ Venn diagrams provide a visual method for verifying [set identities](!/set-theor
 3. If the shaded regions match exactly, the identity holds
 
 @academic[example:Example
-Verifying [De Morgan's law](!/set-theory/rules#de-morgans-laws) $(A \\cup B)^c = A^c \\cap B^c$:
+Verifying [De Morgan's law](!/set-theory/rules#de-morgan-union) $(A \\cup B)^c = A^c \\cap B^c$:
 
 - Left side: shade $A \\cup B$ (both circles), then take the complement (shade everything outside)
 
@@ -1166,7 +1177,7 @@ Writing $(A \\cup B)^c = A^c \\cup B^c$ moves the complement inside but keeps th
 The two sides of the law build the same region in a different order. The left side combines the two sets first and takes a single complement at the end. The right side takes the complement of each set first and combines the two complements afterwards. Identities that move a complement inside brackets are where a side-by-side shading helps most, because each side can be shaded step by step and compared region by region.
 
 @academic[example:Example
-Verifying the [distributive law](!/set-theory/rules#distributive-laws) $A \\cap (B \\cup C) = (A \\cap B) \\cup (A \\cap C)$:
+Verifying the [distributive law](!/set-theory/rules#intersection-distributes-over-union) $A \\cap (B \\cup C) = (A \\cap B) \\cup (A \\cap C)$:
 
 - Left side: shade $B \\cup C$, then restrict to the part inside $A$
 
@@ -1427,6 +1438,7 @@ const schemas = {
 
   return {
   props: {
+    pageTheorems,
     verifyIdentitySteps,
     shadingSteps,
     pitfallData,
@@ -1450,7 +1462,9 @@ const schemas = {
    }
 
 
-export default function VennDiagramsPage({ verifyIdentitySteps, shadingSteps, pitfallData,demoUnits, seoData, sectionsContent, introContent, obj2Table, obj3Table, faqQuestions, schemas, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { MatrixSteps, VennRegions }
+
+export default function VennDiagramsPage({ pageTheorems,  verifyIdentitySteps, shadingSteps, pitfallData,demoUnits, seoData, sectionsContent, introContent, obj2Table, obj3Table, faqQuestions, schemas, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1610,6 +1624,8 @@ Ellipses and other closed curves do give Venn diagrams for four, five and more s
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-de-morgan-union'} id="de-morgan-union" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-intersection-distributes-over-union'} id="intersection-distributes-over-union" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'obj5-procedure'}
             id="verify-identity-steps"

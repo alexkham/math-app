@@ -230,6 +230,11 @@ import ToolDemoPlayer from '@/app/components/demo-player/ToolDemoPlayer'
 import { processContent } from '@/app/utils/contentProcessor'
 import ToolLinks from '@/app/components/graph-studio/pages/ToolLinks.jsx'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "A calculator for three events A, B and C. Enter what you know and it fills all eight regions of the three-circle Venn diagram with inclusion-exclusion, checks that the values obey the axioms, finds pairwise and conditional probabilities, and tells you whether the events are independent or mutually exclusive.",
+}
+
 
 /* calculators-mesh: finished 2026-10-17 with session-docs/methodology/linking/calculators-mesh/calculators-mesh-instructions-v1.md.
    Registry entry "/probability/calculators/three-events" in calculators-mesh-registry.json (same folder): 6 usage sections, each with a demo; 5 panel notes; 16 sections with fixed slug ids.

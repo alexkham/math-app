@@ -506,6 +506,11 @@ import ToolDemoPlayer from '@/app/components/demo-player/ToolDemoPlayer'
 import { processContent } from '@/app/utils/contentProcessor'
 import { getRelatedTools } from '@/app/utils/getRelatedTools'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "Build a piecewise function from two formulas and a break point. Move the break, lift one piece, choose open or closed endpoints, and watch the tool decide what happens at the seam: a continuous join, a jump, or a removable hole, with the value at the break shown.",
+}
+
 
 export async function getStaticProps(){
 

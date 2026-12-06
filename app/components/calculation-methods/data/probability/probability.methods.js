@@ -88,6 +88,7 @@ const probabilityMethods = {
     {
       id: 'sample-space',
       slug: 'sample-space',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="10" width="64" height="36" rx="4" fill="#ffffff" stroke="#185FA5" stroke-width="1.1"/><text x="16" y="24" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">HH</text><text x="32" y="24" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">HT</text><text x="48" y="24" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">TH</text><text x="64" y="24" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">TT</text><text x="40" y="62" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">&#937; = {HH, HT, TH, TT}</text><text x="40" y="74" font-family="Georgia,serif" font-size="6.2" fill="#185FA5" text-anchor="middle">list every outcome</text></svg>`,
       name: 'How to list a sample space',
       description: 'Write down every possible outcome of an experiment with a list, a grid or a tree, then count it.',
       uses: ['outcomes', 'grid', 'tree diagram'],
@@ -214,6 +215,7 @@ const probabilityMethods = {
     {
       id: 'classical-probability',
       slug: 'classical-probability',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="24" font-family="Georgia,serif" font-size="10" fill="#042C53" text-anchor="middle" font-style="italic">P(A) = |A| / |&#937;|</text><circle cx="14.0" cy="42" r="4" fill="#FAC775" stroke="#854F0B" stroke-width="1"/><circle cx="24.4" cy="42" r="4" fill="#FAC775" stroke="#854F0B" stroke-width="1"/><circle cx="34.8" cy="42" r="4" fill="#D3D1C7" stroke="#B4B2A9" stroke-width="1"/><circle cx="45.2" cy="42" r="4" fill="#D3D1C7" stroke="#B4B2A9" stroke-width="1"/><circle cx="55.6" cy="42" r="4" fill="#D3D1C7" stroke="#B4B2A9" stroke-width="1"/><circle cx="66.0" cy="42" r="4" fill="#D3D1C7" stroke="#B4B2A9" stroke-width="1"/><text x="40" y="64" font-family="Georgia,serif" font-size="9" fill="#854F0B" text-anchor="middle" font-style="italic">= 2/6</text></svg>`,
       name: 'How to find a probability by counting outcomes',
       description: 'Equally likely outcomes: count the favorable ones, count all of them, divide.',
       uses: ['classical probability', 'complement rule', 'combinations'],
@@ -340,6 +342,7 @@ const probabilityMethods = {
     {
       id: 'conditional-probability',
       slug: 'conditional-probability',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="8" width="68" height="44" rx="3" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.8"/><circle cx="32" cy="30" r="15" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.2"/><defs><clipPath id="mpcB"><circle cx="48" cy="30" r="15"/></clipPath></defs><g clip-path="url(#mpcB)"><circle cx="32" cy="30" r="15" fill="#FAC775"/></g><circle cx="32" cy="30" r="15" fill="none" stroke="#185FA5" stroke-width="1.2"/><circle cx="48" cy="30" r="15" fill="none" stroke="#854F0B" stroke-width="1.4"/><text x="40" y="66" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">P(A|B) = P(A&#8745;B)/P(B)</text></svg>`,
       name: 'How to find a conditional probability',
       description: 'The probability of A given B: divide the overlap by the probability of the condition.',
       uses: ['conditional probability formula', 'restricted sample space'],
@@ -460,6 +463,7 @@ const probabilityMethods = {
     {
       id: 'independence-test',
       slug: 'independence-test',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="28" r="14" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.2"/><circle cx="56" cy="28" r="14" fill="#E9F3DD" stroke="#27500A" stroke-width="1.2"/><text x="24" y="31" font-family="Georgia,serif" font-size="9" fill="#042C53" text-anchor="middle" font-style="italic">A</text><text x="56" y="31" font-family="Georgia,serif" font-size="9" fill="#042C53" text-anchor="middle" font-style="italic">B</text><text x="40" y="58" font-family="Georgia,serif" font-size="7.5" fill="#042C53" text-anchor="middle" font-style="italic">P(A&#8745;B) = P(A)P(B)?</text><text x="40" y="72" font-family="Georgia,serif" font-size="6.2" fill="#185FA5" text-anchor="middle">compare both sides</text></svg>`,
       name: 'How to test whether two events are independent',
       description: 'Compare the probability of both with the product of the single probabilities.',
       uses: ['independence formula', 'conditional probability'],
@@ -580,6 +584,7 @@ const probabilityMethods = {
     {
       id: 'multiplication-rule-dependent',
       slug: 'multiplication-rule-dependent',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="18" width="70" height="30" rx="4" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.9"/><text x="40" y="27.5" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">P(A &#8745; B)</text><text x="40" y="40.5" font-family="Georgia,serif" font-size="7.529411764705882" fill="#042C53" text-anchor="middle" font-style="italic">= P(A) &#183; P(B | A)</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">second draw depends on first</text></svg>`,
       name: 'How to find the probability of A and B for dependent events',
       description: 'Multiply the first probability by the second one, worked out after the first has happened.',
       uses: ['multiplication rule', 'chain rule', 'conditional probability'],
@@ -700,6 +705,7 @@ const probabilityMethods = {
     {
       id: 'total-probability',
       slug: 'total-probability',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="64" height="40" rx="3" fill="#ffffff" stroke="#185FA5" stroke-width="1"/><line x1="29" y1="8" x2="29" y2="48" stroke="#185FA5" stroke-width="1" stroke-linecap="round"/><line x1="51" y1="8" x2="51" y2="48" stroke="#185FA5" stroke-width="1" stroke-linecap="round"/><ellipse cx="40" cy="28" rx="26" ry="9" fill="#FAC775" fill-opacity="0.6" stroke="#854F0B" stroke-width="1.1"/><line x1="29" y1="8" x2="29" y2="48" stroke="#185FA5" stroke-width="1" stroke-linecap="round"/><line x1="51" y1="8" x2="51" y2="48" stroke="#185FA5" stroke-width="1" stroke-linecap="round"/><text x="40" y="62" font-family="Georgia,serif" font-size="6.8" fill="#042C53" text-anchor="middle" font-style="italic">P(B) = &#931; P(B|A&#7522;)P(A&#7522;)</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">split into cases</text></svg>`,
       name: 'How to use the law of total probability',
       description: 'Split into cases, find the chance of the event in each case, weight by the case and add.',
       uses: ['law of total probability', 'multiplication rule'],
@@ -806,6 +812,7 @@ const probabilityMethods = {
     {
       id: 'bayes-theorem',
       slug: 'bayes-theorem',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="12" width="28" height="16" rx="3" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.9"/><text x="20" y="23" font-family="Georgia,serif" font-size="7.5" fill="#042C53" text-anchor="middle" font-style="italic">P(B|A)</text><rect x="46" y="12" width="28" height="16" rx="3" fill="#FDF0D5" stroke="#854F0B" stroke-width="0.9"/><text x="60" y="23" font-family="Georgia,serif" font-size="7.5" fill="#042C53" text-anchor="middle" font-style="italic">P(A|B)</text><path d="M34 20 L44 20" fill="none" stroke="#185FA5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="44,17 44,23 48,20" fill="#185FA5"/><text x="40" y="46" font-family="Georgia,serif" font-size="7.5" fill="#042C53" text-anchor="middle" font-style="italic">P(B|A)P(A) / P(B)</text><text x="40" y="66" font-family="Georgia,serif" font-size="6.4" fill="#185FA5" text-anchor="middle">reverse the condition</text></svg>`,
       name: "How to use Bayes' theorem",
       description: 'Reverse a conditional probability: from P(evidence given cause) to P(cause given evidence).',
       uses: ["Bayes' theorem", 'law of total probability'],
@@ -933,6 +940,7 @@ const probabilityMethods = {
     {
       id: 'tree-diagrams',
       slug: 'tree-diagrams',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="32" r="2.4" fill="#042C53"/><line x1="10" y1="32" x2="36" y2="16" stroke="#185FA5" stroke-width="1.2" stroke-linecap="round"/><circle cx="36" cy="16" r="2.2" fill="#185FA5"/><text x="20" y="14" font-family="Georgia,serif" font-size="5.5" fill="#185FA5" text-anchor="middle">0.6</text><line x1="36" y1="16" x2="64" y2="9" stroke="#B5D4F4" stroke-width="1" stroke-linecap="round"/><circle cx="64" cy="9" r="2" fill="#854F0B"/><line x1="36" y1="16" x2="64" y2="23" stroke="#B5D4F4" stroke-width="1" stroke-linecap="round"/><circle cx="64" cy="23" r="2" fill="#27500A"/><line x1="10" y1="32" x2="36" y2="48" stroke="#185FA5" stroke-width="1.2" stroke-linecap="round"/><circle cx="36" cy="48" r="2.2" fill="#185FA5"/><text x="20" y="56" font-family="Georgia,serif" font-size="5.5" fill="#185FA5" text-anchor="middle">0.4</text><line x1="36" y1="48" x2="64" y2="41" stroke="#B5D4F4" stroke-width="1" stroke-linecap="round"/><circle cx="64" cy="41" r="2" fill="#854F0B"/><line x1="36" y1="48" x2="64" y2="55" stroke="#B5D4F4" stroke-width="1" stroke-linecap="round"/><circle cx="64" cy="55" r="2" fill="#27500A"/><text x="40" y="72" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">multiply along, add across</text></svg>`,
       name: 'How to solve a probability problem with a tree diagram',
       description: 'One level per stage: label the branches, multiply along each path, add the paths you want.',
       uses: ['tree diagram', 'multiplication rule', 'adding disjoint paths'],
@@ -1038,6 +1046,7 @@ const probabilityMethods = {
     {
       id: 'contingency-tables',
       slug: 'contingency-tables',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="12" y="8" width="19" height="15" rx="0" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.7"/><rect x="31" y="8" width="19" height="15" rx="0" fill="#185FA5" stroke="#B5D4F4" stroke-width="0.7"/><rect x="50" y="8" width="19" height="15" rx="0" fill="#185FA5" stroke="#B5D4F4" stroke-width="0.7"/><rect x="12" y="23" width="19" height="15" rx="0" fill="#185FA5" stroke="#B5D4F4" stroke-width="0.7"/><rect x="31" y="23" width="19" height="15" rx="0" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.7"/><rect x="50" y="23" width="19" height="15" rx="0" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.7"/><rect x="12" y="38" width="19" height="15" rx="0" fill="#185FA5" stroke="#B5D4F4" stroke-width="0.7"/><rect x="31" y="38" width="19" height="15" rx="0" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.7"/><rect x="50" y="38" width="19" height="15" rx="0" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.7"/><text x="40" y="18" font-family="Georgia,serif" font-size="7" fill="#ffffff" text-anchor="middle">B</text><text x="59" y="18" font-family="Georgia,serif" font-size="7" fill="#ffffff" text-anchor="middle">B&#7580;</text><text x="21" y="33" font-family="Georgia,serif" font-size="7" fill="#ffffff" text-anchor="middle">A</text><text x="21" y="48" font-family="Georgia,serif" font-size="7" fill="#ffffff" text-anchor="middle">A&#7580;</text><text x="40" y="33" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">30</text><text x="59" y="33" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">20</text><text x="40" y="48" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">10</text><text x="59" y="48" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">40</text><text x="40" y="68" font-family="Georgia,serif" font-size="7" fill="#185FA5" text-anchor="middle">cell / row total</text></svg>`,
       name: 'How to find probabilities from a two-way table',
       description: 'Joint, marginal and conditional probabilities: pick the right cell and the right total.',
       uses: ['joint probability', 'marginal probability', 'conditional probability'],
@@ -1144,6 +1153,7 @@ const probabilityMethods = {
     {
       id: 'which-probability-rule',
       slug: 'which-probability-rule',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="6" width="68" height="14" rx="4" fill="#185FA5" stroke="#185FA5" stroke-width="0.9"/><text x="40" y="15.5" font-family="Georgia,serif" font-size="5.6" fill="#ffffff" text-anchor="middle" font-weight="700">which rule?</text><line x1="40" y1="20" x2="18.666666666666664" y2="34" stroke="#B5D4F4" stroke-width="1.2" stroke-linecap="round"/><rect x="9.999999999999998" y="34" width="17.333333333333332" height="13" rx="3" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.9"/><text x="18.666666666666664" y="42.8" font-family="Georgia,serif" font-size="5.6" fill="#042C53" text-anchor="middle">and</text><line x1="40" y1="20" x2="40.0" y2="34" stroke="#B5D4F4" stroke-width="1.2" stroke-linecap="round"/><rect x="31.333333333333336" y="34" width="17.333333333333332" height="13" rx="3" fill="#FDF0D5" stroke="#FAC775" stroke-width="0.9"/><text x="40.0" y="42.8" font-family="Georgia,serif" font-size="5.6" fill="#042C53" text-anchor="middle">or</text><line x1="40" y1="20" x2="61.33333333333333" y2="34" stroke="#B5D4F4" stroke-width="1.2" stroke-linecap="round"/><rect x="52.666666666666664" y="34" width="17.333333333333332" height="13" rx="3" fill="#E9F3DD" stroke="#97C459" stroke-width="0.9"/><text x="61.33333333333333" y="42.8" font-family="Georgia,serif" font-size="5.6" fill="#042C53" text-anchor="middle">given</text><text x="40" y="62" font-family="Georgia,serif" font-size="7" fill="#185FA5" text-anchor="middle">which method?</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">decision guide</text></svg>`,
       name: 'Which probability rule should I use?',
       description: 'A decision tree from the wording of the question (not, or, and, given) to the rule that answers it.',
       uses: 'leads to 7 methods',
@@ -1244,6 +1254,7 @@ const probabilityMethods = {
     {
       id: 'card-problems',
       slug: 'card-problems',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="10" width="16" height="22" rx="2" fill="#ffffff" stroke="#185FA5" stroke-width="1"/><text x="22" y="24" font-family="Georgia,serif" font-size="9" fill="#042C53" text-anchor="middle">A&#9824;</text><rect x="32" y="12" width="16" height="22" rx="2" fill="#ffffff" stroke="#185FA5" stroke-width="1"/><text x="40" y="26" font-family="Georgia,serif" font-size="9" fill="#854F0B" text-anchor="middle">K&#9829;</text><rect x="50" y="10" width="16" height="22" rx="2" fill="#ffffff" stroke="#185FA5" stroke-width="1"/><text x="58" y="24" font-family="Georgia,serif" font-size="9" fill="#042C53" text-anchor="middle">7&#9827;</text><text x="40" y="52" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">52 cards, 4 suits</text><text x="40" y="66" font-family="Georgia,serif" font-size="6.4" fill="#185FA5" text-anchor="middle">card problems</text></svg>`,
       name: 'How to solve playing card probability problems',
       description: 'One card, several cards in a row, or a whole hand from a standard 52-card deck.',
       uses: ['counting outcomes', 'multiplication rule', 'combinations'],
@@ -1334,6 +1345,7 @@ const probabilityMethods = {
     {
       id: 'dice-problems',
       slug: 'dice-problems',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="12" y="12" width="22" height="22" rx="4" fill="#ffffff" stroke="#185FA5" stroke-width="1.2"/><circle cx="18" cy="18" r="1.8" fill="#042C53"/><circle cx="23" cy="23" r="1.8" fill="#042C53"/><circle cx="28" cy="28" r="1.8" fill="#042C53"/><rect x="46" y="12" width="22" height="22" rx="4" fill="#ffffff" stroke="#185FA5" stroke-width="1.2"/><circle cx="52" cy="18" r="1.8" fill="#042C53"/><circle cx="62" cy="18" r="1.8" fill="#042C53"/><circle cx="52" cy="28" r="1.8" fill="#042C53"/><circle cx="62" cy="28" r="1.8" fill="#042C53"/><text x="40" y="26" font-family="Georgia,serif" font-size="10" fill="#042C53" text-anchor="middle">+</text><text x="40" y="52" font-family="Georgia,serif" font-size="7.5" fill="#042C53" text-anchor="middle" font-style="italic">36 outcomes</text><text x="40" y="66" font-family="Georgia,serif" font-size="6.4" fill="#185FA5" text-anchor="middle">dice problems</text></svg>`,
       name: 'How to solve dice probability problems',
       description: 'Sums, doubles and "at least one six": list the ordered outcomes and count.',
       uses: ['sample space grid', 'complement rule', 'conditional probability'],
@@ -1425,6 +1437,7 @@ const probabilityMethods = {
     {
       id: 'coin-problems',
       slug: 'coin-problems',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="22" r="6" fill="#FAC775" stroke="#854F0B" stroke-width="1"/><text x="14" y="25" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle" font-weight="700">H</text><circle cx="27" cy="22" r="6" fill="#E6F1FB" stroke="#185FA5" stroke-width="1"/><text x="27" y="25" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle" font-weight="700">T</text><circle cx="40" cy="22" r="6" fill="#FAC775" stroke="#854F0B" stroke-width="1"/><text x="40" y="25" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle" font-weight="700">H</text><circle cx="53" cy="22" r="6" fill="#FAC775" stroke="#854F0B" stroke-width="1"/><text x="53" y="25" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle" font-weight="700">H</text><circle cx="66" cy="22" r="6" fill="#E6F1FB" stroke="#185FA5" stroke-width="1"/><text x="66" y="25" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle" font-weight="700">T</text><text x="40" y="48" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">2&#8319; sequences</text><text x="40" y="64" font-family="Georgia,serif" font-size="6.4" fill="#185FA5" text-anchor="middle">coin problems</text></svg>`,
       name: 'How to solve coin toss probability problems',
       description: 'Heads and tails over several tosses: count the sequences, or use the binomial formula for a biased coin.',
       uses: ['sample space', 'complement rule', 'binomial probability'],
@@ -1516,6 +1529,7 @@ const probabilityMethods = {
     {
       id: 'urn-problems',
       slug: 'urn-problems',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><path d="M22 14 L22 48 Q22 54 28 54 L52 54 Q58 54 58 48 L58 14" fill="none" stroke="#185FA5" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="30" r="4.2" fill="#FAC775" stroke="#854F0B" stroke-width="1"/><circle cx="40" cy="30" r="4.2" fill="#FAC775" stroke="#854F0B" stroke-width="1"/><circle cx="50" cy="30" r="4.2" fill="#85B7EB" stroke="#0C447C" stroke-width="1"/><circle cx="30" cy="40" r="4.2" fill="#85B7EB" stroke="#0C447C" stroke-width="1"/><circle cx="40" cy="40" r="4.2" fill="#85B7EB" stroke="#0C447C" stroke-width="1"/><circle cx="50" cy="40" r="4.2" fill="#85B7EB" stroke="#0C447C" stroke-width="1"/><text x="40" y="68" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">drawing balls from an urn</text></svg>`,
       name: 'How to solve urn and ball-drawing problems',
       description: 'Colored balls drawn from a bag, with or without replacement: multiply step by step or count combinations.',
       uses: ['multiplication rule', 'tree diagram', 'combinations'],

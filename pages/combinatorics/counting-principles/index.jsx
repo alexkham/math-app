@@ -1016,8 +1016,19 @@ import distributionIntoCellsDiagrams from '@/app/components/combinatorics/new-vi
 import renderCountTree from '@/app/utils/illustrations/combinatorics/counting/countTree'
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import SetDiagram from '@/app/components/infographics/SetDiagram/SetDiagram'
+
+// Surfaced on the /combinatorics hub via buildSectionData extraction.
+// First match wins: keep this above every other name / hubDescription.
+const hubMeta = {
+  name: "Counting Principles",
+  hubDescription: "The rules every counting problem is built on: the addition rule for separate cases, the multiplication rule for choices made in stages, complementary counting for at-least-one questions, double counting, and the pigeonhole principle. Each rule comes with examples, and a final section shows how to combine them on a single problem, with the common pitfalls to avoid.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="8" r="3.5" fill="#042C53" stroke="#042C53"/><line x1="40" y1="8" x2="22" y2="28" stroke="#185FA5" stroke-width="1.2"/><circle cx="22" cy="28" r="4.5" fill="#85B7EB" stroke="#0C447C" stroke-width="1"/><line x1="22" y1="28" x2="10" y2="50" stroke="#B5D4F4" stroke-width="1"/><circle cx="10" cy="50" r="3.5" fill="#97C459" stroke="#27500A" stroke-width="1"/><line x1="22" y1="28" x2="22" y2="50" stroke="#B5D4F4" stroke-width="1"/><circle cx="22" cy="50" r="3.5" fill="#97C459" stroke="#27500A" stroke-width="1"/><line x1="22" y1="28" x2="34" y2="50" stroke="#B5D4F4" stroke-width="1"/><circle cx="34" cy="50" r="3.5" fill="#97C459" stroke="#27500A" stroke-width="1"/><line x1="40" y1="8" x2="58" y2="28" stroke="#185FA5" stroke-width="1.2"/><circle cx="58" cy="28" r="4.5" fill="#FAC775" stroke="#854F0B" stroke-width="1"/><line x1="58" y1="28" x2="46" y2="50" stroke="#B5D4F4" stroke-width="1"/><circle cx="46" cy="50" r="3.5" fill="#97C459" stroke="#27500A" stroke-width="1"/><line x1="58" y1="28" x2="58" y2="50" stroke="#B5D4F4" stroke-width="1"/><circle cx="58" cy="50" r="3.5" fill="#97C459" stroke="#27500A" stroke-width="1"/><line x1="58" y1="28" x2="70" y2="50" stroke="#B5D4F4" stroke-width="1"/><circle cx="70" cy="50" r="3.5" fill="#97C459" stroke="#27500A" stroke-width="1"/><text x="40" y="72" font-family="Georgia,serif" font-size="10" fill="#042C53" text-anchor="middle" font-style="italic">2 &#215; 3 = 6</text></svg>`,
+}
 
 // SetDiagram (count) 2026-11-15: the Addition Rule's failing example, hearts or kings: 13 + 4 - 1 = 16.
 // Region sizes follow from the page's numbers: 12 hearts that are not kings, 3 kings that are not hearts, 1 king of hearts.
@@ -1065,6 +1076,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/combinatorics/counting-principles')
 
   const keyWords = [
     'counting principles',
@@ -1470,12 +1483,8 @@ The rule requires that the cases be mutually exclusive. When two methods share o
   obj2: {
     title: `The Multiplication Rule`,
     content: `
-The multiplication rule applies when an outcome is built from a sequence of independent steps, each contributing its own number of options. If step 1 has $m_1$ outcomes, step 2 has $m_2$ outcomes, and so on through step $k$ with $m_k$ outcomes, and the steps are independent, then the combined sequence has
- 
-@academic[formula_callout:Multiplication Rule
-$$|A_1 \\times A_2 \\times \\cdots \\times A_k| = |A_1| \\cdot |A_2| \\cdots |A_k| = m_1 \\cdot m_2 \\cdots m_k.$$
-/combinatorics/formulas#multiplication_rule]@
-
+The multiplication rule applies when an outcome is built from a sequence of independent steps, each contributing its own number of options. If step 1 has $m_1$ outcomes, step 2 has $m_2$ outcomes, and so on through step $k$ with $m_k$ outcomes, and the steps are independent, then the combined sequence has`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all combinatorics formulas
 /combinatorics/formulas]@
  
@@ -1517,12 +1526,8 @@ The multiplication rule is the engine behind every [permutation](!/combinatorics
     content: `
 Some counting problems are easier to solve in reverse. Counting the cases that fail a condition can be significantly simpler than counting the cases that satisfy it, especially when the condition has the form "at least one" — its negation, "none", often collapses into a single tractable count.
  
-If $U$ is the universe of all outcomes and $A \\subseteq U$ is the set of desired outcomes, then
- 
-@academic[formula_callout:Complementary Counting
-$$|A| = |U| - |U \\setminus A| = |U| - |A^c|.$$
-/combinatorics/formulas#complementary_counting]@
-
+If $U$ is the universe of all outcomes and $A \\subseteq U$ is the set of desired outcomes, then`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all combinatorics formulas
 /combinatorics/formulas]@
  
@@ -1555,12 +1560,8 @@ In [set-theoretic notation](!/math-symbols/set-theory), complementary counting e
     content: `
 Double counting is a proof technique rather than a counting formula. The set in question is counted in two genuinely different ways; the two resulting expressions both equal the size of the set, so they equal each other. The output is an identity, not a numerical count.
  
-If $|S|$ can be expressed as $f(n)$ by one argument and as $g(n)$ by another argument, then
- 
-@academic[formula_callout:Double Counting
-$$|S| = f(n) = g(n) \\implies f(n) = g(n).$$
-/combinatorics/formulas#double_counting]@
-
+If $|S|$ can be expressed as $f(n)$ by one argument and as $g(n)$ by another argument, then`,
+  contentAfterRule3: `
 @academic[formulas_link:Browse all combinatorics formulas
 /combinatorics/formulas]@
  
@@ -1595,12 +1596,8 @@ The pigeonhole principle does not count outcomes — it guarantees the existence
  
 If $n$ items are distributed among $k$ containers and $n > k$, then at least one container holds at least two items.
 
-Formally:
-
-@academic[formula_callout:Pigeonhole Principle
-$$n > k \\implies \\exists \\text{ container with } \\ge 2 \\text{ items}.$$
-/combinatorics/formulas#pigeonhole_principle]@
-
+Formally:`,
+  contentAfterRule4: `
 @academic[formulas_link:Browse all combinatorics formulas
 /combinatorics/formulas]@
  
@@ -1610,12 +1607,8 @@ The reasoning is direct: if every container held at most one item, the total num
  
 If $n$ items are distributed among $k$ containers, then at least one container holds at least $\\lceil n/k \\rceil$ items, where $\\lceil \\cdot \\rceil$ denotes the ceiling function. The basic form is the case $n = k+1$, which forces $\\lceil n/k \\rceil = 2$.
 
-Formally:
-
-@academic[formula_callout:Pigeonhole Principle (Generalized)
-$$n \\text{ items into } k \\text{ containers} \\implies \\exists \\text{ container with } \\ge \\lceil n/k \\rceil \\text{ items}.$$
-/combinatorics/formulas#pigeonhole_principle_generalized]@
-
+Formally:`,
+  contentAfterRule4AfterRule5: `
 @academic[formulas_link:Browse all combinatorics formulas
 /combinatorics/formulas]@
  
@@ -1915,6 +1908,7 @@ const schemas = {
 
    return {
       props:{
+        pageTheorems,
     pitfallData,
     demoUnits,
     conceptIntroFigures,
@@ -1936,7 +1930,9 @@ const schemas = {
     }
    }
 
-export default function CountingPrinciplesPage({ pitfallData,seoData, sectionsContent, introContent, obj2Table, capstoneTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { MatrixSteps, VennRegions }
+
+export default function CountingPrinciplesPage({ pageTheorems,  pitfallData,seoData, sectionsContent, introContent, obj2Table, capstoneTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1976,9 +1972,7 @@ export default function CountingPrinciplesPage({ pitfallData,seoData, sectionsCo
         statement: `The [addition rule](!/combinatorics/definitions#addition_rule) says that when a count splits into cases that cannot happen together, the total is the sum of the case counts.`,
         formula: [
           `The addition rule applies when a count splits into cases that cannot occur simultaneously. If an outcome can be achieved by method 1 in $m_1$ ways, by method 2 in $m_2$ ways, and so on through method $k$ in $m_k$ ways, with no outcome belonging to more than one method, then the total number of outcomes is`,
-          `@academic[formula_callout:Addition Rule
-$$|A_1 \\cup A_2 \\cup \\cdots \\cup A_k| = |A_1| + |A_2| + \\cdots + |A_k|, \\quad A_i \\cap A_j = \\emptyset \\text{ for } i \\neq j.$$
-/combinatorics/formulas#addition_rule]@`,
+          <Theorem key={'thm-sum-rule'} id="sum-rule" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `@academic[formulas_link:Browse all combinatorics formulas
 /combinatorics/formulas]@`,
         ],
@@ -2044,6 +2038,8 @@ $$2 + 3 + 4 = 9.$$]@`,
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-product-rule'} id="product-rule" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
           <div key={'unit-outfitTree'} dangerouslySetInnerHTML={{ __html: demoUnits.outfitTree }} />,
           `The rule needs the second step to offer the same number of options whatever the first choice was; the tree shows it as equal-sized fans.`,
           <DiagramFrame
@@ -2063,6 +2059,8 @@ $$2 + 3 + 4 = 9.$$]@`,
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-complementary-counting'} id="complementary-counting" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule2,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to use complementary counting](!/combinatorics/methods/complementary-counting) →@`,
         ]
     },
@@ -2072,6 +2070,8 @@ $$2 + 3 + 4 = 9.$$]@`,
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-double-counting'} id="double-counting" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule3,
         ]
     },
     {
@@ -2080,6 +2080,10 @@ $$2 + 3 + 4 = 9.$$]@`,
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-pigeonhole-principle'} id="pigeonhole-principle" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule4,
+          <Theorem key={'thm-pigeonhole-generalized'} id="pigeonhole-generalized" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule4AfterRule5,
                   <div key={'unit-pigeonhole'} dangerouslySetInnerHTML={{ __html: demoUnits.pigeonhole }} />,
           `The generalized form above is the same argument with the threshold raised: push enough items in and some container must hold not just two but many.`,
           `@academic[punchline:When items outnumber containers, a collision is certain, even when no one can say where it happens.]@`,

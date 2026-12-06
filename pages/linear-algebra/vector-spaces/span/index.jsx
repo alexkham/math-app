@@ -983,6 +983,12 @@ import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
 import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "The span of a set of vectors is everything you can build from them with linear combinations. The page covers the definition and geometric meaning, spanning sets, how to test whether a vector is in a span and whether a set spans Rⁿ, the link to the column space, and how to remove redundant vectors.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><polygon points="8,50 44,60 72,34 36,24" fill="#FAC775" fill-opacity="0.45" stroke="#854F0B" stroke-width="1"/><line x1="40" y1="42" x2="56.535719409724074" y2="38.32539568672799" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round"/><polygon points="58.0,38.0 54.7,40.6 53.9,37.0" fill="#185FA5"/><line x1="40" y1="42" x2="32.83205029433784" y2="31.248075441506767" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round"/><polygon points="32.0,30.0 35.6,32.1 32.6,34.2" fill="#185FA5"/><text x="40" y="74" font-family="Georgia,serif" font-size="9" fill="#042C53" text-anchor="middle" font-style="italic">span{u, v}</text></svg>`,
+}
+
 // FeatureMatrix 2026-11-14: replaces the table obj8Table ("Span in Abstract Vector Spaces"); converted from the table's own cells.
 const fm_obj8Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Vector space","features":[{"id":"c1","name":"Spanning set","type":"text"},{"id":"c2","name":"Result","type":"text"},{"id":"c3","name":"Reason","type":"text"}],"items":[{"id":"r1","name":"𝒫₂ (polynomials of degree ≤ 2)","values":{"c1":"{1, x, x²}","c2":"spans all of 𝒫₂; dimension 3","c3":"three independent vectors — no relations among them; standard basis"}},{"id":"r2","name":"C(ℝ) (continuous real-valued functions)","values":{"c1":"{1, sin²x, cos²x}","c2":"spans a 2-dimensional subspace","c3":"the identity sin²x + cos²x = 1 forces 1 to be a combination of the others"}}]};
 

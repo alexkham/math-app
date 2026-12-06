@@ -26,6 +26,7 @@ const orthogonalityMethods = {
     {
       id: 'inner-product',
       slug: 'inner-product',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="14" y1="50" x2="60.5" y2="50.0" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round"/><polygon points="62.0,50.0 58.2,51.8 58.2,48.2" fill="#185FA5"/><line x1="14" y1="50" x2="39.0541110623583" y2="19.1641710001744" stroke="#854F0B" stroke-width="1.6" stroke-linecap="round"/><polygon points="40.0,18.0 39.0,22.1 36.2,19.8" fill="#854F0B"/><path d="M24 50 A10 10 0 0 0 20.3 42.2" fill="none" stroke="#27500A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="66" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">&#10216;u, v&#10217; = &#931; u&#7522;v&#7522;</text></svg>`,
       name: 'How to compute an inner product',
       description: 'Dot product, weighted and function inner products, and the lengths and angles they give.',
       uses: ['dot product', 'norm', 'angle formula'],
@@ -167,6 +168,7 @@ const orthogonalityMethods = {
     {
       id: 'orthogonal-set-check',
       slug: 'orthogonal-set-check',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="34" x2="72" y2="34" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40" y1="8" x2="40" y2="60" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40" y1="34" x2="62.5" y2="34.0" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round"/><polygon points="64.0,34.0 60.2,35.8 60.2,32.2" fill="#185FA5"/><line x1="40" y1="34" x2="40.0" y2="11.5" stroke="#854F0B" stroke-width="1.6" stroke-linecap="round"/><polygon points="40.0,10.0 41.8,13.8 38.2,13.8" fill="#854F0B"/><line x1="40" y1="34" x2="25.060660171779823" y2="48.93933982822018" stroke="#27500A" stroke-width="1.6" stroke-linecap="round"/><polygon points="24.0,50.0 25.4,46.0 28.0,48.6" fill="#27500A"/><text x="40" y="74" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">all pairs: u&#7522;&#183;u&#11388; = 0</text></svg>`,
       name: 'How to check if a set is orthogonal or orthonormal',
       description: 'Dot every pair: all zero means orthogonal; unit lengths as well means orthonormal.',
       uses: ['dot product', 'norm', 'Gram matrix'],
@@ -297,6 +299,7 @@ const orthogonalityMethods = {
     {
       id: 'orthogonal-projection',
       slug: 'orthogonal-projection',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="52" x2="72" y2="28" stroke="#9DB8D6" stroke-width="1" stroke-linecap="round"/><line x1="14" y1="50" x2="39.121764169233465" y2="15.216018842599821" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round"/><polygon points="40.0,14.0 39.3,18.1 36.3,16.0" fill="#185FA5"/><line x1="14" y1="50" x2="48.59550623364643" y2="37.026685162382584" stroke="#854F0B" stroke-width="1.6" stroke-linecap="round"/><polygon points="50.0,36.5 47.1,39.5 45.8,36.1" fill="#854F0B"/><line x1="40" y1="14" x2="50" y2="36.5" stroke="#27500A" stroke-width="0.9" stroke-dasharray="2,1.5" stroke-linecap="round"/><text x="40" y="66" font-family="Georgia,serif" font-size="7.5" fill="#042C53" text-anchor="middle" font-style="italic">proj = (u&#183;v/v&#183;v) v</text></svg>`,
       name: 'How to find an orthogonal projection',
       description: 'Project a vector onto a line, a plane or a subspace; split it into a part inside and a part perpendicular.',
       uses: ['dot product', 'orthogonal basis', 'normal equations'],
@@ -427,6 +430,7 @@ const orthogonalityMethods = {
     {
       id: 'gram-schmidt',
       slug: 'gram-schmidt',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="52" x2="72" y2="52" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="16" y1="8" x2="16" y2="60" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="16" y1="52" x2="42.62128245497291" y2="40.59087894786875" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round"/><polygon points="44.0,40.0 41.2,43.2 39.8,39.8" fill="#185FA5"/><line x1="16" y1="52" x2="33.29816841937145" y2="19.325681874520594" stroke="#854F0B" stroke-width="1.6" stroke-linecap="round"/><polygon points="34.0,18.0 33.8,22.2 30.6,20.5" fill="#854F0B"/><line x1="16" y1="52" x2="28.621282454972913" y2="46.59087894786875" stroke="#27500A" stroke-width="1.3" stroke-linecap="round"/><polygon points="30.0,46.0 27.2,49.2 25.8,45.8" fill="#27500A"/><line x1="30" y1="46" x2="34" y2="18" stroke="#9DB8D6" stroke-width="0.8" stroke-dasharray="2,1.5" stroke-linecap="round"/><text x="40" y="74" font-family="Georgia,serif" font-size="7" fill="#185FA5" text-anchor="middle">subtract projections</text></svg>`,
       name: 'How to apply the Gram-Schmidt process',
       description: 'Turn any basis into an orthogonal one: subtract projections one vector at a time, then normalize.',
       uses: ['projection', 'dot product', 'normalization'],
@@ -541,6 +545,7 @@ const orthogonalityMethods = {
     {
       id: 'least-squares',
       slug: 'least-squares',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="22" width="70" height="20" rx="4" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.9"/><text x="40" y="34.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">A&#7488;A x&#770; = A&#7488;b</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">solve the normal equations</text></svg>`,
       name: 'How to solve a least-squares problem',
       description: 'When $A\\mathbf{x} = \\mathbf{b}$ has no solution, solve the normal equations for the closest fit.',
       uses: ['normal equations', 'projection', 'QR'],
@@ -678,6 +683,7 @@ const orthogonalityMethods = {
     {
       id: 'least-squares-fitting',
       slug: 'least-squares-fitting',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="56" x2="72" y2="56" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="10" y1="8" x2="10" y2="58" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="12" y1="48" x2="70" y2="16" stroke="#854F0B" stroke-width="1.4" stroke-linecap="round"/><line x1="14.0" y1="53.28103153058742" x2="14.0" y2="46.89655172413793" stroke="#9DB8D6" stroke-width="0.8" stroke-linecap="round"/><circle cx="14.0" cy="53.28103153058742" r="2" fill="#185FA5"/><line x1="20.5" y1="49.5799296464171" x2="20.5" y2="43.310344827586206" stroke="#9DB8D6" stroke-width="0.8" stroke-linecap="round"/><circle cx="20.5" cy="49.5799296464171" r="2" fill="#185FA5"/><line x1="27.0" y1="33.51585707920981" x2="27.0" y2="39.724137931034484" stroke="#9DB8D6" stroke-width="0.8" stroke-linecap="round"/><circle cx="27.0" cy="33.51585707920981" r="2" fill="#185FA5"/><line x1="33.5" y1="30.326138966707664" x2="33.5" y2="36.13793103448276" stroke="#9DB8D6" stroke-width="0.8" stroke-linecap="round"/><circle cx="33.5" cy="30.326138966707664" r="2" fill="#185FA5"/><line x1="40.0" y1="37.248708431743324" x2="40.0" y2="32.55172413793103" stroke="#9DB8D6" stroke-width="0.8" stroke-linecap="round"/><circle cx="40.0" cy="37.248708431743324" r="2" fill="#185FA5"/><line x1="46.5" y1="32.26909708833864" x2="46.5" y2="28.96551724137931" stroke="#9DB8D6" stroke-width="0.8" stroke-linecap="round"/><circle cx="46.5" cy="32.26909708833864" r="2" fill="#185FA5"/><line x1="53.0" y1="27.755535964990678" x2="53.0" y2="25.379310344827587" stroke="#9DB8D6" stroke-width="0.8" stroke-linecap="round"/><circle cx="53.0" cy="27.755535964990678" r="2" fill="#185FA5"/><line x1="59.5" y1="19.10701385452388" x2="59.5" y2="21.79310344827586" stroke="#9DB8D6" stroke-width="0.8" stroke-linecap="round"/><circle cx="59.5" cy="19.10701385452388" r="2" fill="#185FA5"/><line x1="66.0" y1="19.69011487122261" x2="66.0" y2="18.20689655172414" stroke="#9DB8D6" stroke-width="0.8" stroke-linecap="round"/><circle cx="66.0" cy="19.69011487122261" r="2" fill="#185FA5"/><text x="40" y="72" font-family="Georgia,serif" font-size="7" fill="#185FA5" text-anchor="middle">fit a line to data</text></svg>`,
       name: 'How to fit a line or curve to data',
       description: 'Turn data points into an overdetermined system, solve the normal equations, read off the best-fit model.',
       uses: ['least squares', 'normal equations'],

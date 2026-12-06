@@ -21,7 +21,15 @@ import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMa
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
+
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "The arithmetic of polynomials: adding, subtracting, multiplying and dividing. The page covers multiplication with FOIL and the special products, polynomial long division and synthetic division, and how the degree changes under each operation.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="20" font-family="Georgia,serif" font-size="9" fill="#042C53" text-anchor="middle" font-style="italic">(x + 2)(x &#8722; 3)</text><line x1="40" y1="25" x2="40" y2="32" stroke="#185FA5" stroke-width="1.2" stroke-linecap="round"/><polygon points="37,32 43,32 40,36" fill="#185FA5"/><text x="40" y="46" font-family="Georgia,serif" font-size="10" fill="#854F0B" text-anchor="middle" font-style="italic">x&#178; &#8722; x &#8722; 6</text><text x="40" y="66" font-family="Georgia,serif" font-size="6.2" fill="#185FA5" text-anchor="middle">+, &#8722;, &#215;, long division</text></svg>`,
+}
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary: The Four Operations at a Glance"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Operation","features":[{"id":"c1","name":"Core technique","type":"text"},{"id":"c2","name":"Effect on degree","type":"text"},{"id":"c3","name":"Watch out for","type":"text"}],"items":[{"id":"r1","name":"Addition","values":{"c1":"combine like terms","c2":"at most max(deg P, deg Q); less if leading terms cancel","c3":"aligning terms by matching exponent"}},{"id":"r2","name":"Subtraction","values":{"c1":"distribute the negative across every term, then combine","c2":"same as addition","c3":"negating ONLY the first term — the classic error"}},{"id":"r3","name":"Multiplication","values":{"c1":"every term × every term, then combine like terms (FOIL for binomial × binomial)","c2":"exactly deg P + deg Q","c3":"missing one of m × n products in big multiplications"}},{"id":"r4","name":"Division","values":{"c1":"long division (general) or synthetic division (linear divisors only)","c2":"deg quotient = deg P − deg Q; remainder has degree < deg Q","c3":"missing-power placeholders; remainder may be nonzero"}}]};
@@ -74,6 +82,8 @@ const specialProductsCard = {
 }
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/polynomials/operations')
 const keyWords = [
   "polynomial operations",
   "add polynomials",
@@ -531,8 +541,6 @@ Given $(2x^2 + 3x - 1) + (x^2 - 5x + 4)$, group the terms by degree: the $x^2$ t
 
 The process works identically for any number of terms and any degree. Align terms by matching exponents, add their coefficients, and write the result. Terms with no counterpart in the other polynomial pass through unchanged — adding $x^3 + 2x$ and $3x^2 - x + 5$ produces $x^3 + 3x^2 + x + 5$, where $x^3$ and $3x^2$ each carried over directly.
 
-@academic[rule_theorem_plain:The sum of two polynomials is always a polynomial. Its degree is at most the larger of the two input degrees — and in rare cases it can be less, if the leading terms cancel.]@
-
 Adding $2x^3 + x - 1$ and $-2x^3 + 4x + 7$ eliminates the cubic terms entirely, leaving $5x + 6$, a polynomial of degree $1$.`,
     before: ``,
     after: ``,
@@ -561,7 +569,8 @@ Like addition, subtraction always produces a polynomial. The degree of the resul
 @academic[example:Example
 For $(x + 2)(x^2 - 3x + 1)$, distribute each term of the binomial across the trinomial. The term $x$ produces $x \\cdot x^2 = x^3$, $x \\cdot (-3x) = -3x^2$, and $x \\cdot 1 = x$. The term $2$ produces $2 \\cdot x^2 = 2x^2$, $2 \\cdot (-3x) = -6x$, and $2 \\cdot 1 = 2$. Collecting everything: $x^3 - 3x^2 + x + 2x^2 - 6x + 2$. Combining like terms gives $x^3 - x^2 - 5x + 2$.]@
 
-@academic[rule_theorem_plain:The degree of a product equals the sum of the degrees of the factors — always, without exception.]@
+`,
+  contentAfterRule1: `
 
 @academic[pitfall,aside:true,width:35%:Multiplying the exponents
 Multiplying the exponents as well as the coefficients turns $2x^2 \\cdot 3x^3$ into $6x^6$; at $x = 2$ that is $384$, but the product is $8 \\cdot 24 = 192$. Exponents add: $2x^2 \\cdot 3x^3 = 6x^5$.
@@ -615,7 +624,8 @@ $$(a - b)^3 = a^3 - 3a^2b + 3ab^2 - b^3$$
 
 The coefficients $1, 3, 3, 1$ are the fourth row of Pascal&apos;s triangle — a pattern that generalizes through the binomial theorem covered in [identities](!/algebra/identities).
 
-@academic[rule_plain:Multiplying conjugate binomials — a sum and a difference of the same two terms — eliminates the middle term entirely. The product $(a + b)(a - b)$ equals $a^2 - b^2$, a clean difference of squares.]@
+`,
+  contentAfterRule2: `
 
 No linear term survives because the outer and inner products cancel.
 
@@ -661,7 +671,12 @@ To divide $x^3 - 2x^2 + 5x - 3$ by $x - 1$, begin by dividing the leading term o
 
 The process terminates when the degree of what remains is less than the degree of the divisor.
 
-@academic[rule_plain:If the remainder is zero, the divisor divides the dividend evenly — meaning the divisor is a [factor](!/algebra/polynomials/factoring) of the dividend.]@
+@academic[fact,id:zero-remainder-means-factor:A zero remainder means a factor
+Division usually leaves something over. When the remainder is $0$, the division shows more than a quotient: $a(x) = q(x)b(x)$, so the divisor $b(x)$ is a factor of $a(x)$.
+---
+builton: Polynomial long division | /algebra/definitions#polynomial_long_division
+builton: Factoring | /algebra/definitions#factoring
+summary: Remainder $0$ means the divisor is a factor of the dividend.]@
 
 Missing powers in the dividend require placeholder terms. Dividing $x^3 + 4$ by $x + 1$ requires writing the dividend as $x^3 + 0x^2 + 0x + 4$ to keep terms aligned through each subtraction step.
 
@@ -681,8 +696,8 @@ To divide $x^3 - 2x^2 + 5x - 3$ by $(x - 1)$, write the coefficients $1, -2, 5, 
 
 The connection to polynomial evaluation is immediate.
 
-@academic[rule_theorem:Remainder Theorem
-The remainder produced by synthetic division equals $P(c)$, the value of the dividend evaluated at $x = c$.]@
+`,
+  contentAfterRule3: `
 
 @academic[pitfall,aside:true,width:35%:Using the wrong sign for c
 Dividing $x^3 - 2x^2 + 5x - 3$ by $x + 1$ with $c = 1$ actually divides by $x - 1$ and returns remainder $1 = P(1)$. Since $x + 1 = x - (-1)$, use $c = -1$: quotient $x^2 - 3x + 8$, remainder $-11$.
@@ -1075,6 +1090,7 @@ $$= x^2 + 6x + 9$$`],
 
   return {
   props:{
+    pageTheorems,
     longDivisionSteps,
     foilSteps,
     formulaSummaryData,
@@ -1101,7 +1117,9 @@ $$= x^2 + 6x + 9$$`],
    }
 
 
-export default function OperationsPage({ longDivisionSteps, foilSteps, formulaSummaryData, pitfallData,polyOpTree, seoData, sectionsContent, introContent, obj4Table, obj7Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { MatrixSteps }
+
+export default function OperationsPage({ pageTheorems, longDivisionSteps, foilSteps, formulaSummaryData, pitfallData,polyOpTree, seoData, sectionsContent, introContent, obj4Table, obj7Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1149,7 +1167,7 @@ export default function OperationsPage({ longDivisionSteps, foilSteps, formulaSu
         content: [
           `@academic[example:Example
 Given $(2x^2 + 3x - 1) + (x^2 - 5x + 4)$, group the terms by degree: the $x^2$ terms are $2x^2$ and $x^2$, the $x$ terms are $3x$ and $-5x$, and the constants are $-1$ and $4$. Adding each group gives $3x^2 - 2x + 3$.]@`,
-          `@academic[rule_theorem_plain:The sum of two polynomials is always a polynomial. Its degree is at most the larger of the two input degrees — and in rare cases it can be less, if the leading terms cancel.]@`,
+          <Theorem key={'thm-degree-of-sum'} id="degree-of-sum" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ],
       },
       {
@@ -1199,6 +1217,10 @@ Given $(2x^2 + 3x - 1) + (x^2 - 5x + 4)$, group the terms by degree: the $x^2$ t
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-multiplication-laws'} id="multiplication-laws" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-product-coefficients'} id="product-coefficients" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-leading-coefficient-of-product'} id="leading-coefficient-of-product" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule1,
                   <div key={'unit-multiply'} dangerouslySetInnerHTML={{ __html: demoUnits.multiply }} />,
           `Long division, treated next, runs this grid backwards one cell at a time.`,
           `@academic[punchline:Multiplying polynomials is every term times every term: degrees add, and $m$ terms by $n$ terms give $mn$ products.]@`,
@@ -1212,6 +1234,8 @@ Given $(2x^2 + 3x - 1) + (x^2 - 5x + 4)$, group the terms by degree: the $x^2$ t
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-difference-of-squares'} id="difference-of-squares" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule2,
           <DiagramFrame
             key={'formula-sheet-special-products'}
             id="special-products-formulas"
@@ -1251,6 +1275,7 @@ Given $(2x^2 + 3x - 1) + (x^2 - 5x + 4)$, group the terms by degree: the $x^2$ t
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-division-with-remainder'} id="division-with-remainder" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <div key={'unit-remainder'} dangerouslySetInnerHTML={{ __html: demoUnits.remainder }} />,
           `The remainder theorem is this picture: dividing by x − c leaves P(c).`,
           <DiagramFrame key={'obj6-procedure'} id="polynomial-long-division-steps" title="Long division, pass by pass"
@@ -1269,6 +1294,8 @@ Given $(2x^2 + 3x - 1) + (x^2 - 5x + 4)$, group the terms by degree: the $x^2$ t
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-remainder-theorem'} id="remainder-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule3,
           <DiagramFrame
             key={'feature-matrix-operations-synthetic-division-matrix'}
             id="operations-synthetic-division-matrix"
@@ -1288,6 +1315,8 @@ Given $(2x^2 + 3x - 1) + (x^2 - 5x + 4)$, group the terms by degree: the $x^2$ t
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-degree-of-power'} id="degree-of-power" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-divisor-degree'} id="divisor-degree" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <div key={'unit-cancel'} dangerouslySetInnerHTML={{ __html: demoUnits.cancel }} />,
           `Products never lose degree this way: the leading terms multiply and cannot cancel.`,
         ]

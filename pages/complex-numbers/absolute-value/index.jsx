@@ -19,11 +19,20 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import complexNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/complex-numbers'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
 import ProofSteps from '@/app/components/infographics/ProofSteps/ProofSteps'
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
 import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
+
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "The modulus |z| = √(a² + b²) measures the distance of a complex number from the origin. The page covers the definition and notation, special cases, the identity z·z̄ = |z|², the properties of the modulus, the triangle inequality with its proof and the reverse triangle inequality, plus applications and common pitfalls.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="36.0" x2="72" y2="36.0" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40.0" y1="6" x2="40.0" y2="66" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><text x="71" y="34.0" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="end">Re</text><text x="42.0" y="10" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="start">Im</text><line x1="40" y1="36" x2="67" y2="18" stroke="#854F0B" stroke-width="1.8" stroke-linecap="round"/><line x1="67" y1="18" x2="67" y2="36" stroke="#9DB8D6" stroke-width="0.9" stroke-dasharray="2,1.5" stroke-linecap="round"/><circle cx="67" cy="18" r="2.6" fill="#185FA5"/><text x="64" y="14" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="end" font-style="italic">3 + 2i</text><text x="46" y="27" font-family="Georgia,serif" font-size="7" fill="#854F0B" text-anchor="middle" font-style="italic">|z|</text><text x="40" y="76" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">|z| = &#8730;13</text></svg>`,
+}
 
 // FeatureMatrix 2026-11-14: replaces the table obj7Table ("The Reverse Triangle Inequality"); converted from the table's own cells.
 const fm_obj7Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Inequality","features":[{"id":"c1","name":"Statement","type":"text"},{"id":"c2","name":"Geometric reading","type":"text"},{"id":"c3","name":"Equality holds when…","type":"text"}],"items":[{"id":"r1","name":"Triangle","values":{"c1":"|z₁ + z₂| ≤ |z₁| + |z₂|","c2":"a triangle's side never exceeds the sum of the other two","c3":"z₁, z₂ point in the same direction from the origin (one is a non-negative real multiple of the other)"}},{"id":"r2","name":"Triangle (n terms)","values":{"c1":"|z₁ + z₂ + … + zₙ| ≤ |z₁| + |z₂| + … + |zₙ|","c2":"iterated detour through every intermediate point","c3":"all zₖ point in the same direction from the origin"}},{"id":"r3","name":"Reverse triangle","values":{"c1":"||z₁| − |z₂|| ≤ |z₁ − z₂|","c2":"difference of radii never exceeds the distance between points","c3":"z₁, z₂ point in the same direction from the origin"}}]};
@@ -47,6 +56,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/complex-numbers/absolute-value')
 
  const keyWords = [
   "modulus complex number",
@@ -1226,6 +1237,7 @@ const schemas = {
 
   return {
   props:{
+    pageTheorems,
     proofStepsData3,
     proofStepsData2,
     proofStepsData,
@@ -1254,7 +1266,9 @@ const schemas = {
 
 
 
-export default function AbsoluteValuePage({ proofStepsData3, proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,
+const THEOREM_COMPONENTS = { MatrixSteps, PlaneVectors }
+
+export default function AbsoluteValuePage({ pageTheorems, proofStepsData3, proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -1407,6 +1421,7 @@ Squaring $4i$ instead of $4$ in $|3 + 4i|$ gives $\\sqrt{9 + (4i)^2} = \\sqrt{9 
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-conjugate-and-modulus'} id="conjugate-and-modulus" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'proof-steps-modulus-conjugate-identity-proof'}
             id="modulus-conjugate-identity-proof"
@@ -1427,6 +1442,7 @@ Squaring $4i$ instead of $4$ in $|3 + 4i|$ gives $\\sqrt{9 + (4i)^2} = \\sqrt{9 
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-modulus-properties'} id="modulus-properties" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'feature-matrix-absolute-value-properties-modulus-matrix'}
             id="absolute-value-properties-modulus-matrix"

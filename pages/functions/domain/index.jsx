@@ -909,6 +909,12 @@ import ComparisonTable2 from '@/app/components/infographics/comparison-table/Com
 import DiagramFrameV2 from '@/app/components/infographics/DiagramsFrameV2'
 import SWOTAnalysisV2 from '@/app/components/infographics/SWOTAnalysisV2/SWOTAnalysisV2'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "The domain is the set of inputs a function accepts. The page shows how to find it for rational, radical, logarithmic, trigonometric and combined functions, how to read it from a graph or a real-world context, the difference between natural and restricted domains, and how to write it in interval notation.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="48" x2="72" y2="48" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="20" y1="10" x2="20" y2="56" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><rect x="20" y="46" width="50" height="4" fill="#FAC775"/><path d="M20.8 40.2 L21.6 38.4 L22.4 37.1 L23.2 36.0 L24.0 35.1 L24.8 34.3 L25.6 33.5 L26.4 32.8 L27.2 32.2 L28.0 31.6 L28.8 31.0 L29.6 30.4 L30.4 29.9 L31.2 29.4 L32.0 28.9 L32.8 28.4 L33.6 28.0 L34.4 27.5 L35.2 27.1 L36.0 26.7 L36.8 26.3 L37.6 25.9 L38.4 25.5 L39.2 25.1 L40.0 24.7 L40.8 24.4 L41.6 24.0 L42.4 23.7 L43.2 23.3 L44.0 23.0 L44.8 22.6 L45.6 22.3 L46.4 22.0 L47.2 21.7 L48.0 21.4 L48.8 21.1 L49.6 20.7 L50.4 20.4 L51.2 20.2 L52.0 19.9 L52.8 19.6 L53.6 19.3 L54.4 19.0 L55.2 18.7 L56.0 18.4 L56.8 18.2 L57.6 17.9 L58.4 17.6 L59.2 17.4 L60.0 17.1 L60.8 16.9 L61.6 16.6 L62.4 16.3 L63.2 16.1 L64.0 15.8 L64.8 15.6 L65.6 15.4 L66.4 15.1 L67.2 14.9 L68.0 14.6 L68.8 14.4 L69.6 14.2 L70.4 13.9 L71.2 13.7 L72.0 13.5" fill="none" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="48" r="2.4" fill="#185FA5"/><text x="40" y="70" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">x &#8805; 0 for &#8730;x</text></svg>`,
+}
+
 const sw_domainFromContext = {
   center: { name: 'Domain from context', sub: 'restrictions that pure algebra does not impose' },
   quadrants: [
@@ -1330,9 +1336,13 @@ The implied domain is the natural domain assumed when no domain is explicitly st
     title: `Finding Domain: Rational Functions`,
     content: `A rational function is a ratio of two polynomials.
 
-@academic[rule_plain:The fundamental restriction is that the denominator cannot equal zero — division by zero is undefined.]@
-
-To find the domain of a rational function, set the denominator equal to zero and solve. The solutions are the excluded values; everything else is in the domain.
+@academic[fact,id:denominator-cannot-be-zero:A denominator cannot be zero
+A formula like $\\frac{x + 3}{x - 2}$ seems to accept any number. But division by $0$ has no answer: no number $q$ satisfies $0 \\cdot q = 5$, and every $q$ satisfies $0 \\cdot q = 0$. So the inputs that make the denominator zero are left out of the domain.
+---
+builton: Domain | /functions/definitions#domain
+summary: Inputs that make a denominator zero are excluded.
+===
+To find the domain of a rational function, set the denominator equal to zero and solve. The solutions are the excluded values; everything else is in the domain.]@
 
 For $f(x) = \\dfrac{x + 3}{x - 2}$, set $x - 2 = 0$ to find $x = 2$. The domain is all real numbers except $2$:
 
@@ -1362,9 +1372,13 @@ Some rational functions have a factor shared by the numerator and the denominato
     title: `Finding Domain: Radical Functions`,
     content: `Radical functions involve roots — square roots, cube roots, fourth roots, and so on. The domain restrictions depend on whether the root index is even or odd.
 
-@academic[rule_plain:Even roots (square root, fourth root, sixth root) require the radicand to be non-negative.]@
-
-Negative numbers have no real even roots. For $f(x) = \\sqrt{x - 5}$, the radicand $x - 5$ must satisfy $x - 5 \\geq 0$, giving $x \\geq 5$. The domain is $[5, \\infty)$.
+@academic[fact,id:even-root-nonnegative-radicand:Even roots need a non-negative radicand
+Square roots and cube roots look like the same kind of operation. But an even power is never negative: $y^2 \\geq 0$ and $y^4 \\geq 0$. So a negative number has no real square root or fourth root, while $(-2)^3 = -8$ shows that cube roots of negatives exist.
+---
+builton: Domain | /functions/definitions#domain
+summary: Under an even root the radicand must be $\\geq 0$.
+===
+Negative numbers have no real even roots. For $f(x) = \\sqrt{x - 5}$, the radicand $x - 5$ must satisfy $x - 5 \\geq 0$, giving $x \\geq 5$. The domain is $[5, \\infty)$.]@
 
 
 Odd roots (cube root, fifth root) accept any real number. The cube root of $-8$ is $-2$, a perfectly valid real number. For $g(x) = \\sqrt[3]{x - 5}$, no restriction applies. The domain is $(-\\infty, \\infty)$.
@@ -1397,9 +1411,13 @@ For $f(x) = \\sqrt{\\sqrt{x} - 1}$, both layers impose conditions. The inner rad
 
   obj6: {
     title: `Finding Domain: Logarithmic Functions`,
-    content: `@academic[rule_plain:Logarithmic functions require their argument to be strictly positive.]@
-
-The logarithm of zero is undefined, and the logarithm of a negative number has no real value.
+    content: `@academic[fact,id:log-argument-positive:A logarithm needs a positive argument
+The logarithm seems to accept any number, like most functions. But $\\log_b x$ is the exponent $y$ with $b^y = x$, and a power of a positive base is always positive. No exponent gives $0$ or a negative number.
+---
+builton: Domain | /functions/definitions#domain
+summary: The argument of a logarithm must be $> 0$.
+===
+The logarithm of zero is undefined, and the logarithm of a negative number has no real value.]@
 
 For $f(x) = \\log(x)$ or $f(x) = \\ln(x)$, the domain is $(0, \\infty)$ — all positive real numbers.
 
@@ -1458,7 +1476,11 @@ The table below collects the six basic trigonometric functions with where each b
 
   obj8: {
     title: `Finding Domain: Combined Functions`,
-    content: `@academic[rule_plain:When multiple operations appear in a single function, every restriction applies simultaneously. The domain is the intersection of all individual requirements.]@
+    content: `@academic[fact,id:domain-intersection-of-restrictions:All restrictions apply at once
+With several restrictions, one might keep any input that passes one of them. But the formula can be evaluated only when every part of it makes sense. An input must pass all the restrictions, so the domain is the intersection of the allowed sets.
+---
+builton: Domain | /functions/definitions#domain
+summary: The domain is the intersection of all restrictions.]@
 
 @academic[example:Example
 For $f(x) = \\dfrac{\\sqrt{x}}{x - 3}$, two restrictions arise. The square root requires $x \\geq 0$. The denominator requires $x \\neq 3$. Both must hold, so the domain is $[0, 3) \\cup (3, \\infty)$.]@

@@ -17,9 +17,18 @@ import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet
 import polyEqIneqNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/algebra-polynomials-equations-inequalities'
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import ProcedureV2 from '@/app/components/infographics/ProcedureV2/ProcedureV2'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
+
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "The theorems that tell you about the roots of a polynomial: the Remainder Theorem, the Factor Theorem, the Rational and Integer Root Theorems, Descartes' rule of signs, upper and lower bounds, the Fundamental Theorem of Algebra and Vieta's formulas, with how and when to use each.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="64" height="64" rx="4" fill="#ffffff" stroke="#185FA5" stroke-width="1.2"/><rect x="8" y="8" width="4" height="64" fill="#185FA5"/><rect x="16" y="13" width="34.8" height="8" rx="2" fill="#185FA5"/><text x="33.4" y="19" font-family="Georgia,serif" font-size="4.8" fill="#ffffff" text-anchor="middle" font-weight="700">THEOREMS</text><text x="42" y="36" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">p(a) = 0 &#8660;</text><text x="42" y="50" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">(x &#8722; a) | p(x)</text><line x1="16" y1="58" x2="66" y2="58" stroke="#B5D4F4" stroke-width="0.8" stroke-linecap="round"/><text x="41" y="67" font-family="Georgia,serif" font-size="5.5" fill="#185FA5" text-anchor="middle">remainder, factor</text></svg>`,
+}
 
 // FeatureMatrix 2026-11-14: replaces the table obj10Table ("Upper and Lower Bounds"); converted from the table's own cells.
 const fm_obj10Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Bound type","features":[{"id":"c1","name":"Condition on the synthetic-division row","type":"text"},{"id":"c2","name":"Example (P(x) = x³ − 4x² + x + 6)","type":"text"}],"items":[{"id":"r1","name":"Upper bound (c > 0)","values":{"c1":"every entry in the bottom row is non-negative","c2":"c = 5 → row 1, 1, 6, 36 (all ≥ 0) ⇒ 5 is an upper bound"}},{"id":"r2","name":"Lower bound (c < 0)","values":{"c1":"entries alternate in sign (zeros count as either sign)","c2":"c = −2 → row 1, −6, 13, −20 (alternating) ⇒ −2 is a lower bound"}}]};
@@ -54,6 +63,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/polynomials/rules')
 const keyWords = [
   "polynomial theorems",
   "remainder theorem",
@@ -804,8 +815,8 @@ The theorem is best understood as a first filter, not a complete solution. When 
     title: `The Integer Root Theorem`,
     content: `When the leading coefficient of a polynomial is $1$ — a monic polynomial — the Rational Root Theorem simplifies considerably. Every rational root $\\frac{p}{q}$ has $q$ dividing $1$, which forces $q = \\pm 1$, which means $\\frac{p}{q}$ is an integer.
 
-@academic[rule_theorem:Integer Root Theorem
-So all rational roots of a monic polynomial are integers, and they must divide the constant term.]@
+`,
+  contentAfterRule2: `
 
 @academic[example:Example
 For $x^3 - 6x^2 + 11x - 6$, the only candidates are the divisors of $-6$: $\\pm 1, \\pm 2, \\pm 3, \\pm 6$. No fractions need to be considered.
@@ -857,8 +868,8 @@ These bounds are especially useful when combined with the Rational Root Theorem,
 
   obj11: {
     title: `The Fundamental Theorem of Algebra`,
-    content: `@academic[rule_theorem:Fundamental Theorem of Algebra
-The Fundamental Theorem of Algebra makes a sweeping guarantee: every polynomial of degree $n \\geq 1$ with complex coefficients has exactly $n$ roots in the [complex numbers](!/complex-numbers), counted with multiplicity.]@
+    content: ``,
+  contentAfterRule1: `
 
 A quadratic has $2$ roots. A cubic has $3$. A degree-$10$ polynomial has $10$. No polynomial of positive degree can avoid having roots — the theorem eliminates the possibility of a polynomial that simply never equals zero.
 
@@ -898,8 +909,8 @@ $$r_1r_2 + r_1r_3 + r_2r_3 = c$$]@
 @academic[formula_callout:Vieta's Formulas
 $$r_1 \\cdot r_2 \\cdot r_3 = -d$$]@
 
-@academic[rule_theorem:Vieta's Formulas
-The pattern extends to any degree: the $k$-th elementary symmetric polynomial of the roots equals $(-1)^k$ times the coefficient of $x^{n-k}$ in a monic degree-$n$ polynomial.]@
+`,
+  contentAfterRule3: `
 
 @academic[pitfall,aside:true,width:35%:Taking the sum of the roots as b
 Reading the sum of the roots of $x^2 - 5x + 6$ as $b = -5$ clashes with its roots $2$ and $3$. The sum is $-b = 5$ and the product is $c = 6$.
@@ -1246,6 +1257,7 @@ $$x^3 - x^2 + x - 1 = (x - 1)(x^2 + 1)$$`, `The factor $x^2 + 1$ has roots $\\pm
 
   return {
   props:{
+    pageTheorems,
     descartesSteps,
       remainderChain, factorIff, rationalRootApply, rationalRootConverse, integerRootChain, ftaConverse, vietaApply,
     pitfallData,
@@ -1272,7 +1284,9 @@ $$x^3 - x^2 + x - 1 = (x - 1)(x^2 + 1)$$`, `The factor $x^2 + 1$ has roots $\\pm
 
 const theoremTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' }
 
-export default function RulesPage({ descartesSteps, remainderChain, factorIff, rationalRootApply, rationalRootConverse, integerRootChain, ftaConverse, vietaApply,  pitfallData,seoData, sectionsContent, introContent, obj10Table, obj12Table, obj13Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { MatrixSteps, FunctionGraph }
+
+export default function RulesPage({ pageTheorems, descartesSteps, remainderChain, factorIff, rationalRootApply, rationalRootConverse, integerRootChain, ftaConverse, vietaApply,  pitfallData,seoData, sectionsContent, introContent, obj10Table, obj12Table, obj13Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1389,6 +1403,7 @@ Evaluating at the number shown in the divisor: for $x^3 - 4x + 2$ divided by $(x
         link:sectionsContent.obj1.link,
         content:[
           <ConceptIntro key={'obj1-intro'} data={conceptIntro} />,
+          <Theorem key={'thm-remainder-theorem'} id="remainder-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {
@@ -1397,6 +1412,7 @@ Evaluating at the number shown in the divisor: for $x^3 - 4x + 2$ divided by $(x
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-division-with-remainder'} id="division-with-remainder" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'obj2-theorem'}
             id="remainder-theorem-chain"
@@ -1415,6 +1431,7 @@ Evaluating at the number shown in the divisor: for $x^3 - 4x + 2$ divided by $(x
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-factor-theorem'} id="factor-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'obj3-theorem'}
             id="factor-theorem-iff"
@@ -1442,6 +1459,7 @@ Evaluating at the number shown in the divisor: for $x^3 - 4x + 2$ divided by $(x
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-rational-root-theorem'} id="rational-root-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {
@@ -1489,6 +1507,9 @@ Evaluating at the number shown in the divisor: for $x^3 - 4x + 2$ divided by $(x
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-integer-roots-of-monic'} id="integer-roots-of-monic" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-integer-root-divides-constant'} id="integer-root-divides-constant" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule2,
           <DiagramFrame
             key={'obj8-theorem'}
             id="integer-root-theorem-chain"
@@ -1507,6 +1528,7 @@ Evaluating at the number shown in the divisor: for $x^3 - 4x + 2$ divided by $(x
         link:sectionsContent.obj9.link,
         content:[
           sectionsContent.obj9.content,
+          <Theorem key={'thm-descartes-rule'} id="descartes-rule" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <div key={'unit-descartes'} dangerouslySetInnerHTML={{ __html: demoUnits.descartes }} />,
           `The rule gives possible counts; finding the roots still takes the other tools on this page.`,
           <DiagramFrame key={'obj9-procedure'} id="descartes-rule-steps" title="The rule on one polynomial"
@@ -1524,6 +1546,7 @@ Evaluating at the number shown in the divisor: for $x^3 - 4x + 2$ divided by $(x
         link:sectionsContent.obj10.link,
         content:[
           sectionsContent.obj10.content,
+          <Theorem key={'thm-bounds-test'} id="bounds-test" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'feature-matrix-rules-upper-lower-bounds-matrix'}
             id="rules-upper-lower-bounds-matrix"
@@ -1542,6 +1565,8 @@ Evaluating at the number shown in the divisor: for $x^3 - 4x + 2$ divided by $(x
         link:sectionsContent.obj11.link,
         content:[
           sectionsContent.obj11.content,
+          <Theorem key={'thm-fundamental-theorem'} id="fundamental-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj11.contentAfterRule1,
           <DiagramFrame
             key={'obj11-theorem'}
             id="fundamental-theorem-algebra-converse"
@@ -1562,6 +1587,8 @@ Evaluating at the number shown in the divisor: for $x^3 - 4x + 2$ divided by $(x
         link:sectionsContent.obj12.link,
         content:[
           sectionsContent.obj12.content,
+          <Theorem key={'thm-vieta'} id="vieta" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj12.contentAfterRule3,
           <DiagramFrame
             key={'feature-matrix-rules-vieta-s-formulas-matrix'}
             id="rules-vieta-s-formulas-matrix"

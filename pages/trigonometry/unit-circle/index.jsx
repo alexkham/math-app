@@ -1300,6 +1300,11 @@ import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
 import CaseGraph from '@/app/components/infographics/CaseGraph/CaseGraph'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="38" r="28" fill="none" stroke="#185FA5" stroke-width="1.3"/><line x1="8" y1="38" x2="72" y2="38" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40" y1="6" x2="40" y2="70" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><circle cx="64.24871130596429" cy="24.0" r="1.9" fill="#854F0B"/><circle cx="59.798989873223334" cy="18.201010126776673" r="1.9" fill="#185FA5"/><circle cx="54.0" cy="13.751288694035718" r="1.9" fill="#185FA5"/><circle cx="40.0" cy="10.0" r="1.9" fill="#185FA5"/><circle cx="15.751288694035715" cy="24.0" r="1.9" fill="#185FA5"/><circle cx="15.751288694035718" cy="52.0" r="1.9" fill="#185FA5"/><circle cx="39.99999999999999" cy="66.0" r="1.9" fill="#185FA5"/><circle cx="64.24871130596428" cy="52.000000000000014" r="1.9" fill="#185FA5"/><line x1="40" y1="38" x2="64.24871130596429" y2="24.0" stroke="#854F0B" stroke-width="1.2" stroke-linecap="round"/><text x="60" y="12" font-family="Georgia,serif" font-size="5.4" fill="#854F0B" text-anchor="middle">(&#8730;3/2, 1/2)</text></svg>`,
+}
+
 // CaseGraph 2026-11-12: "Signs around the circle" (grid), from the page's own text and the table it replaces. Holds functions, so it lives here, not in getStaticProps.
 const caseGraphData = {
     theme: { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309', curve: '#06357A', solutionLine: '#B45309', rootStroke: '#06357A', rootLabel: '#06357A', posDot: '#2563EB', negDot: '#B45309' },

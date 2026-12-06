@@ -2313,6 +2313,12 @@ import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet
 import laSpacesNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/linear-algebra-vector-spaces'
 import TheoremCard from '@/app/components/infographics/TheoremCard/TheoremCard'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "The dimension of a vector space is the number of vectors in any basis. The page proves that all bases have the same size, gives the dimensions of the standard spaces, contrasts finite and infinite dimension, and shows how dimension limits independent and spanning sets, subspaces and sums of subspaces.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="22" font-family="Georgia,serif" font-size="11" fill="#042C53" text-anchor="middle" font-style="italic">dim &#8477;&#179; = 3</text><line x1="20" y1="56" x2="46.5" y2="56.0" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round"/><polygon points="48.0,56.0 44.2,57.8 44.2,54.2" fill="#185FA5"/><line x1="20" y1="56" x2="20.0" y2="33.5" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round"/><polygon points="20.0,32.0 21.8,35.8 18.2,35.8" fill="#185FA5"/><line x1="20" y1="56" x2="34.8" y2="44.9" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round"/><polygon points="36.0,44.0 34.1,47.7 31.9,44.8" fill="#185FA5"/><text x="58" y="48" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">3 basis</text><text x="58" y="56" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">vectors</text></svg>`,
+}
+
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary: Count vs. Dimension"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"k vectors in an n-dimensional space","features":[{"id":"c1","name":"Can be independent?","type":"text"},{"id":"c2","name":"Can span?","type":"text"},{"id":"c3","name":"Can be a basis?","type":"text"}],"items":[{"id":"r1","name":"k < n (too few)","values":{"c1":"possible — the set can always be extended to a [basis](!/linear-algebra/vector-spaces/basis) by adding n − k vectors","c2":"impossible — the span is a proper subspace of dimension ≤ k","c3":"impossible — cannot span"}},{"id":"r2","name":"k = n (the boundary)","values":{"c1":"iff the set is independent","c2":"iff the set spans","c3":"independence and spanning collapse — either condition alone implies the other, and the set is a basis"}},{"id":"r3","name":"k > n (too many)","values":{"c1":"impossible — the set is automatically [dependent](!/linear-algebra/vector-spaces/linear-independence)","c2":"possible if the set contains n independent vectors","c3":"impossible — always has redundancy; k − n vectors can be removed"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
@@ -3378,7 +3384,8 @@ const schemas = {
       { label: 'Examples', values: ['$\\mathbb{R}^n$, $\\mathcal{P}_n$, $\\mathbb{R}^{m \\times n}$, solution spaces of linear ODEs with constant coefficients', '$C[0, 1]$; the space of all real sequences'] },
     ],
     footnote: 'On this site every vector space is finite-dimensional unless stated otherwise.',
-  };  // TheoremCard data (basis-size-chain); every fact is from the section text
+  };
+  // TheoremCard data (basis-size-chain); every fact is from the section text
   const basisSizeChain = {
     header: { kicker: 'Dimension', title: 'The Basis Size Theorem', lede: 'Every basis of $V$ has the same number of elements.' },
     chain: [
@@ -3676,7 +3683,6 @@ $$\\dim(V) = |\\mathcal{B}| \\quad \\text{for any basis } \\mathcal{B} \\text{ o
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
-          <Theorem key={'thm-basis-size-theorem'} id="basis-size-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           sectionsContent.obj6.contentAfterRule1,
           <DiagramFrameV2
             key={'obj6-diagram'}

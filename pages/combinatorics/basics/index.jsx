@@ -1022,6 +1022,13 @@ import CaseSplit from '@/app/components/infographics/CaseSplit/CaseSplit'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import SetDiagram from '@/app/components/infographics/SetDiagram/SetDiagram'
 
+// Surfaced on the /combinatorics hub via buildSectionData extraction.
+// First match wins: keep this above every other name / hubDescription.
+const hubMeta = {
+  name: "Combinatorics Basics",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="6" width="32" height="32" rx="4" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="1"/><text x="22" y="24" font-family="Georgia,serif" font-size="13" fill="#042C53" text-anchor="middle">+</text><text x="22" y="34" font-family="Georgia,serif" font-size="5.5" fill="#185FA5" text-anchor="middle">add</text><rect x="42" y="6" width="32" height="32" rx="4" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="1"/><text x="58" y="24" font-family="Georgia,serif" font-size="13" fill="#042C53" text-anchor="middle">&#215;</text><text x="58" y="34" font-family="Georgia,serif" font-size="5.5" fill="#185FA5" text-anchor="middle">multiply</text><rect x="6" y="42" width="32" height="32" rx="4" fill="#FDF0D5" stroke="#FAC775" stroke-width="1"/><text x="22" y="60" font-family="Georgia,serif" font-size="13" fill="#042C53" text-anchor="middle" font-style="italic">n!</text><text x="22" y="70" font-family="Georgia,serif" font-size="5.5" fill="#185FA5" text-anchor="middle">arrange</text><rect x="42" y="42" width="32" height="32" rx="4" fill="#E9F3DD" stroke="#97C459" stroke-width="1"/><text x="58" y="60" font-family="Georgia,serif" font-size="13" fill="#042C53" text-anchor="middle" font-style="italic">C</text><text x="58" y="70" font-family="Georgia,serif" font-size="5.5" fill="#185FA5" text-anchor="middle">choose</text></svg>`,
+}
+
 // SetDiagram (count) 2026-11-15: the section's example, integers 1 to 30 divisible by 2, 3 or 5.
 // Term values are the page's (15, 10, 6, 5, 3, 2, 1); region sizes follow from them and add up to 30.
 const setDiagramTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309', circle: '#06357A', setLabel: '#06357A', hatch: '#06357A', pickInk: '#B45309' };

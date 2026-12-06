@@ -17,6 +17,12 @@ import CaseSplit from '@/app/components/infographics/CaseSplit/CaseSplit'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "How to solve linear inequalities in one variable. The page covers the standard form and notation, solving with the properties of inequality including the flip rule for negative factors, graphing the solution on a number line, compound AND and OR inequalities, fractions and decimals, special cases and literal inequalities.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="32" x2="72" y2="32" stroke="#9DB8D6" stroke-width="1.1" stroke-linecap="round"/><line x1="14.0" y1="30" x2="14.0" y2="34" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="22.666666666666664" y1="30" x2="22.666666666666664" y2="34" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="31.333333333333332" y1="30" x2="31.333333333333332" y2="34" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40.0" y1="30" x2="40.0" y2="34" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="48.666666666666664" y1="30" x2="48.666666666666664" y2="34" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="57.333333333333336" y1="30" x2="57.333333333333336" y2="34" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="66.0" y1="30" x2="66.0" y2="34" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="6" y1="32" x2="44" y2="32" stroke="#854F0B" stroke-width="3" stroke-linecap="round"/><circle cx="44" cy="32" r="2.6" fill="#854F0B" stroke="#854F0B" stroke-width="1.3"/><text x="40" y="52" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">&#8722;2x &#8805; &#8722;4</text><text x="40" y="64" font-family="Georgia,serif" font-size="7" fill="#854F0B" text-anchor="middle" font-style="italic">x &#8804; 2  (sign flips)</text></svg>`,
+}
+
 // FormulaSheet (card) 2026-11-19: replaces the table obj3Table (multi-step linear inequalities: step, action, example); actions and examples taken from the table.
 const linearInequalityStepsCard = {
   columns: [

@@ -26,6 +26,7 @@ const transformationsMethods = {
     {
       id: 'linearity-check',
       slug: 'linearity-check',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="64" height="64" rx="4" fill="#ffffff" stroke="#185FA5" stroke-width="1.2"/><rect x="8" y="8" width="4" height="64" fill="#185FA5"/><rect x="16" y="13" width="20.4" height="8" rx="2" fill="#185FA5"/><text x="26.2" y="19" font-family="Georgia,serif" font-size="4.8" fill="#ffffff" text-anchor="middle" font-weight="700">TEST</text><text x="42" y="36" font-family="Georgia,serif" font-size="4.8" fill="#042C53" text-anchor="middle" font-style="italic">T(u + v) = T(u) + T(v)</text><text x="42" y="50" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">T(cu) = c T(u)</text><line x1="16" y1="58" x2="66" y2="58" stroke="#B5D4F4" stroke-width="0.8" stroke-linecap="round"/><text x="41" y="67" font-family="Georgia,serif" font-size="5.5" fill="#185FA5" text-anchor="middle">both must hold</text></svg>`,
       name: 'How to check if a transformation is linear',
       description: 'Test $T(c\\mathbf{u} + \\mathbf{v}) = cT(\\mathbf{u}) + T(\\mathbf{v})$ with general vectors; one failing example disproves it.',
       uses: ['one-step test', 'zero vector test', 'counterexample'],
@@ -157,6 +158,7 @@ const transformationsMethods = {
     {
       id: 'transformation-matrix',
       slug: 'transformation-matrix',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="12" y="30" font-family="Georgia,serif" font-size="12" fill="#042C53" text-anchor="middle" font-style="italic">T</text><text x="24" y="30" font-family="Georgia,serif" font-size="10" fill="#185FA5" text-anchor="middle">&#8594;</text><rect x="32.0" y="16.0" width="11.0" height="11.0" fill="#FAC775" stroke="#185FA5" stroke-width="0.8"/><rect x="43.0" y="16.0" width="11.0" height="11.0" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="32.0" y="27.0" width="11.0" height="11.0" fill="#FAC775" stroke="#185FA5" stroke-width="0.8"/><rect x="43.0" y="27.0" width="11.0" height="11.0" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><text x="40" y="58" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">columns = T(e&#7522;)</text><text x="40" y="72" font-family="Georgia,serif" font-size="6.2" fill="#185FA5" text-anchor="middle">images of the basis</text></svg>`,
       name: 'How to find the matrix of a linear transformation',
       description: 'Apply $T$ to each standard basis vector and use the results as the columns of $A$.',
       uses: ['standard basis', 'columns', 'coordinate vectors'],
@@ -292,6 +294,7 @@ const transformationsMethods = {
     {
       id: 'kernel-and-image',
       slug: 'kernel-and-image',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><ellipse cx="20" cy="32" rx="12" ry="20" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.1"/><ellipse cx="60" cy="32" rx="12" ry="20" fill="#FDF0D5" stroke="#854F0B" stroke-width="1.1"/><ellipse cx="20" cy="40" rx="6" ry="7" fill="#FAC775" stroke="#854F0B" stroke-width="0.9"/><text x="20" y="42" font-family="Georgia,serif" font-size="5.5" fill="#042C53" text-anchor="middle">ker</text><circle cx="60" cy="40" r="2.2" fill="#854F0B"/><path d="M26 40 Q40 46 58 40" fill="none" stroke="#185FA5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="60" cy="24" rx="7" ry="8" fill="#E9F3DD" stroke="#27500A" stroke-width="0.9"/><text x="60" y="26" font-family="Georgia,serif" font-size="5.5" fill="#042C53" text-anchor="middle">im</text><text x="40" y="70" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">null space and column space</text></svg>`,
       name: 'How to find the kernel and image of a linear transformation',
       description: 'Row reduce the matrix once: the kernel comes from the free variables, the image from the pivot columns of $A$.',
       uses: ['row reduction', 'null space', 'column space', 'rank–nullity'],
@@ -430,6 +433,7 @@ const transformationsMethods = {
     {
       id: 'change-of-basis',
       slug: 'change-of-basis',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="34" x2="72" y2="34" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40" y1="8" x2="40" y2="60" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40" y1="34" x2="60.5" y2="34.0" stroke="#185FA5" stroke-width="1.3" stroke-linecap="round"/><polygon points="62.0,34.0 58.2,35.8 58.2,32.2" fill="#185FA5"/><line x1="40" y1="34" x2="40.0" y2="13.5" stroke="#185FA5" stroke-width="1.3" stroke-linecap="round"/><polygon points="40.0,12.0 41.8,15.8 38.2,15.8" fill="#185FA5"/><line x1="40" y1="34" x2="56.751924558493236" y2="22.832050294337844" stroke="#854F0B" stroke-width="1.3" stroke-linecap="round"/><polygon points="58.0,22.0 55.9,25.6 53.8,22.6" fill="#854F0B"/><line x1="40" y1="34" x2="30.670820393249937" y2="15.341640786499873" stroke="#854F0B" stroke-width="1.3" stroke-linecap="round"/><polygon points="30.0,14.0 33.3,16.6 30.1,18.2" fill="#854F0B"/><text x="40" y="74" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">[x]&#7495; = P&#8315;&#185; x</text></svg>`,
       name: 'How to change basis',
       description: 'Coordinates in a new basis are $P^{-1}\\mathbf{v}$; the matrix of a map in the new basis is $P^{-1}AP$.',
       uses: ['change-of-basis matrix', 'inverse', 'similarity'],
@@ -564,6 +568,7 @@ const transformationsMethods = {
     {
       id: 'geometric-transformations',
       slug: 'geometric-transformations',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="24" width="16" height="16" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.1" transform="rotate(25 18 32)"/><text x="18" y="50" font-family="Georgia,serif" font-size="5.5" fill="#185FA5" text-anchor="middle">rotate</text><polygon points="34,40 50,40 56,24 40,24" fill="#FDF0D5" stroke="#854F0B" stroke-width="1.1"/><text x="45" y="50" font-family="Georgia,serif" font-size="5.5" fill="#185FA5" text-anchor="middle">shear</text><rect x="58" y="28" width="18" height="10" rx="0" fill="#E9F3DD" stroke="#27500A" stroke-width="1.1"/><text x="67" y="50" font-family="Georgia,serif" font-size="5.5" fill="#185FA5" text-anchor="middle">scale</text><text x="40" y="68" font-family="Georgia,serif" font-size="6.2" fill="#042C53" text-anchor="middle" font-style="italic">[cos &#952; &#8722;sin &#952;; sin &#952; cos &#952;]</text></svg>`,
       name: 'How to find the matrix of a geometric transformation',
       description: 'Rotations, reflections, projections, shears: track where $\\mathbf{e}_1$ and $\\mathbf{e}_2$ go, and multiply right to left to combine.',
       uses: ['standard matrix', 'rotation and reflection formulas', 'composition'],

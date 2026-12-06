@@ -500,9 +500,9 @@ export async function getStaticProps(){
       title: `Key Terms`,
       content: `
 - [Set identity](!/set-theory/venn-diagrams#5) — an equation between two set expressions that holds for all [sets](!/set-theory/basics#1)
-- [Associative law](!/set-theory/rules#associative) — $(A \\cup B) \\cup C = A \\cup (B \\cup C)$, also for $\\cap$ and $\\triangle$
-- [Distributive law](!/set-theory/rules#distributive) — $A \\cap (B \\cup C) = (A \\cap B) \\cup (A \\cap C)$ and its dual
-- [De Morgan's laws (three sets)](!/set-theory/rules#de_morgan) — $(A \\cup B \\cup C)' = A' \\cap B' \\cap C'$ and $(A \\cap B \\cap C)' = A' \\cup B' \\cup C'$
+- [Associative law](!/set-theory/rules#union-associative) — $(A \\cup B) \\cup C = A \\cup (B \\cup C)$, also for $\\cap$ and $\\triangle$
+- [Distributive law](!/set-theory/rules#intersection-distributes-over-union) — $A \\cap (B \\cup C) = (A \\cap B) \\cup (A \\cap C)$ and its dual
+- [De Morgan's laws (three sets)](!/set-theory/rules#de-morgan-union) — $(A \\cup B \\cup C)' = A' \\cap B' \\cap C'$ and $(A \\cap B \\cap C)' = A' \\cup B' \\cup C'$
 - [Symmetric difference](!/set-theory/definitions#symmetric_difference) — $A \\triangle B$, [elements](!/set-theory/basics#4) in exactly one of $A$ or $B$; extends to $A \\triangle B \\triangle C$
 - **Difference distribution** — $A \\setminus (B \\cup C) = (A \\setminus B) \\cap (A \\setminus C)$ and $A \\setminus (B \\cap C) = (A \\setminus B) \\cup (A \\setminus C)$
 - **Nested difference** — $(A \\setminus B) \\setminus C = A \\setminus (B \\cup C)$
@@ -694,7 +694,7 @@ These laws are essentially the De Morgan and distributive laws translated into d
 
 **[Venn Diagrams](!/set-theory/venn-diagrams)** — overview of one-set, two-set, and three-set diagrams.
 
-**[De Morgan's Laws](!/set-theory/rules#de_morgan)** — algebraic proofs and the $n$-set generalization.
+**[De Morgan's Laws](!/set-theory/rules#de-morgan-union)** — algebraic proofs and the $n$-set generalization.
 
 **[Set Laws and Identities](!/set-theory/rules)** — the full algebraic catalog including associativity, distributivity, and absorption.
 

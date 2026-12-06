@@ -18,6 +18,10 @@ import divisibilityTableDiagrams from '@/app/components/divisibility/divisibilit
 import divisibilityTreeDiagrams from '@/app/components/divisibility/divisibilityTreeDiagrams'
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import NumberLine from '@/app/components/page-components/rules/pictures/NumberLine'
+import ModClock from '@/app/components/page-components/rules/pictures/ModClock'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
 
@@ -52,6 +56,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/arithmetic/divisibility/rules')
 const keyWords = [
   "divisibility rules",
   "divisibility test",
@@ -398,7 +404,8 @@ The rules are shortcuts, not definitions. The definition of divisibility is $a \
 
 obj2: {
   title: `Divisibility by 2`,
-  content: `@academic[rule_plain:A number is divisible by $2$ if its last digit is even: $0, 2, 4, 6$, or $8$.]@
+  content: ``,
+  contentAfterRule1: `
 
 Since $10$ is divisible by $2$, every power of $10$ is also divisible by $2$. The contribution of each digit beyond the ones place — $d \\cdot 10^k$ for $k \\geq 1$ — is automatically a multiple of $2$. Only the final digit $d_0$ remains outside that guarantee, so $d_0$ alone determines divisibility.
 
@@ -466,7 +473,8 @@ The even numbers — $\\ldots, -4, -2, 0, 2, 4, 6, \\ldots$ — are precisely th
 
 obj3: {
   title: `Divisibility by 3`,
-  content: `@academic[rule_plain:A number is divisible by $3$ if the sum of its digits is divisible by $3$.]@
+  content: ``,
+  contentAfterRule2: `
 
 The reason traces to a single congruence: $10 \\equiv 1 \\pmod{3}$. Every power of $10$ is also congruent to $1$ modulo $3$: $10^2 \\equiv 1$, $10^3 \\equiv 1$, and so on. A digit $d$ in the $k$th place contributes $d \\cdot 10^k \\equiv d \\cdot 1 = d \\pmod{3}$. The place value drops away entirely, and only the digit itself matters. The number is congruent to the sum of its digits modulo $3$.`,
   afterProof: `The number $729$ illustrates the rule: $7 + 2 + 9 = 18$, and $1 + 8 = 9$. Since $3 \\mid 9$, the number is divisible by $3$ — as shown below.`,
@@ -484,7 +492,8 @@ The process can be repeated: if the digit sum is large, sum its digits again. Th
 
 obj4: {
   title: `Divisibility by 4`,
-  content: `@academic[rule_plain:A number is divisible by $4$ if its last two digits form a number divisible by $4$.]@
+  content: ``,
+  contentAfterRule3: `
 
 The number $100$ is divisible by $4$, and so is every higher power of $10$. Every digit beyond the tens place contributes a multiple of $100$ — automatically a multiple of $4$. Only the last two digits affect the remainder when dividing by $4$.
 
@@ -503,7 +512,8 @@ For quick mental checks, it helps to know which two-digit endings are divisible 
 
 obj5: {
   title: `Divisibility by 5`,
-  content: `@academic[rule_plain:A number is divisible by $5$ if its last digit is $0$ or $5$.]@
+  content: ``,
+  contentAfterRule4: `
 
 The logic is the same as for $2$: since $10$ is divisible by $5$, every digit beyond the ones place contributes a multiple of $5$. Only the last digit matters, and the only single digits divisible by $5$ are $0$ and $5$.
 
@@ -519,7 +529,8 @@ This is the second simplest rule after divisibility by $10$ — a single-digit c
 
 obj6: {
   title: `Divisibility by 6`,
-  content: `@academic[rule_plain:A number is divisible by $6$ if it is divisible by both $2$ and $3$.]@
+  content: ``,
+  contentAfterRule5: `
 
 Since $6 = 2 \\times 3$ and $\\gcd(2, 3) = 1$, divisibility by $6$ requires passing both individual tests: the last digit must be even, and the digit sum must be divisible by $3$.
 
@@ -607,7 +618,8 @@ This approach generalizes. For any composite divisor $n = a \\times b$ where $a$
 
 obj7: {
   title: `Divisibility by 8`,
-  content: `@academic[rule_plain:A number is divisible by $8$ if its last three digits form a number divisible by $8$.]@
+  content: ``,
+  contentAfterRule6: `
 
 The number $1{,}000$ is divisible by $8$ ($1000 = 8 \\times 125$), and so is every higher power of $10$. Digits beyond the hundreds place contribute multiples of $1{,}000$ — all divisible by $8$. Only the last three digits affect the outcome.
 
@@ -622,7 +634,8 @@ This rule is harder to apply mentally than the rules for $2$ or $5$, since it re
 
 obj8: {
   title: `Divisibility by 9`,
-  content: `@academic[rule_plain:A number is divisible by $9$ if the sum of its digits is divisible by $9$.]@
+  content: ``,
+  contentAfterRule7: `
 
 The reasoning is identical to the rule for $3$: $10 \\equiv 1 \\pmod{9}$, so every power of $10$ is congruent to $1$ modulo $9$, and each digit contributes only its face value. The number is congruent to its digit sum modulo $9$.
 
@@ -640,7 +653,8 @@ Because only the digit sum matters, the test for $9$ cannot see the order of the
 
 obj9: {
   title: `Divisibility by 10`,
-  content: `@academic[rule_plain:A number is divisible by $10$ if its last digit is $0$.]@
+  content: ``,
+  contentAfterRule8: `
 
 This is the simplest rule of all. The base of the number system is $10$, so a number has no remainder when divided by $10$ exactly when the ones place is empty.
 
@@ -655,7 +669,8 @@ Since $10 = 2 \\times 5$, divisibility by $10$ requires divisibility by both $2$
 
 obj10: {
   title: `Divisibility by 11`,
-  content: `@academic[rule_plain:A number is divisible by $11$ if the alternating sum of its digits (from right to left: add, subtract, add, subtract, $\\ldots$) is divisible by $11$.]@
+  content: ``,
+  contentAfterRule9: `
 
 The congruence behind the rule is $10 \\equiv -1 \\pmod{11}$. Successive [powers](!/algebra/powers) of $10$ alternate: $10^0 = 1$, $10^1 \\equiv -1$, $10^2 \\equiv 1$, $10^3 \\equiv -1$. Each digit's contribution to the remainder alternates in sign depending on its position.
 
@@ -671,7 +686,8 @@ If the alternating sum is negative, that is fine — a negative multiple of $11$
 
 obj11: {
   title: `Combining Rules`,
-  content: `@academic[rule_plain:Divisibility by a composite number can be tested by checking its coprime factors separately.]@
+  content: ``,
+  contentAfterRule10: `
 
 @academic[example:Example
 Is $2{,}340$ divisible by $12$? Since $12 = 4 \\times 3$ and $\\gcd(4, 3) = 1$, check each factor independently. Last two digits: $40$, and $40 \\div 4 = 10$ exactly — divisible by $4$. Digit sum: $2 + 3 + 4 + 0 = 9$, divisible by $3$. Both conditions hold, so $12 \\mid 2340$.]@
@@ -958,6 +974,7 @@ const schemas = {
 
 return {
   props:{
+    pageTheorems,
     proofStepsData,
     pitfallData,
     demoUnits,
@@ -988,7 +1005,9 @@ drObj10,
 }
    }
 
-export default function DivisibilityRulesPage({ proofStepsData, pitfallData,seoData, sectionsContent, introContent, obj11Table,
+const THEOREM_COMPONENTS = { MatrixSteps, ModClock, NumberLine }
+
+export default function DivisibilityRulesPage({ pageTheorems, proofStepsData, pitfallData,seoData, sectionsContent, introContent, obj11Table,
    obj13Table, summaryTable, faqQuestions, 
    schemas,
   drObj2,
@@ -1099,6 +1118,8 @@ drObj10, demoUnits, conceptIntroFigures}) {
     link:sectionsContent.obj2.link,
     content:[
       sectionsContent.obj2.content,
+      <Theorem key={'thm-divisible-by-2'} id="divisible-by-2" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+      sectionsContent.obj2.contentAfterRule1,
       <div key={'obj2-svg'} style={{ maxWidth: '700px', margin: '20px auto' }}
            dangerouslySetInnerHTML={{ __html: drObj2 }} />,
       sectionsContent.obj2.afterFigure,
@@ -1112,6 +1133,8 @@ drObj10, demoUnits, conceptIntroFigures}) {
     link:sectionsContent.obj3.link,
     content:[
       sectionsContent.obj3.content,
+      <Theorem key={'thm-divisible-by-3'} id="divisible-by-3" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+      sectionsContent.obj3.contentAfterRule2,
       <DiagramFrame
         key={'proof-steps-divisibility-by-3-proof'}
         id="divisibility-by-3-proof"
@@ -1147,6 +1170,8 @@ drObj10, demoUnits, conceptIntroFigures}) {
     link:sectionsContent.obj4.link,
     content:[
       sectionsContent.obj4.content,
+      <Theorem key={'thm-divisible-by-4'} id="divisible-by-4" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+      sectionsContent.obj4.contentAfterRule3,
       <div key={'obj4-svg'} style={{ maxWidth: '700px', margin: '20px auto' }}
            dangerouslySetInnerHTML={{ __html: drObj4 }} />,
       sectionsContent.obj4.afterFigure,
@@ -1169,6 +1194,8 @@ drObj10, demoUnits, conceptIntroFigures}) {
     link:sectionsContent.obj5.link,
     content:[
       sectionsContent.obj5.content,
+      <Theorem key={'thm-divisible-by-5'} id="divisible-by-5" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+      sectionsContent.obj5.contentAfterRule4,
       <div key={'obj5-svg'} style={{ maxWidth: '700px', margin: '20px auto' }}
            dangerouslySetInnerHTML={{ __html: drObj5 }} />,
       sectionsContent.obj5.afterFigure,
@@ -1180,6 +1207,8 @@ drObj10, demoUnits, conceptIntroFigures}) {
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-divisible-by-6'} id="divisible-by-6" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule5,
         ]
     },
     // {
@@ -1222,6 +1251,8 @@ drObj10, demoUnits, conceptIntroFigures}) {
     link:sectionsContent.obj7.link,
     content:[
       sectionsContent.obj7.content,
+      <Theorem key={'thm-divisible-by-8'} id="divisible-by-8" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+      sectionsContent.obj7.contentAfterRule6,
       <div key={'obj7-svg'} style={{ maxWidth: '700px', margin: '20px auto' }}
            dangerouslySetInnerHTML={{ __html: drObj7 }} />,
       sectionsContent.obj7.afterFigure,
@@ -1236,6 +1267,8 @@ drObj10, demoUnits, conceptIntroFigures}) {
     link:sectionsContent.obj8.link,
     content:[
       sectionsContent.obj8.content,
+      <Theorem key={'thm-divisible-by-9'} id="divisible-by-9" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+      sectionsContent.obj8.contentAfterRule7,
       <div key={'obj8-svg'} style={{ maxWidth: '700px', margin: '20px auto' }}
            dangerouslySetInnerHTML={{ __html: drObj8 }} />,
       sectionsContent.obj8.afterFigure,
@@ -1249,6 +1282,8 @@ drObj10, demoUnits, conceptIntroFigures}) {
     link:sectionsContent.obj9.link,
     content:[
       sectionsContent.obj9.content,
+      <Theorem key={'thm-divisible-by-10'} id="divisible-by-10" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+      sectionsContent.obj9.contentAfterRule8,
       <div key={'obj9-svg'} style={{ maxWidth: '700px', margin: '20px auto' }}
            dangerouslySetInnerHTML={{ __html: drObj9 }} />,
       sectionsContent.obj9.afterFigure,
@@ -1262,6 +1297,8 @@ drObj10, demoUnits, conceptIntroFigures}) {
     link:sectionsContent.obj10.link,
     content:[
       sectionsContent.obj10.content,
+      <Theorem key={'thm-divisible-by-11'} id="divisible-by-11" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+      sectionsContent.obj10.contentAfterRule9,
       <div key={'obj10-svg'} style={{ maxWidth: '700px', margin: '20px auto' }}
            dangerouslySetInnerHTML={{ __html: drObj10 }} />,
       sectionsContent.obj10.afterFigure,
@@ -1273,6 +1310,8 @@ drObj10, demoUnits, conceptIntroFigures}) {
         link:sectionsContent.obj11.link,
         content:[
           sectionsContent.obj11.content,
+          <Theorem key={'thm-coprime-factors-test'} id="coprime-factors-test" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj11.contentAfterRule10,
           <DiagramFrame
             key={'feature-matrix-rules-combining-rules-matrix'}
             id="rules-combining-rules-matrix"

@@ -674,6 +674,12 @@ import probRandomVarsNotationSheet from '@/app/components/infographics/NotationC
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "The cumulative distribution function F(x) = P(X ≤ x) shows how probability builds up across the values of a random variable. The page covers the definition and notation, its key properties, the CDF for discrete, continuous and mixed distributions, how to compute probabilities from it, and how it relates to the PMF and PDF.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="56" x2="72" y2="56" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="10" y1="8" x2="10" y2="58" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><path d="M10 56 L22 56 L22 44 L34 44 L34 30 L48 30 L48 20 L60 20 L60 14 L72 14" fill="none" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><line x1="8" y1="14" x2="72" y2="14" stroke="#9DB8D6" stroke-width="0.8" stroke-dasharray="2,1.5" stroke-linecap="round"/><text x="68" y="11" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle" font-style="italic">1</text><text x="40" y="72" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">F(x) = P(X &#8804; x)</text></svg>`,
+}
+
 // MistakeFix (ledger) 2026-11-18: replaces the table mistakesTable (Mistake / Correction); rows and wording taken from the table.
 const conceptMistakesLedger = {
   theme: { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' },

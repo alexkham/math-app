@@ -3,7 +3,8 @@
 // contains apostrophes that corrupt extraction further down the file.
 const hubMeta = {
   name: 'Expected Value',
-  hubDescription: 'The expected value E(X) as a weighted average of outcomes: definition, computation for discrete and continuous random variables, linearity properties, and worked examples building from simple bets to full distributions.',
+  hubDescription: "The expected value E(X) is the long-run average of a random variable, a probability-weighted average of its values. The page covers the intuition and notation, how to compute it for discrete and continuous variables, the expected value of a function, its properties including linearity, and worked examples.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="40" x2="72" y2="40" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round"/><polygon points="44,40 39,50 49,50" fill="#854F0B"/><rect x="10" y="34" width="8" height="6" rx="1" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="24" y="28" width="8" height="12" rx="1" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="52" y="31" width="8" height="9" rx="1" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="62" y="36" width="8" height="4" rx="1" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><text x="44" y="60" font-family="Georgia,serif" font-size="8" fill="#854F0B" text-anchor="middle" font-style="italic">E[X]</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">balance point of the values</text></svg>`,
 }
 
 // import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb'

@@ -844,6 +844,12 @@ import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
 import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "A basis is an independent set that spans the space, so every vector has exactly one representation in it. The page covers coordinates, the standard bases, how to find a basis for a subspace, how to extend or reduce a set to a basis, change of basis, and why coordinates make every space look like Rⁿ.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="50" x2="72" y2="50" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="24" y1="8" x2="24" y2="60" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="24" y1="50" x2="46.5" y2="50.0" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round"/><polygon points="48.0,50.0 44.2,51.8 44.2,48.2" fill="#185FA5"/><line x1="24" y1="50" x2="24.0" y2="27.5" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round"/><polygon points="24.0,26.0 25.8,29.8 22.2,29.8" fill="#185FA5"/><line x1="24" y1="50" x2="58.84766808060394" y2="20.96027659949672" stroke="#854F0B" stroke-width="1.3" stroke-linecap="round"/><polygon points="60.0,20.0 58.3,23.8 55.9,21.0" fill="#854F0B"/><line x1="60" y1="20" x2="60" y2="50" stroke="#9DB8D6" stroke-width="0.8" stroke-dasharray="2,1.5" stroke-linecap="round"/><line x1="24" y1="20" x2="60" y2="20" stroke="#9DB8D6" stroke-width="0.8" stroke-dasharray="2,1.5" stroke-linecap="round"/><text x="36" y="56" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle" font-style="italic">e&#8321;</text><text x="18" y="38" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle" font-style="italic">e&#8322;</text><text x="40" y="72" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle">unique coordinates</text></svg>`,
+}
+
 
 // Skills list 2026-11-14: every skill links to its how-to page in the Methods tier.
 const skillsToLearn = {

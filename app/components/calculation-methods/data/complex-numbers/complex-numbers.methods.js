@@ -118,6 +118,7 @@ const complexNumbersMethods = {
     {
       id: 'multiply-complex',
       slug: 'multiply-complex',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="21.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">(2 + 3i)(1 &#8722; i)</text><text x="40" y="34.0" font-family="Georgia,serif" font-size="6.7368421052631575" fill="#042C53" text-anchor="middle" font-style="italic">= 2 &#8722; 2i + 3i &#8722; 3i&#178;</text><text x="40" y="47.0" font-family="Georgia,serif" font-size="9.5" fill="#854F0B" text-anchor="middle" font-style="italic">= 5 + i</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">i&#178; = &#8722;1</text></svg>`,
       name: 'How to multiply complex numbers',
       description: 'Expand the brackets term by term, replace $i^2$ with $-1$, and collect the real and imaginary parts.',
       uses: ['distributive property', 'i squared is -1', 'combine like terms'],
@@ -244,6 +245,7 @@ const complexNumbersMethods = {
     {
       id: 'divide-complex',
       slug: 'divide-complex',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="21.0" font-family="Georgia,serif" font-size="7.529411764705882" fill="#042C53" text-anchor="middle" font-style="italic">(3 + i) / (1 + i)</text><text x="40" y="34.0" font-family="Georgia,serif" font-size="7.529411764705882" fill="#042C53" text-anchor="middle" font-style="italic">&#215; (1 &#8722; i)/(1 &#8722; i)</text><text x="40" y="47.0" font-family="Georgia,serif" font-size="9.5" fill="#854F0B" text-anchor="middle" font-style="italic">= 2 &#8722; i</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">multiply by the conjugate</text></svg>`,
       name: 'How to divide complex numbers',
       description: 'Multiply the top and bottom by the conjugate of the denominator, so the denominator becomes the real number $c^2 + d^2$.',
       uses: ['complex conjugate', 'multiplication', 'modulus squared'],
@@ -372,6 +374,7 @@ const complexNumbersMethods = {
     {
       id: 'rectangular-to-polar',
       slug: 'rectangular-to-polar',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="34.0" x2="72" y2="34.0" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40.0" y1="6" x2="40.0" y2="62" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><text x="71" y="32.0" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="end">Re</text><text x="42.0" y="10" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="start">Im</text><line x1="40" y1="34" x2="67" y2="7" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round"/><circle cx="67" cy="7" r="2.4" fill="#185FA5"/><path d="M48 34 A8 8 0 0 0 45.7 28.3" fill="none" stroke="#854F0B" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="52" y="30" font-family="Georgia,serif" font-size="6" fill="#854F0B" text-anchor="middle" font-style="italic">&#952;</text><text x="32" y="22" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle" font-style="italic">r = &#8730;18</text><text x="40" y="74" font-family="Georgia,serif" font-size="7.5" fill="#042C53" text-anchor="middle" font-style="italic">a + bi &#8594; r cis &#952;</text></svg>`,
       name: 'How to convert a complex number to polar form',
       description: 'Find the modulus $r$, find the argument from $\\tan\\theta = \\frac{b}{a}$ with a quadrant check, and write $r(\\cos\\theta + i\\sin\\theta)$.',
       uses: ['modulus', 'argument', 'quadrant check'],
@@ -506,6 +509,7 @@ const complexNumbersMethods = {
     {
       id: 'polar-to-rectangular',
       slug: 'polar-to-rectangular',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="34.0" x2="72" y2="34.0" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40.0" y1="6" x2="40.0" y2="62" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><text x="71" y="32.0" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="end">Re</text><text x="42.0" y="10" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="start">Im</text><line x1="40" y1="34" x2="52.0" y2="13.215390309173472" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round"/><line x1="52.0" y1="13.215390309173472" x2="52.0" y2="34" stroke="#854F0B" stroke-width="1.2" stroke-dasharray="2,1.5" stroke-linecap="round"/><line x1="40" y1="34" x2="52.0" y2="34" stroke="#27500A" stroke-width="1.6" stroke-linecap="round"/><circle cx="52.0" cy="13.215390309173472" r="2.4" fill="#185FA5"/><text x="40" y="74" font-family="Georgia,serif" font-size="6.6" fill="#042C53" text-anchor="middle" font-style="italic">a = r cos &#952;, b = r sin &#952;</text></svg>`,
       name: 'How to convert a complex number from polar to rectangular form',
       description: 'Evaluate $\\cos\\theta$ and $\\sin\\theta$, multiply both by $r$, and write $a + bi$.',
       uses: ['unit circle values', 'a = r cos θ', 'b = r sin θ'],
@@ -608,6 +612,7 @@ const complexNumbersMethods = {
     {
       id: 'exponential-form',
       slug: 'exponential-form',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="34.0" x2="72" y2="34.0" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40.0" y1="6" x2="40.0" y2="62" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><text x="71" y="32.0" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="end">Re</text><text x="42.0" y="10" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="start">Im</text><circle cx="40" cy="34" r="22" fill="none" stroke="#C9D9EC" stroke-width="0.8"/><line x1="40" y1="34" x2="58.02134497435782" y2="21.38131840027699" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round"/><circle cx="58.02134497435782" cy="21.38131840027699" r="2.4" fill="#185FA5"/><text x="40" y="74" font-family="Georgia,serif" font-size="9" fill="#042C53" text-anchor="middle" font-style="italic">z = r e&#8305;&#7615;</text></svg>`,
       name: 'How to write a complex number in exponential form',
       description: 'Find $r$ and $\\theta$ in radians and write $re^{i\\theta}$; go back with Euler\'s formula $e^{i\\theta} = \\cos\\theta + i\\sin\\theta$.',
       uses: ["Euler's formula", 'modulus', 'argument'],
@@ -736,6 +741,7 @@ const complexNumbersMethods = {
     {
       id: 'multiply-divide-polar',
       slug: 'multiply-divide-polar',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="34.0" x2="72" y2="34.0" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40.0" y1="6" x2="40.0" y2="62" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><text x="71" y="32.0" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="end">Re</text><text x="42.0" y="10" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="start">Im</text><line x1="40" y1="34" x2="55.035081932574535" y2="28.5276777067893" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round"/><circle cx="55.035081932574535" cy="28.5276777067893" r="2.2" fill="#185FA5"/><line x1="40" y1="34" x2="49.89949493661167" y2="24.100505063388336" stroke="#27500A" stroke-width="1.5" stroke-linecap="round"/><circle cx="49.89949493661167" cy="24.100505063388336" r="2.2" fill="#27500A"/><line x1="40" y1="34" x2="50.14283828177679" y2="12.248613111120402" stroke="#854F0B" stroke-width="1.5" stroke-linecap="round"/><circle cx="50.14283828177679" cy="12.248613111120402" r="2.2" fill="#854F0B"/><text x="40" y="74" font-family="Georgia,serif" font-size="6.8" fill="#185FA5" text-anchor="middle">multiply r, add angles</text></svg>`,
       name: 'How to multiply and divide complex numbers in polar form',
       description: 'Multiply or divide the moduli, add or subtract the arguments, and bring the angle back into $(-\\pi, \\pi]$.',
       uses: ['moduli multiply', 'arguments add', 'angle reduction'],
@@ -869,6 +875,7 @@ const complexNumbersMethods = {
     {
       id: 'de-moivre-powers',
       slug: 'de-moivre-powers',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="34.0" x2="72" y2="34.0" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40.0" y1="6" x2="40.0" y2="62" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><text x="71" y="32.0" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="end">Re</text><text x="42.0" y="10" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="start">Im</text><circle cx="50.8756934444398" cy="28.928580859111605" r="2.3" fill="#85B7EB"/><circle cx="50.28460175498463" cy="21.743288910096354" r="2.3" fill="#185FA5"/><circle cx="45.17638090205041" cy="14.681483474218634" r="2.3" fill="#27500A"/><circle cx="35.83244373599367" cy="10.364613927707008" r="2.3" fill="#854F0B"/><text x="40" y="74" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">z&#8319; = r&#8319; cis n&#952;</text></svg>`,
       name: "How to raise a complex number to a power with De Moivre's theorem",
       description: 'Write the number in polar form, raise the modulus to the power, multiply the angle by it, and convert back.',
       uses: ["De Moivre's theorem", 'polar form', 'angle reduction'],
@@ -997,6 +1004,7 @@ const complexNumbersMethods = {
     {
       id: 'nth-roots',
       slug: 'nth-roots',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="10" y1="34.0" x2="70" y2="34.0" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40.0" y1="6" x2="40.0" y2="62" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><text x="69" y="32.0" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="end">Re</text><text x="42.0" y="10" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="start">Im</text><circle cx="40" cy="34" r="20" fill="none" stroke="#9DB8D6" stroke-width="1"/><circle cx="40.0" cy="14.0" r="2.4" fill="#854F0B"/><circle cx="20.97886967409693" cy="27.81966011250105" r="2.4" fill="#854F0B"/><circle cx="28.244294954150533" cy="50.180339887498945" r="2.4" fill="#854F0B"/><circle cx="51.75570504584946" cy="50.18033988749895" r="2.4" fill="#854F0B"/><circle cx="59.02113032590307" cy="27.819660112501055" r="2.4" fill="#854F0B"/><text x="40" y="74" font-family="Georgia,serif" font-size="6.6" fill="#185FA5" text-anchor="middle">n roots, evenly spaced</text></svg>`,
       name: 'How to find the nth roots of a complex number',
       description: 'Write $w$ in polar form, take the real $n$th root of its modulus, and spread $n$ angles $\\frac{\\varphi + 2\\pi k}{n}$ evenly around the circle.',
       uses: ['nth roots formula', 'polar form', 'roots of unity'],
@@ -1115,6 +1123,7 @@ const complexNumbersMethods = {
     {
       id: 'complex-square-roots',
       slug: 'complex-square-roots',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="34.0" x2="72" y2="34.0" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40.0" y1="6" x2="40.0" y2="62" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><text x="71" y="32.0" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="end">Re</text><text x="42.0" y="10" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="start">Im</text><circle cx="58" cy="25" r="2.6" fill="#854F0B"/><circle cx="22" cy="43" r="2.6" fill="#854F0B"/><line x1="58" y1="25" x2="22" y2="43" stroke="#9DB8D6" stroke-width="0.9" stroke-dasharray="2,1.5" stroke-linecap="round"/><text x="40" y="74" font-family="Georgia,serif" font-size="7.5" fill="#042C53" text-anchor="middle" font-style="italic">&#8730;(3 + 4i) = &#177;(2 + i)</text></svg>`,
       name: 'How to find the square roots of a complex number',
       description: 'Set $(x + yi)^2 = a + bi$, use $x^2 - y^2 = a$ and $x^2 + y^2 = |w|$, and pick the signs from $2xy = b$.',
       uses: ['equality of complex numbers', 'modulus', 'polar halving'],
@@ -1249,6 +1258,7 @@ const complexNumbersMethods = {
     {
       id: 'quadratic-complex-roots',
       slug: 'quadratic-complex-roots',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="46" x2="72" y2="46" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40" y1="8" x2="40" y2="52" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><path d="M8.0 4.0 L8.8 5.8 L9.6 7.5 L10.4 9.2 L11.2 10.8 L12.0 12.4 L12.8 14.0 L13.6 15.5 L14.4 17.0 L15.2 18.4 L16.0 19.8 L16.8 21.1 L17.6 22.4 L18.4 23.6 L19.2 24.8 L20.0 25.9 L20.8 27.0 L21.6 28.1 L22.4 29.1 L23.2 30.1 L24.0 31.0 L24.8 31.9 L25.6 32.7 L26.4 33.5 L27.2 34.2 L28.0 34.9 L28.8 35.6 L29.6 36.2 L30.4 36.8 L31.2 37.3 L32.0 37.8 L32.8 38.2 L33.6 38.6 L34.4 38.9 L35.2 39.2 L36.0 39.4 L36.8 39.6 L37.6 39.8 L38.4 39.9 L39.2 40.0 L40.0 40.0 L40.8 40.0 L41.6 39.9 L42.4 39.8 L43.2 39.6 L44.0 39.4 L44.8 39.2 L45.6 38.9 L46.4 38.6 L47.2 38.2 L48.0 37.8 L48.8 37.3 L49.6 36.8 L50.4 36.2 L51.2 35.6 L52.0 34.9 L52.8 34.2 L53.6 33.5 L54.4 32.7 L55.2 31.9 L56.0 31.0 L56.8 30.1 L57.6 29.1 L58.4 28.1 L59.2 27.0 L60.0 25.9 L60.8 24.8 L61.6 23.6 L62.4 22.4 L63.2 21.1 L64.0 19.8 L64.8 18.4 L65.6 17.0 L66.4 15.5 L67.2 14.0 L68.0 12.4 L68.8 10.8 L69.6 9.2 L70.4 7.5 L71.2 5.8 L72.0 4.0" fill="none" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="66" font-family="Georgia,serif" font-size="7.5" fill="#042C53" text-anchor="middle" font-style="italic">&#916; &lt; 0: x = 1 &#177; 2i</text></svg>`,
       name: 'How to solve a quadratic equation with complex roots',
       description: 'Use the quadratic formula; a negative discriminant gives $\\sqrt{-k} = i\\sqrt{k}$, a complex one needs a complex square root.',
       uses: ['quadratic formula', 'square root of a negative', "Vieta's formulas"],
@@ -1371,6 +1381,7 @@ const complexNumbersMethods = {
     {
       id: 'polynomial-complex-roots',
       slug: 'polynomial-complex-roots',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="32.0" x2="72" y2="32.0" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40.0" y1="6" x2="40.0" y2="58" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><text x="71" y="30.0" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="end">Re</text><text x="42.0" y="10" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="start">Im</text><circle cx="20.0" cy="32" r="2.4" fill="#185FA5"/><circle cx="52.0" cy="16" r="2.4" fill="#854F0B"/><circle cx="52.0" cy="48" r="2.4" fill="#854F0B"/><circle cx="40" cy="22.4" r="2.4" fill="#27500A"/><circle cx="40" cy="41.6" r="2.4" fill="#27500A"/><text x="40" y="70" font-family="Georgia,serif" font-size="6.8" fill="#185FA5" text-anchor="middle">conjugate pairs</text></svg>`,
       name: 'How to find all complex roots of a polynomial',
       description: 'Expect $n$ roots, peel off a real root or a conjugate pair by division, and solve the last quadratic over the complex numbers.',
       uses: ['fundamental theorem of algebra', 'conjugate root theorem', 'synthetic division', 'quadratic formula'],
@@ -1506,6 +1517,7 @@ const complexNumbersMethods = {
     {
       id: 'plot-on-argand-plane',
       slug: 'plot-on-argand-plane',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="34.0" x2="72" y2="34.0" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40.0" y1="6" x2="40.0" y2="62" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><text x="71" y="32.0" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="end">Re</text><text x="42.0" y="10" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="start">Im</text><circle cx="58" cy="25" r="2.4" fill="#854F0B"/><circle cx="31" cy="11.5" r="2.4" fill="#854F0B"/><circle cx="22" cy="47.5" r="2.4" fill="#854F0B"/><circle cx="53.5" cy="52" r="2.4" fill="#854F0B"/><text x="60" y="22" font-family="Georgia,serif" font-size="6" fill="#042C53" text-anchor="middle">2 + i</text><text x="40" y="74" font-family="Georgia,serif" font-size="6.8" fill="#185FA5" text-anchor="middle">Re across, Im up</text></svg>`,
       name: 'How to plot complex numbers on the Argand plane',
       description: 'Plot $a + bi$ as the point $(a, b)$: real part across, imaginary part up; read off the modulus, the conjugate and sums from the picture.',
       uses: ['real and imaginary parts', 'modulus', 'conjugate reflection'],
@@ -1637,6 +1649,7 @@ const complexNumbersMethods = {
     {
       id: 'which-form',
       slug: 'which-form',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="6" width="68" height="14" rx="4" fill="#185FA5" stroke="#185FA5" stroke-width="0.9"/><text x="40" y="15.5" font-family="Georgia,serif" font-size="5.6" fill="#ffffff" text-anchor="middle" font-weight="700">which form?</text><line x1="40" y1="20" x2="18.666666666666664" y2="34" stroke="#B5D4F4" stroke-width="1.2" stroke-linecap="round"/><rect x="9.999999999999998" y="34" width="17.333333333333332" height="13" rx="3" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.9"/><text x="18.666666666666664" y="42.8" font-family="Georgia,serif" font-size="5.6" fill="#042C53" text-anchor="middle">a + bi</text><line x1="40" y1="20" x2="40.0" y2="34" stroke="#B5D4F4" stroke-width="1.2" stroke-linecap="round"/><rect x="31.333333333333336" y="34" width="17.333333333333332" height="13" rx="3" fill="#FDF0D5" stroke="#FAC775" stroke-width="0.9"/><text x="40.0" y="42.8" font-family="Georgia,serif" font-size="4.6" fill="#042C53" text-anchor="middle">r cis &#952;</text><line x1="40" y1="20" x2="61.33333333333333" y2="34" stroke="#B5D4F4" stroke-width="1.2" stroke-linecap="round"/><rect x="52.666666666666664" y="34" width="17.333333333333332" height="13" rx="3" fill="#E9F3DD" stroke="#97C459" stroke-width="0.9"/><text x="61.33333333333333" y="42.8" font-family="Georgia,serif" font-size="4.6" fill="#042C53" text-anchor="middle">r e&#8305;&#7615;</text><text x="40" y="62" font-family="Georgia,serif" font-size="7" fill="#185FA5" text-anchor="middle">which method?</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">decision guide</text></svg>`,
       name: 'Which form of a complex number should I use?',
       description: 'A decision tree from the task (sum, product, power, root, conversion) to the form that makes it easy and the method that does it.',
       uses: 'leads to 7 methods',

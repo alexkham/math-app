@@ -19,6 +19,11 @@ import TopDownTree from '@/app/components/infographics/TopDownTree/TopDownTree'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="6" y1="56" x2="74" y2="56" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="8" y1="8" x2="8" y2="58" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><rect x="12.0" y="48" width="5" height="8" rx="0" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.7"/><rect x="20.5" y="34" width="5" height="22" rx="0" fill="#FDF0D5" stroke="#854F0B" stroke-width="0.7"/><rect x="29.0" y="22" width="5" height="34" rx="0" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.7"/><rect x="37.5" y="26" width="5" height="30" rx="0" fill="#FDF0D5" stroke="#854F0B" stroke-width="0.7"/><rect x="46.0" y="38" width="5" height="18" rx="0" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.7"/><rect x="54.5" y="48" width="5" height="8" rx="0" fill="#FDF0D5" stroke="#854F0B" stroke-width="0.7"/><rect x="63.0" y="53" width="5" height="3" rx="0" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.7"/><text x="40" y="72" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">binomial, Poisson, geometric</text></svg>`,
+}
+
 // FormulaSheet (grouped) 2026-11-19: replaces the table uniformTable (profile of the distribution); every row comes from the table, same form as the Normal distribution sheet.
 const uniformDiscreteProfileSheet = {
   header: { kicker: 'Discrete distribution', title: 'Uniform Discrete Distribution', lede: 'Models experiments where each outcome is equally likely (e.g., rolling a fair die, random selection from a finite set).' },

@@ -1163,9 +1163,20 @@ import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet
 import combinatoricsNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/combinatorics'
 import TheoremCard from '@/app/components/infographics/TheoremCard/TheoremCard'
 
+// Surfaced on the /combinatorics hub via buildSectionData extraction.
+// First match wins: keep this above every other name / hubDescription.
+const hubMeta = {
+  name: "Binomial Theorem",
+  hubDescription: "How to expand (a + b)^n without multiplying it out. The page states the theorem, builds the general term that picks out any single term, and covers special cases such as (1 + x)^n and powers of a difference. It then extends to the multinomial theorem, gives a combinatorial proof, and works through full expansions with the common pitfalls flagged.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="16" font-family="Georgia,serif" font-size="11" fill="#042C53" text-anchor="middle" font-style="italic">(a + b)<tspan dy="-4" font-size="6">3</tspan></text><line x1="40" y1="21" x2="40" y2="30" stroke="#185FA5" stroke-width="1.2"/><path d="M37 30 L43 30 L40 34 Z" fill="#185FA5"/><rect x="6" y="39" width="14" height="12" rx="2" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.9"/><text x="13" y="48" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle">1</text><text x="13" y="63" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle" font-style="italic">a&#179;</text><rect x="24" y="39" width="14" height="12" rx="2" fill="#FAC775" stroke="#854F0B" stroke-width="0.9"/><text x="31" y="48" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle">3</text><text x="31" y="63" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle" font-style="italic">a&#178;b</text><rect x="42" y="39" width="14" height="12" rx="2" fill="#FAC775" stroke="#854F0B" stroke-width="0.9"/><text x="49" y="48" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle">3</text><text x="49" y="63" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle" font-style="italic">ab&#178;</text><rect x="60" y="39" width="14" height="12" rx="2" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.9"/><text x="67" y="48" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle">1</text><text x="67" y="63" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle" font-style="italic">b&#179;</text><text x="40" y="76" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle" font-style="italic">coefficients from Pascal</text></svg>`,
+}
+
 // FeatureMatrix 2026-11-14: replaces the table obj3Table ("Special Cases"); converted from the table's own cells.
 const fm_obj3Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Substitution","features":[{"id":"c1","name":"Identity produced","type":"text"},{"id":"c2","name":"Combinatorial meaning","type":"text"}],"items":[{"id":"r1","name":"a = 1, b = 1","values":{"c1":"Σₖ₌₀ⁿ C(n, k) = 2ⁿ","c2":"row sum = total number of subsets of an n-set"}},{"id":"r2","name":"a = 1, b = −1","values":{"c1":"Σₖ₌₀ⁿ (−1)ᵏ C(n, k) = 0 for n ≥ 1","c2":"even-sized subsets are as numerous as odd-sized ones"}},{"id":"r3","name":"a = 1, b = x","values":{"c1":"(1 + x)ⁿ = Σₖ₌₀ⁿ C(n, k) xᵏ","c2":"generating function for row n of Pascal's triangle"}},{"id":"r4","name":"Differentiate, then x = 1","values":{"c1":"Σₖ₌₁ⁿ k · C(n, k) = n · 2ⁿ⁻¹","c2":"weighted row sum; combinatorial proofs by double counting also work"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
 
 // FeatureMatrix 2026-11-14: replaces the table obj5Table ("Worked Expansions"); converted from the table's own cells.
 const fm_obj5Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Problem type","features":[{"id":"c1","name":"Setup","type":"text"},{"id":"c2","name":"Key step","type":"text"},{"id":"c3","name":"Answer","type":"text"}],"items":[{"id":"r1","name":"Full expansion","values":{"c1":"(x + 2)⁴; row 4 = 1, 4, 6, 4, 1","c2":"substitute b = 2 into each term","c3":"x⁴ + 8x³ + 24x² + 32x + 16"}},{"id":"r2","name":"Expansion with signs","values":{"c1":"(2a − 3b)³; row 3 = 1, 3, 3, 1","c2":"track the sign of (−3b)ᵏ in each term","c3":"8a³ − 36a²b + 54ab² − 27b³"}},{"id":"r3","name":"One specific coefficient","values":{"c1":"coefficient of x⁵ in (1 + x)⁸","c2":"general term gives k = 5; compute C(8, 5)","c3":"56"}},{"id":"r4","name":"Term independent of x","values":{"c1":"(x + 1⁄x)¹⁰","c2":"solve 10 − 2k = 0 → k = 5","c3":"C(10, 5) = 252"}},{"id":"r5","name":"Multinomial expansion","values":{"c1":"(a + b + c)³","c2":"enumerate all (k₁, k₂, k₃) with k₁+k₂+k₃ = 3","c3":"10 distinct monomials including 6abc"}}]};
@@ -1188,6 +1199,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/combinatorics/binomial-theorem')
 
   const keyWords = [
     'binomial theorem',
@@ -1649,8 +1662,6 @@ $$(a + b)^n = \\sum_{k=0}^{n} \\binom{n}{k} a^{n-k} b^k.$$
 @academic[formulas_link:Browse all combinatorics formulas
 /combinatorics/formulas]@
 
-@academic[rule_corollary_plain:The expansion has exactly $n+1$ terms, indexed by $k$ from $0$ through $n$.]@
-
 @academic[pitfall,aside:true,width:35%:Dropping the middle terms
 Writing $(a + b)^2$ as $a^2 + b^2$ keeps only the two end terms. With $a = 2$ and $b = 3$ that gives $4 + 9 = 13$, but $(2 + 3)^2 = 25$; the missing middle term is $2ab = 12$.
 [Read more](!#pitfall-dropping-the-middle-terms)]@
@@ -1682,12 +1693,8 @@ An induction on $n$ also works, using Pascal's rule to advance from row $n$ to r
   obj2: {
     title: `The General Term`,
     content: `
-The term corresponding to a specific power of $b$ in the expansion appears often enough to deserve its own formula. The $(k+1)$-th term is
-
-@academic[formula_callout:General Term in Binomial Expansion
-$$T_{k+1} = \\binom{n}{k} a^{n-k} b^k.$$
-/combinatorics/formulas#general_term_in_binomial_expansion]@
-
+The term corresponding to a specific power of $b$ in the expansion appears often enough to deserve its own formula. The $(k+1)$-th term is`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all combinatorics formulas
 /combinatorics/formulas]@
 
@@ -1705,12 +1712,8 @@ The general term is the tool for problems that ask about one specific term rathe
 
 ## The Middle Term
 
-When $n$ is even, the expansion has $n+1$ terms with a unique middle term
-
-@academic[formula_callout:Middle Term in Binomial Expansion
-$$T_{n/2 + 1} = \\binom{n}{n/2} a^{n/2} b^{n/2}, \\quad n \\text{ even}.$$
-/combinatorics/formulas#middle_term_in_binomial_expansion]@
-
+When $n$ is even, the expansion has $n+1$ terms with a unique middle term`,
+  contentAfterRule1AfterRule2: `
 @academic[formulas_link:Browse all combinatorics formulas
 /combinatorics/formulas]@
 
@@ -1753,12 +1756,8 @@ Substituting a number for $x$ adds up the whole row with weights. With $x = 2$ t
 
 ## Derived Identities
 
-Operations on the polynomial form produce further identities. Differentiating $(1+x)^n$ with respect to $x$ and substituting $x = 1$ gives
-
-@academic[formula_callout:Weighted Binomial Sum
-$$\\sum_{k=1}^{n} k \\binom{n}{k} = n \\cdot 2^{n-1}.$$
-/combinatorics/formulas#weighted_binomial_sum]@
-
+Operations on the polynomial form produce further identities. Differentiating $(1+x)^n$ with respect to $x$ and substituting $x = 1$ gives`,
+  contentAfterRule3: `
 @academic[formulas_link:Browse all combinatorics formulas
 /combinatorics/formulas]@
 
@@ -1813,12 +1812,8 @@ The binomial theorem expands a sum of two terms raised to a power. When the base
 
 ## Statement
 
-For a non-negative integer $n$ and any values $x_1, x_2, \\ldots, x_r$,
-
-@academic[formula_callout:Multinomial Theorem
-$$(x_1 + x_2 + \\cdots + x_r)^n = \\sum_{\\substack{k_1 + k_2 + \\cdots + k_r = n \\\\ k_i \\ge 0}} \\binom{n}{k_1, k_2, \\ldots, k_r} x_1^{k_1} x_2^{k_2} \\cdots x_r^{k_r}.$$
-/combinatorics/formulas#multinomial_theorem]@
-
+For a non-negative integer $n$ and any values $x_1, x_2, \\ldots, x_r$,`,
+  contentAfterRule4: `
 @academic[formulas_link:Browse all combinatorics formulas
 /combinatorics/formulas]@
 
@@ -2262,6 +2257,7 @@ const schemas = {
 
    return {
       props:{
+        pageTheorems,
     formulaSummaryData,
     pitfallData,
       multinomialApply,
@@ -2290,7 +2286,9 @@ const schemas = {
 
 const theoremTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' }
 
-export default function BinomialTheoremPage({ formulaSummaryData, pitfallData,multinomialApply, binomialApply, seoData, sectionsContent, introContent, obj3Table, obj5Table, capstoneTable, faqQuestions, schemas, demoUnits, differenceExpansionSteps, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { MatrixSteps, VennRegions }
+
+export default function BinomialTheoremPage({ pageTheorems,  formulaSummaryData, pitfallData,multinomialApply, binomialApply, seoData, sectionsContent, introContent, obj3Table, obj5Table, capstoneTable, faqQuestions, schemas, demoUnits, differenceExpansionSteps, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -2334,12 +2332,10 @@ $$\\underbrace{(a+b)(a+b)\\cdots(a+b)}_{n \\text{ factors}}.$$]@`,
         statement: `The **binomial theorem** expands any whole-number power of a sum, with [binomial coefficients](!/combinatorics/definitions#binomial_coefficient) as the coefficients: $(a + b)^n = \\sum_{k=0}^{n} \\binom{n}{k} a^{n-k} b^k$.`,
         formula: [
           `For any non-negative integer $n$ and any values $a$ and $b$,`,
-          `@academic[formula_callout:Binomial Theorem
-$$(a + b)^n = \\sum_{k=0}^{n} \\binom{n}{k} a^{n-k} b^k.$$
-/combinatorics/formulas#binomial_theorem]@`,
+          <Theorem key={'thm-binomial-theorem'} id="binomial-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `@academic[formulas_link:Browse all combinatorics formulas
 /combinatorics/formulas]@`,
-          `@academic[rule_corollary_plain:The expansion has exactly $n+1$ terms, indexed by $k$ from $0$ through $n$.]@`,
+          <Theorem key={'thm-binomial-expansion-term-count'} id="binomial-expansion-term-count" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ],
         footer: `So $(a + b)^4 = a^4 + 4a^3b + 6a^2b^2 + 4ab^3 + b^4$, with coefficients $\\binom{4}{0}, \\ldots, \\binom{4}{4} = 1, 4, 6, 4, 1$.`,
       },
@@ -2403,6 +2399,10 @@ Writing $(a + b)^2$ as $a^2 + b^2$ keeps only the two end terms. With $a = 2$ an
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-binomial-general-term'} id="binomial-general-term" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
+          <Theorem key={'thm-binomial-middle-term'} id="binomial-middle-term" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1AfterRule2,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to find a specific term in a binomial expansion](!/combinatorics/methods/specific-binomial-term) →@`,
         ]
     },
@@ -2412,6 +2412,8 @@ Writing $(a + b)^2$ as $a^2 + b^2$ keeps only the two end terms. With $a = 2$ an
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-weighted-binomial-sum'} id="weighted-binomial-sum" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule3,
           <DiagramFrame
             key={'feature-matrix-binomial-theorem-special-cases-matrix'}
             id="binomial-theorem-special-cases-matrix"
@@ -2431,6 +2433,8 @@ Writing $(a + b)^2$ as $a^2 + b^2$ keeps only the two end terms. With $a = 2$ an
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-multinomial-theorem'} id="multinomial-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule4,
           <div key={'unit-multinomialP211'} dangerouslySetInnerHTML={{ __html: demoUnits.multinomialP211 }} />,
           `With only two boxes, of sizes k and n - k, the same count is the binomial coefficient: the binomial theorem is the two-group case.`,
           <DiagramFrame

@@ -824,6 +824,10 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import arithmeticNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/arithmetic'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import NumberLine from '@/app/components/page-components/rules/pictures/NumberLine'
+import ModClock from '@/app/components/page-components/rules/pictures/ModClock'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary: A Map of the Modulo Subtree"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Topic","features":[{"id":"c1","name":"What you'll find there","type":"text"},{"id":"c2","name":"Page","type":"text"}],"items":[{"id":"r1","name":"Modular arithmetic operations","values":{"c1":"addition, subtraction, multiplication, and exponentiation performed entirely within a fixed modulus — including last-digit problems and large-power computations","c2":"[/modulo/operations](!/arithmetic/modulo/operations)"}},{"id":"r2","name":"Negative numbers in modulo","values":{"c1":"the two conventions for handling negative dividends, the rounding choices that distinguish them, and how programming languages differ","c2":"[/modulo/negative-numbers](!/arithmetic/modulo/negative-numbers)"}},{"id":"r3","name":"Divisibility","values":{"c1":"the concept that modulo computes — the statement a mod n = 0 is the operational form of n ∣ a","c2":"[/arithmetic/divisibility](!/arithmetic/divisibility)"}},{"id":"r4","name":"Divisibility rules","values":{"c1":"digit-based shortcuts derived from how 10 behaves under modular arithmetic — each rule is a modular identity in compact form","c2":"[/divisibility/rules](!/arithmetic/divisibility/rules)"}},{"id":"r5","name":"GCD & Euclidean algorithm","values":{"c1":"the algorithm finds gcd(a, b) by repeatedly applying the modulo operation until the remainder reaches zero","c2":"[/divisibility/gcd](!/arithmetic/divisibility/gcd)"}}]};
@@ -853,6 +857,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/arithmetic/modulo')
 
  const keyWords = [
   "modulo operation",
@@ -1125,7 +1131,8 @@ obj3: {
   title: `Modulo and Divisibility`,
   content: `Modulo and [divisibility](!/arithmetic/divisibility) are two sides of the same coin. Divisibility asks whether one integer divides another exactly. Modulo computes the evidence.
 
-@academic[rule_plain:When $a \\bmod n = 0$, the remainder vanishes — $n$ divides $a$ with nothing left over.]@
+`,
+  contentAfterRule1: `
 
 In divisibility notation, $n \\mid a$. The statement $24 \\bmod 6 = 0$ and the statement $6 \\mid 24$ express identical facts in different languages.
 
@@ -1139,7 +1146,8 @@ Divisibility is the concept — the yes-or-no question of whether one number fit
 
 obj4: {
   title: `The Range of Remainders`,
-  content: `@academic[rule_plain:For a fixed divisor $n$, the remainder $a \\bmod n$ is always one of the values $\\{0, 1, 2, \\ldots, n-1\\}$.]@
+  content: ``,
+  contentAfterRule2: `
 
 There are exactly $n$ possibilities, and no remainder can reach $n$ itself — if it did, another complete copy of $n$ could be extracted.
 
@@ -1240,8 +1248,8 @@ The expression $23 \\equiv 2 \\pmod{7}$ holds because $23 \\bmod 7 = 2$ and $2 \
 Writing $17 \\bmod 5 = 7$ because $17 \\equiv 7 \\pmod{5}$ treats the relation as the operation. The value of $17 \\bmod 5$ is one number in $\\{0, 1, 2, 3, 4\\}$: $17 \\bmod 5 = 2$, while $17 \\equiv 7 \\pmod{5}$ is a true statement.
 [Read more](!#pitfall-confusing-mod-with-congruence)]@
 
-An equivalent way to test congruence: $a \\equiv b \\pmod{n}$ if and only if $n \\mid (a - b)$ — their difference is divisible by $n$. For the first example, $17 - 5 = 12$, and $12 \\mid 12$. For the second, $23 - 2 = 21$, and $7 \\mid 21$.
-
+An equivalent way to test congruence: $a \\equiv b \\pmod{n}$ if and only if $n \\mid (a - b)$ — their difference is divisible by $n$. For the first example, $17 - 5 = 12$, and $12 \\mid 12$. For the second, $23 - 2 = 21$, and $7 \\mid 21$.`,
+  contentAfterRule3: `
 Congruence is not a new operation. It is a way of saying "same remainder" — a relationship between two numbers with respect to a shared divisor.`,
   before: ``,
   after: ``,
@@ -1275,8 +1283,8 @@ obj7: {
 Reading the dial gives $24 \\bmod 12 = 12$, since the hand points at $12$. A remainder is always less than $12$: $24 = 12 \\cdot 2 + 0$, so $24 \\bmod 12 = 0$, the position the dial labels $12$.
 [Read more](!#pitfall-writing-the-modulus-instead-of-0)]@
 
-The time $15{:}00$ on a $24$-hour clock translates to $3{:}00$ on a $12$-hour clock: $15 \\bmod 12 = 3$. The time $27$ hours from midnight is $3{:}00$ AM: $27 \\bmod 12 = 3$. Different numbers, same position on the dial.
-
+The time $15{:}00$ on a $24$-hour clock translates to $3{:}00$ on a $12$-hour clock: $15 \\bmod 12 = 3$. The time $27$ hours from midnight is $3{:}00$ AM: $27 \\bmod 12 = 3$. Different numbers, same position on the dial.`,
+  contentAfterRule4: `
 Days of the week follow the same pattern with $n = 7$. Starting from Sunday ($0$), day $10$ of a sequence falls on the same weekday as day $3$: $10 \\bmod 7 = 3$, which is Wednesday. Day $17$ is also Wednesday. Day $24$ is Wednesday again. The cycle repeats every $7$ days.
 
 
@@ -1691,6 +1699,7 @@ const schemas = {
 
 return {
   props:{
+    pageTheorems,
     remainderSteps,
     specialCasesData,
     formulaSummaryData,
@@ -1722,7 +1731,9 @@ return {
 
 const figureTheme = { title: '#06357A', parentBg: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
-export default function ModuloPage({ remainderSteps, specialCasesData, formulaSummaryData, pitfallData,moduloDivisibilityCases, seoData, sectionsContent, introContent, obj1Table, obj4Table, obj7Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { MatrixSteps, ModClock, NumberLine }
+
+export default function ModuloPage({ pageTheorems, remainderSteps, specialCasesData, formulaSummaryData, pitfallData,moduloDivisibilityCases, seoData, sectionsContent, introContent, obj1Table, obj4Table, obj7Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1752,8 +1763,7 @@ export default function ModuloPage({ remainderSteps, specialCasesData, formulaSu
         lead: `Removing whole groups and keeping the leftover is division with remainder.`,
         content: [
           `The answer comes from the division equation that connects any integer $a$ to a divisor $n$:`,
-          `@academic[formula_callout:What is Modulo?
-$$a = n \\cdot q + r, \\qquad 0 \\leq r < n$$]@`,
+          <Theorem key={'thm-integer-division-with-remainder'} id="integer-division-with-remainder" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `The integer $q$ is the quotient — how many complete copies of $n$ fit inside $a$. The integer $r$ is the remainder — what remains after those copies are removed. Modulo gives $r$.`,
         ],
       },
@@ -1845,6 +1855,8 @@ $$a = n \\cdot q + r, \\qquad 0 \\leq r < n$$]@`,
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-remainder-zero-iff-divides'} id="remainder-zero-iff-divides" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule1,
           <DiagramFrame
             key={'obj3-diagram'}
             id="modulo-divisibility-cases"
@@ -1861,6 +1873,8 @@ $$a = n \\cdot q + r, \\qquad 0 \\leq r < n$$]@`,
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-remainder-range'} id="remainder-range" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule2,
           <DiagramFrame
             key={'feature-matrix-modulo-range-remainders-matrix'}
             id="modulo-range-remainders-matrix"
@@ -1926,6 +1940,8 @@ $$a = n \\cdot q + r, \\qquad 0 \\leq r < n$$]@`,
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-congruence-difference-test'} id="congruence-difference-test" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule3,
                   <div key={'unit-congruence'} dangerouslySetInnerHTML={{ __html: demoUnits.congruence }} />,
           `The properties in the next section are the rules of working with slots instead of numbers.`,
         ]
@@ -1936,6 +1952,7 @@ $$a = n \\cdot q + r, \\qquad 0 \\leq r < n$$]@`,
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-congruence-equivalence'} id="congruence-equivalence" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `@academic[punchline:Congruence mod $n$ behaves like equality and sorts every integer into exactly one of $n$ remainder classes.]@`,
         ]
     },
@@ -1945,6 +1962,8 @@ $$a = n \\cdot q + r, \\qquad 0 \\leq r < n$$]@`,
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-adding-multiple-keeps-remainder'} id="adding-multiple-keeps-remainder" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule4,
           <DiagramFrame
             key={'feature-matrix-modulo-clock-analogy-matrix'}
             id="modulo-clock-analogy-matrix"

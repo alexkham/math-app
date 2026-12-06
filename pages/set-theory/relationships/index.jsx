@@ -1015,9 +1015,18 @@ import renderSetElements from '@/app/utils/illustrations/set-theory/relationship
 import renderSetElementsV2 from '@/app/utils/illustrations/set-theory/relationships/setElements.v2'
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
 import SetDiagram from '@/app/components/infographics/SetDiagram/SetDiagram'
+
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "How two sets can relate: equal sets, equivalent sets with the same size, disjoint sets, overlapping sets and partitions. The page explains each relationship with examples, how to prove that two sets are equal, and when a collection of sets is pairwise disjoint.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="22" r="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="1"/><circle cx="30" cy="22" r="8" fill="#E9F3DD" stroke="#27500A" stroke-width="1"/><text x="22" y="40" font-family="Georgia,serif" font-size="5.8" fill="#185FA5" text-anchor="middle">disjoint</text><circle cx="52" cy="22" r="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="1"/><circle cx="62" cy="22" r="8" fill="#E9F3DD" stroke="#27500A" stroke-width="1"/><path d="M57 15.8 A8 8 0 0 1 57 28.2 A8 8 0 0 1 57 15.8 Z" fill="#FAC775"/><circle cx="52" cy="22" r="8" fill="none" stroke="#185FA5" stroke-width="1"/><circle cx="62" cy="22" r="8" fill="none" stroke="#27500A" stroke-width="1"/><text x="57" y="40" font-family="Georgia,serif" font-size="5.8" fill="#185FA5" text-anchor="middle">overlapping</text><rect x="16" y="48" width="48" height="20" rx="3" fill="#ffffff" stroke="#185FA5" stroke-width="1"/><line x1="32" y1="48" x2="32" y2="68" stroke="#185FA5" stroke-width="1" stroke-linecap="round"/><line x1="48" y1="48" x2="48" y2="68" stroke="#185FA5" stroke-width="1" stroke-linecap="round"/><rect x="16.5" y="48.5" width="15" height="19" fill="#E6F1FB"/><rect x="32.5" y="48.5" width="15" height="19" fill="#E9F3DD"/><rect x="48.5" y="48.5" width="15" height="19" fill="#FDF0D5"/><rect x="16" y="48" width="48" height="20" rx="3" fill="none" stroke="#185FA5" stroke-width="1"/><line x1="32" y1="48" x2="32" y2="68" stroke="#185FA5" stroke-width="1" stroke-linecap="round"/><line x1="48" y1="48" x2="48" y2="68" stroke="#185FA5" stroke-width="1" stroke-linecap="round"/><text x="40" y="76" font-family="Georgia,serif" font-size="5.8" fill="#185FA5" text-anchor="middle">partition</text></svg>`,
+}
 
 // SetDiagram (relations) 2026-11-15: the page's five relationships as pictures. Conditions, examples and facts are the ones in formulaSummaryData.
 const setDiagramTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309', circle: '#06357A', setLabel: '#06357A', hatch: '#06357A', pickInk: '#B45309' };
@@ -1055,6 +1064,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/set-theory/relationships')
 const keyWords = [
   "set relationships",
   "equal sets",
@@ -1561,7 +1572,8 @@ $$|A| = |B|$$]@
 
 This means a bijection exists between $A$ and $B$ — a one-to-one correspondence pairing each element of $A$ with exactly one element of $B$.
 
-@academic[rule_corollary_plain:Equal sets are always equivalent: if $A = B$, then certainly $|A| = |B|$.]@
+`,
+  contentAfterRule1: `
 
 However, equivalent sets need not be equal.
 
@@ -1636,7 +1648,8 @@ A partition of a set $S$ is a collection of non-empty, pairwise disjoint subsets
 @academic[formula_callout:Partitions
 $$\\{A_1, A_2, \\ldots, A_n\\} \\text{ partitions } S \\iff \\begin{cases} A_i \\neq \\emptyset & \\text{for all } i \\\\ A_i \\cap A_j = \\emptyset & \\text{for } i \\neq j \\\\ A_1 \\cup A_2 \\cup \\cdots \\cup A_n = S \\end{cases}$$]@
 
-@academic[rule_corollary_plain:Every element of $S$ belongs to exactly one subset in the partition.]@
+`,
+  contentAfterRule2: `
 
 Examples:
 
@@ -1935,6 +1948,7 @@ const schemas = {
 
   return {
   props: {
+    pageTheorems,
     formulaSummaryData,
     pitfallData,
     demoUnits,
@@ -1958,7 +1972,9 @@ const schemas = {
 
  
 
-export default function SetRelationshipsPage({ formulaSummaryData, pitfallData,demoUnits, seoData, sectionsContent, introContent, summaryTable, faqQuestions, schemas, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { MatrixSteps, VennRegions }
+
+export default function SetRelationshipsPage({ pageTheorems,  formulaSummaryData, pitfallData,demoUnits, seoData, sectionsContent, introContent, summaryTable, faqQuestions, schemas, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -2007,9 +2023,7 @@ $$A = B \\iff \\forall x\\,(x \\in A \\iff x \\in B)$$]@`,
         lead: `Equality is proved one direction at a time: each set inside the other.`,
         content: [
           `The standard method for proving two sets are equal is to show mutual [subset](!/set-theory/subsets) containment:`,
-          `@academic[formula_callout:Set Equality Criterion
-$$A = B \\iff (A \\subseteq B) \\land (B \\subseteq A)$$
-/set-theory/formulas#set_equality_criterion]@`,
+          <Theorem key={'thm-subset-properties'} id="subset-properties" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `@academic[formulas_link:Browse all set theory formulas
 /set-theory/formulas]@`,
           `This reduces the problem to two subset proofs: show every element of $A$ belongs to $B$, then show every element of $B$ belongs to $A$.`,
@@ -2060,6 +2074,8 @@ Showing $A \\subseteq B$ for $A = \\{1, 2\\}$ and $B = \\{1, 2, 3\\}$ and stoppi
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-equal-sets-equivalent'} id="equal-sets-equivalent" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
           <div key={'unit-equivalence'} dangerouslySetInnerHTML={{ __html: demoUnits.equivalence }} />,
           `For infinite sets the same pairing test still works, which is how $\\mathbb{N}$ and $\\mathbb{Z}$ turn out to be equivalent.`,
         ]
@@ -2090,6 +2106,8 @@ Showing $A \\subseteq B$ for $A = \\{1, 2\\}$ and $B = \\{1, 2, 3\\}$ and stoppi
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-partition-unique-block'} id="partition-unique-block" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule2,
           <div key={'unit-partition'} dangerouslySetInnerHTML={{ __html: demoUnits.partition }} />,
           `Remove any one block, or let two blocks share an element, and the collection stops being a partition.`,
         ]

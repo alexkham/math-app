@@ -141,6 +141,7 @@ const integralsMethods = {
     {
       id: 'u-substitution',
       slug: 'u-substitution',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="21.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">&#8747; 2x cos(x&#178;) dx</text><text x="40" y="34.0" font-family="Georgia,serif" font-size="7.111111111111111" fill="#042C53" text-anchor="middle" font-style="italic">u = x&#178;, du = 2x dx</text><text x="40" y="47.0" font-family="Georgia,serif" font-size="9.5" fill="#854F0B" text-anchor="middle" font-style="italic">= sin(x&#178;) + C</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">u-substitution</text></svg>`,
       name: 'How to integrate by u-substitution',
       description: 'Undo the chain rule: an inner function whose derivative is also in the integrand.',
       uses: ['substitution rule', 'chain rule'],
@@ -274,6 +275,7 @@ const integralsMethods = {
     {
       id: 'definite-substitution',
       slug: 'definite-substitution',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="18" width="70" height="30" rx="4" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.9"/><text x="40" y="27.5" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">&#8747;&#8320;&#178; x e&#739;&#178; dx</text><text x="40" y="40.5" font-family="Georgia,serif" font-size="7.529411764705882" fill="#042C53" text-anchor="middle" font-style="italic">x: 0&#8594;2  &#8658;  u: 0&#8594;4</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">change the limits too</text></svg>`,
       name: 'How to use substitution in a definite integral',
       description: 'Convert the limits to $u$-values, or substitute back before evaluating; never mix the two.',
       uses: ['substitution rule', 'FTC part 2'],
@@ -397,6 +399,7 @@ const integralsMethods = {
     {
       id: 'integration-by-parts',
       slug: 'integration-by-parts',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="18" width="70" height="30" rx="4" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.9"/><text x="40" y="27.5" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">&#8747; u dv</text><text x="40" y="40.5" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">= uv &#8722; &#8747; v du</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">choose u with LIATE</text></svg>`,
       name: 'How to integrate by parts',
       description: 'Undo the product rule: products like $x e^x$, $x\\sin x$, $\\ln x$, $e^x\\cos x$.',
       uses: ['integration by parts', 'product rule'],
@@ -532,6 +535,7 @@ const integralsMethods = {
     {
       id: 'tabular-integration',
       slug: 'tabular-integration',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="22" y="14" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">x&#178;</text><text x="58" y="14" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">e&#739;</text><line x1="28" y1="12" x2="52" y2="21" stroke="#27500A" stroke-width="1" stroke-linecap="round"/><text x="40" y="17" font-family="Georgia,serif" font-size="6" fill="#27500A" text-anchor="middle">+</text><text x="22" y="25" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">2x</text><text x="58" y="25" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">e&#739;</text><line x1="28" y1="23" x2="52" y2="32" stroke="#854F0B" stroke-width="1" stroke-linecap="round"/><text x="40" y="28" font-family="Georgia,serif" font-size="6" fill="#854F0B" text-anchor="middle">&#8722;</text><text x="22" y="36" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">2</text><text x="58" y="36" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">e&#739;</text><line x1="28" y1="34" x2="52" y2="43" stroke="#27500A" stroke-width="1" stroke-linecap="round"/><text x="40" y="39" font-family="Georgia,serif" font-size="6" fill="#27500A" text-anchor="middle">+</text><text x="22" y="47" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">0</text><text x="58" y="47" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">e&#739;</text><text x="40" y="64" font-family="Georgia,serif" font-size="7" fill="#185FA5" text-anchor="middle">tabular method</text><text x="40" y="75" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">D and I columns</text></svg>`,
       name: 'How to use tabular integration',
       description: 'Repeated parts in a table: a polynomial times $e^{kx}$, $\\sin kx$ or $\\cos kx$.',
       uses: ['integration by parts'],
@@ -644,6 +648,7 @@ const integralsMethods = {
     {
       id: 'trig-powers-integrals',
       slug: 'trig-powers-integrals',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="18" width="70" height="30" rx="4" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.9"/><text x="40" y="27.5" font-family="Georgia,serif" font-size="8.0" fill="#042C53" text-anchor="middle" font-style="italic">&#8747; sin&#179;x cos&#178;x dx</text><text x="40" y="40.5" font-family="Georgia,serif" font-size="7.529411764705882" fill="#042C53" text-anchor="middle" font-style="italic">sin&#178;x = 1 &#8722; cos&#178;x</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">odd power: save one factor</text></svg>`,
       name: 'How to integrate powers of sine and cosine',
       description: 'Odd power: save one factor and substitute. Even powers: reduce the power with half angles.',
       uses: ['Pythagorean identity', 'power-reducing formulas', 'substitution'],
@@ -771,6 +776,7 @@ const integralsMethods = {
     {
       id: 'trig-substitution',
       slug: 'trig-substitution',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><polygon points="14,56 60,56 60,18" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.3"/><text x="34" y="62" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle" font-style="italic">&#8730;(a&#178; &#8722; x&#178;)</text><text x="64" y="40" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="start" font-style="italic">x</text><text x="32" y="34" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">a</text><path d="M24 56 A10 10 0 0 0 22.4 49.6" fill="none" stroke="#854F0B" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><text x="29" y="52" font-family="Georgia,serif" font-size="6" fill="#854F0B" text-anchor="middle" font-style="italic">&#952;</text><text x="40" y="74" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">x = a sin &#952;</text></svg>`,
       name: 'How to use trigonometric substitution',
       description: 'Remove $\\sqrt{a^2 - x^2}$, $\\sqrt{a^2 + x^2}$ or $\\sqrt{x^2 - a^2}$ with $x = a\\sin\\theta$, $a\\tan\\theta$ or $a\\sec\\theta$.',
       uses: ['Pythagorean identity', 'inverse trig functions'],
@@ -906,6 +912,7 @@ const integralsMethods = {
     {
       id: 'partial-fractions',
       slug: 'partial-fractions',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="18" width="70" height="30" rx="4" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.9"/><text x="40" y="27.5" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">1/((x&#8722;1)(x+2))</text><text x="40" y="40.5" font-family="Georgia,serif" font-size="6.7368421052631575" fill="#042C53" text-anchor="middle" font-style="italic">= A/(x&#8722;1) + B/(x+2)</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">split, then integrate</text></svg>`,
       name: 'How to integrate by partial fractions',
       description: 'Split a rational function into simple fractions, each a logarithm, a power or an arctangent.',
       uses: ['factoring', 'long division', 'ln and arctan forms'],
@@ -1049,6 +1056,7 @@ const integralsMethods = {
     {
       id: 'improper-integrals',
       slug: 'improper-integrals',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><polygon points="18.7,56 18.7,23.1 19.7,28.8 20.8,33.2 21.9,36.6 22.9,39.2 24.0,41.4 25.1,43.2 26.1,44.6 27.2,45.9 28.3,46.9 29.3,47.8 30.4,48.5 31.5,49.2 32.5,49.8 33.6,50.3 34.7,50.7 35.7,51.1 36.8,51.5 37.9,51.8 38.9,52.1 40.0,52.3 41.1,52.6 42.1,52.8 43.2,53.0 44.3,53.2 45.3,53.3 46.4,53.5 47.5,53.6 48.5,53.7 49.6,53.8 50.7,53.9 51.7,54.0 52.8,54.1 53.9,54.2 54.9,54.3 56.0,54.4 57.1,54.4 58.1,54.5 59.2,54.6 60.3,54.6 61.3,54.7 62.4,54.7 63.5,54.8 64.5,54.8 65.6,54.9 66.7,54.9 67.7,55.0 68.8,55.0 69.9,55.0 70.9,55.1 72.0,55.1 72.0,56" fill="#FAC775" fill-opacity="0.55"/><line x1="8" y1="56" x2="72" y2="56" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="8" y1="8" x2="8" y2="56" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><path d="M16.0 4.0 L16.7 4.5 L17.4 11.9 L18.1 17.8 L18.8 22.6 L19.5 26.5 L20.2 29.8 L20.9 32.6 L21.6 34.9 L22.3 36.9 L23.0 38.7 L23.7 40.2 L24.4 41.5 L25.1 42.7 L25.8 43.7 L26.5 44.6 L27.2 45.4 L27.9 46.1 L28.6 46.8 L29.3 47.4 L30.0 47.9 L30.7 48.4 L31.4 48.9 L32.1 49.3 L32.8 49.7 L33.5 50.0 L34.2 50.3 L34.9 50.6 L35.6 50.9 L36.3 51.1 L37.0 51.4 L37.7 51.6 L38.4 51.8 L39.1 52.0 L39.8 52.1 L40.5 52.3 L41.2 52.5 L41.9 52.6 L42.6 52.7 L43.3 52.9 L44.0 53.0 L44.7 53.1 L45.4 53.2 L46.1 53.3 L46.8 53.4 L47.5 53.5 L48.2 53.6 L48.9 53.7 L49.6 53.7 L50.3 53.8 L51.0 53.9 L51.7 54.0 L52.4 54.0 L53.1 54.1 L53.8 54.1 L54.5 54.2 L55.2 54.2 L55.9 54.3 L56.6 54.3 L57.3 54.4 L58.0 54.4 L58.7 54.5 L59.4 54.5 L60.1 54.6 L60.8 54.6 L61.5 54.6 L62.2 54.7 L62.9 54.7 L63.6 54.7 L64.3 54.8 L65.0 54.8 L65.7 54.8 L66.4 54.9 L67.1 54.9 L67.8 54.9 L68.5 54.9 L69.2 55.0 L69.9 55.0 L70.6 55.0 L71.3 55.0 L72.0 55.0" fill="none" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="70" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">lim&#8203; t&#8594;&#8734; &#8747;&#8321;&#7511;</text></svg>`,
       name: 'How to evaluate improper integrals',
       description: 'An infinite limit or a blow-up inside the interval: replace it by $t$, integrate, take the limit.',
       uses: ['limits', 'FTC part 2', 'p-test'],
@@ -1190,6 +1198,7 @@ const integralsMethods = {
     {
       id: 'definite-integrals-ftc',
       slug: 'definite-integrals-ftc',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="21.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">&#8747;&#8320;&#179; x&#178; dx</text><text x="40" y="34.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">= [x&#179;/3]&#8320;&#179;</text><text x="40" y="47.0" font-family="Georgia,serif" font-size="9.5" fill="#854F0B" text-anchor="middle" font-style="italic">= 9</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">F(b) &#8722; F(a)</text></svg>`,
       name: 'How to evaluate a definite integral with the Fundamental Theorem',
       description: 'Find an antiderivative $F$ and compute $F(b) - F(a)$; Part 1 for accumulation functions.',
       uses: ['FTC part 2', 'FTC part 1'],
@@ -1324,6 +1333,7 @@ const integralsMethods = {
     {
       id: 'riemann-sums',
       slug: 'riemann-sums',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="56" x2="72" y2="56" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="12" y1="8" x2="12" y2="56" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><rect x="25.454545454545453" y="46.55" width="5.81818181818182" height="9.450000000000003" rx="0" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="31.272727272727273" y="44.39" width="5.81818181818182" height="11.61" rx="0" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="37.09090909090909" y="41.51" width="5.818181818181813" height="14.490000000000002" rx="0" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="42.90909090909091" y="37.910000000000004" width="5.81818181818182" height="18.089999999999996" rx="0" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="48.72727272727273" y="33.59" width="5.81818181818182" height="22.409999999999997" rx="0" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="54.54545454545455" y="28.549999999999997" width="5.81818181818182" height="27.450000000000003" rx="0" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><path d="M8.0 48.4 L8.8 48.5 L9.6 48.6 L10.4 48.7 L11.2 48.7 L12.0 48.8 L12.8 48.8 L13.6 48.8 L14.4 48.8 L15.2 48.8 L16.0 48.7 L16.8 48.7 L17.6 48.6 L18.4 48.6 L19.2 48.5 L20.0 48.4 L20.8 48.3 L21.6 48.2 L22.4 48.0 L23.2 47.9 L24.0 47.7 L24.8 47.5 L25.6 47.3 L26.4 47.1 L27.2 46.9 L28.0 46.7 L28.8 46.4 L29.6 46.2 L30.4 45.9 L31.2 45.6 L32.0 45.3 L32.8 45.0 L33.6 44.6 L34.4 44.3 L35.2 43.9 L36.0 43.6 L36.8 43.2 L37.6 42.8 L38.4 42.4 L39.2 41.9 L40.0 41.5 L40.8 41.1 L41.6 40.6 L42.4 40.1 L43.2 39.6 L44.0 39.1 L44.8 38.6 L45.6 38.1 L46.4 37.5 L47.2 36.9 L48.0 36.4 L48.8 35.8 L49.6 35.2 L50.4 34.6 L51.2 33.9 L52.0 33.3 L52.8 32.6 L53.6 32.0 L54.4 31.3 L55.2 30.6 L56.0 29.9 L56.8 29.2 L57.6 28.4 L58.4 27.7 L59.2 26.9 L60.0 26.1 L60.8 25.3 L61.6 24.5 L62.4 23.7 L63.2 22.9 L64.0 22.0 L64.8 21.2 L65.6 20.3 L66.4 19.4 L67.2 18.5 L68.0 17.6 L68.8 16.7 L69.6 15.7 L70.4 14.8 L71.2 13.8 L72.0 12.8" fill="none" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="70" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">&#931; f(x&#7522;*) &#916;x</text></svg>`,
       name: 'How to compute a Riemann sum',
       description: 'Left, right and midpoint rectangle sums, and how a limit of sums becomes an integral.',
       uses: ['Riemann sums', 'definite integral definition'],
@@ -1463,6 +1473,7 @@ const integralsMethods = {
     {
       id: 'numerical-integration',
       slug: 'numerical-integration',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="56" x2="72" y2="56" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="12" y1="8" x2="12" y2="56" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><polygon points="25.5,56 25.5,47.4 34.2,44.4 34.2,56" fill="#FDF0D5" stroke="#854F0B" stroke-width="0.8"/><polygon points="34.2,56 34.2,44.4 42.9,39.8 42.9,56" fill="#FDF0D5" stroke="#854F0B" stroke-width="0.8"/><polygon points="42.9,56 42.9,39.8 51.6,33.6 51.6,56" fill="#FDF0D5" stroke="#854F0B" stroke-width="0.8"/><polygon points="51.6,56 51.6,33.6 60.4,25.8 60.4,56" fill="#FDF0D5" stroke="#854F0B" stroke-width="0.8"/><path d="M8.0 48.4 L8.8 48.5 L9.6 48.6 L10.4 48.7 L11.2 48.7 L12.0 48.8 L12.8 48.8 L13.6 48.8 L14.4 48.8 L15.2 48.8 L16.0 48.7 L16.8 48.7 L17.6 48.6 L18.4 48.6 L19.2 48.5 L20.0 48.4 L20.8 48.3 L21.6 48.2 L22.4 48.0 L23.2 47.9 L24.0 47.7 L24.8 47.5 L25.6 47.3 L26.4 47.1 L27.2 46.9 L28.0 46.7 L28.8 46.4 L29.6 46.2 L30.4 45.9 L31.2 45.6 L32.0 45.3 L32.8 45.0 L33.6 44.6 L34.4 44.3 L35.2 43.9 L36.0 43.6 L36.8 43.2 L37.6 42.8 L38.4 42.4 L39.2 41.9 L40.0 41.5 L40.8 41.1 L41.6 40.6 L42.4 40.1 L43.2 39.6 L44.0 39.1 L44.8 38.6 L45.6 38.1 L46.4 37.5 L47.2 36.9 L48.0 36.4 L48.8 35.8 L49.6 35.2 L50.4 34.6 L51.2 33.9 L52.0 33.3 L52.8 32.6 L53.6 32.0 L54.4 31.3 L55.2 30.6 L56.0 29.9 L56.8 29.2 L57.6 28.4 L58.4 27.7 L59.2 26.9 L60.0 26.1 L60.8 25.3 L61.6 24.5 L62.4 23.7 L63.2 22.9 L64.0 22.0 L64.8 21.2 L65.6 20.3 L66.4 19.4 L67.2 18.5 L68.0 17.6 L68.8 16.7 L69.6 15.7 L70.4 14.8 L71.2 13.8 L72.0 12.8" fill="none" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="70" font-family="Georgia,serif" font-size="7" fill="#185FA5" text-anchor="middle">trapezoids, Simpson</text></svg>`,
       name: 'How to approximate an integral numerically',
       description: "Trapezoidal rule and Simpson's rule for integrands with no elementary antiderivative or given as a table.",
       uses: ['trapezoidal rule', "Simpson's rule"],
@@ -1588,6 +1599,7 @@ const integralsMethods = {
     {
       id: 'area-between-curves',
       slug: 'area-between-curves',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><polygon points="14.4,40.7 15.7,38.7 17.0,36.8 18.2,35.0 19.5,33.3 20.8,31.7 22.1,30.2 23.4,28.8 24.6,27.5 25.9,26.3 27.2,25.2 28.5,24.2 29.8,23.3 31.0,22.5 32.3,21.9 33.6,21.3 34.9,20.8 36.2,20.5 37.4,20.2 38.7,20.1 40.0,20.0 41.3,20.1 42.6,20.2 43.8,20.5 45.1,20.8 46.4,21.3 47.7,21.9 49.0,22.5 50.2,23.3 51.5,24.2 52.8,25.2 54.1,26.3 55.4,27.5 56.6,28.8 57.9,30.2 59.2,31.7 60.5,33.3 61.8,35.0 63.0,36.8 63.0,42.2 61.8,42.7 60.5,43.1 59.2,43.5 57.9,44.0 56.6,44.4 55.4,44.8 54.1,45.2 52.8,45.7 51.5,46.1 50.2,46.5 49.0,47.0 47.7,47.4 46.4,47.8 45.1,48.3 43.8,48.7 42.6,49.1 41.3,49.6 40.0,50.0 38.7,50.4 37.4,50.9 36.2,51.3 34.9,51.7 33.6,52.2 32.3,52.6 31.0,53.0 29.8,53.5 28.5,53.9 27.2,54.3 25.9,54.8 24.6,55.2 23.4,55.6 22.1,56.0 20.8,56.5 19.5,56.9 18.2,57.3 17.0,57.8 15.7,58.2 14.4,58.6" fill="#FAC775" fill-opacity="0.55"/><path d="M8.0 52.4 L8.8 50.8 L9.6 49.2 L10.4 47.7 L11.2 46.2 L12.0 44.8 L12.8 43.4 L13.6 42.1 L14.4 40.7 L15.2 39.5 L16.0 38.2 L16.8 37.0 L17.6 35.9 L18.4 34.8 L19.2 33.7 L20.0 32.7 L20.8 31.7 L21.6 30.7 L22.4 29.8 L23.2 28.9 L24.0 28.1 L24.8 27.3 L25.6 26.6 L26.4 25.9 L27.2 25.2 L28.0 24.6 L28.8 24.0 L29.6 23.4 L30.4 22.9 L31.2 22.5 L32.0 22.0 L32.8 21.6 L33.6 21.3 L34.4 21.0 L35.2 20.7 L36.0 20.5 L36.8 20.3 L37.6 20.2 L38.4 20.1 L39.2 20.0 L40.0 20.0 L40.8 20.0 L41.6 20.1 L42.4 20.2 L43.2 20.3 L44.0 20.5 L44.8 20.7 L45.6 21.0 L46.4 21.3 L47.2 21.6 L48.0 22.0 L48.8 22.5 L49.6 22.9 L50.4 23.4 L51.2 24.0 L52.0 24.6 L52.8 25.2 L53.6 25.9 L54.4 26.6 L55.2 27.3 L56.0 28.1 L56.8 28.9 L57.6 29.8 L58.4 30.7 L59.2 31.7 L60.0 32.7 L60.8 33.7 L61.6 34.8 L62.4 35.9 L63.2 37.0 L64.0 38.2 L64.8 39.5 L65.6 40.7 L66.4 42.1 L67.2 43.4 L68.0 44.8 L68.8 46.2 L69.6 47.7 L70.4 49.2 L71.2 50.8 L72.0 52.4" fill="none" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.0 60.0 L8.8 60.0 L9.6 60.0 L10.4 60.0 L11.2 59.7 L12.0 59.5 L12.8 59.2 L13.6 58.9 L14.4 58.6 L15.2 58.4 L16.0 58.1 L16.8 57.8 L17.6 57.6 L18.4 57.3 L19.2 57.0 L20.0 56.8 L20.8 56.5 L21.6 56.2 L22.4 55.9 L23.2 55.7 L24.0 55.4 L24.8 55.1 L25.6 54.9 L26.4 54.6 L27.2 54.3 L28.0 54.0 L28.8 53.8 L29.6 53.5 L30.4 53.2 L31.2 53.0 L32.0 52.7 L32.8 52.4 L33.6 52.2 L34.4 51.9 L35.2 51.6 L36.0 51.4 L36.8 51.1 L37.6 50.8 L38.4 50.5 L39.2 50.3 L40.0 50.0 L40.8 49.7 L41.6 49.5 L42.4 49.2 L43.2 48.9 L44.0 48.6 L44.8 48.4 L45.6 48.1 L46.4 47.8 L47.2 47.6 L48.0 47.3 L48.8 47.0 L49.6 46.8 L50.4 46.5 L51.2 46.2 L52.0 46.0 L52.8 45.7 L53.6 45.4 L54.4 45.1 L55.2 44.9 L56.0 44.6 L56.8 44.3 L57.6 44.1 L58.4 43.8 L59.2 43.5 L60.0 43.2 L60.8 43.0 L61.6 42.7 L62.4 42.4 L63.2 42.2 L64.0 41.9 L64.8 41.6 L65.6 41.4 L66.4 41.1 L67.2 40.8 L68.0 40.5 L68.8 40.3 L69.6 40.0 L70.4 39.7 L71.2 39.5 L72.0 39.2" fill="none" stroke="#854F0B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="70" font-family="Georgia,serif" font-size="7.5" fill="#042C53" text-anchor="middle" font-style="italic">&#8747; (top &#8722; bottom) dx</text></svg>`,
       name: 'How to find the area between two curves',
       description: 'Integrate top minus bottom between the intersections; split where the curves cross.',
       uses: ['FTC part 2', 'intersections'],
@@ -1716,6 +1728,7 @@ const integralsMethods = {
     {
       id: 'volume-disk-washer',
       slug: 'volume-disk-washer',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><ellipse cx="22" cy="32" rx="6" ry="18" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.1"/><ellipse cx="58" cy="32" rx="6" ry="12" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.1"/><line x1="22" y1="14" x2="58" y2="20" stroke="#185FA5" stroke-width="1.1" stroke-linecap="round"/><line x1="22" y1="50" x2="58" y2="44" stroke="#185FA5" stroke-width="1.1" stroke-linecap="round"/><line x1="10" y1="32" x2="72" y2="32" stroke="#9DB8D6" stroke-width="0.8" stroke-dasharray="2,1.5" stroke-linecap="round"/><ellipse cx="40" cy="32" rx="3" ry="15" fill="#FAC775" stroke="#854F0B" stroke-width="1"/><text x="40" y="66" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">V = &#8747; &#960; R&#178; dx</text></svg>`,
       name: 'How to find a volume with the disk and washer methods',
       description: 'Slice a solid of revolution perpendicular to its axis: $\\pi r^2$ disks, or $\\pi(R^2 - r^2)$ washers.',
       uses: ['FTC part 2', 'area of a circle'],
@@ -1843,6 +1856,7 @@ const integralsMethods = {
     {
       id: 'volume-shells',
       slug: 'volume-shells',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><ellipse cx="40" cy="18" rx="22" ry="6" fill="none" stroke="#185FA5" stroke-width="1.1"/><ellipse cx="40" cy="46" rx="22" ry="6" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.1"/><line x1="18" y1="18" x2="18" y2="46" stroke="#185FA5" stroke-width="1.1" stroke-linecap="round"/><line x1="62" y1="18" x2="62" y2="46" stroke="#185FA5" stroke-width="1.1" stroke-linecap="round"/><ellipse cx="40" cy="32" rx="12" ry="3.5" fill="none" stroke="#854F0B" stroke-width="1"/><line x1="40" y1="10" x2="40" y2="54" stroke="#9DB8D6" stroke-width="0.8" stroke-dasharray="2,1.5" stroke-linecap="round"/><text x="40" y="68" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">V = &#8747; 2&#960; r h dx</text></svg>`,
       name: 'How to find a volume with cylindrical shells',
       description: 'Slice parallel to the axis: each strip sweeps a shell of volume $2\\pi r h\\,dx$.',
       uses: ['FTC part 2', 'shell volume'],
@@ -1969,6 +1983,7 @@ const integralsMethods = {
     {
       id: 'arc-length',
       slug: 'arc-length',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="52" x2="72" y2="52" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="12" y1="8" x2="12" y2="56" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><path d="M8.0 33.6 L8.8 32.3 L9.6 31.1 L10.4 29.9 L11.2 28.6 L12.0 27.5 L12.8 26.3 L13.6 25.2 L14.4 24.2 L15.2 23.2 L16.0 22.3 L16.8 21.4 L17.6 20.6 L18.4 19.9 L19.2 19.3 L20.0 18.8 L20.8 18.4 L21.6 18.0 L22.4 17.8 L23.2 17.6 L24.0 17.6 L24.8 17.7 L25.6 17.8 L26.4 18.1 L27.2 18.4 L28.0 18.9 L28.8 19.4 L29.6 20.0 L30.4 20.7 L31.2 21.5 L32.0 22.4 L32.8 23.3 L33.6 24.3 L34.4 25.3 L35.2 26.4 L36.0 27.6 L36.8 28.8 L37.6 30.0 L38.4 31.2 L39.2 32.5 L40.0 33.7 L40.8 35.0 L41.6 36.2 L42.4 37.5 L43.2 38.7 L44.0 39.9 L44.8 41.0 L45.6 42.1 L46.4 43.1 L47.2 44.1 L48.0 45.0 L48.8 45.9 L49.6 46.6 L50.4 47.3 L51.2 47.9 L52.0 48.5 L52.8 48.9 L53.6 49.2 L54.4 49.4 L55.2 49.6 L56.0 49.6 L56.8 49.5 L57.6 49.4 L58.4 49.1 L59.2 48.7 L60.0 48.3 L60.8 47.8 L61.6 47.1 L62.4 46.4 L63.2 45.6 L64.0 44.7 L64.8 43.8 L65.6 42.8 L66.4 41.7 L67.2 40.6 L68.0 39.5 L68.8 38.3 L69.6 37.1 L70.4 35.8 L71.2 34.6 L72.0 33.3" fill="none" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="20.19047619047619" y1="18.68737462452438" x2="26.28571428571429" y2="18.01843790594888" stroke="#854F0B" stroke-width="2" stroke-linecap="round"/><text x="40" y="70" font-family="Georgia,serif" font-size="7.5" fill="#042C53" text-anchor="middle" font-style="italic">L = &#8747; &#8730;(1 + y&#8242;&#178;) dx</text></svg>`,
       name: 'How to find the arc length of a curve',
       description: 'Integrate $\\sqrt{1 + [f\'(x)]^2}$ along the curve; parametric curves use $\\sqrt{x\'^2 + y\'^2}$.',
       uses: ['derivative', 'FTC part 2', 'substitution'],
@@ -2097,6 +2112,7 @@ const integralsMethods = {
     {
       id: 'average-value',
       slug: 'average-value',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="56" x2="72" y2="56" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="12" y1="8" x2="12" y2="56" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><path d="M8.0 32.0 L8.8 31.1 L9.6 30.1 L10.4 29.2 L11.2 28.3 L12.0 27.4 L12.8 26.5 L13.6 25.6 L14.4 24.7 L15.2 23.9 L16.0 23.1 L16.8 22.3 L17.6 21.6 L18.4 20.9 L19.2 20.3 L20.0 19.6 L20.8 19.1 L21.6 18.5 L22.4 18.0 L23.2 17.6 L24.0 17.2 L24.8 16.9 L25.6 16.6 L26.4 16.4 L27.2 16.2 L28.0 16.1 L28.8 16.0 L29.6 16.0 L30.4 16.0 L31.2 16.2 L32.0 16.3 L32.8 16.5 L33.6 16.8 L34.4 17.1 L35.2 17.5 L36.0 17.9 L36.8 18.4 L37.6 18.9 L38.4 19.4 L39.2 20.0 L40.0 20.7 L40.8 21.4 L41.6 22.1 L42.4 22.9 L43.2 23.6 L44.0 24.5 L44.8 25.3 L45.6 26.2 L46.4 27.1 L47.2 28.0 L48.0 28.9 L48.8 29.8 L49.6 30.7 L50.4 31.7 L51.2 32.6 L52.0 33.6 L52.8 34.5 L53.6 35.4 L54.4 36.3 L55.2 37.2 L56.0 38.1 L56.8 39.0 L57.6 39.8 L58.4 40.6 L59.2 41.4 L60.0 42.2 L60.8 42.9 L61.6 43.5 L62.4 44.2 L63.2 44.8 L64.0 45.3 L64.8 45.8 L65.6 46.3 L66.4 46.7 L67.2 47.0 L68.0 47.3 L68.8 47.6 L69.6 47.8 L70.4 47.9 L71.2 48.0 L72.0 48.0" fill="none" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><line x1="8" y1="32.0" x2="72" y2="32.0" stroke="#854F0B" stroke-width="1.1" stroke-dasharray="2.5,2" stroke-linecap="round"/><text x="40" y="70" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">f&#772; = (1/(b&#8722;a)) &#8747; f dx</text></svg>`,
       name: 'How to find the average value of a function',
       description: 'Integrate over $[a, b]$ and divide by $b - a$; then find where $f$ equals its average.',
       uses: ['average value formula', 'FTC part 2'],
@@ -2224,6 +2240,7 @@ const integralsMethods = {
     {
       id: 'which-integration-technique',
       slug: 'which-integration-technique',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="6" width="68" height="14" rx="4" fill="#185FA5" stroke="#185FA5" stroke-width="0.9"/><text x="40" y="15.5" font-family="Georgia,serif" font-size="5.6" fill="#ffffff" text-anchor="middle" font-weight="700">which technique?</text><line x1="40" y1="20" x2="18.666666666666664" y2="34" stroke="#B5D4F4" stroke-width="1.2" stroke-linecap="round"/><rect x="9.999999999999998" y="34" width="17.333333333333332" height="13" rx="3" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.9"/><text x="18.666666666666664" y="42.8" font-family="Georgia,serif" font-size="5.6" fill="#042C53" text-anchor="middle">u-sub</text><line x1="40" y1="20" x2="40.0" y2="34" stroke="#B5D4F4" stroke-width="1.2" stroke-linecap="round"/><rect x="31.333333333333336" y="34" width="17.333333333333332" height="13" rx="3" fill="#FDF0D5" stroke="#FAC775" stroke-width="0.9"/><text x="40.0" y="42.8" font-family="Georgia,serif" font-size="4.6" fill="#042C53" text-anchor="middle">by parts</text><line x1="40" y1="20" x2="61.33333333333333" y2="34" stroke="#B5D4F4" stroke-width="1.2" stroke-linecap="round"/><rect x="52.666666666666664" y="34" width="17.333333333333332" height="13" rx="3" fill="#E9F3DD" stroke="#97C459" stroke-width="0.9"/><text x="61.33333333333333" y="42.8" font-family="Georgia,serif" font-size="4.6" fill="#042C53" text-anchor="middle">fractions</text><text x="40" y="62" font-family="Georgia,serif" font-size="7" fill="#185FA5" text-anchor="middle">which method?</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">decision guide</text></svg>`,
       name: 'Which integration technique should I use?',
       description: 'A decision tree from the shape of the integrand to the right technique.',
       uses: 'leads to 7 techniques',
@@ -2318,6 +2335,7 @@ const integralsMethods = {
     {
       id: 'accumulation-problems',
       slug: 'accumulation-problems',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="12" width="40" height="40" rx="2" fill="none" stroke="#185FA5" stroke-width="1.3"/><rect x="21" y="30" width="38" height="21" fill="#85B7EB" fill-opacity="0.5"/><path d="M40 4 L40 14" fill="none" stroke="#185FA5" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><polygon points="37,14 43,14 40,18" fill="#185FA5"/><text x="40" y="66" font-family="Georgia,serif" font-size="7.5" fill="#042C53" text-anchor="middle" font-style="italic">amount = &#8747; rate dt</text><text x="40" y="76" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">accumulation</text></svg>`,
       name: 'How to solve accumulation problems',
       description: 'A rate integrated over time gives the total change: water in a tank, distance from velocity.',
       level: 'applied',
@@ -2415,6 +2433,7 @@ const integralsMethods = {
     {
       id: 'area-volume-problems',
       slug: 'area-volume-problems',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><polygon points="12,52 40,14 68,52" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.2"/><rect x="30" y="34" width="20" height="4" fill="#FAC775" stroke="#854F0B" stroke-width="0.8"/><text x="40" y="66" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">slice, then &#8747;</text><text x="40" y="76" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">slice and add up</text></svg>`,
       name: 'How to solve area and volume word problems',
       description: 'A plate, a window, a bowl or a tank described in words: draw it, choose the slice, integrate.',
       level: 'applied',
@@ -2503,6 +2522,7 @@ const integralsMethods = {
     {
       id: 'work-problems',
       slug: 'work-problems',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="18" y="20" width="30" height="26" rx="2" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.1"/><line x1="48" y1="33" x2="66" y2="33" stroke="#854F0B" stroke-width="1.6" stroke-linecap="round"/><polygon points="66,30 66,36 70,33" fill="#854F0B"/><text x="57" y="28" font-family="Georgia,serif" font-size="7" fill="#854F0B" text-anchor="middle" font-style="italic">F</text><text x="40" y="62" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">W = &#8747; F(x) dx</text><text x="40" y="74" font-family="Georgia,serif" font-size="6.2" fill="#185FA5" text-anchor="middle">work problems</text></svg>`,
       name: 'How to solve work problems with integrals',
       description: 'A changing force (a spring) or parts moving different distances (pumping a tank).',
       level: 'applied',

@@ -25,6 +25,7 @@ const trigEquationsMethods = {
     {
       id: 'basic-trig-equations',
       slug: 'basic-trig-equations',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="29" x2="72" y2="29" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="8" y1="10" x2="8" y2="48" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><path d="M8.0 29.0 L8.8 27.6 L9.6 26.3 L10.4 24.9 L11.2 23.6 L12.0 22.4 L12.8 21.2 L13.6 20.0 L14.4 19.0 L15.2 18.0 L16.0 17.2 L16.8 16.4 L17.6 15.8 L18.4 15.2 L19.2 14.8 L20.0 14.6 L20.8 14.4 L21.6 14.4 L22.4 14.5 L23.2 14.7 L24.0 15.1 L24.8 15.6 L25.6 16.2 L26.4 16.9 L27.2 17.7 L28.0 18.7 L28.8 19.7 L29.6 20.8 L30.4 22.0 L31.2 23.2 L32.0 24.5 L32.8 25.8 L33.6 27.2 L34.4 28.5 L35.2 29.9 L36.0 31.3 L36.8 32.6 L37.6 34.0 L38.4 35.2 L39.2 36.4 L40.0 37.6 L40.8 38.7 L41.6 39.7 L42.4 40.5 L43.2 41.3 L44.0 42.0 L44.8 42.6 L45.6 43.0 L46.4 43.4 L47.2 43.6 L48.0 43.6 L48.8 43.6 L49.6 43.4 L50.4 43.0 L51.2 42.6 L52.0 42.0 L52.8 41.3 L53.6 40.5 L54.4 39.7 L55.2 38.7 L56.0 37.6 L56.8 36.4 L57.6 35.2 L58.4 34.0 L59.2 32.6 L60.0 31.3 L60.8 29.9 L61.6 28.5 L62.4 27.2 L63.2 25.8 L64.0 24.5 L64.8 23.2 L65.6 22.0 L66.4 20.8 L67.2 19.7 L68.0 18.7 L68.8 17.7 L69.6 16.9 L70.4 16.2 L71.2 15.6 L72.0 15.1" fill="none" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><line x1="8" y1="21.692307692307693" x2="72" y2="21.692307692307693" stroke="#854F0B" stroke-width="1" stroke-dasharray="2,1.5" stroke-linecap="round"/><circle cx="12.444444444444445" cy="21.692307692307693" r="2.2" fill="#854F0B"/><circle cx="30.22222222222222" cy="21.692307692307693" r="2.2" fill="#854F0B"/><circle cx="65.77777777777777" cy="21.692307692307693" r="2.2" fill="#854F0B"/><text x="40" y="62" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">sin x = &#189;</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">reference angle, quadrants</text></svg>`,
       name: 'How to solve a basic trig equation',
       description: '$\\sin x = a$, $\\cos x = a$, $\\tan x = a$ on one turn: reference angle, then the two quadrants.',
       uses: ['reference angle', 'quadrant signs'],
@@ -128,6 +129,7 @@ const trigEquationsMethods = {
     {
       id: 'general-solution',
       slug: 'general-solution',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="29" x2="72" y2="29" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="8" y1="10" x2="8" y2="48" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><path d="M8.0 29.0 L8.8 27.6 L9.6 26.3 L10.4 24.9 L11.2 23.6 L12.0 22.4 L12.8 21.2 L13.6 20.0 L14.4 19.0 L15.2 18.0 L16.0 17.2 L16.8 16.4 L17.6 15.8 L18.4 15.2 L19.2 14.8 L20.0 14.6 L20.8 14.4 L21.6 14.4 L22.4 14.5 L23.2 14.7 L24.0 15.1 L24.8 15.6 L25.6 16.2 L26.4 16.9 L27.2 17.7 L28.0 18.7 L28.8 19.7 L29.6 20.8 L30.4 22.0 L31.2 23.2 L32.0 24.5 L32.8 25.8 L33.6 27.2 L34.4 28.5 L35.2 29.9 L36.0 31.3 L36.8 32.6 L37.6 34.0 L38.4 35.2 L39.2 36.4 L40.0 37.6 L40.8 38.7 L41.6 39.7 L42.4 40.5 L43.2 41.3 L44.0 42.0 L44.8 42.6 L45.6 43.0 L46.4 43.4 L47.2 43.6 L48.0 43.6 L48.8 43.6 L49.6 43.4 L50.4 43.0 L51.2 42.6 L52.0 42.0 L52.8 41.3 L53.6 40.5 L54.4 39.7 L55.2 38.7 L56.0 37.6 L56.8 36.4 L57.6 35.2 L58.4 34.0 L59.2 32.6 L60.0 31.3 L60.8 29.9 L61.6 28.5 L62.4 27.2 L63.2 25.8 L64.0 24.5 L64.8 23.2 L65.6 22.0 L66.4 20.8 L67.2 19.7 L68.0 18.7 L68.8 17.7 L69.6 16.9 L70.4 16.2 L71.2 15.6 L72.0 15.1" fill="none" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><line x1="8" y1="21.692307692307693" x2="72" y2="21.692307692307693" stroke="#854F0B" stroke-width="1" stroke-dasharray="2,1.5" stroke-linecap="round"/><circle cx="12.444444444444445" cy="21.692307692307693" r="2.2" fill="#854F0B"/><circle cx="30.22222222222222" cy="21.692307692307693" r="2.2" fill="#854F0B"/><circle cx="65.77777777777777" cy="21.692307692307693" r="2.2" fill="#854F0B"/><text x="40" y="62" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">x = &#960;/6 + 2&#960;k</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">every solution</text></svg>`,
       name: 'How to write the general solution of a trig equation',
       description: 'Every solution at once: add $2k\\pi$ to the sine and cosine solutions, $k\\pi$ to the tangent ones.',
       uses: ['general solution formulas', 'periodicity'],
@@ -246,6 +248,7 @@ const trigEquationsMethods = {
     {
       id: 'equations-on-interval',
       slug: 'equations-on-interval',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="29" x2="72" y2="29" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="8" y1="10" x2="8" y2="48" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><path d="M8.0 29.0 L8.8 27.6 L9.6 26.3 L10.4 24.9 L11.2 23.6 L12.0 22.4 L12.8 21.2 L13.6 20.0 L14.4 19.0 L15.2 18.0 L16.0 17.2 L16.8 16.4 L17.6 15.8 L18.4 15.2 L19.2 14.8 L20.0 14.6 L20.8 14.4 L21.6 14.4 L22.4 14.5 L23.2 14.7 L24.0 15.1 L24.8 15.6 L25.6 16.2 L26.4 16.9 L27.2 17.7 L28.0 18.7 L28.8 19.7 L29.6 20.8 L30.4 22.0 L31.2 23.2 L32.0 24.5 L32.8 25.8 L33.6 27.2 L34.4 28.5 L35.2 29.9 L36.0 31.3 L36.8 32.6 L37.6 34.0 L38.4 35.2 L39.2 36.4 L40.0 37.6 L40.8 38.7 L41.6 39.7 L42.4 40.5 L43.2 41.3 L44.0 42.0 L44.8 42.6 L45.6 43.0 L46.4 43.4 L47.2 43.6 L48.0 43.6 L48.8 43.6 L49.6 43.4 L50.4 43.0 L51.2 42.6 L52.0 42.0 L52.8 41.3 L53.6 40.5 L54.4 39.7 L55.2 38.7 L56.0 37.6 L56.8 36.4 L57.6 35.2 L58.4 34.0 L59.2 32.6 L60.0 31.3 L60.8 29.9 L61.6 28.5 L62.4 27.2 L63.2 25.8 L64.0 24.5 L64.8 23.2 L65.6 22.0 L66.4 20.8 L67.2 19.7 L68.0 18.7 L68.8 17.7 L69.6 16.9 L70.4 16.2 L71.2 15.6 L72.0 15.1" fill="none" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><line x1="8" y1="21.692307692307693" x2="72" y2="21.692307692307693" stroke="#854F0B" stroke-width="1" stroke-dasharray="2,1.5" stroke-linecap="round"/><circle cx="12.444444444444445" cy="21.692307692307693" r="2.2" fill="#854F0B"/><circle cx="30.22222222222222" cy="21.692307692307693" r="2.2" fill="#854F0B"/><circle cx="65.77777777777777" cy="21.692307692307693" r="2.2" fill="#854F0B"/><rect x="8" y="48" width="53.3" height="3" fill="#FAC775"/><text x="40" y="62" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">[0, 2&#960;)</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">only inside the interval</text></svg>`,
       name: 'How to find the solutions of a trig equation in an interval',
       description: 'Write the general solution, then substitute integers k until you leave the interval.',
       uses: ['general solution', 'periodicity'],
@@ -348,6 +351,7 @@ const trigEquationsMethods = {
     {
       id: 'quadratic-trig-equations',
       slug: 'quadratic-trig-equations',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="21.0" font-family="Georgia,serif" font-size="5.818181818181818" fill="#042C53" text-anchor="middle" font-style="italic">2sin&#178;x &#8722; sin x &#8722; 1 = 0</text><text x="40" y="34.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">u = sin x</text><text x="40" y="47.0" font-family="Georgia,serif" font-size="9.5" fill="#854F0B" text-anchor="middle" font-style="italic">u = 1, &#8722;&#189;</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">treat sin x as u</text></svg>`,
       name: 'How to solve a quadratic trig equation',
       description: 'Substitute $u = \\sin x$ (or $\\cos x$), solve the quadratic, then solve each basic equation.',
       uses: ['substitution', 'quadratic equations', 'basic trig equations'],
@@ -450,6 +454,7 @@ const trigEquationsMethods = {
     {
       id: 'factoring-trig-equations',
       slug: 'factoring-trig-equations',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="18" width="70" height="30" rx="4" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.9"/><text x="40" y="27.5" font-family="Georgia,serif" font-size="6.7368421052631575" fill="#042C53" text-anchor="middle" font-style="italic">sin x cos x = sin x</text><text x="40" y="40.5" font-family="Georgia,serif" font-size="6.095238095238095" fill="#042C53" text-anchor="middle" font-style="italic">sin x (cos x &#8722; 1) = 0</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">factor, never divide</text></svg>`,
       name: 'How to solve a trig equation by factoring',
       description: 'Bring everything to one side, factor out the common function, set each factor to zero.',
       uses: ['zero product property', 'basic trig equations'],
@@ -553,6 +558,7 @@ const trigEquationsMethods = {
     {
       id: 'equations-with-identities',
       slug: 'equations-with-identities',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="18" width="70" height="30" rx="4" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.9"/><text x="40" y="27.5" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">cos 2x = sin x</text><text x="40" y="40.5" font-family="Georgia,serif" font-size="7.111111111111111" fill="#042C53" text-anchor="middle" font-style="italic">1 &#8722; 2sin&#178;x = sin x</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">rewrite with one function</text></svg>`,
       name: 'How to solve a trig equation using identities',
       description: 'Rewrite everything in one function of one angle with an identity, then solve.',
       uses: ['Pythagorean identity', 'double-angle identities'],
@@ -657,6 +663,7 @@ const trigEquationsMethods = {
     {
       id: 'multiple-angle-equations',
       slug: 'multiple-angle-equations',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="21.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">sin 3x = 1</text><text x="40" y="34.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">3x = &#960;/2 + 2&#960;k</text><text x="40" y="47.0" font-family="Georgia,serif" font-size="8.533333333333333" fill="#854F0B" text-anchor="middle" font-style="italic">x = &#960;/6 + 2&#960;k/3</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">solve for 3x first</text></svg>`,
       name: 'How to solve a trig equation with a multiple angle',
       description: 'Solve for $kx$ over the stretched interval, then divide every solution by $k$.',
       uses: ['general solution', 'interval scaling'],
@@ -759,6 +766,7 @@ const trigEquationsMethods = {
     {
       id: 'auxiliary-angle',
       slug: 'auxiliary-angle',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="18" width="70" height="30" rx="4" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.9"/><text x="40" y="27.5" font-family="Georgia,serif" font-size="7.529411764705882" fill="#042C53" text-anchor="middle" font-style="italic">a sin x + b cos x</text><text x="40" y="40.5" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">= R sin(x + &#945;)</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">R = &#8730;(a&#178; + b&#178;)</text></svg>`,
       name: 'How to use the auxiliary angle method',
       description: 'Combine $a\\sin x + b\\cos x$ into a single $R\\sin(x + \\alpha)$, then solve or find its maximum.',
       uses: ['sum formula', 'Pythagoras'],
@@ -861,6 +869,7 @@ const trigEquationsMethods = {
     {
       id: 'which-trig-equation-method',
       slug: 'which-trig-equation-method',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="6" width="68" height="14" rx="4" fill="#185FA5" stroke="#185FA5" stroke-width="0.9"/><text x="40" y="15.5" font-family="Georgia,serif" font-size="5.6" fill="#ffffff" text-anchor="middle" font-weight="700">which method?</text><line x1="40" y1="20" x2="18.666666666666664" y2="34" stroke="#B5D4F4" stroke-width="1.2" stroke-linecap="round"/><rect x="9.999999999999998" y="34" width="17.333333333333332" height="13" rx="3" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.9"/><text x="18.666666666666664" y="42.8" font-family="Georgia,serif" font-size="5.6" fill="#042C53" text-anchor="middle">basic</text><line x1="40" y1="20" x2="40.0" y2="34" stroke="#B5D4F4" stroke-width="1.2" stroke-linecap="round"/><rect x="31.333333333333336" y="34" width="17.333333333333332" height="13" rx="3" fill="#FDF0D5" stroke="#FAC775" stroke-width="0.9"/><text x="40.0" y="42.8" font-family="Georgia,serif" font-size="4.6" fill="#042C53" text-anchor="middle">quadratic</text><line x1="40" y1="20" x2="61.33333333333333" y2="34" stroke="#B5D4F4" stroke-width="1.2" stroke-linecap="round"/><rect x="52.666666666666664" y="34" width="17.333333333333332" height="13" rx="3" fill="#E9F3DD" stroke="#97C459" stroke-width="0.9"/><text x="61.33333333333333" y="42.8" font-family="Georgia,serif" font-size="4.6" fill="#042C53" text-anchor="middle">identity</text><text x="40" y="62" font-family="Georgia,serif" font-size="7" fill="#185FA5" text-anchor="middle">which method?</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">decision guide</text></svg>`,
       name: 'Which method should I use for a trig equation?',
       description: 'A decision tree from the shape of the equation to the method that solves it.',
       uses: 'leads to 6 methods',

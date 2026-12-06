@@ -24,6 +24,15 @@ import BeforeAfter from '@/app/components/infographics/BeforeAfter/BeforeAfter'
 import DecisionBox from '@/app/components/infographics/DecisionMaker/DecisionBox'
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "How to factor polynomials. The page covers the greatest common factor, grouping, trinomials in the simple and general case, difference of squares, perfect square trinomials, sum and difference of cubes and higher-degree polynomials, then gives an overall factoring strategy and explains irreducible polynomials.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="22" font-family="Georgia,serif" font-size="10" fill="#042C53" text-anchor="middle" font-style="italic">x&#178; &#8722; 5x + 6</text><line x1="40" y1="27" x2="40" y2="34" stroke="#185FA5" stroke-width="1.2" stroke-linecap="round"/><polygon points="37,34 43,34 40,38" fill="#185FA5"/><text x="40" y="48" font-family="Georgia,serif" font-size="10" fill="#854F0B" text-anchor="middle" font-style="italic">(x &#8722; 2)(x &#8722; 3)</text><text x="40" y="66" font-family="Georgia,serif" font-size="6.2" fill="#185FA5" text-anchor="middle">GCF, grouping, trinomials</text></svg>`,
+}
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary: A Factoring Decision Tree"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Situation","features":[{"id":"c1","name":"Technique to try","type":"text"},{"id":"c2","name":"Example","type":"text"}],"items":[{"id":"r1","name":"Any polynomial (first move)","values":{"c1":"extract the GCF","c2":"6x³ + 9x² − 3x → 3x(2x² + 3x − 1)"}},{"id":"r2","name":"Two terms","values":{"c1":"difference of squares; sum or difference of cubes","c2":"9x² − 16 → (3x + 4)(3x − 4)"}},{"id":"r3","name":"Three terms, leading coeff 1","values":{"c1":"simple trinomial: find m, n with m·n = c, m + n = b","c2":"x² + 7x + 12 → (x + 3)(x + 4)"}},{"id":"r4","name":"Three terms, leading coeff ≠ 1","values":{"c1":"AC method: split middle term, then group","c2":"6x² + 11x + 4 → (3x + 4)(2x + 1)"}},{"id":"r5","name":"Four or more terms","values":{"c1":"factoring by grouping (rearrange if needed)","c2":"x³ + 2x² + 3x + 6 → (x² + 3)(x + 2)"}},{"id":"r6","name":"Higher degree, only even powers","values":{"c1":"substitute u = x²; factor in u; substitute back","c2":"x⁴ + 5x² + 6 → (x² + 2)(x² + 3)"}},{"id":"r7","name":"Higher degree, known root r","values":{"c1":"divide by (x − r); factor the quotient further","c2":"P(2) = 0 → P(x) = (x − 2) · Q(x)"}},{"id":"r8","name":"After any step","values":{"c1":"re-inspect every factor; verify by re-expansion","c2":"x⁴ − 16 = (x² + 4)(x² − 4) → (x² + 4)(x + 2)(x − 2)"}}]};
@@ -68,6 +77,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/polynomials/factoring')
 const keyWords = [
   "factoring polynomials",
   "factor polynomial",
@@ -682,7 +693,11 @@ What counts as "fully factored" depends on the number system in play. Over the i
 
 For $6x^3 + 9x^2 - 3x$, each term is divisible by $3x$. Factoring it out gives $3x(2x^2 + 3x - 1)$. The original three-term polynomial now appears as a product of a monomial and a simpler trinomial.
 
-@academic[rule_plain:When variables carry different exponents, the GCF takes the lowest power present across all terms.]@
+@academic[fact,id:gcf-takes-lowest-power:The GCF takes the lowest power of each variable
+With different exponents on a variable, it is tempting to take the highest power or an average. Only the lowest power divides every term: in $x^5 + x^2$, the common factor is $x^2$, since $x^5$ does not divide $x^2$.
+---
+builton: Greatest common factor | /algebra/definitions#greatest_common_factor_
+summary: The GCF uses the lowest power of each variable present in all terms.]@
 
 @academic[example:Example
 In $4x^2y + 8xy^2$, the numerical GCF is $4$, the lowest power of $x$ is $x^1$, and the lowest power of $y$ is $y^1$, so the GCF is $4xy$. Factoring yields $4xy(x + 2y)$.]@
@@ -736,7 +751,7 @@ The signs of $b$ and $c$ guide the search. When $c$ is positive and $b$ is posit
 
 Not every trinomial of this form factors over the integers. The polynomial $x^2 + x + 1$ requires two integers that multiply to $1$ and add to $1$ — no such pair exists.
 
-@academic[rule_theorem_plain:The discriminant $b^2 - 4c$ determines factorability: with integer $b$ and $c$, the trinomial factors over the integers exactly when $b^2 - 4c$ is a perfect square.]@`,
+`,
     before: ``,
     after: ``,
     link: '',
@@ -780,7 +795,8 @@ Recognizing perfect squares is the key skill. The term $9x^2$ is $(3x)^2$, the t
 
 The pattern extends to less obvious cases. The expression $x^2 - 5$ is a difference of squares if reals are permitted: $x^2 - (\\sqrt{5})^2 = (x + \\sqrt{5})(x - \\sqrt{5})$. Over the integers alone, $x^2 - 5$ does not factor.
 
-@academic[rule_theorem_plain:The sum of squares $a^2 + b^2$ has no factorization over the real numbers.]@
+`,
+  contentAfterRule3: `
 
 No real values of $m$ and $n$ satisfy $(a + m)(a + n) = a^2 + b^2$. Over the [complex numbers](!/complex-numbers), however, the factorization exists: $a^2 + b^2 = (a + bi)(a - bi)$, using the fact that $i^2 = -1$.`,
     before: ``,
@@ -839,7 +855,8 @@ For $x^3 + 8$, recognize $8 = 2^3$. The sum of cubes formula gives $x^3 + 2^3 = 
 @academic[example:Example
 For $27x^3 - 1$, recognize $27x^3 = (3x)^3$ and $1 = 1^3$. The difference of cubes formula gives $(3x - 1)(9x^2 + 3x + 1)$. The linear factor takes the minus sign (same as the original difference), the middle term is positive (opposite), and the constant remains positive.]@
 
-@academic[rule_theorem_plain:The quadratic factors $a^2 - ab + b^2$ and $a^2 + ab + b^2$ that arise from these formulas are irreducible over the reals.]@
+`,
+  contentAfterRule4: `
 
 Their discriminants are $-3b^2$ and $-3b^2$ respectively — both negative — so neither factors further into real linear terms.
 
@@ -882,8 +899,8 @@ With $a = 1$ these formulas take apart $x^n - 1$. For $n = 6$, the even-power fo
 
 Known roots provide another entry point. If $r$ is a root of a polynomial $P(x)$, then $(x - r)$ is a factor, and polynomial [division](!/algebra/polynomials/operations) produces the remaining quotient. For instance, if direct substitution shows that $P(2) = 0$, then $(x - 2)$ divides $P(x)$ evenly, and the quotient can be factored further using any applicable technique.
 
-@academic[rule_theorem:Fundamental Theorem of Algebra
-The [Fundamental Theorem of Algebra](!/complex-numbers/equations-polynomials) guarantees that every polynomial of degree $n$ has exactly $n$ roots over the [complex numbers](!/complex-numbers), counted with multiplicity.]@
+`,
+  contentAfterRule1: `
 
 This means complete factorization into linear factors is always possible in that setting.
 
@@ -919,7 +936,8 @@ The polynomial $x^2 - 2$ is irreducible over the integers because no pair of int
 
 The [Fundamental Theorem of Algebra](!/complex-numbers/equations-polynomials) settles the question at the deepest level: every polynomial of degree $n \\geq 1$ with complex coefficients factors completely into $n$ linear factors over the complex numbers. This means the only irreducible polynomials over the complex numbers are linear — degree $1$.
 
-@academic[rule_theorem_plain:Over the reals, the irreducible building blocks are linear polynomials and quadratic polynomials with negative discriminant ($b^2 - 4ac < 0$). Every real polynomial factors into a product of such pieces.]@
+`,
+  contentAfterRule5: `
 
 
 The rule above has a consequence for polynomials with no real roots at all. A real polynomial without real roots has no linear factor, so its pieces over the reals must all be quadratics with negative discriminant. Its complex roots come in conjugate pairs $z$ and $\\bar{z}$, and each pair gives one such real quadratic, $(x - z)(x - \\bar{z})$.
@@ -1313,6 +1331,7 @@ $$= (3x + 4)(2x + 1)$$`],
 
   return {
   props:{
+    pageTheorems,
     acMethodSteps,
     groupingSteps,
     formulaSummaryData,
@@ -1341,7 +1360,9 @@ $$= (3x + 4)(2x + 1)$$`],
 }
    }
 
-export default function FactoringPage({ acMethodSteps, groupingSteps, formulaSummaryData, pitfallData,factoringDecision, factorOutline,gcfFactoringSteps, seoData, sectionsContent, introContent, obj4Table, obj8Table, obj12Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { MatrixSteps, FunctionGraph }
+
+export default function FactoringPage({ pageTheorems, acMethodSteps, groupingSteps, formulaSummaryData, pitfallData,factoringDecision, factorOutline,gcfFactoringSteps, seoData, sectionsContent, introContent, obj4Table, obj8Table, obj12Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1470,6 +1491,7 @@ export default function FactoringPage({ acMethodSteps, groupingSteps, formulaSum
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-monic-trinomial-discriminant'} id="monic-trinomial-discriminant" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'feature-matrix-factoring-factoring-trinomials-simple-case-matrix'}
             id="factoring-factoring-trinomials-simple-case-matrix"
@@ -1501,6 +1523,8 @@ export default function FactoringPage({ acMethodSteps, groupingSteps, formulaSum
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-sum-of-squares-irreducible'} id="sum-of-squares-irreducible" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule3,
           <div key={'unit-squares'} dangerouslySetInnerHTML={{ __html: demoUnits.squares }} />,
           `The sum a² + b² has no such rearrangement, and over the reals it does not factor.`,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to factor a difference of squares](!/algebra/polynomials/methods/difference-of-squares) →@`,
@@ -1524,6 +1548,8 @@ export default function FactoringPage({ acMethodSteps, groupingSteps, formulaSum
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-cube-factors-irreducible'} id="cube-factors-irreducible" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule4,
           <DiagramFrame
             key={'feature-matrix-factoring-sum-difference-cubes-matrix'}
             id="factoring-sum-difference-cubes-matrix"
@@ -1542,6 +1568,9 @@ export default function FactoringPage({ acMethodSteps, groupingSteps, formulaSum
         link:sectionsContent.obj9.link,
         content:[
           sectionsContent.obj9.content,
+          <Theorem key={'thm-linear-factorization'} id="linear-factorization" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-fundamental-theorem'} id="fundamental-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj9.contentAfterRule1,
         ]
     },
     {
@@ -1574,6 +1603,8 @@ export default function FactoringPage({ acMethodSteps, groupingSteps, formulaSum
         link:sectionsContent.obj11.link,
         content:[
           sectionsContent.obj11.content,
+          <Theorem key={'thm-real-factorization'} id="real-factorization" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj11.contentAfterRule5,
           <div key={'unit-irreducible'} dangerouslySetInnerHTML={{ __html: demoUnits.irreducible }} />,
           `Real roots are what a quadratic needs to factor over ℝ; rational roots are what it needs over ℤ.`,
         ]

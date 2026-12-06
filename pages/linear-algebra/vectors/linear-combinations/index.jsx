@@ -805,6 +805,12 @@ import IdentitySheet from '@/app/components/infographics/linear-algebra/Identity
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import Taxonomy from '@/app/components/infographics/Taxonomy/Taxonomy'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "A linear combination adds scaled vectors together, the construction behind all of linear algebra. The page covers the definition and geometric meaning, span and spanning sets, trivial and non-trivial combinations, the link to systems of equations, and how combinations lead to independence and bases.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="14" y1="54" x2="32.563260572168275" y2="48.431021828349515" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round"/><polygon points="34.0,48.0 30.9,50.8 29.9,47.3" fill="#185FA5"/><line x1="14" y1="54" x2="21.442913985468845" y2="35.392715036327886" stroke="#854F0B" stroke-width="1.6" stroke-linecap="round"/><polygon points="22.0,34.0 22.3,38.2 18.9,36.8" fill="#854F0B"/><line x1="34" y1="48" x2="41.44291398546884" y2="29.39271503632789" stroke="#854F0B" stroke-width="1" stroke-linecap="round"/><polygon points="42.0,28.0 42.3,32.2 38.9,30.8" fill="#854F0B"/><line x1="14" y1="54" x2="40.90080976256055" y2="29.020676649050916" stroke="#27500A" stroke-width="1.6" stroke-linecap="round"/><polygon points="42.0,28.0 40.5,31.9 38.0,29.2" fill="#27500A"/><text x="40" y="70" font-family="Georgia,serif" font-size="9" fill="#042C53" text-anchor="middle" font-style="italic">2u + 1v</text></svg>`,
+}
+
 const tx_combinationsFill = {
   theme: { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' },
   scale: {

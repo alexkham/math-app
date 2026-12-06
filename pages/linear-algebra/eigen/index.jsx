@@ -596,6 +596,12 @@ import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
 import ProcedureV2 from '@/app/components/infographics/ProcedureV2/ProcedureV2'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "Eigenvectors are the directions a matrix only stretches, and eigenvalues are the stretch factors. The page gives the definition, rewrites it as a homogeneous system, explains eigenspaces and the geometric meaning, works through examples, links eigenvalues to the trace and determinant, and sums up the eigenvalue workflow.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="52" x2="72" y2="52" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="20" y1="8" x2="20" y2="60" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="20" y1="52" x2="36.87888602197451" y2="36.99654575824488" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round"/><polygon points="38.0,36.0 36.4,39.9 34.0,37.1" fill="#185FA5"/><line x1="20" y1="52" x2="56.88213802971235" y2="19.00019228920474" stroke="#854F0B" stroke-width="1.2" stroke-linecap="round"/><polygon points="58.0,18.0 56.4,21.9 54.0,19.2" fill="#854F0B"/><line x1="20" y1="52" x2="50.5" y2="52.0" stroke="#9DB8D6" stroke-width="1.1" stroke-linecap="round"/><polygon points="52.0,52.0 48.2,53.8 48.2,50.2" fill="#9DB8D6"/><line x1="20" y1="52" x2="38.99099080900553" y2="31.109910110093914" stroke="#9DB8D6" stroke-width="1.1" stroke-linecap="round"/><polygon points="40.0,30.0 38.8,34.0 36.1,31.6" fill="#9DB8D6"/><text x="34" y="44" font-family="Georgia,serif" font-size="7" fill="#185FA5" text-anchor="middle" font-style="italic">v</text><text x="70" y="14" font-family="Georgia,serif" font-size="7" fill="#854F0B" text-anchor="end" font-style="italic">Av = &#955;v</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">directions a matrix keeps</text></svg>`,
+}
+
 // ProcedureV2 (stages) 2026-11-18: replaces the table summaryTable (eigenvalue workflow: step, action, output, tool); actions, outputs, tools and the link taken from the table, run on the page's own matrix.
 const eigenWorkflowStages = {
   theme: { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' },

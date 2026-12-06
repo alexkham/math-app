@@ -1374,11 +1374,20 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import complexNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/complex-numbers'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
 import ProofSteps from '@/app/components/infographics/ProofSteps/ProofSteps'
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
 import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
+
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "The exponential form z = re^(iθ) writes a complex number by its distance and angle through Euler's formula. The page explains Euler's formula and Euler's identity, converting between forms, and why multiplying, dividing, raising to powers and taking roots all become simple in exponential notation.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="34.0" x2="72" y2="34.0" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40.0" y1="6" x2="40.0" y2="62" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><text x="71" y="32.0" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="end">Re</text><text x="42.0" y="10" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="start">Im</text><circle cx="40" cy="34" r="24" fill="none" stroke="#C9D9EC" stroke-width="0.8"/><line x1="40" y1="34" x2="58.38506663485548" y2="18.573097367523058" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round"/><circle cx="58.38506663485548" cy="18.573097367523058" r="2.6" fill="#185FA5"/><path d="M48 34 A8 8 0 0 0 46.1 28.9" fill="none" stroke="#854F0B" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="51" y="31" font-family="Georgia,serif" font-size="6.5" fill="#854F0B" text-anchor="middle" font-style="italic">&#952;</text><text x="46" y="24" font-family="Georgia,serif" font-size="7" fill="#185FA5" text-anchor="middle" font-style="italic">r</text><text x="40" y="76" font-family="Georgia,serif" font-size="10" fill="#042C53" text-anchor="middle" font-style="italic">z = r e&#8305;&#7615;</text></svg>`,
+}
 
 // FeatureMatrix 2026-11-14: replaces the table obj9Table ("Roots in Exponential Form"); converted from the table's own cells.
 const fm_obj9Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"k","features":[{"id":"c1","name":"Argument formula (φ + 2πk) ⁄ n","type":"text"},{"id":"c2","name":"Argument","type":"text"},{"id":"c3","name":"z_k exponential","type":"text"},{"id":"c4","name":"z_k algebraic","type":"text"}],"items":[{"id":"r1","name":"0","values":{"c1":"(0 + 0) ⁄ 3","c2":"0","c3":"2 eⁱ⁽⁰⁾","c4":"2"}},{"id":"r2","name":"1","values":{"c1":"(0 + 2π) ⁄ 3","c2":"2π⁄3","c3":"2 eⁱ⁽²π/3⁾","c4":"−1 + √3 i"}},{"id":"r3","name":"2","values":{"c1":"(0 + 4π) ⁄ 3","c2":"4π⁄3","c3":"2 eⁱ⁽⁴π/3⁾","c4":"−1 − √3 i"}}]};
@@ -1408,6 +1417,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/complex-numbers/exponential-form')
 
  const keyWords = [
   "exponential form complex numbers",
@@ -2097,8 +2108,6 @@ Algebraic form displays the real and imaginary components directly. Trigonometri
 
 The exponential form excels in computation. Standard rules for exponents — which students learn long before complex numbers — apply directly. Multiplying $e^{i\\theta_1}$ by $e^{i\\theta_2}$ yields $e^{i(\\theta_1 + \\theta_2)}$. Dividing subtracts exponents. Raising to a power multiplies the exponent. These rules, familiar from real exponentials, now govern complex arithmetic.
 
-@academic[rule_plain:Every nonzero complex number has an exponential form.]@
-
 @academic[pitfall,aside:true,width:35%:Putting degrees in the exponent
 Writing $3 + 4i = 5e^{i \\cdot 53.13}$ feeds degrees into a formula that reads radians: $5e^{i \\cdot 53.13} \\approx -4.81 + 1.37i$, a different point. With the angle in radians, $5e^{i \\cdot 0.927} \\approx 3 + 4i$.
 [Read more](!#pitfall-putting-degrees-in-the-exponent)]@
@@ -2711,6 +2720,7 @@ $$= \\sqrt{2}\\left(-\\frac{\\sqrt{2}}{2} - \\frac{\\sqrt{2}}{2}i\\right) = -1 -
 
   return {
   props:{
+    pageTheorems,
     proofStepsData3,
     proofStepsData2,
     proofStepsData,
@@ -2738,7 +2748,9 @@ $$= \\sqrt{2}\\left(-\\frac{\\sqrt{2}}{2} - \\frac{\\sqrt{2}}{2}i\\right) = -1 -
    }
 
 
-export default function ExponentialFormPage({ proofStepsData3, proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,
+const THEOREM_COMPONENTS = { MatrixSteps, PlaneVectors }
+
+export default function ExponentialFormPage({ pageTheorems, proofStepsData3, proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -2797,7 +2809,7 @@ $$z = re^{i\\theta}$$
           `@academic[formula_callout:The Exponential Form of a Complex Number
 $$z = a + bi = r(\\cos\\theta + i\\sin\\theta) = r\\text{cis}\\theta = re^{i\\theta}$$]@`,
           `Algebraic form displays the real and imaginary components directly. Trigonometric form emphasizes modulus and argument through explicit trigonometric functions. Exponential form achieves the same emphasis with more economical notation.`,
-          `@academic[rule_plain:Every nonzero complex number has an exponential form.]@`,
+          <Theorem key={'thm-polar-form-exists'} id="polar-form-exists" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `The number $3 + 4i$ has modulus $5$ and argument $\\arctan(4/3) \\approx 53.13°$, so $3 + 4i = 5e^{i \\cdot 0.927}$ (in radians). The number $-2$ has modulus $2$ and argument $\\pi$, so $-2 = 2e^{i\\pi}$. Even pure imaginaries fit: $i = 1 \\cdot e^{i\\pi/2} = e^{i\\pi/2}$.`,
           <div key={'unit-scaledPolar'} dangerouslySetInnerHTML={{ __html: demoUnits.scaledPolar }} />,
           `With r = 1 the same point sits on the unit circle: e^(iθ) alone is a pure direction.`,
@@ -2844,6 +2856,7 @@ Writing $3 + 4i = 5e^{i \\cdot 53.13}$ feeds degrees into a formula that reads r
         link:sectionsContent.obj1.link,
         content:[
           sectionsContent.obj1.content,
+          <Theorem key={'thm-euler-formula'} id="euler-formula" data={pageTheorems} components={THEOREM_COMPONENTS} />,
                   <div key={'unit-euler'} dangerouslySetInnerHTML={{ __html: demoUnits.euler }} />,
           `The formula turns the trigonometric form into a single exponential, which is what makes it useful.`,
         ]
@@ -2955,6 +2968,7 @@ Writing $3 + 4i = 5e^{i \\cdot 53.13}$ feeds degrees into a formula that reads r
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-polar-product-quotient'} id="polar-product-quotient" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'proof-steps-exponential-form-multiplication-proof'}
             id="exponential-form-multiplication-proof"

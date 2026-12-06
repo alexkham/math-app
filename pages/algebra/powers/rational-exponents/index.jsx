@@ -22,6 +22,12 @@ import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet
 import powersRootsLogsNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/algebra-powers-roots-logarithms'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "Rational exponents connect powers and roots: a^(m/n) is the nth root of a^m. The page builds fractional exponents from roots, covers notation, negative rational exponents and domain rules, checks that the laws still hold, and simplifies expressions, including products of roots with different indices.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="26" font-family="Georgia,serif" font-size="11" fill="#042C53" text-anchor="middle" font-style="italic">8&#178;&#8260;&#179; = (&#8731;8)&#178;</text><text x="40" y="46" font-family="Georgia,serif" font-size="10" fill="#854F0B" text-anchor="middle" font-style="italic">= 4</text><text x="40" y="66" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle">roots as powers</text></svg>`,
+}
+
 // FeatureMatrix 2026-11-14: replaces the table obj5Table ("Domain Considerations"); converted from the table's own cells.
 const fm_obj5Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Root index n","features":[{"id":"c1","name":"Allowed base (real)","type":"text"},{"id":"c2","name":"Example","type":"text"},{"id":"c3","name":"Counterexample","type":"text"}],"items":[{"id":"r1","name":"n even","values":{"c1":"a ≥ 0","c2":"16$^{1/4}$ = 2","c3":"(−4)$^{1/2}$ undefined in reals (defined in [complex numbers](!/complex-numbers))"}},{"id":"r2","name":"n odd","values":{"c1":"any real a","c2":"(−8)$^{1/3}$ = −2","c3":"— none"}}]};
 

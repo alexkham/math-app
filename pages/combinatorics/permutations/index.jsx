@@ -1421,8 +1421,19 @@ import { tableHeaders } from '@/app/styles/theme'
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import combinatoricsNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/combinatorics'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
+
+// Surfaced on the /combinatorics hub via buildSectionData extraction.
+// First match wins: keep this above every other name / hubDescription.
+const hubMeta = {
+  name: "Permutations",
+  hubDescription: "Arrangements where order matters. The page covers full permutations n!, partial permutations P(n, r), permutations with repetition n^r, permutations with identical items, circular permutations (n − 1)!, and derangements. Each type comes with its formula, notation and worked examples, followed by a formula summary and the common pitfalls.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="26" cy="12" r="5.5" fill="#85B7EB" stroke="#0C447C" stroke-width="1"/><circle cx="40" cy="12" r="5.5" fill="#FAC775" stroke="#854F0B" stroke-width="1"/><circle cx="54" cy="12" r="5.5" fill="#97C459" stroke="#27500A" stroke-width="1"/><circle cx="26" cy="28" r="5.5" fill="#FAC775" stroke="#854F0B" stroke-width="1"/><circle cx="40" cy="28" r="5.5" fill="#97C459" stroke="#27500A" stroke-width="1"/><circle cx="54" cy="28" r="5.5" fill="#85B7EB" stroke="#0C447C" stroke-width="1"/><circle cx="26" cy="44" r="5.5" fill="#97C459" stroke="#27500A" stroke-width="1"/><circle cx="40" cy="44" r="5.5" fill="#85B7EB" stroke="#0C447C" stroke-width="1"/><circle cx="54" cy="44" r="5.5" fill="#FAC775" stroke="#854F0B" stroke-width="1"/><line x1="14" y1="54" x2="66" y2="54" stroke="#B5D4F4" stroke-width="0.9"/><text x="40" y="70" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">order matters: n!</text></svg>`,
+}
 
 // FeatureMatrix 2026-11-17: replaces the five-line property table under each permutation type (use all items, order matters, identical items, repetitions, linear arrangement); marks taken from each table.
 const permutationProfileBase = {
@@ -1466,6 +1477,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/combinatorics/permutations')
 const keyWords = [
   'permutations',
   'permutation formula',
@@ -2153,11 +2166,8 @@ When applied to full permutations, apparently $r=n$ (because we use all the item
 @span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[Learn more about combinatorial notations and symbols here](!/math-symbols/combinatorics) →@
 
 **Formula**:
-      The number of possible results is calculated by the formula :
-@academic[formula_callout:Full Permutation
-$$P(n)=n!$$
-/combinatorics/formulas#full_permutation]@
- Product of all integers from $n$ down to $1$.
+      The number of possible results is calculated by the formula :`,
+  afterAfterRule1: ` Product of all integers from $n$ down to $1$.
        Where $n$ is the number of items to arrange. 
 
        @span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[Use combinatorics calculator](!/combinatorics/calculator?scenario=1) →@
@@ -2190,11 +2200,8 @@ formula:`@academic[example:&nbsp \t\t\t\t\t\t$P(n)=n!$]@`
 
       **Formula**:
 
-       To calculate the number of possible arrangements
-      @academic[formula_callout:Permutation with Identical Items
-$$\\binom{n}{n_{1},n_{2},\\dots,n_{k}} = \\frac{n!}{n_{1}!n_{2}!\\dots n_{k}!}$$
-/combinatorics/formulas#permutation_with_identical_items]@
-      The multinomial coefficient counts distinct arrangements of $n$ items split into groups of sizes $n_{1},n_{2},\\dots,n_{k}$.
+       To calculate the number of possible arrangements`,
+  afterAfterRule3: `      The multinomial coefficient counts distinct arrangements of $n$ items split into groups of sizes $n_{1},n_{2},\\dots,n_{k}$.
       
        @span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[Use combinatorics calculator](!/combinatorics/calculator?scenario=2) →@
 
@@ -2236,11 +2243,8 @@ Most common:
  @span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[Learn more about combinatorial notations and symbols here](!/math-symbols/combinatorics) →@
      
  **Formula**:      
-      The number of arrangements for Partial Permutation without Repetition is
-       @academic[formula_callout:Partial Permutation without Repetition
-$$P(n,r) = \\frac{n!}{(n-r)!}$$
-/combinatorics/formulas#partial_permutation]@
-      Where $n!$ counts all arrangements, dividing by $(n-r)!$ removes the unused positions.
+      The number of arrangements for Partial Permutation without Repetition is`,
+  afterAfterRule2: `      Where $n!$ counts all arrangements, dividing by $(n-r)!$ removes the unused positions.
       
        @span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[Use combinatorics calculator](!/combinatorics/calculator?scenario=3) →@
 
@@ -2313,11 +2317,8 @@ Alternative notations
       
       **Formula**:
 
-      The total number of possible circular arrangements is
-      @academic[formula_callout:Circular Permutation
-$$P_{\\text{circ}}(n) = (n-1)!$$
-/combinatorics/formulas#circular_permutation]@
-      If $n$ is a total number of items to arrange then fixing one item reduces circular arrangements to $(n-1)!$ linear ones.
+      The total number of possible circular arrangements is`,
+  afterAfterRule4: `      If $n$ is a total number of items to arrange then fixing one item reduces circular arrangements to $(n-1)!$ linear ones.
       
        @span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[Use combinatorics calculator](!/combinatorics/calculator?scenario=5) →@
 
@@ -2358,11 +2359,8 @@ Alternative notations:
  @span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[Learn more about combinatorial notations and symbols here](!/math-symbols/combinatorics) →@
 
 **Formula**:
-      Total number of permutations with repetition allowed, filling $r$ positions from $n$ items, is:
-     @academic[formula_callout:Permutation with Repetition
-$$P_{\\text{rep}}(n,r)=n^{r}$$
-/combinatorics/formulas#permutation_with_repetition]@
-     Where each of the $r$ positions can be filled in $n$ ways.
+      Total number of permutations with repetition allowed, filling $r$ positions from $n$ items, is:`,
+  afterAfterRule5: `     Where each of the $r$ positions can be filled in $n$ ways.
 
 
  @span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[Use combinatorics calculator](!/combinatorics/calculator?scenario=4) →@
@@ -2466,32 +2464,20 @@ The two are interchangeable.
 
 ## Formula
 
-The explicit formula is
-
-@academic[formula_callout:Derangement
-$$!n = n! \\sum_{k=0}^{n} \\frac{(-1)^k}{k!}.$$
-/combinatorics/formulas#derangement]@
-
+The explicit formula is`,
+  contentAfterRule6: `
 @academic[formulas_link:Browse all combinatorics formulas
 /combinatorics/formulas]@
 
 It is derived by applying the [inclusion–exclusion principle](!/combinatorics/inclusion-exclusion) to the set of all permutations: start with $n!$ total, subtract those that fix at least one specific position, add back those that fix at least two, and continue with alternating signs through all $n$ positions. The full derivation lives on the inclusion–exclusion page; the permutations page uses the result.
 
-A recursive form is also useful for computation:
-
-@academic[formula_callout:Derangement Recurrence
-$$!n = (n-1) \\bigl( !(n-1) + !(n-2) \\bigr), \\quad !0 = 1, \\quad !1 = 0.$$
-/combinatorics/formulas#derangement_recurrence]@
-
+A recursive form is also useful for computation:`,
+  contentAfterRule6AfterRule7: `
 @academic[formulas_link:Browse all combinatorics formulas
 /combinatorics/formulas]@
 
-The asymptotic behavior of the formula is striking. As $n \\to \\infty$,
-
-@academic[formula_callout:Derangement Asymptotic Limit
-$$\\lim_{n \\to \\infty} \\frac{!n}{n!} = \\frac{1}{e} \\approx 0.367879.$$
-/combinatorics/formulas#derangement_asymptotic_limit]@
-
+The asymptotic behavior of the formula is striking. As $n \\to \\infty$,`,
+  contentAfterRule6AfterRule7AfterRule8: `
 @academic[formulas_link:Browse all combinatorics formulas
 /combinatorics/formulas]@
 
@@ -2787,6 +2773,7 @@ const schemas = {
 
    return {
   props:{
+    pageTheorems,
     pitfallData,
     formulaSummaryData,
     seoData: {
@@ -2814,7 +2801,9 @@ const schemas = {
 }
   }
   
-export default function PermutationsPage({ pitfallData,formulaSummaryData,seoData, sectionsContent, introContent, permutationsDiagram, fullPermutationTable,
+const THEOREM_COMPONENTS = { MatrixSteps, VennRegions }
+
+export default function PermutationsPage({ pageTheorems,  pitfallData,formulaSummaryData,seoData, sectionsContent, introContent, permutationsDiagram, fullPermutationTable,
   identicalTable, permutationsTable, permutationsScenariosTableData, partialWithoutTable,
   permutationWithRepetitionTable, circularTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
@@ -2935,6 +2924,8 @@ $$n! = n \\times (n−1) \\times (n−2) \\times \\dots \\times 2 \\times 1.$$
       <div key={'unit-fullN3'} dangerouslySetInnerHTML={{ __html: demoUnits.fullN3 }} />,
       `Every extra item multiplies the count again: 4 items give 24 arrangements, 5 give 120.`,
       sectionsContent.full.after,
+      <Theorem key={'thm-permutations-of-n'} id="permutations-of-n" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+      sectionsContent.full.afterAfterRule1,
       
     
       
@@ -2959,6 +2950,8 @@ $$n! = n \\times (n−1) \\times (n−2) \\times \\dots \\times 2 \\times 1.$$
           </DiagramFrame>,
           sectionsContent.identical.between,
           sectionsContent.identical.after,
+          <Theorem key={'thm-permutations-with-identical'} id="permutations-with-identical" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.identical.afterAfterRule3,
            <div key={12} style={{
                       textAlign: 'center',
                       transform: 'scale(0.85)',
@@ -2998,6 +2991,8 @@ $$n! = n \\times (n−1) \\times (n−2) \\times \\dots \\times 2 \\times 1.$$
           </DiagramFrame>,
           sectionsContent.without.between,
           sectionsContent.without.after,
+          <Theorem key={'thm-partial-permutations'} id="partial-permutations" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.without.afterAfterRule2,
           scenariosData["Partial Permutations without Repetition"].svg,
           scenariosData["Permutation without Repetition (Partial)"].svg,
           `@academic[punchline:Filling only $r$ places keeps the first $r$ factors of $n!$ and drops the rest.]@`,
@@ -3046,6 +3041,8 @@ $$n! = n \\times (n−1) \\times (n−2) \\times \\dots \\times 2 \\times 1.$$
       </DiagramFrame>,
       sectionsContent.with.between,
       sectionsContent.with.after,
+      <Theorem key={'thm-permutations-with-repetition'} id="permutations-with-repetition" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+      sectionsContent.with.afterAfterRule5,
       scenariosData["Permutations with Repetition"].svg,
      
       
@@ -3070,6 +3067,8 @@ $$n! = n \\times (n−1) \\times (n−2) \\times \\dots \\times 2 \\times 1.$$
         </DiagramFrame>,
         sectionsContent.circular.between,
         sectionsContent.circular.after,
+        <Theorem key={'thm-circular-permutations'} id="circular-permutations" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+        sectionsContent.circular.afterAfterRule4,
         scenariosData["Circular Permutation"].svg,
         scenariosData["Circular Permutation 2"].svg,
         scenariosData["Circular Permutation 3"].svg,
@@ -3084,6 +3083,12 @@ $$n! = n \\times (n−1) \\times (n−2) \\times \\dots \\times 2 \\times 1.$$
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-derangement-formula'} id="derangement-formula" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule6,
+          <Theorem key={'thm-derangement-recurrence'} id="derangement-recurrence" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule6AfterRule7,
+          <Theorem key={'thm-derangement-probability'} id="derangement-probability" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule6AfterRule7AfterRule8,
           <div key={'unit-hatCheck'} dangerouslySetInnerHTML={{ __html: demoUnits.hatCheck }} />,
           `Both derangements are rotations: in B C A every hat moves one seat one way, in C A B one seat the other way.`,
           `@academic[punchline:Beyond a handful of items, the share of orders that move every item settles near $1$ in $e$, about $37\\%$.]@`,

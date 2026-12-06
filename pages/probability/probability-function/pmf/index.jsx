@@ -1322,6 +1322,12 @@ import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaShee
 import BeforeAfter from '@/app/components/infographics/BeforeAfter/BeforeAfter'
 import ProcedureV2 from '@/app/components/infographics/ProcedureV2/ProcedureV2'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "The probability mass function of a discrete random variable. The page covers the definition, support and the two axioms, the table, formula and graph views, building a PMF from a story, computing probabilities, expected value and variance, transformations, the link to the CDF and the PMFs of the common distributions.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="6" y1="56" x2="74" y2="56" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="8" y1="8" x2="8" y2="58" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><rect x="13" y="46" width="4" height="10" rx="0" fill="#185FA5" stroke="#185FA5" stroke-width="0.5"/><circle cx="15" cy="46" r="2" fill="#185FA5"/><rect x="22" y="32" width="4" height="24" rx="0" fill="#185FA5" stroke="#185FA5" stroke-width="0.5"/><circle cx="24" cy="32" r="2" fill="#185FA5"/><rect x="31" y="20" width="4" height="36" rx="0" fill="#185FA5" stroke="#185FA5" stroke-width="0.5"/><circle cx="33" cy="20" r="2" fill="#185FA5"/><rect x="40" y="32" width="4" height="24" rx="0" fill="#185FA5" stroke="#185FA5" stroke-width="0.5"/><circle cx="42" cy="32" r="2" fill="#185FA5"/><rect x="49" y="46" width="4" height="10" rx="0" fill="#185FA5" stroke="#185FA5" stroke-width="0.5"/><circle cx="51" cy="46" r="2" fill="#185FA5"/><rect x="58" y="52" width="4" height="4" rx="0" fill="#185FA5" stroke="#185FA5" stroke-width="0.5"/><circle cx="60" cy="52" r="2" fill="#185FA5"/><text x="40" y="72" font-family="Georgia,serif" font-size="7.5" fill="#042C53" text-anchor="middle" font-style="italic">p(x) = P(X = x)</text></svg>`,
+}
+
 // ProcedureV2 (worked) 2026-11-19: replaces the table constructionTable (constructing a PMF: step, action, example on 3 coin flips); steps, example values and the link taken from the table.
 const pmfConstructionSteps = {
   worked: {

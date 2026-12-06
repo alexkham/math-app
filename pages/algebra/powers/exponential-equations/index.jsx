@@ -17,6 +17,12 @@ import TopDownTree from '@/app/components/infographics/TopDownTree/TopDownTree'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import Taxonomy from '@/app/components/infographics/Taxonomy/Taxonomy'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "How to solve equations with the variable in the exponent. The page covers the forms of exponential equations and how to prepare them, then the methods: matching bases, using exponent laws, using logarithms and substitution for quadratic forms, with rational and negative exponents and checking the solutions.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="22" font-family="Georgia,serif" font-size="11" fill="#042C53" text-anchor="middle" font-style="italic">2&#739; = 32</text><line x1="40" y1="27" x2="40" y2="34" stroke="#185FA5" stroke-width="1.2" stroke-linecap="round"/><polygon points="37,34 43,34 40,38" fill="#185FA5"/><text x="40" y="48" font-family="Georgia,serif" font-size="10" fill="#042C53" text-anchor="middle" font-style="italic">2&#739; = 2&#8309;</text><text x="40" y="62" font-family="Georgia,serif" font-size="10" fill="#854F0B" text-anchor="middle" font-style="italic">x = 5</text><text x="40" y="75" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">match the bases</text></svg>`,
+}
+
 const tx_exponentialForms = {
   theme: { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' },
   facets: [

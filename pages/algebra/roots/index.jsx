@@ -22,6 +22,12 @@ import NotationSection from '@/app/components/page-components/content-components
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import powersRootsLogsNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/algebra-powers-roots-logarithms'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "Roots and radicals from square roots to nth roots. The page covers principal roots, radical and exponent notation, the rules for radicals, simplifying and operating with them, radical equations, radical functions, negative radicands and the connection to powers, with a summary of the whole topic.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="34" font-family="Georgia,serif" font-size="30" fill="#185FA5" text-anchor="middle">&#8730;</text><line x1="44" y1="10" x2="70" y2="10" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round"/><text x="57" y="30" font-family="Georgia,serif" font-size="12" fill="#042C53" text-anchor="middle" font-style="italic">25</text><text x="40" y="62" font-family="Georgia,serif" font-size="11" fill="#854F0B" text-anchor="middle" font-style="italic">= 5</text></svg>`,
+}
+
 // FeatureMatrix 2026-11-14: replaces the table obj4Table ("Radical and Exponent Notation"); converted from the table's own cells.
 const fm_obj4Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Operation","features":[{"id":"c1","name":"Radical form","type":"text"},{"id":"c2","name":"Rational exponent form","type":"text"},{"id":"c3","name":"Worked example","type":"text"}],"items":[{"id":"r1","name":"Square root","values":{"c1":"√a","c2":"a^(1/2)","c3":"√25 = 25^(1/2) = 5"}},{"id":"r2","name":"Cube root","values":{"c1":"∛a","c2":"a^(1/3)","c3":"∛8 = 8^(1/3) = 2"}},{"id":"r3","name":"nth root (index n)","values":{"c1":"ⁿ√a","c2":"a^(1/n)","c3":"⁵√32 = 32^(1/5) = 2"}},{"id":"r4","name":"nth root of a power","values":{"c1":"ⁿ√(aᵐ)","c2":"a^(m/n)","c3":"∛(8²) = 8^(2/3) = 4"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'

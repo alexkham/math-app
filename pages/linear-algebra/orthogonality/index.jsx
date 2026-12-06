@@ -774,6 +774,12 @@ import NestedContainment from '@/app/components/infographics/NestedContainment/N
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import SWOTAnalysisV2 from '@/app/components/infographics/SWOTAnalysisV2/SWOTAnalysisV2'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "Orthogonality means perpendicularity, generalized to any vector space. The page covers orthogonal vectors in R² and R³, orthogonal complements and the four fundamental subspaces, inner products, orthogonal and orthonormal sets, projections, the Gram-Schmidt process and least squares, with a summary at a glance.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="50" x2="72" y2="50" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="24" y1="8" x2="24" y2="60" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="24" y1="50" x2="56.560951747643095" y2="40.42324948598733" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round"/><polygon points="58.0,40.0 54.9,42.8 53.9,39.3" fill="#185FA5"/><line x1="24" y1="50" x2="14.423249485987325" y2="17.439048252356905" stroke="#854F0B" stroke-width="1.6" stroke-linecap="round"/><polygon points="14.0,16.0 16.8,19.1 13.3,20.1" fill="#854F0B"/><path d="M28.8 48.6 L27.4 43.8 L22.6 45.2" fill="none" stroke="#27500A" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="74" font-family="Georgia,serif" font-size="9" fill="#042C53" text-anchor="middle" font-style="italic">u &#183; v = 0</text></svg>`,
+}
+
 const sw_whyOrthogonality = {
   center: { name: 'Orthogonality', sub: 'turns hard problems into easy ones' },
   quadrants: [

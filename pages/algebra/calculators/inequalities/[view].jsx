@@ -542,6 +542,7 @@ export async function getStaticProps({ params }) {
   const viewConfig = {
 
     'linear': {
+      hubDescription: "A free step-by-step solver for linear inequalities. It isolates the variable, shows every step and flips the inequality sign whenever you multiply or divide by a negative number. The answer is given in interval notation.",
       component: 'LinearInequalitySolver',
       title: "Free Linear Inequality Solver - Step by Step | Learn Math Class",
       description: "Free, step-by-step solver for linear inequalities. Isolates the variable, tracks every direction flip, and reports the answer in interval notation.",
@@ -845,6 +846,7 @@ The related tools are the [linear equation solver](!/algebra/calculators/equatio
     },
 
     'quadratic': {
+      hubDescription: "A free step-by-step solver for quadratic inequalities. It finds the roots, tests the intervals between them on the parabola, and returns the solution set in interval notation, including the cases with one root or no real roots.",
       component: 'QuadraticInequalitySolver',
       title: "Free Quadratic Inequality Solver - Step by Step | Learn Math Class",
       description: "Free, step-by-step solver for quadratic inequalities. Finds roots, tests intervals on the parabola, and returns the solution in interval notation.",
@@ -1819,6 +1821,7 @@ The related tools are the [radical equation solver](!/algebra/calculators/equati
     },
 
     'exponential': {
+      hubDescription: "A free step-by-step solver for exponential inequalities. It isolates the exponential term and applies a logarithm, keeping the inequality direction for a base greater than 1 and flipping it for a base between 0 and 1.",
       component: 'ExponentialInequalitySolver',
       title: "Free Exponential Inequality Solver - Step by Step | Learn Math Class",
       description: "Free, step-by-step solver for exponential inequalities. Isolates the exponential, applies a logarithm with correct direction handling per base.",
@@ -2133,6 +2136,7 @@ The related tools are the [exponential equation solver](!/algebra/calculators/eq
     },
 
     'logarithmic': {
+      hubDescription: "A free step-by-step solver for logarithmic inequalities. It first finds the domain where the logarithms are defined, converts to exponential form with the right direction for the base, and combines both conditions into the final interval.",
       component: 'LogarithmicInequalitySolver',
       title: "Free Logarithmic Inequality Solver - Step by Step | Learn Math Class",
       description: "Free, step-by-step solver for logarithmic inequalities. Handles domain restrictions, base-direction logic, and converts to exponential form to solve.",
@@ -2467,6 +2471,7 @@ The related tools are the [logarithmic equation solver](!/algebra/calculators/eq
     },
 
     'absolute-value': {
+      hubDescription: "A free step-by-step solver for absolute value inequalities. It splits a less-than inequality into a compound inequality and a greater-than inequality into a union, handles the edge cases, and returns the answer in interval notation.",
       component: 'AbsValueInequalitySolver',
       title: "Free Absolute Value Inequality Solver - Step by Step | Learn Math Class",
       description: "Free, step-by-step solver for absolute value inequalities. Splits into compound or union form, handles edge cases, returns interval notation.",

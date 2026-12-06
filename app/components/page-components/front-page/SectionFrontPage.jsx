@@ -1368,10 +1368,13 @@ const AugmentSlot = ({ section, position }) => {
    CARDS
    ================================================================ */
 
-const CategoryCard = ({ title, count, description, href, onClick, image, imageAlt, svg, icon }) => {
+const CategoryCard = ({ title, count, description, href, onClick, image, imageAlt, svg, icon, subLinks }) => {
   const t = useTheme();
   const [hover, setHover] = useState(false);
-  const Tag = href ? 'a' : 'div';
+  const hasSubLinks = Array.isArray(subLinks) && subLinks.length > 0;
+  // With sub-links the card is a plain container (links may not nest):
+  // the visual + title + description block is the main link instead.
+  const Tag = href && !hasSubLinks ? 'a' : 'div';
   const showVisual = hasVisual({ image, svg, icon });
 
   const base = {
@@ -1382,29 +1385,61 @@ const CategoryCard = ({ title, count, description, href, onClick, image, imageAl
     position: 'relative', minHeight: 100, overflow: 'hidden',
   };
   const hov = { borderLeftColor: t.cardAccentHover, boxShadow: '0 4px 14px rgba(0,0,0,0.05)', transform: 'translateY(-2px)' };
-  const props = href ? { href } : { onClick, style: { cursor: onClick ? 'pointer' : 'default' } };
+  const props = Tag === 'a' ? { href } : (hasSubLinks ? {} : { onClick, style: { cursor: onClick ? 'pointer' : 'default' } });
+
+  const Main = hasSubLinks && href ? 'a' : React.Fragment;
+  const mainProps = hasSubLinks && href ? { href, style: { display: 'flex', flexDirection: 'column', textDecoration: 'none', color: 'inherit' } } : {};
 
   return (
     <Tag {...props} style={{ ...base, ...(hover ? hov : {}) }} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
-      {showVisual && (
-        <div style={{ width: '100%', height: 140, borderBottom: '1px solid #ebebeb', flexShrink: 0, background: '#fafafa' }}>
-          <VisualSlot image={image} imageAlt={imageAlt || title} svg={svg} icon={icon} iconSize={56} iconColor={t.cardAccent} />
+      <Main {...mainProps}>
+        {showVisual && (
+          <div style={{ width: '100%', height: 140, borderBottom: '1px solid #ebebeb', flexShrink: 0, background: '#fafafa' }}>
+            <VisualSlot image={image} imageAlt={imageAlt || title} svg={svg} icon={icon} iconSize={56} iconColor={t.cardAccent} />
+          </div>
+        )}
+        <div style={{ padding: hasSubLinks ? '18px 16px 8px' : '18px 16px', display: 'flex', flexDirection: 'column', gap: 6, flex: 1 }}>
+          <h3 style={{ fontSize: 17.5, fontWeight: 700, color: t.headingColor, margin: 0 }}>{title}</h3>
+          {count != null && <span style={{ fontSize: 13.75, color: t.cardAccent, fontWeight: 600 }}>{count} {count === 1 ? 'item' : 'items'}</span>}
+          {description && <span style={{ fontSize: 15.6, color: t.textSecondary, lineHeight: 1.5, paddingBottom: hasSubLinks ? 0 : 24 }}>{typeof description === 'string' ? processContent(description) : description}</span>}
         </div>
-      )}
-      <div style={{ padding: '18px 16px', display: 'flex', flexDirection: 'column', gap: 6, flex: 1 }}>
-        <h3 style={{ fontSize: 17.5, fontWeight: 700, color: t.headingColor, margin: 0 }}>{title}</h3>
-        {count != null && <span style={{ fontSize: 13.75, color: t.cardAccent, fontWeight: 600 }}>{count} {count === 1 ? 'item' : 'items'}</span>}
-        {description && <span style={{ fontSize: 15.6, color: t.textSecondary, lineHeight: 1.5, paddingBottom: 24 }}>{typeof description === 'string' ? processContent(description) : description}</span>}
-      </div>
-      {href && (
-        <span style={{
-          position: 'absolute', bottom: 12, right: 14,
-          fontSize: 11.5, fontWeight: 600, color: hover ? t.buttonBg : t.textMuted,
-          border: `1px solid ${hover ? t.buttonBg : '#e0e0e0'}`,
-          padding: '3px 10px', borderRadius: 4, transition: 'all 0.15s',
-        }}>Learn more &rarr;</span>
-      )}
+      </Main>
+      {hasSubLinks && <SubLinkList links={subLinks} />}
+      {href && (() => {
+        // Inside a link card the badge is a span (links may not nest);
+        // in a container card it is its own link.
+        const Badge = Tag === 'a' ? 'span' : 'a';
+        return (
+          <Badge {...(Badge === 'a' ? { href } : {})} style={{
+            position: 'absolute', bottom: 12, right: 14,
+            fontSize: 11.5, fontWeight: 600, color: hover ? t.buttonBg : t.textMuted,
+            border: `1px solid ${hover ? t.buttonBg : '#e0e0e0'}`,
+            padding: '3px 10px', borderRadius: 4, transition: 'all 0.15s',
+            textDecoration: 'none',
+          }}>Learn more &rarr;</Badge>
+        );
+      })()}
     </Tag>
+  );
+};
+
+// Pages one level below a card (e.g. the distributions under
+// /probability/distributions/discrete), listed as plain links.
+const SubLinkList = ({ links }) => {
+  const t = useTheme();
+  return (
+    <div style={{ padding: '4px 16px 48px' }}>
+      <div style={{ fontSize: 11.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: 0.8, color: t.textMuted, margin: '6px 0 6px' }}>
+        {links.length} {links.length === 1 ? 'page' : 'pages'} inside
+      </div>
+      <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 4 }}>
+        {links.map((l, i) => (
+          <li key={i}>
+            <a href={l.href} title={l.description || undefined} style={{ fontSize: 14.5, color: t.buttonBg, textDecoration: 'none', lineHeight: 1.4 }}>&rsaquo; {l.title}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 };
 
@@ -1784,7 +1819,7 @@ const SubsectionSection = ({ section, sections, currentIndex, data }) => {
       <AugmentSlot section={section} position="before" />
       {children.length > 0 && (
         <EqualGrid>
-          {children.map((ch, i) => <CategoryCard key={i} title={ch.title} description={ch.description} href={ch.href} image={ch.image} imageAlt={ch.imageAlt || ch.title} svg={ch.svg} icon={ch.icon} />)}
+          {children.map((ch, i) => <CategoryCard key={i} title={ch.title} description={ch.description} href={ch.href} image={ch.image} imageAlt={ch.imageAlt || ch.title} svg={ch.svg} icon={ch.icon} subLinks={ch.children} />)}
         </EqualGrid>
       )}
       <AugmentSlot section={section} position="after" />

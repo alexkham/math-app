@@ -684,6 +684,12 @@ import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import SWOTAnalysisV2 from '@/app/components/infographics/SWOTAnalysisV2/SWOTAnalysisV2'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "Indicator random variables turn events into 0-1 variables. The page covers the definition and notation, the basic properties, why E[I_A] = P(A), how linearity of expectation with indicators solves counting problems, how indicators handle dependence, and where they are used in probability.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="14" width="24" height="24" rx="3" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.9"/><text x="22" y="30" font-family="Georgia,serif" font-size="10" fill="#042C53" text-anchor="middle" font-style="italic">A</text><line x1="36" y1="26" x2="46" y2="26" stroke="#185FA5" stroke-width="1.3" stroke-linecap="round"/><polygon points="46,23 46,29 50,26" fill="#185FA5"/><rect x="52" y="14" width="20" height="24" rx="3" fill="#ffffff" stroke="#185FA5" stroke-width="0.9"/><text x="62" y="24" font-family="Georgia,serif" font-size="8" fill="#27500A" text-anchor="middle" font-weight="700">1</text><text x="62" y="34" font-family="Georgia,serif" font-size="8" fill="#854F0B" text-anchor="middle" font-weight="700">0</text><text x="40" y="58" font-family="Georgia,serif" font-size="9" fill="#042C53" text-anchor="middle" font-style="italic">E[I&#8336;] = P(A)</text><text x="40" y="72" font-family="Georgia,serif" font-size="6.2" fill="#185FA5" text-anchor="middle">events as 0/1 variables</text></svg>`,
+}
+
 const sw_indicatorUses = {
   center: { name: 'Indicator random variables', sub: 'a structural tool, not a model of their own' },
   quadrants: [

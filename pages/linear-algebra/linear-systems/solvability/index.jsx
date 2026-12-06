@@ -1766,6 +1766,12 @@ import ObjectTypeProfile from '@/app/components/infographics/linear-algebra/Obje
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import Taxonomy from '@/app/components/infographics/Taxonomy/Taxonomy'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "When does a linear system have a solution, and when is it unique? The page answers both questions with rank: the existence and uniqueness conditions, the three cases, the Rouché-Capelli theorem, and what happens for square, overdetermined and underdetermined systems.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="10" width="64" height="40" rx="4" fill="#ffffff" stroke="#185FA5" stroke-width="1"/><text x="40" y="23" font-family="Georgia,serif" font-size="6" fill="#042C53" text-anchor="middle" font-style="italic">rank A = rank [A|b]</text><line x1="14" y1="30" x2="66" y2="30" stroke="#B5D4F4" stroke-width="0.8" stroke-linecap="round"/><text x="40" y="42" font-family="Georgia,serif" font-size="6.8" fill="#27500A" text-anchor="middle">solution exists</text><text x="40" y="68" font-family="Georgia,serif" font-size="6.2" fill="#185FA5" text-anchor="middle">existence and uniqueness</text></svg>`,
+}
+
 const tx_threeCases = {
   theme: { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' },
   tree: {
@@ -2655,7 +2661,8 @@ const schemas = {
         desc: '$\\mathbf{b}$ is not in the column space; echelon form shows a row $[0 \\; \\cdots \\; 0 \\mid d]$ with $d \\neq 0$',
       },
     ],
-  };  // TheoremCard data (rouche-capelli-iff); every fact is from the section text
+  };
+  // TheoremCard data (rouche-capelli-iff); every fact is from the section text
   const roucheCapelliIff = {
     header: { kicker: 'Solvability', title: 'The Rouché–Capelli Theorem', lede: 'Existence of a solution, read off the ranks.' },
     theorem: {
@@ -2665,7 +2672,8 @@ const schemas = {
       general: { label: 'When consistent', text: 'the solution set has dimension $n - \\text{rank}(A)$',
         say: 'Existence and dimension in a single rank comparison; $A$ may be square, tall or wide. The proof: $\\mathbf{b} \\in \\text{Col}(A)$ exactly when the rank does not grow.' },
     },
-  };  // ScopeCard data (uniqueness-condition-scope); every fact is from the section text
+  };
+  // ScopeCard data (uniqueness-condition-scope); every fact is from the section text
   const uniquenessScope = {
     header: { kicker: 'Solvability', title: 'Exactly one solution', lede: 'When a solution exists, it is unique if and only if the rank equals the number of unknowns.' },
     rule: { name: 'Uniqueness', expr: '$\\text{rank}(A) = n$', condition: 'a solution exists, and $n$ is the number of unknowns' },
@@ -2966,7 +2974,8 @@ export default function SolvabilityPage({ pageTheorems, specialCasesData, pitfal
         content:[
           sectionsContent.obj5.content,
           <div key={'unit-rankJumps'} dangerouslySetInnerHTML={{ __html: demoUnits.rankJumps }} />,
-          `Comparing two ranks is all the theorem asks, and row reduction computes both at once.`,          <DiagramFrame
+          `Comparing two ranks is all the theorem asks, and row reduction computes both at once.`,
+          <DiagramFrame
             key={'obj5-theorem'}
             id="rouche-capelli-iff"
             title="The Rouché–Capelli Theorem"

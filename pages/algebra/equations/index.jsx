@@ -21,6 +21,12 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import FAQSection from '@/app/components/page-components/faq-component/FAQSection'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "What an equation is and how its solutions behave. The page covers solutions and solution sets, conditional equations, identities and contradictions, equivalent equations, then surveys the algebraic types: linear, quadratic, polynomial, rational and absolute value equations, with a summary of all of them.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="40" y1="18" x2="40" y2="56" stroke="#185FA5" stroke-width="1.3" stroke-linecap="round"/><polygon points="34,60 46,60 40,54" fill="#185FA5"/><line x1="14" y1="24" x2="66" y2="24" stroke="#185FA5" stroke-width="1.4" stroke-linecap="round"/><line x1="14" y1="24" x2="14" y2="34" stroke="#185FA5" stroke-width="1" stroke-linecap="round"/><line x1="66" y1="24" x2="66" y2="34" stroke="#185FA5" stroke-width="1" stroke-linecap="round"/><rect x="4" y="34" width="20" height="9" rx="2" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.9"/><rect x="56" y="34" width="20" height="9" rx="2" fill="#FDF0D5" stroke="#854F0B" stroke-width="0.9"/><text x="14" y="40.6" font-family="Georgia,serif" font-size="5" fill="#042C53" text-anchor="middle">2x + 1</text><text x="66" y="41" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">7</text><text x="40" y="74" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle">both sides stay equal</text></svg>`,
+}
+
 // CaseGraph 2026-11-12: "Real roots by discriminant" (grid), from the page's own text and the table it replaces. Holds functions, so it lives here, not in getStaticProps.
 const caseGraphData = {
     theme: { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309', curve: '#06357A', solutionLine: '#B45309', rootStroke: '#06357A', rootLabel: '#06357A', posDot: '#2563EB', negDot: '#B45309' },

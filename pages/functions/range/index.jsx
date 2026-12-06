@@ -888,6 +888,12 @@ import functionsNotationSheet from '@/app/components/infographics/NotationCheatS
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "The range is the set of outputs a function actually produces. The page shows how to find it algebraically, by analyzing behavior and from a graph, gives the range of the common function types, explains how transformations change it, and contrasts range with codomain.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="10" y1="50" x2="72" y2="50" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="24" y1="8" x2="24" y2="58" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><rect x="22" y="12" width="4" height="38" fill="#FAC775"/><path d="M24.0 31.1 L24.6 29.6 L25.2 28.1 L25.8 26.6 L26.4 25.1 L27.0 23.7 L27.6 22.3 L28.2 21.0 L28.8 19.7 L29.4 18.6 L30.0 17.5 L30.6 16.4 L31.2 15.5 L31.8 14.7 L32.4 13.9 L33.0 13.3 L33.6 12.8 L34.2 12.4 L34.8 12.1 L35.4 11.9 L36.0 11.8 L36.6 11.9 L37.2 12.1 L37.8 12.4 L38.4 12.8 L39.0 13.3 L39.6 14.0 L40.2 14.7 L40.8 15.6 L41.4 16.5 L42.0 17.6 L42.6 18.7 L43.2 19.9 L43.8 21.1 L44.4 22.5 L45.0 23.8 L45.6 25.3 L46.2 26.7 L46.8 28.2 L47.4 29.7 L48.0 31.2 L48.6 32.8 L49.2 34.3 L49.8 35.7 L50.4 37.2 L51.0 38.6 L51.6 40.0 L52.2 41.3 L52.8 42.5 L53.4 43.7 L54.0 44.8 L54.6 45.8 L55.2 46.8 L55.8 47.6 L56.4 48.3 L57.0 48.9 L57.6 49.4 L58.2 49.8 L58.8 50.1 L59.4 50.3 L60.0 50.3 L60.6 50.2 L61.2 50.0 L61.8 49.7 L62.4 49.3 L63.0 48.7 L63.6 48.1 L64.2 47.3 L64.8 46.5 L65.4 45.5 L66.0 44.5 L66.6 43.3 L67.2 42.1 L67.8 40.9 L68.4 39.5 L69.0 38.2 L69.6 36.7 L70.2 35.3 L70.8 33.8 L71.4 32.3 L72.0 30.8" fill="none" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="44" y="72" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle">all the outputs</text></svg>`,
+}
+
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary of Methods for Finding Range"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Method","features":[{"id":"c1","name":"When to use it","type":"text"},{"id":"c2","name":"How it works","type":"text"},{"id":"c3","name":"Quick example","type":"text"}],"items":[{"id":"r1","name":"Algebraic inversion","values":{"c1":"rational, quadratic, or simple radical forms","c2":"solve y = f(x) for x; the y-values giving a real solution form the range","c3":"y = x² → x = ±√y, so y ≥ 0 → range [0, ∞)"}},{"id":"r2","name":"Behavior analysis","values":{"c1":"extrema, monotonicity, or end behavior is clear","c2":"find min/max; check end limits and asymptotes","c3":"continuous, strictly increasing on [a, b] → range [f(a), f(b)]"}},{"id":"r3","name":"Graphical reading","values":{"c1":"graph is given visually","c2":"trace the vertical extent; check solid vs open dots and asymptotes","c3":"curve reaches max y = 5 with a solid dot → 5 is included"}},{"id":"r4","name":"Family recognition","values":{"c1":"function matches a common parent","c2":"look up the family's typical range, then adjust for any transformations","c3":"aˣ has range (0, ∞); shifting up by k gives (k, ∞)"}},{"id":"r5","name":"Contextual constraint","values":{"c1":"applied or physical problems","c2":"constrain by physical meaning — height ≥ 0, probability in [0, 1], etc.","c3":"cost function with $500 startup → range begins at 500"}},{"id":"r6","name":"Inverse swap","values":{"c1":"the inverse is known or easy to identify","c2":"range of f equals domain of f⁻¹","c3":"f = eˣ has range = domain of ln = (0, ∞)"}}]};
 
@@ -918,7 +924,14 @@ const skillsToLearn = {
   hub: { href: "/functions/methods", label: "All functions methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/functions/range')
 
   const keyWords=[
     'range of a function',
@@ -1244,9 +1257,13 @@ Range answers the question: what values can this function actually produce? It i
     title: `Range vs Codomain`,
     content: `The codomain is the set where outputs are declared to live. The range is the set of outputs actually produced.
 
-@academic[rule_plain:The range is always a subset of the codomain, but they need not be equal.]@
-
-If a function $f: \\mathbb{R} \\to \\mathbb{R}$ is defined by $f(x) = x^2$, the codomain is all real numbers — that is where outputs are said to land. But the range is only $[0, \\infty)$, because negative numbers never actually appear as outputs.
+@academic[fact,id:range-subset-of-codomain:The range lies in the codomain
+The codomain and the range sound like two names for the set of outputs. The codomain is the set the outputs are declared to lie in; the range is the set of outputs actually produced. Every output lies in the declared set, but some declared values may never be produced: $x^2$ never gives $-1$.
+---
+builton: Range | /functions/definitions#range
+summary: Range $\\subseteq$ codomain; they need not be equal.
+===
+If a function $f: \\mathbb{R} \\to \\mathbb{R}$ is defined by $f(x) = x^2$, the codomain is all real numbers — that is where outputs are said to land. But the range is only $[0, \\infty)$, because negative numbers never actually appear as outputs.]@
 
 In elementary algebra, the codomain is usually taken to be all real numbers by default, and the focus falls on the range. The distinction becomes important in abstract mathematics, where functions are defined precisely as mappings from domain to codomain.
 
@@ -1419,7 +1436,8 @@ Interpreting the range means translating mathematical bounds into real-world mea
 
   obj10: {
     title: `Range and Invertibility`,
-    content: `@academic[rule_plain:The range of a function becomes the [domain](!/functions/domain) of its [inverse](!/functions/inverse), and the domain of a function becomes the range of its inverse.]@
+    content: ``,
+  contentAfterRule1: `
 
 This swap is fundamental to understanding inverse functions.
 
@@ -1787,6 +1805,7 @@ const faqQuestions = {
 
    return {
       props:{
+        pageTheorems,
     rangeAlgebraicSteps,
     pitfallData,
     rangeCodomainComparison,
@@ -1813,7 +1832,9 @@ const faqQuestions = {
     }
    }
 
-export default function RangePage({ rangeAlgebraicSteps, pitfallData,rangeCodomainComparison, rangeMethodDecision, rangeByTypeOutline, 
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
+
+export default function RangePage({ pageTheorems,  rangeAlgebraicSteps, pitfallData,rangeCodomainComparison, rangeMethodDecision, rangeByTypeOutline, 
   seoData,
   sectionsContent,
   introContent,
@@ -2059,6 +2080,8 @@ export default function RangePage({ rangeAlgebraicSteps, pitfallData,rangeCodoma
         link:sectionsContent.obj10.link,
         content:[
           sectionsContent.obj10.content,
+          <Theorem key={'thm-inverse-domain-range-swap'} id="inverse-domain-range-swap" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj10.contentAfterRule1,
           <div key={'unit-swap'} dangerouslySetInnerHTML={{ __html: demoUnits.swap }} />,
           `Finding one function's range therefore also finds its inverse's domain.`,
         ]

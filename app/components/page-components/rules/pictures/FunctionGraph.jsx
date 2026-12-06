@@ -1,0 +1,150 @@
+// FunctionGraph.jsx
+// Graphs of functions on one set of axes, driven by data. Colors of the rows-and-columns pattern (./patterns/MatrixGrid.jsx).
+//
+// Used as tab content of <Theorem>:
+//   { component: 'FunctionGraph', props: {
+//       curves: [{ coeffs: [-1, 0, 1], label: 'x² − 1', color: 'blue' }],   // coeffs: a₀, a₁, …, aₙ (lowest power first)
+//       x: [-3, 3], y: [-2, 4],                                             // the window
+//       points: [{ at: [1, 0], label: '1' }],
+//       caption: '…' } }
+// color: 'blue' | 'amber' | 'green' | 'violet' | 'gray'. The curve is clipped to the window.
+//
+// More curve options (all optional):
+//   den: [b₀, b₁, …]     the curve is coeffs / den (a rational function); the line breaks at the poles
+//   fn: 'sqrt' | 'cbrt' | 'exp2' | 'log2' | 'abs' | 'floor' | 'ceil'   a named function, used in place of coeffs
+//   domain: [a, b]       draw only for a ≤ x ≤ b
+//   inverse: true        draw the mirror image across y = x: the points (f(t), t), for t in `domain` (or the y window)
+//   dashed: true
+// Other props:
+//   hlines: [{ y, label, color }], vlines: [{ x, label, color }]   dashed guide lines across the window
+//   points: [{ at, label, color, open, below }]                     open: true draws a hollow dot
+
+import React, { useId } from 'react';
+import { MATRIX_COLORS, PICTURE_INK as INK, PICTURE_MUTED as MUTED } from './patterns/MatrixGrid';
+
+const evalPoly = (coeffs, x) => (coeffs || [0]).reduceRight((acc, a) => acc * x + a, 0);
+const NAMED = {
+  sqrt: (x) => (x >= 0 ? Math.sqrt(x) : NaN),
+  cbrt: (x) => Math.cbrt(x),
+  exp2: (x) => 2 ** x,
+  log2: (x) => (x > 0 ? Math.log2(x) : NaN),
+  abs: (x) => Math.abs(x),
+  floor: (x) => Math.floor(x),
+  ceil: (x) => Math.ceil(x),
+};
+const valueOf = (c, x) => {
+  if (c.fn && NAMED[c.fn]) return NAMED[c.fn](x);
+  const p = evalPoly(c.coeffs, x);
+  if (!c.den) return p;
+  const q = evalPoly(c.den, x);
+  return Math.abs(q) < 1e-9 ? NaN : p / q;
+};
+const plain = (c) => !c.den && !c.fn && !c.inverse && !c.domain;
+
+const FunctionGraph = ({ curves = [], x = [-3, 3], y = [-3, 3], points = [], hlines = [], vlines = [], caption }) => {
+  const uid = useId().replace(/:/g, '');
+  const [x0, x1] = x;
+  const [y0, y1] = y;
+  const W = 380;
+  const H = Math.max(160, Math.min(300, W * (y1 - y0) / (x1 - x0)));
+  const X = (v) => ((v - x0) / (x1 - x0)) * W;
+  const Y = (v) => ((y1 - v) / (y1 - y0)) * H;
+  const stroke = (c) => (MATRIX_COLORS[c] || MATRIX_COLORS.blue).stroke;
+  const N = 240;
+  const span = y1 - y0;
+  // sample points [[x, y]] of a curve, in screen order; null marks a break
+  const samples = (c) => {
+    const out = [];
+    if (c.inverse) {
+      const [t0, t1] = c.domain || [y0, y1];
+      for (let i = 0; i <= N; i++) {
+        const t = t0 + ((t1 - t0) * i) / N;
+        const v = valueOf({ ...c, inverse: false }, t);
+        out.push(Number.isFinite(v) ? [v, t] : null);
+      }
+      return out;
+    }
+    const [a, b] = c.domain || [x0, x1];
+    let prev = null;
+    for (let i = 0; i <= N; i++) {
+      const xv = a + ((b - a) * i) / N;
+      let yv = valueOf(c, xv);
+      if (plain(c)) { out.push([xv, Math.max(y0 - span, Math.min(y1 + span, yv))]); continue; }
+      if (!Number.isFinite(yv) || yv < y0 - span || yv > y1 + span) { out.push(null); prev = null; continue; }
+      if (prev !== null && Math.abs(yv - prev) > span * 0.6) out.push(null);   // a jump or a pole
+      out.push([xv, yv]); prev = yv;
+    }
+    return out;
+  };
+  const path = (c) => {
+    let d = ''; let pen = false;
+    samples(c).forEach((p) => {
+      if (!p) { pen = false; return; }
+      d += `${pen ? 'L' : 'M'}${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`; pen = true;
+    });
+    return d;
+  };
+  const labelAt = (c) => {
+    // the right-most sample still inside the window
+    const s = samples(c);
+    for (let i = s.length - 1; i >= 0; i--) {
+      const p = s[i];
+      if (p && p[0] >= x0 && p[0] <= x1 && p[1] >= y0 && p[1] <= y1) return [X(p[0]), Y(p[1])];
+    }
+    return [W, H / 2];
+  };
+  return (
+    <figure style={{ margin: '6px 0 0' }}>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" style={{ display: 'block', width: '100%', maxWidth: 420, height: 'auto', margin: '0 auto' }}
+        aria-label={caption || 'Graphs of functions.'}>
+        <defs>
+          <clipPath id={`fg-${uid}`}><rect x="0" y="0" width={W} height={H} /></clipPath>
+        </defs>
+        <g fontFamily="inherit" fontSize="13" fill={MUTED}>
+          {y0 <= 0 && y1 >= 0 && <line x1={0} y1={Y(0)} x2={W} y2={Y(0)} stroke={MUTED} strokeWidth=".8" opacity=".7" />}
+          {x0 <= 0 && x1 >= 0 && <line x1={X(0)} y1={0} x2={X(0)} y2={H} stroke={MUTED} strokeWidth=".8" opacity=".7" />}
+          {hlines.map((l, i) => (
+            <g key={`h${i}`}>
+              <line x1={0} y1={Math.round(Y(l.y) * 10) / 10} x2={W} y2={Math.round(Y(l.y) * 10) / 10} stroke={l.color ? stroke(l.color) : MUTED} strokeWidth="1.4" strokeDasharray="5 4" />
+              {l.label && <text x={6} y={Math.round(Y(l.y) * 10) / 10 - 6} fill={l.color ? stroke(l.color) : INK} fontWeight="600"
+                stroke="#fff" strokeWidth="4" strokeLinejoin="round" paintOrder="stroke">{l.label}</text>}
+            </g>
+          ))}
+          {vlines.map((l, i) => (
+            <g key={`v${i}`}>
+              <line x1={Math.round(X(l.x) * 10) / 10} y1={0} x2={Math.round(X(l.x) * 10) / 10} y2={H} stroke={l.color ? stroke(l.color) : MUTED} strokeWidth="1.4" strokeDasharray="5 4" />
+              {l.label && <text x={Math.round(X(l.x) * 10) / 10 + 5} y={16} fill={l.color ? stroke(l.color) : INK} fontWeight="600"
+                stroke="#fff" strokeWidth="4" strokeLinejoin="round" paintOrder="stroke">{l.label}</text>}
+            </g>
+          ))}
+          <g clipPath={`url(#fg-${uid})`}>
+            {curves.map((c, i) => (
+              <path key={`c${i}`} d={path(c)} fill="none" stroke={stroke(c.color || 'blue')} strokeWidth="2.2" strokeDasharray={c.dashed ? '6 4' : undefined} />
+            ))}
+          </g>
+          {curves.map((c, i) => {
+            if (!c.label) return null;
+            const [lx, ly] = labelAt(c);
+            return (
+              <text key={`t${i}`} x={Math.min(lx, W - 4)} y={Math.max(14, Math.min(ly - 8, H - 6))} textAnchor="end" fill={stroke(c.color || 'blue')} fontWeight="600"
+                stroke="#fff" strokeWidth="4" strokeLinejoin="round" paintOrder="stroke">{c.label}</text>
+            );
+          })}
+          {points.map((p, i) => (
+            <g key={`p${i}`}>
+              <circle cx={X(p.at[0])} cy={Y(p.at[1])} r="4.5" fill={p.open ? '#fff' : stroke(p.color || 'green')}
+                stroke={p.open ? stroke(p.color || 'green') : 'none'} strokeWidth={p.open ? 2 : 0} />
+              {p.label && <text x={X(p.at[0]) + 7} y={Y(p.at[1]) + (p.below ? 18 : -8)} fill={INK} fontWeight="600"
+                stroke="#fff" strokeWidth="4" strokeLinejoin="round" paintOrder="stroke">{p.label}</text>}
+            </g>
+          ))}
+        </g>
+      </svg>
+      {caption && (
+        <figcaption style={{ fontSize: 14, color: MUTED, marginTop: 8, textAlign: 'center', lineHeight: 1.5 }}>{caption}</figcaption>
+      )}
+    </figure>
+  );
+};
+
+export default FunctionGraph;

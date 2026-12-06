@@ -1,4 +1,6 @@
 import SkillsToLearn from '@/app/components/infographics/SkillsToLearn/SkillsToLearn'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import RuleTruthTable from '@/app/components/page-components/rules/pictures/TruthTable'
 import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb'
 import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import '../../../../pages.css'
@@ -39,6 +41,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/logic/propositional-logic/semantics/tautology')
 
   const keyWords=['tautology','propositional logic','tautology examples','tautology definition',
     'tautology in logic','tautology vs contradiction','logical laws'
@@ -583,6 +587,7 @@ const faqQuestions = {
 
   return {
     props:{
+      pageTheorems,
     formulaSummaryData,
     pitfallData,
       demoUnits,
@@ -599,7 +604,9 @@ const faqQuestions = {
 }
 
 
-export default function TautologyPage({ formulaSummaryData, pitfallData,demoUnits, tautologies ,introContent ,sectionsContent,keyWords ,faqQuestions, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { TruthTable: RuleTruthTable }
+
+export default function TautologyPage({ pageTheorems,  formulaSummaryData, pitfallData,demoUnits, tautologies ,introContent ,sectionsContent,keyWords ,faqQuestions, conceptIntroFigures}) {
 
   // const theoremHTML = renderAcademicBlockHTML("Theorem 1.2 (Existence and Uniqueness).\nA system of linear equations has either no solutions, exactly one solution, or infinitely many solutions.", 
   //   "definition");
@@ -710,7 +717,10 @@ Calling $P \\to (P \\land Q)$ a tautology after the rows $P = T$, $Q = T$ and $P
             {
             id:'tautology_vs_equivalence',
             title: sectionsContent.tautology_equivalence.title,
-            content:sectionsContent.tautology_equivalence.content
+            content:[
+              sectionsContent.tautology_equivalence.content,
+              <Theorem key={'thm-biconditional-tautology-equivalence'} id="biconditional-tautology-equivalence" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+            ]
           },
             {
             id:'laws_as-tautologies',

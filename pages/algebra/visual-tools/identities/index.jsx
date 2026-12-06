@@ -7,6 +7,11 @@ import '../../../../pages/pages.css'
 import Head from 'next/head'
 import Link from 'next/link'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "Four animated visual proofs of the basic algebraic identities: (a + b)², (a − b)², (a + b + c)² and a² − b². Each one cuts a square into pieces and rearranges them, so you can see where every term of the identity comes from.",
+}
+
 
 export async function getStaticProps(){
 

@@ -8351,6 +8351,12 @@ import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
 import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "The singular value decomposition A = UΣVᵀ works for every matrix. The page explains singular values and the geometric picture of rotate, stretch, rotate, how to compute the SVD and its compact forms, and what it reveals: the four fundamental subspaces, the pseudoinverse, low-rank approximation, norms and the condition number.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="30" r="10" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.2"/><line x1="16" y1="30" x2="24.5" y2="30.0" stroke="#854F0B" stroke-width="1.2" stroke-linecap="round"/><polygon points="26.0,30.0 22.2,31.8 22.2,28.2" fill="#854F0B"/><line x1="16" y1="30" x2="16.0" y2="21.5" stroke="#27500A" stroke-width="1.2" stroke-linecap="round"/><polygon points="16.0,20.0 17.8,23.8 14.2,23.8" fill="#27500A"/><path d="M30 30 L40 30" fill="none" stroke="#185FA5" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polygon points="40,27 40,33 44,30" fill="#185FA5"/><ellipse cx="58" cy="30" rx="16" ry="7" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.2" transform="rotate(-25 58 30)"/><line x1="58" y1="30" x2="71.14146291203143" y2="23.872035204759857" stroke="#854F0B" stroke-width="1.2" stroke-linecap="round"/><polygon points="72.5,23.2 69.8,26.5 68.3,23.2" fill="#854F0B"/><line x1="58" y1="30" x2="55.67559956042615" y2="25.015307171298428" stroke="#27500A" stroke-width="1.2" stroke-linecap="round"/><polygon points="55.0,23.7 58.3,26.3 55.0,27.9" fill="#27500A"/><text x="40" y="60" font-family="Georgia,serif" font-size="9" fill="#042C53" text-anchor="middle" font-style="italic">A = U &#931; V&#7488;</text><text x="40" y="73" font-family="Georgia,serif" font-size="6.2" fill="#185FA5" text-anchor="middle">rotate, stretch, rotate</text></svg>`,
+}
+
 // FeatureMatrix 2026-11-14: replaces the table obj9Table ("SVD and Norms"); converted from the table's own cells.
 const fm_obj9Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Quantity","features":[{"id":"c1","name":"Formula via singular values","type":"text"},{"id":"c2","name":"Interpretation","type":"text"}],"items":[{"id":"r1","name":"Operator (spectral) norm ‖A‖₂","values":{"c1":"σ₁","c2":"maximum stretching factor on the unit ball"}},{"id":"r2","name":"[Frobenius norm](!/linear-algebra/matrix/trace) ‖A‖$_{F}$","values":{"c1":"√(σ₁² + σ₂² + ··· + σᵣ²)","c2":"total \"energy\" — root-sum-of-squares of singular values"}},{"id":"r3","name":"Condition number κ(A)","values":{"c1":"σ₁ / σᵣ","c2":"sensitivity to perturbation: κ = 10ᵏ loses ~k digits"}}]};
 
@@ -9214,7 +9220,8 @@ const schemas = {
       { id: 'sq', symbol: 'M_n', name: 'Square', note: 'eigendecomposition may not exist' },
       { id: 'all', symbol: 'M_{m×n}', name: 'All matrices', adds: 'rectangular shapes', note: 'only the [SVD](!/linear-algebra/decompositions/svd) applies' },
     ],
-  };  // TheoremCard data (eckart-young-apply); every fact is from the section text
+  };
+  // TheoremCard data (eckart-young-apply); every fact is from the section text
   const eckartYoungApply = {
     header: { kicker: 'Low-rank approximation', title: 'The Eckart–Young–Mirsky Theorem', lede: 'Truncating the SVD gives the closest matrix of lower rank.' },
     theorem: {
@@ -9610,7 +9617,8 @@ export default function SVDPage({ pageTheorems, svdGeometricAnatomy, svdSteps, s
           sectionsContent.obj8.content,
           <Theorem key={'thm-eckart-young-mirsky'} id="eckart-young-mirsky" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           sectionsContent.obj8.contentAfterRule2,
-          `@academic[punchline:How fast the singular values fall decides how few numbers can stand in for the whole matrix.]@`,          <DiagramFrame
+          `@academic[punchline:How fast the singular values fall decides how few numbers can stand in for the whole matrix.]@`,
+          <DiagramFrame
             key={'obj8-theorem'}
             id="eckart-young-apply"
             title="Eckart–Young–Mirsky, applied"

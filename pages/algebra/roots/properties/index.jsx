@@ -20,6 +20,12 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import powersRootsLogsNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/algebra-powers-roots-logarithms'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "How radicals behave. The page contrasts even and odd index radicals, explains the principal root convention, the identities √(x²) = |x| and ∛(x³) = x, domain and range by index, sign behavior, and the connection to rational exponents.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="26" font-family="Georgia,serif" font-size="12" fill="#042C53" text-anchor="middle" font-style="italic">&#8730;(x&#178;) = |x|</text><text x="40" y="44" font-family="Georgia,serif" font-size="10" fill="#854F0B" text-anchor="middle" font-style="italic">&#8731;(x&#179;) = x</text><text x="40" y="64" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle">even vs odd index</text></svg>`,
+}
+
 // FeatureMatrix 2026-11-14: replaces the table obj6Table ("Domain and Range by Index"); converted from the table's own cells.
 const fm_obj6Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Function form","features":[{"id":"c1","name":"Domain","type":"text"},{"id":"c2","name":"Range","type":"text"}],"items":[{"id":"r1","name":"ⁿ√x (n even)","values":{"c1":"[0, ∞)","c2":"[0, ∞)"}},{"id":"r2","name":"ⁿ√x (n odd)","values":{"c1":"(−∞, ∞)","c2":"(−∞, ∞)"}},{"id":"r3","name":"√(x − 3)","values":{"c1":"[3, ∞)","c2":"[0, ∞)"}},{"id":"r4","name":"∛(x − 3)","values":{"c1":"(−∞, ∞)","c2":"(−∞, ∞)"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'

@@ -2793,9 +2793,18 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import setTheoryNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/set-theory'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
 import SetDiagram from '@/app/components/infographics/SetDiagram/SetDiagram'
+
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "The five ways to combine sets: union, intersection, complement, set difference and symmetric difference. Each operation comes with its notation, a definition, examples and its properties, followed by a summary table of all five and the common pitfalls.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="15" cy="18" r="10" fill="#FAC775"/><circle cx="25" cy="18" r="10" fill="#FAC775"/><circle cx="15" cy="18" r="10" fill="none" stroke="#185FA5" stroke-width="1"/><circle cx="25" cy="18" r="10" fill="none" stroke="#185FA5" stroke-width="1"/><text x="20" y="36" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle">&#8746;</text><path d="M60 9.34 A10 10 0 0 1 60 26.66 A10 10 0 0 1 60 9.34 Z" fill="#FAC775"/><circle cx="55" cy="18" r="10" fill="none" stroke="#185FA5" stroke-width="1"/><circle cx="65" cy="18" r="10" fill="none" stroke="#185FA5" stroke-width="1"/><text x="60" y="36" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle">&#8745;</text><circle cx="15" cy="52" r="10" fill="#FAC775"/><path d="M20 43.34 A10 10 0 0 1 20 60.66 A10 10 0 0 1 20 43.34 Z" fill="#fafafa"/><circle cx="15" cy="52" r="10" fill="none" stroke="#185FA5" stroke-width="1"/><circle cx="25" cy="52" r="10" fill="none" stroke="#185FA5" stroke-width="1"/><text x="20" y="70" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle">&#8722;</text><circle cx="55" cy="52" r="10" fill="#FAC775"/><circle cx="65" cy="52" r="10" fill="#FAC775"/><path d="M60 43.34 A10 10 0 0 1 60 60.66 A10 10 0 0 1 60 43.34 Z" fill="#fafafa"/><circle cx="55" cy="52" r="10" fill="none" stroke="#185FA5" stroke-width="1"/><circle cx="65" cy="52" r="10" fill="none" stroke="#185FA5" stroke-width="1"/><text x="60" y="70" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle">&#916;</text></svg>`,
+}
 
 // SetDiagram (operations) 2026-11-15: the summary's shared example, A = {1, 2, 3}, B = {3, 4, 5}, U = {1, ..., 5}.
 // Definitions and results are the ones in formulaSummaryData.
@@ -2840,6 +2849,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/set-theory/operations')
 const keyWords = [
   "set operations",
   "union of sets",
@@ -3020,16 +3031,8 @@ Disjointness is read off the intersection directly.
 @academic[example:Example
 For $A = \\{1, 2\\}$ and $B = \\{3, 4\\}$, no element of $A$ is also an element of $B$, so the membership condition "$x \\in A$ and $x \\in B$" is never met. The intersection is then the set with no elements at all, and its cardinality is $0$.]@
 
-Intersection is commutative and associative:
-
-@academic[formula_callout:Commutative Law - Intersection
-$$A \\cap B = B \\cap A$$
-/set-theory/formulas#commutative_law_-_intersection]@
-
-@academic[formula_callout:Associative Law - Intersection
-$$(A \\cap B) \\cap C = A \\cap (B \\cap C)$$
-/set-theory/formulas#associative_law_-_intersection]@
-
+Intersection is commutative and associative:`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all set theory formulas
 /set-theory/formulas]@
 
@@ -3064,25 +3067,13 @@ $$A^c = \\{3, 4, 5\\}$$]@
 
 The complement depends entirely on the choice of universal set. The same set $A$ has different complements relative to different universal sets.
 
-Taking the complement twice returns the original set:
-
-@academic[formula_callout:Double Complement Law
-$$(A^c)^c = A$$
-/set-theory/formulas#double_complement_law]@
-
+Taking the complement twice returns the original set:`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all set theory formulas
 /set-theory/formulas]@
 
-Two additional facts hold for any set $A$:
-
-@academic[formula_callout:Complement Law - Union
-$$A \\cup A^c = U$$
-/set-theory/formulas#complement_law_-_union]@
-
-@academic[formula_callout:Complement Law - Intersection
-$$A \\cap A^c = \\emptyset$$
-/set-theory/formulas#complement_law_-_intersection]@
-
+Two additional facts hold for any set $A$:`,
+  contentAfterRule2AfterRule3: `
 @academic[formulas_link:Browse all set theory formulas
 /set-theory/formulas]@
 
@@ -3108,7 +3099,8 @@ $$A \\setminus B = \\{1, 2\\}$$]@
 @academic[formula_callout:Set Difference
 $$B \\setminus A = \\{5\\}$$]@
 
-@academic[rule_plain:Unlike union and intersection, set difference is not commutative — the order of $A$ and $B$ matters.]@
+`,
+  contentAfterRule4: `
 
 @academic[pitfall,aside:true,width:35%:Subtracting the sizes
 Taking $|A \\setminus B| = |A| - |B| = 4 - 3 = 1$ also removes the $5$, which is not in $A$. Only the shared elements $3$ and $4$ go: $|A \\setminus B| = |A| - |A \\cap B| = 4 - 2 = 2$.
@@ -3116,12 +3108,8 @@ Taking $|A \\setminus B| = |A| - |B| = 4 - 3 = 1$ also removes the $5$, which is
 
 The difference is built one element of $A$ at a time. In the example, $1$ and $2$ are not in $B$ and stay, while $3$ and $4$ are in $B$ and are removed. The elements of $B$ serve only as a list of what to take out of $A$, and the result is always a subset of $A$.
 
-Set difference relates to complement: when $B \\subseteq U$, the complement $B^c$ equals $U \\setminus B$. More generally:
-
-@academic[formula_callout:Difference as Intersection with Complement
-$$A \\setminus B = A \\cap B^c$$
-/set-theory/formulas#difference_as_intersection_with_complement]@
-
+Set difference relates to complement: when $B \\subseteq U$, the complement $B^c$ equals $U \\setminus B$. More generally:`,
+  contentAfterRule4AfterRule5: `
 @academic[formulas_link:Browse all set theory formulas
 /set-theory/formulas]@
 
@@ -3142,12 +3130,8 @@ The symmetric difference of $A$ and $B$ contains elements that belong to exactly
 @academic[formula_callout:Symmetric Difference
 $$A \\triangle B = (A \\setminus B) \\cup (B \\setminus A)$$]@
 
-An equivalent definition uses union and intersection:
-
-@academic[formula_callout:Symmetric Difference - Union Minus Intersection
-$$A \\triangle B = (A \\cup B) \\setminus (A \\cap B)$$
-/set-theory/formulas#symmetric_difference_-_union_minus_intersection]@
-
+An equivalent definition uses union and intersection:`,
+  contentAfterRule6: `
 @academic[formulas_link:Browse all set theory formulas
 /set-theory/formulas]@
 
@@ -3158,14 +3142,8 @@ $$A \\triangle B = \\{1, 2, 4, 5\\}$$]@
 
 The element $3$ belongs to both sets, so it is excluded from the symmetric difference.
 
-Symmetric difference is commutative and associative:
-
-@academic[formula_callout:Symmetric Difference
-$$A \\triangle B = B \\triangle A$$]@
-
-@academic[formula_callout:Symmetric Difference
-$$(A \\triangle B) \\triangle C = A \\triangle (B \\triangle C)$$]@
-
+Symmetric difference is commutative and associative:`,
+  contentAfterRule6AfterRule7: `
 @academic[pitfall,aside:true,width:35%:Keeping only elements in exactly one set
 Reading $A \\triangle B \\triangle C$ as the elements in exactly one of the three sets gives $\\{1, 2, 4, 6\\}$ and drops the $3$, which is in all three. Step by step, $\\{1, 2, 4, 5\\} \\triangle \\{3, 5, 6\\} = \\{1, 2, 3, 4, 6\\}$: the elements in an odd number of the sets.
 [Read more](!#pitfall-keeping-only-elements-in-exactly-one-set)]@
@@ -3174,6 +3152,20 @@ Because the operation is associative, $A \\triangle B \\triangle C$ can be writt
 
 The symmetric difference with the empty set leaves a set unchanged: $A \\triangle \\emptyset = A$. The symmetric difference of a set with itself is empty: $A \\triangle A = \\emptyset$.
     `,
+    before: ``,
+    after: ``,
+    link: '',
+  },
+
+  laws: {
+    title: `More Laws of Set Algebra`,
+    content: `The commutative, associative and complement laws above came with the operations themselves. A few more laws hold for every set, and together with those they make up the algebra of sets. Each law says that two expressions always name the same set, so one can replace the other inside any calculation.
+
+Combining a set with itself changes nothing, for union and for intersection alike:`,
+    identity: `The empty set and the universal set play special roles. The empty set adds nothing to a union and wipes out an intersection. The universal set keeps all of $A$ in an intersection and swallows everything in a union:`,
+    distributive: `Union and intersection each spread over the other. Intersection over union works like multiplication over addition. Union over intersection has no counterpart in ordinary arithmetic, since $a + bc$ is not $(a + b)(a + c)$:`,
+    complements: `The complement turns the two special sets into each other:`,
+    deMorgan: `A complement can be moved inside brackets if the operation inside is switched: the complement of a union is the intersection of the complements, and the complement of an intersection is the union of the complements.`,
     before: ``,
     after: ``,
     link: '',
@@ -3477,6 +3469,7 @@ const schemas = {
 
   return {
   props: {
+    pageTheorems,
     formulaSummaryData,
     pitfallData,
     sectionsContent,
@@ -3496,7 +3489,9 @@ const schemas = {
   }
 }
    }
-export default function SetOperationsPage({ formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { MatrixSteps, VennRegions }
+
+export default function SetOperationsPage({ pageTheorems,  formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -3548,12 +3543,8 @@ $$A \\cup B = \\{x : x \\in A \\text{ or } x \\in B\\}$$]@`,
         lead: `Union behaves like addition: order and grouping do not matter, and it extends to any number of sets.`,
         content: [
           `Union is commutative and associative:`,
-          `@academic[formula_callout:Commutative Law - Union
-$$A \\cup B = B \\cup A$$
-/set-theory/formulas#commutative_law_-_union]@`,
-          `@academic[formula_callout:Associative Law - Union
-$$(A \\cup B) \\cup C = A \\cup (B \\cup C)$$
-/set-theory/formulas#associative_law_-_union]@`,
+          <Theorem key={'thm-union-commutative'} id="union-commutative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-union-associative'} id="union-associative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `@academic[formulas_link:Browse all set theory formulas
 /set-theory/formulas]@`,
           `For multiple sets, the union extends naturally:`,
@@ -3601,6 +3592,9 @@ $$\\bigcup_{i=1}^{n} A_i = A_1 \\cup A_2 \\cup \\cdots \\cup A_n$$]@`,
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-intersection-commutative'} id="intersection-commutative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-intersection-associative'} id="intersection-associative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
           <div key={'unit-intersection'} dangerouslySetInnerHTML={{ __html: demoUnits.intersection }} />,
           `Intersection is union's natural counterpart, and the interplay between the two — each distributing over the other — drives most of the algebra ahead.`,
         ]
@@ -3611,6 +3605,11 @@ $$\\bigcup_{i=1}^{n} A_i = A_1 \\cup A_2 \\cup \\cdots \\cup A_n$$]@`,
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-involution-law'} id="involution-law" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule2,
+          <Theorem key={'thm-complement-law-union'} id="complement-law-union" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-complement-law-intersection'} id="complement-law-intersection" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule2AfterRule3,
           <div key={'unit-complement'} dangerouslySetInnerHTML={{ __html: demoUnits.complement }} />,
           `Complementation is the only unary operation of the five, and the bridge between set algebra and logic: it is negation, drawn as a region.`,
         ]
@@ -3621,6 +3620,11 @@ $$\\bigcup_{i=1}^{n} A_i = A_1 \\cup A_2 \\cup \\cdots \\cup A_n$$]@`,
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-difference-not-commutative'} id="difference-not-commutative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-difference-count'} id="difference-count" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule4,
+          <Theorem key={'thm-difference-as-intersection'} id="difference-as-intersection" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule4AfterRule5,
           <div key={'unit-difference'} dangerouslySetInnerHTML={{ __html: demoUnits.difference }} />,
           `The identity $A \\setminus B = A \\cap B^c$ is worth internalizing — it turns every difference into an intersection, whose algebra you already know.`,
         ]
@@ -3631,8 +3635,37 @@ $$\\bigcup_{i=1}^{n} A_i = A_1 \\cup A_2 \\cup \\cdots \\cup A_n$$]@`,
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-symmetric-difference-two-forms'} id="symmetric-difference-two-forms" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule6,
+          <Theorem key={'thm-symmetric-difference-laws'} id="symmetric-difference-laws" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule6AfterRule7,
           <div key={'unit-symmetric-difference'} dangerouslySetInnerHTML={{ __html: demoUnits.symmetricDifference }} />,
           `With symmetric difference the toolkit is complete: five operations, closed over sets, ready for the algebraic rules that organize them.`,
+        ]
+    },
+
+    {
+        id:'laws',
+        title:sectionsContent.laws.title,
+        link:sectionsContent.laws.link,
+        content:[
+          sectionsContent.laws.content,
+          <Theorem key={'thm-union-idempotent'} id="union-idempotent" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-intersection-idempotent'} id="intersection-idempotent" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.laws.identity,
+          <Theorem key={'thm-union-identity'} id="union-identity" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-intersection-identity'} id="intersection-identity" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-union-annihilation'} id="union-annihilation" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-intersection-annihilation'} id="intersection-annihilation" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.laws.distributive,
+          <Theorem key={'thm-union-distributes-over-intersection'} id="union-distributes-over-intersection" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-intersection-distributes-over-union'} id="intersection-distributes-over-union" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.laws.complements,
+          <Theorem key={'thm-complement-of-universal'} id="complement-of-universal" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-complement-of-empty'} id="complement-of-empty" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.laws.deMorgan,
+          <Theorem key={'thm-de-morgan-union'} id="de-morgan-union" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-de-morgan-intersection'} id="de-morgan-intersection" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
 

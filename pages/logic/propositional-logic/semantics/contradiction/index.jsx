@@ -1,4 +1,6 @@
 import SkillsToLearn from '@/app/components/infographics/SkillsToLearn/SkillsToLearn'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import RuleTruthTable from '@/app/components/page-components/rules/pictures/TruthTable'
 import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb'
 import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import '../../../../pages.css'
@@ -35,6 +37,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/logic/propositional-logic/semantics/contradiction')
 
 
   
@@ -287,7 +291,8 @@ To decide whether a formula is a contradiction, build its full truth table: a fo
           ## Negations of Logical Laws as Contradictions
 
 
-@academic[rule_corollary_plain:When we negate certain fundamental laws of propositional logic, we obtain expressions that are always false, making them **contradictions**.]@
+`,
+      descriptionAfterRule:`
           
           **Examples**:
           
@@ -488,6 +493,7 @@ const faqQuestions = {
 
   return{
     props:{
+      pageTheorems,
     pitfallData,
 
       demoUnits,
@@ -509,7 +515,9 @@ const faqQuestions = {
   }
 }
 
-export default function ContradictionPage({ pitfallData,demoUnits, conceptIntroFigures,
+const THEOREM_COMPONENTS = { TruthTable: RuleTruthTable }
+
+export default function ContradictionPage({ pageTheorems,  pitfallData,demoUnits, conceptIntroFigures,
   seoData,
   contradictions,
   introContent,
@@ -624,7 +632,11 @@ Calling $P \\land Q$ a contradiction because it is F at $P = T$, $Q = F$ ignores
           {
             id:'contradictions_as_laws',
             title:contradictionContent.laws.title,
-            content:contradictionContent.laws.description
+            content:[
+              contradictionContent.laws.description,
+              <Theorem key={'thm-negated-law-contradiction'} id="negated-law-contradiction" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+              contradictionContent.laws.descriptionAfterRule,
+            ]
           },
           {
             id:'other_contradictions',

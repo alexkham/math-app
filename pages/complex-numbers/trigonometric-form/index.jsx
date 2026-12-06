@@ -1554,10 +1554,19 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import complexNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/complex-numbers'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
 import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
+
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "The trigonometric (polar) form z = r(cos θ + i sin θ) describes a complex number by its distance and direction. The page covers modulus and argument, the principal argument and quadrant rules, cis notation, converting between algebraic and trigonometric form, and multiplying and dividing in polar form.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="34.0" x2="72" y2="34.0" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40.0" y1="6" x2="40.0" y2="62" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><text x="71" y="32.0" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="end">Re</text><text x="42.0" y="10" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="start">Im</text><line x1="40" y1="34" x2="55.426902632476946" y2="15.614933365144527" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round"/><circle cx="55.426902632476946" cy="15.614933365144527" r="2.6" fill="#185FA5"/><line x1="55.426902632476946" y1="15.614933365144527" x2="55.426902632476946" y2="34" stroke="#9DB8D6" stroke-width="0.9" stroke-dasharray="2,1.5" stroke-linecap="round"/><path d="M48 34 A8 8 0 0 0 45.1 27.9" fill="none" stroke="#854F0B" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="50" y="30" font-family="Georgia,serif" font-size="6.5" fill="#854F0B" text-anchor="middle" font-style="italic">&#952;</text><text x="44" y="22" font-family="Georgia,serif" font-size="7" fill="#185FA5" text-anchor="middle" font-style="italic">r</text><text x="40" y="76" font-family="Georgia,serif" font-size="7.5" fill="#042C53" text-anchor="middle" font-style="italic">r(cos &#952; + i sin &#952;)</text></svg>`,
+}
 
 // FeatureMatrix 2026-11-14: replaces the table obj6Table ("Special Angles on the Axes"); converted from the table's own cells.
 const fm_obj6Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Position","features":[{"id":"c1","name":"Example","type":"text"},{"id":"c2","name":"Argument (radians)","type":"text"},{"id":"c3","name":"Argument (degrees)","type":"text"}],"items":[{"id":"r1","name":"Positive real axis","values":{"c1":"z = a, a > 0","c2":"0","c3":"0°"}},{"id":"r2","name":"Positive imaginary axis","values":{"c1":"z = bi, b > 0","c2":"π ⁄ 2","c3":"90°"}},{"id":"r3","name":"Negative real axis","values":{"c1":"z = a, a < 0","c2":"π","c3":"180°"}},{"id":"r4","name":"Negative imaginary axis","values":{"c1":"z = bi, b < 0","c2":"−π ⁄ 2 (or 3π ⁄ 2)","c3":"−90° (or 270°)"}}]};
@@ -1591,6 +1600,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/complex-numbers/trigonometric-form')
 
   const keyWords = [
   "trigonometric form complex numbers",
@@ -2279,7 +2290,8 @@ This shift from rectangular to polar thinking unlocks powerful computational sho
 @academic[formula_callout:Modulus (Radius)
 $$r = |z| = \\sqrt{a^2 + b^2}$$]@
 
-@academic[rule_plain:The modulus is always a non-negative real number. It equals zero only when both $a = 0$ and $b = 0$, meaning $z = 0$ is the sole complex number with zero modulus.]@
+`,
+  contentAfterRule1: `
 
 ## Examples
 
@@ -2327,9 +2339,13 @@ However, the arctangent function alone does not determine $\\theta$ uniquely. Th
 
 ## The Argument Is Not Unique
 
-@academic[rule_plain:Adding any integer multiple of $2\\pi$ to an argument produces another valid argument for the same complex number.]@
-
-If $\\theta$ is an argument of $z$, then so is $\\theta + 2\\pi k$ for any integer $k$. The number $z = 1 + i$ has argument $\\frac{\\pi}{4}$, but also $\\frac{\\pi}{4} + 2\\pi = \\frac{9\\pi}{4}$, and $\\frac{\\pi}{4} - 2\\pi = -\\frac{7\\pi}{4}$, and infinitely many others.`,
+@academic[fact,id:argument-up-to-full-turns:An argument is only fixed up to full turns
+An argument looks like the angle of $z$, so one expects a single value. There are infinitely many: turning once more around the origin brings the arrow back to the same place.
+---
+builton: Argument | /complex-numbers/definitions#argument
+summary: With $\\theta$, every $\\theta + 2\\pi k$ is an argument of $z$.
+===
+If $\\theta$ is an argument of $z$, then so is $\\theta + 2\\pi k$ for any integer $k$. The number $z = 1 + i$ has argument $\\frac{\\pi}{4}$, but also $\\frac{\\pi}{4} + 2\\pi = \\frac{9\\pi}{4}$, and $\\frac{\\pi}{4} - 2\\pi = -\\frac{7\\pi}{4}$, and infinitely many others.]@`,
   before: ``,
   after: ``,
   link: '',
@@ -3002,6 +3018,7 @@ const schemas = {
 
   return {
   props:{
+    pageTheorems,
     toAlgebraicSteps,
     toTrigonometricSteps,
     formulaSummaryData,
@@ -3026,7 +3043,9 @@ const schemas = {
 }
    }
 
-export default function TrigoFormPage({ toAlgebraicSteps, toTrigonometricSteps, formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj5Table, obj6Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { MatrixSteps, PlaneVectors }
+
+export default function TrigoFormPage({ pageTheorems, toAlgebraicSteps, toTrigonometricSteps, formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj5Table, obj6Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -3142,6 +3161,8 @@ Reading $2\\left(\\cos\\frac{\\pi}{3} - i\\sin\\frac{\\pi}{3}\\right)$ as argume
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-modulus-properties'} id="modulus-properties" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
                   <div key={'unit-modulus'} dangerouslySetInnerHTML={{ __html: demoUnits.modulus }} />,
           `Every complex number except zero has a positive modulus, and zero alone has no direction.`,
         ]
@@ -3208,6 +3229,7 @@ Reading $2\\left(\\cos\\frac{\\pi}{3} - i\\sin\\frac{\\pi}{3}\\right)$ as argume
         link:sectionsContent.obj7.link,
         content:[
           <ConceptIntro key={'obj7-intro'} data={conceptIntro} />,
+          <Theorem key={'thm-polar-form-exists'} id="polar-form-exists" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {
@@ -3274,6 +3296,7 @@ Reading $2\\left(\\cos\\frac{\\pi}{3} - i\\sin\\frac{\\pi}{3}\\right)$ as argume
         link:sectionsContent.obj10.link,
         content:[
           sectionsContent.obj10.content,
+          <Theorem key={'thm-polar-product-quotient'} id="polar-product-quotient" data={pageTheorems} components={THEOREM_COMPONENTS} />,
                   <div key={'unit-mult'} dangerouslySetInnerHTML={{ __html: demoUnits.mult }} />,
           `This is the payoff of the trigonometric form: multiplication becomes a rotation and a scaling.`,
         ]

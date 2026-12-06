@@ -702,6 +702,12 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "Tree diagrams lay out a multi-stage experiment branch by branch. The page covers the parts of a tree and the probabilities on its branches, multiplying along paths and adding across them, conditional probability, total probability and Bayes' theorem on a tree, and when a tree beats other representations.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="36" r="2.4" fill="#042C53"/><line x1="10" y1="36" x2="36" y2="18" stroke="#185FA5" stroke-width="1.2" stroke-linecap="round"/><circle cx="36" cy="18" r="2.2" fill="#185FA5"/><text x="20" y="16" font-family="Georgia,serif" font-size="5.5" fill="#185FA5" text-anchor="middle">0.6</text><line x1="36" y1="18" x2="64" y2="10" stroke="#B5D4F4" stroke-width="1" stroke-linecap="round"/><circle cx="64" cy="10" r="2" fill="#854F0B"/><line x1="36" y1="18" x2="64" y2="26" stroke="#B5D4F4" stroke-width="1" stroke-linecap="round"/><circle cx="64" cy="26" r="2" fill="#27500A"/><line x1="10" y1="36" x2="36" y2="54" stroke="#185FA5" stroke-width="1.2" stroke-linecap="round"/><circle cx="36" cy="54" r="2.2" fill="#185FA5"/><text x="20" y="62" font-family="Georgia,serif" font-size="5.5" fill="#185FA5" text-anchor="middle">0.4</text><line x1="36" y1="54" x2="64" y2="46" stroke="#B5D4F4" stroke-width="1" stroke-linecap="round"/><circle cx="64" cy="46" r="2" fill="#854F0B"/><line x1="36" y1="54" x2="64" y2="62" stroke="#B5D4F4" stroke-width="1" stroke-linecap="round"/><circle cx="64" cy="62" r="2" fill="#27500A"/><text x="40" y="74" font-family="Georgia,serif" font-size="6.2" fill="#185FA5" text-anchor="middle">multiply along branches</text></svg>`,
+}
+
 // MistakeFix (ledger) 2026-11-18: replaces the table obj8Table (Mistake / What is actually correct); rows and wording taken from the table.
 const conceptMistakesLedger = {
   theme: { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' },

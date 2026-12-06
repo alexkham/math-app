@@ -18,6 +18,12 @@ import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMa
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "How to solve equations with variables in the denominator. The page covers domain restrictions, clearing denominators with the least common denominator, why extraneous solutions appear, equations with monomial and polynomial denominators, proportions and cross-multiplication, and equations that reduce to rational form.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="22" font-family="Georgia,serif" font-size="9" fill="#042C53" text-anchor="middle" font-style="italic">3/(x &#8722; 1) = 2/x</text><text x="40" y="38" font-family="Georgia,serif" font-size="8" fill="#854F0B" text-anchor="middle" font-style="italic">x &#8800; 0, 1</text><text x="40" y="54" font-family="Georgia,serif" font-size="6.8" fill="#185FA5" text-anchor="middle">clear denominators</text><text x="40" y="68" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">check for extraneous roots</text></svg>`,
+}
+
 // FeatureMatrix 2026-11-14: replaces the table obj8Table ("Equations Reducible to Rational Form"); converted from the table's own cells.
 const fm_obj8Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Original form","features":[{"id":"c1","name":"Rewrite as","type":"text"},{"id":"c2","name":"Notes","type":"text"}],"items":[{"id":"r1","name":"Negative exponents","values":{"c1":"x⁻¹ + x⁻² = 6 → 1/x + 1/x² = 6","c2":"direct conversion to fraction notation"}},{"id":"r2","name":"Symmetric: x + 1/x = k","values":{"c1":"clear x: x² − kx + 1 = 0","c2":"or substitute u = x + 1/x"}},{"id":"r3","name":"Reciprocals of linear expressions","values":{"c1":"standard rational form","c2":"find LCD across all denominators"}}]};
 import ScopeCard from '@/app/components/infographics/ScopeCard/ScopeCard'

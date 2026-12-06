@@ -248,6 +248,7 @@ const algebraMethods = {
     {
       id: 'simplify-exponent-expressions',
       slug: 'simplify-exponent-expressions',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="21.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">x&#179; &#183; x&#8309; / x&#178;</text><text x="40" y="34.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">= x&#179;&#8314;&#8309;&#8315;&#178;</text><text x="40" y="47.0" font-family="Georgia,serif" font-size="9.5" fill="#854F0B" text-anchor="middle" font-style="italic">= x&#8310;</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">use the exponent rules</text></svg>`,
       name: 'How to simplify expressions with exponents',
       description: 'Combine several exponent rules into one clean answer with positive exponents.',
       uses: ['product rule', 'quotient rule', 'power of a power', 'negative exponents'],
@@ -360,6 +361,7 @@ const algebraMethods = {
     {
       id: 'exponential-equations-same-base',
       slug: 'exponential-equations-same-base',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="21.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">3&#739;&#8314;&#185; = 81</text><text x="40" y="34.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">3&#739;&#8314;&#185; = 3&#8308;</text><text x="40" y="47.0" font-family="Georgia,serif" font-size="9.5" fill="#854F0B" text-anchor="middle" font-style="italic">x = 3</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">match the bases</text></svg>`,
       name: 'How to solve an exponential equation by matching bases',
       description: 'Write both sides as powers of one base, then set the exponents equal.',
       uses: ['exponent rules', 'linear equations'],
@@ -479,6 +481,7 @@ const algebraMethods = {
     {
       id: 'exponential-equations-logarithms',
       slug: 'exponential-equations-logarithms',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="21.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">5&#739; = 20</text><text x="40" y="34.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">x ln 5 = ln 20</text><text x="40" y="47.0" font-family="Georgia,serif" font-size="8.0" fill="#854F0B" text-anchor="middle" font-style="italic">x = ln 20 / ln 5</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">take a logarithm</text></svg>`,
       name: 'How to solve an exponential equation with logarithms',
       description: 'Isolate the power, take a log of both sides, bring the exponent down, solve.',
       uses: ['log power rule', 'change of base'],
@@ -604,6 +607,7 @@ const algebraMethods = {
     {
       id: 'exponential-inequalities',
       slug: 'exponential-inequalities',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="30" x2="72" y2="30" stroke="#9DB8D6" stroke-width="1.1" stroke-linecap="round"/><line x1="14.0" y1="28" x2="14.0" y2="32" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="22.666666666666664" y1="28" x2="22.666666666666664" y2="32" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="31.333333333333332" y1="28" x2="31.333333333333332" y2="32" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40.0" y1="28" x2="40.0" y2="32" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="48.666666666666664" y1="28" x2="48.666666666666664" y2="32" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="57.333333333333336" y1="28" x2="57.333333333333336" y2="32" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="66.0" y1="28" x2="66.0" y2="32" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="6" y1="30" x2="44" y2="30" stroke="#854F0B" stroke-width="3" stroke-linecap="round"/><circle cx="44" cy="30" r="2.6" fill="#ffffff" stroke="#854F0B" stroke-width="1.3"/><text x="40" y="50" font-family="Georgia,serif" font-size="9" fill="#042C53" text-anchor="middle" font-style="italic">(&#189;)&#739; &gt; 4</text><text x="40" y="63" font-family="Georgia,serif" font-size="9" fill="#854F0B" text-anchor="middle" font-style="italic">x &lt; &#8722;2</text><text x="40" y="75" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">base &lt; 1 flips the sign</text></svg>`,
       name: 'How to solve an exponential inequality',
       description: 'Match bases and compare exponents; flip the sign when the base is between 0 and 1.',
       uses: ['exponent rules', 'monotonicity'],
@@ -725,6 +729,7 @@ const algebraMethods = {
     {
       id: 'simplify-radicals',
       slug: 'simplify-radicals',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="21.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">&#8730;50</text><text x="40" y="34.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">= &#8730;25 &#183; &#8730;2</text><text x="40" y="47.0" font-family="Georgia,serif" font-size="9.5" fill="#854F0B" text-anchor="middle" font-style="italic">= 5&#8730;2</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">pull out perfect squares</text></svg>`,
       name: 'How to simplify a radical',
       description: 'Factor out every perfect power from under the root, with numbers and with variables.',
       uses: ['product rule for radicals', 'perfect squares'],
@@ -834,6 +839,7 @@ const algebraMethods = {
     {
       id: 'rationalize-denominator',
       slug: 'rationalize-denominator',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="21.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">3 / &#8730;2</text><text x="40" y="34.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">&#215; &#8730;2 / &#8730;2</text><text x="40" y="47.0" font-family="Georgia,serif" font-size="9.5" fill="#854F0B" text-anchor="middle" font-style="italic">= 3&#8730;2 / 2</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">no root below the line</text></svg>`,
       name: 'How to rationalize a denominator',
       description: 'Remove roots from the bottom of a fraction: multiply by a root, a conjugate, or a missing power.',
       uses: ['product rule for radicals', 'conjugates'],
@@ -960,6 +966,7 @@ const algebraMethods = {
     {
       id: 'radical-operations',
       slug: 'radical-operations',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="21.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">&#8730;12 + &#8730;27</text><text x="40" y="34.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">= 2&#8730;3 + 3&#8730;3</text><text x="40" y="47.0" font-family="Georgia,serif" font-size="9.5" fill="#854F0B" text-anchor="middle" font-style="italic">= 5&#8730;3</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">simplify, then combine</text></svg>`,
       name: 'How to add, subtract, multiply and divide radicals',
       description: 'Simplify first, then combine like radicals; multiply and divide roots with the same index.',
       uses: ['product rule for radicals', 'like terms'],
@@ -1079,6 +1086,7 @@ const algebraMethods = {
     {
       id: 'radical-equations',
       slug: 'radical-equations',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="21.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">&#8730;(2x + 1) = 3</text><text x="40" y="34.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">2x + 1 = 9</text><text x="40" y="47.0" font-family="Georgia,serif" font-size="9.5" fill="#854F0B" text-anchor="middle" font-style="italic">x = 4</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">square, then check</text></svg>`,
       name: 'How to solve a radical equation',
       description: 'Isolate the root, raise both sides to the index, solve, then check for extraneous solutions.',
       uses: ['powers', 'quadratic equations', 'checking'],
@@ -1191,6 +1199,7 @@ const algebraMethods = {
     {
       id: 'evaluate-logarithms',
       slug: 'evaluate-logarithms',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="21.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">log&#8322; 32 = ?</text><text x="40" y="34.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">2&#8309; = 32</text><text x="40" y="47.0" font-family="Georgia,serif" font-size="9.5" fill="#854F0B" text-anchor="middle" font-style="italic">= 5</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">ask: which power?</text></svg>`,
       name: 'How to evaluate a logarithm',
       description: 'Ask "which exponent?", use the key values, or change the base for a calculator.',
       uses: ['definition of the logarithm', 'change of base'],
@@ -1311,6 +1320,7 @@ const algebraMethods = {
     {
       id: 'expand-condense-logarithms',
       slug: 'expand-condense-logarithms',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="21.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">log(x&#178;y)</text><text x="40" y="34.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">&#8596;</text><text x="40" y="47.0" font-family="Georgia,serif" font-size="8.533333333333333" fill="#854F0B" text-anchor="middle" font-style="italic">2 log x + log y</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">product and power rules</text></svg>`,
       name: 'How to expand and condense logarithms',
       description: 'Break one log into a sum of simple logs, or fold a sum back into one log.',
       uses: ['log product rule', 'log quotient rule', 'log power rule'],
@@ -1437,6 +1447,7 @@ const algebraMethods = {
     {
       id: 'logarithmic-equations',
       slug: 'logarithmic-equations',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="21.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">log&#8322;(x &#8722; 1) = 3</text><text x="40" y="34.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">x &#8722; 1 = 2&#179;</text><text x="40" y="47.0" font-family="Georgia,serif" font-size="9.5" fill="#854F0B" text-anchor="middle" font-style="italic">x = 9</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">switch to exponential form</text></svg>`,
       name: 'How to solve a logarithmic equation',
       description: 'Condense to one log, convert to exponential form or equate arguments, then check the domain.',
       uses: ['log rules', 'exponential form', 'domain'],
@@ -1561,6 +1572,7 @@ const algebraMethods = {
     {
       id: 'logarithmic-inequalities',
       slug: 'logarithmic-inequalities',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="30" x2="72" y2="30" stroke="#9DB8D6" stroke-width="1.1" stroke-linecap="round"/><line x1="14.0" y1="28" x2="14.0" y2="32" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="22.666666666666664" y1="28" x2="22.666666666666664" y2="32" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="31.333333333333332" y1="28" x2="31.333333333333332" y2="32" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40.0" y1="28" x2="40.0" y2="32" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="48.666666666666664" y1="28" x2="48.666666666666664" y2="32" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="57.333333333333336" y1="28" x2="57.333333333333336" y2="32" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="66.0" y1="28" x2="66.0" y2="32" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="26" y1="30" x2="58" y2="30" stroke="#854F0B" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="30" r="2.6" fill="#ffffff" stroke="#854F0B" stroke-width="1.3"/><circle cx="58" cy="30" r="2.6" fill="#ffffff" stroke="#854F0B" stroke-width="1.3"/><text x="40" y="50" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">log&#8322;(x &#8722; 1) &lt; 3</text><text x="40" y="63" font-family="Georgia,serif" font-size="9" fill="#854F0B" text-anchor="middle" font-style="italic">1 &lt; x &lt; 9</text><text x="40" y="75" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">domain plus direction</text></svg>`,
       name: 'How to solve a logarithmic inequality',
       description: 'Remove the logs keeping or flipping the direction by the base, then intersect with the domain.',
       uses: ['monotonicity', 'domain'],
@@ -1687,6 +1699,7 @@ const algebraMethods = {
     {
       id: 'arithmetic-sequence-nth-term',
       slug: 'arithmetic-sequence-nth-term',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="10" y1="52" x2="70" y2="52" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><rect x="11.0" y="42.76923076923077" width="8.0" height="9.230769230769232" rx="1" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="21.0" y="36.61538461538461" width="8.0" height="15.384615384615385" rx="1" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="31.0" y="30.461538461538463" width="8.0" height="21.538461538461537" rx="1" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="41.0" y="24.307692307692307" width="8.0" height="27.692307692307693" rx="1" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="51.0" y="18.153846153846153" width="8.0" height="33.84615384615385" rx="1" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="61.0" y="12.0" width="8.0" height="40.0" rx="1" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><text x="40" y="64" font-family="Georgia,serif" font-size="7.5" fill="#042C53" text-anchor="middle" font-style="italic">a&#8345; = a&#8321; + (n &#8722; 1)d</text><text x="40" y="75" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">nth term</text></svg>`,
       name: 'How to find the nth term of an arithmetic sequence',
       description: 'Find the common difference, then $a_n = a_1 + (n - 1)d$; also from two given terms.',
       uses: ['common difference', 'general term'],
@@ -1805,6 +1818,7 @@ const algebraMethods = {
     {
       id: 'arithmetic-series-sum',
       slug: 'arithmetic-series-sum',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="10" y1="52" x2="70" y2="52" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><rect x="11.0" y="42.76923076923077" width="8.0" height="9.230769230769232" rx="1" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="21.0" y="36.61538461538461" width="8.0" height="15.384615384615385" rx="1" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="31.0" y="30.461538461538463" width="8.0" height="21.538461538461537" rx="1" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="41.0" y="24.307692307692307" width="8.0" height="27.692307692307693" rx="1" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="51.0" y="18.153846153846153" width="8.0" height="33.84615384615385" rx="1" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="61.0" y="12.0" width="8.0" height="40.0" rx="1" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><text x="40" y="64" font-family="Georgia,serif" font-size="7.5" fill="#042C53" text-anchor="middle" font-style="italic">S&#8345; = n(a&#8321; + a&#8345;)/2</text><text x="40" y="75" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">add them up</text></svg>`,
       name: 'How to sum an arithmetic series',
       description: 'Count the terms, then $S_n = \\frac{n}{2}(a_1 + a_n)$, or the version with $d$.',
       uses: ['nth term', 'series formula'],
@@ -1923,6 +1937,7 @@ const algebraMethods = {
     {
       id: 'geometric-sequence-nth-term',
       slug: 'geometric-sequence-nth-term',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="10" y1="52" x2="70" y2="52" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><rect x="11.0" y="50.75" width="8.0" height="1.25" rx="1" fill="#E6F1FB" stroke="#854F0B" stroke-width="0.8"/><rect x="21.0" y="49.5" width="8.0" height="2.5" rx="1" fill="#E6F1FB" stroke="#854F0B" stroke-width="0.8"/><rect x="31.0" y="47.0" width="8.0" height="5.0" rx="1" fill="#E6F1FB" stroke="#854F0B" stroke-width="0.8"/><rect x="41.0" y="42.0" width="8.0" height="10.0" rx="1" fill="#E6F1FB" stroke="#854F0B" stroke-width="0.8"/><rect x="51.0" y="32.0" width="8.0" height="20.0" rx="1" fill="#E6F1FB" stroke="#854F0B" stroke-width="0.8"/><rect x="61.0" y="12.0" width="8.0" height="40.0" rx="1" fill="#E6F1FB" stroke="#854F0B" stroke-width="0.8"/><text x="40" y="64" font-family="Georgia,serif" font-size="7.5" fill="#042C53" text-anchor="middle" font-style="italic">a&#8345; = a&#8321; r&#8319;&#8315;&#185;</text><text x="40" y="75" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">nth term</text></svg>`,
       name: 'How to find the nth term of a geometric sequence',
       description: 'Find the common ratio, then $a_n = a_1 r^{\\,n-1}$; also from two given terms.',
       uses: ['common ratio', 'general term'],
@@ -2042,6 +2057,7 @@ const algebraMethods = {
     {
       id: 'geometric-series-sum',
       slug: 'geometric-series-sum',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="10" y1="52" x2="70" y2="52" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><rect x="11.0" y="50.75" width="8.0" height="1.25" rx="1" fill="#E6F1FB" stroke="#854F0B" stroke-width="0.8"/><rect x="21.0" y="49.5" width="8.0" height="2.5" rx="1" fill="#E6F1FB" stroke="#854F0B" stroke-width="0.8"/><rect x="31.0" y="47.0" width="8.0" height="5.0" rx="1" fill="#E6F1FB" stroke="#854F0B" stroke-width="0.8"/><rect x="41.0" y="42.0" width="8.0" height="10.0" rx="1" fill="#E6F1FB" stroke="#854F0B" stroke-width="0.8"/><rect x="51.0" y="32.0" width="8.0" height="20.0" rx="1" fill="#E6F1FB" stroke="#854F0B" stroke-width="0.8"/><rect x="61.0" y="12.0" width="8.0" height="40.0" rx="1" fill="#E6F1FB" stroke="#854F0B" stroke-width="0.8"/><text x="40" y="64" font-family="Georgia,serif" font-size="7.5" fill="#042C53" text-anchor="middle" font-style="italic">S&#8345; = a&#8321;(r&#8319; &#8722; 1)/(r &#8722; 1)</text><text x="40" y="75" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">finite sum</text></svg>`,
       name: 'How to sum a finite geometric series',
       description: 'Count the terms, then $S_n = a_1\\frac{1 - r^n}{1 - r}$.',
       uses: ['common ratio', 'finite series formula'],
@@ -2161,6 +2177,7 @@ const algebraMethods = {
     {
       id: 'infinite-geometric-series',
       slug: 'infinite-geometric-series',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="24" width="32.0" height="16" rx="0" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="40.0" y="24" width="16.0" height="16" rx="0" fill="#FDF0D5" stroke="#854F0B" stroke-width="0.8"/><rect x="56.0" y="24" width="8.0" height="16" rx="0" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="64.0" y="24" width="4.0" height="16" rx="0" fill="#FDF0D5" stroke="#854F0B" stroke-width="0.8"/><rect x="68.0" y="24" width="2.0" height="16" rx="0" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="70.0" y="24" width="1.0" height="16" rx="0" fill="#FDF0D5" stroke="#854F0B" stroke-width="0.8"/><rect x="71.0" y="24" width="0.5" height="16" rx="0" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><text x="40" y="56" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">1 + &#189; + &#188; + &#8230; = 2</text><text x="40" y="70" font-family="Georgia,serif" font-size="6.8" fill="#185FA5" text-anchor="middle">S = a / (1 &#8722; r), |r| &lt; 1</text></svg>`,
       name: 'How to sum an infinite geometric series',
       description: 'Check $|r| < 1$, then $S = \\frac{a_1}{1 - r}$; also turns repeating decimals into fractions.',
       uses: ['common ratio', 'convergence'],
@@ -2279,6 +2296,7 @@ const algebraMethods = {
     {
       id: 'recursive-to-explicit',
       slug: 'recursive-to-explicit',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="21.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">a&#8345; = a&#8345;&#8331;&#8321; + 4</text><text x="40" y="34.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">a&#8321; = 2</text><text x="40" y="47.0" font-family="Georgia,serif" font-size="9.5" fill="#854F0B" text-anchor="middle" font-style="italic">a&#8345; = 4n &#8722; 2</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">recursive to explicit</text></svg>`,
       name: 'How to convert a recursive formula to an explicit one',
       description: 'Read the step rule, decide arithmetic or geometric, write the closed form, check it.',
       uses: ['recursive formulas', 'general terms'],
@@ -2399,6 +2417,7 @@ const algebraMethods = {
     {
       id: 'exponential-growth-decay-problems',
       slug: 'exponential-growth-decay-problems',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="52" x2="72" y2="52" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="12" y1="8" x2="12" y2="56" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><path d="M8.0 51.0 L8.8 50.8 L9.6 50.7 L10.4 50.6 L11.2 50.5 L12.0 50.3 L12.8 50.2 L13.6 50.0 L14.4 49.9 L15.2 49.7 L16.0 49.6 L16.8 49.4 L17.6 49.2 L18.4 49.0 L19.2 48.8 L20.0 48.6 L20.8 48.4 L21.6 48.2 L22.4 48.0 L23.2 47.7 L24.0 47.5 L24.8 47.3 L25.6 47.0 L26.4 46.7 L27.2 46.5 L28.0 46.2 L28.8 45.9 L29.6 45.6 L30.4 45.2 L31.2 44.9 L32.0 44.5 L32.8 44.2 L33.6 43.8 L34.4 43.4 L35.2 43.0 L36.0 42.6 L36.8 42.2 L37.6 41.7 L38.4 41.2 L39.2 40.7 L40.0 40.2 L40.8 39.7 L41.6 39.2 L42.4 38.6 L43.2 38.0 L44.0 37.4 L44.8 36.8 L45.6 36.1 L46.4 35.4 L47.2 34.7 L48.0 34.0 L48.8 33.2 L49.6 32.4 L50.4 31.6 L51.2 30.8 L52.0 29.9 L52.8 29.0 L53.6 28.0 L54.4 27.0 L55.2 26.0 L56.0 24.9 L56.8 23.8 L57.6 22.7 L58.4 21.5 L59.2 20.2 L60.0 18.9 L60.8 17.6 L61.6 16.2 L62.4 14.8 L63.2 13.3 L64.0 11.8 L64.8 10.1 L65.6 8.5 L66.4 6.7 L67.2 4.9 L68.0 4.0 L68.8 4.0 L69.6 4.0 L70.4 4.0 L71.2 4.0" fill="none" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.0 9.3 L8.8 10.5 L9.6 11.7 L10.4 12.9 L11.2 14.0 L12.0 15.1 L12.8 16.1 L13.6 17.1 L14.4 18.1 L15.2 19.1 L16.0 20.1 L16.8 21.0 L17.6 21.9 L18.4 22.8 L19.2 23.6 L20.0 24.4 L20.8 25.2 L21.6 26.0 L22.4 26.8 L23.2 27.5 L24.0 28.2 L24.8 28.9 L25.6 29.6 L26.4 30.3 L27.2 30.9 L28.0 31.5 L28.8 32.2 L29.6 32.8 L30.4 33.3 L31.2 33.9 L32.0 34.4 L32.8 35.0 L33.6 35.5 L34.4 36.0 L35.2 36.5 L36.0 37.0 L36.8 37.4 L37.6 37.9 L38.4 38.3 L39.2 38.7 L40.0 39.2 L40.8 39.6 L41.6 40.0 L42.4 40.3 L43.2 40.7 L44.0 41.1 L44.8 41.4 L45.6 41.8 L46.4 42.1 L47.2 42.4 L48.0 42.7 L48.8 43.0 L49.6 43.3 L50.4 43.6 L51.2 43.9 L52.0 44.2 L52.8 44.5 L53.6 44.7 L54.4 45.0 L55.2 45.2 L56.0 45.5 L56.8 45.7 L57.6 45.9 L58.4 46.1 L59.2 46.4 L60.0 46.6 L60.8 46.8 L61.6 47.0 L62.4 47.2 L63.2 47.3 L64.0 47.5 L64.8 47.7 L65.6 47.9 L66.4 48.0 L67.2 48.2 L68.0 48.4 L68.8 48.5 L69.6 48.7 L70.4 48.8 L71.2 49.0 L72.0 49.1" fill="none" stroke="#854F0B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="70" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">A = A&#8320; e&#7503;&#7511;</text></svg>`,
       name: 'How to solve exponential growth and decay problems',
       description: 'Populations, half-lives, depreciation: build the model, find the rate, solve for the time.',
       level: 'applied',
@@ -2495,6 +2514,7 @@ const algebraMethods = {
     {
       id: 'compound-interest-problems',
       slug: 'compound-interest-problems',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="10" y1="52" x2="70" y2="52" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><rect x="11.0" y="27.155279503105593" width="8.0" height="24.844720496894407" rx="1" fill="#E6F1FB" stroke="#27500A" stroke-width="0.8"/><rect x="21.0" y="24.670807453416153" width="8.0" height="27.329192546583847" rx="1" fill="#E6F1FB" stroke="#27500A" stroke-width="0.8"/><rect x="31.0" y="21.937888198757765" width="8.0" height="30.062111801242235" rx="1" fill="#E6F1FB" stroke="#27500A" stroke-width="0.8"/><rect x="41.0" y="18.956521739130437" width="8.0" height="33.04347826086956" rx="1" fill="#E6F1FB" stroke="#27500A" stroke-width="0.8"/><rect x="51.0" y="15.726708074534159" width="8.0" height="36.27329192546584" rx="1" fill="#E6F1FB" stroke="#27500A" stroke-width="0.8"/><rect x="61.0" y="12.0" width="8.0" height="40.0" rx="1" fill="#E6F1FB" stroke="#27500A" stroke-width="0.8"/><text x="40" y="64" font-family="Georgia,serif" font-size="7.5" fill="#042C53" text-anchor="middle" font-style="italic">A = P(1 + r/n)&#8319;&#7511;</text><text x="40" y="75" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">money that grows</text></svg>`,
       name: 'How to solve compound interest problems',
       description: 'A = P(1 + r/n)^(nt) and A = Pe^(rt): find the amount, the principal, the time or the rate.',
       level: 'applied',

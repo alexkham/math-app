@@ -641,6 +641,12 @@ import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import ConceptMap from '@/app/components/infographics/ConceptMap/ConceptMap'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "Bayes' theorem tells you how to update a probability when new information arrives. The page derives it from conditional probability, explains the prior, likelihood and posterior, shows the role of total probability in the denominator, and works through examples, including when independence simplifies the calculation and the common mistakes.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="14" width="28" height="16" rx="3" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.9"/><text x="20" y="25" font-family="Georgia,serif" font-size="7.5" fill="#042C53" text-anchor="middle" font-style="italic">P(B|A)</text><rect x="46" y="14" width="28" height="16" rx="3" fill="#FDF0D5" stroke="#854F0B" stroke-width="0.9"/><text x="60" y="25" font-family="Georgia,serif" font-size="7.5" fill="#042C53" text-anchor="middle" font-style="italic">P(A|B)</text><path d="M34 22 L44 22" fill="none" stroke="#185FA5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="44,19 44,25 48,22" fill="#185FA5"/><text x="40" y="48" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">P(A|B) =</text><text x="40" y="60" font-family="Georgia,serif" font-size="7.5" fill="#042C53" text-anchor="middle" font-style="italic">P(B|A) P(A) / P(B)</text><text x="40" y="74" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle">update with evidence</text></svg>`,
+}
+
 // MistakeFix (ledger) 2026-11-18: replaces the table mistakesTable (mistake and its correction); the four rows and their wording come from the table.
 const bayesMistakesLedger = {
   theme: { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' },

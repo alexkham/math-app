@@ -362,6 +362,11 @@ import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet
 import logicNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/logic'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "The rules for writing formulas in propositional logic. The page covers the alphabet of propositional variables, connectives and brackets, the formation rules that define well-formed formulas, standard notation, and normal forms, with the common pitfalls and an FAQ.",
+}
+
 export async function getStaticProps() {
 
  const sectionContent = {
@@ -595,14 +600,14 @@ This section introduces the basic elements of propositional logic syntax, beginn
  const canonicalUrl = 'https://www.learnmathclass.com/logic/propositional-logic/syntax'
  const lastModified = new Date().toISOString()
 
- const pageTitle = "Syntax"
- const pageDescription = "{{PAGE_DESCRIPTION}}"
+ const pageTitle = "Propositional Logic Syntax: Alphabet, Formation Rules, WFF | Learn Math Class"
+ const pageDescription = "Propositional logic syntax: the alphabet of variables and connectives, formation rules for well-formed formulas, notation, normal forms, and common pitfalls."
 
  const structuredData = {
    "@context": "https://schema.org",
    "@type": "WebPage",
-   "name": "{{STRUCTURED_DATA_NAME}}",
-   "description": "{{STRUCTURED_DATA_DESCRIPTION}}",
+   "name": "Propositional Logic Syntax",
+   "description": pageDescription,
    "keywords": keyWords.join(", "),
    "url": canonicalUrl,
    "dateModified": lastModified,

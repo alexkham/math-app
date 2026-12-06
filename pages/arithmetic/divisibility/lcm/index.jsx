@@ -32,6 +32,10 @@ import arithmeticNotationSheet from '@/app/components/infographics/NotationCheat
 // FeatureMatrix 2026-11-14: replaces the table obj2Table ("Basic Properties"); converted from the table's own cells.
 const fm_obj2Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Property","features":[{"id":"c1","name":"Statement","type":"text"},{"id":"c2","name":"Example","type":"text"}],"items":[{"id":"r1","name":"Reflexivity & identity with 1","values":{"c1":"lcm(a, a) = a and lcm(a, 1) = a","c2":"lcm(7, 7) = 7; lcm(15, 1) = 15"}},{"id":"r2","name":"Commutativity","values":{"c1":"lcm(a, b) = lcm(b, a)","c2":"lcm(4, 6) = lcm(6, 4) = 12"}},{"id":"r3","name":"Lower bound","values":{"c1":"lcm(a, b) ≥ max(a, b)","c2":"lcm(4, 6) = 12 ≥ 6"}},{"id":"r4","name":"Upper bound","values":{"c1":"lcm(a, b) ≤ a · b, with equality when gcd(a, b) = 1","c2":"lcm(4, 6) = 12 ≤ 24; lcm(7, 9) = 63 = 7 · 9"}},{"id":"r5","name":"Minimality","values":{"c1":"every common multiple of a and b is also a multiple of lcm(a, b)","c2":"common multiples of 4 and 6 are 12, 24, 36, … — all multiples of 12"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import NumberLine from '@/app/components/page-components/rules/pictures/NumberLine'
+import ModClock from '@/app/components/page-components/rules/pictures/ModClock'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary: Three Methods for LCM"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Method","features":[{"id":"c1","name":"Best for","type":"text"},{"id":"c2","name":"How it works","type":"text"},{"id":"c3","name":"Worked example","type":"text"}],"items":[{"id":"r1","name":"Listing multiples","values":{"c1":"small inputs; quick intuition; classroom explanation","c2":"write out the multiples of each number; the first number that appears in both lists is the LCM","c3":"lcm(6, 8): 6, 12, 18, 24, … and 8, 16, 24, … → first match is 24"}},{"id":"r2","name":"Prime factorization","values":{"c1":"factorizations are easy to obtain or already known","c2":"factor both numbers; for each prime, take the maximum exponent that appears in either factorization","c3":"lcm(12, 18): 12 = 2² · 3, 18 = 2 · 3² → 2² · 3² = 36"}},{"id":"r3","name":"GCD formula","values":{"c1":"larger numbers; [GCD](!/arithmetic/divisibility/gcd) already known or easily computed via the Euclidean algorithm","c2":"apply lcm(a, b) = (a · b) / gcd(a, b); for safety, divide before multiplying: (a / gcd) · b","c3":"lcm(12, 18): gcd(12, 18) = 6 → (12 · 18) / 6 = 36"}}]};
@@ -61,6 +65,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/arithmetic/divisibility/lcm')
 
   const keyWords = [
   "least common multiple",
@@ -485,11 +491,8 @@ A practical note: to avoid integer overflow in computation, divide before multip
 
 obj6: {
   title: `The GCD–LCM Relationship`,
-  content: `For any positive integers $a$ and $b$:
-
-@academic[formula_callout:The GCD–LCM Relationship
-$$a \\cdot b = \\gcd(a, b) \\cdot \\text{lcm}(a, b)$$]@
-
+  content: `For any positive integers $a$ and $b$:`,
+  contentAfterRule1: `
 The identity holds because the [GCD](!/arithmetic/divisibility/gcd) and LCM partition the prime structure of $a \\cdot b$ without overlap or omission.
 
 Consider a prime $p$ appearing with exponent $\\alpha$ in $a$ and $\\beta$ in $b$. Its exponent in $a \\cdot b$ is $\\alpha + \\beta$. Its exponent in the GCD is $\\min(\\alpha, \\beta)$, and in the LCM is $\\max(\\alpha, \\beta)$. Since $\\min(\\alpha, \\beta) + \\max(\\alpha, \\beta) = \\alpha + \\beta$, the exponents in $\\gcd \\cdot \\text{lcm}$ match those in $a \\cdot b$.
@@ -507,11 +510,8 @@ This holds for every prime simultaneously, so the products are equal.`,
   
     obj7: {
   title: `When $a$ and $b$ Are Coprime`,
-  content: `If $\\gcd(a, b) = 1$, the GCD–LCM formula simplifies to:
-
-@academic[formula_callout:When $a$ and $b$ Are Coprime
-$$\\text{lcm}(a, b) = a \\cdot b$$]@
-
+  content: `If $\\gcd(a, b) = 1$, the GCD–LCM formula simplifies to:`,
+  contentAfterRule2: `
 @academic[pitfall,aside:true,width:35%:Multiplying numbers that share a factor
 Using the product for $12$ and $18$ gives $12 \\cdot 18 = 216$, a common multiple but not the least, since $\\gcd(12, 18) = 6$. Dividing by the GCD gives $\\text{lcm}(12, 18) = \\frac{216}{6} = 36$.
 [Read more](!#pitfall-multiplying-numbers-that-share-a-factor)]@
@@ -568,7 +568,7 @@ Stretching the two-number formula to $\\frac{4 \\cdot 6 \\cdot 9}{\\gcd(4, 6, 9)
 
 Alternatively, factor all three numbers at once and take the maximum exponent for each prime across all factorizations. Here $4 = 2^2$, $6 = 2 \\cdot 3$, $9 = 3^2$. The primes present are $2$ and $3$, with maximums $2^2$ and $3^2$. The result is $36$ — the same answer by a more direct route.
 
-@academic[rule_plain:The order of pairing does not matter. The LCM is associative and commutative.]@`,
+`,
   before: ``,
   after: ``,
   link: '',
@@ -940,6 +940,7 @@ const schemas = {
 
 return {
   props:{
+    pageTheorems,
     lcmPrimeSteps,
     proofStepsData,
     formulaSummaryData,
@@ -970,7 +971,9 @@ pfLcmObj4,
    }
 
 
-export default function LCMPage({ lcmPrimeSteps, proofStepsData, formulaSummaryData, pitfallData,lcmMethodTree, seoData, sectionsContent,
+const THEOREM_COMPONENTS = { MatrixSteps, ModClock, NumberLine }
+
+export default function LCMPage({ pageTheorems, lcmPrimeSteps, proofStepsData, formulaSummaryData, pitfallData,lcmMethodTree, seoData, sectionsContent,
    introContent, obj2Table, obj8Table, summaryTable,
    faqQuestions, schemas,
   obj1SvgCommon,
@@ -1213,6 +1216,8 @@ obj10SvgBuses,pfLcmObj4, demoUnits, conceptIntroFigures}) {
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-gcd-times-lcm'} id="gcd-times-lcm" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule1,
           <DiagramFrame
             key={'proof-steps-gcd-lcm-relationship-proof'}
             id="gcd-lcm-relationship-proof"
@@ -1233,6 +1238,8 @@ obj10SvgBuses,pfLcmObj4, demoUnits, conceptIntroFigures}) {
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-lcm-of-coprime'} id="lcm-of-coprime" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule2,
                   <div key={'unit-coprime79'} dangerouslySetInnerHTML={{ __html: demoUnits.coprime79 }} />,
           `Shared factors make the tracks meet earlier: 6 and 9 already meet at 18, below 6 · 9 = 54.`,
         ]
@@ -1260,6 +1267,7 @@ obj10SvgBuses,pfLcmObj4, demoUnits, conceptIntroFigures}) {
         link:sectionsContent.obj9.link,
         content:[
           sectionsContent.obj9.content,
+          <Theorem key={'thm-lcm-associative-commutative'} id="lcm-associative-commutative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     // {

@@ -971,6 +971,12 @@ import PropertySheet from '@/app/components/infographics/PropertySheet/PropertyS
 import DiagramFrameV2 from '@/app/components/infographics/DiagramsFrameV2'
 import SWOTAnalysisV2 from '@/app/components/infographics/SWOTAnalysisV2/SWOTAnalysisV2'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "Variance measures how far a random variable spreads around its mean. The page covers the definition and notation, how to calculate it for discrete and continuous variables, the shortcut formula, why the deviations are squared, the properties of variance, the variance of sums and the variance of the common distributions.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="56" x2="72" y2="56" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="10" y1="8" x2="10" y2="58" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40" y1="10" x2="40" y2="56" stroke="#854F0B" stroke-width="1" stroke-dasharray="2,1.5" stroke-linecap="round"/><circle cx="18" cy="30" r="2.2" fill="#185FA5"/><line x1="18" y1="30" x2="40" y2="30" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><circle cx="26" cy="44" r="2.2" fill="#185FA5"/><line x1="26" y1="44" x2="40" y2="44" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><circle cx="34" cy="24" r="2.2" fill="#185FA5"/><line x1="34" y1="24" x2="40" y2="24" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><circle cx="46" cy="38" r="2.2" fill="#185FA5"/><line x1="46" y1="38" x2="40" y2="38" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><circle cx="54" cy="20" r="2.2" fill="#185FA5"/><line x1="54" y1="20" x2="40" y2="20" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><circle cx="62" cy="46" r="2.2" fill="#185FA5"/><line x1="62" y1="46" x2="40" y2="46" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><text x="40" y="70" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">Var(X) = E[(X &#8722; &#956;)&#178;]</text></svg>`,
+}
+
 const sw_whySquare = {
   center: { name: 'Squared deviations', sub: 'what the squaring does' },
   quadrants: [

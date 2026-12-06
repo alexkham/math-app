@@ -10,6 +10,12 @@ import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import FactsHub from '@/app/components/page-components/facts/FactsHub'
 import { processContent } from '@/app/utils/contentProcessor'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "Short linear algebra facts that look surprising at first and follow from the basic definitions, such as why only square matrices have determinants or why AB can exist when BA does not. Each fact comes with the reason behind it and a link to the lesson where it belongs.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="60" height="44" rx="4" fill="#ffffff" stroke="#185FA5" stroke-width="1.1"/><rect x="10" y="10" width="60" height="10" rx="4" fill="#FAC775"/><text x="40" y="18" font-family="Georgia,serif" font-size="5.6" fill="#854F0B" text-anchor="middle" font-weight="700">FACT</text><text x="40" y="34" font-family="Georgia,serif" font-size="7.5" fill="#042C53" text-anchor="middle" font-style="italic">AB exists,</text><text x="40" y="46" font-family="Georgia,serif" font-size="7.5" fill="#042C53" text-anchor="middle" font-style="italic">BA may not</text><text x="40" y="70" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle">short surprising facts</text></svg>`,
+}
+
 const SITE = 'https://www.learnmathclass.com'
 
 // Components a fact may show (fact.visual.component). Import and add any component here.

@@ -906,6 +906,11 @@ import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 import { GraphPictureLive } from '@/app/components/graph-studio/lesson'
 import { scenePicture } from '@/app/components/graph-studio/lesson-build'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="26" y="20" width="28" height="22" rx="4" fill="#185FA5" stroke="#185FA5" stroke-width="0.9"/><text x="40" y="35" font-family="Georgia,serif" font-size="13" fill="#ffffff" text-anchor="middle" font-style="italic">f</text><text x="10" y="34" font-family="Georgia,serif" font-size="10" fill="#042C53" text-anchor="middle" font-style="italic">x</text><line x1="15" y1="31" x2="24" y2="31" stroke="#185FA5" stroke-width="1.2" stroke-linecap="round"/><polygon points="24,28 24,34 28,31" fill="#185FA5"/><line x1="54" y1="31" x2="62" y2="31" stroke="#185FA5" stroke-width="1.2" stroke-linecap="round"/><polygon points="62,28 62,34 66,31" fill="#185FA5"/><text x="72" y="34" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">f(x)</text><text x="40" y="60" font-family="Georgia,serif" font-size="7" fill="#185FA5" text-anchor="middle">one input,</text><text x="40" y="70" font-family="Georgia,serif" font-size="7" fill="#185FA5" text-anchor="middle">exactly one output</text></svg>`,
+}
+
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("The Landscape of Function Topics"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Topic","features":[{"id":"c1","name":"What it covers","type":"text"},{"id":"c2","name":"Page","type":"text"}],"items":[{"id":"r1","name":"Domain","values":{"c1":"the set of allowed inputs","c2":"[Domain](!/functions/domain)"}},{"id":"r2","name":"Range","values":{"c1":"the set of outputs the function actually produces","c2":"[Range](!/functions/range)"}},{"id":"r3","name":"Graphs","values":{"c1":"visual representation of functions as curves","c2":"[Graphs](!/functions/graphs)"}},{"id":"r4","name":"Analyzing functions","values":{"c1":"where it increases, decreases, and reaches extreme values","c2":"[Analyzing Functions](!/functions/analyzing)"}},{"id":"r5","name":"Properties","values":{"c1":"symmetry, monotonicity, boundedness, continuity","c2":"[Properties](!/functions/properties)"}},{"id":"r6","name":"Arithmetic","values":{"c1":"combining functions through addition, subtraction, multiplication, division","c2":"[Arithmetic](!/functions/arithmetic)"}},{"id":"r7","name":"Transformations","values":{"c1":"shifts, stretches, compressions, reflections","c2":"[Transformations](!/functions/transformations)"}},{"id":"r8","name":"Composition","values":{"c1":"chaining one function's output into another as input","c2":"[Composition](!/functions/composition)"}},{"id":"r9","name":"Inverse functions","values":{"c1":"reversing the process — recovering input from output","c2":"[Inverse](!/functions/inverse)"}},{"id":"r10","name":"Piecewise functions","values":{"c1":"different rules on different intervals of the domain","c2":"[Piecewise](!/functions/piecewise)"}},{"id":"r11","name":"Function families","values":{"c1":"groups by shared structure — linear, quadratic, exponential, and more","c2":"[Families](!/functions/families)"}}]};
 
@@ -934,7 +939,14 @@ const skillsToLearn = {
   hub: { href: "/functions/methods", label: "All functions methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/functions/basics')
 
   const keyWords = [
     'functions in math',
@@ -1243,7 +1255,8 @@ Multiple inputs can share the same output — both $f(2)$ and $f(-2)$ equal $5$ 
     title: `Functions vs Relations`,
     content: `A relation is any set of ordered pairs — any collection of input-output associations, with no restrictions on how many outputs an input can have.
 
-@academic[rule_corollary_plain:Every function is a relation, but not every relation is a function.]@
+`,
+  contentAfterRule1: `
 
 The relation $\\{(1, 2), (1, 3), (2, 5)\\}$ is not a function because the input $1$ is paired with two different outputs, $2$ and $3$. There is no single answer to "what output does $1$ produce?" The relation $\\{(1, 2), (2, 3), (3, 5)\\}$ is a function because each input appears exactly once.
 
@@ -1260,8 +1273,8 @@ The distinction matters because functions have predictable behavior that relatio
     title: `The Vertical Line Test`,
     content: `The vertical line test determines whether a graph represents a function.
 
-@academic[rule:Vertical Line Test
-If every vertical line intersects the graph at most once, the graph is a function. If any vertical line intersects the graph more than once, the graph is not a function.]@
+`,
+  contentAfterRule2: `
 
 The test works because a vertical line consists of all points with a fixed $x$-value. If the line crosses the graph twice, those two intersection points have the same $x$-coordinate but different $y$-coordinates — meaning the same input produces two different outputs, violating the definition of a function.
 
@@ -1409,7 +1422,11 @@ The zeros of a function are the input values where the output equals zero — th
 
 The $y$-intercept is the output when the input is zero, namely $f(0)$. On a graph, this is the point where the curve crosses the vertical axis.
 
-@academic[rule_plain:Not every function has a $y$-intercept — if $0$ is not in the domain, $f(0)$ does not exist.]@
+@academic[fact,id:function-may-lack-y-intercept:A function may have no y-intercept
+Every graph seems to cross the vertical axis somewhere. But the $y$-intercept is the point $(0, f(0))$, and it exists only when $0$ is in the domain. $f(x) = 1/x$ and $f(x) = \\sqrt{x - 1}$ have none.
+---
+builton: Domain | /functions/definitions#domain
+summary: No $y$-intercept when $0$ is not in the domain.]@
 
 @academic[pitfall,aside:true,width:35%:Confusing zeros with the y-intercept
 Answering "find the zeros of $f(x) = x^2 - 5x + 6$" with $f(0) = 6$ finds the $y$-intercept instead. The zeros solve $f(x) = 0$: $(x - 2)(x - 3) = 0$, so $x = 2$ and $x = 3$.
@@ -1751,6 +1768,7 @@ const faqQuestions = {
   }
    return {
       props:{
+        pageTheorems,
     gsFigures,
     pitfallData,
     functionTopicsOutline,
@@ -1778,7 +1796,9 @@ const faqQuestions = {
     }
    }
 
-export default function FunctionsBasicsPage({ gsFigures, pitfallData,functionTopicsOutline, representationTree, 
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
+
+export default function FunctionsBasicsPage({ pageTheorems,  gsFigures, pitfallData,functionTopicsOutline, representationTree, 
   seoData,
   sectionsContent,
   introContent,
@@ -1877,6 +1897,8 @@ export default function FunctionsBasicsPage({ gsFigures, pitfallData,functionTop
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-function-is-relation'} id="function-is-relation" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
           <DiagramFrame
             key={'feature-matrix-basics-functions-vs-relations-matrix'}
             id="basics-functions-vs-relations-matrix"
@@ -1895,6 +1917,8 @@ export default function FunctionsBasicsPage({ gsFigures, pitfallData,functionTop
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-vertical-line-test'} id="vertical-line-test" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule2,
           <div key={'unit-verticalLineTest'} dangerouslySetInnerHTML={{ __html: demoUnits.verticalLineTest }} />,
           `The upper half alone, y = √(4 − x²), passes the test: cutting the circle along the x-axis leaves two functions.`,
         ]

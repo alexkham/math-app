@@ -1111,6 +1111,12 @@ import complexNotationSheet from '@/app/components/infographics/NotationCheatShe
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "Why real numbers fall short and how the imaginary unit i, with i² = −1, fixes it. The page covers simplifying square roots of negative numbers, pure imaginary numbers and their notation, the four-step cycle of the powers of i, and the imaginary axis on the complex plane.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="34" r="20" fill="none" stroke="#9DB8D6" stroke-width="1"/><circle cx="40.0" cy="14.0" r="7" fill="#E6F1FB" stroke="#185FA5" stroke-width="1"/><text x="40.0" y="16.5" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">i</text><circle cx="20.0" cy="34.0" r="7" fill="#FDF0D5" stroke="#854F0B" stroke-width="1"/><text x="20.0" y="36.5" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">&#8722;1</text><circle cx="39.99999999999999" cy="54.0" r="7" fill="#E9F3DD" stroke="#27500A" stroke-width="1"/><text x="39.99999999999999" y="56.5" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">&#8722;i</text><circle cx="60.0" cy="34.00000000000001" r="7" fill="#ffffff" stroke="#185FA5" stroke-width="1"/><text x="60.0" y="36.50000000000001" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">1</text><text x="40" y="37" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">i&#8319;</text><text x="40" y="72" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle">repeats every 4</text></svg>`,
+}
+
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary: Four Equivalent Ways to Recognize a Pure Imaginary Number"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Characterization","features":[{"id":"c1","name":"Form / test","type":"text"},{"id":"c2","name":"Pure imaginary example: 5i","type":"text"},{"id":"c3","name":"Non-example: 7","type":"text"}],"items":[{"id":"r1","name":"Algebraic (standard form)","values":{"c1":"Re(z) = 0; written as bi with b ∈ ℝ","c2":"Re(5i) = 0 ✓","c3":"Re(7) = 7 ≠ 0 ✗"}},{"id":"r2","name":"Conjugate test","values":{"c1":"z̄ = −z","c2":"conjugate of 5i is −5i = −(5i) ✓","c3":"conjugate of 7 is 7 ≠ −7 ✗"}},{"id":"r3","name":"Geometric","values":{"c1":"lies on vertical (imaginary) axis","c2":"point (0, 5) on imaginary axis ✓","c3":"point (7, 0) on real axis ✗"}},{"id":"r4","name":"Multiplicative","values":{"c1":"z = i · b for some real b","c2":"5i = i · 5 with b = 5 ✓","c3":"7 = i · b has no real solution ✗"}}]};
 
@@ -1703,9 +1709,14 @@ Consider $z = 5 + 3i$. The real part equals $5$, and the imaginary part equals $
 
 Notation formalizes this distinction. For any complex number $z = a + bi$, we write $Re(z) = a$ for the real part and $Im(z) = b$ for the imaginary part.
 
-@academic[rule_plain:Both $Re(z)$ and $Im(z)$ produce real number outputs — they extract coordinates from the complex number, much like obtaining the $x$ and $y$ values from a point in the plane.]@
-
-The confusion intensifies with negative imaginary parts. Given $z = 2 - 7i$, students often struggle with whether the imaginary part is $-7$ or $7$. Writing the number in strict standard form as $z = 2 + (-7)i$ clarifies the situation: the coefficient multiplying $i$ is $-7$, so $Im(z) = -7$. The sign belongs to the imaginary part, not to the $i$.
+@academic[fact,id:imaginary-part-is-real:The imaginary part is a real number
+The name suggests that the imaginary part of $z$ is imaginary. It is not: for $z = a + bi$, $\\operatorname{Im} z = b$, a real number, just like $\\operatorname{Re} z = a$. The $i$ is not part of it.
+---
+builton: Real part | /complex-numbers/definitions#real_part
+builton: Imaginary part | /complex-numbers/definitions#imaginary_part
+summary: $\\operatorname{Re} z$ and $\\operatorname{Im} z$ are real numbers.
+===
+The confusion intensifies with negative imaginary parts. Given $z = 2 - 7i$, students often struggle with whether the imaginary part is $-7$ or $7$. Writing the number in strict standard form as $z = 2 + (-7)i$ clarifies the situation: the coefficient multiplying $i$ is $-7$, so $Im(z) = -7$. The sign belongs to the imaginary part, not to the $i$.]@
 
 A reliable rule of thumb: when identifying the imaginary part of any complex number, mentally rewrite it in the form $a + bi$ and read off whatever real number occupies the position directly before $i$. That number — complete with its sign, whether integer, fraction, or irrational — constitutes the imaginary part. The $i$ merely marks the location; it never participates in the answer to "what is $Im(z)$?"`,
   after: ``,

@@ -849,6 +849,12 @@ import IdentitySheet from '@/app/components/infographics/linear-algebra/Identity
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "The characteristic equation det(A − λI) = 0 turns the eigenvalue problem into a polynomial. The page derives it, computes the characteristic polynomial for 2×2, 3×3 and larger matrices, explains algebraic multiplicity, finds eigenvectors once the eigenvalues are known, and covers the Cayley-Hamilton theorem and similarity invariance.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="6" width="64" height="68" rx="4" fill="#ffffff" stroke="#185FA5" stroke-width="1.2"/><rect x="12" y="12" width="56" height="11" rx="2" fill="#E6F1FB"/><text x="40" y="20" font-family="Georgia,serif" font-size="6.3" fill="#042C53" text-anchor="middle" font-style="italic">det(A &#8722; &#955;I) = 0</text><rect x="12" y="27" width="56" height="11" rx="2" fill="#FDF0D5"/><text x="40" y="35" font-family="Georgia,serif" font-size="5.0" fill="#042C53" text-anchor="middle" font-style="italic">&#955;&#178; &#8722; (tr A)&#955; + det A = 0</text><rect x="12" y="42" width="56" height="11" rx="2" fill="#E6F1FB"/><text x="40" y="50" font-family="Georgia,serif" font-size="6.3" fill="#042C53" text-anchor="middle" font-style="italic">&#955;&#8321; + &#955;&#8322; = tr A</text><rect x="12" y="57" width="56" height="11" rx="2" fill="#FDF0D5"/><text x="40" y="65" font-family="Georgia,serif" font-size="6.3" fill="#042C53" text-anchor="middle" font-style="italic">&#955;&#8321;&#955;&#8322; = det A</text></svg>`,
+}
+
 // FeatureMatrix 2026-11-18: replaces the table obj5Table (matrix structure and how to find its eigenvalues); rows, wording and the link taken from the table; the Method tag restates the kind of work each row names.
 const fm_eigenvalueByStructure = {
   theme: { title: '#06357A', navy: '#06357A', blue: '#2563EB', bar: '#2563EB', tagInk: '#06357A', sparkLine: '#06357A' },
@@ -1675,7 +1681,8 @@ const schemas = {
       href: '/linear-algebra/visual-tools/eigenvalues-eigenvectors',
       linkText: 'eigenvalues and eigenvectors visualizer',
     }),
-  };  // TheoremCard data (cayley-hamilton-apply); every fact is from the section text
+  };
+  // TheoremCard data (cayley-hamilton-apply); every fact is from the section text
   const cayleyHamiltonApply = {
     header: { kicker: 'Characteristic equation', title: 'The Cayley–Hamilton Theorem', lede: 'Every square matrix satisfies its own characteristic polynomial.' },
     theorem: {
@@ -1975,7 +1982,8 @@ export default function CharacteristicEquationPage({ pageTheorems, findEigenvect
         title:sectionsContent.obj8.title,
         link:sectionsContent.obj8.link,
         content:[
-          sectionsContent.obj8.content,          <DiagramFrame
+          sectionsContent.obj8.content,
+          <DiagramFrame
             key={'obj8-theorem'}
             id="cayley-hamilton-apply"
             title="Cayley–Hamilton, applied"

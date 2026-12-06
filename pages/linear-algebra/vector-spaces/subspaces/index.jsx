@@ -825,6 +825,12 @@ import IdentitySheet from '@/app/components/infographics/linear-algebra/Identity
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import Taxonomy from '@/app/components/infographics/Taxonomy/Taxonomy'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "A subspace is a vector space inside another one. The page gives the definition and the subspace test, the trivial subspaces, all subspaces of R² and R³, the null, column and row spaces as subspaces, subspaces built from operations, and when a solution set is a subspace.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="64" height="48" rx="4" fill="#E6F1FB" stroke="#185FA5" stroke-width="1"/><text x="14" y="17" font-family="Georgia,serif" font-size="7" fill="#185FA5" text-anchor="middle" font-style="italic">V</text><ellipse cx="44" cy="34" rx="18" ry="12" fill="#FDF0D5" stroke="#854F0B" stroke-width="1.1"/><text x="44" y="36" font-family="Georgia,serif" font-size="8" fill="#854F0B" text-anchor="middle" font-style="italic">W</text><circle cx="44" cy="44" r="1.6" fill="#042C53"/><text x="40" y="70" font-family="Georgia,serif" font-size="6.2" fill="#185FA5" text-anchor="middle">a space inside a space</text></svg>`,
+}
+
 const tx_subspacesByDimension = {
   theme: { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' },
   scale: {

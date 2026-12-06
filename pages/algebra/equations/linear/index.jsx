@@ -18,6 +18,12 @@ import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "Linear equations, the foundation of all equation solving. The page covers the standard form ax + b = 0 and the properties of equality, single-step and multi-step solving, equations with parentheses, fractions and decimals, special cases with no solution or infinitely many, and literal equations and formulas.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="18" font-family="Georgia,serif" font-size="9" fill="#042C53" text-anchor="middle" font-style="italic">2x + 3 = 11</text><text x="40" y="32" font-family="Georgia,serif" font-size="9" fill="#042C53" text-anchor="middle" font-style="italic">2x = 8</text><text x="40" y="46" font-family="Georgia,serif" font-size="10" fill="#854F0B" text-anchor="middle" font-style="italic">x = 4</text><text x="40" y="68" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle">undo step by step</text></svg>`,
+}
+
 // FormulaSheet (card) 2026-11-19: replaces the table obj3Table (multi-step linear equations: step, action, example); actions and examples taken from the table.
 const linearEquationStepsCard = {
   columns: [

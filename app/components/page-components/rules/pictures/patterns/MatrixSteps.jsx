@@ -47,7 +47,14 @@ const highlight = (m) => {
   return list;
 };
 
+// Cells holding text (e.g. "x³ + 2x") get wider, so the text stays inside its box.
+const cellSizeFor = (row) => {
+  const longest = Math.max(0, ...(row.matrices || []).flatMap((m) => (m.data || []).flat().map((v) => String(v).length)));
+  return longest > 3 ? { w: Math.round(Math.max(44, longest * 8.5 + 16)) } : undefined;
+};
+
 const toSpec = (row) => ({
+  cellSize: cellSizeFor(row),
   matrices: (row.matrices || []).map((m) => ({
     name: m.name,
     data: m.data,

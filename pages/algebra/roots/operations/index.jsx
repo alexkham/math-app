@@ -18,6 +18,12 @@ import { tableHeaders } from '@/app/styles/theme'
 import DecisionBox from '@/app/components/infographics/DecisionMaker/DecisionBox'
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "How to add, subtract, multiply and divide radicals. The page covers like radicals, multiplying radicals with the same and with different indices, dividing radicals, conjugates, expanding products and squaring radical expressions, with an overall strategy for combining them.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="22" font-family="Georgia,serif" font-size="10" fill="#042C53" text-anchor="middle" font-style="italic">2&#8730;3 + 5&#8730;3</text><text x="40" y="36" font-family="Georgia,serif" font-size="10" fill="#854F0B" text-anchor="middle" font-style="italic">= 7&#8730;3</text><text x="40" y="54" font-family="Georgia,serif" font-size="9" fill="#042C53" text-anchor="middle" font-style="italic">&#8730;2 &#183; &#8730;8 = 4</text><text x="40" y="70" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle">like radicals only</text></svg>`,
+}
+
 // FeatureMatrix 2026-11-14: replaces the table obj6Table ("Conjugates"); converted from the table's own cells.
 const fm_obj6Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Pattern","features":[{"id":"c1","name":"Conjugate","type":"text"},{"id":"c2","name":"Product (radical eliminated)","type":"text"},{"id":"c3","name":"Numerical example","type":"text"}],"items":[{"id":"r1","name":"a + √b","values":{"c1":"a − √b","c2":"a² − b","c3":"(3 + √2)(3 − √2) = 7"}},{"id":"r2","name":"√a + √b","values":{"c1":"√a − √b","c2":"a − b","c3":"(√7 + √3)(√7 − √3) = 4"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'

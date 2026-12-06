@@ -14,7 +14,7 @@ A matrix is drawn as a grid of cells with its real shape.
 
 Exports: `MatrixGrid`, `MatrixName`, `Transposed`, `CELL`, `MATRIX_COLORS`, `PICTURE_INK`, `PICTURE_MUTED`, `PICTURE_SERIF`.
 
-Used by: `../ProductRoutes.jsx`, `../TransposeTwice.jsx`, `../SumRoutes.jsx`, `../SumShape.jsx`, `../PowerGrouping.jsx`, `../ElementaryFactors.jsx`, `../SquareProduct.jsx`, `../PivotFreeColumns.jsx`, `../AreaScaling.jsx`, `../PlaneVectors.jsx`, `../ProductLine.jsx`, `../IdentitySides.jsx`, `../AssociativeRoutes.jsx`, `../RowOperationRoutes.jsx`, `../DiagonalScaling.jsx`, `../ZeroLineSingular.jsx`, `../ColumnCombination.jsx`, `../EchelonRows.jsx`.
+Used by: `../ProductRoutes.jsx`, `../TransposeTwice.jsx`, `../SumRoutes.jsx`, `../SumShape.jsx`, `../PowerGrouping.jsx`, `../ElementaryFactors.jsx`, `../SquareProduct.jsx`, `../PivotFreeColumns.jsx`, `../AreaScaling.jsx`, `../PlaneVectors.jsx`, `../ProductLine.jsx`, `../IdentitySides.jsx`, `../AssociativeRoutes.jsx`, `../RowOperationRoutes.jsx`, `../DiagonalScaling.jsx`, `../ZeroLineSingular.jsx`, `../ColumnCombination.jsx`, `../EchelonRows.jsx`, `../FunctionGraph.jsx`, `../ModClock.jsx`, `../NumberLine.jsx`.
 
 ## Numbers in steps (`MatrixSteps.jsx`)
 

@@ -586,6 +586,7 @@ The bounds are worth stating in general. $E(X)$ can never leave the interval $[1
     },
 
     'discrete': {
+      hubDescription: "An interactive view of the expected value of a discrete distribution. Move the probability sliders and watch E[X] update, with the formula, a bar chart of the PMF and a breakdown of how much each value contributes to the total.",
       component: 'DiscreteExpectedValueVisualization',
       title: "Discrete Expected Value Calculator & Visualizer | Learn Math Class",
       description: "Interactive discrete expected value visualization with adjustable probability sliders. See E[X] formula, bar chart, and contribution breakdown for PMF.",

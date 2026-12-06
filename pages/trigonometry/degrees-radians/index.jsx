@@ -1313,6 +1313,12 @@ import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "The two systems for measuring angles and how to move between them. The page covers degree and radian measure, converting between the two, arc length and sector area in radians, angles in standard position, coterminal angles, and complementary and supplementary angles.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="34" r="24" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.2"/><line x1="40" y1="34" x2="64" y2="34" stroke="#185FA5" stroke-width="1.2" stroke-linecap="round"/><line x1="40" y1="34" x2="52.0" y2="13.215390309173472" stroke="#185FA5" stroke-width="1.2" stroke-linecap="round"/><path d="M50 34 A10 10 0 0 0 45.0 25.3" fill="none" stroke="#854F0B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="56" y="29" font-family="Georgia,serif" font-size="6.5" fill="#854F0B" text-anchor="middle" font-style="italic">60&#176;</text><text x="40" y="72" font-family="Georgia,serif" font-size="9" fill="#042C53" text-anchor="middle" font-style="italic">180&#176; = &#960; rad</text></svg>`,
+}
+
 // FormulaSheet (tiles) 2026-11-19: replaces the table obj3Table (common angles: degrees, radians); the seventeen pairs come from the table.
 const commonAngleTiles = {
   items: [

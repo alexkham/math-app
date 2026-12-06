@@ -888,9 +888,18 @@ import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMa
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "How to add, subtract, multiply and divide complex numbers, both in the form a + bi and in polar form. Each operation comes with step-by-step examples, including the conjugate method for division and the multiplicative inverse, followed by the properties of complex arithmetic and the common pitfalls.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="36.0" x2="72" y2="36.0" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40.0" y1="6" x2="40.0" y2="66" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><text x="71" y="34.0" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="end">Re</text><text x="42.0" y="10" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="start">Im</text><polygon points="40,36 63.400000000000006,28.8 70.6,7.199999999999999 47.2,14.400000000000002" fill="#E6F1FB" stroke="none"/><line x1="40" y1="36" x2="63.400000000000006" y2="28.8" stroke="#185FA5" stroke-width="1.4" stroke-linecap="round"/><line x1="40" y1="36" x2="47.2" y2="14.400000000000002" stroke="#185FA5" stroke-width="1.4" stroke-linecap="round"/><line x1="63.400000000000006" y1="28.8" x2="70.6" y2="7.199999999999999" stroke="#9DB8D6" stroke-width="0.9" stroke-dasharray="2,1.5" stroke-linecap="round"/><line x1="47.2" y1="14.400000000000002" x2="70.6" y2="7.199999999999999" stroke="#9DB8D6" stroke-width="0.9" stroke-dasharray="2,1.5" stroke-linecap="round"/><line x1="40" y1="36" x2="70.6" y2="7.199999999999999" stroke="#854F0B" stroke-width="1.6" stroke-linecap="round"/><circle cx="70.6" cy="7.199999999999999" r="2.4" fill="#854F0B"/><text x="40" y="76" font-family="Georgia,serif" font-size="9" fill="#042C53" text-anchor="middle">+  &#8722;  &#215;  &#247;</text></svg>`,
+}
+
 // FeatureMatrix 2026-11-14: replaces the table obj7Table ("Common Pitfalls and Tips"); converted from the table's own cells.
 const fm_obj7Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Pitfall","features":[{"id":"c1","name":"Wrong","type":"text"},{"id":"c2","name":"Correct","type":"text"},{"id":"c3","name":"Why","type":"text"}],"items":[{"id":"r1","name":"Forgetting i² = −1","values":{"c1":"(2i)(3i) = 6i² = 6","c2":"(2i)(3i) = 6i² = −6","c3":"every i² must be replaced with −1"}},{"id":"r2","name":"Sign error in subtraction","values":{"c1":"(5 + 3i) − (2 − 4i) = 3 − i","c2":"(5 + 3i) − (2 − 4i) = 3 + 7i","c3":"distribute the minus across both real and imaginary parts"}},{"id":"r3","name":"Leaving a complex denominator","values":{"c1":"(3 + 2i) ⁄ (1 + i) as final answer","c2":"multiply by conjugate → 5⁄2 − (1⁄2)i","c3":"standard form a + bi requires a real denominator"}},{"id":"r4","name":"Confusing conjugate with negative","values":{"c1":"conjugate of 3 + 2i is −3 − 2i","c2":"conjugate of 3 + 2i is 3 − 2i","c3":"conjugation flips the imaginary sign only; negation flips both"}},{"id":"r5","name":"Dividing by zero","values":{"c1":"z ⁄ 0 treated as some value","c2":"z ⁄ 0 is undefined","c3":"0 has no multiplicative inverse in ℂ (or ℝ)"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
 import SkillsToLearn from '@/app/components/infographics/SkillsToLearn/SkillsToLearn'
 import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
@@ -938,6 +947,8 @@ const skillsToLearn = {
 
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/complex-numbers/operations')
 
  const keyWords = [
   "complex number operations",
@@ -1347,7 +1358,8 @@ Multiplication distributes over sums, enabling expansion of products and factori
     obj6: {
   title: `The Multiplicative Inverse`,
   before: ``,
-  content: `@academic[rule_theorem_plain:Every nonzero complex number possesses a multiplicative inverse — a number that multiplies with it to produce $1$.]@
+  content: ``,
+  contentAfterRule1: `
 
 Finding this inverse employs the same conjugate technique used for division.
 
@@ -1722,6 +1734,7 @@ const schemas = {
 
   return {
   props:{
+    pageTheorems,
     complexQuotientSteps,
     formulaSummaryData,
     pitfallData,
@@ -1749,7 +1762,9 @@ const schemas = {
 
 
 
-export default function OperationsPage({ complexQuotientSteps, formulaSummaryData, pitfallData,complexOpTree, 
+const THEOREM_COMPONENTS = { MatrixSteps, PlaneVectors }
+
+export default function OperationsPage({ pageTheorems, complexQuotientSteps, formulaSummaryData, pitfallData,complexOpTree, 
   seoData,
   sectionsContent,
   introContent,
@@ -1931,6 +1946,8 @@ Leaving $-3i^2$ as $-3$ in the expansion of $(2 + 3i)(4 - i)$ gives $8 - 2i + 12
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-inverse-formula'} id="inverse-formula" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule1,
         ]
     },
     {

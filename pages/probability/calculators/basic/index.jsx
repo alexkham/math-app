@@ -453,6 +453,12 @@ import ToolDemoPlayer from '@/app/components/demo-player/ToolDemoPlayer'
 import { processContent } from '@/app/utils/contentProcessor'
 import ToolLinks from '@/app/components/graph-studio/pages/ToolLinks.jsx'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  name: "Basic Probability Calculators",
+  hubDescription: "Two basic probability calculators in one place: the single event calculator for P(A), its complement and odds, and the two independent events calculator for P(A and B) and P(A or B). The page also explains the types of probability calculators and helps you choose the right one.",
+}
+
 // the two calculators of the frame (module scope, so the frame's tab state is not reset by a re-render)
 const BASIC_COMPONENTS = [
   { id: 1, name: 'Single Event Probability Calculator', slug: 'single-event', key: 'single-event', component: SingleEventProbabilityCalculator },

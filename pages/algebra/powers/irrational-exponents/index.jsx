@@ -17,6 +17,12 @@ import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
 import NestedContainment from '@/app/components/infographics/NestedContainment/NestedContainment'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "What a power like 2^π means. The page builds irrational exponents from rational approximations, explains why this works and why the base must be positive, and shows that all the laws of exponents still hold, completing the picture of real exponents.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="22" font-family="Georgia,serif" font-size="14" fill="#042C53" text-anchor="middle" font-style="italic">2&#960;</text><text x="40" y="42" font-family="Georgia,serif" font-size="7.5" fill="#042C53" text-anchor="middle" font-style="italic">2&#179;&#183;&#185; &lt; 2&#960; &lt; 2&#179;&#183;&#178;</text><text x="40" y="56" font-family="Georgia,serif" font-size="7" fill="#185FA5" text-anchor="middle" font-style="italic">2&#179;&#183;&#185;, 2&#179;&#183;&#185;&#8308;, 2&#179;&#183;&#185;&#8308;&#185;</text><text x="40" y="72" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">limit of rational powers</text></svg>`,
+}
+
 // FeatureMatrix 2026-11-14: replaces the table obj2Table ("Intuition Through Approximation"); converted from the table's own cells.
 const fm_obj2Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Lower bound for π","features":[{"id":"c1","name":"Upper bound for π","type":"text"},{"id":"c2","name":"2$^{lower}$","type":"text"},{"id":"c3","name":"2$^{upper}$","type":"text"},{"id":"c4","name":"Bracket width on 2$^{π}$","type":"text"}],"items":[{"id":"r1","name":"3","values":{"c1":"4","c2":"8","c3":"16","c4":"8"}},{"id":"r2","name":"3.1","values":{"c1":"3.2","c2":"≈ 8.574","c3":"≈ 9.190","c4":"≈ 0.62"}},{"id":"r3","name":"3.14","values":{"c1":"3.15","c2":"≈ 8.815","c3":"≈ 8.877","c4":"≈ 0.06"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'

@@ -1056,9 +1056,18 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import setTheoryNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/set-theory'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
 import SpecialCases from '@/app/components/infographics/SpecialCases/SpecialCases'
+
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "Containment between sets: subsets, proper subsets and supersets, with their notation. The page shows how to count the subsets of a set with 2ⁿ, builds the power set step by step, and lists the common pitfalls such as mixing up membership and containment.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="32" r="24" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.2"/><circle cx="46" cy="36" r="11" fill="#FDF0D5" stroke="#854F0B" stroke-width="1.1"/><text x="26" y="22" font-family="Georgia,serif" font-size="9" fill="#042C53" text-anchor="middle" font-style="italic">A</text><text x="46" y="39" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">B</text><text x="40" y="68" font-family="Georgia,serif" font-size="10" fill="#042C53" text-anchor="middle" font-style="italic">B &#8838; A</text><text x="40" y="77" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">2&#8319; subsets</text></svg>`,
+}
 
 // FeatureMatrix 2026-11-14: replaces the table obj4Table ("Number of Subsets"); converted from the table's own cells.
 const fm_obj4Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"n = |A|","features":[{"id":"c1","name":"Total subsets (2ⁿ)","type":"text"},{"id":"c2","name":"Proper subsets (2ⁿ − 1)","type":"text"}],"items":[{"id":"r1","name":"0","values":{"c1":"1","c2":"0"}},{"id":"r2","name":"1","values":{"c1":"2","c2":"1"}},{"id":"r3","name":"2","values":{"c1":"4","c2":"3"}},{"id":"r4","name":"3","values":{"c1":"8","c2":"7"}},{"id":"r5","name":"4","values":{"c1":"16","c2":"15"}},{"id":"r6","name":"5","values":{"c1":"32","c2":"31"}},{"id":"r7","name":"10","values":{"c1":"1,024","c2":"1,023"}}]};
@@ -1090,6 +1099,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/set-theory/subsets')
 const keyWords = [
   "subsets",
   "proper subset",
@@ -1493,7 +1504,8 @@ The distinction matters: $\\{1, 2\\} \\subseteq \\{1, 2\\}$ is true, but $\\{1, 
 
 If $A = \\{a, b\\}$ and $B = \\{a, b, c\\}$, then $A \\subset B$ because $c \\in B$ but $c \\notin A$.
 
-@academic[rule_corollary_plain:The empty set satisfies $\\emptyset \\subset A$ for every non-empty set $A$, since $\\emptyset \\subseteq A$ and $\\emptyset \\neq A$.]@
+`,
+  contentAfterRule1: `
 
 However, $\\emptyset \\subset \\emptyset$ is false because $\\emptyset = \\emptyset$.`,
     afterCases: `@academic[punchline:A proper subset must leave out at least one element, so no set is a proper subset of itself.]@
@@ -1537,8 +1549,8 @@ Each link in the chain passes the subset test from the first section. Every natu
   obj4: {
     title: `Number of Subsets`,
     content: `
-A set with $n$ elements has exactly $2^n$ subsets. This count includes both the empty set and the set itself.
-
+A set with $n$ elements has exactly $2^n$ subsets. This count includes both the empty set and the set itself.`,
+  contentAfterRule2: `
 The reasoning is straightforward: for each element, there are two choices — include it in the subset or exclude it. With $n$ elements, this gives:
 
 @academic[formula_callout:Number of Subsets
@@ -1585,7 +1597,8 @@ For $A = \\{1, 2\\}$, the power set is:
 @academic[formula_callout:Power Set
 $$\\mathcal{P}(\\{1, 2\\}) = \\{\\emptyset, \\{1\\}, \\{2\\}, \\{1, 2\\}\\}$$]@
 
-@academic[rule_corollary_plain:The empty set and $A$ itself are always elements of $\\mathcal{P}(A)$.]@
+`,
+  contentAfterRule3: `
 
 The [cardinality](!/set-theory/cardinality) of the power set follows directly from subset counting:
 
@@ -1917,6 +1930,7 @@ const schemas = {
 
   return {
   props: {
+    pageTheorems,
     specialCasesData,
     formulaSummaryData,
     pitfallData,
@@ -1940,7 +1954,9 @@ const schemas = {
    }
 
 
-export default function SubsetsPage({ specialCasesData, formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj4Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { MatrixSteps, VennRegions }
+
+export default function SubsetsPage({ pageTheorems,  specialCasesData, formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj4Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -2038,6 +2054,8 @@ The claim is checked the way the candidates above were: take the set on the left
         link:sectionsContent.obj1.link,
         content:[
           <ConceptIntro key={'obj1-intro'} data={conceptIntro} />,
+          <Theorem key={'thm-subset-properties'} id="subset-properties" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-empty-set-and-universal-bounds'} id="empty-set-and-universal-bounds" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to check whether one set is a subset of another](!/set-theory/methods/subset-check) →@`,
         ]
     },
@@ -2047,6 +2065,8 @@ The claim is checked the way the candidates above were: take the set on the left
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-empty-set-proper-subset'} id="empty-set-proper-subset" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
           <DiagramFrame
             key={'special-cases-proper-subset-edge-cases'}
             id="proper-subset-edge-cases"
@@ -2077,6 +2097,8 @@ The claim is checked the way the candidates above were: take the set on the left
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-number-of-subsets'} id="number-of-subsets" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule2,
           <div key={'unit-subsetChoices'} dangerouslySetInnerHTML={{ __html: demoUnits.subsetChoices }} />,
           `Adding one more element doubles the tree, which is why the count doubles with every element: $2^{n+1} = 2 \\cdot 2^n$.`,
           `
@@ -2105,6 +2127,8 @@ The two columns of the table differ by exactly $1$ in every row, because a set h
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-power-set-contains-empty-and-whole'} id="power-set-contains-empty-and-whole" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule3,
           <div key={'unit-powerSet'} dangerouslySetInnerHTML={{ __html: demoUnits.powerSet }} />,
           `Every node in that diagram is a subset of $A$ and an element of $\\mathcal{P}(A)$ at once — the power set turns containment into membership.`,
           `@academic[pitfall,aside:true,width:35%:Leaving the braces off the singletons

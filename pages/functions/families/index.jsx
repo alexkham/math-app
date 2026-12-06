@@ -1645,6 +1645,12 @@ import Hierarchy from '@/app/components/infographics/Hierarchy/Hierarchy'
 import TaxonomyOutline from '@/app/components/infographics/TaxonomyOutline/TaxonomyOutline'
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "A tour of the major function families: constant, linear, quadratic, cubic and higher polynomials, rational, radical, absolute value, step, exponential and logarithmic functions. For each family you see its formula, graph shape and key properties, and how to tell the families apart.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="4" width="32" height="30" rx="3" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.8"/><path d="M8.0 28.0 L8.3 27.7 L8.7 27.4 L9.0 27.2 L9.4 26.9 L9.8 26.6 L10.1 26.4 L10.5 26.1 L10.8 25.8 L11.1 25.5 L11.5 25.2 L11.9 25.0 L12.2 24.7 L12.5 24.4 L12.9 24.1 L13.2 23.9 L13.6 23.6 L14.0 23.3 L14.3 23.1 L14.6 22.8 L15.0 22.5 L15.4 22.2 L15.7 21.9 L16.0 21.7 L16.4 21.4 L16.8 21.1 L17.1 20.9 L17.5 20.6 L17.8 20.3 L18.1 20.0 L18.5 19.8 L18.9 19.5 L19.2 19.2 L19.5 18.9 L19.9 18.6 L20.2 18.4 L20.6 18.1 L21.0 17.8 L21.3 17.6 L21.6 17.3 L22.0 17.0 L22.3 16.7 L22.7 16.4 L23.0 16.2 L23.4 15.9 L23.8 15.6 L24.1 15.4 L24.4 15.1 L24.8 14.8 L25.2 14.5 L25.5 14.2 L25.8 14.0 L26.2 13.7 L26.6 13.4 L26.9 13.1 L27.2 12.9 L27.6 12.6 L27.9 12.3 L28.3 12.1 L28.7 11.8 L29.0 11.5 L29.3 11.2 L29.7 10.9 L30.1 10.7 L30.4 10.4 L30.8 10.1 L31.1 9.9 L31.4 9.6 L31.8 9.3 L32.2 9.0 L32.5 8.8 L32.8 8.5 L33.2 8.2 L33.5 7.9 L33.9 7.6 L34.2 7.4 L34.6 7.1 L35.0 6.8 L35.3 6.6 L35.7 6.3 L36.0 6.0" fill="none" stroke="#185FA5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="22" y="33" font-family="Georgia,serif" font-size="4.8" fill="#185FA5" text-anchor="middle">linear</text><rect x="42" y="4" width="32" height="30" rx="3" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.8"/><path d="M44.0 2.0 L44.4 2.0 L44.7 2.6 L45.0 3.7 L45.4 4.7 L45.8 5.7 L46.1 6.6 L46.5 7.5 L46.8 8.4 L47.1 9.3 L47.5 10.1 L47.9 10.9 L48.2 11.7 L48.5 12.5 L48.9 13.2 L49.2 13.9 L49.6 14.6 L50.0 15.2 L50.3 15.8 L50.6 16.4 L51.0 17.0 L51.4 17.5 L51.7 18.0 L52.0 18.5 L52.4 19.0 L52.8 19.4 L53.1 19.8 L53.5 20.2 L53.8 20.5 L54.1 20.8 L54.5 21.1 L54.9 21.4 L55.2 21.6 L55.5 21.8 L55.9 22.0 L56.2 22.2 L56.6 22.3 L57.0 22.4 L57.3 22.4 L57.6 22.5 L58.0 22.5 L58.3 22.5 L58.7 22.4 L59.0 22.4 L59.4 22.3 L59.8 22.2 L60.1 22.0 L60.5 21.8 L60.8 21.6 L61.2 21.4 L61.5 21.1 L61.8 20.8 L62.2 20.5 L62.5 20.2 L62.9 19.8 L63.2 19.4 L63.6 19.0 L64.0 18.5 L64.3 18.0 L64.7 17.5 L65.0 17.0 L65.3 16.4 L65.7 15.8 L66.0 15.2 L66.4 14.6 L66.8 13.9 L67.1 13.2 L67.5 12.5 L67.8 11.7 L68.2 10.9 L68.5 10.1 L68.8 9.3 L69.2 8.4 L69.5 7.5 L69.9 6.6 L70.2 5.7 L70.6 4.7 L71.0 3.7 L71.3 2.6 L71.7 2.0 L72.0 2.0" fill="none" stroke="#854F0B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="58" y="33" font-family="Georgia,serif" font-size="4.8" fill="#185FA5" text-anchor="middle">quadratic</text><rect x="6" y="40" width="32" height="30" rx="3" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.8"/><path d="M8.0 55.1 L8.3 55.0 L8.7 55.0 L9.0 55.0 L9.4 55.0 L9.8 54.9 L10.1 54.9 L10.5 54.9 L10.8 54.8 L11.1 54.8 L11.5 54.8 L11.9 54.7 L12.2 54.7 L12.5 54.7 L12.9 54.6 L13.2 54.6 L13.6 54.6 L14.0 54.5 L14.3 54.5 L14.6 54.4 L15.0 54.4 L15.4 54.3 L15.7 54.3 L16.0 54.2 L16.4 54.2 L16.8 54.1 L17.1 54.1 L17.5 54.0 L17.8 53.9 L18.1 53.9 L18.5 53.8 L18.9 53.7 L19.2 53.7 L19.5 53.6 L19.9 53.5 L20.2 53.4 L20.6 53.4 L21.0 53.3 L21.3 53.2 L21.6 53.1 L22.0 53.0 L22.3 52.9 L22.7 52.8 L23.0 52.7 L23.4 52.6 L23.8 52.5 L24.1 52.4 L24.4 52.2 L24.8 52.1 L25.2 52.0 L25.5 51.9 L25.8 51.7 L26.2 51.6 L26.6 51.4 L26.9 51.3 L27.2 51.1 L27.6 51.0 L27.9 50.8 L28.3 50.6 L28.7 50.4 L29.0 50.2 L29.3 50.1 L29.7 49.9 L30.1 49.6 L30.4 49.4 L30.8 49.2 L31.1 49.0 L31.4 48.7 L31.8 48.5 L32.2 48.2 L32.5 48.0 L32.8 47.7 L33.2 47.4 L33.5 47.1 L33.9 46.8 L34.2 46.5 L34.6 46.2 L35.0 45.8 L35.3 45.5 L35.7 45.1 L36.0 44.8" fill="none" stroke="#27500A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="22" y="69" font-family="Georgia,serif" font-size="4.8" fill="#185FA5" text-anchor="middle">exponential</text><rect x="42" y="40" width="32" height="30" rx="3" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.8"/><path d="M44.0 55.8 L44.4 55.8 L44.7 55.9 L45.0 56.0 L45.4 56.1 L45.8 56.1 L46.1 56.2 L46.5 56.3 L46.8 56.4 L47.1 56.5 L47.5 56.7 L47.9 56.8 L48.2 56.9 L48.5 57.1 L48.9 57.2 L49.2 57.4 L49.6 57.6 L50.0 57.8 L50.3 58.0 L50.6 58.2 L51.0 58.5 L51.4 58.8 L51.7 59.1 L52.0 59.5 L52.4 59.9 L52.8 60.3 L53.1 60.9 L53.5 61.5 L53.8 62.2 L54.1 63.0 L54.5 64.0 L54.9 65.2 L55.2 66.8 L55.5 68.0" fill="none" stroke="#0C447C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M60.5 38.0 L60.8 39.2 L61.2 40.8 L61.5 42.0 L61.8 43.0 L62.2 43.8 L62.5 44.5 L62.9 45.1 L63.2 45.7 L63.6 46.1 L64.0 46.5 L64.3 46.9 L64.7 47.2 L65.0 47.5 L65.3 47.8 L65.7 48.0 L66.0 48.2 L66.4 48.4 L66.8 48.6 L67.1 48.8 L67.5 48.9 L67.8 49.1 L68.2 49.2 L68.5 49.3 L68.8 49.5 L69.2 49.6 L69.5 49.7 L69.9 49.8 L70.2 49.9 L70.6 49.9 L71.0 50.0 L71.3 50.1 L71.7 50.2 L72.0 50.2" fill="none" stroke="#0C447C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="58" y="69" font-family="Georgia,serif" font-size="4.8" fill="#185FA5" text-anchor="middle">rational</text></svg>`,
+}
+
 // FeatureMatrix 2026-11-14: replaces the table obj2Table ("Identifying Function Families"); converted from the table's own cells.
 const fm_obj2Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Source","features":[{"id":"c1","name":"What to look for","type":"text"},{"id":"c2","name":"Family-specific clues","type":"text"}],"items":[{"id":"r1","name":"Equation","values":{"c1":"the defining algebraic operation or structure","c2":"x in the exponent → exponential; x under a radical → radical; ratio of polynomials → rational; highest power of x = n → polynomial of degree n"}},{"id":"r2","name":"Graph","values":{"c1":"overall shape and key features","c2":"straight line → linear; parabola → quadratic; S-curve → cubic; periodic wave → trigonometric; asymptotes → rational or exponential"}},{"id":"r3","name":"Table of values","values":{"c1":"how outputs change as inputs step uniformly","c2":"constant differences between outputs → linear; constant ratios → exponential; symmetric pattern around a center → quadratic"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
@@ -1685,7 +1691,14 @@ const skillsToLearn = {
   hub: { href: "/functions/methods", label: "All functions methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/functions/families')
 
   const keyWords=['function families','parent functions','linear function','quadratic function','exponential function','polynomial functions','rational functions','absolute value function','square root function','types of functions','function classification','logarithmic function','cubic function','radical functions']
 
@@ -2485,7 +2498,8 @@ The $y$-intercept $b$ is the output when $x = 0$ — where the line crosses the 
 
 [Range](!/functions/range): all real numbers (when $m \\neq 0$).
 
-@academic[rule_plain:Linear functions have constant rate of change — the slope.]@
+`,
+  contentAfterRule1: `
 
 Moving one unit right always changes the output by exactly $m$ units.
 
@@ -2521,12 +2535,8 @@ When $a > 0$, the parabola opens upward with a minimum at the vertex. When $a < 
 
 The effect of $a$ shows in a table of values. At $x = 1$ and $x = 2$, the parabola $y = x^2$ has heights $1$ and $4$, while $y = 4x^2$ has heights $4$ and $16$. Each height of $x^2$ is reached by $4x^2$ at half the distance from the axis of symmetry, so its graph looks narrower and climbs faster.
 
-The vertex sits on the axis of symmetry:
-
-@academic[formula_callout:Axis of Symmetry
-$$x = -\\frac{b}{2a}$$
-/functions/formulas#axis_of_symmetry]@
-
+The vertex sits on the axis of symmetry:`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all functions formulas
 /functions/formulas]@
 
@@ -2545,12 +2555,8 @@ Reading the vertex of $f(x) = 2(x + 3)^2 - 1$ as $(3, -1)$ copies the sign shown
 
 Vertex form trades the coefficients $a$, $b$, $c$ for $a$, $h$ and $k$. The parameter $a$ is the same in both forms, so the opening direction and the width carry over unchanged, while $h$ and $k$ place the turning point without any further calculation.
 
-The vertex's coordinates can be recovered from the standard-form coefficients directly:
-
-@academic[formula_callout:Vertex from Coefficients
-$$h = -\\frac{b}{2a}, \\quad k = f(h)$$
-/functions/formulas#vertex_from_coefficients]@
-
+The vertex's coordinates can be recovered from the standard-form coefficients directly:`,
+  contentAfterRule2AfterRule3: `
 @academic[formulas_link:Browse all functions formulas
 /functions/formulas]@
 
@@ -2562,7 +2568,8 @@ Quadratics have an axis of symmetry — the vertical line through the vertex. Th
 
 Zeros (if real) are found by factoring, completing the square, or the quadratic formula.
 
-@academic[rule_plain:The discriminant $b^2 - 4ac$ determines whether there are two, one, or no real zeros.]@
+`,
+  contentAfterRule2AfterRule3AfterRule9: `
 
 The parent quadratic function is $f(x) = x^2$ — vertex at the origin, opening upward.
 
@@ -2582,7 +2589,8 @@ When $a > 0$, the function falls on the far left and rises on the far right. Whe
 
 [Range](!/functions/range): all real numbers.
 
-@academic[rule_theorem_plain:Every cubic has at least one real zero — the S-curve must cross the $x$-axis somewhere.]@
+`,
+  contentAfterRule10: `
 
 It may have one, two, or three real zeros depending on its specific coefficients.
 
@@ -2610,7 +2618,8 @@ $$f(x) = a_nx^n + a_{n-1}x^{n-1} + \\cdots + a_1x + a_0, \\quad a_n \\neq 0$$]@
 
 End behavior depends on degree and leading coefficient. Even degree: both ends go the same direction (up if $a_n > 0$, down if $a_n < 0$). Odd degree: ends go opposite directions.
 
-@academic[rule_theorem_plain:A polynomial of degree $n$ has at most $n$ real zeros and at most $n - 1$ turning points.]@
+`,
+  contentAfterRule11: `
 
 Degree $4$ (quartic): up to four zeros, up to three turning points, W-shape or M-shape possible.
 
@@ -2633,12 +2642,8 @@ $$f(x) = \\frac{P(x)}{Q(x)}$$]@
 
 The [domain](!/functions/domain) excludes values where $Q(x) = 0$. These exclusions create vertical asymptotes or holes.
 
-Vertical asymptotes occur where the denominator vanishes but the numerator does not. Formally:
-
-@academic[formula_callout:Vertical Asymptote Rational
-$$x = a \\quad \\text{where } Q(a) = 0 \\text{ and } P(a) \\neq 0$$
-/functions/formulas#vertical_asymptote_rational]@
-
+Vertical asymptotes occur where the denominator vanishes but the numerator does not. Formally:`,
+  contentAfterRule4: `
 @academic[formulas_link:Browse all functions formulas
 /functions/formulas]@
 
@@ -2646,25 +2651,18 @@ The function approaches $\\pm\\infty$ near these values.
 
 Holes (removable discontinuities) occur where $P$ and $Q$ share a common factor that cancels completely from the denominator (if the factor appears more times in $Q$, as in $\\frac{x}{x^2}$, a vertical asymptote remains instead). At a hole the graph has a gap.
 
-Horizontal asymptotes describe end behavior. When the degrees of numerator and denominator are equal, the asymptote sits at the ratio of leading coefficients:
-
-@academic[formula_callout:Horizontal Asymptote Equal Degree
-$$y = \\frac{a_n}{b_m} \\quad \\text{when } \\deg P = \\deg Q$$
-/functions/formulas#horizontal_asymptote_equal_degree]@
-
+Horizontal asymptotes describe end behavior. When the degrees of numerator and denominator are equal, the asymptote sits at the ratio of leading coefficients:`,
+  contentAfterRule4AfterRule5: `
 @academic[formulas_link:Browse all functions formulas
 /functions/formulas]@
 
-When the numerator's degree is lower than the denominator's, the asymptote is the $x$-axis itself:
-
-@academic[formula_callout:Horizontal Asymptote Numerator Lower
-$$y = 0 \\quad \\text{when } \\deg P < \\deg Q$$
-/functions/formulas#horizontal_asymptote_numerator_lower]@
-
+When the numerator's degree is lower than the denominator's, the asymptote is the $x$-axis itself:`,
+  contentAfterRule4AfterRule5AfterRule6: `
 @academic[formulas_link:Browse all functions formulas
 /functions/formulas]@
 
-@academic[rule_plain:When the numerator's degree exceeds the denominator's, there is no horizontal asymptote — an oblique asymptote appears when the degree difference is exactly $1$.]@
+`,
+  contentAfterRule4AfterRule5AfterRule6AfterRule7: `
 
 @academic[pitfall,aside:true,width:35%:Assuming the asymptote is never crossed
 Assuming $f(x) = \\dfrac{x}{x^2 + 1}$ never meets its horizontal asymptote $y = 0$ fails at once: $f(0) = 0$, so the graph crosses it at the origin. The asymptote fixes only the ends, as $x \\to \\pm\\infty$.
@@ -2706,7 +2704,10 @@ Transformations shift the starting point. For $f(x) = \\sqrt{x - h} + k$, the gr
 
 Unlike the square root, the cube root accepts negative inputs.
 
-@academic[rule_plain:Every real number has a real cube root.]@
+@academic[fact,id:every-real-has-cube-root:Every real number has a cube root
+Negative numbers have no real square roots, so cube roots seem to have the same problem. But a cube keeps the sign: $(-2)^3 = -8$. The function $y^3$ is increasing and takes every real value, so each real number is the cube of exactly one real number.
+---
+summary: $\\sqrt[3]{x}$ is defined for every real $x$.]@
 
 [Domain](!/functions/domain): all real numbers $(-\\infty, \\infty)$.
 
@@ -2806,7 +2807,10 @@ Both functions move a non-integer input to a neighboring integer: the floor to t
 
 Both functions have jump discontinuities at every integer.
 
-@academic[rule_plain:The floor function is continuous from the right; the ceiling function is continuous from the left.]@
+@academic[fact,id:floor-ceiling-one-sided-continuity:Floor and ceiling are continuous from one side
+A function with a jump at every integer seems broken on both sides of it. But $\\lfloor x \\rfloor$ equals $n$ already at $x = n$ and stays $n$ just to the right, so the floor is continuous from the right. The ceiling equals $n$ at $x = n$ and just to the left, so it is continuous from the left.
+---
+summary: Floor: continuous from the right; ceiling: from the left.]@
 
 Applications include rounding, pricing tiers (postage by weight), and converting continuous quantities to discrete categories. Any situation where values snap to fixed levels suggests a step function model.`,
     before: ``,
@@ -2859,7 +2863,8 @@ Key [properties](!/functions/properties): One-to-one. Continuous on its domain. 
 
 Common bases: $\\log_{10}(x) = \\log(x)$ (common logarithm), $\\log_e(x) = \\ln(x)$ (natural logarithm).
 
-@academic[rule_plain:Logarithms convert multiplication to addition: $\\log(ab) = \\log(a) + \\log(b)$.]@
+`,
+  contentAfterRule8: `
 
 @academic[pitfall,aside:true,width:35%:Splitting the log of a sum
 Writing $\\log(10 + 10)$ as $\\log(10) + \\log(10) = 2$ applies the product rule to a sum. In fact $\\log(20) \\approx 1.301$; the value $2$ belongs to $\\log(10 \\cdot 10) = \\log(100)$.
@@ -3331,6 +3336,7 @@ const faqQuestions = {
   }
    return {
       props:{
+        pageTheorems,
     gsFigures,
     formulaSummaryData,
     pitfallData,
@@ -3362,7 +3368,9 @@ const figureTheme = { title: '#06357A', parentBg: '#06357A', accent: '#2563EB', 
 
 const hierarchyTheme = { title: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
-export default function FamiliesPage({ gsFigures, formulaSummaryData, pitfallData,familyOutline, familyGrowthLevels, rationalAsymptoteCases, 
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
+
+export default function FamiliesPage({ pageTheorems,  gsFigures, formulaSummaryData, pitfallData,familyOutline, familyGrowthLevels, rationalAsymptoteCases, 
   seoData,
   sectionsContent,
   introContent,
@@ -3486,6 +3494,8 @@ export default function FamiliesPage({ gsFigures, formulaSummaryData, pitfallDat
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-linear-constant-rate'} id="linear-constant-rate" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule1,
           <div key={'unit-linear'} dangerouslySetInnerHTML={{ __html: demoUnits.linear }} />,
           `A constant function is the slope-0 member of this family: the line lies flat.`,
         ]
@@ -3496,6 +3506,12 @@ export default function FamiliesPage({ gsFigures, formulaSummaryData, pitfallDat
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-quadratic-axis-of-symmetry'} id="quadratic-axis-of-symmetry" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule2,
+          <Theorem key={'thm-quadratic-vertex'} id="quadratic-vertex" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule2AfterRule3,
+          <Theorem key={'thm-discriminant-roots'} id="discriminant-roots" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule2AfterRule3AfterRule9,
                   <div key={'unit-quadratic'} dangerouslySetInnerHTML={{ __html: demoUnits.quadratic }} />,
           `The vertex form makes the axis of symmetry and the extreme value visible in the formula itself.`,
         ]
@@ -3506,6 +3522,8 @@ export default function FamiliesPage({ gsFigures, formulaSummaryData, pitfallDat
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-odd-degree-real-root'} id="odd-degree-real-root" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule10,
           <div key={'unit-cubic'} dangerouslySetInnerHTML={{ __html: demoUnits.cubic }} />,
           `Shrink the 2x term toward 0 and the two turns merge into the single flat point of x³.`,
         ]
@@ -3516,6 +3534,9 @@ export default function FamiliesPage({ gsFigures, formulaSummaryData, pitfallDat
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-at-most-n-roots'} id="at-most-n-roots" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-turning-points-bound'} id="turning-points-bound" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule11,
           `@academic[punchline:The degree caps the zeros and the turns, and together with the leading coefficient's sign it fixes both ends.]@`,
         ]
     },
@@ -3525,6 +3546,14 @@ export default function FamiliesPage({ gsFigures, formulaSummaryData, pitfallDat
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-vertical-asymptote-rational'} id="vertical-asymptote-rational" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule4,
+          <Theorem key={'thm-horizontal-asymptote-equal-degree'} id="horizontal-asymptote-equal-degree" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule4AfterRule5,
+          <Theorem key={'thm-horizontal-asymptote-lower-degree'} id="horizontal-asymptote-lower-degree" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule4AfterRule5AfterRule6,
+          <Theorem key={'thm-no-horizontal-asymptote'} id="no-horizontal-asymptote" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule4AfterRule5AfterRule6AfterRule7,
           <DiagramFrame
             key={'obj8-diagram'}
             id="rational-function-horizontal-asymptote-cases"
@@ -3610,6 +3639,8 @@ export default function FamiliesPage({ gsFigures, formulaSummaryData, pitfallDat
         link:sectionsContent.obj15.link,
         content:[
           sectionsContent.obj15.content,
+          <Theorem key={'thm-log-product-rule'} id="log-product-rule" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj15.contentAfterRule8,
           <div key={'unit-logFamily'} dangerouslySetInnerHTML={{ __html: demoUnits.logFamily }} />,
           `log_b(1) = 0 for every base b: all log graphs pass through (1, 0).`,
         ]

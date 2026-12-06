@@ -1086,9 +1086,20 @@ import partialPermutationDiagrams from '@/app/components/combinatorics/new-visua
 import simpleCombinationDiagrams from '@/app/components/combinatorics/new-visualizers/scenes/simpleCombinationDiagrams'
 import { tableHeaders } from '@/app/styles/theme'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
+
+// Surfaced on the /combinatorics hub via buildSectionData extraction.
+// First match wins: keep this above every other name / hubDescription.
+const hubMeta = {
+  name: "Combinations",
+  hubDescription: "Selections where order does not matter. The page covers simple combinations C(n, r), partitions of n items into groups of fixed sizes, distributions of distinct items into cells, and weak and strong compositions of identical items (stars and bars). Each case comes with its formula, the reasoning behind it, and worked examples.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="5.5" fill="#FAC775" stroke="#854F0B" stroke-width="1"/><circle cx="26" cy="12" r="5.5" fill="#D3D1C7" stroke="#B4B2A9" stroke-width="1"/><circle cx="40" cy="12" r="5.5" fill="#FAC775" stroke="#854F0B" stroke-width="1"/><circle cx="54" cy="12" r="5.5" fill="#D3D1C7" stroke="#B4B2A9" stroke-width="1"/><circle cx="68" cy="12" r="5.5" fill="#FAC775" stroke="#854F0B" stroke-width="1"/><path d="M37 24 L43 24 L40 29 Z" fill="#185FA5"/><text x="16" y="51" font-family="Georgia,serif" font-size="20" fill="#854F0B" text-anchor="middle">{</text><text x="64" y="51" font-family="Georgia,serif" font-size="20" fill="#854F0B" text-anchor="middle">}</text><circle cx="29" cy="44" r="5.5" fill="#FAC775" stroke="#854F0B" stroke-width="1"/><circle cx="40" cy="44" r="5.5" fill="#FAC775" stroke="#854F0B" stroke-width="1"/><circle cx="51" cy="44" r="5.5" fill="#FAC775" stroke="#854F0B" stroke-width="1"/><text x="40" y="72" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">C(5, 3) = 10</text></svg>`,
+}
 
 // FeatureMatrix 2026-11-17: replaces the five-line property table under each counting type (order matters, distinct or identical, select or distribute, cells labeled, empty cells allowed); values taken from each table.
 const scenarioProfileBase = {
@@ -1153,6 +1164,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/combinatorics/combinations')
 
  const keyWords = [
   'combinations',
@@ -1704,12 +1717,8 @@ Unlike other combinations, permutations, etc., partitions don't have a universal
       @span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[Learn more about combinatorial notations and symbols here](!/math-symbols/combinatorics) →@
 
       **Formula**:
-      The total number of partitions into groups is 
-
-@academic[formula_callout:Partition into Groups
-$$\\frac{n!}{n_1! \\, n_2! \\cdots n_k!}, \\quad n_1 + n_2 + \\cdots + n_k = n.$$
-/combinatorics/formulas#partition_into_groups]@
-
+      The total number of partitions into groups is `,
+  afterAfterRule1: `
 @academic[formulas_link:Browse all combinatorics formulas
 /combinatorics/formulas]@
 
@@ -1749,12 +1758,8 @@ A game of bridge starts with exactly this kind of split. The $52$ cards are deal
       @span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[Learn more about combinatorial notations and symbols here](!/math-symbols/combinatorics) →@
 
       **Formula**:
-      The total number of distributions into cells is 
-
-@academic[formula_callout:Distribution into Cells
-$$r^n.$$
-/combinatorics/formulas#distribution_into_cells]@
-
+      The total number of distributions into cells is `,
+  afterAfterRule2: `
 @academic[formulas_link:Browse all combinatorics formulas
 /combinatorics/formulas]@
 
@@ -1795,12 +1800,8 @@ This represents the number of ways to place n identical objects into r labeled b
       @span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[Learn more about combinatorial notations and symbols here](!/math-symbols/combinatorics) →@
 
       **Formula**:
-      The total number of weak compositions is 
-
-@academic[formula_callout:Weak Composition
-$$\\left(\\!\\!\\binom{r}{n}\\!\\!\\right) = \\binom{n + r - 1}{r - 1}.$$
-/combinatorics/formulas#weak_composition]@
-
+      The total number of weak compositions is `,
+  afterAfterRule3: `
 @academic[formulas_link:Browse all combinatorics formulas
 /combinatorics/formulas]@
 
@@ -1844,12 +1845,8 @@ This represents the number of ways to place n identical objects into r labeled b
       @span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[Learn more about combinatorial notations and symbols here](!/math-symbols/combinatorics) →@
 
       **Formula**:
-      The total number of strong compositions is 
-
-@academic[formula_callout:Strong Composition
-$$\\binom{n - 1}{r - 1}.$$
-/combinatorics/formulas#strong_composition]@
-
+      The total number of strong compositions is `,
+  afterAfterRule4: `
 @academic[formulas_link:Browse all combinatorics formulas
 /combinatorics/formulas]@
 
@@ -2113,6 +2110,7 @@ const schemas = {
 
   return {
   props:{
+    pageTheorems,
     formulaSummaryData,
     pitfallData,
     conceptIntroFigures,
@@ -2137,7 +2135,9 @@ const schemas = {
 }
   }
   
-export default function CombinationsPage({ formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, simpleCombinationTable,
+const THEOREM_COMPONENTS = { MatrixSteps, VennRegions }
+
+export default function CombinationsPage({ pageTheorems,  formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, simpleCombinationTable,
   partitionTable, weakCompositionTable, strongCompositionTable, distributionTable,
   combinationsScenariosTableData, faqQuestions, schemas, conceptIntroFigures}) {
 
@@ -2266,6 +2266,7 @@ The $\\binom{n}{r}$ notation is the most widely used in modern mathematics, but 
         link:'',
         content:[
           <ConceptIntro key={'combinations-intro'} data={conceptIntro} />,
+          <Theorem key={'thm-combinations-formula'} id="combinations-formula" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {
@@ -2286,6 +2287,8 @@ The $\\binom{n}{r}$ notation is the most widely used in modern mathematics, but 
           </DiagramFrame>,
            sectionsContent.partition.between,
            sectionsContent.partition.after,
+           <Theorem key={'thm-ordered-partitions'} id="ordered-partitions" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+           sectionsContent.partition.afterAfterRule1,
                <div key={3} style={{width:'100%',margin:'auto'}}>
      <SvgDiagram
    data={scenariosData["Partition into Groups of Known Sizes"]}
@@ -2317,6 +2320,8 @@ The $\\binom{n}{r}$ notation is the most widely used in modern mathematics, but 
           </DiagramFrame>,
           sectionsContent.weak.between,
           sectionsContent.weak.after,
+          <Theorem key={'thm-weak-compositions'} id="weak-compositions" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.weak.afterAfterRule3,
                      <div key={4} style={{width:'100%',margin:'auto'}}>
      <SvgDiagram
    data={scenariosData["Weak Composition"]}
@@ -2348,6 +2353,8 @@ The $\\binom{n}{r}$ notation is the most widely used in modern mathematics, but 
           </DiagramFrame>,
           sectionsContent.strong.between,
           sectionsContent.strong.after,
+          <Theorem key={'thm-strong-compositions'} id="strong-compositions" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.strong.afterAfterRule4,
             <div key={5} style={{width:'100%',margin:'auto'}}>
      <SvgDiagram
    data={scenariosData["Strong Composition"]}
@@ -2378,6 +2385,8 @@ The $\\binom{n}{r}$ notation is the most widely used in modern mathematics, but 
         </DiagramFrame>,
         sectionsContent.distribution.between,
         sectionsContent.distribution.after,
+        <Theorem key={'thm-distributions-into-cells'} id="distributions-into-cells" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+        sectionsContent.distribution.afterAfterRule2,
        
     //     <div style={{margin:'auto',width:'50%'}} dangerouslySetInnerHTML={{ __html: distributionTable }} key="table" />,
     //     sectionsContent.distribution.between,

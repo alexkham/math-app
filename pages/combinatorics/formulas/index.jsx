@@ -56,6 +56,14 @@ import '../../pages.css'
 import Head from 'next/head'
 import FormulasTOC from '@/app/components/examples/FormulaTOC'
 
+// Surfaced on the /combinatorics hub via buildSectionData extraction.
+// First match wins: keep this above every other name / hubDescription.
+const hubMeta = {
+  name: "Combinatorics Formulas Reference",
+  hubDescription: "Every combinatorics formula in one place: factorials, permutations P(n, r), combinations C(n, r), stars and bars, binomial coefficient identities, the binomial and multinomial theorems, and inclusion-exclusion. The 42 formulas are grouped into six topics, each explained in words with the conditions it needs and its common variants, so you can find the right one fast.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="6" width="64" height="68" rx="4" fill="#ffffff" stroke="#185FA5" stroke-width="1.2"/><rect x="12" y="12" width="56" height="11" rx="2" fill="#E6F1FB"/><text x="40" y="20" font-family="Georgia,serif" font-size="6.3" fill="#042C53" text-anchor="middle" font-style="italic">n!</text><rect x="12" y="27" width="56" height="11" rx="2" fill="#FDF0D5"/><text x="40" y="35" font-family="Georgia,serif" font-size="6.3" fill="#042C53" text-anchor="middle" font-style="italic">P(n,r) = n!/(n&#8722;r)!</text><rect x="12" y="42" width="56" height="11" rx="2" fill="#E6F1FB"/><text x="40" y="50" font-family="Georgia,serif" font-size="6.3" fill="#042C53" text-anchor="middle" font-style="italic">C(n,r) = n!/r!(n&#8722;r)!</text><rect x="12" y="57" width="56" height="11" rx="2" fill="#FDF0D5"/><text x="40" y="65" font-family="Georgia,serif" font-size="6.3" fill="#042C53" text-anchor="middle" font-style="italic">n<tspan dy="-3" font-size="5">r</tspan></text></svg>`,
+}
+
 export default function CombinatoricsFormulasPage({
   combinatoricsFormulaList,
   schemas,

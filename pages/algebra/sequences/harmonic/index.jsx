@@ -21,6 +21,12 @@ import sequencesNotationSheet from '@/app/components/infographics/NotationCheatS
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import ScopeCard from '@/app/components/infographics/ScopeCard/ScopeCard'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "Harmonic sequences are the reciprocals of arithmetic sequences. The page covers the definition and notation, their properties, why the harmonic series diverges, the harmonic mean, and the inequality between the arithmetic, geometric and harmonic means.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="10" y1="58" x2="70" y2="58" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><rect x="11.0" y="14.0" width="8.0" height="44.0" rx="1" fill="#E6F1FB" stroke="#27500A" stroke-width="0.8"/><rect x="21.0" y="36.0" width="8.0" height="22.0" rx="1" fill="#E6F1FB" stroke="#27500A" stroke-width="0.8"/><rect x="31.0" y="43.333333333333336" width="8.0" height="14.666666666666666" rx="1" fill="#E6F1FB" stroke="#27500A" stroke-width="0.8"/><rect x="41.0" y="47.0" width="8.0" height="11.0" rx="1" fill="#E6F1FB" stroke="#27500A" stroke-width="0.8"/><rect x="51.0" y="49.2" width="8.0" height="8.8" rx="1" fill="#E6F1FB" stroke="#27500A" stroke-width="0.8"/><rect x="61.0" y="50.666666666666664" width="8.0" height="7.333333333333333" rx="1" fill="#E6F1FB" stroke="#27500A" stroke-width="0.8"/><text x="40" y="72" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">1, 1/2, 1/3, 1/4, &#8230;</text></svg>`,
+}
+
 
 export async function getStaticProps(){
 

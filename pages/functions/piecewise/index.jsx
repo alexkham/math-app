@@ -992,6 +992,12 @@ import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMa
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import functionsNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/functions'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "Functions defined by different rules on different parts of the domain. The page covers piecewise notation, evaluating and graphing the pieces, finding the domain and range, checking continuity at the break points, absolute value and step functions as piecewise functions, and writing piecewise rules for real situations.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="40" x2="72" y2="40" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40" y1="10" x2="40" y2="58" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><path d="M8.0 11.0 L8.4 11.2 L8.8 11.5 L9.2 11.8 L9.6 12.1 L10.0 12.4 L10.4 12.7 L10.8 13.0 L11.2 13.3 L11.6 13.6 L12.0 13.8 L12.4 14.1 L12.8 14.4 L13.2 14.7 L13.6 15.0 L14.0 15.3 L14.4 15.6 L14.8 15.9 L15.2 16.1 L15.6 16.4 L16.0 16.7 L16.4 17.0 L16.8 17.3 L17.2 17.6 L17.6 17.9 L18.0 18.2 L18.4 18.4 L18.8 18.7 L19.2 19.0 L19.6 19.3 L20.0 19.6 L20.4 19.9 L20.8 20.2 L21.2 20.5 L21.6 20.8 L22.0 21.0 L22.4 21.3 L22.8 21.6 L23.2 21.9 L23.6 22.2 L24.0 22.5 L24.4 22.8 L24.8 23.1 L25.2 23.3 L25.6 23.6 L26.0 23.9 L26.4 24.2 L26.8 24.5 L27.2 24.8 L27.6 25.1 L28.0 25.4 L28.4 25.6 L28.8 25.9 L29.2 26.2 L29.6 26.5 L30.0 26.8 L30.4 27.1 L30.8 27.4 L31.2 27.7 L31.6 28.0 L32.0 28.2 L32.4 28.5 L32.8 28.8 L33.2 29.1 L33.6 29.4 L34.0 29.7 L34.4 30.0 L34.8 30.3 L35.2 30.5 L35.6 30.8 L36.0 31.1 L36.4 31.4 L36.8 31.7 L37.2 32.0 L37.6 32.3 L38.0 32.6 L38.4 32.8 L38.8 33.1 L39.2 33.4 L39.6 33.7 L40.0 34.0" fill="none" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M40.0 29.2 L40.3 29.2 L40.6 29.2 L40.9 29.2 L41.2 29.2 L41.5 29.1 L41.8 29.1 L42.1 29.1 L42.3 29.0 L42.6 29.0 L42.9 28.9 L43.2 28.8 L43.5 28.8 L43.8 28.7 L44.1 28.6 L44.4 28.5 L44.7 28.5 L45.0 28.4 L45.3 28.3 L45.6 28.2 L45.9 28.0 L46.2 27.9 L46.5 27.8 L46.7 27.7 L47.0 27.5 L47.3 27.4 L47.6 27.2 L47.9 27.1 L48.2 26.9 L48.5 26.8 L48.8 26.6 L49.1 26.4 L49.4 26.2 L49.7 26.0 L50.0 25.8 L50.3 25.6 L50.6 25.4 L50.9 25.2 L51.1 25.0 L51.4 24.8 L51.7 24.6 L52.0 24.3 L52.3 24.1 L52.6 23.8 L52.9 23.6 L53.2 23.3 L53.5 23.1 L53.8 22.8 L54.1 22.5 L54.4 22.2 L54.7 21.9 L55.0 21.6 L55.3 21.3 L55.5 21.0 L55.8 20.7 L56.1 20.4 L56.4 20.1 L56.7 19.8 L57.0 19.4 L57.3 19.1 L57.6 18.7 L57.9 18.4 L58.2 18.0 L58.5 17.7 L58.8 17.3 L59.1 16.9 L59.4 16.6 L59.7 16.2 L59.9 15.8 L60.2 15.4 L60.5 15.0 L60.8 14.6 L61.1 14.1 L61.4 13.7 L61.7 13.3 L62.0 12.9 L62.3 12.4 L62.6 12.0 L62.9 11.5 L63.2 11.1 L63.5 10.6" fill="none" stroke="#854F0B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="34.0" r="2.2" fill="#ffffff" stroke="#185FA5" stroke-width="1.2"/><circle cx="40" cy="29.200000000000003" r="2.2" fill="#854F0B"/><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">different rules per piece</text></svg>`,
+}
+
 // FeatureMatrix 2026-11-14: replaces the table obj7Table ("Continuity of Piecewise Functions"); converted from the table's own cells.
 const fm_obj7Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Function and boundary","features":[{"id":"c1","name":"Left limit (x → c⁻)","type":"text"},{"id":"c2","name":"Right limit (x → c⁺)","type":"text"},{"id":"c3","name":"f(c)","type":"text"},{"id":"c4","name":"Continuous at c?","type":"verdict"}],"items":[{"id":"r1","name":"x² (x ≤ 2), 4x − 4 (x > 2); at c = 2","values":{"c1":"4","c2":"4","c3":"4","c4":"yes"}},{"id":"r2","name":"x + 1 (x < 3), 2x − 3 (x ≥ 3); at c = 3","values":{"c1":"4","c2":"3","c3":"3","c4":"no"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
@@ -1409,9 +1415,14 @@ The domain is determined by both the stated conditions and the natural restricti
 
   obj6: {
     title: `Range of Piecewise Functions`,
-    content: `@academic[rule_plain:The [range](!/functions/range) of a piecewise function is the union of the ranges of all pieces, restricted to their respective intervals.]@
-
-Each piece contributes outputs from its portion of the domain. The combined range collects all these outputs.
+    content: `@academic[fact,id:piecewise-range-is-union:The range of a piecewise function
+One might read the range off the formulas of the pieces alone. But each piece is used only on its own interval. It contributes its values on that interval, and the range of the whole function collects these sets.
+---
+builton: Piecewise function | /functions/definitions#piecewise_function
+builton: Range | /functions/definitions#range
+summary: The range is the union of the ranges of the pieces.
+===
+Each piece contributes outputs from its portion of the domain. The combined range collects all these outputs.]@
 
 @academic[example:Example
 For $f(x) = \\begin{cases} 2 & \\text{if } x < 0 \\\\ x + 1 & \\text{if } x \\geq 0 \\end{cases}$:

@@ -41,6 +41,7 @@ export async function getStaticProps({ params }) {
 
   const viewConfig = {
     'tree-diagram': {
+      hubDescription: "A free probability tree diagram maker. Set P(A), P(B | A) and P(B | Aᶜ), and the tree fills in every branch with the joint probabilities, the total probability of B and the reversed probability P(A | B) from Bayes' theorem, step by step.",
       component: 'TreeDiagram',
       title: "Probability Tree Diagram Maker | Learn Math Class",
       description: "Free probability tree diagram maker. Set P(A), P(B|A) and P(B|Aᶜ) and get joint, total and Bayes' theorem probabilities step by step.",

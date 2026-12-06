@@ -940,6 +940,12 @@ import TaxonomyOutline from '@/app/components/infographics/TaxonomyOutline/Taxon
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import SWOTAnalysisV2 from '@/app/components/infographics/SWOTAnalysisV2/SWOTAnalysisV2'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "How to graph a function and read its graph. The page covers the coordinate plane, sketching graphs from equations and tables, reading values and intercepts, spotting key features and types of curves, using graphing technology and interpreting graphs in context.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="10" y1="10" x2="10" y2="58" stroke="#E3ECF6" stroke-width="0.6" stroke-linecap="round"/><line x1="20" y1="10" x2="20" y2="58" stroke="#E3ECF6" stroke-width="0.6" stroke-linecap="round"/><line x1="30" y1="10" x2="30" y2="58" stroke="#E3ECF6" stroke-width="0.6" stroke-linecap="round"/><line x1="40" y1="10" x2="40" y2="58" stroke="#E3ECF6" stroke-width="0.6" stroke-linecap="round"/><line x1="50" y1="10" x2="50" y2="58" stroke="#E3ECF6" stroke-width="0.6" stroke-linecap="round"/><line x1="60" y1="10" x2="60" y2="58" stroke="#E3ECF6" stroke-width="0.6" stroke-linecap="round"/><line x1="70" y1="10" x2="70" y2="58" stroke="#E3ECF6" stroke-width="0.6" stroke-linecap="round"/><line x1="10" y1="10" x2="70" y2="10" stroke="#E3ECF6" stroke-width="0.6" stroke-linecap="round"/><line x1="10" y1="18" x2="70" y2="18" stroke="#E3ECF6" stroke-width="0.6" stroke-linecap="round"/><line x1="10" y1="26" x2="70" y2="26" stroke="#E3ECF6" stroke-width="0.6" stroke-linecap="round"/><line x1="10" y1="34" x2="70" y2="34" stroke="#E3ECF6" stroke-width="0.6" stroke-linecap="round"/><line x1="10" y1="42" x2="70" y2="42" stroke="#E3ECF6" stroke-width="0.6" stroke-linecap="round"/><line x1="10" y1="50" x2="70" y2="50" stroke="#E3ECF6" stroke-width="0.6" stroke-linecap="round"/><line x1="10" y1="58" x2="70" y2="58" stroke="#E3ECF6" stroke-width="0.6" stroke-linecap="round"/><line x1="10" y1="34" x2="70" y2="34" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40" y1="10" x2="40" y2="58" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><path d="M10.0 14.0 L10.8 15.8 L11.5 17.5 L12.2 19.2 L13.0 20.8 L13.8 22.4 L14.5 24.0 L15.2 25.5 L16.0 27.0 L16.8 28.4 L17.5 29.8 L18.2 31.1 L19.0 32.4 L19.8 33.6 L20.5 34.8 L21.2 35.9 L22.0 37.0 L22.8 38.1 L23.5 39.1 L24.2 40.1 L25.0 41.0 L25.8 41.9 L26.5 42.7 L27.3 43.5 L28.0 44.2 L28.8 44.9 L29.5 45.6 L30.2 46.2 L31.0 46.8 L31.8 47.3 L32.5 47.8 L33.2 48.2 L34.0 48.6 L34.8 48.9 L35.5 49.2 L36.2 49.4 L37.0 49.6 L37.8 49.8 L38.5 49.9 L39.2 50.0 L40.0 50.0 L40.8 50.0 L41.5 49.9 L42.2 49.8 L43.0 49.6 L43.8 49.4 L44.5 49.2 L45.2 48.9 L46.0 48.6 L46.7 48.2 L47.5 47.8 L48.3 47.3 L49.0 46.8 L49.8 46.2 L50.5 45.6 L51.2 44.9 L52.0 44.2 L52.8 43.5 L53.5 42.7 L54.2 41.9 L55.0 41.0 L55.8 40.1 L56.5 39.1 L57.2 38.1 L58.0 37.0 L58.8 35.9 L59.5 34.8 L60.2 33.6 L61.0 32.4 L61.7 31.1 L62.5 29.8 L63.3 28.4 L64.0 27.0 L64.8 25.5 L65.5 24.0 L66.2 22.4 L67.0 20.8 L67.8 19.2 L68.5 17.5 L69.2 15.8 L70.0 14.0" fill="none" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="34" r="2.2" fill="#854F0B"/><circle cx="60" cy="34" r="2.2" fill="#854F0B"/><circle cx="40" cy="50" r="2.2" fill="#27500A"/><text x="40" y="72" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle">intercepts and shape</text></svg>`,
+}
+
 const sw_graphingTechnology = {
   center: { name: 'Graphing technology', sub: 'calculators and software' },
   quadrants: [
@@ -1062,7 +1068,14 @@ const skillsToLearn = {
   hub: { href: "/functions/methods", label: "All functions methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/functions/graphs')
 
   const keyWords=['graphing functions','function graphs','coordinate plane','plotting functions','x-intercept','y-intercept','reading graphs','sketching functions','graph interpretation','key features of graphs','types of curves','function graph examples','vertical line test','graph of a function']
 
@@ -1380,9 +1393,6 @@ For $f(x) = x^2$, the graph includes $(0, 0)$, $(1, 1)$, $(2, 4)$, $(-1, 1)$, $(
 
 The graph is a visual encoding of the function's behavior. Inputs run along the horizontal axis; outputs are measured vertically. To find $f(3)$ from the graph, locate $x = 3$ on the horizontal axis, move vertically to the curve, and read the $y$-coordinate of that point.
 
-@academic[rule:Vertical Line Test
-Because a function assigns exactly one output to each input, the graph has a definitive property: every vertical line intersects it at most once.]@
-
 This is the vertical line test — if a vertical line crosses a curve twice, that curve does not represent a function.
 
 The graph transforms abstract relationships into geometric objects. Increasing behavior appears as a rising curve. Decreasing behavior appears as a falling curve. Symmetry, periodicity, and boundedness become visible patterns.`,
@@ -1509,9 +1519,13 @@ Graphs also answer qualitative questions directly. Is $f(3)$ positive or negativ
 
 The $y$-intercept is the point where the graph crosses the vertical axis. At this point, $x = 0$. To find it algebraically, evaluate $f(0)$. The $y$-intercept is $(0, f(0))$.
 
-@academic[rule_plain:A function has at most one $y$-intercept, since $x = 0$ produces at most one output.]@
-
-If $0$ is not in the domain, the function has no $y$-intercept.
+@academic[fact,id:at-most-one-y-intercept:At most one y-intercept
+A curve can cross the $x$-axis many times, so one might expect the same for the $y$-axis. But every point of the $y$-axis has $x = 0$, and a function gives at most one output for the input $0$. So the graph meets the $y$-axis at most once.
+---
+builton: Function | /functions/definitions#function
+summary: $x = 0$ gives at most one output, so at most one $y$-intercept.
+===
+If $0$ is not in the domain, the function has no $y$-intercept.]@
 
 The $x$-intercepts are points where the graph crosses the horizontal axis. At these points, $y = 0$. To find them algebraically, solve $f(x) = 0$. Each solution $x = c$ gives an $x$-intercept $(c, 0)$.
 
@@ -1913,6 +1927,7 @@ const faqQuestions = {
 
    return {
       props:{
+        pageTheorems,
     pitfallData,
     quadraticSketchProfile,
     curveOutline,
@@ -1939,7 +1954,9 @@ const faqQuestions = {
     }
    }
 
-export default function GraphsPage({ pitfallData,quadraticSketchProfile, curveOutline, 
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
+
+export default function GraphsPage({ pageTheorems,  pitfallData,quadraticSketchProfile, curveOutline, 
   seoData,
   sectionsContent,
   introContent,
@@ -2005,8 +2022,7 @@ export default function GraphsPage({ pitfallData,quadraticSketchProfile, curveOu
         id: 'caveat',
         lead: `Not every curve is the graph of a function: above each input there may be at most one point.`,
         content: [
-          `@academic[rule:Vertical Line Test
-Because a function assigns exactly one output to each input, the graph has a definitive property: every vertical line intersects it at most once.]@`,
+          `Because a function assigns exactly one output to each input, the graph has a definitive property: every vertical line intersects it at most once.`,
           `This is the vertical line test — if a vertical line crosses a curve twice, that curve does not represent a function.`,
           `The plane the points are plotted in is set up in [the coordinate plane](!/functions/graphs#1).`,
         ],
@@ -2052,6 +2068,7 @@ Because a function assigns exactly one output to each input, the graph has a def
         link:sectionsContent.obj2.link,
         content:[
           <ConceptIntro key={'obj2-intro'} data={conceptIntro} />,
+          <Theorem key={'thm-vertical-line-test'} id="vertical-line-test" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     // {

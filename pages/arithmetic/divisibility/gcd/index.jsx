@@ -27,6 +27,10 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import arithmeticNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/arithmetic'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import NumberLine from '@/app/components/page-components/rules/pictures/NumberLine'
+import ModClock from '@/app/components/page-components/rules/pictures/ModClock'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary: Three Methods for GCD"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Method","features":[{"id":"c1","name":"Best for","type":"text"},{"id":"c2","name":"How it works","type":"text"},{"id":"c3","name":"Worked example","type":"text"}],"items":[{"id":"r1","name":"Listing factors","values":{"c1":"small inputs; transparent for teaching","c2":"list all factors of each number, intersect the lists, take the largest","c3":"gcd(24, 36): factors of 24 = {1,2,3,4,6,8,12,24}, factors of 36 = {1,2,3,4,6,9,12,18,36} → common = {1,2,3,4,6,12} → 12"}},{"id":"r2","name":"Prime factorization","values":{"c1":"factorizations are easy to obtain or already known","c2":"factor both numbers; for each prime, take the minimum exponent appearing in either factorization","c3":"gcd(48, 180): 48 = 2⁴ · 3, 180 = 2² · 3² · 5 → 2² · 3 = 12"}},{"id":"r3","name":"Euclidean algorithm","values":{"c1":"large numbers; factorization difficult; most efficient overall","c2":"repeatedly replace (a, b) with (b, a mod b) — using the [modulo](!/arithmetic/modulo) operation — until b = 0; the final nonzero a is the gcd","c3":"gcd(252, 105): 252 = 105·2 + 42, 105 = 42·2 + 21, 42 = 21·2 + 0 → 21"}}]};
@@ -57,6 +61,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/arithmetic/divisibility/gcd')
 const keyWords = [
   "greatest common divisor",
   "GCD",
@@ -460,7 +466,8 @@ obj4: {
   title: `Method 2: Prime Factorization`,
   content: `The prime factorization of each number reveals exactly which primes they share and in what quantities.
 
-@academic[rule_plain:The GCD takes the minimum exponent for each common prime.]@
+`,
+  contentAfterRule1: `
 
 For $\\gcd(48, 180)$:
 
@@ -492,8 +499,8 @@ This method is efficient when the factorizations are easy to find. For numbers w
 obj5: {
   title: `Method 3: Euclidean Algorithm`,
   content: `
-The Euclidean algorithm computes the GCD without factoring either number. It relies on a single property: $\\gcd(a, b) = \\gcd(b, \\; a \\bmod b)$. Replacing the larger number with the remainder of their division preserves the GCD while shrinking the problem.
-
+The Euclidean algorithm computes the GCD without factoring either number. It relies on a single property: $\\gcd(a, b) = \\gcd(b, \\; a \\bmod b)$. Replacing the larger number with the remainder of their division preserves the GCD while shrinking the problem.`,
+  contentAfterRule2: `
 @academic[example:Example
 For $\\gcd(252, 105)$:
 
@@ -561,7 +568,8 @@ The numbers $7$ and $20$ are coprime: $7$ is prime and does not divide $20$.
 
 Two structural facts generate coprime pairs reliably.
 
-@academic[rule_theorem_plain:Any two consecutive integers are coprime — $\\gcd(n, n+1) = 1$ for all $n$ — because any common divisor of $n$ and $n+1$ would have to divide their difference, which is $1$.]@
+`,
+  contentAfterRule3: `
 
 And a prime $p$ is coprime with every number it does not divide.`,
   before: ``,
@@ -613,7 +621,7 @@ $\\gcd(6, 42) = 6$.
 
 So $\\gcd(18, 30, 42) = 6$.]@
 
-@academic[rule_plain:The order of pairing does not matter — the GCD is associative and commutative, so any grouping produces the same result.]@`,
+`,
   before: ``,
   after: ``,
   link: '',
@@ -1051,6 +1059,7 @@ const schemas = {
 
 return {
   props:{
+    pageTheorems,
     gcdFactorizationSteps,
     formulaSummaryData,
     pitfallData,
@@ -1085,7 +1094,9 @@ rtGcdObj10Tiles,
    }
 
 
-export default function GCDPage({ gcdFactorizationSteps, formulaSummaryData, pitfallData,euclidProcedure,gcdMethodTree, seoData, sectionsContent, introContent, 
+const THEOREM_COMPONENTS = { MatrixSteps, ModClock, NumberLine }
+
+export default function GCDPage({ pageTheorems, gcdFactorizationSteps, formulaSummaryData, pitfallData,euclidProcedure,gcdMethodTree, seoData, sectionsContent, introContent, 
   obj2Table, obj8Table, summaryTable,
    faqQuestions, schemas,
   fsGcdObj1,
@@ -1218,6 +1229,7 @@ Giving $36$ as $\\gcd(12, 18)$ answers a different question: $36$ is the least c
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-gcd-special-values'} id="gcd-special-values" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'feature-matrix-gcd-basic-properties-matrix'}
             id="gcd-basic-properties-matrix"
@@ -1266,6 +1278,8 @@ Giving $36$ as $\\gcd(12, 18)$ answers a different question: $36$ is the least c
     link:sectionsContent.obj4.link,
     content:[
       sectionsContent.obj4.content,
+      <Theorem key={'thm-gcd-by-exponents'} id="gcd-by-exponents" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+      sectionsContent.obj4.contentAfterRule1,
       <div key={'obj4-svg'} style={{ maxWidth: '800px', margin: '20px auto' }}
            dangerouslySetInnerHTML={{ __html: pfGcdObj4 }} />,
       sectionsContent.obj4.afterFigure,
@@ -1303,6 +1317,8 @@ Giving $36$ as $\\gcd(12, 18)$ answers a different question: $36$ is the least c
     link:sectionsContent.obj5.link,
     content:[
       sectionsContent.obj5.content,
+      <Theorem key={'thm-gcd-euclid-step'} id="gcd-euclid-step" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+      sectionsContent.obj5.contentAfterRule2,
       <div key={'obj5-svg'} style={{ maxWidth: '800px', margin: '20px auto' }}
            dangerouslySetInnerHTML={{ __html: ecGcdObj5 }} />,
       sectionsContent.obj5.afterFigure,
@@ -1343,6 +1359,8 @@ Giving $36$ as $\\gcd(12, 18)$ answers a different question: $36$ is the least c
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-consecutive-integers-coprime'} id="consecutive-integers-coprime" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule3,
                   <div key={'unit-coprime'} dangerouslySetInnerHTML={{ __html: demoUnits.coprime }} />,
           `Compare 9 and 12, whose rows share 1 and 3: gcd = 3, not coprime.`,
         ]
@@ -1370,6 +1388,7 @@ Giving $36$ as $\\gcd(12, 18)$ answers a different question: $36$ is the least c
         link:sectionsContent.obj9.link,
         content:[
           sectionsContent.obj9.content,
+          <Theorem key={'thm-gcd-associative-commutative'} id="gcd-associative-commutative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     // {

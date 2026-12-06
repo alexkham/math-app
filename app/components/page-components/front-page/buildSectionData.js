@@ -168,37 +168,84 @@ function cleanTitle(rawTitle) {
  * Strip JS line and block comments without touching string or template
  * literal contents.
  *
- * The naive `\/\/.*$` strip mangles URL-like substrings inside string
- * literals — for example `xmlns="http://www.w3.org/2000/svg"`. After
- * the strip, everything from `http:` onward on that line disappears,
- * leaving a truncated `<svg>` opening tag, which then renders without
- * its inline `<style>` block — visible as black-rect placeholder
- * shapes on hub cards.
- *
- * We protect strings by substituting each literal with a sentinel
- * placeholder, stripping comments in the sanitized text, then
- * restoring the literals.
+ * A naive `\/\/.*$` strip mangles URL-like substrings inside string
+ * literals (e.g. `xmlns="http://www.w3.org/2000/svg"`), which broke
+ * inline SVG on hub cards. An earlier fix protected literals first and
+ * stripped comments after, but then an apostrophe inside a comment
+ * ("this file's seoData") opened a fake string and swallowed real
+ * code, so the page's hub metadata was lost. The single pass below
+ * handles both cases.
  */
 function stripComments(source) {
-  const literals = [];
-  const OPEN = '\x00LMC_LIT_';
-  const CLOSE = '\x00';
-
-  let safe = source.replace(
-    /"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`/g,
-    (match) => {
-      const idx = literals.length;
-      literals.push(match);
-      return `${OPEN}${idx}${CLOSE}`;
-    }
+  // One left-to-right pass: whichever starts first, a string literal or
+  // a comment, wins. So quotes inside comments (e.g. "this file's") no
+  // longer open a fake string, and "//" inside strings is not a comment.
+  // '...' and "..." may not cross a line break; a stray apostrophe in
+  // JSX text therefore stays a plain character.
+  return source.replace(
+    /("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)|\/\/[^\n]*|\/\*[\s\S]*?\*\//g,
+    (match, literal) => (literal !== undefined ? literal : '')
   );
+}
 
-  safe = safe.replace(/\/\/.*$/gm, '');
-  safe = safe.replace(/\/\*[\s\S]*?\*\//g, '');
+// Quote-aware string capture: the value runs to the matching closing
+// quote, so apostrophes inside "..." or `...` strings no longer cut it.
+// unq() drops the backslash from escaped quotes only (\' \" \`);
+// every other escape is kept raw, as before.
+function unq(value) {
+  return value.replace(/\\(['"`])/g, '$1');
+}
 
-  safe = safe.replace(/\x00LMC_LIT_(\d+)\x00/g, (_, idx) => literals[parseInt(idx, 10)]);
+// Placeholder text left over from page templates — never shown as a title.
+const PLACEHOLDER_TITLES = new Set(['name', 'title', 'page title', 'tool section title', 'metadescription', 'description']);
+function isPlaceholderTitle(value) {
+  return PLACEHOLDER_TITLES.has(String(value).trim().toLowerCase());
+}
 
-  return safe;
+function decodeEntities(text) {
+  return text.replace(/&apos;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').trim();
+}
+
+/**
+ * Read the top-level string fields of one object literal in `content`.
+ * `startRe` must match up to and including the object's opening "{".
+ * Only direct string values are read (nested objects are skipped).
+ */
+function readObjectFields(content, startRe) {
+  const fields = {};
+  const m = content.match(startRe);
+  if (!m) return fields;
+  const open = m.index + m[0].length - 1;
+  const close = findClosingBrace(content, open);
+  if (close === -1) return fields;
+  const body = content.substring(open + 1, close);
+
+  // Walk the body at depth 0 only.
+  let depth = 0;
+  let top = '';
+  let inStr = null;
+  let esc = false;
+  for (let i = 0; i < body.length; i++) {
+    const ch = body[i];
+    if (inStr) {
+      if (depth === 0) top += ch;
+      if (esc) esc = false;
+      else if (ch === '\\') esc = true;
+      else if (ch === inStr) inStr = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === '`') { inStr = ch; if (depth === 0) top += ch; continue; }
+    if (ch === '{' || ch === '[' || ch === '(') { depth++; continue; }
+    if (ch === '}' || ch === ']' || ch === ')') { depth--; continue; }
+    if (depth === 0) top += ch;
+  }
+
+  const re = /(?:^|[,\s{])["']?([A-Za-z_$][\w$]*)["']?\s*:\s*(["'`])((?:\\.|(?!\2)[^\\])*)\2/g;
+  let f;
+  while ((f = re.exec(top)) !== null) {
+    if (!(f[1] in fields)) fields[f[1]] = unq(f[3]);
+  }
+  return fields;
 }
 
 function extractSeoData(filePath) {
@@ -215,31 +262,31 @@ function extractSeoData(filePath) {
   const result = {};
 
   const titleMatch = content.match(
-    /(?:seoData|seo)\s*[:{]\s*[^}]*?title\s*:\s*["'`]([^"'`]{5,200})["'`]/s
+    /(?:seoData|seo)\s*[:{]\s*[^}]*?title\s*:\s*(["'`])((?:\\.|(?!\1)[^\\]){5,200})\1/s
   );
-  if (titleMatch) result.title = cleanTitle(titleMatch[1]);
+  if (titleMatch) result.title = cleanTitle(unq(titleMatch[2]));
 
   if (!result.title) {
     const headTitleMatch = content.match(
-      /(?:pageTitle|title)\s*[:=]\s*["'`]([^"'`]{5,200})["'`]/
+      /(?:pageTitle|title)\s*[:=]\s*(["'`])((?:\\.|(?!\1)[^\\]){5,200})\1/
     );
-    if (headTitleMatch) result.title = cleanTitle(headTitleMatch[1]);
+    if (headTitleMatch) result.title = cleanTitle(unq(headTitleMatch[2]));
   }
 
   const descMatch = content.match(
-    /(?:description)\s*:\s*["'`]([^"'`]{10,500})["'`]/
+    /(?:description)\s*:\s*(["'`])((?:\\.|(?!\1)[^\\]){10,500})\1/
   );
-  if (descMatch) result.description = descMatch[1];
+  if (descMatch) result.description = unq(descMatch[2]);
 
   const hubDescMatch = content.match(
-    /hubDescription\s*:\s*["'`]([^"'`]{10,2000})["'`]/
+    /hubDescription\s*:\s*(["'`])((?:\\.|(?!\1)[^\\]){10,2000})\1/
   );
-  if (hubDescMatch) result.hubDescription = hubDescMatch[1];
+  if (hubDescMatch) result.hubDescription = unq(hubDescMatch[2]);
 
   const nameMatch = content.match(
-    /(?:name)\s*:\s*["'`]([^"'`]{3,100})["'`]/
+    /(?:name)\s*:\s*(["'`])((?:\\.|(?!\1)[^\\]){3,100})\1/
   );
-  if (nameMatch) result.name = nameMatch[1];
+  if (nameMatch) result.name = unq(nameMatch[2]);
 
   const urlMatch = content.match(
     /(?:url)\s*:\s*["'`](\/[^"'`]{1,200})["'`]/
@@ -287,6 +334,34 @@ function extractSeoData(filePath) {
     result.schemaType = 'LearningResource';
   }
 
+
+  // ── Reliable title / description sources ──────────────────────────
+  // The loose regexes above take the FIRST `name:` / `description:` in
+  // the whole file, which on lesson pages is usually a section heading,
+  // a key term or a color. Prefer, in order:
+  //   1. the page's `hubMeta` object (hub-only overrides),
+  //   2. the page's `seoData` object,
+  //   3. the page's <h1> text (name only).
+  const hub = readObjectFields(content, /\bhubMeta\s*=\s*\{/);
+  const seo = readObjectFields(content, /\bseoData\s*[:=]\s*\{/);
+  const h1Match = content.match(/<h1[^>]*>\s*([^<{]+?)\s*<\/h1>/);
+  const h1 = h1Match ? decodeEntities(h1Match[1]) : null;
+
+  const reliableName = [hub.name, seo.name, h1].find((v) => v && !isPlaceholderTitle(v));
+  if (reliableName) result.name = reliableName;
+  else delete result.name;
+
+  const seoTitle = seo.title ? cleanTitle(seo.title) : null;
+  if (seoTitle && !isPlaceholderTitle(seoTitle)) result.title = seoTitle;
+
+  const reliableHubDesc = hub.hubDescription || seo.hubDescription;
+  if (reliableHubDesc) result.hubDescription = reliableHubDesc;
+  if (seo.description && !isPlaceholderTitle(seo.description)) result.description = seo.description;
+
+  for (const key of ['svg', 'image', 'imageAlt', 'icon']) {
+    if (hub[key]) result[key] = hub[key];
+    else if (seo[key]) result[key] = seo[key];
+  }
   return result;
 }
 
@@ -453,20 +528,20 @@ function extractViewsFromDynamicRoute(directoryPath) {
   return rawEntries.map(({ key, block }) => {
     const fields = { key };
 
-    const titleMatch = block.match(/title\s*:\s*["'`]([^"'`]{5,500})["'`]/);
-    if (titleMatch) fields.title = cleanTitle(titleMatch[1]);
+    const titleMatch = block.match(/title\s*:\s*(["'`])((?:\\.|(?!\1)[^\\]){5,500})\1/);
+    if (titleMatch) fields.title = cleanTitle(unq(titleMatch[2]));
 
-    const descMatch = block.match(/description\s*:\s*["'`]([^"'`]{10,1000})["'`]/);
-    if (descMatch) fields.description = descMatch[1];
+    const descMatch = block.match(/description\s*:\s*(["'`])((?:\\.|(?!\1)[^\\]){10,1000})\1/);
+    if (descMatch) fields.description = unq(descMatch[2]);
 
-    const hubDescMatch = block.match(/hubDescription\s*:\s*["'`]([^"'`]{10,2000})["'`]/);
-    if (hubDescMatch) fields.hubDescription = hubDescMatch[1];
+    const hubDescMatch = block.match(/hubDescription\s*:\s*(["'`])((?:\\.|(?!\1)[^\\]){10,2000})\1/);
+    if (hubDescMatch) fields.hubDescription = unq(hubDescMatch[2]);
 
-    const nameMatch = block.match(/name\s*:\s*["'`]([^"'`]{3,200})["'`]/);
-    if (nameMatch) fields.name = nameMatch[1];
+    const nameMatch = block.match(/name\s*:\s*(["'`])((?:\\.|(?!\1)[^\\]){3,200})\1/);
+    if (nameMatch) fields.name = unq(nameMatch[2]);
 
-    const h1Match = block.match(/h1\s*:\s*["'`]([^"'`]{3,200})["'`]/);
-    if (h1Match) fields.h1 = h1Match[1];
+    const h1Match = block.match(/h1\s*:\s*(["'`])((?:\\.|(?!\1)[^\\]){3,200})\1/);
+    if (h1Match) fields.h1 = unq(h1Match[2]);
 
     const svgMatch = block.match(/svg\s*:\s*["'`](<svg[\s\S]*?<\/svg>)["'`]/);
     if (svgMatch) fields.svg = svgMatch[1];
@@ -649,12 +724,106 @@ function processToolSection(parentRoute, slug) {
   const childSlugs = getChildSlugs(toolRoute);
   const children = [];
   for (const childSlug of childSlugs) {
-    children.push(...buildChildCards(toolRoute, childSlug));
+    const cards = buildChildCards(toolRoute, childSlug);
+    children.push(...cards);
+    // Tool pages one level deeper (e.g. /probability/visual-tools/cdf/discrete)
+    // are tools in their own right: list them as cards right after their parent.
+    if (cards.length === 1) {
+      for (const gcSlug of getChildSlugs(cards[0].href)) {
+        children.push(...buildChildCards(cards[0].href, gcSlug));
+      }
+      // A tool with both index.jsx and [view].jsx: each view is its own URL.
+      children.push(...viewCardsBesideIndex(cards[0].href));
+    }
   }
   return { children };
 }
 
-function processSubsection(parentRoute, slug) {
+/**
+ * Methods leaf pages live in a data file and are served by a dynamic
+ * route (e.g. /algebra/equations/methods/[view].jsx), so the filesystem
+ * scan cannot see them. If `route` is such a methods hub, return one
+ * card per live leaf (an item with both `slug` and `page`).
+ */
+/**
+ * For a directory that has an index page AND a dynamic [view].jsx, return
+ * one card per view URL. Titles and descriptions come from the view's
+ * viewConfig entry when there is one; otherwise the slugs are read from
+ * getStaticPaths and titled from the slug.
+ */
+function viewCardsBesideIndex(route) {
+  const dir = path.join(getPagesDir(), route);
+  let entries;
+  try { entries = fs.readdirSync(dir); } catch (e) { return []; }
+  if (!entries.some((f) => INDEX_FILES.includes(f))) return [];
+  const dynamicFile = entries.find((f) => DYNAMIC_ROUTE_RE.test(f));
+  if (!dynamicFile) return [];
+
+  const views = extractViewsFromDynamicRoute(dir);
+  const byKey = new Map(views.map((v) => [v.key, v]));
+
+  let keys = views.map((v) => v.key);
+  try {
+    const src = stripComments(fs.readFileSync(path.join(dir, dynamicFile), 'utf-8'));
+    const pathsStart = src.indexOf('getStaticPaths');
+    if (pathsStart !== -1) {
+      const block = src.substring(pathsStart, pathsStart + 4000);
+      const re = /params\s*:\s*\{\s*view\s*:\s*(["'`])([\w-]+)\1/g;
+      const fromPaths = [];
+      let m;
+      while ((m = re.exec(block)) !== null) fromPaths.push(m[2]);
+      if (fromPaths.length > 0) keys = fromPaths;
+    }
+  } catch (e) { /* keep viewConfig keys */ }
+
+  return keys.map((key) => {
+    const v = byKey.get(key) || {};
+    return {
+      title: v.name || v.h1 || v.title || slugToTitle(key),
+      description: v.hubDescription || v.description || null,
+      href: `${route}/${key}`,
+      image: v.image || null,
+      imageAlt: v.imageAlt || null,
+      svg: v.svg || null,
+      icon: v.icon || null,
+    };
+  });
+}
+
+async function methodLeafCards(route) {
+  const dir = path.join(getPagesDir(), route);
+  let entries;
+  try { entries = fs.readdirSync(dir); } catch (e) { return []; }
+  const dynamicFile = entries.find((f) => DYNAMIC_ROUTE_RE.test(f));
+  if (!dynamicFile) return [];
+
+  let source;
+  try { source = fs.readFileSync(path.join(dir, dynamicFile), 'utf-8'); } catch (e) { return []; }
+  const m = source.match(/calculation-methods\/data\/([\w-]+)\/([\w-]+)\.methods['"]/);
+  if (!m) return [];
+
+  let hub;
+  try {
+    // Inline template literal so webpack can build the module context.
+    const mod = await import(`../../calculation-methods/data/${m[1]}/${m[2]}.methods`);
+    hub = mod.default;
+  } catch (e) {
+    console.warn(`buildSectionData: could not import methods data ${m[1]}/${m[2]}:`, e.message);
+    return [];
+  }
+  const base = hub.hubPath || route;
+  return (hub.methods || [])
+    .filter((item) => item.slug && item.page)
+    .map((item) => ({
+      title: (item.page && item.page.h1) || item.name,
+      description: (item.seo && item.seo.description) || item.description || null,
+      href: `${base}/${item.slug}`,
+      // Card icon for the hub (methods data field `hubSvg`).
+      svg: item.hubSvg || null,
+    }));
+}
+
+async function processSubsection(parentRoute, slug) {
   const sectionRoute = `${parentRoute}/${slug}`;
   const childSlugs = getChildSlugs(sectionRoute);
   const children = [];
@@ -674,23 +843,19 @@ function processSubsection(parentRoute, slug) {
     // could populate the card's nested `children` list. Grandchildren
     // get the same flattened-expansion treatment via buildChildCards.
     const childHref = card.href;
-    const grandchildSlugs = getChildSlugs(childHref);
-    if (grandchildSlugs.length > 0) {
-      const grandchildren = [];
-      for (const gcSlug of grandchildSlugs) {
-        const gcCards = buildChildCards(childHref, gcSlug);
-        for (const gc of gcCards) {
-          grandchildren.push({
-            title: gc.title,
-            description: gc.description,
-            href: gc.href,
-          });
-        }
+    const grandchildren = [];
+    for (const gcSlug of getChildSlugs(childHref)) {
+      for (const gc of buildChildCards(childHref, gcSlug)) {
+        grandchildren.push({ title: gc.title, description: gc.description, href: gc.href });
       }
-      card.children = grandchildren;
     }
+    grandchildren.push(...(await methodLeafCards(childHref)));
+    if (grandchildren.length > 0) card.children = grandchildren;
     children.push(card);
   }
+
+  // The section itself may be a methods hub (e.g. /algebra/methods).
+  children.push(...(await methodLeafCards(sectionRoute)));
 
   return { children };
 }
@@ -815,7 +980,7 @@ export async function buildSectionData(sectionRoute, options = {}) {
       sections.push({ id: slug, title: seo.name || seo.title || slugToTitle(slug), type: 'visual-tools', link: childRoute, navIcon: getNavIcon(seo, 'visual-tools'), content: seo.hubDescription || seo.description || null, ...visualProps });
       sectionData[slug] = data;
     } else {
-      const data = processSubsection(sectionRoute, slug);
+      const data = await processSubsection(sectionRoute, slug);
       sections.push({ id: slug, title: seo.name || seo.title || slugToTitle(slug), type: 'subsection', link: childRoute, navIcon: getNavIcon(seo, 'subsection'), content: seo.hubDescription || seo.description || null, ...visualProps });
       sectionData[slug] = data;
     }

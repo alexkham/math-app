@@ -606,6 +606,12 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import SetDiagram from '@/app/components/infographics/SetDiagram/SetDiagram'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "Two events are independent when one does not change the probability of the other. The page gives the definition and the formula P(A ∩ B) = P(A)P(B), shows independence with diagrams and examples, explains how it fails, how it differs from disjoint events, conditional independence and the common mistakes.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="30" r="15" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.2"/><circle cx="56" cy="30" r="15" fill="#E9F3DD" stroke="#27500A" stroke-width="1.2"/><text x="24" y="33" font-family="Georgia,serif" font-size="9" fill="#042C53" text-anchor="middle" font-style="italic">A</text><text x="56" y="33" font-family="Georgia,serif" font-size="9" fill="#042C53" text-anchor="middle" font-style="italic">B</text><text x="40" y="62" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">P(A&#8745;B) = P(A)P(B)</text><text x="40" y="74" font-family="Georgia,serif" font-size="5.8" fill="#185FA5" text-anchor="middle">one does not change the other</text></svg>`,
+}
+
 // SetDiagram (operations + probability + condition) 2026-11-15: the section's one-die example, "even" and "at most 2".
 const setDiagramTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309', circle: '#06357A', setLabel: '#06357A', hatch: '#06357A', pickInk: '#B45309' };
 const oneDieIndependentDiagram = {

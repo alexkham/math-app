@@ -20,6 +20,12 @@ import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import ProofSteps from '@/app/components/infographics/ProofSteps/ProofSteps'
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "Triangular numbers count dots arranged in triangles: 1, 3, 6, 10 and so on. The page covers the definition and notation, the recursive form, the derivation of the closed form n(n + 1)/2, the properties of the sequence and its connections to square numbers.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="10.0" cy="48.0" r="1.6" fill="#185FA5"/><circle cx="22.25" cy="43.5" r="1.6" fill="#854F0B"/><circle cx="20.0" cy="48.0" r="1.6" fill="#854F0B"/><circle cx="24.5" cy="48.0" r="1.6" fill="#854F0B"/><circle cx="38.5" cy="39.0" r="1.6" fill="#27500A"/><circle cx="36.25" cy="43.5" r="1.6" fill="#27500A"/><circle cx="40.75" cy="43.5" r="1.6" fill="#27500A"/><circle cx="34.0" cy="48.0" r="1.6" fill="#27500A"/><circle cx="38.5" cy="48.0" r="1.6" fill="#27500A"/><circle cx="43.0" cy="48.0" r="1.6" fill="#27500A"/><circle cx="58.75" cy="34.5" r="1.6" fill="#0C447C"/><circle cx="56.5" cy="39.0" r="1.6" fill="#0C447C"/><circle cx="61.0" cy="39.0" r="1.6" fill="#0C447C"/><circle cx="54.25" cy="43.5" r="1.6" fill="#0C447C"/><circle cx="58.75" cy="43.5" r="1.6" fill="#0C447C"/><circle cx="63.25" cy="43.5" r="1.6" fill="#0C447C"/><circle cx="52.0" cy="48.0" r="1.6" fill="#0C447C"/><circle cx="56.5" cy="48.0" r="1.6" fill="#0C447C"/><circle cx="61.0" cy="48.0" r="1.6" fill="#0C447C"/><circle cx="65.5" cy="48.0" r="1.6" fill="#0C447C"/><text x="40" y="62" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">1, 3, 6, 10, &#8230;</text><text x="40" y="74" font-family="Georgia,serif" font-size="7" fill="#185FA5" text-anchor="middle" font-style="italic">n(n + 1)/2</text></svg>`,
+}
+
 
 export async function getStaticProps(){
 

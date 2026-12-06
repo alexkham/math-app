@@ -19,6 +19,12 @@ import IntervalLine from '@/app/components/infographics/IntervalLine/IntervalLin
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "How to solve equations with radicals. The page gives the basic strategy, explains why isolating the radical comes first and why squaring creates extraneous solutions, then handles two radicals, radicals on both sides, cube roots and higher, radical inequalities and the final check.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="20" font-family="Georgia,serif" font-size="9" fill="#042C53" text-anchor="middle" font-style="italic">&#8730;(x + 3) = x &#8722; 3</text><text x="40" y="36" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle">square both sides</text><text x="40" y="50" font-family="Georgia,serif" font-size="10" fill="#854F0B" text-anchor="middle" font-style="italic">x = 6</text><text x="40" y="66" font-family="Georgia,serif" font-size="6" fill="#854F0B" text-anchor="middle">check: x = 1 is extraneous</text></svg>`,
+}
+
 // FeatureMatrix 2026-11-14: replaces the table obj5Table ("Why Extraneous Solutions Appear"); converted from the table's own cells.
 const fm_obj5Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Cause","features":[{"id":"c1","name":"Mechanism","type":"text"},{"id":"c2","name":"Where to watch for it","type":"text"}],"items":[{"id":"r1","name":"Squaring is not reversible","values":{"c1":"both v and −v square to v²; sign information is lost","c2":"any even-power step on an equation involving a radical"}},{"id":"r2","name":"Principal root cannot be negative","values":{"c1":"√(expression) ≥ 0 always for even index — see [properties](!/algebra/roots/properties)","c2":"equations of the form √(…) = (negative quantity); squaring hides the impossibility"}},{"id":"r3","name":"Domain violation after squaring","values":{"c1":"candidate makes the original radicand negative for an even-index radical","c2":"even-index equations with linear or quadratic radicands"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'

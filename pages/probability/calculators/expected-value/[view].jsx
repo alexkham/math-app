@@ -52,6 +52,7 @@ export async function getStaticProps({ params }) {
 
   const viewConfig = {
     'direct-data': {
+      hubDescription: "Find the expected value from a probability distribution table. Enter each value with its probability, and the calculator multiplies, adds and checks that the probabilities sum to 1, showing every step of E[X] = Σ x·P(x).",
       componentName: 'DirectExpectedValueCalculator',
       title: 'Expected Value Calculator - Direct Data | Learn Math Class',
       description: 'Calculate expected value from a probability distribution table. Enter values and their probabilities to compute the mean with step-by-step solutions.',
@@ -249,6 +250,7 @@ Use the breakdown when checking homework by hand, the distribution to see how sp
       ]
     },
     'raw-data': {
+      hubDescription: "Find the expected value (mean) of a list of raw data values. Paste or type your data, and the calculator counts the values, sums them and divides, showing each step of the calculation.",
       componentName: 'RawDataExpectedValueCalculator',
       title: 'Expected Value Calculator - Raw Data | Learn Math Class',
       description: 'Calculate expected value from a list of raw data values. Enter your dataset to compute the mean with detailed calculations.',
@@ -441,6 +443,7 @@ Use the breakdown to check homework, the distribution to see how the values spre
       ]
     },
     'grouped-data': {
+      hubDescription: "Find the expected value (mean) of grouped frequency data. Enter the class intervals and their frequencies, and the calculator uses the class midpoints to compute the weighted mean step by step.",
       componentName: 'GroupedDataExpectedValueCalculator',
       title: 'Expected Value Calculator - Grouped Data | Learn Math Class',
       description: 'Calculate expected value from grouped frequency data. Enter class intervals and frequencies to compute the mean with step-by-step solutions.',
@@ -643,6 +646,7 @@ Use the breakdown to check a homework table, the distribution to see where the c
       ]
     },
     'discrete-uniform': {
+      hubDescription: "Find the expected value of a discrete uniform distribution. Enter the smallest and largest values a and b, and the calculator computes E[X] = (a + b)/2 and explains why the mean sits in the middle.",
       componentName: 'DiscreteUniformExpectedValueCalculator',
       title: 'Discrete Uniform Expected Value Calculator | Learn Math Class',
       description: 'Calculate expected value for discrete uniform distribution. Enter minimum and maximum values to compute E[X] = (a + b) / 2 with formula explanation.',
@@ -858,6 +862,7 @@ Use the calculation tab to check a homework answer, the visualization to see the
       ]
     },
     'binomial': {
+      hubDescription: "Find the expected value of a binomial distribution. Enter the number of trials n and the success probability p, and the calculator computes E[X] = np with a breakdown of the formula.",
       componentName: 'BinomialExpectedValueCalculator',
       title: 'Binomial Expected Value Calculator | Learn Math Class',
       description: 'Calculate expected value for binomial distribution. Enter n trials and probability p to compute E[X] = np with detailed formula breakdown.',
@@ -1073,6 +1078,7 @@ Use the calculation tab to check a homework answer, the visualization to see the
       ]
     },
     'geometric': {
+      hubDescription: "Find the expected value of a geometric distribution, the average number of trials until the first success. Enter the success probability p, and the calculator computes E[X] = 1/p with an explanation of the formula.",
       componentName: 'GeometricExpectedValueCalculator',
       title: 'Geometric Expected Value Calculator | Learn Math Class',
       description: 'Calculate expected value for geometric distribution. Enter probability p to compute E[X] = 1/p with formula explanation.',
@@ -1287,6 +1293,7 @@ Use the calculation tab to check a homework answer, the visualization to see the
       ]
     },
     'negative-binomial': {
+      hubDescription: "Find the expected value of a negative binomial distribution, the average number of trials until the rth success. Enter r and the success probability p, and the calculator computes E[X] = r/p step by step.",
       componentName: 'NegativeBinomialExpectedValueCalculator',
       title: 'Negative Binomial Expected Value Calculator | Learn Math Class',
       description: 'Calculate expected value for negative binomial distribution. Enter r successes and probability p to compute E[X] = r/p with detailed steps.',
@@ -1507,6 +1514,7 @@ Use the calculation tab to check a homework answer, the visualization to see the
       ]
     },
     'hypergeometric': {
+      hubDescription: "Find the expected value of a hypergeometric distribution, for draws without replacement. Enter the population size N, the number of successes K and the sample size n, and the calculator computes E[X] = n·K/N with an explanation.",
       componentName: 'HypergeometricExpectedValueCalculator',
       title: 'Hypergeometric Expected Value Calculator | Learn Math Class',
       description: 'Calculate expected value for hypergeometric distribution. Enter population parameters to compute E[X] = n(K/N) with formula explanation.',
@@ -1725,6 +1733,7 @@ Use the calculation tab to check a homework answer, the visualization to see the
       ]
     },
     'poisson': {
+      hubDescription: "Find the expected value of a Poisson distribution. Enter the rate λ, and the calculator shows that E[X] = λ, with a breakdown of why the mean of a Poisson distribution equals its rate.",
       componentName: 'PoissonExpectedValueCalculator',
       title: 'Poisson Expected Value Calculator | Learn Math Class',
       description: 'Calculate expected value for Poisson distribution. Enter rate parameter λ to compute E[X] = λ with detailed formula breakdown.',
@@ -1937,6 +1946,7 @@ Use the calculation tab to check a homework answer, the visualization to see the
       ]
     },
     'continuous-uniform': {
+      hubDescription: "Find the expected value of a continuous uniform distribution on [a, b]. Enter the interval, and the calculator computes E[X] = (a + b)/2, the midpoint of the interval, with an explanation of the formula.",
       componentName: 'ContinuousUniformExpectedValueCalculator',
       title: 'Continuous Uniform Expected Value Calculator | Learn Math Class',
       description: 'Calculate expected value for continuous uniform distribution. Enter interval [a,b] to compute E[X] = (a + b) / 2 with formula explanation.',
@@ -2153,6 +2163,7 @@ Use the calculation tab to check a homework answer and the visualization to see 
       ]
     },
     'exponential': {
+      hubDescription: "Find the expected value of an exponential distribution, the average waiting time between events. Enter the rate λ, and the calculator computes E[X] = 1/λ with a breakdown of the formula.",
       componentName: 'ExponentialExpectedValueCalculator',
       title: 'Exponential Expected Value Calculator | Learn Math Class',
       description: 'Calculate expected value for exponential distribution. Enter rate parameter λ to compute E[X] = 1/λ with detailed formula breakdown.',
@@ -2367,6 +2378,7 @@ Use the calculation tab to check a homework answer and the visualization to see 
       ]
     },
     'normal': {
+      hubDescription: "Find the expected value of a normal distribution. Enter the mean μ and the standard deviation σ, and the calculator shows that E[X] = μ, with context on what σ adds about the spread.",
       componentName: 'NormalExpectedValueCalculator',
       title: 'Normal Distribution Expected Value Calculator | Learn Math Class',
       description: 'Calculate expected value for normal distribution. Enter mean μ to compute E[X] = μ with formula explanation and standard deviation context.',

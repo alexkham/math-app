@@ -252,7 +252,7 @@ The diagram shows the same fact geometrically. If an expression ignores $B$, its
 
 **[Truth Tables](!/logic/truth-tables)** — the propositional-logic treatment, with connectives, tautologies, and contradictions.
 
-**[De Morgan's Laws](!/set-theory/rules#de_morgan)** — the identity pair whose columns this tool matches fastest.
+**[De Morgan's Laws](!/set-theory/rules#de-morgan-union)** — the identity pair whose columns this tool matches fastest.
 
 **[Set Laws and Identities](!/set-theory/rules)** — the algebraic catalog, including the absorption law behind ignored sets.
 

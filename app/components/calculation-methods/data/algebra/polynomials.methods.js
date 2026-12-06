@@ -92,6 +92,7 @@ const polynomialsMethods = {
     {
       id: 'factor-gcf',
       slug: 'factor-gcf',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="18" width="70" height="30" rx="4" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.9"/><text x="40" y="27.5" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">6x&#179; + 9x&#178;</text><text x="40" y="40.5" font-family="Georgia,serif" font-size="9.5" fill="#854F0B" text-anchor="middle" font-style="italic">= 3x&#178;(2x + 3)</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">take out the GCF</text></svg>`,
       name: 'How to factor out the greatest common factor',
       description: 'Pull the largest common number and the lowest common powers out of every term.',
       uses: ['greatest common factor', 'distributive law'],
@@ -195,6 +196,7 @@ const polynomialsMethods = {
     {
       id: 'factor-by-grouping',
       slug: 'factor-by-grouping',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="21.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">x&#179;+2x&#178;+3x+6</text><text x="40" y="34.0" font-family="Georgia,serif" font-size="7.111111111111111" fill="#042C53" text-anchor="middle" font-style="italic">= x&#178;(x+2) + 3(x+2)</text><text x="40" y="47.0" font-family="Georgia,serif" font-size="9.5" fill="#854F0B" text-anchor="middle" font-style="italic">= (x+2)(x&#178;+3)</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">group in pairs</text></svg>`,
       name: 'How to factor by grouping',
       description: 'Four terms: pair them, factor each pair, then factor out the common bracket.',
       uses: ['GCF', 'binomial factor'],
@@ -299,6 +301,7 @@ const polynomialsMethods = {
     {
       id: 'factor-trinomials',
       slug: 'factor-trinomials',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="21.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">x&#178; + 7x + 12</text><text x="40" y="34.0" font-family="Georgia,serif" font-size="6.095238095238095" fill="#042C53" text-anchor="middle" font-style="italic">3 &#183; 4 = 12, 3 + 4 = 7</text><text x="40" y="47.0" font-family="Georgia,serif" font-size="9.5" fill="#854F0B" text-anchor="middle" font-style="italic">= (x+3)(x+4)</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">product and sum</text></svg>`,
       name: 'How to factor a trinomial',
       description: 'Find two numbers by product and sum; the ac method when the leading coefficient is not 1.',
       uses: ['product–sum search', 'grouping'],
@@ -425,6 +428,7 @@ const polynomialsMethods = {
     {
       id: 'difference-of-squares',
       slug: 'difference-of-squares',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="18" width="70" height="30" rx="4" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.9"/><text x="40" y="27.5" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">x&#178; &#8722; 9</text><text x="40" y="40.5" font-family="Georgia,serif" font-size="8.0" fill="#854F0B" text-anchor="middle" font-style="italic">= (x &#8722; 3)(x + 3)</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">a&#178; &#8722; b&#178; = (a&#8722;b)(a+b)</text></svg>`,
       name: 'How to factor a difference of squares',
       description: 'Spot $a^2 - b^2$ and write $(a - b)(a + b)$; repeat while squares remain.',
       uses: ['difference of squares identity'],
@@ -528,6 +532,7 @@ const polynomialsMethods = {
     {
       id: 'sum-difference-of-cubes',
       slug: 'sum-difference-of-cubes',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="18" width="70" height="30" rx="4" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.9"/><text x="40" y="27.5" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">x&#179; &#8722; 8</text><text x="40" y="40.5" font-family="Georgia,serif" font-size="8.0" fill="#854F0B" text-anchor="middle" font-style="italic">= (x&#8722;2)(x&#178;+2x+4)</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">a&#179; &#177; b&#179;</text></svg>`,
       name: 'How to factor a sum or difference of cubes',
       description: 'Spot $a^3 \\pm b^3$ and use the matching formula; the quadratic factor never factors further.',
       uses: ['sum and difference of cubes identities'],
@@ -632,6 +637,7 @@ const polynomialsMethods = {
     {
       id: 'polynomial-long-division',
       slug: 'polynomial-long-division',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="14" y="22" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">x &#8722; 2</text><line x1="26" y1="14" x2="26" y2="26" stroke="#042C53" stroke-width="1" stroke-linecap="round"/><line x1="26" y1="14" x2="70" y2="14" stroke="#042C53" stroke-width="1" stroke-linecap="round"/><text x="48" y="24" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">x&#179; &#8722; 3x + 2</text><text x="48" y="9" font-family="Georgia,serif" font-size="6.5" fill="#854F0B" text-anchor="middle" font-style="italic">x&#178; + 2x + 1</text><text x="48" y="36" font-family="Georgia,serif" font-size="6.2" fill="#185FA5" text-anchor="middle" font-style="italic">&#8722;(x&#179; &#8722; 2x&#178;)</text><line x1="30" y1="40" x2="66" y2="40" stroke="#B5D4F4" stroke-width="0.8" stroke-linecap="round"/><text x="48" y="50" font-family="Georgia,serif" font-size="6.2" fill="#042C53" text-anchor="middle" font-style="italic">2x&#178; &#8722; 3x &#8230;</text><text x="40" y="70" font-family="Georgia,serif" font-size="6.2" fill="#185FA5" text-anchor="middle">divide, multiply, subtract</text></svg>`,
       name: 'How to do polynomial long division',
       description: 'Divide leading terms, multiply back, subtract, bring down; repeat until the degree drops.',
       uses: ['division algorithm'],
@@ -741,6 +747,7 @@ const polynomialsMethods = {
     {
       id: 'synthetic-division',
       slug: 'synthetic-division',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="8" y="20" font-family="Georgia,serif" font-size="8" fill="#854F0B" text-anchor="middle" font-style="italic">2</text><line x1="14" y1="12" x2="14" y2="40" stroke="#042C53" stroke-width="1" stroke-linecap="round"/><text x="24" y="20" font-family="Georgia,serif" font-size="7.5" fill="#042C53" text-anchor="middle">1</text><text x="38" y="20" font-family="Georgia,serif" font-size="7.5" fill="#042C53" text-anchor="middle">0</text><text x="52" y="20" font-family="Georgia,serif" font-size="7.5" fill="#042C53" text-anchor="middle">&#8722;3</text><text x="66" y="20" font-family="Georgia,serif" font-size="7.5" fill="#042C53" text-anchor="middle">2</text><text x="38" y="31" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle">2</text><text x="52" y="31" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle">4</text><text x="66" y="31" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle">2</text><line x1="14" y1="34" x2="74" y2="34" stroke="#042C53" stroke-width="1" stroke-linecap="round"/><text x="24" y="44" font-family="Georgia,serif" font-size="7.5" fill="#854F0B" text-anchor="middle">1</text><text x="38" y="44" font-family="Georgia,serif" font-size="7.5" fill="#854F0B" text-anchor="middle">2</text><text x="52" y="44" font-family="Georgia,serif" font-size="7.5" fill="#854F0B" text-anchor="middle">1</text><text x="66" y="44" font-family="Georgia,serif" font-size="7.5" fill="#27500A" text-anchor="middle" font-weight="700">4</text><text x="40" y="62" font-family="Georgia,serif" font-size="7" fill="#27500A" text-anchor="middle" font-style="italic">remainder 4</text><text x="40" y="74" font-family="Georgia,serif" font-size="6.2" fill="#185FA5" text-anchor="middle">synthetic division</text></svg>`,
       name: 'How to use synthetic division',
       description: 'Divide by $x - r$ with coefficients only: bring down, multiply by $r$, add, repeat.',
       uses: ['division by x − r'],
@@ -849,6 +856,7 @@ const polynomialsMethods = {
     {
       id: 'remainder-theorem',
       slug: 'remainder-theorem',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="21.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">p(x) &#247; (x &#8722; a)</text><text x="40" y="34.0" font-family="Georgia,serif" font-size="8.0" fill="#042C53" text-anchor="middle" font-style="italic">remainder = p(a)</text><text x="40" y="47.0" font-family="Georgia,serif" font-size="7.529411764705882" fill="#854F0B" text-anchor="middle" font-style="italic">p(a) = 0 &#8658; factor</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">plug in a</text></svg>`,
       name: 'How to use the remainder and factor theorems',
       description: 'The remainder of $f(x) \\div (x - r)$ is $f(r)$; remainder 0 means $(x - r)$ is a factor.',
       uses: ['remainder theorem', 'factor theorem'],
@@ -952,6 +960,7 @@ const polynomialsMethods = {
     {
       id: 'rational-root-test',
       slug: 'rational-root-test',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="18" width="70" height="30" rx="4" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.9"/><text x="40" y="27.5" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">2x&#179; + &#8230; &#8722; 3</text><text x="40" y="40.5" font-family="Georgia,serif" font-size="6.095238095238095" fill="#042C53" text-anchor="middle" font-style="italic">&#177; p/q: &#177;1, &#177;3, &#177;&#189;, &#177;&#8531;</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">candidates p/q</text></svg>`,
       name: 'How to use the rational root test',
       description: 'List ±(factors of the constant)/(factors of the leading coefficient), then test them.',
       uses: ['rational root theorem', 'synthetic division'],
@@ -1055,6 +1064,7 @@ const polynomialsMethods = {
     {
       id: 'find-all-roots',
       slug: 'find-all-roots',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="30" x2="72" y2="30" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40" y1="8" x2="40" y2="52" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><path d="M8.0 4.0 L8.8 4.0 L9.6 8.8 L10.4 14.5 L11.2 19.5 L12.0 23.9 L12.8 27.7 L13.6 31.0 L14.4 33.8 L15.2 36.2 L16.0 38.1 L16.8 39.6 L17.6 40.7 L18.4 41.5 L19.2 42.0 L20.0 42.2 L20.8 42.1 L21.6 41.9 L22.4 41.4 L23.2 40.8 L24.0 40.0 L24.8 39.1 L25.6 38.1 L26.4 37.1 L27.2 35.9 L28.0 34.7 L28.8 33.5 L29.6 32.3 L30.4 31.1 L31.2 29.9 L32.0 28.7 L32.8 27.6 L33.6 26.5 L34.4 25.5 L35.2 24.6 L36.0 23.8 L36.8 23.0 L37.6 22.4 L38.4 21.8 L39.2 21.4 L40.0 21.1 L40.8 20.9 L41.6 20.8 L42.4 20.8 L43.2 20.9 L44.0 21.2 L44.8 21.5 L45.6 21.9 L46.4 22.5 L47.2 23.1 L48.0 23.8 L48.8 24.6 L49.6 25.5 L50.4 26.4 L51.2 27.3 L52.0 28.3 L52.8 29.3 L53.6 30.3 L54.4 31.3 L55.2 32.3 L56.0 33.2 L56.8 34.0 L57.6 34.8 L58.4 35.4 L59.2 36.0 L60.0 36.3 L60.8 36.5 L61.6 36.5 L62.4 36.3 L63.2 35.8 L64.0 35.0 L64.8 33.9 L65.6 32.5 L66.4 30.7 L67.2 28.5 L68.0 25.8 L68.8 22.7 L69.6 19.1 L70.4 14.9 L71.2 10.1 L72.0 4.8" fill="none" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13.333333333333334" cy="30" r="2.1" fill="#854F0B"/><circle cx="31.11111111111111" cy="30" r="2.1" fill="#854F0B"/><circle cx="53.33333333333333" cy="30" r="2.1" fill="#854F0B"/><circle cx="66.66666666666666" cy="30" r="2.1" fill="#854F0B"/><text x="40" y="66" font-family="Georgia,serif" font-size="7" fill="#185FA5" text-anchor="middle">all n roots</text></svg>`,
       name: 'How to find all roots of a polynomial',
       description: 'Rational roots first, divide them out, finish with the quadratic formula; count multiplicities.',
       uses: ['rational root test', 'synthetic division', 'quadratic formula'],
@@ -1163,6 +1173,7 @@ const polynomialsMethods = {
     {
       id: 'graph-polynomials',
       slug: 'graph-polynomials',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="34" x2="72" y2="34" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40" y1="8" x2="40" y2="56" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><path d="M10.4 4.0 L11.2 4.0 L12.0 11.2 L12.8 18.1 L13.6 24.2 L14.4 29.6 L15.2 34.3 L16.0 38.4 L16.8 41.9 L17.6 44.8 L18.4 47.2 L19.2 49.1 L20.0 50.6 L20.8 51.7 L21.6 52.5 L22.4 52.9 L23.2 53.0 L24.0 52.8 L24.8 52.5 L25.6 51.9 L26.4 51.2 L27.2 50.3 L28.0 49.3 L28.8 48.2 L29.6 47.0 L30.4 45.8 L31.2 44.5 L32.0 43.3 L32.8 42.0 L33.6 40.8 L34.4 39.6 L35.2 38.5 L36.0 37.4 L36.8 36.4 L37.6 35.5 L38.4 34.7 L39.2 34.0 L40.0 33.3 L40.8 32.8 L41.6 32.5 L42.4 32.2 L43.2 32.0 L44.0 32.0 L44.8 32.1 L45.6 32.3 L46.4 32.5 L47.2 32.9 L48.0 33.4 L48.8 33.9 L49.6 34.6 L50.4 35.2 L51.2 36.0 L52.0 36.7 L52.8 37.5 L53.6 38.3 L54.4 39.0 L55.2 39.7 L56.0 40.4 L56.8 40.9 L57.6 41.4 L58.4 41.7 L59.2 41.9 L60.0 41.9 L60.8 41.6 L61.6 41.1 L62.4 40.4 L63.2 39.3 L64.0 37.9 L64.8 36.1 L65.6 33.9 L66.4 31.2 L67.2 28.1 L68.0 24.4 L68.8 20.1 L69.6 15.2 L70.4 9.6 L71.2 4.0 L72.0 4.0" fill="none" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="70" font-family="Georgia,serif" font-size="6.4" fill="#185FA5" text-anchor="middle">roots, multiplicity, ends</text></svg>`,
       name: 'How to graph a polynomial',
       description: 'End behaviour from the leading term, intercepts, cross or touch at each root, then sketch.',
       uses: ['end behaviour', 'roots and multiplicity'],
@@ -1273,6 +1284,7 @@ const polynomialsMethods = {
     {
       id: 'which-factoring-method',
       slug: 'which-factoring-method',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="6" width="68" height="14" rx="4" fill="#185FA5" stroke="#185FA5" stroke-width="0.9"/><text x="40" y="15.5" font-family="Georgia,serif" font-size="5.6" fill="#ffffff" text-anchor="middle" font-weight="700">which factoring?</text><line x1="40" y1="20" x2="18.666666666666664" y2="34" stroke="#B5D4F4" stroke-width="1.2" stroke-linecap="round"/><rect x="9.999999999999998" y="34" width="17.333333333333332" height="13" rx="3" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.9"/><text x="18.666666666666664" y="42.8" font-family="Georgia,serif" font-size="5.6" fill="#042C53" text-anchor="middle">GCF</text><line x1="40" y1="20" x2="40.0" y2="34" stroke="#B5D4F4" stroke-width="1.2" stroke-linecap="round"/><rect x="31.333333333333336" y="34" width="17.333333333333332" height="13" rx="3" fill="#FDF0D5" stroke="#FAC775" stroke-width="0.9"/><text x="40.0" y="42.8" font-family="Georgia,serif" font-size="4.6" fill="#042C53" text-anchor="middle">grouping</text><line x1="40" y1="20" x2="61.33333333333333" y2="34" stroke="#B5D4F4" stroke-width="1.2" stroke-linecap="round"/><rect x="52.666666666666664" y="34" width="17.333333333333332" height="13" rx="3" fill="#E9F3DD" stroke="#97C459" stroke-width="0.9"/><text x="61.33333333333333" y="42.8" font-family="Georgia,serif" font-size="5.6" fill="#042C53" text-anchor="middle">pattern</text><text x="40" y="62" font-family="Georgia,serif" font-size="7" fill="#185FA5" text-anchor="middle">which method?</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">decision guide</text></svg>`,
       name: 'Which factoring method should I use?',
       description: 'A decision tree: GCF first, then count the terms and look for the pattern.',
       uses: 'leads to 6 methods',

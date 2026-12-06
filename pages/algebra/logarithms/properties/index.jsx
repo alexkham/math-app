@@ -17,6 +17,12 @@ import CaseSplit from '@/app/components/infographics/CaseSplit/CaseSplit'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import SWOTAnalysisV2 from '@/app/components/infographics/SWOTAnalysisV2/SWOTAnalysisV2'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "The properties of the logarithmic function: domain (0, ∞), range (−∞, ∞), monotonicity, the one-to-one property, continuity, the vertical asymptote at 0, and its inverse relationship with the exponential function, with a summary of all of them.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="44" x2="72" y2="44" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="16" y1="8" x2="16" y2="58" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><path d="M11.7 62.0 L12.4 57.1 L13.2 51.3 L13.9 47.3 L14.7 44.2 L15.4 41.8 L16.2 39.7 L16.9 37.9 L17.7 36.3 L18.4 34.9 L19.2 33.6 L20.0 32.5 L20.7 31.4 L21.5 30.4 L22.2 29.5 L23.0 28.6 L23.7 27.8 L24.5 27.1 L25.2 26.3 L26.0 25.7 L26.7 25.0 L27.5 24.4 L28.3 23.8 L29.0 23.3 L29.8 22.7 L30.5 22.2 L31.3 21.7 L32.0 21.2 L32.8 20.8 L33.5 20.3 L34.3 19.9 L35.0 19.5 L35.8 19.0 L36.5 18.7 L37.3 18.3 L38.1 17.9 L38.8 17.5 L39.6 17.2 L40.3 16.8 L41.1 16.5 L41.8 16.2 L42.6 15.9 L43.3 15.6 L44.1 15.3 L44.8 15.0 L45.6 14.7 L46.4 14.4 L47.1 14.1 L47.9 13.8 L48.6 13.6 L49.4 13.3 L50.1 13.1 L50.9 12.8 L51.6 12.6 L52.4 12.3 L53.1 12.1 L53.9 11.8 L54.7 11.6 L55.4 11.4 L56.2 11.2 L56.9 11.0 L57.7 10.7 L58.4 10.5 L59.2 10.3 L59.9 10.1 L60.7 9.9 L61.4 9.7 L62.2 9.5 L62.9 9.3 L63.7 9.1 L64.5 9.0 L65.2 8.8 L66.0 8.6 L66.7 8.4 L67.5 8.2 L68.2 8.1 L69.0 7.9 L69.7 7.7 L70.5 7.6 L71.2 7.4 L72.0 7.2" fill="none" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="72" font-family="Georgia,serif" font-size="6.2" fill="#185FA5" text-anchor="middle">domain (0, &#8734;), increasing</text></svg>`,
+}
+
 const sw_logEnds = {
   center: { name: '$\\log_a(x)$', sub: 'at the two ends of its domain' },
   axes: { cols: ['$a > 1$', '$0 < a < 1$'], rows: ['$x \\to 0^+$', '$x \\to \\infty$'] },

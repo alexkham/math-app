@@ -138,6 +138,7 @@ const setTheoryMethods = {
     {
       id: 'venn-two-sets',
       slug: 'venn-two-sets',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="30" cy="30" r="16" fill="#E6F1FB" stroke="#185FA5"/><circle cx="50" cy="30" r="16" fill="#E9F3DD" fill-opacity="0.7" stroke="#27500A"/><text x="24" y="33" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle" font-style="italic">12</text><text x="40" y="33" font-family="Georgia,serif" font-size="6.5" fill="#854F0B" text-anchor="middle" font-style="italic">5</text><text x="56" y="33" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle" font-style="italic">8</text><text x="40" y="62" font-family="Georgia,serif" font-size="6.6" fill="#185FA5" text-anchor="middle">fill the middle first</text></svg>`,
       name: 'How to fill a two-set Venn diagram',
       description: 'Place elements or counts in the four regions of a two-set Venn diagram: the overlap first, then each set alone, then the outside.',
       uses: ['intersection', 'difference', 'complement'],
@@ -265,6 +266,7 @@ const setTheoryMethods = {
     {
       id: 'venn-three-sets',
       slug: 'venn-three-sets',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="22" r="14" fill="#85B7EB" fill-opacity="0.3" stroke="#0C447C" stroke-width="1"/><circle cx="48" cy="22" r="14" fill="#97C459" fill-opacity="0.3" stroke="#27500A" stroke-width="1"/><circle cx="40" cy="36" r="14" fill="#FAC775" fill-opacity="0.3" stroke="#854F0B" stroke-width="1"/><text x="40" y="29" font-family="Georgia,serif" font-size="6" fill="#854F0B" text-anchor="middle">2</text><text x="40" y="62" font-family="Georgia,serif" font-size="6.6" fill="#185FA5" text-anchor="middle">center out</text></svg>`,
       name: 'How to fill a three-set Venn diagram',
       description: 'Fill the eight regions of a three-set Venn diagram from the center out: all three, the pair-only regions, each set alone, then the outside.',
       uses: ['intersection', 'difference', 'complement'],
@@ -402,6 +404,7 @@ const setTheoryMethods = {
     {
       id: 'prove-set-identities',
       slug: 'prove-set-identities',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="18" width="70" height="30" rx="4" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.9"/><text x="40" y="27.5" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">x &#8712; A &#8745; (B &#8746; C)</text><text x="40" y="40.5" font-family="Georgia,serif" font-size="6.7368421052631575" fill="#042C53" text-anchor="middle" font-style="italic">&#8660; x &#8712; (A&#8745;B) &#8746; (A&#8745;C)</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">element argument</text></svg>`,
       name: 'How to prove a set identity',
       description: 'Prove that two set expressions are equal: show each side is a subset of the other, or rewrite one side with the laws of set algebra.',
       uses: ['set equality criterion', 'De Morgan laws', 'membership table'],
@@ -540,6 +543,7 @@ const setTheoryMethods = {
     {
       id: 'power-set',
       slug: 'power-set',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="14" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">P({a, b})</text><text x="40" y="28" font-family="Georgia,serif" font-size="7.5" fill="#185FA5" text-anchor="middle" font-style="italic">&#8709;, {a}, {b}, {a, b}</text><text x="40" y="46" font-family="Georgia,serif" font-size="8" fill="#854F0B" text-anchor="middle" font-style="italic">2&#178; = 4 subsets</text><text x="40" y="66" font-family="Georgia,serif" font-size="6.6" fill="#185FA5" text-anchor="middle">list every subset</text></svg>`,
       name: 'How to list the power set of a set',
       description: 'List every subset of a finite set, from the empty set to the set itself, and check the count against $2^n$.',
       uses: ['subsets', 'union', '2^n'],
@@ -666,6 +670,7 @@ const setTheoryMethods = {
     {
       id: 'count-subsets',
       slug: 'count-subsets',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="30" font-family="Georgia,serif" font-size="12" fill="#042C53" text-anchor="middle" font-style="italic">|P(A)| = 2&#8319;</text><text x="40" y="50" font-family="Georgia,serif" font-size="9" fill="#854F0B" text-anchor="middle" font-style="italic">n = 3 &#8594; 8</text><text x="40" y="68" font-family="Georgia,serif" font-size="6.2" fill="#185FA5" text-anchor="middle">each element: in or out</text></svg>`,
       name: 'How to count subsets',
       description: 'Count the subsets of a finite set: $2^n$ in all, $2^n - 1$ proper, $\\binom{n}{k}$ of size $k$, and fewer choices when elements are forced in or out.',
       uses: ['2^n', 'binomial coefficient', 'complement'],
@@ -794,6 +799,7 @@ const setTheoryMethods = {
     {
       id: 'union-cardinality',
       slug: 'union-cardinality',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="30" cy="30" r="16" fill="#85B7EB" fill-opacity="0.35" stroke="#0C447C"/><circle cx="50" cy="30" r="16" fill="#97C459" fill-opacity="0.35" stroke="#27500A"/><path d="M40 17.5 A16 16 0 0 1 40 42.5 A16 16 0 0 1 40 17.5 Z" fill="#FAC775" stroke="#854F0B"/><text x="40" y="62" font-family="Georgia,serif" font-size="6.6" fill="#042C53" text-anchor="middle" font-style="italic">|A&#8746;B| = |A|+|B|&#8722;|A&#8745;B|</text></svg>`,
       name: 'How to find the size of a union of sets',
       description: 'Find $|A \\cup B|$ or $|A \\cup B \\cup C|$ from the set sizes and their overlaps with inclusion-exclusion; add directly when the sets are disjoint.',
       uses: ['intersection', 'inclusion-exclusion', 'cardinality'],
@@ -925,6 +931,7 @@ const setTheoryMethods = {
     {
       id: 'cartesian-product',
       slug: 'cartesian-product',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="22" y="10" width="12" height="10" rx="2" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.9"/><text x="28" y="17.5" font-family="Georgia,serif" font-size="4.6" fill="#042C53" text-anchor="middle">(1,x)</text><rect x="36" y="10" width="12" height="10" rx="2" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.9"/><text x="42" y="17.5" font-family="Georgia,serif" font-size="4.6" fill="#042C53" text-anchor="middle">(1,y)</text><rect x="50" y="10" width="12" height="10" rx="2" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.9"/><text x="56" y="17.5" font-family="Georgia,serif" font-size="4.6" fill="#042C53" text-anchor="middle">(1,z)</text><rect x="22" y="22" width="12" height="10" rx="2" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.9"/><text x="28" y="29.5" font-family="Georgia,serif" font-size="4.6" fill="#042C53" text-anchor="middle">(2,x)</text><rect x="36" y="22" width="12" height="10" rx="2" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.9"/><text x="42" y="29.5" font-family="Georgia,serif" font-size="4.6" fill="#042C53" text-anchor="middle">(2,y)</text><rect x="50" y="22" width="12" height="10" rx="2" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.9"/><text x="56" y="29.5" font-family="Georgia,serif" font-size="4.6" fill="#042C53" text-anchor="middle">(2,z)</text><text x="40" y="50" font-family="Georgia,serif" font-size="9" fill="#042C53" text-anchor="middle" font-style="italic">A &#215; B</text><text x="40" y="64" font-family="Georgia,serif" font-size="7.5" fill="#185FA5" text-anchor="middle" font-style="italic">|A &#215; B| = |A| &#183; |B|</text></svg>`,
       name: 'How to find a Cartesian product',
       description: 'List $A \\times B$ as ordered pairs, first coordinate from $A$ and second from $B$, and count it as $|A| \\cdot |B|$.',
       uses: ['ordered pairs', 'multiplication principle'],
@@ -1050,6 +1057,7 @@ const setTheoryMethods = {
     {
       id: 'subset-check',
       slug: 'subset-check',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="30" r="22" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.2"/><circle cx="46" cy="34" r="10" fill="#FDF0D5" stroke="#854F0B" stroke-width="1.1"/><text x="28" y="22" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">A</text><text x="46" y="37" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">B</text><text x="40" y="64" font-family="Georgia,serif" font-size="6.8" fill="#185FA5" text-anchor="middle">every x &#8712; B is in A?</text></svg>`,
       name: 'How to check whether one set is a subset of another',
       description: 'Test $A \\subseteq B$ element by element: every element of $A$ must be in $B$; for a proper subset, $B$ also needs an element outside $A$.',
       uses: ['membership', 'difference'],
@@ -1181,6 +1189,7 @@ const setTheoryMethods = {
     {
       id: 'survey-problems',
       slug: 'survey-problems',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="22" r="14" fill="#85B7EB" fill-opacity="0.3" stroke="#0C447C" stroke-width="1"/><circle cx="48" cy="22" r="14" fill="#97C459" fill-opacity="0.3" stroke="#27500A" stroke-width="1"/><circle cx="40" cy="36" r="14" fill="#FAC775" fill-opacity="0.3" stroke="#854F0B" stroke-width="1"/><text x="40" y="62" font-family="Georgia,serif" font-size="6.6" fill="#185FA5" text-anchor="middle">100 people asked</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">survey problems</text></svg>`,
       name: 'How to solve Venn diagram survey problems',
       description: 'Turn survey wording such as "both", "only A", "exactly one" and "neither" into Venn regions, fill them center out, and add the regions asked for.',
       uses: ['Venn diagrams', 'inclusion-exclusion', 'complement'],

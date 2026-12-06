@@ -41,13 +41,13 @@ export async function getStaticProps(){
       title: `Key Terms`,
       content: `
 - [Set identity](!/set-theory/venn-diagrams#5) — an equation between two set expressions that holds for all [sets](!/set-theory/basics#1)
-- [Idempotent law](!/set-theory/rules#idempotent) — $A \\cup A = A$, $A \\cap A = A$
-- [Commutative law](!/set-theory/rules#commutative) — $A \\cup B = B \\cup A$, $A \\cap B = B \\cap A$
-- [Identity element](!/set-theory/rules#identity) — $\\emptyset$ for [union](!/set-theory/operations#1), $U$ for [intersection](!/set-theory/operations#2)
-- [Annihilator](!/set-theory/rules#identity) — $U$ for union, $\\emptyset$ for intersection
-- [Complement law](!/set-theory/rules#complement) — $A \\cup A' = U$, $A \\cap A' = \\emptyset$
-- [Double complement](!/set-theory/rules#complement) — $(A')' = A$
-- [De Morgan's laws](!/set-theory/rules#de_morgan) — $(A \\cup B)' = A' \\cap B'$, $(A \\cap B)' = A' \\cup B'$
+- [Idempotent law](!/set-theory/rules#union-idempotent) — $A \\cup A = A$, $A \\cap A = A$
+- [Commutative law](!/set-theory/rules#union-commutative) — $A \\cup B = B \\cup A$, $A \\cap B = B \\cap A$
+- [Identity element](!/set-theory/rules#union-identity) — $\\emptyset$ for [union](!/set-theory/operations#1), $U$ for [intersection](!/set-theory/operations#2)
+- [Annihilator](!/set-theory/rules#union-annihilation) — $U$ for union, $\\emptyset$ for intersection
+- [Complement law](!/set-theory/rules#complement-law-union) — $A \\cup A' = U$, $A \\cap A' = \\emptyset$
+- [Double complement](!/set-theory/rules#involution-law) — $(A')' = A$
+- [De Morgan's laws](!/set-theory/rules#de-morgan-union) — $(A \\cup B)' = A' \\cap B'$, $(A \\cap B)' = A' \\cup B'$
 - **Absorption law** — $A \\cup (A \\cap B) = A$, $A \\cap (A \\cup B) = A$
 - [Visual proof](!/set-theory/venn-diagrams#5) — two diagrams shading the same regions confirm an identity
 `,
@@ -216,7 +216,7 @@ For the algebraic proofs and the general $n$-set form, see **De Morgan's laws**.
 
 **[Venn Diagrams](!/set-theory/venn-diagrams)** — overview of one-set, two-set, and three-set diagrams.
 
-**[De Morgan's Laws](!/set-theory/rules#de_morgan)** — algebraic proofs and the $n$-set generalization.
+**[De Morgan's Laws](!/set-theory/rules#de-morgan-union)** — algebraic proofs and the $n$-set generalization.
 
 **[Set Laws and Identities](!/set-theory/rules)** — the full algebraic catalog of laws on sets.
 

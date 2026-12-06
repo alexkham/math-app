@@ -827,6 +827,12 @@ import laTransformNotationSheet from '@/app/components/infographics/NotationChea
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import ScopeCard from '@/app/components/infographics/ScopeCard/ScopeCard'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "What linearity gives you and how linear maps combine. The page covers the two linearity conditions and the one-step test, how to prove or disprove linearity, the consequences of linearity, composition, invertibility, and sums and scalar multiples of linear maps.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="64" height="64" rx="4" fill="#ffffff" stroke="#185FA5" stroke-width="1.2"/><rect x="8" y="8" width="4" height="64" fill="#185FA5"/><rect x="16" y="13" width="38.4" height="8" rx="2" fill="#185FA5"/><text x="35.2" y="19" font-family="Georgia,serif" font-size="4.8" fill="#ffffff" text-anchor="middle" font-weight="700">LINEARITY</text><text x="42" y="36" font-family="Georgia,serif" font-size="4.8" fill="#042C53" text-anchor="middle" font-style="italic">T(u + v) = T(u) + T(v)</text><text x="42" y="50" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">T(cu) = c T(u)</text><line x1="16" y1="58" x2="66" y2="58" stroke="#B5D4F4" stroke-width="0.8" stroke-linecap="round"/><text x="41" y="67" font-family="Georgia,serif" font-size="5.5" fill="#185FA5" text-anchor="middle">two conditions</text></svg>`,
+}
+
 // FeatureMatrix 2026-11-14: replaces the table obj4Table ("Disproving Linearity"); converted from the table's own cells.
 const fm_obj4Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Strategy","features":[{"id":"c1","name":"When to reach for it","type":"text"},{"id":"c2","name":"What it catches","type":"text"},{"id":"c3","name":"Example","type":"text"}],"items":[{"id":"r1","name":"Check T(0) = 0","values":{"c1":"first, always — the fastest single test","c2":"constant terms, translations, affine offsets","c3":"T(x) = x + 1: T(0) = 1 ≠ 0"}},{"id":"r2","name":"Scan components for non-linear terms","values":{"c1":"explicit formula T(x₁,…,xₙ) = (f₁,…,fₘ) given","c2":"products, powers > 1, |·|, √, constants","c3":"T(x, y) = (xy, y): product xy disqualifies"}},{"id":"r3","name":"Test additivity with specific u, v","values":{"c1":"formula passes T(0)=0 but has a power or product","c2":"nonlinear interaction between inputs","c3":"T(x,y) = (x², y): T(1,0)+T(1,0) = (2,0) ≠ T(2,0) = (4,0)"}},{"id":"r4","name":"Test homogeneity with specific c","values":{"c1":"formula involves |·| or odd-degree behavior","c2":"nonlinear scaling (often via sign)","c3":"T(x) = |x|: T(−1·2) = 2 ≠ −1·T(2) = −2"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
@@ -1600,7 +1606,8 @@ const schemas = {
       href: '/linear-algebra/visual-tools/matrix-composition-2d',
       linkText: '2D composition explorer',
     }),
-  };  // ScopeCard data (linearity-conditions-scope); every fact is from the section text
+  };
+  // ScopeCard data (linearity-conditions-scope); every fact is from the section text
   const linearityScope = {
     header: { kicker: 'Linear transformations', title: 'Linear or not', lede: 'Both conditions must hold for every choice of vectors and scalars.' },
     rule: { name: 'Linearity', expr: '$T(\\mathbf{u} + \\mathbf{v}) = T(\\mathbf{u}) + T(\\mathbf{v})$ and $T(c\\mathbf{v}) = cT(\\mathbf{v})$', condition: 'for all $\\mathbf{u}, \\mathbf{v} \\in V$ and all scalars $c$' },

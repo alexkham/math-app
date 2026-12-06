@@ -998,6 +998,12 @@ import Hierarchy from '@/app/components/infographics/Hierarchy/Hierarchy'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import SWOTAnalysisV2 from '@/app/components/infographics/SWOTAnalysisV2/SWOTAnalysisV2'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "A vector space is any set where you can add and scale following ten axioms. The page covers the axioms, subspaces, span, linear independence, basis and dimension, the four fundamental subspaces, coordinates and change of basis, and why every finite-dimensional space looks like Rⁿ.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><polygon points="8,48 46,58 72,30 34,20" fill="#E6F1FB" stroke="#185FA5" stroke-width="1"/><line x1="40" y1="40" x2="56.576975052924226" y2="34.474341649025256" stroke="#854F0B" stroke-width="1.6" stroke-linecap="round"/><polygon points="58.0,34.0 55.0,36.9 53.8,33.5" fill="#854F0B"/><line x1="40" y1="40" x2="30.871857290578646" y2="27.220600206810104" stroke="#27500A" stroke-width="1.6" stroke-linecap="round"/><polygon points="30.0,26.0 33.7,28.0 30.7,30.1" fill="#27500A"/><circle cx="40" cy="40" r="1.8" fill="#042C53"/><text x="40" y="72" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">add and scale, stay inside</text></svg>`,
+}
+
 const sw_fourSubspaces = {
   center: { name: '$m \\times n$ matrix $A$', sub: 'rank $r$' },
   axes: { cols: ['lives in $\\mathbb{R}^m$', 'lives in $\\mathbb{R}^n$'], rows: ['dimension $r$', 'the remainder'] },

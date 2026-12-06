@@ -904,6 +904,14 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import complexNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/complex-numbers'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="22" font-family="Georgia,serif" font-size="13" fill="#042C53" text-anchor="middle" font-style="italic">i&#178; = &#8722;1</text><line x1="14" y1="50.0" x2="66" y2="50.0" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40.0" y1="30" x2="40.0" y2="70" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><text x="65" y="48.0" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="end">Re</text><text x="42.0" y="34" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="start">Im</text><circle cx="52.0" cy="41.0" r="2.4" fill="#185FA5"/><circle cx="25.0" cy="44.0" r="2.4" fill="#854F0B"/><circle cx="46.0" cy="61.0" r="2.4" fill="#27500A"/></svg>`,
+}
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("The Three Forms at a Glance"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Aspect","features":[{"id":"c1","name":"[Algebraic](!/complex-numbers/algebraic-form)","type":"text"},{"id":"c2","name":"[Trigonometric](!/complex-numbers/trigonometric-form)","type":"text"},{"id":"c3","name":"[Exponential](!/complex-numbers/exponential-form)","type":"text"}],"items":[{"id":"r1","name":"Notation","values":{"c1":"z = a + bi","c2":"z = r(cos θ + i sin θ) = r cis θ","c3":"z = re$^{iθ}$"}},{"id":"r2","name":"Best for","values":{"c1":"addition, subtraction, equality, real/imaginary part extraction","c2":"multiplication, division, geometric reasoning","c3":"powers, roots, calculus, theoretical work"}},{"id":"r3","name":"Multiplication z₁·z₂","values":{"c1":"distribute and substitute i² = −1","c2":"r₁r₂ cis(θ₁ + θ₂)","c3":"r₁r₂ e$^{i(θ₁+θ₂)}$"}},{"id":"r4","name":"Powers zⁿ","values":{"c1":"binomial expansion — tedious for large n","c2":"rⁿ cis(nθ) ([De Moivre](!/complex-numbers/demoivre-theorem))","c3":"rⁿ e$^{inθ}$"}},{"id":"r5","name":"Conversion from algebraic","values":{"c1":"already standard form","c2":"r = √(a² + b²), θ = arg(z) (mind the quadrant)","c3":"same r and θ as trigonometric form"}}]};
@@ -943,6 +951,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/complex-numbers/basics')
 
   const keyWords = [
     "complex numbers",
@@ -1316,8 +1326,8 @@ For the point $3 + 4i$, the segment from the origin is the hypotenuse of a right
 
 One fundamental difference separates $\\mathbb{C}$ from $\\mathbb{R}$: complex numbers cannot be ordered. We cannot say $3 + 2i$ is greater than $1 + 5i$ in any meaningful way. The real line has direction — numbers increase as we move right — but the complex plane extends in all directions equally. Only the modulus provides a sense of size, measuring how far each number lies from the origin.
 
-@academic[rule_theorem:Triangle Inequality
-The [Triangle Inequality](!/complex-numbers/absolute-value) governs how distances combine: $|z_1 + z_2| \\leq |z_1| + |z_2|$.]@
+`,
+  contentAfterRule1: `
 
 Geometrically, this says the direct path from $-z_2$ to $z_1$ never exceeds the detour through the origin. This inequality appears constantly in analysis and provides essential bounds for estimation and proof.`,
   after: ``,
@@ -1356,7 +1366,8 @@ Certain angles deserve memorization. Numbers on the positive real axis have argu
 
 The true power of trigonometric form reveals itself in multiplication and division.
 
-@academic[rule_plain:When two numbers multiply, their moduli multiply and their arguments add: $z_1 \\cdot z_2 = r_1 r_2 \\text{cis}(\\theta_1 + \\theta_2)$.]@
+`,
+  contentAfterRule2: `
 
 Division works inversely — moduli divide, arguments subtract. These elegant rules transform tedious algebraic expansion into simple arithmetic on lengths and angles.`,
   after: ``,
@@ -1410,8 +1421,8 @@ The roots of unity — solutions to $z^n = 1$ — deserve special attention. Sin
   before: ``,
   content: `The complex number system achieves what no smaller number system can: it provides a home for every polynomial root.
 
-@academic[rule_theorem:Fundamental Theorem of Algebra
-This completeness, formalized in the Fundamental Theorem of Algebra, states that every non-constant polynomial with complex coefficients possesses at least one complex root.]@
+`,
+  contentAfterRule3: `
 
 The immediate consequence transforms our understanding of polynomials: a polynomial of degree $n$ factors completely into exactly $n$ linear terms over $\\mathbb{C}$, meaning it has precisely $n$ roots when counted with multiplicity.
 
@@ -1761,6 +1772,7 @@ const faqQuestions = {
 
    return {
       props:{
+    pageTheorems,
     pitfallData,
     numberSystemNest,
     complexFormTree,
@@ -1788,7 +1800,9 @@ const faqQuestions = {
     }
    }
 
-export default function ComplexNumbersBasicsPage({ pitfallData,numberSystemNest, complexFormTree, seoData, sectionsContent, introContent, obj1Table, obj3Table, obj8Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { MatrixSteps, PlaneVectors }
+
+export default function ComplexNumbersBasicsPage({ pageTheorems, pitfallData,numberSystemNest, complexFormTree, seoData, sectionsContent, introContent, obj1Table, obj3Table, obj8Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1955,6 +1969,8 @@ Reading $Im(4 - 5i)$ as $5$ drops the minus sign and moves the point from $(4, -
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-modulus-properties'} id="modulus-properties" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule1,
                   <div key={'unit-plane'} dangerouslySetInnerHTML={{ __html: demoUnits.plane }} />,
           `From here on every algebraic statement about complex numbers has a picture.`,
         ]
@@ -1965,6 +1981,7 @@ Reading $Im(4 - 5i)$ as $5$ drops the minus sign and moves the point from $(4, -
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-c-field'} id="c-field" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {
@@ -1973,6 +1990,8 @@ Reading $Im(4 - 5i)$ as $5$ drops the minus sign and moves the point from $(4, -
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-polar-product-quotient'} id="polar-product-quotient" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule2,
                   <div key={'unit-polar'} dangerouslySetInnerHTML={{ __html: demoUnits.polar }} />,
           `Modulus and argument are the natural coordinates for multiplication, as the next sections show.`,
         ]
@@ -2012,6 +2031,8 @@ Reading $Im(4 - 5i)$ as $5$ drops the minus sign and moves the point from $(4, -
         link:sectionsContent.obj9.link,
         content:[
           sectionsContent.obj9.content,
+          <Theorem key={'thm-fundamental-theorem'} id="fundamental-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj9.contentAfterRule3,
           <div key={'unit-quarticRoots'} dangerouslySetInnerHTML={{ __html: demoUnits.quarticRoots }} />,
           `So z⁴ + 1 factors over the reals into two quadratics, one for each conjugate pair: (z² − √2 z + 1)(z² + √2 z + 1).`,
         ]

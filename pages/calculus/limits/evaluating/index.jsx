@@ -26,6 +26,12 @@ import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
 import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "How to evaluate limits step by step. The page starts with direct substitution, then handles the indeterminate forms with factoring and canceling, rationalizing with conjugates, expanding, combining fractions and known special limits, plus one-sided evaluation, sign analysis and worked examples.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="22" font-family="Georgia,serif" font-size="9" fill="#042C53" text-anchor="middle" font-style="italic">(x&#178; &#8722; 1)/(x &#8722; 1)</text><line x1="40" y1="28" x2="40" y2="36" stroke="#185FA5" stroke-width="1.2" stroke-linecap="round"/><polygon points="37,36 43,36 40,40" fill="#185FA5"/><text x="40" y="50" font-family="Georgia,serif" font-size="11" fill="#042C53" text-anchor="middle" font-style="italic">x + 1</text><text x="40" y="66" font-family="Georgia,serif" font-size="6.8" fill="#185FA5" text-anchor="middle">0/0 &#8594; factor, cancel</text></svg>`,
+}
+
 // FeatureMatrix 2026-11-17: replaces the table summaryTable (limit evaluation playbook: step, trigger, technique, section); rows, wording and links taken from the table; the Form tag restates the form named in each trigger.
 const fm_limitPlaybook = {
   theme: { title: '#06357A', navy: '#06357A', blue: '#2563EB', bar: '#2563EB', tagInk: '#06357A', sparkLine: '#06357A' },

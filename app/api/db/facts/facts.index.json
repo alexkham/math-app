@@ -1,7 +1,445 @@
 {
-  "generated": "2026-12-05T17:40:51.067Z",
-  "count": 61,
+  "generated": "2026-12-06T20:05:15.545Z",
+  "count": 85,
   "facts": [
+    {
+      "id": "gcf-takes-lowest-power",
+      "kind": "fact",
+      "title": "The GCF takes the lowest power of each variable",
+      "summary": "The GCF uses the lowest power of each variable present in all terms.",
+      "page": "/algebra/polynomials/factoring",
+      "url": "/algebra/polynomials/factoring#gcf-takes-lowest-power",
+      "file": "pages/algebra/polynomials/factoring/index.jsx",
+      "builton": [
+        {
+          "label": "Greatest common factor",
+          "url": "/algebra/definitions#greatest_common_factor_"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "polynomial-graphs-are-smooth",
+      "kind": "fact",
+      "title": "Polynomial graphs are smooth",
+      "summary": "The graph of a polynomial has no breaks, holes or corners.",
+      "page": "/algebra/polynomials/graphing",
+      "url": "/algebra/polynomials/graphing#polynomial-graphs-are-smooth",
+      "file": "pages/algebra/polynomials/graphing/index.jsx",
+      "builton": [
+        {
+          "label": "Polynomial",
+          "url": "/algebra/definitions#polynomial"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "zero-remainder-means-factor",
+      "kind": "fact",
+      "title": "A zero remainder means a factor",
+      "summary": "Remainder $0$ means the divisor is a factor of the dividend.",
+      "page": "/algebra/polynomials/operations",
+      "url": "/algebra/polynomials/operations#zero-remainder-means-factor",
+      "file": "pages/algebra/polynomials/operations/index.jsx",
+      "builton": [
+        {
+          "label": "Polynomial long division",
+          "url": "/algebra/definitions#polynomial_long_division"
+        },
+        {
+          "label": "Factoring",
+          "url": "/algebra/definitions#factoring"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "finitely-many-factors-infinitely-many-multiples",
+      "kind": "fact",
+      "title": "Finitely many factors, infinitely many multiples",
+      "summary": "A positive integer has finitely many factors and infinitely many multiples.",
+      "page": "/arithmetic/divisibility/factors",
+      "url": "/arithmetic/divisibility/factors#finitely-many-factors-infinitely-many-multiples",
+      "file": "pages/arithmetic/divisibility/factors/index.jsx",
+      "builton": [
+        {
+          "label": "Multiple",
+          "url": "/arithmetic/definitions#multiple"
+        },
+        {
+          "label": "Divisor",
+          "url": "/arithmetic/definitions#divisor"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "last-digit-is-remainder-mod-10",
+      "kind": "fact",
+      "title": "The last digit is the remainder mod 10",
+      "summary": "For $a \\geq 0$, the last digit of $a$ is $a \\bmod 10$.",
+      "page": "/arithmetic/modulo/operations",
+      "url": "/arithmetic/modulo/operations#last-digit-is-remainder-mod-10",
+      "file": "pages/arithmetic/modulo/operations/index.jsx",
+      "builton": [
+        {
+          "label": "Remainder",
+          "url": "/arithmetic/definitions#remainder"
+        },
+        {
+          "label": "Modulus",
+          "url": "/arithmetic/definitions#modulus"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "additive-inverse-reflects-through-origin",
+      "kind": "fact",
+      "title": "The additive inverse is a reflection through the origin",
+      "summary": "$-z$ is the reflection of $z$ through the origin.",
+      "page": "/complex-numbers/additive-inverse",
+      "url": "/complex-numbers/additive-inverse#additive-inverse-reflects-through-origin",
+      "file": "pages/complex-numbers/additive-inverse/index.jsx",
+      "builton": [
+        {
+          "label": "Additive inverse",
+          "url": "/complex-numbers/definitions#additive_inverse"
+        },
+        {
+          "label": "Complex plane",
+          "url": "/complex-numbers/definitions#complex_plane"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "roots-of-unity-on-unit-circle",
+      "kind": "fact",
+      "title": "The roots of unity lie on the unit circle",
+      "summary": "Every $n$-th root of unity has modulus $1$.",
+      "page": "/complex-numbers/demoivre-theorem",
+      "url": "/complex-numbers/demoivre-theorem#roots-of-unity-on-unit-circle",
+      "file": "pages/complex-numbers/demoivre-theorem/index.jsx",
+      "builton": [
+        {
+          "label": "Roots of unity",
+          "url": "/complex-numbers/definitions#roots_of_unity"
+        },
+        {
+          "label": "Modulus",
+          "url": "/complex-numbers/definitions#modulus"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "complex-numbers-are-points",
+      "kind": "fact",
+      "title": "Complex numbers and points of the plane match one to one",
+      "summary": "$a + bi \\leftrightarrow (a, b)$ is a one-to-one match of $\\mathbb{C}$ with the plane.",
+      "page": "/complex-numbers/geometric-representation",
+      "url": "/complex-numbers/geometric-representation#complex-numbers-are-points",
+      "file": "pages/complex-numbers/geometric-representation/index.jsx",
+      "builton": [
+        {
+          "label": "Complex plane",
+          "url": "/complex-numbers/definitions#complex_plane"
+        },
+        {
+          "label": "Complex number",
+          "url": "/complex-numbers/definitions#complex_number"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "imaginary-part-is-real",
+      "kind": "fact",
+      "title": "The imaginary part is a real number",
+      "summary": "$\\operatorname{Re} z$ and $\\operatorname{Im} z$ are real numbers.",
+      "page": "/complex-numbers/imaginary-numbers",
+      "url": "/complex-numbers/imaginary-numbers#imaginary-part-is-real",
+      "file": "pages/complex-numbers/imaginary-numbers/index.jsx",
+      "builton": [
+        {
+          "label": "Real part",
+          "url": "/complex-numbers/definitions#real_part"
+        },
+        {
+          "label": "Imaginary part",
+          "url": "/complex-numbers/definitions#imaginary_part"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "argument-up-to-full-turns",
+      "kind": "fact",
+      "title": "An argument is only fixed up to full turns",
+      "summary": "With $\\theta$, every $\\theta + 2\\pi k$ is an argument of $z$.",
+      "page": "/complex-numbers/trigonometric-form",
+      "url": "/complex-numbers/trigonometric-form#argument-up-to-full-turns",
+      "file": "pages/complex-numbers/trigonometric-form/index.jsx",
+      "builton": [
+        {
+          "label": "Argument",
+          "url": "/complex-numbers/definitions#argument"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "quotient-keeps-domain-exclusions",
+      "kind": "fact",
+      "title": "Simplifying a quotient keeps its exclusions",
+      "summary": "Cancelling a factor does not bring back the excluded inputs.",
+      "page": "/functions/arithmetic",
+      "url": "/functions/arithmetic#quotient-keeps-domain-exclusions",
+      "file": "pages/functions/arithmetic/index.jsx",
+      "builton": [
+        {
+          "label": "Domain",
+          "url": "/functions/definitions#domain"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "function-may-lack-y-intercept",
+      "kind": "fact",
+      "title": "A function may have no y-intercept",
+      "summary": "No $y$-intercept when $0$ is not in the domain.",
+      "page": "/functions/basics",
+      "url": "/functions/basics#function-may-lack-y-intercept",
+      "file": "pages/functions/basics/index.jsx",
+      "builton": [
+        {
+          "label": "Domain",
+          "url": "/functions/definitions#domain"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "denominator-cannot-be-zero",
+      "kind": "fact",
+      "title": "A denominator cannot be zero",
+      "summary": "Inputs that make a denominator zero are excluded.",
+      "page": "/functions/domain",
+      "url": "/functions/domain#denominator-cannot-be-zero",
+      "file": "pages/functions/domain/index.jsx",
+      "builton": [
+        {
+          "label": "Domain",
+          "url": "/functions/definitions#domain"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "even-root-nonnegative-radicand",
+      "kind": "fact",
+      "title": "Even roots need a non-negative radicand",
+      "summary": "Under an even root the radicand must be $\\geq 0$.",
+      "page": "/functions/domain",
+      "url": "/functions/domain#even-root-nonnegative-radicand",
+      "file": "pages/functions/domain/index.jsx",
+      "builton": [
+        {
+          "label": "Domain",
+          "url": "/functions/definitions#domain"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "log-argument-positive",
+      "kind": "fact",
+      "title": "A logarithm needs a positive argument",
+      "summary": "The argument of a logarithm must be $> 0$.",
+      "page": "/functions/domain",
+      "url": "/functions/domain#log-argument-positive",
+      "file": "pages/functions/domain/index.jsx",
+      "builton": [
+        {
+          "label": "Domain",
+          "url": "/functions/definitions#domain"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "domain-intersection-of-restrictions",
+      "kind": "fact",
+      "title": "All restrictions apply at once",
+      "summary": "The domain is the intersection of all restrictions.",
+      "page": "/functions/domain",
+      "url": "/functions/domain#domain-intersection-of-restrictions",
+      "file": "pages/functions/domain/index.jsx",
+      "builton": [
+        {
+          "label": "Domain",
+          "url": "/functions/definitions#domain"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "every-real-has-cube-root",
+      "kind": "fact",
+      "title": "Every real number has a cube root",
+      "summary": "$\\sqrt[3]{x}$ is defined for every real $x$.",
+      "page": "/functions/families",
+      "url": "/functions/families#every-real-has-cube-root",
+      "file": "pages/functions/families/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "floor-ceiling-one-sided-continuity",
+      "kind": "fact",
+      "title": "Floor and ceiling are continuous from one side",
+      "summary": "Floor: continuous from the right; ceiling: from the left.",
+      "page": "/functions/families",
+      "url": "/functions/families#floor-ceiling-one-sided-continuity",
+      "file": "pages/functions/families/index.jsx",
+      "builton": [],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "at-most-one-y-intercept",
+      "kind": "fact",
+      "title": "At most one y-intercept",
+      "summary": "$x = 0$ gives at most one output, so at most one $y$-intercept.",
+      "page": "/functions/graphs",
+      "url": "/functions/graphs#at-most-one-y-intercept",
+      "file": "pages/functions/graphs/index.jsx",
+      "builton": [
+        {
+          "label": "Function",
+          "url": "/functions/definitions#function"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "restrict-domain-for-inverse",
+      "kind": "fact",
+      "title": "Restricting the domain gives an inverse",
+      "summary": "On a smaller domain, a function can become one-to-one and invertible.",
+      "page": "/functions/inverse",
+      "url": "/functions/inverse#restrict-domain-for-inverse",
+      "file": "pages/functions/inverse/index.jsx",
+      "builton": [
+        {
+          "label": "One-to-one function",
+          "url": "/functions/definitions#one_to_one_function"
+        },
+        {
+          "label": "Inverse function",
+          "url": "/functions/definitions#inverse_function"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "piecewise-range-is-union",
+      "kind": "fact",
+      "title": "The range of a piecewise function",
+      "summary": "The range is the union of the ranges of the pieces.",
+      "page": "/functions/piecewise",
+      "url": "/functions/piecewise#piecewise-range-is-union",
+      "file": "pages/functions/piecewise/index.jsx",
+      "builton": [
+        {
+          "label": "Piecewise function",
+          "url": "/functions/definitions#piecewise_function"
+        },
+        {
+          "label": "Range",
+          "url": "/functions/definitions#range"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "even-odd-symmetric-domain",
+      "kind": "fact",
+      "title": "Even and odd functions need a symmetric domain",
+      "summary": "If $x$ is in the domain, $-x$ must be too.",
+      "page": "/functions/properties",
+      "url": "/functions/properties#even-odd-symmetric-domain",
+      "file": "pages/functions/properties/index.jsx",
+      "builton": [
+        {
+          "label": "Even function",
+          "url": "/functions/definitions#even_function"
+        },
+        {
+          "label": "Odd function",
+          "url": "/functions/definitions#odd_function"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "range-subset-of-codomain",
+      "kind": "fact",
+      "title": "The range lies in the codomain",
+      "summary": "Range $\\subseteq$ codomain; they need not be equal.",
+      "page": "/functions/range",
+      "url": "/functions/range#range-subset-of-codomain",
+      "file": "pages/functions/range/index.jsx",
+      "builton": [
+        {
+          "label": "Range",
+          "url": "/functions/definitions#range"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "outside-vertical-inside-horizontal",
+      "kind": "fact",
+      "title": "Outside changes are vertical, inside changes are horizontal",
+      "summary": "Operations on $f(x)$ move the graph vertically; operations on $x$ move it horizontally.",
+      "page": "/functions/transformations",
+      "url": "/functions/transformations#outside-vertical-inside-horizontal",
+      "file": "pages/functions/transformations/index.jsx",
+      "builton": [
+        {
+          "label": "Transformation",
+          "url": "/functions/definitions#transformation"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
     {
       "id": "cholesky-no-permutation-matrix",
       "kind": "fact",

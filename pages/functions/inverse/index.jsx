@@ -1386,6 +1386,12 @@ import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 import { GraphSteps } from '@/app/components/graph-studio/lesson'
 import { sceneSteps } from '@/app/components/graph-studio/lesson-build'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "An inverse function undoes the original. The page shows how to find an inverse algebraically, verify it by composition, see it as a reflection over y = x, use the horizontal line test and the one-to-one requirement, restrict a domain to create an inverse, and swap domain and range.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="35" x2="72" y2="35" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40" y1="8" x2="40" y2="62" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="14" y1="61" x2="66" y2="9" stroke="#9DB8D6" stroke-width="0.9" stroke-dasharray="2,2" stroke-linecap="round"/><path d="M8.0 33.1 L8.6 33.0 L9.2 33.0 L9.8 32.9 L10.4 32.8 L11.0 32.7 L11.6 32.7 L12.3 32.6 L12.9 32.5 L13.5 32.4 L14.1 32.3 L14.7 32.3 L15.3 32.2 L15.9 32.1 L16.5 32.0 L17.1 31.9 L17.7 31.8 L18.3 31.7 L18.9 31.5 L19.6 31.4 L20.2 31.3 L20.8 31.2 L21.4 31.1 L22.0 30.9 L22.6 30.8 L23.2 30.7 L23.8 30.5 L24.4 30.4 L25.0 30.2 L25.6 30.0 L26.2 29.9 L26.8 29.7 L27.5 29.5 L28.1 29.3 L28.7 29.2 L29.3 29.0 L29.9 28.8 L30.5 28.5 L31.1 28.3 L31.7 28.1 L32.3 27.9 L32.9 27.6 L33.5 27.4 L34.1 27.1 L34.8 26.9 L35.4 26.6 L36.0 26.3 L36.6 26.0 L37.2 25.7 L37.8 25.4 L38.4 25.1 L39.0 24.8 L39.6 24.4 L40.2 24.1 L40.8 23.7 L41.4 23.3 L42.0 22.9 L42.7 22.5 L43.3 22.1 L43.9 21.7 L44.5 21.2 L45.1 20.8 L45.7 20.3 L46.3 19.8 L46.9 19.3 L47.5 18.8 L48.1 18.2 L48.7 17.7 L49.3 17.1 L50.0 16.5 L50.6 15.9 L51.2 15.2 L51.8 14.6 L52.4 13.9 L53.0 13.2 L53.6 12.4 L54.2 11.7 L54.8 10.9 L55.4 10.1 L56.0 9.3 L56.6 8.4" fill="none" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M41.2 66.0 L41.5 66.0 L41.9 64.4 L42.3 61.5 L42.7 59.1 L43.1 57.0 L43.5 55.2 L43.9 53.6 L44.3 52.1 L44.7 50.7 L45.1 49.5 L45.5 48.3 L45.8 47.2 L46.2 46.2 L46.6 45.3 L47.0 44.4 L47.4 43.5 L47.8 42.7 L48.2 42.0 L48.6 41.2 L49.0 40.5 L49.4 39.9 L49.7 39.2 L50.1 38.6 L50.5 38.0 L50.9 37.5 L51.3 36.9 L51.7 36.4 L52.1 35.9 L52.5 35.4 L52.9 34.9 L53.3 34.4 L53.7 34.0 L54.0 33.6 L54.4 33.1 L54.8 32.7 L55.2 32.3 L55.6 31.9 L56.0 31.5 L56.4 31.2 L56.8 30.8 L57.2 30.4 L57.6 30.1 L57.9 29.7 L58.3 29.4 L58.7 29.1 L59.1 28.8 L59.5 28.4 L59.9 28.1 L60.3 27.8 L60.7 27.5 L61.1 27.2 L61.5 26.9 L61.8 26.7 L62.2 26.4 L62.6 26.1 L63.0 25.9 L63.4 25.6 L63.8 25.3 L64.2 25.1 L64.6 24.8 L65.0 24.6 L65.4 24.3 L65.8 24.1 L66.1 23.9 L66.5 23.6 L66.9 23.4 L67.3 23.2 L67.7 23.0 L68.1 22.8 L68.5 22.5 L68.9 22.3 L69.3 22.1 L69.7 21.9 L70.0 21.7 L70.4 21.5 L70.8 21.3 L71.2 21.1 L71.6 20.9 L72.0 20.7" fill="none" stroke="#854F0B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="46" y="18" font-family="Georgia,serif" font-size="8" fill="#185FA5" text-anchor="middle" font-style="italic">f</text><text x="68" y="30" font-family="Georgia,serif" font-size="7" fill="#854F0B" text-anchor="middle" font-style="italic">f&#8315;&#185;</text><text x="18" y="56" font-family="Georgia,serif" font-size="5.5" fill="#185FA5" text-anchor="middle">y = x</text><text x="40" y="76" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle">mirror in y = x</text></svg>`,
+}
+
 // ConceptCompare 2026-11-15: replaces the table summaryTable ("How Features Swap Under Inversion"); rows taken from the table's own cells.
 const compareTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' }
 const featuresUnderInversion = {
@@ -1461,7 +1467,14 @@ const skillsToLearn = {
   hub: { href: "/functions/methods", label: "All functions methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/functions/inverse')
 
   const keyWords=[
     'inverse functions',
@@ -2154,7 +2167,8 @@ Not every function has an inverse. The function $f(x) = x^2$ on $(-\\infty, \\in
 
   obj3: {
     title: `Inverse as Reflection over y = x`,
-    content: `@academic[rule_theorem_plain:The [graph](!/functions/graphs) of $f^{-1}$ is the reflection of the graph of $f$ across the line $y = x$.]@
+    content: ``,
+  contentAfterRule4: `
 
 Every point $(a, b)$ on the graph of $f$ corresponds to a point $(b, a)$ on the graph of $f^{-1}$. The coordinates swap because input and output swap roles.
 
@@ -2224,12 +2238,8 @@ For step-by-step results on your own function, use the [inverse function calcula
 
   obj5: {
     title: `Domain and Range Swap`,
-    content: `The [domain](!/functions/domain) of $f$ becomes the [range](!/functions/range) of $f^{-1}$. The range of $f$ becomes the domain of $f^{-1}$. Formally:
-
-@academic[formula_callout:Domain Range Swap of Inverse
-$$\\text{Dom}(f^{-1}) = \\text{Ran}(f) \\quad \\text{and} \\quad \\text{Ran}(f^{-1}) = \\text{Dom}(f)$$
-/functions/formulas#domain_range_swap_of_inverse]@
-
+    content: `The [domain](!/functions/domain) of $f$ becomes the [range](!/functions/range) of $f^{-1}$. The range of $f$ becomes the domain of $f^{-1}$. Formally:`,
+  contentAfterRule3: `
 @academic[formulas_link:Browse all functions formulas
 /functions/formulas]@
 
@@ -2257,12 +2267,8 @@ When finding an inverse, always verify that the domain and range correctly swap.
     title: `Verifying Inverses via Composition`,
     content: `Two functions are inverses if and only if their [compositions](!/functions/composition) yield the identity function — the function that returns its input unchanged.
 
-For $f$ and $f^{-1}$ to be inverses, both compositions must reduce to $x$:
-
-@academic[formula_callout:Inverse Composition Property
-$$f(f^{-1}(x)) = x \\quad \\text{and} \\quad f^{-1}(f(x)) = x$$
-/functions/formulas#inverse_composition_property]@
-
+For $f$ and $f^{-1}$ to be inverses, both compositions must reduce to $x$:`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all functions formulas
 /functions/formulas]@
 
@@ -2288,8 +2294,8 @@ If either composition fails to simplify to $x$, the functions are not inverses. 
     title: `The Horizontal Line Test`,
     content: `The horizontal line test determines whether a function has an inverse.
 
-@academic[rule:Horizontal Line Test
-If every horizontal line intersects the [graph](!/functions/graphs) at most once, the function is one-to-one and has an inverse.]@
+`,
+  contentAfterRule5: `
 
 If any horizontal line intersects the graph more than once, the function is not one-to-one and has no inverse (on that domain).
 
@@ -2311,7 +2317,8 @@ Exponential functions pass. Logarithmic functions pass. Linear functions with no
 
   obj8: {
     title: `One-to-One Requirement`,
-    content: `@academic[rule_theorem_plain:A function has an inverse if and only if it is [one-to-one](!/functions/properties): each output comes from exactly one input.]@
+    content: ``,
+  contentAfterRule1: `
 
 One-to-one means: if $f(a) = f(b)$, then $a = b$. Different inputs always produce different outputs.
 
@@ -2333,9 +2340,14 @@ Strictly monotonic functions — those that only increase or only decrease, with
 
   obj9: {
     title: `Restricting Domain to Create Inverse`,
-    content: `@academic[rule_plain:A function that is not one-to-one on its natural [domain](!/functions/domain) can be made one-to-one by restricting the domain. On the smaller domain, an inverse exists.]@
-
-The function $f(x) = x^2$ is not one-to-one on $(-\\infty, \\infty)$. But restricted to $[0, \\infty)$, it is one-to-one — the right half of the parabola passes the horizontal line test.
+    content: `@academic[fact,id:restrict-domain-for-inverse:Restricting the domain gives an inverse
+$x^2$ has no inverse on $\\mathbb{R}$, yet $\\sqrt{x}$ is called its inverse. Both are right. On all of $\\mathbb{R}$, $x^2$ sends both $3$ and $-3$ to $9$. On $[0, \\infty)$ no two inputs share an output, and there the inverse is $\\sqrt{x}$.
+---
+builton: One-to-one function | /functions/definitions#one_to_one_function
+builton: Inverse function | /functions/definitions#inverse_function
+summary: On a smaller domain, a function can become one-to-one and invertible.
+===
+The function $f(x) = x^2$ is not one-to-one on $(-\\infty, \\infty)$. But restricted to $[0, \\infty)$, it is one-to-one — the right half of the parabola passes the horizontal line test.]@
 
 The inverse is $f^{-1}(x) = \\sqrt{x}$, defined for $x \\geq 0$.
 
@@ -2830,6 +2842,7 @@ const faqQuestions = {
   }
    return {
       props:{
+        pageTheorems,
     gsFigures,
     findInverseSteps,
     proofStepsData,
@@ -2862,7 +2875,9 @@ const faqQuestions = {
 
 const scopeTheme = { title: '#06357A', accent: '#2563EB', indigoSoft: '#dbeafe', warm: '#B45309' }
 
-export default function InversePage({ gsFigures, findInverseSteps, proofStepsData, formulaSummaryData, pitfallData,oneToOneScope, inversePairOutline, 
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
+
+export default function InversePage({ pageTheorems,  gsFigures, findInverseSteps, proofStepsData, formulaSummaryData, pitfallData,oneToOneScope, inversePairOutline, 
   seoData,
   sectionsContent,
   introContent,
@@ -3002,6 +3017,8 @@ $$f(a) = b \\iff f^{-1}(b) = a$$
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-inverse-graph-reflection'} id="inverse-graph-reflection" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule4,
           <div key={'unit-swapPoints'} dangerouslySetInnerHTML={{ __html: demoUnits.swapPoints }} />,
           `Doing this to every point of the graph of f produces the graph of its inverse.`,
         ]
@@ -3030,6 +3047,8 @@ $$f(a) = b \\iff f^{-1}(b) = a$$
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-inverse-domain-range-swap'} id="inverse-domain-range-swap" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule3,
           <div key={'unit-sqrtSquare'} dangerouslySetInnerHTML={{ __html: demoUnits.sqrtSquare }} />,
           `The inverse inherits its domain from the range of f, so it is never larger than what f actually outputs.`,
         ]
@@ -3040,6 +3059,9 @@ $$f(a) = b \\iff f^{-1}(b) = a$$
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-inverse-composition'} id="inverse-composition" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule2,
+          <Theorem key={'thm-left-inverse-criterion'} id="left-inverse-criterion" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'proof-steps-verifying-inverses-composition-proof'}
             id="verifying-inverses-composition-proof"
@@ -3062,6 +3084,8 @@ $$f(a) = b \\iff f^{-1}(b) = a$$
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-horizontal-line-test'} id="horizontal-line-test" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule5,
           <div key={'unit-horizontalTest'} dangerouslySetInnerHTML={{ __html: demoUnits.horizontalTest }} />,
           `A failing graph can still be inverted on a smaller domain, as the restriction section below shows.`,
         ]
@@ -3072,6 +3096,8 @@ $$f(a) = b \\iff f^{-1}(b) = a$$
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-invertible-iff-bijective'} id="invertible-iff-bijective" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule1,
           <DiagramFrame
             key={'obj8-scope'}
             id="one-to-one-requirement-scope"

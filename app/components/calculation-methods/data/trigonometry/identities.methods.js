@@ -146,6 +146,7 @@ const trigIdentitiesMethods = {
     {
       id: 'prove-identities',
       slug: 'prove-identities',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="21.0" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">tan x &#183; cos x</text><text x="40" y="34.0" font-family="Georgia,serif" font-size="5.565217391304348" fill="#042C53" text-anchor="middle" font-style="italic">= (sin x/cos x) &#183; cos x</text><text x="40" y="47.0" font-family="Georgia,serif" font-size="9.5" fill="#854F0B" text-anchor="middle" font-style="italic">= sin x  &#10003;</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">work one side</text></svg>`,
       name: 'How to prove a trigonometric identity',
       description: 'Work on one side only: rewrite in sine and cosine, combine fractions, use the Pythagorean identity.',
       uses: ['Pythagorean identities', 'reciprocal and quotient identities'],
@@ -250,6 +251,7 @@ const trigIdentitiesMethods = {
     {
       id: 'simplify-trig-expressions',
       slug: 'simplify-trig-expressions',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="18" width="70" height="30" rx="4" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.9"/><text x="40" y="27.5" font-family="Georgia,serif" font-size="6.7368421052631575" fill="#042C53" text-anchor="middle" font-style="italic">(1 &#8722; cos&#178;x) / sin x</text><text x="40" y="40.5" font-family="Georgia,serif" font-size="9.5" fill="#854F0B" text-anchor="middle" font-style="italic">= sin x</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">use sin&#178; + cos&#178; = 1</text></svg>`,
       name: 'How to simplify a trigonometric expression',
       description: 'Rewrite in sine and cosine, cancel, and recognise a Pythagorean pattern.',
       uses: ['reciprocal and quotient identities', 'Pythagorean identities'],
@@ -353,6 +355,7 @@ const trigIdentitiesMethods = {
     {
       id: 'exact-values-sum-difference',
       slug: 'exact-values-sum-difference',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="18" width="70" height="30" rx="4" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.9"/><text x="40" y="27.5" font-family="Georgia,serif" font-size="5.333333333333333" fill="#042C53" text-anchor="middle" font-style="italic">sin 75&#176; = sin(45&#176; + 30&#176;)</text><text x="40" y="40.5" font-family="Georgia,serif" font-size="9.5" fill="#854F0B" text-anchor="middle" font-style="italic">= (&#8730;6 + &#8730;2)/4</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">sum formula</text></svg>`,
       name: 'How to find exact values with the sum and difference formulas',
       description: 'Split angles like $75^\\circ$ or $\\frac{7\\pi}{12}$ into two standard angles and expand.',
       uses: ['sum and difference identities', 'exact values'],
@@ -457,6 +460,7 @@ const trigIdentitiesMethods = {
     {
       id: 'double-angle-evaluation',
       slug: 'double-angle-evaluation',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="22" width="70" height="20" rx="4" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.9"/><text x="40" y="34.0" font-family="Georgia,serif" font-size="5.818181818181818" fill="#042C53" text-anchor="middle" font-style="italic">sin 2&#952; = 2 sin &#952; cos &#952;</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">double-angle formulas</text></svg>`,
       name: 'How to evaluate with the double-angle formulas',
       description: 'From one value of $\\theta$ and its quadrant, find $\\sin 2\\theta$, $\\cos 2\\theta$ and $\\tan 2\\theta$.',
       uses: ['double-angle identities', 'reference triangle'],
@@ -561,6 +565,7 @@ const trigIdentitiesMethods = {
     {
       id: 'half-angle-evaluation',
       slug: 'half-angle-evaluation',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="22" width="70" height="20" rx="4" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.9"/><text x="40" y="34.0" font-family="Georgia,serif" font-size="4.571428571428571" fill="#042C53" text-anchor="middle" font-style="italic">sin(&#952;/2) = &#177;&#8730;((1 &#8722; cos &#952;)/2)</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">pick the sign by quadrant</text></svg>`,
       name: 'How to evaluate with the half-angle formulas',
       description: 'Write the angle as half of a known one, apply the formula, take the sign from the half angle\'s quadrant.',
       uses: ['half-angle identities', 'quadrant signs'],
@@ -665,6 +670,7 @@ const trigIdentitiesMethods = {
     {
       id: 'power-reduction',
       slug: 'power-reduction',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="22" width="70" height="20" rx="4" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.9"/><text x="40" y="34.0" font-family="Georgia,serif" font-size="5.818181818181818" fill="#042C53" text-anchor="middle" font-style="italic">sin&#178;x = (1 &#8722; cos 2x)/2</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">lower the power</text></svg>`,
       name: 'How to reduce powers of sine and cosine',
       description: 'Trade $\\sin^2$ and $\\cos^2$ for first powers of $\\cos 2x$; repeat for higher powers.',
       uses: ['power-reducing formulas', 'double-angle identities'],
@@ -769,6 +775,7 @@ const trigIdentitiesMethods = {
     {
       id: 'product-to-sum',
       slug: 'product-to-sum',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="18" width="70" height="30" rx="4" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.9"/><text x="40" y="27.5" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">sin A cos B</text><text x="40" y="40.5" font-family="Georgia,serif" font-size="5.333333333333333" fill="#042C53" text-anchor="middle" font-style="italic">= &#189;[sin(A+B) + sin(A&#8722;B)]</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">product to sum</text></svg>`,
       name: 'How to rewrite a product of sines and cosines as a sum',
       description: 'Turn $\\sin A\\cos B$, $\\cos A\\cos B$ or $\\sin A\\sin B$ into a half-sum of two functions.',
       uses: ['product-to-sum formulas'],
@@ -883,6 +890,7 @@ const trigIdentitiesMethods = {
     {
       id: 'sum-to-product',
       slug: 'sum-to-product',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="18" width="70" height="30" rx="4" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.9"/><text x="40" y="27.5" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">sin A + sin B</text><text x="40" y="40.5" font-family="Georgia,serif" font-size="4.413793103448276" fill="#042C53" text-anchor="middle" font-style="italic">= 2 sin((A+B)/2) cos((A&#8722;B)/2)</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">sum to product</text></svg>`,
       name: 'How to rewrite a sum of sines or cosines as a product',
       description: 'Turn $\\sin A \\pm \\sin B$ or $\\cos A \\pm \\cos B$ into a product, often to solve an equation.',
       uses: ['sum-to-product formulas'],
@@ -999,6 +1007,7 @@ const trigIdentitiesMethods = {
     {
       id: 'which-identity',
       slug: 'which-identity',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="6" width="68" height="14" rx="4" fill="#185FA5" stroke="#185FA5" stroke-width="0.9"/><text x="40" y="15.5" font-family="Georgia,serif" font-size="5.6" fill="#ffffff" text-anchor="middle" font-weight="700">which identity?</text><line x1="40" y1="20" x2="18.666666666666664" y2="34" stroke="#B5D4F4" stroke-width="1.2" stroke-linecap="round"/><rect x="9.999999999999998" y="34" width="17.333333333333332" height="13" rx="3" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.9"/><text x="18.666666666666664" y="42.8" font-family="Georgia,serif" font-size="5.6" fill="#042C53" text-anchor="middle">Pythag.</text><line x1="40" y1="20" x2="40.0" y2="34" stroke="#B5D4F4" stroke-width="1.2" stroke-linecap="round"/><rect x="31.333333333333336" y="34" width="17.333333333333332" height="13" rx="3" fill="#FDF0D5" stroke="#FAC775" stroke-width="0.9"/><text x="40.0" y="42.8" font-family="Georgia,serif" font-size="5.6" fill="#042C53" text-anchor="middle">double</text><line x1="40" y1="20" x2="61.33333333333333" y2="34" stroke="#B5D4F4" stroke-width="1.2" stroke-linecap="round"/><rect x="52.666666666666664" y="34" width="17.333333333333332" height="13" rx="3" fill="#E9F3DD" stroke="#97C459" stroke-width="0.9"/><text x="61.33333333333333" y="42.8" font-family="Georgia,serif" font-size="5.6" fill="#042C53" text-anchor="middle">power</text><text x="40" y="62" font-family="Georgia,serif" font-size="7" fill="#185FA5" text-anchor="middle">which method?</text><text x="40" y="74" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">decision guide</text></svg>`,
       name: 'Which identity should I use?',
       description: 'A decision tree from the task and the shape of the expression to the identity that fits.',
       uses: 'leads to 8 methods',

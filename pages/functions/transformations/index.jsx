@@ -1519,6 +1519,12 @@ import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import SWOTAnalysisV2 from '@/app/components/infographics/SWOTAnalysisV2/SWOTAnalysisV2'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "How shifts, reflections, stretches and compressions move the graph of a parent function. The page covers vertical and horizontal translations, reflections, stretches and compressions, how to combine them and in which order, how to write an equation from a transformed graph, and the effect on domain, range and key features.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="48" x2="72" y2="48" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="30" y1="8" x2="30" y2="60" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><path d="M8.0 9.5 L8.8 11.8 L9.6 14.0 L10.4 16.1 L11.2 18.2 L12.0 20.2 L12.8 22.2 L13.6 24.1 L14.4 26.0 L15.2 27.8 L16.0 29.5 L16.8 31.2 L17.6 32.9 L18.4 34.4 L19.2 35.9 L20.0 37.4 L20.8 38.8 L21.6 40.1 L22.4 41.4 L23.2 42.7 L24.0 43.8 L24.8 44.9 L25.6 46.0 L26.4 47.0 L27.2 48.0 L28.0 48.8 L28.8 49.7 L29.6 50.4 L30.4 51.2 L31.2 51.8 L32.0 52.4 L32.8 53.0 L33.6 53.4 L34.4 53.9 L35.2 54.2 L36.0 54.6 L36.8 54.8 L37.6 55.0 L38.4 55.2 L39.2 55.2 L40.0 55.3 L40.8 55.2 L41.6 55.2 L42.4 55.0 L43.2 54.8 L44.0 54.6 L44.8 54.2 L45.6 53.9 L46.4 53.4 L47.2 53.0 L48.0 52.4 L48.8 51.8 L49.6 51.2 L50.4 50.4 L51.2 49.7 L52.0 48.8 L52.8 48.0 L53.6 47.0 L54.4 46.0 L55.2 44.9 L56.0 43.8 L56.8 42.7 L57.6 41.4 L58.4 40.1 L59.2 38.8 L60.0 37.4 L60.8 35.9 L61.6 34.4 L62.4 32.9 L63.2 31.2 L64.0 29.5 L64.8 27.8 L65.6 26.0 L66.4 24.1 L67.2 22.2 L68.0 20.2 L68.8 18.2 L69.6 16.1 L70.4 14.0 L71.2 11.8 L72.0 9.5" fill="none" stroke="#9DB8D6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.5,2"/><path d="M34.2 19.7 L34.8 20.9 L35.3 22.1 L35.9 23.2 L36.5 24.3 L37.1 25.4 L37.7 26.4 L38.3 27.5 L38.8 28.4 L39.4 29.4 L40.0 30.3 L40.6 31.2 L41.2 32.1 L41.7 32.9 L42.3 33.7 L42.9 34.5 L43.5 35.2 L44.1 35.9 L44.7 36.6 L45.2 37.3 L45.8 37.9 L46.4 38.5 L47.0 39.0 L47.6 39.6 L48.1 40.1 L48.7 40.5 L49.3 41.0 L49.9 41.4 L50.5 41.7 L51.1 42.1 L51.6 42.4 L52.2 42.7 L52.8 43.0 L53.4 43.2 L54.0 43.4 L54.5 43.5 L55.1 43.7 L55.7 43.8 L56.3 43.9 L56.9 43.9 L57.5 43.9 L58.0 43.9 L58.6 43.9 L59.2 43.8 L59.8 43.7 L60.4 43.5 L60.9 43.4 L61.5 43.2 L62.1 43.0 L62.7 42.7 L63.3 42.4 L63.9 42.1 L64.4 41.7 L65.0 41.4 L65.6 41.0 L66.2 40.5 L66.8 40.1 L67.3 39.6 L67.9 39.0 L68.5 38.5 L69.1 37.9 L69.7 37.3 L70.3 36.6 L70.8 35.9 L71.4 35.2 L72.0 34.5 L72.6 33.7 L73.2 32.9 L73.7 32.1 L74.3 31.2 L74.9 30.3 L75.5 29.4 L76.1 28.4 L76.7 27.5 L77.2 26.4 L77.8 25.4 L78.4 24.3 L79.0 23.2 L79.6 22.1 L80.1 20.9 L80.7 19.7" fill="none" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="74" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle">shift, stretch, reflect</text></svg>`,
+}
+
 const sw_generalTransformation = {
   center: { name: '$g(x) = a \\cdot f(b(x - h)) + k$', sub: 'combines all four types' },
   axes: { cols: ['shift', 'stretch, compression, reflection'], rows: ['horizontal', 'vertical'] },
@@ -2291,8 +2297,6 @@ Stretch pulls the graph away from an axis, making it taller or wider.
 Compression pushes the graph toward an axis, making it shorter or narrower.
 
 These transformations arise from modifying the function's equation.
-
-@academic[rule_plain:Changes outside the function — operations applied to $f(x)$ — produce vertical effects. Changes inside the function — operations applied to $x$ — produce horizontal effects.]@
 
 The general transformed function takes the form:
 
@@ -3076,7 +3080,11 @@ export default function TransformationsPage({ gsFigures, transformOrderSteps, fr
         content: [
           `For $x^2 + 3$, each output is the old output plus $3$, so every point rises by $3$. For $(x - 3)^2$, the new function at $x$ does what the old one did at $x - 3$, so each old value turns up $3$ units further right. A change outside the function acts on outputs; a change inside acts on inputs.`,
           `These transformations arise from modifying the function's equation.`,
-          `@academic[rule_plain:Changes outside the function — operations applied to $f(x)$ — produce vertical effects. Changes inside the function — operations applied to $x$ — produce horizontal effects.]@`,
+          `@academic[fact,id:outside-vertical-inside-horizontal:Outside changes are vertical, inside changes are horizontal
+Adding $3$ seems to move a graph the same way wherever the $3$ is written. But $f(x) + 3$ changes the outputs, so the graph moves up, while $f(x + 3)$ changes which input is used, so the graph moves sideways, to the left.
+---
+builton: Transformation | /functions/definitions#transformation
+summary: Operations on $f(x)$ move the graph vertically; operations on $x$ move it horizontally.]@`,
         ],
       },
       {

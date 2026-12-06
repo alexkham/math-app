@@ -1,4 +1,6 @@
 import SkillsToLearn from '@/app/components/infographics/SkillsToLearn/SkillsToLearn'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import RuleTruthTable from '@/app/components/page-components/rules/pictures/TruthTable'
 import Head from 'next/head'
 import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb'
 import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
@@ -14,6 +16,12 @@ import BeforeAfter from '@/app/components/infographics/BeforeAfter/BeforeAfter'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import ProofSteps from '@/app/components/infographics/ProofSteps/ProofSteps'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "A contradiction is a formula that is false in every row of its truth table. The page shows the law of non-contradiction P ∧ ¬P and ten more contradiction patterns as interactive truth tables, from inconsistent implications to conflicting equivalences, and explains their role in proof by contradiction.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="6" width="60" height="62" rx="3" fill="#ffffff" stroke="#185FA5" stroke-width="1.1"/><rect x="10.0" y="6" width="20.0" height="11" fill="#185FA5"/><text x="20.0" y="14" font-family="Georgia,serif" font-size="6.5" fill="#ffffff" text-anchor="middle" font-weight="700">p</text><rect x="30.0" y="6" width="20.0" height="11" fill="#185FA5"/><text x="40.0" y="14" font-family="Georgia,serif" font-size="5.6" fill="#ffffff" text-anchor="middle" font-weight="700">&#172;p</text><rect x="50.0" y="6" width="20.0" height="11" fill="#185FA5"/><text x="60.0" y="14" font-family="Georgia,serif" font-size="5.6" fill="#ffffff" text-anchor="middle" font-weight="700">p&#8743;&#172;p</text><rect x="10.0" y="17.0" width="20.0" height="25.5" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.5"/><text x="20.0" y="32.15" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">T</text><rect x="30.0" y="17.0" width="20.0" height="25.5" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.5"/><text x="40.0" y="32.15" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">F</text><rect x="50.0" y="17.0" width="20.0" height="25.5" fill="#FDF0D5" stroke="#B5D4F4" stroke-width="0.5"/><text x="60.0" y="32.15" font-family="Georgia,serif" font-size="6.5" fill="#854F0B" text-anchor="middle" font-weight="700">F</text><rect x="10.0" y="42.5" width="20.0" height="25.5" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.5"/><text x="20.0" y="57.65" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">F</text><rect x="30.0" y="42.5" width="20.0" height="25.5" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.5"/><text x="40.0" y="57.65" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">T</text><rect x="50.0" y="42.5" width="20.0" height="25.5" fill="#FDF0D5" stroke="#B5D4F4" stroke-width="0.5"/><text x="60.0" y="57.65" font-family="Georgia,serif" font-size="6.5" fill="#854F0B" text-anchor="middle" font-weight="700">F</text><text x="40" y="76" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle">always false</text></svg>`,
+}
 
 
 // Skills list 2026-11-14: every skill links to its how-to page in the Methods tier.
@@ -33,7 +41,9 @@ const skillsToLearn = {
   hub: { href: "/logic/methods", label: "All logic methods" },
 };
 
-export default function ContradictionsTruthTablesPage({ proofStepsData, pitfallData, keyWords, contradictionExplanations, menuItems, seoData, faqQuestions, schemas, sectionsContent, deniedDisjunctionBeforeAfter, negatedImplicationSteps }) {
+const THEOREM_COMPONENTS = { TruthTable: RuleTruthTable }
+
+export default function ContradictionsTruthTablesPage({ pageTheorems,  proofStepsData, pitfallData, keyWords, contradictionExplanations, menuItems, seoData, faqQuestions, schemas, sectionsContent, deniedDisjunctionBeforeAfter, negatedImplicationSteps }) {
 
     const contradictionOperators = {
         'P ∧ ¬P': { 
@@ -144,26 +154,36 @@ export default function ContradictionsTruthTablesPage({ proofStepsData, pitfallD
         id: '1',
         title: sectionsContent.obj1.title,
         link: sectionsContent.obj1.link,
-        content: [sectionsContent.obj1.content,
+        content: [
+          sectionsContent.obj1.content,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to check whether a formula is a contradiction](!/logic/methods/contradiction-check) →@`]
       },
       {
         id: '2',
         title: sectionsContent.obj2.title,
         link: sectionsContent.obj2.link,
-        content: [sectionsContent.obj2.content]
+        content: [
+          sectionsContent.obj2.content,
+          <Theorem key={'thm-principle-of-explosion'} id="principle-of-explosion" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
+        ]
       },
       {
         id: '3',
         title: sectionsContent.obj3.title,
         link: sectionsContent.obj3.link,
-        content: [sectionsContent.obj3.content]
+        content: [
+          sectionsContent.obj3.content,
+          <Theorem key={'thm-non-contradiction'} id="non-contradiction" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+        ]
       },
       {
         id: '4',
         title: sectionsContent.obj4.title,
         link: sectionsContent.obj4.link,
-        content: [sectionsContent.obj4.content]
+        content: [
+          sectionsContent.obj4.content,
+        ]
       },
       {
         id: '5',
@@ -190,13 +210,17 @@ export default function ContradictionsTruthTablesPage({ proofStepsData, pitfallD
         id: '6',
         title: sectionsContent.obj6.title,
         link: sectionsContent.obj6.link,
-        content: [sectionsContent.obj6.content]
+        content: [
+          sectionsContent.obj6.content,
+        ]
       },
       {
         id: '7',
         title: sectionsContent.obj7.title,
         link: sectionsContent.obj7.link,
-        content: [sectionsContent.obj7.content]
+        content: [
+          sectionsContent.obj7.content,
+        ]
       },
       {
         id: '8',
@@ -222,19 +246,25 @@ export default function ContradictionsTruthTablesPage({ proofStepsData, pitfallD
         id: '9',
         title: sectionsContent.obj9.title,
         link: sectionsContent.obj9.link,
-        content: [sectionsContent.obj9.content]
+        content: [
+          sectionsContent.obj9.content,
+        ]
       },
       {
         id: '10',
         title: sectionsContent.obj10.title,
         link: sectionsContent.obj10.link,
-        content: [sectionsContent.obj10.content]
+        content: [
+          sectionsContent.obj10.content,
+        ]
       },
       {
         id: '11',
         title: sectionsContent.obj11.title,
         link: sectionsContent.obj11.link,
-        content: [sectionsContent.obj11.content]
+        content: [
+          sectionsContent.obj11.content,
+        ]
       },
       {
         id: '12',
@@ -370,6 +400,8 @@ export default function ContradictionsTruthTablesPage({ proofStepsData, pitfallD
 }
 
 export async function getStaticProps() {
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/logic/truth-tables/contradictions')
   const keyWords = [
     'contradiction truth table',
     'logical contradiction',
@@ -512,8 +544,8 @@ Contradictions are not just logical curiosities — they are a powerful proof to
 
 Contradictions also serve as a diagnostic tool for consistency. If a set of premises conjoined produces a contradiction, the premises are mutually inconsistent — they cannot all be true simultaneously. Identifying the source of the contradiction reveals which premises conflict.
 
-@academic[rule:Principle of explosion
-In formal systems, the principle of explosion (ex falso quodlibet) states that from a contradiction, any statement can be derived.]@
+`,
+  contentAfterRule1: `
 
 This makes contradictions maximally dangerous in a logical system: a single contradiction makes the entire system trivially provable and therefore useless.`,
       before: ``,
@@ -869,6 +901,7 @@ The formula reduces to (P ∧ ¬Q) ∧ (P ∧ Q) = P ∧ (¬Q ∧ Q) = P ∧ ⊥
 
   return {
     props: {
+      pageTheorems,
     proofStepsData,
     pitfallData,
       keyWords,

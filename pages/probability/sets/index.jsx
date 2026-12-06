@@ -515,6 +515,12 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "The set ideas probability is built on. The page covers what a set is in probability, the types of sets used, the core operations of union, intersection and complement, how sets become events, how they sit inside probability models, notation, and the common misunderstandings.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="64" height="46" rx="4" fill="#ffffff" stroke="#185FA5" stroke-width="1"/><circle cx="32" cy="31" r="14" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.1"/><circle cx="48" cy="31" r="14" fill="none" stroke="#854F0B" stroke-width="1.1"/><path d="M40 19.5 A14 14 0 0 1 40 42.5 A14 14 0 0 1 40 19.5 Z" fill="#FAC775"/><circle cx="32" cy="31" r="14" fill="none" stroke="#185FA5" stroke-width="1.1"/><circle cx="48" cy="31" r="14" fill="none" stroke="#854F0B" stroke-width="1.1"/><text x="40" y="68" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle">&#8746;  &#8745;  complement</text></svg>`,
+}
+
 // MistakeFix (ledger) 2026-11-18: replaces the table mistakesTable (Mistake / What is actually correct); rows and wording taken from the table.
 const conceptMistakesLedger = {
   theme: { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' },

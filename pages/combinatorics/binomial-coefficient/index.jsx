@@ -1107,9 +1107,20 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import combinatoricsNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/combinatorics'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
+
+// Surfaced on the /combinatorics hub via buildSectionData extraction.
+// First match wins: keep this above every other name / hubDescription.
+const hubMeta = {
+  name: "Binomial Coefficient",
+  hubDescription: "What n choose k counts and how to compute it. The page gives the factorial formula and the notation, then the key identities: symmetry, Pascal's rule, Vandermonde's identity and the row sums. It shows how Pascal's triangle builds every coefficient, extends the idea to multinomial coefficients, and ends with the common pitfalls and an FAQ.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="40.0" cy="7" r="5.2" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.9"/><text x="40.0" y="10" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">1</text><circle cx="33.5" cy="19" r="5.2" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.9"/><text x="33.5" y="22" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">1</text><circle cx="46.5" cy="19" r="5.2" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.9"/><text x="46.5" y="22" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">1</text><circle cx="27.0" cy="31" r="5.2" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.9"/><text x="27.0" y="34" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">1</text><circle cx="40.0" cy="31" r="5.2" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.9"/><text x="40.0" y="34" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">2</text><circle cx="53.0" cy="31" r="5.2" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.9"/><text x="53.0" y="34" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">1</text><circle cx="20.5" cy="43" r="5.2" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.9"/><text x="20.5" y="46" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">1</text><circle cx="33.5" cy="43" r="5.2" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.9"/><text x="33.5" y="46" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">3</text><circle cx="46.5" cy="43" r="5.2" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.9"/><text x="46.5" y="46" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">3</text><circle cx="59.5" cy="43" r="5.2" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.9"/><text x="59.5" y="46" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">1</text><circle cx="14.0" cy="55" r="5.2" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.9"/><text x="14.0" y="58" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">1</text><circle cx="27.0" cy="55" r="5.2" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.9"/><text x="27.0" y="58" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">4</text><circle cx="40.0" cy="55" r="5.2" fill="#FAC775" stroke="#854F0B" stroke-width="0.9"/><text x="40.0" y="58" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">6</text><circle cx="53.0" cy="55" r="5.2" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.9"/><text x="53.0" y="58" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">4</text><circle cx="66.0" cy="55" r="5.2" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.9"/><text x="66.0" y="58" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">1</text><text x="40" y="75" font-family="Georgia,serif" font-size="8.5" fill="#042C53" text-anchor="middle" font-style="italic">C(4, 2) = 6</text></svg>`,
+}
 
 // FeatureMatrix 2026-11-14: replaces the table obj3Table ("Pascal's Triangle"); converted from the table's own cells.
 const fm_obj3Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Diagonal","features":[{"id":"c1","name":"Sequence name","type":"text"},{"id":"c2","name":"First few values","type":"text"},{"id":"c3","name":"Closed form (n-th)","type":"text"}],"items":[{"id":"r1","name":"1st (k = 0)","values":{"c1":"constants","c2":"1, 1, 1, 1, …","c3":"1"}},{"id":"r2","name":"2nd (k = 1)","values":{"c1":"natural numbers","c2":"1, 2, 3, 4, …","c3":"n"}},{"id":"r3","name":"3rd (k = 2)","values":{"c1":"triangular numbers","c2":"1, 3, 6, 10, 15, …","c3":"n(n+1) ⁄ 2"}},{"id":"r4","name":"4th (k = 3)","values":{"c1":"tetrahedral numbers","c2":"1, 4, 10, 20, 35, …","c3":"n(n+1)(n+2) ⁄ 6"}}]};
@@ -1135,6 +1146,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/combinatorics/binomial-coefficient')
 
   const keyWords = [
     'binomial coefficient',
@@ -1642,67 +1655,43 @@ To evaluate the factorials in this formula for specific values, use the [factori
     content: `
 The binomial coefficient satisfies a network of identities, many of which are not visible from the counting interpretation alone.
 
-## Symmetry
-
-@academic[formula_callout:Binomial Symmetry Identity
-$$\\binom{n}{k} = \\binom{n}{n-k}.$$
-/combinatorics/formulas#binomial_symmetry_identity]@
-
+## Symmetry`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all combinatorics formulas
 /combinatorics/formulas]@
 
 Choosing which $k$ items to include is equivalent to choosing which $n-k$ items to exclude.
 
-## Pascal's Rule
-
-@academic[formula_callout:Pascal's Rule
-$$\\binom{n}{k} = \\binom{n-1}{k-1} + \\binom{n-1}{k}.$$
-/combinatorics/formulas#pascals_rule]@
-
+## Pascal's Rule`,
+  contentAfterRule1AfterRule2: `
 @academic[formulas_link:Browse all combinatorics formulas
 /combinatorics/formulas]@
 
 Fix a particular element of the $n$-set. A $k$-subset either contains that element — in which case the remaining $k-1$ items come from the other $n-1$ — or does not, in which case all $k$ items come from the other $n-1$. The two cases partition the $k$-subsets, and adding their counts gives the identity. This recursion is the foundation of Pascal's triangle.
 
-## Absorption Identity
-
-@academic[formula_callout:Absorption Identity
-$$k \\binom{n}{k} = n \\binom{n-1}{k-1}.$$
-/combinatorics/formulas#absorption_identity]@
-
+## Absorption Identity`,
+  contentAfterRule1AfterRule2AfterRule3: `
 @academic[formulas_link:Browse all combinatorics formulas
 /combinatorics/formulas]@
 
 Both sides count the number of ways to choose a $k$-element subset and then designate one of its members as distinguished.
 
-## Row Sum
-
-@academic[formula_callout:Binomial Row Sum
-$$\\sum_{k=0}^{n} \\binom{n}{k} = 2^n.$$
-/combinatorics/formulas#binomial_row_sum]@
-
+## Row Sum`,
+  contentAfterRule1AfterRule2AfterRule3AfterRule4: `
 @academic[formulas_link:Browse all combinatorics formulas
 /combinatorics/formulas]@
 
 The total number of subsets of an $n$-set, summed over all possible sizes, equals the size of the power set.
 
-## Alternating Row Sum
-
-@academic[formula_callout:Alternating Binomial Sum
-$$\\sum_{k=0}^{n} (-1)^k \\binom{n}{k} = 0, \\quad n \\ge 1.$$
-/combinatorics/formulas#alternating_binomial_sum]@
-
+## Alternating Row Sum`,
+  contentAfterRule1AfterRule2AfterRule3AfterRule4AfterRule5: `
 @academic[formulas_link:Browse all combinatorics formulas
 /combinatorics/formulas]@
 
 The number of even-sized subsets of an $n$-set equals the number of odd-sized subsets.
 
-## Vandermonde's Identity
-
-@academic[formula_callout:Vandermonde's Identity
-$$\\binom{m+n}{r} = \\sum_{k=0}^{r} \\binom{m}{k} \\binom{n}{r-k}.$$
-/combinatorics/formulas#vandermondes_identity]@
-
+## Vandermonde's Identity`,
+  contentAfterRule1AfterRule2AfterRule3AfterRule4AfterRule5AfterRule6: `
 @academic[formulas_link:Browse all combinatorics formulas
 /combinatorics/formulas]@
 
@@ -1711,12 +1700,8 @@ Choosing $r$ items from the disjoint union of an $m$-set and an $n$-set partitio
 
 Take $m = n = 3$ and $r = 3$. The $3$ chosen items can include $0$, $1$, $2$ or $3$ from the first group, so $\\binom{6}{3} = 1 \\cdot 1 + 3 \\cdot 3 + 3 \\cdot 3 + 1 \\cdot 1 = 20$. With $m = n = r$ in general, the identity becomes $\\binom{2n}{n} = \\sum_{k} \\binom{n}{k}^2$: the squares of the entries of row $n$ add up to the middle entry of row $2n$.
 
-## Hockey Stick Identity
-
-@academic[formula_callout:Hockey Stick Identity
-$$\\sum_{i=k}^{n} \\binom{i}{k} = \\binom{n+1}{k+1}.$$
-/combinatorics/formulas#hockey_stick_identity]@
-
+## Hockey Stick Identity`,
+  contentAfterRule1AfterRule2AfterRule3AfterRule4AfterRule5AfterRule6AfterRule7: `
 @academic[formulas_link:Browse all combinatorics formulas
 /combinatorics/formulas]@
 
@@ -1744,8 +1729,6 @@ Pascal's rule arranges all binomial coefficients into a triangular array. Row $n
 @academic[formula_callout:Pascal's Triangle
 $$\\binom{n}{0}, \\binom{n}{1}, \\ldots, \\binom{n}{n}.$$]@
 
-@academic[rule:Pascal's Rule
-Each interior entry equals the sum of the two entries directly above it — the visual form of Pascal's rule.]@
 
 @academic[pitfall,aside:true,width:35%:Counting rows and positions from 1
 Calling the top $1$ row $1$ and the left edge position $1$ reads $\\binom{5}{2}$ off the row $1, 4, 6, 4, 1$ as $4$. Counting both from $0$, row $5$ is $1, 5, 10, 10, 5, 1$ and $\\binom{5}{2} = 10$.
@@ -2079,6 +2062,7 @@ const schemas = {
 
    return {
       props:{
+        pageTheorems,
     formulaSummaryData,
     pitfallData,
     demoUnits,
@@ -2102,7 +2086,9 @@ const schemas = {
     }
    }
 
-export default function BinomialCoefficientPage({ formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj2Table, obj3Table, capstoneTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { MatrixSteps, VennRegions }
+
+export default function BinomialCoefficientPage({ pageTheorems,  formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj2Table, obj3Table, capstoneTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -2236,6 +2222,20 @@ Computing $\\binom{50}{2}$ as $50 \\cdot 49 = 2450$ counts ordered picks, so eve
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-binomial-symmetry'} id="binomial-symmetry" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
+          <Theorem key={'thm-pascal-rule'} id="pascal-rule" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1AfterRule2,
+          <Theorem key={'thm-absorption-identity'} id="absorption-identity" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1AfterRule2AfterRule3,
+          <Theorem key={'thm-binomial-row-sum'} id="binomial-row-sum" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1AfterRule2AfterRule3AfterRule4,
+          <Theorem key={'thm-alternating-binomial-sum'} id="alternating-binomial-sum" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1AfterRule2AfterRule3AfterRule4AfterRule5,
+          <Theorem key={'thm-vandermonde-identity'} id="vandermonde-identity" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1AfterRule2AfterRule3AfterRule4AfterRule5AfterRule6,
+          <Theorem key={'thm-hockey-stick-identity'} id="hockey-stick-identity" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1AfterRule2AfterRule3AfterRule4AfterRule5AfterRule6AfterRule7,
           <DiagramFrame
             key={'feature-matrix-binomial-coefficient-identities-matrix'}
             id="binomial-coefficient-identities-matrix"

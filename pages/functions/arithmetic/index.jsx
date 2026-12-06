@@ -1229,6 +1229,12 @@ import functionsNotationSheet from '@/app/components/infographics/NotationCheatS
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import ConceptCompare from '@/app/components/infographics/ConceptCompare/ConceptCompare'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "How to add, subtract, multiply and divide functions. The page covers the notation, evaluating combined functions at a point, the domain of each combination with the extra restriction for quotients, the graphical meaning, simplifying the results and building complex functions from simple ones.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="12" width="20" height="16" rx="2" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.9"/><text x="24" y="23" font-family="Georgia,serif" font-size="9" fill="#042C53" text-anchor="middle" font-style="italic">f</text><text x="40" y="23" font-family="Georgia,serif" font-size="10" fill="#042C53" text-anchor="middle">+</text><rect x="46" y="12" width="20" height="16" rx="2" fill="#FDF0D5" stroke="#FAC775" stroke-width="0.9"/><text x="56" y="23" font-family="Georgia,serif" font-size="9" fill="#042C53" text-anchor="middle" font-style="italic">g</text><text x="40" y="46" font-family="Georgia,serif" font-size="10" fill="#042C53" text-anchor="middle" font-style="italic">(f + g)(x)</text><text x="40" y="62" font-family="Georgia,serif" font-size="7.5" fill="#042C53" text-anchor="middle" font-style="italic">f &#8722; g,  f &#183; g,  f / g</text></svg>`,
+}
+
 // FeatureMatrix 2026-11-14: replaces the table obj6Table ("Notation and Evaluation at a Point"); converted from the table's own cells.
 const fm_obj6Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Method","features":[{"id":"c1","name":"Procedure","type":"text"},{"id":"c2","name":"Best when","type":"text"}],"items":[{"id":"r1","name":"Method 1 — evaluate, then combine","values":{"c1":"compute f(a) and g(a) separately, then apply the operation","c2":"one-off evaluations; functions given as tables or [graphs](!/functions/graphs)"}},{"id":"r2","name":"Method 2 — combine, then evaluate","values":{"c1":"build the combined formula (f op g)(x) first, then substitute a","c2":"repeated evaluations or further analysis of the combined function"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
@@ -1257,7 +1263,14 @@ const skillsToLearn = {
   hub: { href: "/functions/methods", label: "All functions methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/functions/arithmetic')
 
   const keyWords=[
     'function arithmetic',
@@ -1870,7 +1883,8 @@ Order matters. The function $f - g$ is not the same as $g - f$. If $(f - g)(x) =
 @academic[formula_callout:Difference of Functions
 $$(g - f)(x) = -(f - g)(x)$$]@
 
-@academic[rule_plain:Subtraction is neither commutative nor associative.]@
+`,
+  contentAfterRule1: `
 
 Care with order and grouping is essential.
 
@@ -1900,7 +1914,8 @@ $$(fg)(x) = (x + 2)(x - 3) = x^2 - x - 6$$]@
 
 The product of two linear functions is a quadratic.
 
-@academic[rule_theorem_plain:The product of two polynomials is a polynomial whose degree is the sum of the degrees.]@
+`,
+  contentAfterRule3: `
 
 @academic[pitfall,aside:true,width:35%:Composing instead of multiplying
 Reading $(fg)(x)$ as $f(g(x))$ gives $(x - 3) + 2 = x - 1$, which at $x = 0$ is $-1$ instead of $(fg)(0) = 2 \\cdot (-3) = -6$. The product multiplies the outputs: $(fg)(x) = x^2 - x - 6$.
@@ -1936,7 +1951,8 @@ provided $x \\neq -1$.
 
 Division introduces a critical restriction: the denominator cannot be zero. Even if the simplified form appears to have no restriction, the original quotient is undefined where $g(x) = 0$. The function $(f/g)$ has a hole at $x = -1$, not a continuous extension.
 
-@academic[rule_plain:Division is neither commutative nor associative.]@
+`,
+  contentAfterRule2: `
 
 The quotient $f/g$ differs from $g/f$ except at inputs where $f(x) = \\pm g(x)$, where both quotients equal $1$ or both equal $-1$.
 
@@ -2043,9 +2059,13 @@ Removing $x = -3$ as well, because $f(-3) = 0$, throws away a valid input: $\\fr
 
 The three intervals cover every real number except the two zeros of the denominator. At those two inputs the numerator is not zero, since $f(2) = 5$ and $f(-2) = 1$, so the graph of $f/g$ has vertical asymptotes at $x = 2$ and $x = -2$ rather than holes. At every other input both outputs exist and the denominator is nonzero, so the quotient has a value there.
 
-@academic[rule_plain:Even if the quotient simplifies algebraically to a function with no apparent restriction, the original domain exclusions remain.]@
-
-The quotient $\\dfrac{x^2 - 1}{x - 1} = x + 1$ simplifies, but the domain still excludes $x = 1$. The [graph](!/functions/graphs) has a hole at $(1, 2)$.
+@academic[fact,id:quotient-keeps-domain-exclusions:Simplifying a quotient keeps its exclusions
+After cancelling, $\\frac{x^2 - 1}{x - 1}$ and $x + 1$ look like the same function. They agree at every input except $x = 1$, where the quotient is not defined: its domain was fixed before the simplification. The graph of the quotient is the line $y = x + 1$ with a hole at $(1, 2)$.
+---
+builton: Domain | /functions/definitions#domain
+summary: Cancelling a factor does not bring back the excluded inputs.
+===
+The quotient $\\dfrac{x^2 - 1}{x - 1} = x + 1$ simplifies, but the domain still excludes $x = 1$. The [graph](!/functions/graphs) has a hole at $(1, 2)$.]@
 
 The table below collects the domain rule for each of the four operations, making the quotient's extra restriction visible at a glance.`,
     before: ``,
@@ -2464,6 +2484,7 @@ const faqQuestions = {
   }
    return {
       props:{
+        pageTheorems,
     gsFigures,
     formulaSummaryData,
     pitfallData,
@@ -2493,7 +2514,9 @@ const faqQuestions = {
 
 const compareTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' }
 
-export default function ArithmeticPage({ gsFigures, formulaSummaryData, pitfallData,arithmeticVsComposition, functionArithTree, quotientReduceSteps,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
+
+export default function ArithmeticPage({ pageTheorems,  gsFigures, formulaSummaryData, pitfallData,arithmeticVsComposition, functionArithTree, quotientReduceSteps,
   seoData,
   sectionsContent,
   introContent,
@@ -2636,6 +2659,8 @@ export default function ArithmeticPage({ gsFigures, formulaSummaryData, pitfallD
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-function-difference-not-commutative'} id="function-difference-not-commutative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule1,
           <GraphSteps key={'gs-differenceOfFunctions'} steps={gsFigures.differenceOfFunctions} caption={"The difference of two functions, built height by height."} calculatorHref="/functions/calculators/graphing-calculator" />,
           "The new curve is nothing more than the gap between the two old ones. Swap the order and the gap is the same size, only counted with the opposite sign.", /* gs-remark: the closing words after the small graph */
         ]
@@ -2646,6 +2671,8 @@ export default function ArithmeticPage({ gsFigures, formulaSummaryData, pitfallD
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-leading-coefficient-of-product'} id="leading-coefficient-of-product" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule3,
           <div key={'unit-productZeros'} dangerouslySetInnerHTML={{ __html: demoUnits.productZeros }} />,
           `A product of polynomials collects every zero of every factor; that is why factored form shows the zeros at a glance.`,
         ]
@@ -2656,6 +2683,8 @@ export default function ArithmeticPage({ gsFigures, formulaSummaryData, pitfallD
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-function-quotient-not-commutative'} id="function-quotient-not-commutative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule2,
           <div key={'unit-quotientHole'} dangerouslySetInnerHTML={{ __html: demoUnits.quotientHole }} />,
           `Had the factor x + 1 not cancelled, x = −1 would be a vertical asymptote rather than a hole; either way it is excluded.`,
         ]

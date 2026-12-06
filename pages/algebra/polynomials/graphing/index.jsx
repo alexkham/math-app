@@ -20,6 +20,12 @@ import CaseSplit from '@/app/components/infographics/CaseSplit/CaseSplit'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import Taxonomy from '@/app/components/infographics/Taxonomy/Taxonomy'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "How to sketch the graph of a polynomial. The page covers intercepts, end behavior, turning points, the behavior at roots of different multiplicity and symmetry, then sketches linear, quadratic, cubic and higher-degree polynomials with a step-by-step strategy and the common mistakes.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="34" x2="72" y2="34" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40" y1="8" x2="40" y2="56" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><path d="M9.6 4.0 L10.4 4.0 L11.2 8.6 L12.0 14.7 L12.8 20.1 L13.6 24.9 L14.4 29.2 L15.2 32.9 L16.0 36.1 L16.8 38.9 L17.6 41.3 L18.4 43.2 L19.2 44.8 L20.0 46.1 L20.8 47.0 L21.6 47.7 L22.4 48.1 L23.2 48.3 L24.0 48.3 L24.8 48.1 L25.6 47.7 L26.4 47.2 L27.2 46.6 L28.0 45.9 L28.8 45.1 L29.6 44.3 L30.4 43.4 L31.2 42.4 L32.0 41.5 L32.8 40.5 L33.6 39.6 L34.4 38.7 L35.2 37.8 L36.0 36.9 L36.8 36.1 L37.6 35.4 L38.4 34.7 L39.2 34.1 L40.0 33.6 L40.8 33.1 L41.6 32.7 L42.4 32.4 L43.2 32.2 L44.0 32.1 L44.8 32.0 L45.6 32.0 L46.4 32.1 L47.2 32.3 L48.0 32.5 L48.8 32.8 L49.6 33.1 L50.4 33.5 L51.2 33.9 L52.0 34.4 L52.8 34.8 L53.6 35.3 L54.4 35.7 L55.2 36.1 L56.0 36.5 L56.8 36.8 L57.6 37.0 L58.4 37.1 L59.2 37.2 L60.0 37.1 L60.8 36.8 L61.6 36.4 L62.4 35.7 L63.2 34.9 L64.0 33.8 L64.8 32.4 L65.6 30.7 L66.4 28.7 L67.2 26.3 L68.0 23.6 L68.8 20.4 L69.6 16.8 L70.4 12.7 L71.2 8.1 L72.0 4.0" fill="none" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15.000000000000002" cy="34" r="2.2" fill="#854F0B"/><circle cx="45.0" cy="34" r="2.2" fill="#854F0B"/><circle cx="65.0" cy="34" r="2.2" fill="#854F0B"/><text x="40" y="70" font-family="Georgia,serif" font-size="6.2" fill="#185FA5" text-anchor="middle">roots, end behavior, turns</text></svg>`,
+}
+
 const tx_behaviorAtRoots = {
   theme: { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309', sketchCurve: '#06357A', sketchDot: '#B45309' },
   labels: { branchIf: 'for' },
@@ -49,6 +55,9 @@ import CaseGraph from '@/app/components/infographics/CaseGraph/CaseGraph'
 // FeatureMatrix 2026-11-14: replaces the table obj6Table ("Symmetry"); converted from the table's own cells.
 const fm_obj6Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Symmetry type","features":[{"id":"c1","name":"Algebraic condition","type":"text"},{"id":"c2","name":"Symmetric about","type":"text"},{"id":"c3","name":"Telltale in the polynomial","type":"text"},{"id":"c4","name":"Example","type":"text"}],"items":[{"id":"r1","name":"Even function","values":{"c1":"P(−x) = P(x)","c2":"the y-axis","c3":"only even powers of x (constant term allowed)","c4":"x⁴ − 3x² + 2"}},{"id":"r2","name":"Odd function","values":{"c1":"P(−x) = −P(x)","c2":"the origin","c3":"only odd powers of x (no constant term)","c4":"x³ − 5x"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
 import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 import { GraphTry } from '@/app/components/graph-studio/lesson'
 import { scenePicture } from '@/app/components/graph-studio/lesson-build'
@@ -103,6 +112,8 @@ const endBehaviorGrid = {
   };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/polynomials/graphing')
 const keyWords = [
   "graphing polynomials",
   "polynomial graph",
@@ -368,10 +379,13 @@ const keyWords = [
   title: `The Graph of a Polynomial`,
   content: `A polynomial $P(x)$ assigns a value $y = P(x)$ to every real number $x$. Plotting each pair $(x, y)$ produces a curve in the coordinate plane that represents the polynomial geometrically.
 
-@academic[rule_theorem_plain:The defining visual property of polynomial graphs is smoothness. The curve has no breaks, no jumps, no holes, and no sharp corners.]@
-
-
-It flows continuously from left to right, bending and turning but never snapping or creating an angle. This smoothness distinguishes polynomial graphs from those of piecewise functions, absolute value expressions, or rational functions with asymptotes.
+@academic[fact,id:polynomial-graphs-are-smooth:Polynomial graphs are smooth
+A formula built from powers of $x$ could, one might think, produce corners or jumps. It never does: a polynomial is defined at every real $x$, continuous, and differentiable everywhere, so its graph has no breaks, holes or sharp corners.
+---
+builton: Polynomial | /algebra/definitions#polynomial
+summary: The graph of a polynomial has no breaks, holes or corners.
+===
+It flows continuously from left to right, bending and turning but never snapping or creating an angle. This smoothness distinguishes polynomial graphs from those of piecewise functions, absolute value expressions, or rational functions with asymptotes.]@
 
 The shape of the curve is governed by the polynomial's degree and coefficients. A degree-$1$ polynomial produces a straight line. A degree-$2$ polynomial produces a parabola. Higher degrees create progressively more complex curves with more potential bends, but every polynomial graph shares the same fundamental character — smooth, continuous, and defined for all real $x$.`,
   before: ``,
@@ -387,7 +401,8 @@ The y-intercept is the point where the graph crosses the vertical axis, found by
 
 The x-intercepts are the points where the graph crosses or touches the horizontal axis, found by solving $P(x) = 0$. These are the real [roots](!/algebra/polynomials/roots) of the polynomial, and finding them may require [factoring](!/algebra/polynomials/factoring), the [Rational Root Theorem](!/algebra/polynomials/rules), or numerical methods depending on the polynomial's complexity.
 
-@academic[rule_theorem_plain:A polynomial of degree $n$ has at most $n$ x-intercepts, since it can have at most $n$ real roots.]@
+`,
+  contentAfterRule1: `
 
 It may have fewer — some roots may be complex — and it may have none at all. The polynomial $x^2 + 1$ never touches the x-axis because its only roots, $\\pm i$, are not real numbers.`,
   before: ``,
@@ -402,11 +417,7 @@ It may have fewer — some roots may be complex — and it may have none at all.
 
 Two properties control the outcome: the degree $n$ and the sign of the leading coefficient $a_n$.
 
-@academic[rule_plain:When the degree is even and $a_n > 0$, both ends of the graph rise — the curve heads upward as $x \\to +\\infty$ and as $x \\to -\\infty$. When the degree is even and $a_n < 0$, both ends fall.]@
-
 In either case, the two ends move in the same direction because an even power of $x$ is positive regardless of the sign of $x$.
-
-@academic[rule_plain:When the degree is odd and $a_n > 0$, the left end falls while the right end rises. When the degree is odd and $a_n < 0$, the left end rises and the right end falls.]@
 
 Odd powers preserve the sign of $x$, so the two ends always move in opposite directions.
 
@@ -423,7 +434,8 @@ The polynomial $-2x^5 + 100x^4 - 3x + 7$ has odd degree and a negative leading c
   title: `Turning Points`,
   content: `A turning point is a location where the graph changes direction — shifting from increasing to decreasing or from decreasing to increasing. These correspond to local maxima and local minima of the polynomial.
 
-@academic[rule_theorem_plain:The maximum number of turning points for a polynomial of degree $n$ is $n - 1$.]@
+`,
+  contentAfterRule2: `
 
 A linear polynomial ($n = 1$) has none — it is a straight line with no change in direction. A quadratic ($n = 2$) has exactly one — the vertex of the parabola. A cubic ($n = 3$) has at most two, a quartic at most three, and so on.
 
@@ -444,11 +456,10 @@ Knowing the upper bound on turning points serves as a reality check when sketchi
   title: `Behavior at Roots`,
   content: `Not all x-intercepts look the same. The way a polynomial graph interacts with the x-axis at a root depends on the root's multiplicity — the number of times the corresponding factor appears in the [factorization](!/algebra/polynomials/factoring).
 
-@academic[rule_plain:A root with odd multiplicity causes the graph to cross the x-axis.]@
+`,
+  contentAfterRule3: `
 
 At multiplicity $1$, the crossing is clean — the curve passes through at an angle, much like a line. At multiplicity $3$, the curve still crosses but flattens near the axis, creating an S-shaped inflection as it passes through.
-
-@academic[rule_plain:A root with even multiplicity causes the graph to touch the x-axis without crossing.]@
 
 At multiplicity $2$, the curve reaches the axis and turns back, resembling a parabola tangent to the x-axis. At multiplicity $4$, the same touch-and-turn occurs but with a flatter approach.
 
@@ -471,13 +482,12 @@ The factored form carries more than the roots. Each exponent records a multiplic
 
 An even function satisfies $P(-x) = P(x)$ for all $x$, making its graph symmetric about the y-axis. The left half is a mirror image of the right half.
 
-@academic[rule_plain:A polynomial is an even function when it contains only even powers of $x$ (including the constant term, which is $x^0$).]@
+`,
+  contentAfterRule4: `
 
 The polynomial $P(x) = x^4 - 3x^2 + 2$ is even: replacing $x$ with $-x$ leaves every term unchanged.
 
 An odd function satisfies $P(-x) = -P(x)$ for all $x$, making its graph symmetric about the origin. Rotating the graph $180°$ around the origin produces the same curve.
-
-@academic[rule_plain:A polynomial is an odd function when it contains only odd powers of $x$ — no constant term and no even-powered terms.]@
 
 The polynomial $P(x) = x^3 - 5x$ is odd: $P(-x) = -x^3 + 5x = -(x^3 - 5x) = -P(x)$.
 
@@ -515,7 +525,8 @@ The sign of $a$ controls the orientation. When $a > 0$, the parabola opens upwar
 
 The vertex lies at $x = -\\frac{b}{2a}$, and the corresponding $y$-value is $P\\left(-\\frac{b}{2a}\\right)$. The vertical line $x = -\\frac{b}{2a}$ is the axis of symmetry — every point on the parabola has a mirror image across this line.
 
-@academic[rule_theorem_plain:The discriminant $b^2 - 4ac$ determines the number of x-intercepts. When it is positive, the parabola crosses the x-axis at two points. When it is zero, the vertex sits on the x-axis and the parabola touches it at exactly one point. When it is negative, the parabola has no real [roots](!/algebra/polynomials/roots) and floats entirely above or below the x-axis.]@
+`,
+  contentAfterRule5: `
 
 @academic[pitfall,aside:true,width:35%:Dropping the minus in the vertex formula
 Using $x = \\frac{b}{2a}$ for $x^2 - 2x - 3$ gives $x = -1$, where $P(-1) = 0$ is a root, not the minimum. With $x = -\\frac{b}{2a}$ the vertex is at $x = 1$, with $P(1) = -4$.
@@ -533,7 +544,8 @@ Together, the sign of $a$, the vertex and the discriminant settle the sketch of 
 
 Unlike a parabola, a cubic is guaranteed to cross the x-axis at least once.
 
-@academic[rule_theorem_plain:An odd-degree polynomial must have at least one real root because its end behavior forces the curve to pass through the horizontal axis.]@
+`,
+  contentAfterRule6: `
 
 It may cross once, twice, or three times, depending on the nature of its roots.
 
@@ -897,6 +909,7 @@ const schemas = {
   }
 return {
   props:{
+    pageTheorems,
     gsFigures,
     sketchingSteps,
     pitfallData,
@@ -926,7 +939,9 @@ return {
 
 const figureTheme = { title: '#06357A', parentBg: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
-export default function GraphingPage({ gsFigures, sketchingSteps, pitfallData,linearPolyCases, seoData, sectionsContent, introContent, obj3Table, obj6Table, obj12Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { MatrixSteps, FunctionGraph }
+
+export default function GraphingPage({ pageTheorems, gsFigures, sketchingSteps, pitfallData,linearPolyCases, seoData, sectionsContent, introContent, obj3Table, obj6Table, obj12Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -973,9 +988,8 @@ export default function GraphingPage({ gsFigures, sketchingSteps, pitfallData,li
         id: 'kind',
         lead: `Two facts decide it: whether the degree is even or odd, and the sign of the leading coefficient.`,
         content: [
-          `@academic[rule_plain:When the degree is even and $a_n > 0$, both ends of the graph rise — the curve heads upward as $x \\to +\\infty$ and as $x \\to -\\infty$. When the degree is even and $a_n < 0$, both ends fall.]@`,
+          <Theorem key={'thm-end-behavior'} id="end-behavior" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `In either case, the two ends move in the same direction because an even power of $x$ is positive regardless of the sign of $x$.`,
-          `@academic[rule_plain:When the degree is odd and $a_n > 0$, the left end falls while the right end rises. When the degree is odd and $a_n < 0$, the left end rises and the right end falls.]@`,
           `Odd powers preserve the sign of $x$, so the two ends always move in opposite directions.`,
           <DiagramFrame
             key={'case-graph-end-behavior-grid'}
@@ -1029,6 +1043,8 @@ export default function GraphingPage({ gsFigures, sketchingSteps, pitfallData,li
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-at-most-n-roots'} id="at-most-n-roots" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
           <GraphTry key={'gs-intercepts'} picture={gsFigures.intercepts} caption="$P(x) = 3x^4 - 2x^2 + 7$ meets the $y$-axis at its constant term, $7$, and never meets the $x$-axis. Press a formula, or type your own polynomial, and count the $x$-intercepts." calculatorHref="/functions/calculators/graphing-calculator" explorerHref="/functions/visual-tools/function-explorer" />,
           "The $y$-intercept can be read from the formula at a glance. The $x$-intercepts take real work, and they say the most about the graph.", /* gs-remark: the closing words after the small graph */
         ]
@@ -1049,6 +1065,8 @@ export default function GraphingPage({ gsFigures, sketchingSteps, pitfallData,li
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-turning-points-bound'} id="turning-points-bound" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule2,
           <div key={'unit-turns'} dangerouslySetInnerHTML={{ __html: demoUnits.turns }} />,
           `Degree n caps the number of turns at n − 1; it never forces them.`,
         ]
@@ -1059,6 +1077,8 @@ export default function GraphingPage({ gsFigures, sketchingSteps, pitfallData,li
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-multiplicity-crossing'} id="multiplicity-crossing" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule3,
                   <div key={'unit-roots'} dangerouslySetInnerHTML={{ __html: demoUnits.roots }} />,
           `Multiplicity decides whether a root is a crossing or a touch, and the sketch depends on it.`,
           <DiagramFrame
@@ -1080,6 +1100,8 @@ export default function GraphingPage({ gsFigures, sketchingSteps, pitfallData,li
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-even-odd-polynomials'} id="even-odd-polynomials" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule4,
           <DiagramFrame
             key={'feature-matrix-graphing-symmetry-matrix'}
             id="graphing-symmetry-matrix"
@@ -1114,6 +1136,8 @@ export default function GraphingPage({ gsFigures, sketchingSteps, pitfallData,li
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-discriminant-roots'} id="discriminant-roots" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule5,
                   <div key={'unit-quadratic'} dangerouslySetInnerHTML={{ __html: demoUnits.quadratic }} />,
           `The vertex is the one point every sketch of a parabola must get right.`,
         ]
@@ -1124,6 +1148,8 @@ export default function GraphingPage({ gsFigures, sketchingSteps, pitfallData,li
         link:sectionsContent.obj9.link,
         content:[
           sectionsContent.obj9.content,
+          <Theorem key={'thm-odd-degree-real-root'} id="odd-degree-real-root" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj9.contentAfterRule6,
                   <div key={'unit-cubic'} dangerouslySetInnerHTML={{ __html: demoUnits.cubic }} />,
           `Higher degrees add turning points, but the end behaviour rule stays the same.`,
         ]

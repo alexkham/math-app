@@ -12,6 +12,11 @@ import ToolDemoPlayer from '@/app/components/demo-player/ToolDemoPlayer'
 import { processContent } from '@/app/utils/contentProcessor'
 import ToolLinks from '@/app/components/graph-studio/pages/ToolLinks.jsx'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "Find posterior probabilities with Bayes' theorem. Choose general mode, the medical test mode with sensitivity, specificity and prevalence, or several hypotheses at once, and the calculator draws the tree diagram and shows every step from prior to posterior.",
+}
+
 
 /* calculators-mesh: finished 2026-10-17 with session-docs/methodology/linking/calculators-mesh/calculators-mesh-instructions-v1.md.
    Registry entry "/probability/calculators/bayes-calculator" in calculators-mesh-registry.json (same folder): 6 usage sections, each with a demo; 3 panel notes; 12 sections with fixed slug ids.

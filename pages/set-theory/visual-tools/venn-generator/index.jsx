@@ -570,7 +570,7 @@ For formal statements, see **set identities**.`,
 
 **[Set Operations](!/set-theory/operations)** - Formal definitions of intersection, union, difference, complement, and symmetric difference.
 
-**[De Morgan's Laws](!/set-theory/rules#de_morgan)** - The two complement identities the Compare box confirms fastest.
+**[De Morgan's Laws](!/set-theory/rules#de-morgan-union)** - The two complement identities the Compare box confirms fastest.
 
 **[Cardinality](!/set-theory/cardinality)** - Counting elements, and the inclusion-exclusion rule the Elements tab lets you verify.
 

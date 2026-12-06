@@ -18,6 +18,12 @@ import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import SWOTAnalysisV2 from '@/app/components/infographics/SWOTAnalysisV2/SWOTAnalysisV2'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "Zero in exponents: why a⁰ = 1 for nonzero a, why 0 to a negative power is undefined, and the question of 0⁰. The page gives three arguments for a⁰ = 1, then shows how discrete mathematics and analysis treat 0⁰ differently and how zero gets excluded where needed.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="26" font-family="Georgia,serif" font-size="13" fill="#042C53" text-anchor="middle" font-style="italic">a&#8304; = 1</text><text x="40" y="44" font-family="Georgia,serif" font-size="10" fill="#854F0B" text-anchor="middle" font-style="italic">0&#8304; = ?</text><text x="40" y="64" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">zero as base and exponent</text></svg>`,
+}
+
 const sw_zeroZeroGrounds = {
   center: { name: '$0^0 = 1$', sub: 'the standard convention, and why' },
   quadrants: [

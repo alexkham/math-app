@@ -26,6 +26,7 @@ const vectorSpacesMethods = {
     {
       id: 'subspace-test',
       slug: 'subspace-test',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="64" height="64" rx="4" fill="#ffffff" stroke="#185FA5" stroke-width="1.2"/><rect x="8" y="8" width="4" height="64" fill="#185FA5"/><rect x="16" y="13" width="20.4" height="8" rx="2" fill="#185FA5"/><text x="26.2" y="19" font-family="Georgia,serif" font-size="4.8" fill="#ffffff" text-anchor="middle" font-weight="700">TEST</text><text x="42" y="36" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">0 &#8712; W</text><text x="42" y="50" font-family="Georgia,serif" font-size="4.8" fill="#042C53" text-anchor="middle" font-style="italic">u, v &#8712; W &#8658; u + cv &#8712; W</text><line x1="16" y1="58" x2="66" y2="58" stroke="#B5D4F4" stroke-width="0.8" stroke-linecap="round"/><text x="41" y="67" font-family="Georgia,serif" font-size="5.5" fill="#185FA5" text-anchor="middle">three checks</text></svg>`,
       name: 'How to test whether a set is a subspace',
       description: 'Check the zero vector, closure under addition and closure under scalar multiplication.',
       uses: ['zero vector', 'closure under addition', 'closure under scaling'],
@@ -165,6 +166,7 @@ const vectorSpacesMethods = {
     {
       id: 'linear-independence-test',
       slug: 'linear-independence-test',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="8" width="34" height="40" rx="3" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.8"/><line x1="10" y1="40" x2="28.658359213500127" y2="30.670820393249937" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round"/><polygon points="30.0,30.0 27.4,33.3 25.8,30.1" fill="#185FA5"/><line x1="10" y1="40" x2="15.662710739951862" y2="15.46158679354193" stroke="#854F0B" stroke-width="1.6" stroke-linecap="round"/><polygon points="16.0,14.0 16.9,18.1 13.4,17.3" fill="#854F0B"/><text x="21" y="56" font-family="Georgia,serif" font-size="5.8" fill="#27500A" text-anchor="middle">independent</text><rect x="42" y="8" width="34" height="40" rx="3" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.8"/><line x1="48" y1="40" x2="60.69763528681331" y2="32.744208407535254" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round"/><polygon points="62.0,32.0 59.6,35.5 57.8,32.3" fill="#185FA5"/><line x1="48" y1="40" x2="70.70433164865236" y2="26.75580653828613" stroke="#854F0B" stroke-width="1.6" stroke-linecap="round"/><polygon points="72.0,26.0 69.7,29.5 67.8,26.3" fill="#854F0B"/><text x="59" y="56" font-family="Georgia,serif" font-size="5.8" fill="#854F0B" text-anchor="middle">dependent</text><text x="40" y="72" font-family="Georgia,serif" font-size="6.4" fill="#185FA5" text-anchor="middle">pivot in every column?</text></svg>`,
       name: 'How to test vectors for linear independence',
       description: 'Put the vectors in the columns of a matrix and count pivots, or use the determinant.',
       uses: ['row reduction', 'pivots', 'determinant'],
@@ -298,6 +300,7 @@ const vectorSpacesMethods = {
     {
       id: 'span-test',
       slug: 'span-test',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><polygon points="8,50 44,60 72,34 36,24" fill="#FAC775" fill-opacity="0.45" stroke="#854F0B" stroke-width="1"/><line x1="40" y1="42" x2="56.535719409724074" y2="38.32539568672799" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round"/><polygon points="58.0,38.0 54.7,40.6 53.9,37.0" fill="#185FA5"/><line x1="40" y1="42" x2="32.83205029433784" y2="31.248075441506767" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round"/><polygon points="32.0,30.0 35.6,32.1 32.6,34.2" fill="#185FA5"/><circle cx="52" cy="44" r="2.4" fill="#27500A"/><text x="40" y="74" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">is b in span{u, v}?</text></svg>`,
       name: 'How to test whether a vector is in a span',
       description: 'Row reduce the augmented matrix: consistent means yes. A pivot in every row means the set spans Rⁿ.',
       uses: ['augmented matrix', 'consistency', 'pivots per row'],
@@ -424,6 +427,7 @@ const vectorSpacesMethods = {
     {
       id: 'find-basis',
       slug: 'find-basis',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="50" x2="72" y2="50" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="24" y1="8" x2="24" y2="60" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="24" y1="50" x2="46.5" y2="50.0" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round"/><polygon points="48.0,50.0 44.2,51.8 44.2,48.2" fill="#185FA5"/><line x1="24" y1="50" x2="24.0" y2="27.5" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round"/><polygon points="24.0,26.0 25.8,29.8 22.2,29.8" fill="#185FA5"/><text x="40" y="72" font-family="Georgia,serif" font-size="6.8" fill="#185FA5" text-anchor="middle">keep pivot columns</text></svg>`,
       name: 'How to find a basis',
       description: 'Row reduce once: the pivot columns of the original matrix, or one vector per free variable.',
       uses: ['row reduction', 'pivot columns', 'free variables'],
@@ -558,6 +562,7 @@ const vectorSpacesMethods = {
     {
       id: 'dimension',
       slug: 'dimension',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="22" font-family="Georgia,serif" font-size="11" fill="#042C53" text-anchor="middle" font-style="italic">dim W = 2</text><line x1="20" y1="56" x2="46.5" y2="56.0" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round"/><polygon points="48.0,56.0 44.2,57.8 44.2,54.2" fill="#185FA5"/><line x1="20" y1="56" x2="31.28172180397914" y2="35.316843359371575" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round"/><polygon points="32.0,34.0 31.8,38.2 28.6,36.4" fill="#185FA5"/><text x="60" y="50" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">2 basis</text><text x="60" y="58" font-family="Georgia,serif" font-size="6" fill="#185FA5" text-anchor="middle">vectors</text></svg>`,
       name: 'How to find the dimension of a subspace',
       description: 'Count the vectors in a basis: the rank for a span, n minus the rank for a solution set.',
       uses: ['basis', 'rank', 'rank–nullity'],
@@ -688,6 +693,7 @@ const vectorSpacesMethods = {
     {
       id: 'fundamental-subspaces',
       slug: 'fundamental-subspaces',
+      hubSvg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="30" height="22" rx="3" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.9"/><text x="23" y="22" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">C(A)</text><rect x="42" y="8" width="30" height="22" rx="3" fill="#E9F3DD" stroke="#27500A" stroke-width="0.9"/><text x="57" y="22" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">R(A)</text><rect x="8" y="36" width="30" height="22" rx="3" fill="#FDF0D5" stroke="#854F0B" stroke-width="0.9"/><text x="23" y="50" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">N(A)</text><rect x="42" y="36" width="30" height="22" rx="3" fill="#ffffff" stroke="#185FA5" stroke-width="0.9"/><text x="57" y="50" font-family="Georgia,serif" font-size="7" fill="#042C53" text-anchor="middle" font-style="italic">N(A&#7488;)</text><text x="40" y="72" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle">from the RREF</text></svg>`,
       name: 'How to find the four fundamental subspaces',
       description: 'One row reduction gives bases for the column space, row space, null space and left null space.',
       uses: ['RREF', 'pivot columns', 'null space', 'transpose'],

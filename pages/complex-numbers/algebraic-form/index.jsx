@@ -1218,7 +1218,16 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import complexNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/complex-numbers'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
 import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
+
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "The standard form z = a + bi builds every complex number from a real part and an imaginary part. The page covers Re(z) and Im(z) notation, when two complex numbers are equal, the conjugate and its properties, and the theorems that use the conjugate to tell real and pure imaginary numbers apart.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="40" y="26" font-family="Georgia,serif" font-size="13" fill="#042C53" text-anchor="middle" font-style="italic">z = a + bi</text><rect x="12" y="36" width="24" height="16" rx="3" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.9"/><text x="24" y="47" font-family="Georgia,serif" font-size="7" fill="#185FA5" text-anchor="middle" font-style="italic">Re z</text><rect x="44" y="36" width="24" height="16" rx="3" fill="#FDF0D5" stroke="#854F0B" stroke-width="0.9"/><text x="56" y="47" font-family="Georgia,serif" font-size="7" fill="#854F0B" text-anchor="middle" font-style="italic">Im z</text><path d="M24 34 L30 29" fill="none" stroke="#185FA5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M56 34 L52 29" fill="none" stroke="#854F0B" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="70" font-family="Georgia,serif" font-size="6.2" fill="#185FA5" text-anchor="middle">real part, imaginary part</text></svg>`,
+}
 
 // FeatureMatrix 2026-11-14: replaces the table obj3Table ("Equality of Complex Numbers"); converted from the table's own cells.
 const fm_obj3Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Complex equation (with z = x + yi)","features":[{"id":"c1","name":"Real-part equation","type":"text"},{"id":"c2","name":"Imaginary-part equation","type":"text"}],"items":[{"id":"r1","name":"a + bi = c + di (general rule)","values":{"c1":"a = c","c2":"b = d"}},{"id":"r2","name":"(x + yi)² = 3 + 4i","values":{"c1":"x² − y² = 3","c2":"2xy = 4"}},{"id":"r3","name":"(x + yi) + i = 2","values":{"c1":"x = 2","c2":"y + 1 = 0"}},{"id":"r4","name":"(x + yi)(1 + i) = 5","values":{"c1":"x − y = 5","c2":"x + y = 0"}}]};
@@ -1248,6 +1257,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/complex-numbers/algebraic-form')
 
   const keyWords = [
   "algebraic form complex numbers",
@@ -2368,6 +2379,7 @@ const schemas = {
 
   return {
   props:{
+    pageTheorems,
     formulaSummaryData,
     pitfallData,
     conjugateClassCases,
@@ -2395,7 +2407,9 @@ const schemas = {
 
 const figureTheme = { title: '#06357A', parentBg: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
-export default function AlgebraicFormPage({ formulaSummaryData, pitfallData,conjugateClassCases, 
+const THEOREM_COMPONENTS = { MatrixSteps, PlaneVectors }
+
+export default function AlgebraicFormPage({ pageTheorems, formulaSummaryData, pitfallData,conjugateClassCases, 
   seoData,
   sectionsContent,
   introContent,
@@ -2590,6 +2604,7 @@ Writing $3 + 2i$ as $5i$ adds a real number to an imaginary one and gives the po
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-conjugate-properties'} id="conjugate-properties" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {

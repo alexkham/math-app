@@ -1066,6 +1066,9 @@ import complexNotationSheet from '@/app/components/infographics/NotationCheatShe
 // FeatureMatrix 2026-11-14: replaces the table obj4Table ("Applying De Moivre's Theorem to Powers"); converted from the table's own cells.
 const fm_obj4Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"z","features":[{"id":"c1","name":"n","type":"text"},{"id":"c2","name":"r, θ","type":"text"},{"id":"c3","name":"rⁿ cis(nθ)","type":"text"},{"id":"c4","name":"Result","type":"text"}],"items":[{"id":"r1","name":"1 + i","values":{"c1":"10","c2":"√2, 45°","c3":"(√2)¹⁰ cis(450°) = 32 cis(90°)","c4":"32i"}},{"id":"r2","name":"√3 − i","values":{"c1":"6","c2":"2, −30°","c3":"2⁶ cis(−180°) = 64 · (−1)","c4":"−64"}},{"id":"r3","name":"2 cis(30°)","values":{"c1":"6","c2":"2, 30°","c3":"2⁶ cis(180°)","c4":"−64"}},{"id":"r4","name":"3 cis(60°)","values":{"c1":"−2","c2":"3, 60°","c3":"3⁻² cis(−120°) = (1⁄9) cis(−120°)","c4":"−1⁄18 − (√3⁄18) i"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
 import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Summary: Forward and Reverse Directions of De Moivre's Theorem"); converted from the table's own cells.
@@ -1098,10 +1101,14 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/complex-numbers/demoivre-theorem')
 
  // Surfaced on the /complex-numbers hub via buildSectionData extraction.
  const hubMeta = {
    name: 'De Moivre Theorem',
+   hubDescription: "De Moivre's theorem (cos θ + i sin θ)ⁿ = cos nθ + i sin nθ turns powers of complex numbers into simple multiplication of the angle. The page proves the theorem, applies it to powers, then runs it in reverse to find all nth roots of a complex number, with roots of unity, their geometry and worked examples.",
+   svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="10" y1="36.0" x2="70" y2="36.0" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="40.0" y1="6" x2="40.0" y2="66" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><text x="69" y="34.0" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="end">Re</text><text x="42.0" y="10" font-family="Georgia,serif" font-size="4.6" fill="#185FA5" text-anchor="start">Im</text><circle cx="40" cy="36" r="24" fill="none" stroke="#9DB8D6" stroke-width="1"/><polygon points="64.0,36.0 52.0,15.2 28.0,15.2 16.0,36.0 28.0,56.8 52.0,56.8" fill="#FDF0D5" fill-opacity="0.7" stroke="#854F0B" stroke-width="1.1"/><circle cx="64.0" cy="36.0" r="2.2" fill="#854F0B"/><circle cx="52.0" cy="15.215390309173472" r="2.2" fill="#854F0B"/><circle cx="28.000000000000007" cy="15.215390309173472" r="2.2" fill="#854F0B"/><circle cx="16.0" cy="36.0" r="2.2" fill="#854F0B"/><circle cx="27.99999999999999" cy="56.78460969082652" r="2.2" fill="#854F0B"/><circle cx="52.0" cy="56.78460969082653" r="2.2" fill="#854F0B"/><text x="40" y="76" font-family="Georgia,serif" font-size="7.5" fill="#042C53" text-anchor="middle" font-style="italic">z&#8319; = 1: six roots</text></svg>`,
  }
 
  const keyWords = [
@@ -1569,9 +1576,14 @@ $$z_k = e^{i \\, 2\\pi k / n}, \\quad k = 0, 1, \\ldots, n-1$$
 @academic[formulas_link:Browse all complex numbers formulas
 /complex-numbers/formulas]@
 
-@academic[rule_plain:All roots of unity have modulus $1$ — they lie on the unit circle.]@
-
-Their arguments are multiples of $\\frac{360°}{n}$, dividing the circle into $n$ equal arcs.
+@academic[fact,id:roots-of-unity-on-unit-circle:The roots of unity lie on the unit circle
+The equation $z^n = 1$ allows any complex $z$. Still, every solution has length $1$: from $|z|^n = |z^n| = 1$ and $|z| \\geq 0$ it follows that $|z| = 1$.
+---
+builton: Roots of unity | /complex-numbers/definitions#roots_of_unity
+builton: Modulus | /complex-numbers/definitions#modulus
+summary: Every $n$-th root of unity has modulus $1$.
+===
+Their arguments are multiples of $\\frac{360°}{n}$, dividing the circle into $n$ equal arcs.]@
 
 The root $z_0 = \\text{cis}(0°) = 1$ always appears. Every integer power of $1$ equals $1$, making $1$ an $n$-th root of unity for every $n$.
 
@@ -2110,6 +2122,7 @@ const schemas = {
 
   return {
   props:{
+    pageTheorems,
     cubeRootsSteps,
     proofStepsData,
     formulaSummaryData,
@@ -2142,7 +2155,9 @@ const schemas = {
 
 const figureTheme = { title: '#06357A', parentBg: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
-export default function DeMoivreTheoremPage({ cubeRootsSteps, proofStepsData, formulaSummaryData, pitfallData,nthRootsAnatomy, unityParityCases, demoivrePowerSteps,
+const THEOREM_COMPONENTS = { MatrixSteps, PlaneVectors }
+
+export default function DeMoivreTheoremPage({ pageTheorems, cubeRootsSteps, proofStepsData, formulaSummaryData, pitfallData,nthRootsAnatomy, unityParityCases, demoivrePowerSteps,
   seoData,
   sectionsContent,
   introContent,
@@ -2239,6 +2254,7 @@ export default function DeMoivreTheoremPage({ cubeRootsSteps, proofStepsData, fo
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-de-moivre'} id="de-moivre" data={pageTheorems} components={THEOREM_COMPONENTS} />,
                   <div key={'unit-formula'} dangerouslySetInnerHTML={{ __html: demoUnits.formula }} />,
           `Multiplying the angle is the entire content of the theorem; the modulus behaves as it does for any real power.`,
         ]
@@ -2312,6 +2328,7 @@ export default function DeMoivreTheoremPage({ cubeRootsSteps, proofStepsData, fo
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-nth-roots'} id="nth-roots" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'obj6-diagram'}
             id="nth-roots-anatomy"
@@ -2390,6 +2407,7 @@ export default function DeMoivreTheoremPage({ cubeRootsSteps, proofStepsData, fo
         link:sectionsContent.obj9.link,
         content:[
           sectionsContent.obj9.content,
+          <Theorem key={'thm-roots-of-unity-sum-product'} id="roots-of-unity-sum-product" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'obj9-diagram'}
             id="roots-of-unity-parity-cases"

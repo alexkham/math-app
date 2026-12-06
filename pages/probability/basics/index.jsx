@@ -49,6 +49,7 @@ const dependentEventsDiagram = {
 const hubMeta = {
   name: 'Probability Basics',
   hubDescription: 'The complete conceptual tour of probability on one page: sample spaces and events, the Kolmogorov axioms, the full tree of probability rules, combinatorial counting, random variables and their distributions, conditional probability and independence, and the probability function that underlies it all — illustrated with diagrams and a comprehensive key-terms map into the definitions glossary.',
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="12" width="26" height="26" rx="5" fill="#ffffff" stroke="#185FA5" stroke-width="1.3"/><circle cx="17" cy="19" r="2.2" fill="#042C53"/><circle cx="23" cy="25" r="2.2" fill="#042C53"/><circle cx="29" cy="31" r="2.2" fill="#042C53"/><circle cx="56" cy="25" r="13" fill="#FAC775" stroke="#854F0B" stroke-width="1.3"/><text x="56" y="29" font-family="Georgia,serif" font-size="10" fill="#854F0B" text-anchor="middle" font-weight="700">H</text><text x="40" y="60" font-family="Georgia,serif" font-size="10" fill="#042C53" text-anchor="middle" font-style="italic">P(A) = 3/6</text><text x="40" y="74" font-family="Georgia,serif" font-size="5.8" fill="#185FA5" text-anchor="middle">chance as a number in [0, 1]</text></svg>`,
 }
 
 // Skills list 2026-11-14: every skill links to its how-to page in the Methods tier.

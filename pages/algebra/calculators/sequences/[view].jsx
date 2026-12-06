@@ -50,6 +50,7 @@ import ParametricSequenceExplorer from '../../../../app/components/sequences/par
 const viewConfig = {
 
   'triangular-numbers': {
+    hubDescription: "A calculator and explorer for the triangular numbers T(n) = n(n + 1)/2: 1, 3, 6, 10, 15, … List the first N terms or all terms in a range, test whether a number is triangular, or look up the term at any index, with the working shown.",
     kind: 'plain',
     key: 'triangular',
     title: 'Triangular Numbers',
@@ -409,6 +410,7 @@ The panel on the right has two parts in every mode. **How it works** names the r
   },
 
   'square-numbers': {
+    hubDescription: "A calculator and explorer for the square numbers S(n) = n²: 1, 4, 9, 16, 25, … List the first N terms or all terms in a range, test whether a number is a perfect square, or look up the term at any index, with the working shown.",
     kind: 'plain',
     key: 'square',
     title: 'Square Numbers',
@@ -775,6 +777,7 @@ The panel on the right has two parts in every mode. **How it works** names the r
   },
 
   'pentagonal-numbers': {
+    hubDescription: "A calculator and explorer for the pentagonal numbers P(n) = n(3n − 1)/2: 1, 5, 12, 22, 35, … List the first N terms or all terms in a range, test whether a number is pentagonal, or look up the term at any index, with the working shown.",
     kind: 'plain',
     key: 'pentagonal',
     title: 'Pentagonal Numbers',
@@ -1137,6 +1140,7 @@ The panel on the right has two parts in every mode. **How it works** names the r
   },
 
   'hexagonal-numbers': {
+    hubDescription: "A calculator and explorer for the hexagonal numbers H(n) = n(2n − 1): 1, 6, 15, 28, 45, … List the first N terms or all terms in a range, test whether a number is hexagonal, or look up the term at any index, with the working shown.",
     kind: 'plain',
     key: 'hexagonal',
     title: 'Hexagonal Numbers',
@@ -1505,6 +1509,7 @@ The panel on the right has two parts in every mode. **How it works** names the r
   },
 
   'heptagonal-numbers': {
+    hubDescription: "A calculator and explorer for the heptagonal numbers n(5n − 3)/2: 1, 7, 18, 34, 55, … List the first N terms or all terms in a range, test whether a number is heptagonal, or look up the term at any index, with the working shown.",
     kind: 'plain',
     key: 'heptagonal',
     title: 'Heptagonal Numbers',
@@ -1867,6 +1872,7 @@ The panel on the right has two parts in every mode. **How it works** names the r
   },
 
   'octagonal-numbers': {
+    hubDescription: "A calculator and explorer for the octagonal numbers O(n) = n(3n − 2): 1, 8, 21, 40, 65, … List the first N terms or all terms in a range, test whether a number is octagonal, or look up the term at any index, with the working shown.",
     kind: 'plain',
     key: 'octagonal',
     title: 'Octagonal Numbers',
@@ -2242,6 +2248,7 @@ The panel on the right has two parts in every mode. **How it works** names the r
   },
 
   'tetrahedral-numbers': {
+    hubDescription: "A calculator and explorer for the tetrahedral numbers n(n + 1)(n + 2)/6, the running totals of the triangular numbers: 1, 4, 10, 20, 35, … List terms, test whether a number is tetrahedral, or look up the term at any index.",
     kind: 'plain',
     key: 'tetrahedral',
     title: 'Tetrahedral Numbers',
@@ -2625,6 +2632,7 @@ The panel on the right has two parts in every mode. **How it works** names the r
   },
 
   'fibonacci-sequence': {
+    hubDescription: "A calculator and explorer for the Fibonacci sequence, where each term is the sum of the two before it: 1, 1, 2, 3, 5, 8, … List the first N terms or all terms in a range, test whether a number is a Fibonacci number, or look up the term at any index.",
     kind: 'plain',
     key: 'fibonacci',
     title: 'Fibonacci Sequence',
@@ -3017,6 +3025,7 @@ The panel on the right has two parts in every mode. **How it works** names the r
   },
 
   'prime-numbers': {
+    hubDescription: "An explorer for the prime numbers, built on a list of the first 10,000 primes (up to 104,729). List the first N primes or all primes in a range, test whether a number is prime, or find the nth prime.",
     kind: 'plain',
     key: 'primes',
     title: 'Prime Numbers',
@@ -3423,6 +3432,7 @@ The panel on the right has two parts in every mode. **How it works** names the r
   },
 
   'arithmetic-sequence': {
+    hubDescription: "A solver and explorer for arithmetic sequences a(n) = a(1) + (n − 1)d. List terms, test whether a number belongs to the sequence, look up any term, or use the solver to find a missing first term, difference, index or value.",
     kind: 'parametric',
     key: 'arithmetic',
     title: 'Arithmetic Sequence',
@@ -3886,6 +3896,7 @@ With $a_1 = 2$, $d = 3$ and $n = 20$ the term is $a_{20} = 59$; with $a_n = 299$
   },
 
   'geometric-sequence': {
+    hubDescription: "A solver and explorer for geometric sequences a(n) = a(1) · r^(n − 1). List terms, test whether a number belongs to the sequence, look up any term, or use the solver to find a missing first term, ratio, index or value.",
     kind: 'parametric',
     key: 'geometric',
     title: 'Geometric Sequence',

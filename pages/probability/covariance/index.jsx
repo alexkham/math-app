@@ -927,6 +927,12 @@ import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet
 import probSpreadNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/probability-expectation-spread'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "Covariance measures how two random variables move together. The page explains what covariance describes, how to read a positive, negative or zero covariance, how covariance relates to independence (zero covariance does not mean independent), its notation and common examples.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="56" x2="72" y2="56" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="10" y1="8" x2="10" y2="58" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><circle cx="14.838709677419356" cy="56.16105517200669" r="1.8" fill="#854F0B"/><circle cx="18.225806451612904" cy="49.72085982149417" r="1.8" fill="#185FA5"/><circle cx="21.612903225806452" cy="49.71114540764752" r="1.8" fill="#854F0B"/><circle cx="25.0" cy="44.23845184714911" r="1.8" fill="#185FA5"/><circle cx="28.387096774193544" cy="41.60490647593586" r="1.8" fill="#854F0B"/><circle cx="31.774193548387096" cy="46.7594683563545" r="1.8" fill="#185FA5"/><circle cx="35.16129032258064" cy="45.118333785738415" r="1.8" fill="#854F0B"/><circle cx="38.54838709677419" cy="31.74586828321828" r="1.8" fill="#185FA5"/><circle cx="41.935483870967744" cy="37.140280826447025" r="1.8" fill="#854F0B"/><circle cx="45.32258064516129" cy="35.1333165939933" r="1.8" fill="#185FA5"/><circle cx="48.70967741935484" cy="22.603734564805436" r="1.8" fill="#854F0B"/><circle cx="52.096774193548384" cy="27.292473790245058" r="1.8" fill="#185FA5"/><circle cx="55.48387096774193" cy="20.050261306582726" r="1.8" fill="#854F0B"/><circle cx="58.87096774193548" cy="22.527346152677993" r="1.8" fill="#185FA5"/><circle cx="62.258064516129025" cy="18.008106337445405" r="1.8" fill="#854F0B"/><circle cx="65.64516129032258" cy="22.202660216703386" r="1.8" fill="#185FA5"/><text x="40" y="72" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">Cov(X, Y) &gt; 0</text></svg>`,
+}
+
 
 // Skills list 2026-11-14: every skill links to its how-to page in the Methods tier.
 const skillsToLearn = {

@@ -1664,6 +1664,12 @@ import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
 import ProofSteps from '@/app/components/infographics/ProofSteps/ProofSteps'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "Function composition feeds the output of one function into another. The page shows how to evaluate f(g(x)) at a point and algebraically, find the domain of a composite, why order matters, compose more than two functions, decompose a function into simpler parts, and how composition relates to inverses.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><text x="6" y="33" font-family="Georgia,serif" font-size="9" fill="#042C53" text-anchor="middle" font-style="italic">x</text><line x1="10" y1="30" x2="16" y2="30" stroke="#185FA5" stroke-width="1.2" stroke-linecap="round"/><polygon points="16,27 16,33 20,30" fill="#185FA5"/><rect x="21" y="21" width="16" height="18" rx="3" fill="#FDF0D5" stroke="#FAC775" stroke-width="0.9"/><text x="29" y="34" font-family="Georgia,serif" font-size="9" fill="#042C53" text-anchor="middle" font-style="italic">g</text><line x1="37" y1="30" x2="43" y2="30" stroke="#185FA5" stroke-width="1.2" stroke-linecap="round"/><polygon points="43,27 43,33 47,30" fill="#185FA5"/><rect x="48" y="21" width="16" height="18" rx="3" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.9"/><text x="56" y="34" font-family="Georgia,serif" font-size="9" fill="#042C53" text-anchor="middle" font-style="italic">f</text><line x1="64" y1="30" x2="70" y2="30" stroke="#185FA5" stroke-width="1.2" stroke-linecap="round"/><polygon points="70,27 70,33 74,30" fill="#185FA5"/><text x="40" y="58" font-family="Georgia,serif" font-size="11" fill="#042C53" text-anchor="middle" font-style="italic">f(g(x))</text><text x="40" y="72" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle">order matters</text></svg>`,
+}
+
 // FeatureMatrix 2026-11-14: replaces the table obj5Table ("Domain of Composite Functions"); converted from the table's own cells.
 const fm_obj5Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Composite (f ∘ g)(x)","features":[{"id":"c1","name":"Condition 1: x in domain of g","type":"text"},{"id":"c2","name":"Condition 2: g(x) in domain of f","type":"text"},{"id":"c3","name":"Domain of f ∘ g","type":"text"}],"items":[{"id":"r1","name":"√(x − 3) (f = √x, g = x − 3)","values":{"c1":"all real x — no restriction","c2":"need x − 3 ≥ 0, so x ≥ 3","c3":"[3, ∞)"}},{"id":"r2","name":"1 ⁄ (x² − 1) (f = 1 ⁄ x, g = x² − 1)","values":{"c1":"all real x — no restriction","c2":"need x² − 1 ≠ 0, so x ≠ ±1","c3":"(−∞, −1) ∪ (−1, 1) ∪ (1, ∞)"}}]};
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
@@ -1700,7 +1706,14 @@ const skillsToLearn = {
   hub: { href: "/functions/methods", label: "All functions methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/functions/composition')
 
   const keyWords=['function composition','composite functions','f of g','compose functions','composition notation','domain of composite function','decomposing functions','chain of functions','fog notation','f composed with g','evaluating composite functions','composition of functions examples','nested functions','composition is not commutative']
 
@@ -2788,7 +2801,8 @@ The table below collects these worked examples side by side so the two-condition
 
   obj6: {
     title: `Non-Commutativity`,
-    content: `@academic[rule_plain:Composition is not commutative: $f \\circ g$ does not generally equal $g \\circ f$.]@
+    content: ``,
+  contentAfterRule2: `
 
 The order of the functions determines the result.
 
@@ -2845,12 +2859,8 @@ $$g(h(x)) = 2x + 1$$]@
 @academic[formula_callout:Composing More Than Two Functions
 $$f(g(h(x))) = (2x + 1)^2 = 4x^2 + 4x + 1$$]@
 
-Composition is associative: grouping does not affect the result, though order still matters.
-
-@academic[formula_callout:Composition Associativity
-$$(f \\circ g) \\circ h = f \\circ (g \\circ h)$$
-/functions/formulas#composition_associativity]@
-
+Composition is associative: grouping does not affect the result, though order still matters.`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all functions formulas
 /functions/formulas]@`,
     before: ``,
@@ -2919,14 +2929,8 @@ The table below collects the worked decompositions covered above with their inne
 
   obj10: {
     title: `Composition and Inverse Functions`,
-    content: `Composition provides the defining property of [inverse functions](!/functions/inverse). If $f^{-1}$ is the inverse of $f$, then:
-
-@academic[formula_callout:Composition and Inverse Functions
-$$(f \\circ f^{-1})(x) = f(f^{-1}(x)) = x$$]@
-
-@academic[formula_callout:Composition and Inverse Functions
-$$(f^{-1} \\circ f)(x) = f^{-1}(f(x)) = x$$]@
-
+    content: `Composition provides the defining property of [inverse functions](!/functions/inverse). If $f^{-1}$ is the inverse of $f$, then:`,
+  contentAfterRule4: `
 Each composition yields the identity function — the function that returns its input unchanged.
 
 Let $f(x) = 2x + 3$ and $f^{-1}(x) = \\dfrac{x - 3}{2}$. Verify:
@@ -2944,7 +2948,8 @@ This verification method confirms that two functions are inverses. If either com
 
 In practice the check rejects a wrong candidate quickly: a single input that does not come back unchanged is enough. A formula that passes both compositions for every $x$ in the domain is the inverse, since a function has only one.
 
-@academic[rule_plain:The identity function $I(x) = x$ is the compositional equivalent of the number $1$ in multiplication: $f \\circ I = I \\circ f = f$ for any function $f$.]@
+`,
+  afterProofAfterRule3: `
 
 Inverses compose to produce this neutral element.`,
     before: ``,
@@ -3292,6 +3297,7 @@ const faqQuestions = {
 
    return {
       props:{
+        pageTheorems,
     threeCompositionSteps,
     proofStepsData,
     formulaSummaryData,
@@ -3317,7 +3323,9 @@ const faqQuestions = {
     }
    }
 
-export default function CompositionPage({ threeCompositionSteps, proofStepsData, formulaSummaryData, pitfallData,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
+
+export default function CompositionPage({ pageTheorems,  threeCompositionSteps, proofStepsData, formulaSummaryData, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -3484,6 +3492,8 @@ $$(f \\circ g)(x) = f(g(x))$$
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-composition-not-commutative'} id="composition-not-commutative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule2,
           <DiagramFrame
             key={'feature-matrix-composition-non-commutativity-matrix'}
             id="composition-non-commutativity-matrix"
@@ -3501,6 +3511,8 @@ $$(f \\circ g)(x) = f(g(x))$$
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-composition-associative'} id="composition-associative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule1,
           <DiagramFrame
             key={'obj7-procedure'}
             id="three-function-composition-steps"
@@ -3547,6 +3559,8 @@ $$(f \\circ g)(x) = f(g(x))$$
         link:sectionsContent.obj10.link,
         content:[
           sectionsContent.obj10.content,
+          <Theorem key={'thm-inverse-composition'} id="inverse-composition" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj10.contentAfterRule4,
           <DiagramFrame
             key={'proof-steps-composition-inverse-pair-proof'}
             id="composition-inverse-pair-proof"
@@ -3559,6 +3573,8 @@ $$(f \\circ g)(x) = f(g(x))$$
             <ProofSteps data={proofStepsData} variant="chain" />
           </DiagramFrame>,
           sectionsContent.obj10.afterProof,
+          <Theorem key={'thm-composition-identity'} id="composition-identity" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj10.afterProofAfterRule3,
                   <div key={'unit-inversePair'} dangerouslySetInnerHTML={{ __html: demoUnits.inversePair }} />,
           `A pair that composes to the identity in both orders is inverse; one order alone is not enough.`,
         ]

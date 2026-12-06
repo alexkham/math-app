@@ -728,6 +728,12 @@ import ComparisonTable2 from '@/app/components/infographics/comparison-table/Com
 import DiagramFrameV2 from '@/app/components/infographics/DiagramsFrameV2'
 import SWOTAnalysisV2 from '@/app/components/infographics/SWOTAnalysisV2/SWOTAnalysisV2'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "The Law of Large Numbers says that the sample mean gets closer to the true mean as the number of trials grows. The page states the theorem, explains what it describes, contrasts the weak and strong laws, lists when it applies and the common misconceptions, and compares it with the Central Limit Theorem.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="56" x2="72" y2="56" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="10" y1="8" x2="10" y2="58" stroke="#9DB8D6" stroke-width="0.9" stroke-linecap="round"/><line x1="10" y1="33" x2="72" y2="33" stroke="#854F0B" stroke-width="0.9" stroke-dasharray="2,1.5" stroke-linecap="round"/><path d="M10.0 56.0 L11.0 56.0 L12.1 56.0 L13.1 56.0 L14.1 56.0 L15.2 56.0 L16.2 49.4 L17.2 44.5 L18.2 45.8 L19.3 46.8 L20.3 47.6 L21.3 44.5 L22.4 41.8 L23.4 39.6 L24.4 40.7 L25.5 41.6 L26.5 39.8 L27.5 38.1 L28.5 36.6 L29.6 37.6 L30.6 38.5 L31.6 37.2 L32.7 38.0 L33.7 36.8 L34.7 37.6 L35.8 36.5 L36.8 35.6 L37.8 36.3 L38.8 35.4 L39.9 34.5 L40.9 35.2 L41.9 35.9 L43.0 35.1 L44.0 35.7 L45.0 36.3 L46.1 36.8 L47.1 36.1 L48.1 36.6 L49.1 37.1 L50.2 37.6 L51.2 38.0 L52.2 37.4 L53.3 36.7 L54.3 36.1 L55.3 35.6 L56.4 35.0 L57.4 34.5 L58.4 34.9 L59.4 34.4 L60.5 34.8 L61.5 34.4 L62.5 33.9 L63.6 34.3 L64.6 33.9 L65.6 33.4 L66.7 33.0 L67.7 33.4 L68.7 33.0 L69.7 33.4 L70.8 33.0" fill="none" stroke="#185FA5" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="68" y="30" font-family="Georgia,serif" font-size="7" fill="#854F0B" text-anchor="middle" font-style="italic">&#956;</text><text x="40" y="72" font-family="Georgia,serif" font-size="6.8" fill="#185FA5" text-anchor="middle">averages settle down</text></svg>`,
+}
+
 const sw_llnObjects = {
   center: { name: 'Law of Large Numbers', sub: 'the objects involved' },
   quadrants: [

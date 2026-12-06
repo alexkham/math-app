@@ -24,6 +24,10 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import arithmeticNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/arithmetic'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import NumberLine from '@/app/components/page-components/rules/pictures/NumberLine'
+import ModClock from '@/app/components/page-components/rules/pictures/ModClock'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import Taxonomy from '@/app/components/infographics/Taxonomy/Taxonomy'
 
@@ -72,6 +76,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/arithmetic/divisibility/factors')
 const keyWords = [
   "factors and multiples",
   "factors of a number",
@@ -409,7 +415,8 @@ For large numbers, [divisibility rules](!/arithmetic/divisibility/rules) speed u
 
   obj3: {
     title: `Factor Pairs`,
-    content: `@academic[rule_plain:Every factor $a$ of $n$ has a partner: $\\frac{n}{a}$.]@
+    content: ``,
+  contentAfterRule1: `
 
 Together they satisfy $a \\cdot \\frac{n}{a} = n$, and listing factor pairs ensures no divisor is overlooked.
 
@@ -449,7 +456,12 @@ Perfect numbers are rare. The first four are $6, 28, 496$, and $8{,}128$. Every 
 
 The multiples of $7$ are $7, 14, 21, 28, 35, 42, \\ldots$ — an infinite sequence with no largest member.
 
-@academic[rule_plain:Every positive integer generates infinitely many multiples.]@`,
+@academic[fact,id:finitely-many-factors-infinitely-many-multiples:Finitely many factors, infinitely many multiples
+Factors and multiples sound like two sides of one relation, so one might expect lists of the same size. They are not: a positive integer $n$ has at most $n$ factors, all between $1$ and $n$, but its multiples $n, 2n, 3n, \\ldots$ never end.
+---
+builton: Multiple | /arithmetic/definitions#multiple
+builton: Divisor | /arithmetic/definitions#divisor
+summary: A positive integer has finitely many factors and infinitely many multiples.]@`,
     afterFigure: `Zero is a multiple of every number, since $0 = a \\cdot 0$ for any $a$. It sits at the start of every multiple sequence, though it is often omitted when listing "the multiples of $a$" in contexts where only positive values are relevant.
 
 The [modulo](!/arithmetic/modulo) operation identifies which multiple of $n$ is closest to a given number $a$ without exceeding it: $a = n \\cdot q + r$, where $n \\cdot q$ is that nearest multiple and $r$ is the gap between it and $a$.`,
@@ -533,11 +545,8 @@ Common multiples arise naturally in problems involving synchronization. If one e
     title: `Counting Factors`,
     content: `For small numbers, counting factors by listing them is practical. For larger numbers, prime factorization provides a formula.
 
-If $n = p_1^{a_1} \\cdot p_2^{a_2} \\cdots p_k^{a_k}$, the number of positive divisors of $n$ is:
-
-@academic[formula_callout:Counting Factors
-$$(a_1 + 1)(a_2 + 1) \\cdots (a_k + 1)$$]@
-
+If $n = p_1^{a_1} \\cdot p_2^{a_2} \\cdots p_k^{a_k}$, the number of positive divisors of $n$ is:`,
+  contentAfterRule2: `
 @academic[pitfall,aside:true,width:35%:Multiplying the exponents
 Counting the factors of $12 = 2^2 \\cdot 3$ as $2 \\cdot 1 = 2$ misses most of them. Adding $1$ to each exponent gives $(2 + 1)(1 + 1) = 6$, the factors $1, 2, 3, 4, 6, 12$.
 [Read more](!#pitfall-multiplying-the-exponents)]@
@@ -910,6 +919,7 @@ const schemas = {
 
 return {
   props:{
+    pageTheorems,
     factorSearchLoop,
     pitfallData,
     demoUnits,
@@ -942,7 +952,9 @@ return {
    }
 
 
-export default function FactorsPage({ factorSearchLoop, pitfallData,seoData, sectionsContent,
+const THEOREM_COMPONENTS = { MatrixSteps, ModClock, NumberLine }
+
+export default function FactorsPage({ pageTheorems, factorSearchLoop, pitfallData,seoData, sectionsContent,
   introContent, obj6Table, obj10Table, summaryTable, faqQuestions,
   schemas, obj5SvgMultiples, obj6SvgSplit,
   fsFactorsObj1, fsFactorsObj2, fsFactorsObj3, fsFactorsObj4,
@@ -1056,6 +1068,8 @@ export default function FactorsPage({ factorSearchLoop, pitfallData,seoData, sec
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-factor-pairs'} id="factor-pairs" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule1,
           <div key={'obj3-svg'} style={figureWrapStyle}
                dangerouslySetInnerHTML={{ __html: fsFactorsObj3 }} />,
           sectionsContent.obj3.afterFigure,
@@ -1182,6 +1196,8 @@ export default function FactorsPage({ factorSearchLoop, pitfallData,seoData, sec
         link:sectionsContent.obj9.link,
         content:[
           sectionsContent.obj9.content,
+          <Theorem key={'thm-number-of-divisors'} id="number-of-divisors" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj9.contentAfterRule2,
           <div key={'obj9-svg'} style={figureWrapStyle}
                dangerouslySetInnerHTML={{ __html: fsFactorsObj9 }} />,
           sectionsContent.obj9.afterFigure,

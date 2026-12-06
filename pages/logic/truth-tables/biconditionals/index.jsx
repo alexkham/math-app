@@ -1,4 +1,6 @@
 import SkillsToLearn from '@/app/components/infographics/SkillsToLearn/SkillsToLearn'
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import RuleTruthTable from '@/app/components/page-components/rules/pictures/TruthTable'
 import Head from 'next/head'
 import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb'
 import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
@@ -18,6 +20,11 @@ import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import ProofSteps from '@/app/components/infographics/ProofSteps/ProofSteps'
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
+
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="6" width="60" height="62" rx="3" fill="#ffffff" stroke="#185FA5" stroke-width="1.1"/><rect x="10.0" y="6" width="20.0" height="11" fill="#185FA5"/><text x="20.0" y="14" font-family="Georgia,serif" font-size="6.5" fill="#ffffff" text-anchor="middle" font-weight="700">p</text><rect x="30.0" y="6" width="20.0" height="11" fill="#185FA5"/><text x="40.0" y="14" font-family="Georgia,serif" font-size="6.5" fill="#ffffff" text-anchor="middle" font-weight="700">q</text><rect x="50.0" y="6" width="20.0" height="11" fill="#185FA5"/><text x="60.0" y="14" font-family="Georgia,serif" font-size="5.6" fill="#ffffff" text-anchor="middle" font-weight="700">p&#8596;q</text><rect x="10.0" y="17.0" width="20.0" height="12.8" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.5"/><text x="20.0" y="25.775" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">T</text><rect x="30.0" y="17.0" width="20.0" height="12.8" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.5"/><text x="40.0" y="25.775" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">T</text><rect x="50.0" y="17.0" width="20.0" height="12.8" fill="#E9F3DD" stroke="#B5D4F4" stroke-width="0.5"/><text x="60.0" y="25.775" font-family="Georgia,serif" font-size="6.5" fill="#27500A" text-anchor="middle" font-weight="700">T</text><rect x="10.0" y="29.8" width="20.0" height="12.8" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.5"/><text x="20.0" y="38.525" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">T</text><rect x="30.0" y="29.8" width="20.0" height="12.8" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.5"/><text x="40.0" y="38.525" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">F</text><rect x="50.0" y="29.8" width="20.0" height="12.8" fill="#FDF0D5" stroke="#B5D4F4" stroke-width="0.5"/><text x="60.0" y="38.525" font-family="Georgia,serif" font-size="6.5" fill="#854F0B" text-anchor="middle" font-weight="700">F</text><rect x="10.0" y="42.5" width="20.0" height="12.8" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.5"/><text x="20.0" y="51.275" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">F</text><rect x="30.0" y="42.5" width="20.0" height="12.8" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.5"/><text x="40.0" y="51.275" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">T</text><rect x="50.0" y="42.5" width="20.0" height="12.8" fill="#FDF0D5" stroke="#B5D4F4" stroke-width="0.5"/><text x="60.0" y="51.275" font-family="Georgia,serif" font-size="6.5" fill="#854F0B" text-anchor="middle" font-weight="700">F</text><rect x="10.0" y="55.2" width="20.0" height="12.8" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.5"/><text x="20.0" y="64.025" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">F</text><rect x="30.0" y="55.2" width="20.0" height="12.8" fill="#ffffff" stroke="#B5D4F4" stroke-width="0.5"/><text x="40.0" y="64.025" font-family="Georgia,serif" font-size="6.5" fill="#042C53" text-anchor="middle">F</text><rect x="50.0" y="55.2" width="20.0" height="12.8" fill="#E9F3DD" stroke="#B5D4F4" stroke-width="0.5"/><text x="60.0" y="64.025" font-family="Georgia,serif" font-size="6.5" fill="#27500A" text-anchor="middle" font-weight="700">T</text><text x="40" y="76" font-family="Georgia,serif" font-size="6.5" fill="#185FA5" text-anchor="middle">p &#8596; q</text></svg>`,
+}
 
 
 // Skills list 2026-11-14: every skill links to its how-to page in the Methods tier.
@@ -39,7 +46,9 @@ const skillsToLearn = {
   hub: { href: "/logic/methods", label: "All logic methods" },
 };
 
-export default function BiconditionalsTruthTablesPage({ proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,demoUnits, conceptIntroFigures, keyWords, biconditionalExplanations, menuItems, seoData, faqQuestions, schemas, sectionsContent }) {
+const THEOREM_COMPONENTS = { TruthTable: RuleTruthTable }
+
+export default function BiconditionalsTruthTablesPage({ pageTheorems,  proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,demoUnits, conceptIntroFigures, keyWords, biconditionalExplanations, menuItems, seoData, faqQuestions, schemas, sectionsContent }) {
 
     const biconditionalOperators = {
         'P ↔ Q': { 
@@ -202,13 +211,18 @@ Taking P ↔ Q to mean "P and Q are both true" marks the FF row F, which is the 
         id: '2',
         title: sectionsContent.obj2.title,
         link: sectionsContent.obj2.link,
-        content: [sectionsContent.obj2.content]
+        content: [
+          sectionsContent.obj2.content,
+          <Theorem key={'thm-biconditional-tautology-equivalence'} id="biconditional-tautology-equivalence" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule5,
+        ]
       },
       {
         id: '3',
         title: sectionsContent.obj3.title,
         link: sectionsContent.obj3.link,
-        content: [sectionsContent.obj3.content,
+        content: [
+          sectionsContent.obj3.content,
           <div key={'unit-biconditionalRegions'} dangerouslySetInnerHTML={{ __html: demoUnits.biconditionalRegions }} />,
           `Shading the two crescents instead gives ¬(P ↔ Q), exclusive or.`,
           `@academic[punchline:A biconditional asks only whether two statements agree, never whether either of them is true.]@`,
@@ -221,6 +235,8 @@ Taking P ↔ Q to mean "P and Q are both true" marks the FF row F, which is the 
         link: sectionsContent.obj4.link,
         content: [
           sectionsContent.obj4.content,
+          <Theorem key={'thm-negation-preserves-equivalence'} id="negation-preserves-equivalence" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule4,
           <DiagramFrame
             key={'proof-steps-biconditional-negation-preservation-proof'}
             id="biconditional-negation-preservation-proof"
@@ -239,7 +255,11 @@ Taking P ↔ Q to mean "P and Q are both true" marks the FF row F, which is the 
         id: '5',
         title: sectionsContent.obj5.title,
         link: sectionsContent.obj5.link,
-        content: [sectionsContent.obj5.content]
+        content: [
+          sectionsContent.obj5.content,
+          <Theorem key={'thm-biconditional-two-implications'} id="biconditional-two-implications" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule3,
+        ]
       },
       {
         id: '6',
@@ -265,26 +285,37 @@ Taking P ↔ Q to mean "P and Q are both true" marks the FF row F, which is the 
         id: '7',
         title: sectionsContent.obj7.title,
         link: sectionsContent.obj7.link,
-        content: [sectionsContent.obj7.content]
+        content: [
+          sectionsContent.obj7.content,
+        ]
       },
       {
         id: '8',
         title: sectionsContent.obj8.title,
         link: sectionsContent.obj8.link,
-        content: [sectionsContent.obj8.content,
+        content: [
+          sectionsContent.obj8.content,
+          <Theorem key={'thm-contrapositive-equivalence'} id="contrapositive-equivalence" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule2,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to write the converse, inverse and contrapositive](!/logic/methods/converse-inverse-contrapositive) →@`]
       },
       {
         id: '9',
         title: sectionsContent.obj9.title,
         link: sectionsContent.obj9.link,
-        content: [sectionsContent.obj9.content]
+        content: [
+          sectionsContent.obj9.content,
+          <Theorem key={'thm-double-negation'} id="double-negation" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj9.contentAfterRule1,
+        ]
       },
       {
         id: '10',
         title: sectionsContent.obj10.title,
         link: sectionsContent.obj10.link,
-        content: [sectionsContent.obj10.content]
+        content: [
+          sectionsContent.obj10.content,
+        ]
       },
       {
           id:'formula-summary',
@@ -416,6 +447,8 @@ Taking P ↔ Q to mean "P and Q are both true" marks the FF row F, which is the 
 }
 
 export async function getStaticProps() {
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/logic/truth-tables/biconditionals')
   const keyWords = [
     'biconditional truth table',
     'logical biconditional',
@@ -560,7 +593,8 @@ The truth table for P ↔ Q has two true rows (TT and FF) and two false rows (TF
     },
     obj2: {
       title: `Biconditionals and Logical Equivalence`,
-      content: `@academic[rule_theorem_plain:A biconditional P ↔ Q that is a [tautology](!/logic/propositional-logic/semantics/tautology) — true in every row of its truth table — establishes that P and Q are logically equivalent.]@
+      content: ``,
+  contentAfterRule5: `
 
 Logical equivalence means the two formulas have identical truth tables: they agree on every possible input.
 
@@ -590,7 +624,8 @@ The biconditional can also be expressed using other connectives: P ↔ Q ≡ (P 
       title: `(P ↔ Q) ↔ (¬P ↔ ¬Q): Negation Preservation`,
       content: `This [tautology](!/logic/propositional-logic/semantics/tautology) states that if P is equivalent to Q, then ¬P is equivalent to ¬Q — and conversely.
 
-@academic[rule_plain:Negating both sides of an equivalence preserves the equivalence.]@
+`,
+  contentAfterRule4: `
 
 @academic[pitfall,aside:true,width:35%:Negating both sides of a biconditional
 Taking ¬P ↔ ¬Q as the negation of P ↔ Q fails at P = Q = T: there ¬(P ↔ Q) is F but ¬P ↔ ¬Q is T. Negating one side gives the negation: ¬(P ↔ Q) ≡ P ↔ ¬Q.
@@ -606,7 +641,8 @@ The proof is direct: P ↔ Q means P and Q have the same truth value. If both ar
       title: `(P ↔ Q) ↔ ((P → Q) ∧ (Q → P)): Mutual Implication`,
       content: `This [tautology](!/logic/propositional-logic/semantics/tautology) formally establishes that the biconditional is identical to the conjunction of both directions of [implication](!/logic/propositional-logic/semantics/implication).
 
-@academic[rule_plain:P ↔ Q holds if and only if P → Q and Q → P both hold.]@
+`,
+  contentAfterRule3: `
 
 @academic[pitfall,aside:true,width:35%:Proving only one direction
 Showing P → Q and concluding P ↔ Q misses the row P = F, Q = T: there P → Q is T but P ↔ Q is F. The biconditional also needs Q → P, which is exactly what fails in that row.
@@ -647,8 +683,8 @@ While section 5 shows the biconditional is the conjunction of both implications 
     },
     obj8: {
       title: `(P → Q) ↔ (¬Q → ¬P): Contrapositive Equivalence`,
-      content: `@academic[rule:Contrapositive equivalence
-This [tautology](!/logic/propositional-logic/semantics/tautology) states that every conditional is logically equivalent to its contrapositive.]@
+      content: ``,
+  contentAfterRule2: `
 
 P → Q and ¬Q → ¬P have identical truth tables — they are true and false in exactly the same rows.
 
@@ -661,8 +697,8 @@ Note that this is a biconditional [tautology](!/logic/propositional-logic/semant
     },
     obj9: {
       title: `P ↔ ¬¬P: Double Negation`,
-      content: `@academic[rule:Double negation
-This [tautology](!/logic/propositional-logic/semantics/tautology) states that any proposition P is logically equivalent to its double negation ¬¬P.]@
+      content: ``,
+  contentAfterRule1: `
 
 Negating a proposition twice returns it to its original truth value.
 
@@ -915,6 +951,7 @@ The first two rows rewrite the biconditional: its two sides can change places, a
 
   return {
     props: {
+      pageTheorems,
     proofStepsData2,
     proofStepsData,
     formulaSummaryData,

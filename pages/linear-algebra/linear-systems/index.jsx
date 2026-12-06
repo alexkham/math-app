@@ -666,6 +666,12 @@ import CaseSplit from '@/app/components/infographics/CaseSplit/CaseSplit'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import Taxonomy from '@/app/components/infographics/Taxonomy/Taxonomy'
 
+// Surfaced on the section hub via buildSectionData extraction.
+const hubMeta = {
+  hubDescription: "How to write, solve and understand systems of linear equations. The page covers the matrix form Ax = b and the augmented matrix, the three possible outcomes and their geometry, elementary row operations, row echelon forms, homogeneous systems, and when a solution exists and is unique.",
+  svg: `<svg width="160" height="160" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="10.0" y="12.0" width="8.0" height="8.0" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="18.0" y="12.0" width="8.0" height="8.0" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="26.0" y="12.0" width="8.0" height="8.0" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="10.0" y="20.0" width="8.0" height="8.0" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="18.0" y="20.0" width="8.0" height="8.0" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="26.0" y="20.0" width="8.0" height="8.0" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="10.0" y="28.0" width="8.0" height="8.0" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="18.0" y="28.0" width="8.0" height="8.0" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="26.0" y="28.0" width="8.0" height="8.0" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/><rect x="38.0" y="12.0" width="8.0" height="8.0" fill="#FDF0D5" stroke="#854F0B" stroke-width="0.8"/><rect x="38.0" y="20.0" width="8.0" height="8.0" fill="#FDF0D5" stroke="#854F0B" stroke-width="0.8"/><rect x="38.0" y="28.0" width="8.0" height="8.0" fill="#FDF0D5" stroke="#854F0B" stroke-width="0.8"/><line x1="36" y1="10" x2="36" y2="38" stroke="#042C53" stroke-width="1.1" stroke-linecap="round"/><text x="58" y="28" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">&#8594; x</text><text x="40" y="56" font-family="Georgia,serif" font-size="11" fill="#042C53" text-anchor="middle" font-style="italic">Ax = b</text><text x="40" y="70" font-family="Georgia,serif" font-size="5.8" fill="#185FA5" text-anchor="middle">one, none or infinitely many</text></svg>`,
+}
+
 const tx_rowOperations = {
   theme: { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' },
   tree: {
