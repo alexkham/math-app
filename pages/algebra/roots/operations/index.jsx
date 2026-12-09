@@ -69,7 +69,15 @@ const fm_likeRadicals = {
   ],
 }
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/roots/operations')
 const keyWords = [
   "operations with radicals",
   "adding radicals",
@@ -289,8 +297,6 @@ const sectionsContent = {
     title: `Like Radicals`,
     content: `Like radicals share the same index and the same radicand.
 
-@academic[rule_plain:Only like radicals can be added or subtracted.]@
-
 @academic[formula_callout:Like Radicals
 $$3\\sqrt{5} \\text{ and } 7\\sqrt{5} \\quad \\text{are like radicals}$$]@
 
@@ -349,11 +355,8 @@ Addition of radicals works like collecting like terms. The radical part acts as 
 
   obj3: {
     title: `Multiplying Radicals with the Same Index`,
-    content: `When radicals share the same index, multiply the radicands and keep the index.
-
-@academic[formula_callout:Multiplying Radicals with the Same Index
-$$\\sqrt{a} \\cdot \\sqrt{b} = \\sqrt{ab}$$]@
-
+    content: `When radicals share the same index, multiply the radicands and keep the index.`,
+  contentAfterRule1: `
 This is the product rule from [radical rules](!/algebra/roots/radical-rules).
 
 @academic[formula_callout:Multiplying Radicals with the Same Index
@@ -422,11 +425,8 @@ Both routes rest on the same fact: radicals can share one radical sign only once
 
   obj5: {
     title: `Dividing Radicals`,
-    content: `Division follows the quotient rule from [radical rules](!/algebra/roots/radical-rules):
-
-@academic[formula_callout:Dividing Radicals
-$$\\frac{\\sqrt{a}}{\\sqrt{b}} = \\sqrt{\\frac{a}{b}}$$]@
-
+    content: `Division follows the quotient rule from [radical rules](!/algebra/roots/radical-rules):`,
+  contentAfterRule2: `
 @academic[formula_callout:Dividing Radicals
 $$\\frac{\\sqrt{50}}{\\sqrt{2}} = \\sqrt{\\frac{50}{2}} = \\sqrt{25} = 5$$]@
 
@@ -463,11 +463,8 @@ Conjugate of $a + \\sqrt{b}$ is $a - \\sqrt{b}$.
 
 Conjugate of $\\sqrt{a} - \\sqrt{b}$ is $\\sqrt{a} + \\sqrt{b}$.
 
-The key property: multiplying conjugates eliminates radicals.
-
-@academic[formula_callout:Conjugates
-$$(a + \\sqrt{b})(a - \\sqrt{b}) = a^2 - b$$]@
-
+The key property: multiplying conjugates eliminates radicals.`,
+  contentAfterRule3: `
 @academic[formula_callout:Conjugates
 $$(\\sqrt{a} + \\sqrt{b})(\\sqrt{a} - \\sqrt{b}) = a - b$$]@
 
@@ -524,11 +521,8 @@ These expansions appear frequently in [radical equations](!/algebra/roots/equati
 
   obj8: {
     title: `Squaring Radical Expressions`,
-    content: `Squaring eliminates square roots:
-
-@academic[formula_callout:Squaring Radical Expressions
-$$(\\sqrt{x})^2 = x$$]@
-
+    content: `Squaring eliminates square roots:`,
+  contentAfterRule4: `
 @academic[formula_callout:Squaring Radical Expressions
 $$(3\\sqrt{5})^2 = 9 \\cdot 5 = 45$$]@
 
@@ -815,6 +809,7 @@ $$= (\\sqrt{5})^2 + 2\\sqrt{5}\\sqrt{2} + (\\sqrt{2})^2 = 7 + 2\\sqrt{10}$$`],
 
 return {
   props: {
+    pageTheorems,
     pitfallData,
     radicalOperationDecision,
     likeRadicalsSteps,
@@ -841,7 +836,9 @@ return {
 // export default function OperationsPage({seoData,sectionsContent , introContent}) {
 
 
-export default function OperationsPage({ pitfallData,radicalOperationDecision, seoData, sectionsContent, introContent, obj1Table, obj6Table, summaryTable, faqQuestions, schemas, demoUnits, likeRadicalsSteps, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function OperationsPage({ pageTheorems,  pitfallData,radicalOperationDecision, seoData, sectionsContent, introContent, obj1Table, obj6Table, summaryTable, faqQuestions, schemas, demoUnits, likeRadicalsSteps, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -872,7 +869,11 @@ export default function OperationsPage({ pitfallData,radicalOperationDecision, s
         lead: `Radicals combine only when their radical parts match exactly, just as like terms do.`,
         content: [
           `The concept parallels like terms in algebra. Just as $3x$ and $7x$ can combine but $3x$ and $7y$ cannot, radicals combine only when their radical parts match exactly.`,
-          `@academic[rule_plain:Only like radicals can be added or subtracted.]@`,
+          `@academic[fact,id:only-like-radicals-add-ops:Only like radicals can be added
+Radicals multiply freely, so addition seems like it should be just as easy. Adding $2\\sqrt[3]{5} + 4\\sqrt[3]{5} = 6\\sqrt[3]{5}$ is collecting like terms. With different radicands or indices there is no common term to collect.
+---
+builton: Like radicals | /algebra/definitions#like_radicals
+summary: Same index and radicand needed.]@`,
         ],
       },
       {
@@ -966,6 +967,8 @@ $$\\sqrt{2} \\text{ and } \\sqrt[3]{2} \\quad \\text{are not like — different 
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-radical-product-rule'} id="radical-product-rule" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule1,
         ]
     },
     {
@@ -982,6 +985,8 @@ $$\\sqrt{2} \\text{ and } \\sqrt[3]{2} \\quad \\text{are not like — different 
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-radical-quotient-rule'} id="radical-quotient-rule" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule2,
         ]
     },
     {
@@ -990,6 +995,8 @@ $$\\sqrt{2} \\text{ and } \\sqrt[3]{2} \\quad \\text{are not like — different 
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-radical-conjugate-product'} id="radical-conjugate-product" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule3,
           <DiagramFrame
             key={'feature-matrix-operations-conjugates-matrix'}
             id="operations-conjugates-matrix"
@@ -1018,6 +1025,8 @@ $$\\sqrt{2} \\text{ and } \\sqrt[3]{2} \\quad \\text{are not like — different 
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-square-of-root'} id="square-of-root" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule4,
         ]
     },
     {

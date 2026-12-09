@@ -128,7 +128,15 @@ const absValueEquationCases = {
   ],
 }
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/equations')
 const keyWords = [
   "equations",
   "solving equations",
@@ -534,7 +542,8 @@ A contradiction is true for no value of the variable. The equation $x + 1 = x + 
     title: `Equivalent Equations`,
     content: `Two equations are equivalent when they share the same solution set. The equations $2x = 10$ and $x = 5$ are equivalent because every value satisfying one satisfies the other. Solving an equation amounts to transforming it, step by step, into a simpler equivalent equation from which the solution is obvious.
 
-@academic[rule_plain:Certain operations always produce equivalent equations. Adding or subtracting the same quantity on both sides preserves the solution set, as does multiplying or dividing both sides by any nonzero constant.]@
+`,
+  contentAfterRule1: `
 
 These reversible operations are the backbone of algebraic manipulation.
 
@@ -580,12 +589,8 @@ The structure breaks only when the variable terms cancel entirely during simplif
     title: `Quadratic Equations`,
     content: `A [quadratic equation](!/algebra/equations/quadratic) has the form $ax^2 + bx + c = 0$ with $a \\neq 0$. The presence of $x^2$ introduces a fundamental shift: the equation can have two solutions, one solution, or — over the real numbers — no solutions at all. The quantity $\\Delta = b^2 - 4ac$, called the discriminant, settles the question without solving. When $\\Delta$ is positive, two distinct real roots exist. When $\\Delta$ equals zero, a single repeated root appears. When $\\Delta$ is negative, no real roots exist, though two complex conjugate roots do.
 
-Three solving methods cover all cases. Factoring works when the quadratic decomposes into a product of two binomials with rational coefficients, but not every quadratic factors neatly. Completing the square works universally by rewriting the left side as a perfect square, and this technique is what produces the quadratic formula:
-
-@academic[formula_callout:Quadratic Formula
-$$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$$
-/algebra/formulas#quadratic_formula]@
-
+Three solving methods cover all cases. Factoring works when the quadratic decomposes into a product of two binomials with rational coefficients, but not every quadratic factors neatly. Completing the square works universally by rewriting the left side as a perfect square, and this technique is what produces the quadratic formula:`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
@@ -607,8 +612,8 @@ To work through a specific equation, the [quadratic equation solver](!/algebra/c
 
 For cubics and quartics, closed-form solutions exist — Cardano's formula for degree three and Ferrari's method for degree four — though both are cumbersome and rarely used in practice.
 
-@academic[rule_theorem:Abel–Ruffini theorem
-The Abel–Ruffini theorem draws a hard boundary at degree five: no general formula built from radicals and arithmetic can solve every quintic or higher-degree polynomial.]@
+`,
+  contentAfterRule3: `
 
 Specific equations beyond degree four may still yield to factoring, the rational root theorem, or substitution tricks, but there is no universal algebraic recipe.
 
@@ -989,6 +994,7 @@ $$x - 2 = -5 \\implies x = -3$$`],
 
    return {
   props: {
+    pageTheorems,
       abelRuffiniConverse,
     pitfallData,
     faqQuestions,
@@ -1020,7 +1026,9 @@ $$x - 2 = -5 \\implies x = -3$$`],
 
 const theoremTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' }
 
-export default function EquationsPage({abelRuffiniConverse,  pitfallData,faqQuestions, beyondAlgebraTree, equationFamilyTree,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function EquationsPage({ pageTheorems, abelRuffiniConverse,  pitfallData,faqQuestions, beyondAlgebraTree, equationFamilyTree,
   seoData,
   sectionsContent,
   introContent,
@@ -1151,6 +1159,8 @@ export default function EquationsPage({abelRuffiniConverse,  pitfallData,faqQues
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-equivalent-equation-operations'} id="equivalent-equation-operations" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule1,
           <DiagramFrame
             key={'feature-matrix-equations-equivalent-equations-matrix'}
             id="equations-equivalent-equations-matrix"
@@ -1196,6 +1206,8 @@ export default function EquationsPage({abelRuffiniConverse,  pitfallData,faqQues
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-quadratic-formula'} id="quadratic-formula" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule2,
           <DiagramFrame
             key={'case-graph-equations-quadratic-discriminant-grid'}
             id="equations-quadratic-discriminant-grid"
@@ -1217,6 +1229,8 @@ export default function EquationsPage({abelRuffiniConverse,  pitfallData,faqQues
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-abel-ruffini'} id="abel-ruffini" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule3,
                   <div key={'unit-polynomial'} dangerouslySetInnerHTML={{ __html: demoUnits.polynomial }} />,
           `The Fundamental Theorem counts complex roots; the picture shows how many of them are real.`,
           <DiagramFrame

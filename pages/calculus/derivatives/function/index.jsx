@@ -43,7 +43,14 @@ const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#25
 const fm_obj7Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Class","features":[{"id":"c1","name":"Definition","type":"text"},{"id":"c2","name":"Behavior of f'","type":"text"},{"id":"c3","name":"Example","type":"text"}],"items":[{"id":"r1","name":"Continuous (C⁰)","values":{"c1":"f continuous on its domain","c2":"may not exist at every point","c3":"|x| — continuous, not differentiable at 0"}},{"id":"r2","name":"[Differentiable](!/calculus/derivatives/differentiability)","values":{"c1":"f' exists at every point of the domain","c2":"exists, but may itself be discontinuous","c3":"x² sin(1/x) extended by f(0)=0"}},{"id":"r3","name":"Continuously differentiable (C¹)","values":{"c1":"f differentiable and f' continuous","c2":"continuous on the whole domain","c3":"polynomials, sin x, eˣ"}},{"id":"r4","name":"Smooth (C∞)","values":{"c1":"all higher derivatives exist and are continuous","c2":"itself C∞ — infinitely differentiable","c3":"polynomials, eˣ, sin x, cos x"}}]};
 
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/calculus/derivatives/function')
 const keyWords = [
   "derivative function",
   "derivative as a function",
@@ -408,8 +415,6 @@ $$f'(x) = \\lim_{h \\to 0} \\frac{f(x + h) - f(x)}{h} = \\lim_{t \\to x} \\frac{
 
 evaluated not at a single point $a$ but at a variable $x$. Wherever this limit produces a finite value, $f'(x)$ is defined. The result is a function $f'$ whose input is $x$ and whose output is the slope of $f$ at $x$.
 
-@academic[rule_corollary_plain:The domain of $f'$ is a subset of the domain of $f$.]@
-
 Every point where $f$ is [differentiable](!/calculus/derivatives/differentiability) belongs to the domain of $f'$; every point where the limit fails—corners, cusps, vertical tangents, discontinuities—is excluded. For a polynomial, the domains of $f$ and $f'$ coincide. For $f(x) = |x|$, the domain of $f$ is all reals, but $x = 0$ is missing from the domain of $f'$.
 `,
     before: ``,
@@ -512,7 +517,11 @@ The magnitude of $f'$ controls steepness: large positive values of $f'$ mean $f$
 
 The one piece of information $f'$ does not determine is the vertical position. The derivative of $f(x) = x^2$ and the derivative of $g(x) = x^2 + 5$ are identical: both equal $2x$.
 
-@academic[rule_plain:The graph of $f$ can be shifted vertically by any constant without changing $f'$.]@
+@academic[fact,id:vertical-shift-same-derivative:Shifting a graph up does not change its derivative
+Moving a graph seems like it should change something about it. The derivative measures slope, and moving a graph up or down by $C$ changes no slope: $(f + C)' = f' + 0$.
+---
+builton: Derivative | /calculus/definitions#derivative
+summary: $f$ and $f + C$ have the same derivative.]@
 
 This ambiguity is resolved only when a specific function value is known—an initial condition.
 `,
@@ -560,8 +569,8 @@ The answer is no. Consider $f(x) = x^2 \\sin(1/x)$ for $x \\neq 0$ and $f(0) = 0
 
 However, derivatives satisfy a strong structural constraint.
 
-@academic[rule_theorem:Darboux's theorem
-Darboux's theorem states that $f'$ always has the intermediate value property: if $f'$ takes values $A$ and $B$ on an interval, it takes every value between $A$ and $B$ somewhere on that interval.]@
+`,
+  contentAfterRule1: `
 
 
 This means $f'$ cannot have jump discontinuities. The only discontinuities possible for a derivative are oscillatory ones—the kind seen in the example above.
@@ -857,6 +866,7 @@ const schemas = {
   }
   return {
   props: {
+    pageTheorems,
     gsFigures,
     proofStepsData,
     pitfallData,
@@ -884,7 +894,9 @@ const schemas = {
 
 const theoremTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' }
 
-export default function PageTemplate({ gsFigures, proofStepsData, pitfallData,darbouxConverse, smoothNest, seoData, sectionsContent, introContent, obj6Table, obj7Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
+
+export default function PageTemplate({ pageTheorems,  gsFigures, proofStepsData, pitfallData,darbouxConverse, smoothNest, seoData, sectionsContent, introContent, obj6Table, obj7Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -947,7 +959,11 @@ $$f'(x) = \\lim_{h \\to 0} \\frac{f(x + h) - f(x)}{h} = \\lim_{t \\to x} \\frac{
         id: 'caveat',
         lead: `What can be lost: f′ may be defined at fewer points than f.`,
         content: [
-          `@academic[rule_corollary_plain:The domain of $f'$ is a subset of the domain of $f$.]@`,
+          `@academic[fact,id:derivative-domain-inside-domain:The derivative lives inside the function's domain
+A formula for $f'$ may look defined at points where $f$ is not. Wherever $f'(x)$ exists, the difference quotient uses $f(x)$, so $f$ must be defined there. The domain can shrink: $|x|$ is defined at $0$, but its derivative is not.
+---
+builton: Derivative | /calculus/definitions#derivative
+summary: $f'$ is defined only where $f$ is.]@`,
           `Every point where $f$ is [differentiable](!/calculus/derivatives/differentiability) belongs to the domain of $f'$; every point where the limit fails—corners, cusps, vertical tangents, discontinuities—is excluded. For a polynomial, the domains of $f$ and $f'$ coincide. For $f(x) = |x|$, the domain of $f$ is all reals, but $x = 0$ is missing from the domain of $f'$.`,
         ],
       },
@@ -1064,6 +1080,8 @@ $$f'(x) = \\lim_{h \\to 0} \\frac{f(x + h) - f(x)}{h} = \\lim_{t \\to x} \\frac{
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-darboux-theorem'} id="darboux-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule1,
           <DiagramFrame
             key={'feature-matrix-function-continuity-derivative-matrix'}
             id="function-continuity-derivative-matrix"

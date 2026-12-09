@@ -53,7 +53,14 @@ const skillsToLearn = {
   hub: { href: "/calculus/integrals/techniques", label: "All integration techniques" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/calculus/integrals/special')
 const keyWords = [
   "special integrals",
   "integral formulas",
@@ -501,20 +508,12 @@ Each formula inverts a differentiation rule. Mastery of derivatives implies know
   obj2: {
     title: `Power Functions`,
     content: `
-The power rule for integration:
-
-@academic[formula_callout:Power Rule (Integrals)
-$$\\int x^n\\, dx = \\frac{x^{n+1}}{n+1} + C \\quad n \\neq -1$$
-/calculus/formulas#power_rule_integrals]@
-
+The power rule for integration:`,
+  contentAfterRule1: `
 The exponent increases by one; divide by the new exponent.
 
-The exception $n = -1$ is critical:
-
-@academic[formula_callout:Reciprocal Antiderivative
-$$\\int \\frac{1}{x}\\, dx = \\ln|x| + C$$
-/calculus/formulas#reciprocal_antiderivative]@
-
+The exception $n = -1$ is critical:`,
+  contentAfterRule1AfterRule2: `
 @academic[formulas_link:Browse all integral formulas
 /calculus/formulas]@
 
@@ -533,28 +532,17 @@ The logarithm belongs to the exponent $-1$ alone. Other reciprocals of powers, s
   obj3: {
     title: `Exponential Functions`,
     content: `
-The exponential function is its own antiderivative:
-
-@academic[formula_callout:Exponential Antiderivative
-$$\\int e^x\\, dx = e^x + C$$
-/calculus/formulas#exponential_antiderivative]@
-
-For other bases:
-
-@academic[formula_callout:General Exponential Antiderivative
-$$\\int a^x\\, dx = \\frac{a^x}{\\ln a} + C \\quad a > 0, \\, a \\neq 1$$
-/calculus/formulas#general_exponential_antiderivative]@
-
+The exponential function is its own antiderivative:`,
+  contentAfterRule3: `
+For other bases:`,
+  contentAfterRule3AfterRule4: `
 @academic[formulas_link:Browse all integral formulas
 /calculus/formulas]@
 
 The factor $1/\\ln a$ compensates for the chain rule in $(a^x)' = a^x \\ln a$.
 
-With a linear argument:
-
-@academic[formula_callout:Exponential Functions
-$$\\int e^{kx}\\, dx = \\frac{e^{kx}}{k} + C, \\quad k \\neq 0$$]@
-
+With a linear argument:`,
+  contentAfterRule3AfterRule4AfterRule5: `
 @academic[pitfall,aside:true,width:35%:Forgetting the 1/k
 Writing $\\int e^{3x}\\, dx = e^{3x} + C$ gives a function whose derivative is $3e^{3x}$, three times the integrand. Dividing by the inner constant gives $\\frac{e^{3x}}{3} + C$.
 [Read more](!#pitfall-forgetting-the-1-k)]@
@@ -568,32 +556,13 @@ The factor $\\frac{1}{k}$ does the same job as $\\frac{1}{\\ln a}$ above. Differ
   obj4: {
     title: `Trigonometric Functions`,
     content: `
-Basic trigonometric integrals:
-
-@academic[formula_callout:Antiderivative of Sine
-$$\\int \\sin x\\, dx = -\\cos x + C$$
-/calculus/formulas#antiderivative_of_sine]@
-
-@academic[formula_callout:Antiderivative of Cosine
-$$\\int \\cos x\\, dx = \\sin x + C$$
-/calculus/formulas#antiderivative_of_cosine]@
-
-@academic[formula_callout:Antiderivative of Sec Squared
-$$\\int \\sec^2 x\\, dx = \\tan x + C$$
-/calculus/formulas#antiderivative_of_secant_squared]@
-
-@academic[formula_callout:Antiderivative of Csc Squared
-$$\\int \\csc^2 x\\, dx = -\\cot x + C$$
-/calculus/formulas#antiderivative_of_cosecant_squared]@
-
-@academic[formula_callout:Antiderivative of Sec Tan
-$$\\int \\sec x \\tan x\\, dx = \\sec x + C$$
-/calculus/formulas#antiderivative_of_sec_tan]@
-
-@academic[formula_callout:Antiderivative of Csc Cot
-$$\\int \\csc x \\cot x\\, dx = -\\csc x + C$$
-/calculus/formulas#antiderivative_of_csc_cot]@
-
+Basic trigonometric integrals:`,
+  contentAfterRule6: ``,
+  contentAfterRule6AfterRule7: ``,
+  contentAfterRule6AfterRule7AfterRule8: ``,
+  contentAfterRule6AfterRule7AfterRule8AfterRule9: ``,
+  contentAfterRule6AfterRule7AfterRule8AfterRule9AfterRule10: ``,
+  contentAfterRule6AfterRule7AfterRule8AfterRule9AfterRule10AfterRule11: `
 @academic[formulas_link:Browse all integral formulas
 /calculus/formulas]@
 
@@ -610,20 +579,10 @@ Each reverses a standard derivative. The negative signs in $\\sin x$ and $\\csc^
   obj5: {
     title: `Inverse Trigonometric Forms`,
     content: `
-These integrals produce inverse trigonometric functions:
-
-@academic[formula_callout:Arctangent Form
-$$\\int \\frac{1}{1 + x^2}\\, dx = \\arctan x + C$$
-/calculus/formulas#arctangent_form]@
-
-@academic[formula_callout:Arcsine Form
-$$\\int \\frac{1}{\\sqrt{1 - x^2}}\\, dx = \\arcsin x + C$$
-/calculus/formulas#arcsine_form]@
-
-@academic[formula_callout:Arcsecant Form
-$$\\int \\frac{1}{x\\sqrt{x^2 - 1}}\\, dx = \\operatorname{arcsec}|x| + C$$
-/calculus/formulas#arcsecant_form]@
-
+These integrals produce inverse trigonometric functions:`,
+  contentAfterRule12: ``,
+  contentAfterRule12AfterRule13: ``,
+  contentAfterRule12AfterRule13AfterRule14: `
 @academic[formulas_link:Browse all integral formulas
 /calculus/formulas]@
 
@@ -653,20 +612,11 @@ Both general forms reduce to the base forms through the substitution $x = au$, $
   obj6: {
     title: `Logarithmic Integrals`,
     content: `
-The logarithm itself requires integration by parts:
-
-@academic[formula_callout:Antiderivative of Natural Log
-$$\\int \\ln x\\, dx = x\\ln x - x + C$$
-/calculus/formulas#antiderivative_of_natural_log]@
-
-
+The logarithm itself requires integration by parts:`,
+  contentAfterRule15: `
 The parts come from $u = \\ln x$ and $dv = dx$, so that $du = \\frac{1}{x}\\, dx$ and $v = x$. The formula then gives $x\\ln x - \\int x \\cdot \\frac{1}{x}\\, dx = x\\ln x - x + C$, and differentiating confirms it: $(x\\ln x - x)' = \\ln x + 1 - 1 = \\ln x$. Over an interval such as $[1, n]$ the antiderivative gives $\\int_1^n \\ln x\\, dx = n\\ln n - n + 1$.`,
-    afterProof: `A crucial pattern recognizes when integrands have the form $f'(x)/f(x)$:
-
-@academic[formula_callout:Logarithmic Derivative Pattern
-$$\\int \\frac{f'(x)}{f(x)}\\, dx = \\ln|f(x)| + C$$
-/calculus/formulas#logarithmic_derivative_pattern]@
-
+    afterProof: `A crucial pattern recognizes when integrands have the form $f'(x)/f(x)$:`,
+  afterProofAfterRule16: `
 @academic[formulas_link:Browse all integral formulas
 /calculus/formulas]@
 
@@ -691,24 +641,11 @@ Before the pattern is used, the numerator is compared with the derivative of the
   obj7: {
     title: `Integrals Leading to Logarithms`,
     content: `
-Several standard integrals produce logarithms:
-
-@academic[formula_callout:Antiderivative of Tangent
-$$\\int \\tan x\\, dx = -\\ln|\\cos x| + C = \\ln|\\sec x| + C$$
-/calculus/formulas#antiderivative_of_tangent]@
-
-@academic[formula_callout:Antiderivative of Cotangent
-$$\\int \\cot x\\, dx = \\ln|\\sin x| + C$$
-/calculus/formulas#antiderivative_of_cotangent]@
-
-@academic[formula_callout:Antiderivative of Secant
-$$\\int \\sec x\\, dx = \\ln|\\sec x + \\tan x| + C$$
-/calculus/formulas#antiderivative_of_secant]@
-
-@academic[formula_callout:Antiderivative of Cosecant
-$$\\int \\csc x\\, dx = -\\ln|\\csc x + \\cot x| + C = \\ln|\\csc x - \\cot x| + C$$
-/calculus/formulas#antiderivative_of_cosecant]@
-
+Several standard integrals produce logarithms:`,
+  contentAfterRule17: ``,
+  contentAfterRule17AfterRule18: ``,
+  contentAfterRule17AfterRule18AfterRule19: ``,
+  contentAfterRule17AfterRule18AfterRule19AfterRule20: `
 @academic[formulas_link:Browse all integral formulas
 /calculus/formulas]@
 
@@ -1067,6 +1004,7 @@ const schemas = {
 
   return {
   props: {
+    pageTheorems,
     proofStepsData,
     formulaSummaryData,
     pitfallData,
@@ -1092,7 +1030,9 @@ const schemas = {
 }
    }
 
-export default function PageTemplate({ proofStepsData, formulaSummaryData, pitfallData,specialIntegralsOutline, secantIntegralSteps, seoData, sectionsContent, introContent, obj4Table, obj5Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
+
+export default function PageTemplate({ pageTheorems,  proofStepsData, formulaSummaryData, pitfallData,specialIntegralsOutline, secantIntegralSteps, seoData, sectionsContent, introContent, obj4Table, obj5Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1171,6 +1111,10 @@ export default function PageTemplate({ proofStepsData, formulaSummaryData, pitfa
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-power-rule-integral'} id="power-rule-integral" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
+          <Theorem key={'thm-reciprocal-antiderivative'} id="reciprocal-antiderivative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1AfterRule2,
           <div key={'unit-lnAbs'} dangerouslySetInnerHTML={{ __html: demoUnits.lnAbs }} />,
           `The two halves can even carry different constants: 0 is not in the domain, so nothing links them.`,
           `@academic[punchline:The power rule covers every exponent except $-1$, and that single gap is filled by the logarithm $\\ln|x|$.]@`,
@@ -1182,6 +1126,12 @@ export default function PageTemplate({ proofStepsData, formulaSummaryData, pitfa
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-exp-antiderivative'} id="exp-antiderivative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule3,
+          <Theorem key={'thm-exp-general-antiderivative'} id="exp-general-antiderivative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule3AfterRule4,
+          <Theorem key={'thm-exp-kx-antiderivative'} id="exp-kx-antiderivative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule3AfterRule4AfterRule5,
         ]
     },
     {
@@ -1190,6 +1140,18 @@ export default function PageTemplate({ proofStepsData, formulaSummaryData, pitfa
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-sin-antiderivative'} id="sin-antiderivative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule6,
+          <Theorem key={'thm-cos-antiderivative'} id="cos-antiderivative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule6AfterRule7,
+          <Theorem key={'thm-sec2-antiderivative'} id="sec2-antiderivative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule6AfterRule7AfterRule8,
+          <Theorem key={'thm-csc2-antiderivative'} id="csc2-antiderivative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule6AfterRule7AfterRule8AfterRule9,
+          <Theorem key={'thm-sec-tan-antiderivative'} id="sec-tan-antiderivative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule6AfterRule7AfterRule8AfterRule9AfterRule10,
+          <Theorem key={'thm-csc-cot-antiderivative'} id="csc-cot-antiderivative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule6AfterRule7AfterRule8AfterRule9AfterRule10AfterRule11,
           <DiagramFrame
             key={'feature-matrix-special-trigonometric-functions-matrix'}
             id="special-trigonometric-functions-matrix"
@@ -1208,6 +1170,12 @@ export default function PageTemplate({ proofStepsData, formulaSummaryData, pitfa
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-arctan-antiderivative'} id="arctan-antiderivative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule12,
+          <Theorem key={'thm-arcsin-antiderivative'} id="arcsin-antiderivative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule12AfterRule13,
+          <Theorem key={'thm-arcsec-antiderivative'} id="arcsec-antiderivative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule12AfterRule13AfterRule14,
           <DiagramFrame
             key={'feature-matrix-special-inverse-trigonometric-forms-matrix'}
             id="special-inverse-trigonometric-forms-matrix"
@@ -1225,6 +1193,8 @@ export default function PageTemplate({ proofStepsData, formulaSummaryData, pitfa
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-ln-antiderivative'} id="ln-antiderivative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule15,
           <DiagramFrame
             key={'proof-steps-integral-of-ln-x-steps'}
             id="integral-of-ln-x-steps"
@@ -1237,6 +1207,8 @@ export default function PageTemplate({ proofStepsData, formulaSummaryData, pitfa
             <ProofSteps data={proofStepsData} variant="stepper" />
           </DiagramFrame>,
           sectionsContent.obj6.afterProof,
+          <Theorem key={'thm-log-derivative-integral'} id="log-derivative-integral" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.afterProofAfterRule16,
         ]
     },
     {
@@ -1245,6 +1217,14 @@ export default function PageTemplate({ proofStepsData, formulaSummaryData, pitfa
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-tan-antiderivative'} id="tan-antiderivative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule17,
+          <Theorem key={'thm-cot-antiderivative'} id="cot-antiderivative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule17AfterRule18,
+          <Theorem key={'thm-sec-antiderivative'} id="sec-antiderivative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule17AfterRule18AfterRule19,
+          <Theorem key={'thm-csc-antiderivative'} id="csc-antiderivative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule17AfterRule18AfterRule19AfterRule20,
           <DiagramFrame
             key={'obj7-diagram'}
             id="secant-integral-steps"

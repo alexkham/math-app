@@ -83,7 +83,15 @@ const fm_derivationsTable = {
   ],
 }
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/logarithms/rules')
 const keyWords = [
   'logarithm rules',
   'log product rule',
@@ -425,12 +433,8 @@ const sectionsContent = {
 
   obj1: {
     title: `The Product Rule`,
-    content: `The logarithm of a product equals the sum of the logarithms:
-
-@academic[formula_callout:Product Rule (Logarithms)
-$$\\log_a(xy) = \\log_a(x) + \\log_a(y)$$
-/algebra/formulas#product_rule_logarithms]@
-
+    content: `The logarithm of a product equals the sum of the logarithms:`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
@@ -456,12 +460,8 @@ In every use of the rule, the first step is to read the argument and find its fa
 
   obj2: {
     title: `The Quotient Rule`,
-    content: `The logarithm of a quotient equals the difference of the logarithms:
-
-@academic[formula_callout:Quotient Rule (Logarithms)
-$$\\log_a\\left(\\frac{x}{y}\\right) = \\log_a(x) - \\log_a(y)$$
-/algebra/formulas#quotient_rule_logarithms]@
-
+    content: `The logarithm of a quotient equals the difference of the logarithms:`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
@@ -470,8 +470,6 @@ Division inside the argument becomes subtraction outside.
 Derivation: Let $\\log_a(x) = m$ and $\\log_a(y) = n$. Then $x = a^m$ and $y = a^n$. The quotient $\\frac{x}{y} = \\frac{a^m}{a^n} = a^{m-n}$. Taking the logarithm: $\\log_a(x/y) = m - n = \\log_a(x) - \\log_a(y)$.`,
     afterProof: `@academic[example:Example
 $\\log_3(81/9) = \\log_3(81) - \\log_3(9) = 4 - 2 = 2$. Verification: $81/9 = 9 = 3^2$.]@
-
-@academic[rule_corollary_plain:The quotient rule also yields: $\\log_a(1/x) = \\log_a(1) - \\log_a(x) = 0 - \\log_a(x) = -\\log_a(x)$.]@
 
 @academic[pitfall,aside:true,width:35%:Dividing the logarithms
 Writing $\\log_2(32/4)$ as $\\frac{\\log_2(32)}{\\log_2(4)}$ gives $\\frac{5}{2}$. The rule subtracts instead: $\\log_2(32) - \\log_2(4) = 5 - 2 = 3$, and $32/4 = 8 = 2^3$.
@@ -485,12 +483,8 @@ The quotient rule always works on a single logarithm whose argument is a fractio
 
   obj3: {
     title: `The Power Rule`,
-    content: `The logarithm of a power equals the exponent times the logarithm:
-
-@academic[formula_callout:Power Rule (Logarithms)
-$$\\log_a(x^n) = n \\cdot \\log_a(x)$$
-/algebra/formulas#power_rule_logarithms]@
-
+    content: `The logarithm of a power equals the exponent times the logarithm:`,
+  contentAfterRule3: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
@@ -530,8 +524,6 @@ Common applications:
 $$\\log_2(10) = \\frac{\\log(10)}{\\log(2)} = \\frac{1}{0.301} \\approx 3.322$$]@
 @academic[formula_callout:The Change of Base Formula
 $$\\log_5(7) = \\frac{\\ln(7)}{\\ln(5)} = \\frac{1.946}{1.609} \\approx 1.209$$]@
-
-@academic[rule_corollary_plain:A useful special case: $\\log_a(b) = \\frac{1}{\\log_b(a)}$. The logarithms are reciprocals when arguments and bases swap.]@
 
 @academic[pitfall,aside:true,width:35%:Inverting the fraction
 Writing $\\log_2(8)$ as $\\frac{\\ln(2)}{\\ln(8)}$ puts the base on top and gives $\\frac{1}{3}$. The argument goes in the numerator: $\\frac{\\ln(8)}{\\ln(2)} = 3$, and $2^3 = 8$.
@@ -940,6 +932,7 @@ $$= \\log(x^2 y)$$`,
 
    return {
   props: {
+    pageTheorems,
     condenseSteps,
     proofStepsData3,
     proofStepsData2,
@@ -967,7 +960,9 @@ $$= \\log(x^2 y)$$`,
 }
    }
 
- export default function LogarithmRulesPage({ condenseSteps, proofStepsData3, proofStepsData2, proofStepsData, formulaSummaryData,changeOfBaseAnatomy, logRuleTree, logErrors,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+ export default function LogarithmRulesPage({ pageTheorems,  condenseSteps, proofStepsData3, proofStepsData2, proofStepsData, formulaSummaryData,changeOfBaseAnatomy, logRuleTree, logErrors,
    seoData,
    sectionsContent,
    introContent,
@@ -1015,9 +1010,7 @@ $$= \\log(x^2 y)$$`,
         statement: `The [change of base formula](!/algebra/definitions#change_of_base_formula) rewrites a logarithm in base $a$ using logarithms in any other base $b$: $\\log_a(x) = \\frac{\\log_b(x)}{\\log_b(a)}$.`,
         formula: [
           `A logarithm in one base can be expressed using logarithms in any other base:`,
-          `@academic[formula_callout:Change of Base Formula
-$$\\log_a(x) = \\frac{\\log_b(x)}{\\log_b(a)}$$
-/algebra/formulas#change_of_base_formula]@`,
+          <Theorem key={'thm-change-of-base'} id="change-of-base" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `@academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@`,
           `This formula converts logarithms to a convenient base — typically $10$ or $e$ for calculator computation.`,
@@ -1033,7 +1026,7 @@ $$\\log_a(x) = \\frac{\\log_b(x)}{\\log_b(a)}$$
 $$\\log_2(10) = \\frac{\\log(10)}{\\log(2)} = \\frac{1}{0.301} \\approx 3.322$$]@
 @academic[formula_callout:The Change of Base Formula
 $$\\log_5(7) = \\frac{\\ln(7)}{\\ln(5)} = \\frac{1.946}{1.609} \\approx 1.209$$]@`,
-          `@academic[rule_corollary_plain:A useful special case: $\\log_a(b) = \\frac{1}{\\log_b(a)}$. The logarithms are reciprocals when arguments and bases swap.]@`,
+          `A useful special case: $\\log_a(b) = \\frac{1}{\\log_b(a)}$. The logarithms are reciprocals when arguments and bases swap.`,
           `Each application above follows the same pattern: two logarithms in a base the calculator knows, one divided by the other. A rough size check is always available. $\\log_2(10)$ must lie between $3$ and $4$, because $2^3 = 8$ and $2^4 = 16$, and $\\log_5(7)$ must lie between $1$ and $2$, because $5 < 7 < 25$.`,
           `The four rules above all follow the same shape: name the logarithms, convert to exponential form, apply the matching exponent law, then read the result back as a logarithm. The table below sets the four derivations side by side so the shared pattern is visible at a glance.`,
           <DiagramFrame
@@ -1089,6 +1082,8 @@ Writing $\\log_2(8)$ as $\\frac{\\ln(2)}{\\ln(8)}$ puts the base on top and give
         link:sectionsContent.obj1.link,
         content:[
           sectionsContent.obj1.content,
+          <Theorem key={'thm-logarithm-product-rule'} id="logarithm-product-rule" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj1.contentAfterRule1,
           <DiagramFrame
             key={'proof-steps-log-product-rule-proof'}
             id="log-product-rule-proof"
@@ -1113,6 +1108,8 @@ The graph also suggests a way to multiply without multiplying. Suppose a table l
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-logarithm-quotient-rule'} id="logarithm-quotient-rule" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule2,
           <DiagramFrame
             key={'proof-steps-log-quotient-rule-proof'}
             id="log-quotient-rule-proof"
@@ -1133,6 +1130,8 @@ The graph also suggests a way to multiply without multiplying. Suppose a table l
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-logarithm-power-rule'} id="logarithm-power-rule" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule3,
           <DiagramFrame
             key={'proof-steps-log-power-rule-proof'}
             id="log-power-rule-proof"

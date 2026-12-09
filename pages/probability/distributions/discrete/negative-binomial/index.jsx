@@ -914,7 +914,16 @@ const skillsToLearn = {
   hub: { href: "/probability/distributions/methods", label: "All distribution methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/probability/distributions/discrete/negative-binomial')
 
   const keyWords = [
     'negative binomial distribution',
@@ -1044,8 +1053,6 @@ Here, the [random variable](!/probability/random-variables) counts the total num
 
 This distribution is useful when success must occur multiple times before stopping, and the timing of those successes is uncertain.
 
-@academic[rule_corollary_plain:When the required number of successes is $1$, the negative binomial distribution reduces exactly to the [geometric distribution](!/probability/distributions/discrete/geometric).]@
-     
 `,
       before:``,
       after:``,
@@ -1184,12 +1191,8 @@ $$E[X] = \\sum_{x} x \\cdot P(X = x)$$
 
 For the **negative binomial distribution**, we apply this general formula to the specific probability mass function of this distribution.
 
-### Formula
-
-@academic[formula_callout:Negative Binomial Mean
-$$E[X] = \\frac{r}{p}$$
-/probability/formulas#negative_binomial_mean]@
-
+### Formula`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -1245,12 +1248,8 @@ $$\\mathrm{Var}(X) = \\mathbb{E}[X^2] - \\mu^2$$]@
 
 For the **negative binomial distribution**, we apply this formula to derive the variance.
 
-### Formula
-
-@academic[formula_callout:Negative Binomial Variance
-$$\\mathrm{Var}(X) = \\frac{r(1-p)}{p^2}$$
-/probability/formulas#negative_binomial_variance]@
-
+### Formula`,
+  contentAfterRule3: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -1261,7 +1260,8 @@ $(1-p) = q$ = probability of failure on each trial
 
 ### Derivation and Intuition
 
-@academic[rule_theorem_plain:The negative binomial random variable can be viewed as the sum of $r$ independent geometric random variables, each representing the trials needed for one additional success.]@
+`,
+  contentAfterRule1: `
 
 Since each geometric variable has variance $\\frac{1-p}{p^2}$, and variances add for independent variables:
 
@@ -1429,11 +1429,8 @@ The [geometric](!/probability/distributions/discrete/geometric) distribution is 
 
 ### Binomial: the same trials read the other way
 
-The [binomial](!/probability/distributions/discrete/binomial) distribution fixes the number of trials and counts successes; the negative binomial fixes the successes and counts trials. The $r$-th success arrives by trial $n$ exactly when the first $n$ trials hold at least $r$ successes, so for $Y \\sim \\operatorname{Bin}(n, p)$:
-
-@academic[formula_callout:Related Distributions
-$$P(X \\leq n) = P(Y \\geq r)$$]@
-
+The [binomial](!/probability/distributions/discrete/binomial) distribution fixes the number of trials and counts successes; the negative binomial fixes the successes and counts trials. The $r$-th success arrives by trial $n$ exactly when the first $n$ trials hold at least $r$ successes, so for $Y \\sim \\operatorname{Bin}(n, p)$:`,
+  contentAfterRule4: `
 For the third six on a die, the chance that it arrives within $18$ rolls is the chance of at least three sixes in $18$ rolls, about $0.597$.
 
 ### The failure-count form
@@ -1825,6 +1822,7 @@ $$= 10 \\cdot 0.015625 = 0.15625$$`],
 
    return {
       props:{
+        pageTheorems,
     specialCasesData,
     formulaSummaryData,
     pitfallData,
@@ -1848,7 +1846,9 @@ $$= 10 \\cdot 0.015625 = 0.15625$$`],
     }
    }
 
-export default function NegativeBinomialDistributionPage({ specialCasesData, formulaSummaryData, pitfallData,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+
+export default function NegativeBinomialDistributionPage({ pageTheorems,  specialCasesData, formulaSummaryData, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -1905,7 +1905,11 @@ export default function NegativeBinomialDistributionPage({ specialCasesData, for
         lead: `Nothing is lost: with r = 1 the new distribution is the old one.`,
         content: [
           `Setting $r = 1$ in the formula leaves $\\binom{k-1}{0} p (1 - p)^{k-1} = (1 - p)^{k-1} p$, the geometric distribution exactly.`,
-          `@academic[rule_corollary_plain:When the required number of successes is $1$, the negative binomial distribution reduces exactly to the [geometric distribution](!/probability/distributions/discrete/geometric).]@`,
+          `@academic[fact,id:negbin-one-success-geometric:With one success, negative binomial is geometric
+The two distributions seem to be different families. With $r = 1$ the PMF $\\binom{k-1}{0}p(1 - p)^{k-1} = (1 - p)^{k-1}p$ is the geometric PMF: waiting for one success is the geometric wait.
+---
+builton: Negative binomial distribution | /probability/definitions#negative_binomial_distribution
+summary: $\\operatorname{NegBin}(1, p) = \\operatorname{Geo}(p)$.]@`,
           `@academic[punchline:The negative binomial fixes the number of successes and leaves the number of trials to chance.]@`,
         ],
       },
@@ -2013,6 +2017,8 @@ export default function NegativeBinomialDistributionPage({ specialCasesData, for
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-negbin-mean'} id="negbin-mean" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule2,
                   <div key={'unit-u_6_1'} dangerouslySetInnerHTML={{ __html: demoUnits.u_6_1 }} />,
           `The variance is derived by the same additive argument.`,
           `@academic[punchline:Each required success adds its own geometric wait, so the mean grows by 1/p trials per success.]@`,
@@ -2024,6 +2030,10 @@ export default function NegativeBinomialDistributionPage({ specialCasesData, for
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-negbin-variance'} id="negbin-variance" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule3,
+          <Theorem key={'thm-negbin-sum-of-geometrics'} id="negbin-sum-of-geometrics" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule1,
                   <div key={'unit-nbWaits'} dangerouslySetInnerHTML={{ __html: demoUnits.nbWaits }} />,
           `Variances add only because the waits are independent: each one restarts after a success.`,
         ]
@@ -2075,6 +2085,8 @@ export default function NegativeBinomialDistributionPage({ specialCasesData, for
         link:sectionsContent.obj14.link,
         content:[
           sectionsContent.obj14.content,
+          <Theorem key={'thm-negbin-binomial-duality'} id="negbin-binomial-duality" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj14.contentAfterRule4,
           <DiagramFrame
             key={'concept-map-negative-binomial-related-distributions'}
             id="negative-binomial-related-distributions"

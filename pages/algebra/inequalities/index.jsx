@@ -134,7 +134,15 @@ const inequalitySymbolsCompare = {
   aspectsLabel: 'Symbol',
 }
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/inequalities')
 const keyWords = [
   "inequalities",
   "solving inequalities",
@@ -653,7 +661,8 @@ The distinction between AND and OR is structural, not cosmetic. AND narrows the 
     title: `Equivalent Inequalities`,
     content: `Two inequalities are equivalent when they have the same solution set. The inequalities $2x > 6$ and $x > 3$ are equivalent — every value satisfying one satisfies the other. Solving an inequality means transforming it, step by step, into a simpler equivalent inequality whose solution set is transparent.
 
-@academic[rule_plain:The operations that guarantee equivalence are: adding or subtracting any real number on both sides, and multiplying or dividing both sides by a positive constant.]@
+`,
+  contentAfterRule1: `
 
 These are reversible operations that preserve both the solution set and the direction of the inequality.
 
@@ -723,7 +732,8 @@ The real roots of the polynomial are found first, partitioning the number line i
 
 Root multiplicity plays a decisive role.
 
-@academic[rule_plain:At a root of odd multiplicity the polynomial changes sign, so the boundary separates a positive interval from a negative one. At a root of even multiplicity the polynomial keeps its sign, merely touching zero without crossing — the boundary is a tangent point rather than a crossing.]@
+`,
+  contentAfterRule4: `
 
 @academic[pitfall,aside:true,width:35%:Switching the sign at every root
 Alternating signs for $(x + 2)(x - 1)^2(x - 5) \\leq 0$ gives $(-\\infty, -2] \\cup [1, 5]$, which keeps $x = -3$, where the product is $128$. The double root at $1$ keeps the sign, so the answer is $[-2, 5]$.
@@ -753,11 +763,13 @@ A common and dangerous shortcut is cross-multiplying to clear the denominator. B
     title: `Absolute Value Inequalities`,
     content: `An [absolute value inequality](!/algebra/inequalities/absolute-value) translates into a compound inequality through two standard conversions, one for each direction.
 
-@academic[rule_plain:The "less than" form $|f(x)| < k$ (with $k > 0$) says that $f(x)$ lies within $k$ units of zero. This converts to the conjunction $-k < f(x) < k$, a bounded compound inequality whose solution, for linear $f$, is an interval.]@
+`,
+  contentAfterRule2: `
 
 The inequality $|2x - 3| < 5$ becomes $-5 < 2x - 3 < 5$, which solves to $-1 < x < 4$.
 
-@academic[rule_plain:The "greater than" form $|f(x)| > k$ says that $f(x)$ lies more than $k$ units from zero. This converts to the disjunction $f(x) < -k$ or $f(x) > k$, which for linear $f$ produces two rays as the solution.]@
+`,
+  contentAfterRule2AfterRule3: `
 
 The inequality $|x + 1| \\geq 4$ becomes $x + 1 \\leq -4$ or $x + 1 \\geq 4$, giving $x \\leq -5$ or $x \\geq 3$.
 
@@ -1107,6 +1119,7 @@ const schemas = {
 
    return {
   props: {
+    pageTheorems,
     pitfallData,
     faqQuestions,
     inequalityMoveProperties,
@@ -1134,7 +1147,9 @@ const schemas = {
 }
    }
 
-export default function InequalitiesPage({ pitfallData,inequalityMoveProperties, inequalityFamilyTree, faqQuestions,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function InequalitiesPage({ pageTheorems,  pitfallData,inequalityMoveProperties, inequalityFamilyTree, faqQuestions,
   seoData,
   sectionsContent,
   introContent,
@@ -1356,6 +1371,8 @@ export default function InequalitiesPage({ pitfallData,inequalityMoveProperties,
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-inequality-operations'} id="inequality-operations" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule1,
         ]
     },
 
@@ -1409,6 +1426,8 @@ export default function InequalitiesPage({ pitfallData,inequalityMoveProperties,
         link:sectionsContent.obj11.link,
         content:[
           sectionsContent.obj11.content,
+          <Theorem key={'thm-multiplicity-crossing'} id="multiplicity-crossing" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj11.contentAfterRule4,
                   <div key={'unit-polynomial'} dangerouslySetInnerHTML={{ __html: demoUnits.polynomial }} />,
           `Multiplicity is the one fact the sign chart cannot do without.`,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to solve a polynomial inequality](!/algebra/inequalities/methods/polynomial-inequalities) →@`,
@@ -1433,6 +1452,10 @@ export default function InequalitiesPage({ pitfallData,inequalityMoveProperties,
         link:sectionsContent.obj13.link,
         content:[
           sectionsContent.obj13.content,
+          <Theorem key={'thm-absolute-value-less-than'} id="absolute-value-less-than" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj13.contentAfterRule2,
+          <Theorem key={'thm-absolute-value-greater-than'} id="absolute-value-greater-than" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj13.contentAfterRule2AfterRule3,
           <DiagramFrame
             key={'feature-matrix-inequalities-absolute-value-inequalities-matrix'}
             id="inequalities-absolute-value-inequalities-matrix"

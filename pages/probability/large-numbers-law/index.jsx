@@ -787,7 +787,16 @@ const skillsToLearn = {
   hub: { href: "/probability/methods", label: "All probability methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/probability/large-numbers-law')
 
   const keyWords = [
     'law of large numbers',
@@ -1062,8 +1071,8 @@ When you flip a coin once, the result is completely unpredictable. When you flip
 
 This stabilization is not coincidence—it is mathematical necessity.
 
-@academic[rule_theorem:Law of Large Numbers
-The Law of Large Numbers guarantees that as the sample size grows, the sample mean gets arbitrarily close to the true [expected value](!/probability/expected-value), with probability approaching certainty.]@
+`,
+  contentAfterRule1: `
 
 The theorem explains why **averages are more reliable than individual observations**. A single measurement tells you little. The average of many measurements tells you almost everything about the underlying mean.
 
@@ -1160,7 +1169,11 @@ This says: for almost every sequence of observations, the sample mean actually c
 **Key Difference**  
 The weak law guarantees that large deviations become unlikely. The strong law guarantees that convergence actually happens for the sequence you observe.
 
-@academic[rule_theorem_plain:Almost sure convergence implies convergence in probability, but not vice versa.]@
+@academic[fact,id:almost-sure-implies-in-probability:The strong law implies the weak law
+The weak and strong laws sound like the same statement. If $\\bar X_n \\to \\mu$ for almost every outcome, then the chance of being more than $\\varepsilon$ away at time $n$ must go to $0$. The reverse fails: a variable can be rarely but repeatedly far away at ever later times.
+---
+builton: Convergence | /probability/definitions#convergence
+summary: Almost sure ⟹ in probability, not conversely.]@
 
 In practice, both versions lead to the same intuition: **averages stabilize at the true mean**. The distinction matters primarily in theoretical contexts and when analyzing sequences with [dependence](!/probability/independence) or unusual tail behavior.
 
@@ -1636,6 +1649,7 @@ $$n = 10{,}000: \\ \\frac{\\sqrt{10{,}000}}{2} = 50$$`, `The share $\\frac{H_n}{
 
    return {
       props:{
+        pageTheorems,
     pitfallData,
     llnCltComparison,
     demoUnits,
@@ -1660,7 +1674,9 @@ $$n = 10{,}000: \\ \\frac{\\sqrt{10{,}000}}{2} = 50$$`, `The share $\\frac{H_n}{
     }
    }
 
-export default function LargeNumbersLawPage({ pitfallData,llnCltComparison, 
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+
+export default function LargeNumbersLawPage({ pageTheorems,  pitfallData,llnCltComparison, 
   seoData,
   sectionsContent,
   introContent,
@@ -1710,13 +1726,16 @@ export default function LargeNumbersLawPage({ pitfallData,llnCltComparison,
           `Let $X_1, X_2, \\dots, X_n$ be independent and identically distributed [random variables](!/probability/random-variables) with finite mean $\\mu$.  
 Let $\\bar X_n$ denote their sample mean:`,
           `@academic[formula_callout:Formal Statement of the Law of Large Numbers
-$$\\displaystyle \\bar X_n = \\frac{1}{n}\\sum_{i=1}^n X_i$$]@`,
+$$\\displaystyle \\bar X_n = \\frac{1}{n}\\sum_{i=1}^n X_i$$]@
+`,
           `As the sample size $n$ increases, the sample mean converges to the population mean in probability:`,
           `@academic[formula_callout:Formal Statement of the Law of Large Numbers
-$$\\displaystyle \\bar X_n \\xrightarrow{P} \\mu$$]@`,
+$$\\displaystyle \\bar X_n \\xrightarrow{P} \\mu$$]@
+`,
           `This means that for any $\\varepsilon > 0$, no matter how small:`,
           `@academic[formula_callout:Formal Statement of the Law of Large Numbers
-$$\\displaystyle \\lim_{n \\to \\infty} P(|\\bar X_n - \\mu| > \\varepsilon) = 0$$]@`,
+$$\\displaystyle \\lim_{n \\to \\infty} P(|\\bar X_n - \\mu| > \\varepsilon) = 0$$]@
+`,
           `The probability that the sample mean differs from $\\mu$ by more than any fixed amount approaches zero as the sample size grows.`,
         ],
         footer: `So the share of heads, the average of the $X_i$, gets arbitrarily close to $\\frac{1}{2}$ with probability approaching $1$.`,
@@ -1769,6 +1788,8 @@ Unlike the [Central Limit Theorem](!/probability/central-limit-theorem), finite 
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-law-of-large-numbers'} id="law-of-large-numbers" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
         ]
     },
     {

@@ -802,7 +802,16 @@ const skillsToLearn = {
   hub: { href: "/probability/methods", label: "All probability methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/probability/probability-function')
 
   const keyWords = [
     'probability function',
@@ -1351,9 +1360,6 @@ Here's the core problem: if a variable can be literally any value between 0 and 
 The PDF $f(x)$ solves this by measuring probability concentration rather than probability itself. Where $f(x)$ is high, values cluster. Where it's low, they're sparse. But $f(x) = 0.8$ doesn't mean "80% probability"—it means probability is packed around that point at a rate of $0.8$ per unit length.
 
 To get actual probabilities, you need intervals. Integration gives you the area under the curve:
-@academic[formula_callout:Probability of Interval Continuous
-$$P(a \\leq X \\leq b) = \\int_{a}^{b} f(x)\\,dx$$
-/probability/formulas#probability_of_interval_continuous]@
 
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
@@ -1361,9 +1367,6 @@ $$P(a \\leq X \\leq b) = \\int_{a}^{b} f(x)\\,dx$$
 This area represents the actual probability of landing between $a$ and $b$.
 
 For any legitimate PDF: first, $f(x) \\geq 0$ always (negative density makes no sense), and second, the total area under the entire curve must equal 1 since the variable has to take **some** value:
-@academic[formula_callout:PDF Normalization
-$$\\int_{-\\infty}^{\\infty} f(x)\\,dx = 1$$
-/probability/formulas#pdf_normalization]@
 
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
@@ -1534,6 +1537,7 @@ $$= \\frac{3}{6} = \\frac{1}{2}$$`],
 
   return {
     props: {
+      pageTheorems,
     pitfallData,
     pmfPdfTree,
     demoUnits,
@@ -1556,7 +1560,9 @@ $$= \\frac{3}{6} = \\frac{1}{2}$$`],
   }
 }
 
-export default function ProbabilityFunctionPage({ pitfallData,pmfPdfTree, 
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+
+export default function ProbabilityFunctionPage({ pageTheorems,  pitfallData,pmfPdfTree, 
   seoData,
   sectionsContent,
   introContent,
@@ -1644,6 +1650,8 @@ export default function ProbabilityFunctionPage({ pitfallData,pmfPdfTree,
        link: sectionsContent.pdf.link, // Link to child page when ready /probability/probability-function/pdf
        content: [
          sectionsContent.pdf.content ,
+         <Theorem key={'thm-pdf-interval-probability'} id="pdf-interval-probability" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+         <Theorem key={'thm-pdf-properties'} id="pdf-properties" data={pageTheorems} components={THEOREM_COMPONENTS} />,
          <div  key={'continuous'} style={{transform:'scale(0.8)'}}>
          <ContinuousProbabilityDistributions/>
 

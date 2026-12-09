@@ -1645,7 +1645,15 @@ const skillsToLearn = {
   hub: { href: "/trigonometry/methods", label: "All trigonometry methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/trigonometry/functions')
 
   const keyWords=[
     'trigonometric functions',
@@ -2559,7 +2567,8 @@ Writing the domain of tangent as $\\theta \\neq \\frac{\\pi}{2}$ keeps $\\theta 
 
 The range, by contrast, is the entire real line $(-\\infty, \\infty)$. As $\\theta$ approaches an excluded value, $\\cos(\\theta)$ approaches zero while $\\sin(\\theta)$ approaches $\\pm 1$, driving the ratio toward $+\\infty$ or $-\\infty$. On the [graph](!/trigonometry/graphs), these excluded points correspond to vertical asymptotes.
 
-@academic[rule_plain:Tangent is periodic with period $\\pi$ — half the period of sine and cosine.]@
+`,
+  contentAfterRule1: `
 
 This shorter period arises because $\\tan(\\theta + \\pi) = \\frac{\\sin(\\theta + \\pi)}{\\cos(\\theta + \\pi)} = \\frac{-\\sin\\theta}{-\\cos\\theta} = \\frac{\\sin\\theta}{\\cos\\theta} = \\tan\\theta$. A half rotation negates both coordinates, but their ratio is unchanged.
 
@@ -2590,7 +2599,8 @@ It is defined wherever $\\sin(\\theta) \\neq 0$ — that is, for all $\\theta$ e
 
 The range of cosecant is $(-\\infty, -1] \\cup [1, \\infty)$. Since $|\\sin\\theta| \\leq 1$, the reciprocal $|\\csc\\theta| = \\frac{1}{|\\sin\\theta|} \\geq 1$.
 
-@academic[rule_corollary_plain:Cosecant can never take a value between $-1$ and $1$.]@
+`,
+  contentAfterRule2: `
 
 It equals $1$ when $\\sin\\theta = 1$ (at $\\theta = \\frac{\\pi}{2} + 2n\\pi$) and equals $-1$ when $\\sin\\theta = -1$ (at $\\theta = \\frac{3\\pi}{2} + 2n\\pi$).
 
@@ -2704,46 +2714,22 @@ Cotangent equals zero where cosine equals zero: at $\\theta = \\frac{\\pi}{2} + 
     title: `Reciprocal and Quotient Relationships`,
     content: `The six trigonometric functions are not independent — they are connected by a network of algebraic relationships that reduce all six to just two: sine and cosine. Every other function is expressible in terms of these two.
 
-The reciprocal relationships:
-
-@academic[formula_callout:Cosecant Reciprocal Identity
-$$\\csc\\theta = \\frac{1}{\\sin\\theta}$$
-/trigonometry/formulas#cosecant_reciprocal_identity]@
-
+The reciprocal relationships:`,
+  contentAfterRule3: `
 @academic[formulas_link:Browse all trigonometry formulas
 /trigonometry/formulas]@
 
-@academic[formula_callout:Secant Reciprocal Identity
-$$\\sec\\theta = \\frac{1}{\\cos\\theta}$$
-/trigonometry/formulas#secant_reciprocal_identity]@
-
+The quotient relationships:`,
+  contentAfterRule3AfterRule4: `
 @academic[formulas_link:Browse all trigonometry formulas
 /trigonometry/formulas]@
 
-@academic[formula_callout:Cotangent Reciprocal Identity
-$$\\cot\\theta = \\frac{1}{\\tan\\theta}$$
-/trigonometry/formulas#cotangent_reciprocal_identity]@
-
-@academic[formulas_link:Browse all trigonometry formulas
-/trigonometry/formulas]@
-
-The quotient relationships:
-
-@academic[formula_callout:Tangent Quotient Identity
-$$\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta}$$
-/trigonometry/formulas#tangent_quotient_identity]@
-
-@academic[formulas_link:Browse all trigonometry formulas
-/trigonometry/formulas]@
-
-@academic[formula_callout:Cotangent Quotient Identity
-$$\\cot\\theta = \\frac{\\cos\\theta}{\\sin\\theta}$$
-/trigonometry/formulas#cotangent_quotient_identity]@
-
-@academic[formulas_link:Browse all trigonometry formulas
-/trigonometry/formulas]@
-
-@academic[rule_corollary_plain:Combining reciprocal and quotient relationships, any expression involving the six functions can be rewritten purely in terms of $\\sin\\theta$ and $\\cos\\theta$.]@
+@academic[fact,id:everything-in-sin-cos:Every trigonometric expression can be written with sine and cosine
+Six different functions seem to need six different rules. The other four functions are defined as quotients of $\\sin$ and $\\cos$: $\\tan = \\frac{\\sin}{\\cos}$, $\\cot = \\frac{\\cos}{\\sin}$, $\\sec = \\frac{1}{\\cos}$, $\\csc = \\frac{1}{\\sin}$. Substituting these rewrites any expression in two functions.
+---
+builton: Sine | /trigonometry/definitions#sine
+builton: Cosine | /trigonometry/definitions#cosine
+summary: All six functions reduce to $\\sin$ and $\\cos$.]@
 
 @academic[pitfall,aside:true,width:35%:Pairing secant with sine
 Taking $\\sec\\theta$ as $\\frac{1}{\\sin\\theta}$ gives $\\sec 60° = \\frac{1}{\\sin 60°} = \\frac{2}{\\sqrt{3}} \\approx 1.155$, which is $\\csc 60°$. Secant pairs with cosine: $\\sec 60° = \\frac{1}{\\cos 60°} = 2$.
@@ -3157,6 +3143,7 @@ This shift in perspective opens up the full toolkit of function analysis. Each o
 
    return {
       props:{
+        pageTheorems,
     formulaSummaryData,
     pitfallData,
     sixTrigOutline,
@@ -3198,7 +3185,9 @@ Whether you are analyzing waveforms, studying rotations, or decomposing function
     }
    }
 
-export default function FunctionsPage({ formulaSummaryData, pitfallData,sixTrigOutline, sineCosineBeforeAfter, seoData,sectionsContent , introContent, obj7Table, obj8Table, obj9Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function FunctionsPage({ pageTheorems,  formulaSummaryData, pitfallData,sixTrigOutline, sineCosineBeforeAfter, seoData,sectionsContent , introContent, obj7Table, obj8Table, obj9Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -3305,6 +3294,8 @@ $$\\sin\\theta = \\frac{\\text{side opposite to }\\theta}{\\text{hypotenuse}}$$
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-tangent-period'} id="tangent-period" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule1,
                   <div key={'unit-tan'} dangerouslySetInnerHTML={{ __html: demoUnits.tan }} />,
           `The tangent is the one primary function whose range is all of the real numbers.`,
         ]
@@ -3315,6 +3306,8 @@ $$\\sin\\theta = \\frac{\\text{side opposite to }\\theta}{\\text{hypotenuse}}$$
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-csc-sec-range'} id="csc-sec-range" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule2,
                   <div key={'unit-csc'} dangerouslySetInnerHTML={{ __html: demoUnits.csc }} />,
           `Every statement about cosecant is a statement about sine turned upside down.`,
         ]
@@ -3371,6 +3364,10 @@ $$\\sin\\theta = \\frac{\\text{side opposite to }\\theta}{\\text{hypotenuse}}$$
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-reciprocal-identities'} id="reciprocal-identities" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule3,
+          <Theorem key={'thm-quotient-identities'} id="quotient-identities" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule3AfterRule4,
           <div key={'unit-reduceToTwo'} dangerouslySetInnerHTML={{ __html: demoUnits.reduceToTwo }} />,
           `This is why a proof can usually be finished by rewriting everything in terms of $\\sin\\theta$ and $\\cos\\theta$.`,
           <DiagramFrame

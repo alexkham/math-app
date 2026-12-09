@@ -456,6 +456,11 @@ import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Goal","features":[{"id":"c1","name":"Rule","type":"text"},{"id":"c2","name":"Formula","type":"text"}],"items":[{"id":"r1","name":"Get P(A$^{c}$) from P(A)","values":{"c1":"Complement Rule","c2":"P(A$^{c}$) = 1 − P(A)"}},{"id":"r2","name":"Get P(A ∪ B) with general overlap","values":{"c1":"Addition Rule","c2":"P(A ∪ B) = P(A) + P(B) − P(A ∩ B)"}},{"id":"r3","name":"Get P(A ∪ B) when A, B are disjoint","values":{"c1":"Mutual Exclusivity","c2":"P(A ∪ B) = P(A) + P(B)"}},{"id":"r4","name":"Get P of a union of n events","values":{"c1":"Inclusion–Exclusion","c2":"alternating sums of pairwise, triple, … intersections"}},{"id":"r5","name":"Bound P(∪ Aᵢ) from above","values":{"c1":"Boole's Inequality","c2":"P(∪ Aᵢ) ≤ &Sigma; P(Aᵢ)"}},{"id":"r6","name":"Get P(A ∩ B) for general events","values":{"c1":"Multiplication Rule","c2":"P(A ∩ B) = P(B) · P(A | B)"}},{"id":"r7","name":"Get P(A) from a partition {Bᵢ}","values":{"c1":"Law of Total Probability","c2":"P(A) = &Sigma;ᵢ P(A | Bᵢ) · P(Bᵢ)"}},{"id":"r8","name":"Reverse a conditional probability","values":{"c1":"Bayes' Theorem","c2":"P(B | A) = P(A | B) · P(B) / P(A)"}},{"id":"r9","name":"Compare P(A) and P(B) when A ⊆ B","values":{"c1":"Monotonicity","c2":"A ⊆ B ⇒ P(A) ≤ P(B)"}}]};
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import SetDiagram from '@/app/components/infographics/SetDiagram/SetDiagram'
+import RulesExplorerBlock from '@/app/components/page-components/rules/RulesExplorerBlock'
+import { buildHubItems } from '@/app/utils/rules/hubItems'
+
+// Renders an HTML string (the page's outcome-grid units) as a picture tab inside the rules explorer.
+const HtmlBlock = ({ html }) => <div dangerouslySetInnerHTML={{ __html: html }} />
 
 // SetDiagram (count) 2026-11-15: the page's three-event example, a number from 1 to 30 with A, B, C = divisible by 2, 3, 5.
 // Term values are the page's (15, 10, 6, 5, 3, 2, 1); region sizes follow from them and add up to 30.
@@ -871,8 +876,12 @@ $$= \\frac{4}{52} \\cdot \\frac{3}{51} = \\frac{12}{2652} = \\frac{1}{221}$$`],
     ],
   };
 
+  const { default: ruleData } = await import('@/app/api/db/rules/probability/index.js')
+  const ruleItems = buildHubItems(ruleData, { hubPath: ruleData.hubPath })
+
       return {
         props:{
+    ruleItems,
     pitfallData,
     faqQuestions,
     probabilityRuleDecision,
@@ -886,7 +895,7 @@ $$= \\frac{4}{52} \\cdot \\frac{3}{51} = \\frac{12}{2652} = \\frac{1}{221}$$`],
     }
     
 
-export default function ProbabilityRulesPage({ pitfallData,probabilityRuleDecision,  sectionsContent,
+export default function ProbabilityRulesPage({ ruleItems, pitfallData,probabilityRuleDecision,  sectionsContent,
     introContent,
     probabilityRulesData,
     summaryTable, demoUnits, faqQuestions }) {
@@ -999,145 +1008,25 @@ export default function ProbabilityRulesPage({ pitfallData,probabilityRuleDecisi
         ]
     },
         {
-            id:'basic',
-            title:sectionsContent.basic.title,
+            id:'all-rules',
+            title:'All Rules of Probability',
             link:'',
             content:[
-                // <ExpandableTable/>
-
-                <div key={11} style={{marginLeft:'50px',marginRight:'50px'}}>
-                <ExpandableTable key={21}
-                data={probabilityRulesData[sectionsContent.basic.title]}
-                 displayColumns={ ["rule", "formula", "explanation"]}
-                 copyableFields={["formula"]}
-                 includedFields={ ["rule", "formula", "explanation"]} />
-                 </div> ,
-            ]
-        },
-        {
-            id:'set',
-            title:sectionsContent.set.title,
-            link:'',
-            content:[
-                <div key={12} style={{marginLeft:'50px',marginRight:'50px'}}>
-                <ExpandableTable key={22}
-                data={probabilityRulesData[sectionsContent.set.title]}
-                 displayColumns={ ["rule", "formula", "explanation"]}
-                 copyableFields={["formula"]}
-                 includedFields={ ["rule", "formula", "explanation"]} />
-                 </div> ,
-            ]
-        },
-        {
-            id:'additive',
-            title:sectionsContent.additive.title,
-            link:'',
-            content:[
-                <div key={13} style={{marginLeft:'50px',marginRight:'50px'}}>
-                <ExpandableTable key={23}
-                data={probabilityRulesData[sectionsContent.additive.title]}
-                 displayColumns={ ["rule", "formula", "explanation"]}
-                 copyableFields={["formula"]}
-                 includedFields={ ["rule", "formula", "explanation"]} />
-                 </div> ,
-                  <div key={'unit-addRule'} dangerouslySetInnerHTML={{ __html: demoUnits.addRule }} />,
-            `For disjoint events the overlap is empty and the rule reduces to P(A) + P(B).`,
-            `
-The additive rules, stated formally:
-
-@academic[formula_callout:Complement Rule
-$$P(A^c) = 1 - P(A)$$
-/probability/formulas#complement_rule]@
-
-
-The complement rule is most useful when an event is awkward to describe directly but its opposite is simple. "At least one six in several rolls of a die" covers many cases: one six, two sixes, and so on up to a six on every roll. Its complement, "no six at all", is a single case, and for $n$ independent rolls its probability is the product $\\left(\\frac{5}{6}\\right)^n$. The same method works for any target and any number of trials, for example a double six when two dice are rolled together, with $\\frac{35}{36}$ in place of $\\frac{5}{6}$.
-
-@academic[formula_callout:Monotonicity Rule
-$$A \\subseteq B \\implies P(A) \\leq P(B)$$
-/probability/formulas#monotonicity_rule]@
-
-@academic[formula_callout:Difference Rule
-$$P(A \\setminus B) = P(A) - P(A \\cap B)$$
-/probability/formulas#difference_rule]@
-
-@academic[formula_callout:Addition Rule
-$$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$$
-/probability/formulas#addition_rule]@
-
-@academic[formula_callout:Inclusion-Exclusion Principle
-$$P(A \\cup B \\cup C) = P(A) + P(B) + P(C) - P(A \\cap B) - P(A \\cap C) - P(B \\cap C) + P(A \\cap B \\cap C)$$
-/probability/formulas#inclusion-exclusion_principle]@
-
-@academic[pitfall,aside:true,width:35%:Leaving out the triple intersection
-For a number drawn from $1$ to $30$, with $A$, $B$, $C$ = divisible by $2$, $3$, $5$, stopping after the pairwise terms gives $\\frac{15 + 10 + 6 - 5 - 3 - 2}{30} = \\frac{7}{10}$. Adding back $P(A \\cap B \\cap C) = \\frac{1}{30}$ gives $\\frac{22}{30} = \\frac{11}{15}$.
-[Read more](!#pitfall-leaving-out-the-triple-intersection)]@
-
-With three events, the single terms count every outcome in an overlap more than once, and the pairwise intersections are subtracted to correct this. An outcome that lies in all three events is touched by all six of these terms: three single terms and three pairwise ones. The final term of the formula, with its plus sign, decides how often such an outcome is counted in the end.
-
-@academic[formula_callout:Boole's Inequality
-$$P\\!\\left(\\bigcup_{i=1}^{n} A_i\\right) \\leq \\sum_{i=1}^{n} P(A_i)$$
-/probability/formulas#booles_inequality]@
-
-@academic[pitfall,aside:true,width:35%:Adding the chances for at least one
-Adding $\\frac{1}{6}$ for each of four die rolls gives $P(\\text{at least one six}) = \\frac{4}{6} = \\frac{2}{3}$, but several rolls can show a six together. By the complement rule, $1 - \\left(\\frac{5}{6}\\right)^4 = \\frac{671}{1296} \\approx 0.518$.
-[Read more](!#pitfall-adding-the-chances-for-at-least-one)]@
-
-Boole's inequality bounds the probability of a union by the sum of the single probabilities, and the bound is reached only when no two of the events can happen together. Questions of the form "at least one" over repeated trials, such as at least one six in several rolls of a die, ask for exactly such a union, with one event for each trial.
-
-@academic[formulas_link:Browse all probability formulas
-/probability/formulas]@
-`,
-            <DiagramFrame
-              key={'set-diagram-three-event-count'}
-              id="inclusion-exclusion-three-events-count"
-              title="Inclusion-exclusion for three events, one term at a time"
-              source="/probability/rules"
-              related={false}
-              before={'The three-event example above, a number drawn from $1$ to $30$ with $A$, $B$, $C$ = divisible by $2$, $3$, $5$, one term at a time. Each region shows how many numbers it holds and how many times they have been counted so far.'}
-            >
-              <SetDiagram data={threeEventCountDiagram} variant="count" theme={setDiagramTheme} options={{ startAt: 'start' }} />
-            </DiagramFrame>,
-            `@academic[punchline:Probabilities add only over disjoint pieces; wherever events overlap, the shared part must be corrected for.]@`,
-            ]
-        },
-        {
-            id:'multy',
-            title:sectionsContent.multy.title,
-            link:'',
-            content:[
-                <div key={14} style={{marginLeft:'50px',marginRight:'50px'}}>
-                <ExpandableTable key={24}
-                data={probabilityRulesData[sectionsContent.multy.title]}
-                 displayColumns={ ["rule", "formula", "explanation"]}
-                 copyableFields={["formula"]}
-                 includedFields={ ["rule", "formula", "explanation"]} />
-                 </div> ,
-            `
-The multiplicative rules, stated formally:
-
-@academic[formula_callout:Multiplication Rule
-$$P(A \\cap B) = P(A)\\,P(B \\mid A) = P(B)\\,P(A \\mid B)$$
-/probability/formulas#multiplication_rule]@
-
-@academic[pitfall,aside:true,width:35%:Swapping the condition
-For one card, with $K$ = king and $F$ = face card, taking $P(K \\mid F)$ to equal $P(F \\mid K) = 1$ says every face card is a king. The Bayes theorem gives $P(K \\mid F) = \\frac{1 \\cdot \\frac{4}{52}}{\\frac{12}{52}} = \\frac{1}{3}$.
-[Read more](!#pitfall-swapping-the-condition)]@
-
-The multiplication rule can be written starting from either event: $P(A)\\,P(B \\mid A)$ and $P(B)\\,P(A \\mid B)$ are two routes to the same joint probability. Setting them equal and dividing by $P(A)$ is how the Bayes theorem in the table above is obtained, and it is the tool for turning a conditional probability around.
-
-@academic[formula_callout:Chain Rule
-$$P(A_1 \\cap A_2 \\cap \\cdots \\cap A_n) = P(A_1)\\,P(A_2 \\mid A_1)\\,P(A_3 \\mid A_1 \\cap A_2) \\cdots P(A_n \\mid A_1 \\cap \\cdots \\cap A_{n-1})$$
-/probability/formulas#chain_rule]@
-
-@academic[pitfall,aside:true,width:35%:Multiplying unconditional probabilities
-Drawing two cards without replacement, $P(\\text{both aces}) = \\frac{4}{52} \\cdot \\frac{4}{52} = \\frac{1}{169}$ ignores that the first ace leaves $3$ aces among $51$ cards. The chain rule gives $\\frac{4}{52} \\cdot \\frac{3}{51} = \\frac{1}{221}$.
-[Read more](!#pitfall-multiplying-unconditional-probabilities)]@
-
-Each factor in the chain rule is conditioned on everything that came before it. In sequential experiments, such as drawing cards from a deck without putting them back, the earlier draws change what is left, and with it the probabilities for the later draws.
-
-@academic[formulas_link:Browse all probability formulas
-/probability/formulas]@
-`,
+              `Every rule of probability with its statement, an explanation with a picture, its proof and a link to the lesson where it is used. Pick a topic on the left, or search.`,
+              <RulesExplorerBlock
+                key={'rules-explorer'}
+                items={ruleItems}
+                title="Probability rules"
+                extraComponents={{ SetDiagram, HtmlBlock }}
+                extraFields={{
+                  'addition-rule': {
+                    'Outcome grid': { component: 'HtmlBlock', props: { html: demoUnits.addRule } },
+                  },
+                  'prob-inclusion-exclusion': {
+                    'Count diagram': { component: 'SetDiagram', props: { data: threeEventCountDiagram, variant: 'count', theme: setDiagramTheme, options: { startAt: 'start' } } },
+                  },
+                }}
+              />,
             ]
         },
         {
@@ -1182,6 +1071,23 @@ Each factor in the chain rule is conditioned on everything that came before it. 
                 >
                   <MistakeFix data={pitfallData} variant="trace" />
                 </DiagramFrame>,
+          `
+@academic[pitfall,aside:true,width:35%:Leaving out the triple intersection
+For a number drawn from $1$ to $30$, with $A$, $B$, $C$ = divisible by $2$, $3$, $5$, stopping after the pairwise terms gives $\\frac{15 + 10 + 6 - 5 - 3 - 2}{30} = \\frac{7}{10}$. Adding back $P(A \\cap B \\cap C) = \\frac{1}{30}$ gives $\\frac{22}{30} = \\frac{11}{15}$.
+[Read more](!#pitfall-leaving-out-the-triple-intersection)]@
+
+@academic[pitfall,aside:true,width:35%:Adding the chances for at least one
+Adding $\\frac{1}{6}$ for each of four die rolls gives $P(\\text{at least one six}) = \\frac{4}{6} = \\frac{2}{3}$, but several rolls can show a six together. By the complement rule, $1 - \\left(\\frac{5}{6}\\right)^4 = \\frac{671}{1296} \\approx 0.518$.
+[Read more](!#pitfall-adding-the-chances-for-at-least-one)]@
+
+@academic[pitfall,aside:true,width:35%:Swapping the condition
+For one card, with $K$ = king and $F$ = face card, taking $P(K \\mid F)$ to equal $P(F \\mid K) = 1$ says every face card is a king. The Bayes theorem gives $P(K \\mid F) = \\frac{1 \\cdot \\frac{4}{52}}{\\frac{12}{52}} = \\frac{1}{3}$.
+[Read more](!#pitfall-swapping-the-condition)]@
+
+@academic[pitfall,aside:true,width:35%:Multiplying unconditional probabilities
+Drawing two cards without replacement, $P(\\text{both aces}) = \\frac{4}{52} \\cdot \\frac{4}{52} = \\frac{1}{169}$ ignores that the first ace leaves $3$ aces among $51$ cards. The chain rule gives $\\frac{4}{52} \\cdot \\frac{3}{51} = \\frac{1}{221}$.
+[Read more](!#pitfall-multiplying-unconditional-probabilities)]@
+`,
             ]
         },
         {

@@ -1,6 +1,7 @@
 import React from 'react';
 import InfographicsControlPanel from './InfographicsControlPanel';
 import { processContent } from '@/app/utils/contentProcessor';
+import diagramManifest from '@/public/diagrams/manifest.json';
 
 /* ============================================================================
  * DiagramFrame (v2)
@@ -61,6 +62,11 @@ const PALETTE = {
   line: '#d6dce8', accent: '#06357A', soft: '#e8edf5',
 };
 
+// Formats that really exist in /public/diagrams, per diagram id. The manifest is
+// written by the diagram generator, so a download link is shown only for a file
+// that was generated; a diagram not generated yet gets no download links (no 404s).
+const GENERATED = new Map(diagramManifest.map((d) => [d.id, d.formats || []]));
+
 const isSet = (v) => v !== undefined && v !== null && v !== '' && v !== false;
 
 export default function DiagramFrame(props) {
@@ -77,7 +83,8 @@ export default function DiagramFrame(props) {
   if (!id) return <>{children}</>;
 
   const requested = formats || DEFAULT_FORMATS;
-  const list = FORMAT_ORDER.filter((f) => requested.indexOf(f) !== -1);
+  const available = GENERATED.get(id) || [];
+  const list = FORMAT_ORDER.filter((f) => requested.indexOf(f) !== -1 && available.indexOf(f) !== -1);
   const downloads = list.map((f) => ({ format: f, href: DIAGRAM_DIR + '/' + id + '.' + f }));
   const anchorUrl = SITE_ORIGIN + (source || '') + '#' + id;
 

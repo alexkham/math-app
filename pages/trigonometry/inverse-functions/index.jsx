@@ -1080,7 +1080,15 @@ const skillsToLearn = {
   hub: { href: "/trigonometry/methods", label: "All trigonometry methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/trigonometry/inverse-functions')
 
   const keyWords=[
     'inverse trigonometric functions',
@@ -1453,7 +1461,7 @@ const sectionsContent={
 
      obj1: {
     title: `Why Restriction Is Necessary`,
-    content: `@academic[rule_theorem_plain:A function can have an inverse only if it is one-to-one: each output corresponds to exactly one input.]@
+    content: `
 
 The trigonometric functions, being periodic, are emphatically not one-to-one on their full domains. The equation $\\sin(x) = \\frac{1}{2}$ is satisfied by $\\frac{\\pi}{6}$, $\\frac{5\\pi}{6}$, $\\frac{\\pi}{6} + 2\\pi$, $\\frac{5\\pi}{6} + 2\\pi$, and infinitely many others. Defining "$\\sin^{-1}\\left(\\frac{1}{2}\\right)$" as all of these would not produce a function — a function must assign a single output to each input.
 
@@ -1485,12 +1493,8 @@ Exact values at standard inputs:
 - $\\arcsin\\left(-\\frac{1}{2}\\right) = -\\frac{\\pi}{6}$
 - $\\arcsin(-1) = -\\frac{\\pi}{2}$
 
-The pattern of negative-input values reflects the odd symmetry of arcsine:
-
-@academic[formula_callout:Arcsin of Negative
-$$\\arcsin(-x) = -\\arcsin x$$
-/trigonometry/formulas#arcsin_of_negative]@
-
+The pattern of negative-input values reflects the odd symmetry of arcsine:`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all trigonometry formulas
 /trigonometry/formulas]@
 
@@ -1522,23 +1526,15 @@ Exact values:
 - $\\arccos\\left(-\\frac{1}{2}\\right) = \\frac{2\\pi}{3}$
 - $\\arccos(-1) = \\pi$
 
-A fundamental relationship connects arcsine and arccosine:
-
-@academic[formula_callout:Arcsin Plus Arccos
-$$\\arcsin x + \\arccos x = \\frac{\\pi}{2}$$
-/trigonometry/formulas#arcsin_plus_arccos]@
-
+A fundamental relationship connects arcsine and arccosine:`,
+  contentAfterRule4: `
 @academic[formulas_link:Browse all trigonometry formulas
 /trigonometry/formulas]@
 
 This is the inverse-function version of the cofunction [identity](!/trigonometry/identities) $\\sin\\theta = \\cos\\left(\\frac{\\pi}{2} - \\theta\\right)$. It means knowing one of $\\arcsin(x)$ or $\\arccos(x)$ immediately gives the other.
 
-A related identity captures how arccosine handles negative inputs — unlike arcsine, arccosine is not odd; instead, negating the input supplements the output:
-
-@academic[formula_callout:Arccos of Negative
-$$\\arccos(-x) = \\pi - \\arccos x$$
-/trigonometry/formulas#arccos_of_negative]@
-
+A related identity captures how arccosine handles negative inputs — unlike arcsine, arccosine is not odd; instead, negating the input supplements the output:`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all trigonometry formulas
 /trigonometry/formulas]@
 
@@ -1578,12 +1574,8 @@ Exact values:
 - $\\arctan(-1) = -\\frac{\\pi}{4}$
 - $\\arctan(-\\sqrt{3}) = -\\frac{\\pi}{3}$
 
-Like arcsine, arctangent is an odd function — negating the input negates the output:
-
-@academic[formula_callout:Arctan of Negative
-$$\\arctan(-x) = -\\arctan x$$
-/trigonometry/formulas#arctan_of_negative]@
-
+Like arcsine, arctangent is an odd function — negating the input negates the output:`,
+  contentAfterRule3: `
 @academic[formulas_link:Browse all trigonometry formulas
 /trigonometry/formulas]@
 
@@ -1621,12 +1613,8 @@ Arctangent is particularly well-behaved: it is defined for all real numbers, it 
 - Range: $(0, \\pi)$
 - Relationship: $\\text{arccot}(x) = \\arctan\\left(\\frac{1}{x}\\right)$ for $x > 0$; requires adjustment for $x < 0$
 
-Arctangent and arccotangent share the same cofunction relationship that arcsine and arccosine do:
-
-@academic[formula_callout:Arctan Plus Arccot
-$$\\arctan x + \\operatorname{arccot} x = \\frac{\\pi}{2}$$
-/trigonometry/formulas#arctan_plus_arccot]@
-
+Arctangent and arccotangent share the same cofunction relationship that arcsine and arccosine do:`,
+  contentAfterRule5: `
 @academic[formulas_link:Browse all trigonometry formulas
 /trigonometry/formulas]@
 
@@ -1700,11 +1688,8 @@ The standard arcsine and arccosine values across the shared input domain $[-1, 1
     title: `Compositions of Trigonometric and Inverse Trigonometric Functions`,
     content: `Compositions like $\\sin(\\arccos(x))$ or $\\arcsin(\\sin(x))$ combine a trigonometric function with an inverse. The behavior of these compositions depends on the direction and on whether the input falls within the restricted range.
 
-**Direct compositions** (function applied to its own inverse):
-
-@academic[formula_callout:Compositions of Trigonometric and Inverse Trigonometric Functions
-$$\\sin(\\arcsin(x)) = x \\quad \\text{for all } x \\in [-1, 1]$$]@
-@academic[formula_callout:Compositions of Trigonometric and Inverse Trigonometric Functions
+**Direct compositions** (function applied to its own inverse):`,
+  contentAfterRule6: `@academic[formula_callout:Compositions of Trigonometric and Inverse Trigonometric Functions
 $$\\cos(\\arccos(x)) = x \\quad \\text{for all } x \\in [-1, 1]$$]@
 @academic[formula_callout:Compositions of Trigonometric and Inverse Trigonometric Functions
 $$\\tan(\\arctan(x)) = x \\quad \\text{for all } x \\in (-\\infty, \\infty)$$]@
@@ -1748,7 +1733,8 @@ All six mixed compositions — built from the right-triangle method demonstrated
   },
   obj9: {
     title: `Graphs of Inverse Trigonometric Functions`,
-    content: `@academic[rule_plain:The graph of each inverse trigonometric function is the reflection of the corresponding restricted trigonometric graph over the line $y = x$.]@
+    content: ``,
+  contentAfterRule7: `
 
 This reflection swaps the roles of input and output — the domain of the original becomes the range of the inverse, and vice versa.
 
@@ -2177,6 +2163,7 @@ The resulting functions — $\\arcsin$, $\\arccos$, $\\arctan$, and their recipr
 
    return {
       props:{
+        pageTheorems,
     formulaSummaryData,
     pitfallData,
     triangleMethodSteps,
@@ -2206,7 +2193,9 @@ The resulting functions — $\\arcsin$, $\\arccos$, $\\arctan$, and their recipr
     }
    }
 
-export default function InverseFunctionsPage({ formulaSummaryData, pitfallData,triangleMethodSteps, arctangentProfile, arccosineProfile, arcsineProfile, inverseReciprocalTree, 
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function InverseFunctionsPage({ pageTheorems,  formulaSummaryData, pitfallData,triangleMethodSteps, arctangentProfile, arccosineProfile, arcsineProfile, inverseReciprocalTree, 
   seoData,
   demoUnits,
   sectionsContent,
@@ -2252,7 +2241,7 @@ export default function InverseFunctionsPage({ formulaSummaryData, pitfallData,t
         id: 'diagnosis',
         lead: `The break was predictable: sine repeats, so it is not one-to-one.`,
         content: [
-          `@academic[rule_theorem_plain:A function can have an inverse only if it is one-to-one: each output corresponds to exactly one input.]@`,
+          `A function can have an inverse only if it is one-to-one: each output corresponds to exactly one input.`,
           `The trigonometric functions, being periodic, are emphatically not one-to-one on their full domains. The equation $\\sin(x) = \\frac{1}{2}$ is satisfied by $\\frac{\\pi}{6}$, $\\frac{5\\pi}{6}$, $\\frac{\\pi}{6} + 2\\pi$, $\\frac{5\\pi}{6} + 2\\pi$, and infinitely many others. Defining "$\\sin^{-1}\\left(\\frac{1}{2}\\right)$" as all of these would not produce a function — a function must assign a single output to each input.`,
           `It is like asking a phone directory who owns a number shared by a whole household: the question has several right answers. The comparison breaks in one useful way — sine's repetition is perfectly regular, so keeping just one stretch of its graph loses nothing.`,
         ],
@@ -2304,6 +2293,7 @@ export default function InverseFunctionsPage({ formulaSummaryData, pitfallData,t
         link:sectionsContent.obj1.link,
         content:[
           <ConceptIntro key={'obj1-intro'} data={conceptIntro} />,
+          <Theorem key={'thm-invertible-iff-bijective'} id="invertible-iff-bijective" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {
@@ -2312,6 +2302,8 @@ export default function InverseFunctionsPage({ formulaSummaryData, pitfallData,t
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-arcsin-odd'} id="arcsin-odd" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
           <div key={'unit-arcsine'} dangerouslySetInnerHTML={{ __html: demoUnits.arcsine }} />,
           `Every exact value of $\\arcsin$ can therefore be read off the sine table backwards.`,
           `The arcsine graph with the values above placed on it: it starts at $\\left(-1, -\\frac{\\pi}{2}\\right)$, passes through the origin and the points for $\\pm\\frac{1}{2}$, and ends at $\\left(1, \\frac{\\pi}{2}\\right)$, defined on $[-1, 1]$ and nowhere else.`,
@@ -2332,6 +2324,10 @@ export default function InverseFunctionsPage({ formulaSummaryData, pitfallData,t
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-arcsin-plus-arccos'} id="arcsin-plus-arccos" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule4,
+          <Theorem key={'thm-arccos-of-negative'} id="arccos-of-negative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule2,
           <div key={'unit-arccosine'} dangerouslySetInnerHTML={{ __html: demoUnits.arccosine }} />,
           `This is why $\\arccos$ never returns a negative angle, while $\\arcsin$ freely does.`,
           `The arccosine graph runs the other way: it falls from $(-1, \\pi)$ through $\\left(0, \\frac{\\pi}{2}\\right)$ to $(1, 0)$, with the values at $\\pm\\frac{1}{2}$ marked, over the same domain $[-1, 1]$ as arcsine but with range $[0, \\pi]$.`,
@@ -2352,6 +2348,8 @@ export default function InverseFunctionsPage({ formulaSummaryData, pitfallData,t
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-arctan-odd'} id="arctan-odd" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule3,
           <div key={'unit-arctangent'} dangerouslySetInnerHTML={{ __html: demoUnits.arctangent }} />,
           `That boundedness is what makes $\\arctan$ the best behaved of the three.`,
           `Of the three inverse functions, only arctangent covers the whole $x$-axis. Its profile shows the S-curve through the origin and through $\\left(\\pm 1, \\pm\\frac{\\pi}{4}\\right)$, flattening toward the two horizontal asymptotes $y = \\pm\\frac{\\pi}{2}$.`,
@@ -2372,6 +2370,8 @@ export default function InverseFunctionsPage({ formulaSummaryData, pitfallData,t
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-arctan-plus-arccot'} id="arctan-plus-arccot" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule5,
           <DiagramFrame
             key={'obj5-diagram'}
             id="inverse-reciprocal-tree"
@@ -2440,6 +2440,8 @@ export default function InverseFunctionsPage({ formulaSummaryData, pitfallData,t
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-trig-inverse-compositions'} id="trig-inverse-compositions" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule6,
           <div key={'unit-compositionFold'} dangerouslySetInnerHTML={{ __html: demoUnits.compositionFold }} />,
           `The same caution applies to $\\arccos(\\cos x)$ and $\\arctan(\\tan x)$ on their own intervals.`,
           <DiagramFrame
@@ -2474,6 +2476,8 @@ export default function InverseFunctionsPage({ formulaSummaryData, pitfallData,t
         link:sectionsContent.obj9.link,
         content:[
           sectionsContent.obj9.content,
+          <Theorem key={'thm-inverse-graph-reflection'} id="inverse-graph-reflection" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj9.contentAfterRule7,
           <div key={'unit-inverseRanges'} dangerouslySetInnerHTML={{ __html: demoUnits.inverseRanges }} />,
           `Reading a graph in this direction is the quickest check that an inverse has been applied correctly.`,
         ]

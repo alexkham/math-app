@@ -1195,7 +1195,16 @@ const skillsToLearn = {
   hub: { href: "/probability/distributions/methods", label: "All distribution methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/probability/distributions/continuous/exponential')
 
   const keyWords = [
     'exponential distribution',
@@ -1502,12 +1511,8 @@ $$E[X] = \\int_{-\\infty}^{\\infty} x \\cdot f(x) \\, dx$$
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
-### Formula
-
-@academic[formula_callout:Exponential Mean
-$$E[X] = \\frac{1}{\\lambda}$$
-/probability/formulas#exponential_mean]@
-
+### Formula`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -1529,7 +1534,8 @@ $$E[X] = \\left[-x e^{-\\lambda x}\\right]_{0}^{\\infty} + \\int_{0}^{\\infty} e
 The first term vanishes at both limits. For the second term:
 
 @academic[formula_callout:Expected Value (Mean)
-$$E[X] = \\int_{0}^{\\infty} e^{-\\lambda x} \\, dx = \\left[-\\frac{1}{\\lambda} e^{-\\lambda x}\\right]_{0}^{\\infty} = 0 - \\left(-\\frac{1}{\\lambda}\\right) = \\frac{1}{\\lambda}$$]@`,
+$$E[X] = \\int_{0}^{\\infty} e^{-\\lambda x} \\, dx = \\left[-\\frac{1}{\\lambda} e^{-\\lambda x}\\right]_{0}^{\\infty} = 0 - \\left(-\\frac{1}{\\lambda}\\right) = \\frac{1}{\\lambda}$$]@
+`,
       afterProof: `The result $E[X] = \\frac{1}{\\lambda}$ captures an intuitive relationship: if events occur at rate $\\lambda$ per unit time, then the average waiting time until the next event is $\\frac{1}{\\lambda}$ time units. A higher rate means shorter average wait times; a lower rate means longer waits.
 
 This parallels the [geometric distribution](!/probability/distributions/discrete/geometric#expected-value), which models waiting in discrete trials. The exponential distribution is the continuous analog, modeling waiting in continuous time.
@@ -1571,12 +1577,8 @@ $$\\mathrm{Var}(X) = \\mathbb{E}[X^2] - \\mu^2$$]@
 
 For the **exponential distribution**, this calculation reveals how the spread relates to the rate parameter.
 
-### Formula
-
-@academic[formula_callout:Exponential Variance
-$$\\mathrm{Var}(X) = \\frac{1}{\\lambda^2}$$
-/probability/formulas#exponential_variance]@
-
+### Formula`,
+  contentAfterRule3: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -1602,10 +1604,15 @@ $$\\mathbb{E}[X^2] = \\frac{2}{\\lambda^2}$$]@
 Applying the computational formula:
 
 @academic[formula_callout:Variance and Standard Deviation
-$$\\mathrm{Var}(X) = \\frac{2}{\\lambda^2} - \\left(\\frac{1}{\\lambda}\\right)^2 = \\frac{2}{\\lambda^2} - \\frac{1}{\\lambda^2} = \\frac{1}{\\lambda^2}$$]@`,
+$$\\mathrm{Var}(X) = \\frac{2}{\\lambda^2} - \\left(\\frac{1}{\\lambda}\\right)^2 = \\frac{2}{\\lambda^2} - \\frac{1}{\\lambda^2} = \\frac{1}{\\lambda^2}$$]@
+`,
       afterProof: `The result $\\mathrm{Var}(X) = \\frac{1}{\\lambda^2}$ shows that variance decreases rapidly as the rate increases. When events occur frequently (large $\\lambda$), waiting times are consistently short with little variability. When events are rare (small $\\lambda$), waiting times become both long and highly variable. The quadratic relationship means doubling the rate reduces variance by a factor of four.
 
-@academic[rule_corollary_plain:Notably, for the exponential distribution, the standard deviation equals the mean—a property that doesn't hold for most distributions.]@
+@academic[fact,id:exponential-sd-equals-mean:The exponential spread equals its mean
+Waiting times seem to cluster tightly around their average. $\\operatorname{Var}(X) = \\frac{1}{\\lambda^2}$, so $\\sigma = \\frac{1}{\\lambda}$, the same as the mean. Waiting times are therefore very spread out: a wait twice the average is not unusual.
+---
+builton: Exponential distribution | /probability/definitions#exponential_distribution
+summary: $\\sigma = E[X] = \\frac{1}{\\lambda}$.]@
 
 ### Standard Deviation
 
@@ -1673,7 +1680,8 @@ $$e^{-\\lambda m} = 0.5$$]@
 $$-\\lambda m = \\ln(0.5) = -\\ln(2)$$]@
 
 @academic[formula_callout:Mode and Median
-$$m = \\frac{\\ln(2)}{\\lambda}$$]@`,
+$$m = \\frac{\\ln(2)}{\\lambda}$$]@
+`,
       afterProof: `The median is:
 
 @academic[formula_callout:Mode and Median
@@ -1732,7 +1740,8 @@ $$e^{-\\lambda x_p} = 1 - p$$]@
 $$-\\lambda x_p = \\ln(1 - p)$$]@
 
 @academic[formula_callout:Quantiles/Percentiles
-$$x_p = -\\frac{\\ln(1 - p)}{\\lambda} = \\frac{-\\ln(1 - p)}{\\lambda}$$]@`,
+$$x_p = -\\frac{\\ln(1 - p)}{\\lambda} = \\frac{-\\ln(1 - p)}{\\lambda}$$]@
+`,
       afterProof: `This gives the general quantile formula:
 
 @academic[formula_callout:Quantiles/Percentiles
@@ -1934,12 +1943,8 @@ The minimum waiting time has rate equal to the sum of rates. This property is cr
 With $n$ identical components of rate $\\lambda$ running side by side, the first failure therefore comes at rate $n\\lambda$, after only $\\frac{1}{n\\lambda}$ on average. A large batch loses its first member quickly. How long the whole batch takes to die out is a separate question: after each failure the remaining parts keep running, and the next failure is again a minimum over the parts still working.
 
 **Memoryless Property:**
-The exponential distribution is the **only continuous distribution** with the memoryless property:
-
-@academic[formula_callout:Exponential Memoryless
-$$P(X > s + t \\mid X > s) = P(X > t)$$
-/probability/formulas#exponential_memoryless]@
-
+The exponential distribution is the **only continuous distribution** with the memoryless property:`,
+  afterCasesAfterRule1: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -2091,11 +2096,8 @@ The exponential distribution sits in the middle of a small family. Some relative
 
 ### Poisson: counts instead of gaps
 
-A [Poisson](!/probability/distributions/discrete/poisson) process can be watched in two ways. Count the events in a window of length $t$ and the count is Poisson with mean $\\lambda t$; time the gap from one event to the next and the gap is $\\text{Exp}(\\lambda)$. The same rate $\\lambda$ drives both, so a call centre taking $2$ calls an hour has $\\text{Pois}(2t)$ calls in $t$ hours and waits $\\frac{1}{2}$ hour between calls on average.
-
-@academic[formula_callout:Related Distributions
-$$P(\\text{no event in } [0, t]) = P(\\text{Pois}(\\lambda t) = 0) = e^{-\\lambda t} = P(X > t)$$]@
-
+A [Poisson](!/probability/distributions/discrete/poisson) process can be watched in two ways. Count the events in a window of length $t$ and the count is Poisson with mean $\\lambda t$; time the gap from one event to the next and the gap is $\\text{Exp}(\\lambda)$. The same rate $\\lambda$ drives both, so a call centre taking $2$ calls an hour has $\\text{Pois}(2t)$ calls in $t$ hours and waits $\\frac{1}{2}$ hour between calls on average.`,
+  contentAfterRule4: `
 The two descriptions meet in this identity: no event in the window is the same statement as a first wait longer than $t$.
 
 ### Geometric: the same wait in whole steps
@@ -2519,6 +2521,7 @@ $$= \\frac{e^{-1.5}}{e^{-1}} = e^{-0.5} \\approx 0.607$$`, `This equals $P(X > 1
 
    return {
       props:{
+        pageTheorems,
     specialCasesData,
     proofStepsData4,
     proofStepsData3,
@@ -2545,7 +2548,9 @@ $$= \\frac{e^{-1.5}}{e^{-1}} = e^{-0.5} \\approx 0.607$$`, `This equals $P(X > 1
     }
    }
 
-export default function ExponentialDistributionPage({ specialCasesData, proofStepsData4, proofStepsData3, proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+
+export default function ExponentialDistributionPage({ pageTheorems,  specialCasesData, proofStepsData4, proofStepsData3, proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -2717,6 +2722,8 @@ export default function ExponentialDistributionPage({ specialCasesData, proofSte
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-exponential-mean'} id="exponential-mean" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule2,
           <DiagramFrame
             key={'proof-steps-exponential-mean-steps'}
             id="exponential-mean-steps"
@@ -2737,6 +2744,8 @@ export default function ExponentialDistributionPage({ specialCasesData, proofSte
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-exponential-variance'} id="exponential-variance" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule3,
           <DiagramFrame
             key={'proof-steps-exponential-variance-steps'}
             id="exponential-variance-steps"
@@ -2840,6 +2849,8 @@ export default function ExponentialDistributionPage({ specialCasesData, proofSte
             <SpecialCases data={specialCasesData} variant="boundary" />
           </DiagramFrame>,
           sectionsContent.obj14.afterCases,
+          <Theorem key={'thm-memoryless-property'} id="memoryless-property" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj14.afterCasesAfterRule1,
         ]
     },
     {
@@ -2858,6 +2869,8 @@ export default function ExponentialDistributionPage({ specialCasesData, proofSte
         link:sectionsContent.obj16.link,
         content:[
           sectionsContent.obj16.content,
+          <Theorem key={'thm-exponential-poisson-link'} id="exponential-poisson-link" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj16.contentAfterRule4,
           <DiagramFrame
             key={'concept-map-exponential-related-distributions'}
             id="exponential-related-distributions"

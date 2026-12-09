@@ -633,7 +633,16 @@ const skillsToLearn = {
   hub: { href: "/probability/methods", label: "All probability methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/probability/events')
 
   const keyWords = [
     'events in probability',
@@ -1050,7 +1059,8 @@ The relations above can be packaged with their meaning and the set-form they cor
 
 Larger events naturally represent more possibilities, and smaller events represent fewer.
 
-@academic[rule_axiom_plain:When two events cannot happen together, their chances simply add.]@
+`,
+  contentAfterRule1: `
 
 @academic[pitfall,aside:true,width:35%:Adding probabilities of overlapping events
 On a die, adding $P(\\text{even}) + P(\\text{at least 4}) = \\frac{3}{6} + \\frac{3}{6} = 1$ counts the shared outcomes 4 and 6 twice. The union $\\{2, 4, 5, 6\\}$ has probability $\\frac{4}{6} = \\frac{2}{3}$.
@@ -1301,6 +1311,7 @@ $$P = 1 - \\left(\\frac{1}{6}\\right)^2 = 1 - \\frac{1}{36} = \\frac{35}{36}$$`,
 
   return {
     props: {
+      pageTheorems,
     pitfallData,
     eventTypesOutline,
     demoUnits,
@@ -1323,7 +1334,9 @@ $$P = 1 - \\left(\\frac{1}{6}\\right)^2 = 1 - \\frac{1}{36} = \\frac{35}{36}$$`,
   }
 }
 
-export default function EventsPage({ pitfallData,eventTypesOutline, 
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+
+export default function EventsPage({ pageTheorems,  pitfallData,eventTypesOutline, 
   seoData,
   sectionsContent,
   introContent,
@@ -1479,6 +1492,8 @@ export default function EventsPage({ pitfallData,eventTypesOutline,
         link:'',
         content:[
             sectionsContent.assignement.content,
+            <Theorem key={'thm-axiom-countable-additivity'} id="axiom-countable-additivity" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+            sectionsContent.assignement.contentAfterRule1,
             <DiagramFrame
               key={'set-diagram-overlapping-events'}
               id="overlapping-events-die"

@@ -130,7 +130,15 @@ const skillsToLearn = {
 };
 
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/equations/quadratic')
 const keyWords = [
   "quadratic equations",
   "solving quadratic equations",
@@ -614,8 +622,8 @@ The equation $x^2 = 5x - 6$, for instance, is not in standard form but is still 
 
   obj2: {
     title: `Solving by Factoring`,
-    content: `@academic[rule:Zero-product property
-When the quadratic expression $ax^2 + bx + c$ can be decomposed into a product of two first-degree factors, the equation reduces to a pair of [linear equations](!/algebra/equations/linear) through the zero-product property: if a product of two factors equals zero, at least one of the factors must be zero.]@
+    content: ``,
+  contentAfterRule2: `
 
 @academic[example:Example
 Consider $x^2 - 5x + 6 = 0$. The left side factors as $(x - 2)(x - 3) = 0$. Setting each factor equal to zero gives $x - 2 = 0$ or $x - 3 = 0$, so $x = 2$ or $x = 3$. Both values satisfy the original equation.]@
@@ -637,19 +645,11 @@ Whether a search for factors can succeed is decided before it starts. With integ
 
   obj3: {
     title: `Solving by Completing the Square`,
-    content: `Completing the square transforms any quadratic equation into a form where the solution can be extracted by taking a square root. The method works unconditionally — it does not depend on whether the quadratic factors neatly.
-
-@academic[formula_callout:Square Root Property
-$$x^2 = p \\implies x = \\pm\\sqrt{p}$$
-/algebra/formulas#square_root_property]@
-
+    content: `Completing the square transforms any quadratic equation into a form where the solution can be extracted by taking a square root. The method works unconditionally — it does not depend on whether the quadratic factors neatly.`,
+  contentAfterRule3: `
 @academic[formulas_link:Browse all algebra formulas
-/algebra/formulas]@
-
-@academic[formula_callout:Completing the Square
-$$x^2 + bx = \\left(x + \\frac{b}{2}\\right)^2 - \\frac{b^2}{4}$$
-/algebra/formulas#completing_the_square]@
-
+/algebra/formulas]@`,
+  contentAfterRule3AfterRule4: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
@@ -682,12 +682,8 @@ As a concrete example, consider $x^2 + 6x + 2 = 0$. Move the constant: $x^2 + 6x
 
   obj4: {
     title: `The Quadratic Formula`,
-    content: `Applying the method of completing the square to the general equation $ax^2 + bx + c = 0$ — with letters in place of specific numbers — produces a universal formula:
-
-@academic[formula_callout:Quadratic Formula
-$$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$$
-/algebra/formulas#quadratic_formula]@
-
+    content: `Applying the method of completing the square to the general equation $ax^2 + bx + c = 0$ — with letters in place of specific numbers — produces a universal formula:`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
@@ -714,12 +710,8 @@ To solve your own quadratic equation with each step shown, use the [quadratic eq
 
   obj5: {
     title: `The Discriminant`,
-    content: `The expression appearing under the square root in the quadratic formula is called the discriminant:
-
-@academic[formula_callout:Discriminant
-$$\\Delta = b^2 - 4ac$$
-/algebra/formulas#discriminant]@
-
+    content: `The expression appearing under the square root in the quadratic formula is called the discriminant:`,
+  contentAfterRule6: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
@@ -743,12 +735,8 @@ The discriminant is a diagnostic tool: it classifies the equation's solution str
 
   obj6: {
     title: `Vieta's Formulas`,
-    content: `The French mathematician François Viète established a direct relationship between the roots of a quadratic equation and its coefficients. For the equation $ax^2 + bx + c = 0$ with roots $x_1$ and $x_2$:
-
-@academic[formula_callout:Vieta's Formulas (Quadratic)
-$$x_1 + x_2 = -\\frac{b}{a} \\qquad x_1 \\cdot x_2 = \\frac{c}{a}$$
-/algebra/formulas#vietas_formulas_quadratic]@
-
+    content: `The French mathematician François Viète established a direct relationship between the roots of a quadratic equation and its coefficients. For the equation $ax^2 + bx + c = 0$ with roots $x_1$ and $x_2$:`,
+  contentAfterRule7: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
@@ -761,7 +749,8 @@ Second, they construct equations from known roots.
 @academic[example:Example
 If a quadratic equation must have roots $x_1 = -3$ and $x_2 = 4$, then $x_1 + x_2 = 1$ and $x_1 \\cdot x_2 = -12$, so the equation is $x^2 - x - 12 = 0$ (taking $a = 1$).]@
 
-@academic[rule_corollary_plain:The roots determine the equation uniquely up to a constant multiple.]@
+`,
+  contentAfterRule5: `
 
 
 Third — and often overlooked — they can be used to solve quadratic equations directly when the roots are simple integers. Instead of factoring or applying the formula, the question becomes: which two numbers sum to $-\\frac{b}{a}$ and multiply to $\\frac{c}{a}$? For $x^2 - 7x + 10 = 0$, this asks for two numbers summing to $7$ and multiplying to $10$ — namely $2$ and $5$. The roots are read off by inspection. This approach is fastest when applicable but limited: it works only when the roots are obvious enough to spot, which restricts it to quadratics with integer or simple rational solutions. For irrational or complex roots, the formula remains necessary. In practice, Vieta's inspection is essentially a special case of factoring — finding the factorization $(x - x_1)(x - x_2)$ by going through the roots rather than the trinomial — but it is fast enough on simple cases to deserve recognition as a method in its own right.`,
@@ -791,7 +780,11 @@ The substitution pattern extends beyond powers of $x$. Any equation of the form 
 
   obj8: {
     title: `Connection to Graphing`,
-    content: `@academic[rule_plain:The solutions of $ax^2 + bx + c = 0$ correspond to the points where the parabola $y = ax^2 + bx + c$ meets the $x$-axis.]@
+    content: `@academic[fact,id:quadratic-roots-are-x-intercepts:Solutions are where the parabola meets the x-axis
+Algebraic solving and graphs look like two separate subjects. A point of the graph has $y = ax^2 + bx + c$, and it lies on the $x$-axis exactly when $y = 0$. So the $x$-intercepts are the real solutions, and a parabola above or below the axis means no real solutions.
+---
+builton: Solution | /algebra/definitions#solution
+summary: Real roots = $x$-intercepts of $y = ax^2 + bx + c$.]@
 
 At these points the output value is zero, which is precisely what the equation demands. The discriminant controls the geometry of this intersection.
 
@@ -1178,6 +1171,7 @@ $$\\Delta = 2^2 - 4(1)(-3) = 4 + 12 = 16 > 0$$`, `So there are two real roots, $
 
    return {
   props: {
+    pageTheorems,
     factoringSteps,
     proofStepsData,
     formulaSummaryData,
@@ -1207,7 +1201,9 @@ $$\\Delta = 2^2 - 4(1)(-3) = 4 + 12 = 16 > 0$$`, `So there are two real roots, $
    }
 
 
-export default function QuadraticEquationsPage({ factoringSteps, proofStepsData, formulaSummaryData, pitfallData,quadraticFormulaAnatomy, quadMethodTree, 
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function QuadraticEquationsPage({ pageTheorems,  factoringSteps, proofStepsData, formulaSummaryData, pitfallData,quadraticFormulaAnatomy, quadMethodTree, 
   seoData,
   sectionsContent,
   introContent,
@@ -1334,6 +1330,8 @@ $$ax^2 + bx + c = 0$$]@`,
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-zero-product-property'} id="zero-product-property" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule2,
           <DiagramFrame
             key={'obj2-procedure'}
             id="solve-by-factoring-steps"
@@ -1354,6 +1352,10 @@ $$ax^2 + bx + c = 0$$]@`,
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-square-root-property'} id="square-root-property" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule3,
+          <Theorem key={'thm-completing-the-square'} id="completing-the-square" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule3AfterRule4,
           <DiagramFrame
             key={'proof-steps-quadratic-completing-square-steps'}
             id="quadratic-completing-square-steps"
@@ -1377,6 +1379,8 @@ $$ax^2 + bx + c = 0$$]@`,
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-quadratic-formula'} id="quadratic-formula" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule1,
           <div key={'unit-formulaRoots'} dangerouslySetInnerHTML={{ __html: demoUnits.formulaRoots }} />,
           `When the discriminant is 0 the half-width vanishes and the two roots merge on the axis.`,
           <DiagramFrame
@@ -1398,6 +1402,8 @@ $$ax^2 + bx + c = 0$$]@`,
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-discriminant-roots'} id="discriminant-roots" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule6,
           <DiagramFrame
             key={'case-graph-quadratic-equation-discriminant-grid'}
             id="quadratic-equation-discriminant-grid"
@@ -1420,6 +1426,10 @@ $$ax^2 + bx + c = 0$$]@`,
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-vieta'} id="vieta" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule7,
+          <Theorem key={'thm-roots-determine-quadratic'} id="roots-determine-quadratic" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule5,
           <DiagramFrame
             key={'feature-matrix-quadratic-vieta-s-formulas-matrix'}
             id="quadratic-vieta-s-formulas-matrix"

@@ -49,7 +49,15 @@ const skillsToLearn = {
   hub: { href: "/algebra/methods", label: "All algebra methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/powers/rational-exponents')
 
  const keyWords = [
   "rational exponents",
@@ -265,15 +273,8 @@ The exponent form is often more convenient for algebraic manipulation, since the
 
 obj3: {
   title: `Fractional Exponents`,
-  content: `A rational exponent with a numerator other than $1$ combines a root and a power. The expression $a^{m/n}$ can be interpreted in two equivalent ways:
-
-@academic[formula_callout:Fractional Exponents
-$$a^{m/n} = \\left(a^{1/n}\\right)^m = \\left(\\sqrt[n]{a}\\right)^m$$]@
-
-@academic[formula_callout:Fractional Exponents
-$$a^{m/n} = \\left(a^m\\right)^{1/n} = \\sqrt[n]{a^m}$$]@
-
-
+  content: `A rational exponent with a numerator other than $1$ combines a root and a power. The expression $a^{m/n}$ can be interpreted in two equivalent ways:`,
+  contentAfterRule1: `
 Both routes produce the same result — the power of a power rule guarantees this — but one path may be computationally easier than the other.
 
 For $8^{2/3}$, taking the root first is simpler: $8^{1/3} = 2$, then $2^2 = 4$. Taking the power first means computing $8^2 = 64$ and then $\\sqrt[3]{64} = 4$ — correct, but with larger intermediate numbers.
@@ -365,7 +366,11 @@ Writing $(-16)^{1/4} = -2$ fails the check: $(-2)^4 = 16$, not $-16$. No real nu
 
 Odd roots carry no such restriction. The expression $(-8)^{1/3} = \\sqrt[3]{-8} = -2$, because $(-2)^3 = -8$. Odd roots of negative numbers are negative, and the computation proceeds without difficulty.
 
-@academic[rule_plain:For a general rational exponent $a^{m/n}$, the domain depends on the denominator of the fraction when written in lowest terms. If $n$ is even, then $a \\geq 0$ (with $a > 0$ if $m$ is negative). If $n$ is odd, then $a$ can be any real number (with $a \\neq 0$ if $m$ is negative).]@
+@academic[fact,id:rational-exponent-domain:The domain of a rational power
+$x^{2/6}$ and $x^{1/3}$ look like they could have different domains. Write $\\frac{m}{n}$ in lowest terms. An odd $n$ is an odd root, defined for every real base; an even $n$ is an even root, defined only for $a \\geq 0$. Lowest terms matter: $\\frac{2}{6} = \\frac{1}{3}$ allows negative bases.
+---
+builton: Rational exponent | /algebra/definitions#rational_exponent
+summary: Lowest-terms denominator even ⟹ $a \\geq 0$.]@
 
 
 The rule reads the exponent as an exact fraction, and on paper it always is. A calculator or a program works with a rounded copy instead: it can store only binary fractions, numbers whose denominator is a power of $2$, and it keeps the one closest to what was typed. For positive bases the rounding is harmless, since it changes the answer at most in the last few digits.
@@ -712,6 +717,7 @@ $$x^{1/2} \\cdot x^{1/3} = x^{5/6}$$`],
 
 return {
   props: {
+    pageTheorems,
     formulaSummaryData,
     pitfallData,
     radicalProductSteps,
@@ -735,7 +741,9 @@ return {
    }
 
 // export default function RationalExponentsPage({seoData,sectionsContent , introContent}) {
-export default function RationalExponentsPage({ formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj3Table, obj5Table, summaryTable, faqQuestions, schemas, demoUnits, radicalProductSteps}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function RationalExponentsPage({ pageTheorems,  formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj3Table, obj5Table, summaryTable, faqQuestions, schemas, demoUnits, radicalProductSteps}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
     
@@ -774,6 +782,8 @@ export default function RationalExponentsPage({ formulaSummaryData, pitfallData,
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-rational-exponent-two-forms'} id="rational-exponent-two-forms" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule1,
           <DiagramFrame
             key={'feature-matrix-rational-exponents-fractional-exponents-matrix'}
             id="rational-exponents-fractional-exponents-matrix"

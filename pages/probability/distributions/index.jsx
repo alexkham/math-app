@@ -55,7 +55,16 @@ const skillsToLearn = {
   hub: { href: "/probability/distributions/methods", label: "All distribution methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/probability/distributions')
 
     const keyWords = [
       'probability distributions',
@@ -316,7 +325,8 @@ This function serves as a complete characterization of any [random variable](!/p
 
 The [CDF](!/probability/cdf) is universally applicable and mathematically powerful. It allows us to easily calculate the probability of intervals—simply by taking the difference $F(b) - F(a) = P(a < X \\leq b)$—and is the basis for defining **Quantiles** and **Percentiles**.
 
-@academic[rule_plain:Because probabilities cannot be negative and total probability must sum to one, every CDF fundamentally starts at 0 (at $-\\infty$) and is non-decreasing up to 1 (at $+\\infty$).]@
+`,
+  contentAfterRule1: `
 
 @academic[pitfall,aside:true,width:35%:Dropping the left endpoint
 Using $F(b) - F(a)$ for $P(a \\le X \\le b)$ with a discrete $X$ leaves out the value $a$ itself. For a fair die, $F(4) - F(2) = \\frac{4}{6} - \\frac{2}{6} = \\frac{1}{3}$, while $P(2 \\le X \\le 4) = F(4) - F(1) = \\frac{4}{6} - \\frac{1}{6} = \\frac{1}{2}$.
@@ -633,6 +643,7 @@ $$= \\frac{4}{6} - \\frac{1}{6} = \\frac{1}{2}$$`],
 
       return {
         props:{
+          pageTheorems,
     pitfallData,
     faqQuestions,
     demoUnits,
@@ -656,7 +667,9 @@ $$= \\frac{4}{6} - \\frac{1}{6} = \\frac{1}{2}$$`],
     }
     
 
-export default function DistributionsPage({ pitfallData,sectionsContent,introContent,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+
+export default function DistributionsPage({ pageTheorems,  pitfallData,sectionsContent,introContent,
   distributionsData,discreteDistributionsTypesData,fundamentalPropertiesData,
 continuousDistributionsTypesData, seoData, demoUnits, conceptIntroFigures, faqQuestions}) {
 
@@ -696,7 +709,8 @@ continuousDistributionsTypesData, seoData, demoUnits, conceptIntroFigures, faqQu
           `A probability distribution is a mathematical model that assigns probabilities to the possible values of a [random variable](!/probability/random-variables), thereby encoding the structure of uncertainty associated with a random process. It provides the complete probabilistic characterization of a random phenomenon, specifying not just what outcomes can occur, but how probability is allocated across them.`,
           `Formally, given a [probability space](!/probability/sample-space) $(\\Omega, \\mathcal{F}, \\mathbb{P})$ and a [random variable](!/probability/random-variables) $X : \\Omega \\to \\mathbb{R}$, the probability distribution of $X$ is the probability measure induced by $X$ on the measurable subsets of $\\mathbb{R}$, defined by`,
           `@academic[formula_callout:What a Probability Distribution Is
-$$\\mathbb{P}_X(A) = \\mathbb{P}(X \\in A)$$ ]@`,
+$$\\mathbb{P}_X(A) = \\mathbb{P}(X \\in A)$$ ]@
+`,
           `for all measurable sets $A$. This induced measure encapsulates all probabilistic information about $X$ and serves as the primary object of analysis in statistical inference and probabilistic modeling.`,
         ],
         footer: `So the distribution of the total of two dice gives $\\frac{6}{36}$ to $7$, $\\frac{1}{36}$ to $2$ and to $12$, and so on, as in the table.`,
@@ -879,6 +893,8 @@ $$\\mathbb{P}_X(A) = \\mathbb{P}(X \\in A)$$ ]@`,
         link:sectionsContent.cdf.link,
         content:[
           sectionsContent.cdf.content,
+          <Theorem key={'thm-cdf-properties'} id="cdf-properties" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.cdf.contentAfterRule1,
                   <div key={'unit-u_cdf_1'} dangerouslySetInnerHTML={{ __html: demoUnits.u_cdf_1 }} />,
           `Why these functions matter is the subject of the closing section.`,
         ]

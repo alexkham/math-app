@@ -1065,7 +1065,15 @@ const skillsToLearn = {
   hub: { href: "/trigonometry/equations/methods", label: "All trig equation methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/trigonometry/equations')
 
   const keyWords=[
     'trigonometric equations',
@@ -1413,7 +1421,8 @@ The number of solutions per period depends on the function and the value. Sine a
   },
 obj2: {
     title: `Solving Basic Sine Equations`,
-    content: `@academic[rule_corollary_plain:An equation of the form $\\sin(x) = a$ is solvable if and only if $-1 \\leq a \\leq 1$ — a consequence of the [bounded range](!/trigonometry/properties) of sine.]@
+    content: ``,
+  contentAfterRule4: `
 
 If $|a| > 1$, there is no solution.
 
@@ -1434,12 +1443,8 @@ If $|a| > 1$, there is no solution.
 
 Select the two quadrants from Step 2.
 
-**Step 4: Write the general solution.** Add $2n\\pi$ to each solution from Step 3. Equivalently, both branches can be collapsed into a single expression using an alternating sign:
-
-@academic[formula_callout:General Solution - Sine Equation
-$$\\sin\\theta = k \\implies \\theta = (-1)^n \\arcsin k + n\\pi$$
-/trigonometry/formulas#general_solution_-_sine_equation]@
-
+**Step 4: Write the general solution.** Add $2n\\pi$ to each solution from Step 3. Equivalently, both branches can be collapsed into a single expression using an alternating sign:`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all trigonometry formulas
 /trigonometry/formulas]@
 
@@ -1478,12 +1483,8 @@ The inverse sine is a function, so it returns exactly one angle for each input, 
 
 **Step 4: General solution.** Add $2n\\pi$ to each.
 
-A cleaner notation is available for cosine because of its even symmetry. The two solutions within one period can be written as $x = \\alpha$ and $x = 2\\pi - \\alpha = -\\alpha + 2\\pi$. In general solution form:
-
-@academic[formula_callout:General Solution - Cosine Equation
-$$\\cos\\theta = k \\implies \\theta = \\pm\\arccos k + 2n\\pi$$
-/trigonometry/formulas#general_solution_-_cosine_equation]@
-
+A cleaner notation is available for cosine because of its even symmetry. The two solutions within one period can be written as $x = \\alpha$ and $x = 2\\pi - \\alpha = -\\alpha + 2\\pi$. In general solution form:`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all trigonometry formulas
 /trigonometry/formulas]@
 
@@ -1507,18 +1508,18 @@ Sine and cosine equations go through the same four steps, but the two functions 
   },
   obj4: {
     title: `Solving Basic Tangent Equations`,
-    content: `@academic[rule_plain:The equation $\\tan(x) = a$ has solutions for every real value of $a$ — tangent's range is $(-\\infty, \\infty)$, so boundedness is never a constraint.]@
+    content: `@academic[fact,id:tan-equation-always-solvable:tan x = a always has solutions
+Since $\\sin x = 2$ has no solution, one may expect limits for $\\tan x = a$ too. Near its asymptotes tangent goes to $\\pm\\infty$, and between them it is continuous and increasing, so on each period it takes every real value exactly once.
+---
+builton: Tangent | /trigonometry/definitions#tangent
+summary: $\\tan x = a$ is solvable for every real $a$.]@
 
 This makes tangent equations structurally simpler than sine or cosine equations.
 
 **Step 1: Principal value.** $\\alpha = \\arctan(a)$ — the unique angle in $\\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)$ whose tangent equals $a$. This is always well-defined, since [arctangent](!/trigonometry/inverse-functions) accepts any real input.
 
-**Step 2: General solution.** Because tangent has period $\\pi$ and is one-to-one on each period interval, there is exactly one solution per period:
-
-@academic[formula_callout:General Solution - Tangent Equation
-$$\\tan\\theta = k \\implies \\theta = \\arctan k + n\\pi$$
-/trigonometry/formulas#general_solution_-_tangent_equation]@
-
+**Step 2: General solution.** Because tangent has period $\\pi$ and is one-to-one on each period interval, there is exactly one solution per period:`,
+  contentAfterRule3: `
 @academic[formulas_link:Browse all trigonometry formulas
 /trigonometry/formulas]@
 
@@ -1713,7 +1714,11 @@ Four solutions: $\\left\\{\\frac{\\pi}{6}, \\frac{\\pi}{3}, \\frac{7\\pi}{6}, \\
 
 The critical point: the factor of 2 in the argument doubles the number of solutions within a $2\\pi$ interval. A factor of 3 would triple it.
 
-@academic[rule_plain:In general, $\\sin(nx) = a$ on $[0, 2\\pi)$ can produce up to $2n$ solutions (for $|a| < 1$).]@
+@academic[fact,id:sin-nx-solutions:sin(nx) = a has up to 2n solutions
+An equation with one sine looks like it should have the usual two solutions per turn. $\\sin(nx)$ has period $\\frac{2\\pi}{n}$, so it runs through $n$ full cycles on $[0, 2\\pi)$, and each cycle meets the level $a$ twice when $|a| < 1$.
+---
+builton: Period | /trigonometry/definitions#period
+summary: Up to $2n$ solutions on $[0, 2\\pi)$ for $|a| < 1$.]@
 
 This multiplication is the most common source of missed solutions — students who solve for $u$ but forget to generate all valid $x$ values within the target interval.
 
@@ -2053,6 +2058,7 @@ Managing this infinity is what distinguishes trigonometric equation solving from
 
    return {
       props:{
+        pageTheorems,
     sineEquationSteps,
     cosineEquationSteps,
     formulaSummaryData,
@@ -2080,7 +2086,9 @@ Managing this infinity is what distinguishes trigonometric equation solving from
     }
    }
 
-export default function EquationsPage({ sineEquationSteps, cosineEquationSteps, formulaSummaryData, pitfallData,generalRestrictedComparison, trigEquationDecision, seoData,sectionsContent , introContent, obj4Table, obj9Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function EquationsPage({ pageTheorems,  sineEquationSteps, cosineEquationSteps, formulaSummaryData, pitfallData,generalRestrictedComparison, trigEquationDecision, seoData,sectionsContent , introContent, obj4Table, obj9Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -2187,6 +2195,10 @@ $$x = \\frac{\\pi}{4} + n\\pi, \\quad n \\in \\mathbb{Z}$$]@`,
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-sin-equation-solvable'} id="sin-equation-solvable" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule4,
+          <Theorem key={'thm-sin-equation-general-solution'} id="sin-equation-general-solution" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
                   <div key={'unit-twoSolutions'} dangerouslySetInnerHTML={{ __html: demoUnits.twoSolutions }} />,
           `The sign of a only decides which pair of quadrants hosts the two points; the mirror relationship is the same.`,
           <DiagramFrame key={'obj2-procedure'} id="sine-equation-steps" title="The four steps on one equation"
@@ -2203,6 +2215,8 @@ $$x = \\frac{\\pi}{4} + n\\pi, \\quad n \\in \\mathbb{Z}$$]@`,
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-cos-equation-general-solution'} id="cos-equation-general-solution" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule2,
           <DiagramFrame key={'obj3-procedure'} id="cosine-equation-steps" title="The four steps on one equation"
             source="/trigonometry/equations" related={false}
             before={"The four steps on the equation from this section's example. Press Next to carry out one step at a time."}>
@@ -2218,6 +2232,8 @@ $$x = \\frac{\\pi}{4} + n\\pi, \\quad n \\in \\mathbb{Z}$$]@`,
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-tan-equation-general-solution'} id="tan-equation-general-solution" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule3,
           <DiagramFrameV2
             key={'feature-matrix-equations-solving-basic-tangent-equations-matrix'}
             id="equations-solving-basic-tangent-equations-matrix"

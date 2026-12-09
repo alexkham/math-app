@@ -68,7 +68,14 @@ const skillsToLearn = {
   hub: { href: "/calculus/derivatives/techniques", label: "All derivative techniques" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/calculus/derivatives')
 const keyWords = [
   "derivatives calculus",
   "derivative definition",
@@ -416,7 +423,8 @@ The graph of $f'$ encodes the behavior of $f$: where $f$ climbs, $f'$ is positiv
     content: `
 Not every function has a derivative at every point. The limit definition requires the limit to exist and be finite, which fails at corners, cusps, vertical tangents, and discontinuities. Each failure mode has a distinct geometric signature on the graph.
 
-@academic[rule_theorem_plain:Differentiability implies [continuity](!/calculus/limits/continuity)—a function must be unbroken at a point to have a tangent line there.]@
+`,
+  contentAfterRule1: `
 
 The converse is false: $f(x) = |x|$ is continuous at $x = 0$ but not differentiable, because the left-hand and right-hand slopes disagree.
 
@@ -893,6 +901,7 @@ const schemas = {
 
    return {
   props: {
+    pageTheorems,
     techniqueSelector,
     formulaSummaryData,
     pitfallData,
@@ -918,7 +927,9 @@ const schemas = {
    }
 
 
-   export default function DerivativesPage({ techniqueSelector, formulaSummaryData, pitfallData,derivativeShapeProfile, derivRoadmapOutline, 
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
+
+   export default function DerivativesPage({ pageTheorems,  techniqueSelector, formulaSummaryData, pitfallData,derivativeShapeProfile, derivRoadmapOutline, 
      seoData,
      sectionsContent,
      introContent,
@@ -1086,6 +1097,8 @@ Working from the definition always takes the same three steps: write out $f(a + 
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-differentiable-implies-continuous'} id="differentiable-implies-continuous" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule1,
         ]
     },
     {

@@ -28,7 +28,15 @@ const hubMeta = {
 }
 
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/sequences/harmonic')
 
  const keyWords = [
   "harmonic sequence",
@@ -264,7 +272,11 @@ A harmonic sequence is neither arithmetic nor [geometric](!/algebra/sequences/ge
 
 The terms approach zero as $n \\to \\infty$, since the denominators grow without bound. However, the rate of decrease slows — the gap between $\\frac{1}{n}$ and $\\frac{1}{n+1}$ is $\\frac{1}{n(n+1)}$, which itself shrinks as $n$ increases.
 
-@academic[rule_theorem_plain:Unlike arithmetic and geometric sequences, harmonic sequences have no closed-form expression for their partial sums.]@
+@academic[fact,id:harmonic-no-closed-sum:Harmonic sums have no closed formula
+Every common sequence seems to have a sum formula. Arithmetic and geometric sums collapse by pairing or by multiplying by $r$. Sums of reciprocals do not collapse this way; $1 + \\frac{1}{2} + \\cdots + \\frac{1}{n}$ is only approximated, by about $\\ln n + 0.577$.
+---
+builton: Harmonic sequence | /algebra/definitions#harmonic_sequence
+summary: No simple formula for $\\sum \\frac{1}{b_1 + (k - 1)d}$.]@
 
 The sum $\\sum_{k=1}^{n} \\frac{1}{k}$ cannot be written as a simple formula in $n$. This absence is not a gap in technique — it is a fundamental property. The partial sums, known as harmonic numbers $H_n$, grow roughly as $\\ln n$ but involve no elementary closed form.
 
@@ -281,7 +293,8 @@ Written as reduced fractions, the first harmonic numbers are $H_1 = 1$, $H_2 = \
 @academic[formula_callout:The Harmonic Series
 $$\\sum_{n=1}^{\\infty} \\frac{1}{n} = 1 + \\frac{1}{2} + \\frac{1}{3} + \\frac{1}{4} + \\cdots$$]@
 
-@academic[rule_theorem_plain:This series diverges — its partial sums grow without bound, even though the individual terms shrink to zero.]@
+`,
+  contentAfterRule3: `
 
 The proof by grouping (attributed to Oresme, 14th century) is among the most elegant in mathematics. Group the terms after the first as follows:
 
@@ -294,7 +307,11 @@ The harmonic series grows slowly — its partial sums approximate $\\ln n + \\ga
 
 This stands in contrast to the [geometric series](!/algebra/sequences/geometric#6) $\\sum \\frac{1}{2^n}$, which converges to $1$. Both series have terms approaching zero, but geometric terms shrink fast enough (by a constant factor) to keep the total finite. Harmonic terms shrink too slowly.
 
-@academic[rule_plain:The lesson: terms approaching zero is necessary for convergence but not sufficient.]@`,
+@academic[fact,id:terms-to-zero-not-enough:Terms going to 0 do not make a series converge
+Adding smaller and smaller numbers seems bound to give a finite total. The harmonic series has terms $\\frac{1}{n} \\to 0$, yet its sum is infinite. Terms tending to $0$ is required for convergence, but it is not enough.
+---
+builton: Series | /algebra/definitions#series
+summary: $a_n \\to 0$ does not imply $\\sum a_n$ converges.]@`,
     before: ``,
     after: ``,
     link: '',
@@ -315,7 +332,8 @@ For two numbers, this simplifies to:
 @academic[formula_callout:Harmonic Mean
 $$H = \\frac{2ab}{a + b}$$]@
 
-@academic[rule_plain:In a harmonic sequence, every term (except the first and last) is the harmonic mean of its two neighbors.]@
+`,
+  contentAfterRule1: `
 
 @academic[pitfall,aside:true,width:35%:Averaging the terms instead of their reciprocals
 Taking the term between $\\frac{1}{3}$ and $\\frac{1}{7}$ as their average gives $\\frac{1}{2}\\left(\\frac{1}{3} + \\frac{1}{7}\\right) = \\frac{5}{21}$, and $3, \\frac{21}{5}, 7$ is not arithmetic. Averaging the reciprocals $3$ and $7$ gives $5$, so the term is $\\frac{1}{5}$.
@@ -330,12 +348,8 @@ Inserting $k$ harmonic means between two values $a$ and $b$ reduces to inserting
   },
   obj5: {
     title: `The Mean Inequality`,
-    content: `For any set of positive numbers, the three means satisfy:
-
-@academic[formula_callout:AM-GM-HM Inequality
-$$H \\leq G \\leq A$$
-/algebra/formulas#am-gm-hm_inequality]@
-
+    content: `For any set of positive numbers, the three means satisfy:`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
@@ -343,8 +357,6 @@ The harmonic mean is never greater than the [geometric mean](!/algebra/sequences
 
 For two positive numbers $a$ and $b$:
 
-@academic[formula_callout:The Mean Inequality
-$$\\frac{2ab}{a+b} \\leq \\sqrt{ab} \\leq \\frac{a+b}{2}$$]@
 
 This chain links the three types of sequences through their associated means. Each mean captures a different notion of "average": arithmetic for additive processes, geometric for multiplicative processes, and harmonic for rates and reciprocals.
 
@@ -635,6 +647,7 @@ $$\\frac{240}{5} = 48 = \\frac{2 \\cdot 60 \\cdot 40}{60 + 40}$$`, `The average 
 
   return {
   props:{
+    pageTheorems,
     proofStepsData,
     formulaSummaryData,
       termsToZeroScope,
@@ -661,7 +674,9 @@ const hierarchyTheme = { title: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
 const scopeTheme = { title: '#06357A', accent: '#2563EB', indigoSoft: '#dbeafe', warm: '#B45309' }
 
-export default function HarmonicSequencesPage({ proofStepsData, formulaSummaryData,termsToZeroScope,  pitfallData,meanOrderLevels, seoData, sectionsContent, introContent, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function HarmonicSequencesPage({ pageTheorems,  proofStepsData, formulaSummaryData,termsToZeroScope,  pitfallData,meanOrderLevels, seoData, sectionsContent, introContent, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const ciTable = (key) => <div key={key} dangerouslySetInnerHTML={{ __html: conceptIntroFigures[key] }} />
 
@@ -785,6 +800,8 @@ Treating $\\frac{1}{3}, \\frac{1}{5}, \\frac{1}{7}, \\ldots$ as arithmetic with 
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-harmonic-series-diverges'} id="harmonic-series-diverges" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule3,
           <DiagramFrame
             key={'proof-steps-harmonic-series-divergence-proof'}
             id="harmonic-series-divergence-proof"
@@ -817,6 +834,8 @@ Treating $\\frac{1}{3}, \\frac{1}{5}, \\frac{1}{7}, \\ldots$ as arithmetic with 
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-harmonic-mean-property'} id="harmonic-mean-property" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule1,
           `@academic[punchline:Every harmonic-mean question turns into an arithmetic one: take reciprocals, work there, then take reciprocals back.]@`,
         ]
     },
@@ -826,6 +845,8 @@ Treating $\\frac{1}{3}, \\frac{1}{5}, \\frac{1}{7}, \\ldots$ as arithmetic with 
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-am-gm-hm'} id="am-gm-hm" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule2,
           <div key={'unit-means'} dangerouslySetInnerHTML={{ __html: demoUnits.means }} />,
           `Here G² = A · H for every b: √b squared is b, and (1 + b)/2 · 2b/(1 + b) = b.`,
           <DiagramFrame

@@ -138,7 +138,15 @@ const il_biquadratic = {
   }
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/inequalities/quadratic')
 const keyWords = [
   "quadratic inequalities",
   "solving quadratic inequalities",
@@ -378,7 +386,8 @@ When $\\Delta < 0$, no real roots exist. The quadratic never touches zero and ma
     title: `Solving When the Discriminant Is Positive`,
     content: `When $\\Delta > 0$, the two roots $r_1 < r_2$ create three intervals. The sign of the quadratic in these intervals follows a fixed pattern determined by the leading coefficient $a$.
 
-@academic[rule_plain:If $a > 0$, the parabola opens upward. The quadratic is positive on the outer intervals $(-\\infty, r_1)$ and $(r_2, \\infty)$, and negative on the inner interval $(r_1, r_2)$.]@
+`,
+  contentAfterRule1: `
 
 The expression dips below zero between the roots and rises above zero outside them.
 
@@ -401,8 +410,6 @@ To solve $x^2 - 5x + 4 \\leq 0$ instead, select the interval where the expressio
     title: `Solving When the Discriminant Is Zero`,
     content: `When $\\Delta = 0$, the quadratic has a single repeated root $r = -\\frac{b}{2a}$, and the expression factors as $a(x - r)^2$.
 
-@academic[rule_plain:The square $(x - r)^2$ is non-negative for all real $x$ and equals zero only at $x = r$. The sign of the entire expression is therefore determined by $a$ alone, except at the single point $x = r$ where the expression is zero.]@
-
 If $a > 0$: the expression is positive everywhere except at $x = r$, where it is zero. The inequality $ax^2 + bx + c > 0$ is satisfied by all $x \\neq r$, and the solution is $(-\\infty, r) \\cup (r, \\infty)$. The non-strict version $ax^2 + bx + c \\geq 0$ is satisfied by every real number: $(-\\infty, \\infty)$.
 
 @academic[pitfall,aside:true,width:35%:Missing the root in a non-strict inequality
@@ -423,7 +430,7 @@ The same perfect square settles questions that do not look like inequalities at 
 
   obj5: {
     title: `Solving When the Discriminant Is Negative`,
-    content: `@academic[rule_plain:When $\\Delta < 0$, the quadratic has no real roots. It never equals zero and never changes sign. The sign of the expression for every real $x$ is the sign of the leading coefficient $a$.]@
+    content: `
 
 If $a > 0$: the expression is positive everywhere. The inequality $ax^2 + bx + c > 0$ (or $\\geq 0$) is satisfied by every real number, and the solution is $(-\\infty, \\infty)$. The inequality $ax^2 + bx + c < 0$ (or $\\leq 0$) has no solution.
 
@@ -779,6 +786,7 @@ const schemas = {
 
   return {
   props: {
+    pageTheorems,
     pitfallData,
     signChartProcedure,
     demoUnits,
@@ -801,7 +809,9 @@ const schemas = {
 }
    }
 
-   export default function QuadraticInequalitiesPage({ pitfallData, signChartProcedure,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+   export default function QuadraticInequalitiesPage({ pageTheorems,  pitfallData, signChartProcedure,
   seoData,
   sectionsContent,
   introContent,
@@ -923,6 +933,8 @@ $$ax^2 + bx + c > 0$$]@`,
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-quadratic-sign'} id="quadratic-sign" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule1,
                   <div key={'unit-positive'} dangerouslySetInnerHTML={{ __html: demoUnits.positive }} />,
           `The two-root case is the only one where the answer is a genuine interval with two endpoints.`,
         ]

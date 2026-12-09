@@ -762,7 +762,16 @@ const skillsToLearn = {
   hub: { href: "/probability/methods", label: "All probability methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/probability/models/coin-toss')
 
   const keyWords = [
     "coin toss probability model",
@@ -1130,7 +1139,8 @@ At this level, the model organizes outcomes into meaningful groups without assig
       content:`
 To complete the coin toss model, probabilities are assigned to the two outcomes.
 
-@academic[rule_axiom_plain:Each outcome is given a number between 0 and 1, representing how likely it is to occur, with the total probability equal to 1.]@
+`,
+  contentAfterRule1: `
 
 In many cases, the probabilities are chosen symmetrically, assigning the same value to both outcomes.  
 However, the model does not require symmetry — unequal probabilities are equally valid and define a different model.
@@ -1447,6 +1457,7 @@ $$P(5 \\text{ heads}) = \\frac{252}{1024} \\approx 0.246$$`, `The count is not $
 
   return {
     props: {
+      pageTheorems,
     pitfallData,
     demoUnits,
     conceptIntroFigures,
@@ -1468,7 +1479,9 @@ $$P(5 \\text{ heads}) = \\frac{252}{1024} \\approx 0.246$$`, `The count is not $
   }
 }
 
-export default function CoinTossPage({ pitfallData,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+
+export default function CoinTossPage({ pageTheorems,  pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -1595,6 +1608,8 @@ Events can also be described toss by toss. "Heads on the first toss" holds for t
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-axiom-nonnegativity'} id="axiom-nonnegativity" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule1,
           `
 A biased coin with $P(H) = p$ still keeps one symmetry. Tossed twice, it gives HH with probability $p^2$ and TT with probability $(1 - p)^2$, and these differ whenever $p \\neq \\frac{1}{2}$. The two mixed sequences behave differently: HT has probability $p(1 - p)$ and TH has probability $(1 - p)p$, the same number for every value of $p$.`,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to solve coin toss probability problems](!/probability/methods/coin-problems) →@`,

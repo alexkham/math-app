@@ -34,7 +34,15 @@ const hubMeta = {
 const fm_obj4Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Identity","features":[{"id":"c1","name":"Formula","type":"text"},{"id":"c2","name":"Example","type":"text"}],"items":[{"id":"r1","name":"Cassini's identity","values":{"c1":"Fₙ₋₁ · Fₙ₊₁ − Fₙ² = (−1)ⁿ","c2":"n = 6: 5·13 − 64 = 1"}},{"id":"r2","name":"Sum of first n terms","values":{"c1":"Σₖ₌₁ⁿ Fₖ = Fₙ₊₂ − 1","c2":"F₁+…+F₅ = 1+1+2+3+5 = 12 = F₇ − 1"}},{"id":"r3","name":"Sum of squares","values":{"c1":"Σₖ₌₁ⁿ Fₖ² = Fₙ · Fₙ₊₁","c2":"F₁²+…+F₅² = 1+1+4+9+25 = 40 = 5·8"}},{"id":"r4","name":"Divisibility ([GCD](!/arithmetic/divisibility/gcd))","values":{"c1":"gcd(Fₘ, Fₙ) = F$_{gcd(m, n)}$","c2":"gcd(F₆, F₉) = gcd(8, 34) = 2 = F₃"}},{"id":"r5","name":"Zeckendorf's theorem","values":{"c1":"every positive integer is uniquely a sum of non-consecutive Fibonacci numbers","c2":"30 = 21 + 8 + 1 = F₈ + F₆ + F₁"}}]};
 
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/sequences/fibonacci')
 
   const keyWords = [
   "fibonacci sequence",
@@ -323,12 +331,8 @@ The two roots are related: $\\phi + \\psi = 1$ and $\\phi \\cdot \\psi = -1$. Si
   },
   obj3: {
     title: `Binet's Formula`,
-    content: `Despite its recursive definition, the Fibonacci sequence has an explicit closed-form expression:
-
-@academic[formula_callout:Binet&apos;s Formula
-$$F_n = \\frac{\\phi^n - \\psi^n}{\\sqrt{5}}$$
-/algebra/formulas#binets_formula]@
-
+    content: `Despite its recursive definition, the Fibonacci sequence has an explicit closed-form expression:`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
@@ -351,39 +355,23 @@ obj4: {
     title: `Identities and Properties`,
     content: `The Fibonacci sequence satisfies a network of algebraic identities. Several of the most fundamental are collected here.
 
-**Cassini's identity** relates three consecutive Fibonacci numbers:
-
-@academic[formula_callout:Cassini&apos;s Identity
-$$F_{n-1} F_{n+1} - F_n^2 = (-1)^n$$
-/algebra/formulas#cassinis_identity]@
-
-
+**Cassini's identity** relates three consecutive Fibonacci numbers:`,
+  contentAfterRule2: `
 The product of the neighbors minus the square of the middle term alternates between $+1$ and $-1$. For $n = 6$: $F_5 \\cdot F_7 - F_6^2 = 5 \\cdot 13 - 8^2 = 65 - 64 = 1$.
 
 Read as areas, the identity compares a rectangle with sides $F_{n-1}$ and $F_{n+1}$ against a square with side $F_n$. Their areas always differ by exactly one unit square: for $n = 6$ the rectangle is larger, and for $n = 5$ the square is, since $3 \\cdot 8 - 5^2 = 24 - 25 = -1$. As $n$ grows, both shapes grow without bound, while the difference stays a single square.
 
-**Sum of the first n Fibonacci numbers:**
-
-@academic[formula_callout:Sum of Fibonacci Numbers
-$$\\sum_{k=1}^{n} F_k = F_{n+2} - 1$$
-/algebra/formulas#sum_of_fibonacci_numbers]@
-
+**Sum of the first n Fibonacci numbers:**`,
+  contentAfterRule2AfterRule3: `
 The running total always lands one short of a Fibonacci number two positions ahead.
 
 **Sum of squares:**
 
-@academic[formula_callout:Sum of Squared Fibonacci Numbers
-$$\\sum_{k=1}^{n} F_k^2 = F_n \\cdot F_{n+1}$$
-/algebra/formulas#sum_of_squared_fibonacci_numbers]@
 
 The sum of the first $n$ squared Fibonacci numbers equals the product of $F_n$ and $F_{n+1}$.
 
-**Divisibility:** $\\gcd(F_m, F_n) = F_{\\gcd(m,n)}$. The greatest common divisor of two Fibonacci numbers is itself a Fibonacci number, indexed by the GCD of the original indices. This connects the multiplicative structure of the Fibonacci sequence to the [GCD](!/arithmetic/divisibility/gcd) of ordinary integers.
-
-@academic[formula_callout:Fibonacci GCD Identity
-$$\\gcd(F_m, F_n) = F_{\\gcd(m,n)}$$
-/algebra/formulas#fibonacci_gcd_identity]@
-
+**Divisibility:** $\\gcd(F_m, F_n) = F_{\\gcd(m,n)}$. The greatest common divisor of two Fibonacci numbers is itself a Fibonacci number, indexed by the GCD of the original indices. This connects the multiplicative structure of the Fibonacci sequence to the [GCD](!/arithmetic/divisibility/gcd) of ordinary integers.`,
+  contentAfterRule2AfterRule3AfterRule4: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
@@ -393,8 +381,8 @@ Reading $\\gcd(F_{12}, F_{18})$ as $\\gcd(12, 18) = 6$ stops halfway: $6$ does n
 
 The identity works on two levels at once. On the left, the GCD is taken of two Fibonacci numbers, which are values in the sequence; on the right, it is taken of their positions $m$ and $n$, and the result is used as a position again. For example, $\\gcd(F_6, F_9) = \\gcd(8, 34) = 2 = F_3$.
 
-@academic[rule_theorem:Zeckendorf's theorem
-every positive integer can be represented as a sum of non-consecutive Fibonacci numbers, and this representation is unique.]@
+`,
+  contentAfterRule2AfterRule3AfterRule4AfterRule5: `
 
 For example, $30 = 21 + 8 + 1 = F_8 + F_6 + F_1$.`,
     before: ``,
@@ -411,17 +399,10 @@ $$L_1 = 1, \\quad L_2 = 3, \\quad L_n = L_{n-1} + L_{n-2} \\quad (n \\geq 3)$$
 
 The first terms are $1, 3, 4, 7, 11, 18, 29, 47, 76, 123, \\ldots$. The growth rate is identical to Fibonacci — the ratio of consecutive Lucas numbers also converges to $\\phi$ — but the specific values differ.
 
-The two sequences are tightly linked. The relationship $L_n = F_{n-1} + F_{n+1}$ expresses each Lucas number as the sum of the Fibonacci neighbors flanking it. For $n = 5$: $L_5 = F_4 + F_6 = 3 + 8 = 11$.
-
-@academic[formula_callout:Lucas-Fibonacci Relation
-$$L_n = F_{n-1} + F_{n+1}$$
-/algebra/formulas#lucas-fibonacci_relation]@
-
+The two sequences are tightly linked. The relationship $L_n = F_{n-1} + F_{n+1}$ expresses each Lucas number as the sum of the Fibonacci neighbors flanking it. For $n = 5$: $L_5 = F_4 + F_6 = 3 + 8 = 11$.`,
+  contentAfterRule6: `
 The Binet analogue for Lucas numbers is:
 
-@academic[formula_callout:Lucas Binet Formula
-$$L_n = \\phi^n + \\psi^n$$
-/algebra/formulas#lucas_binet_formula]@
 
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
@@ -698,6 +679,7 @@ $$F_3 = \\frac{(2 + \\sqrt{5}) - (2 - \\sqrt{5})}{\\sqrt{5}} = \\frac{2\\sqrt{5}
 
    return {
   props:{
+    pageTheorems,
     formulaSummaryData,
       binetApply,
     pitfallData,
@@ -722,7 +704,9 @@ $$F_3 = \\frac{(2 + \\sqrt{5}) - (2 - \\sqrt{5})}{\\sqrt{5}} = \\frac{2\\sqrt{5}
 
 const theoremTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' }
 
-export default function FibonacciSequencePage({ formulaSummaryData,binetApply,  pitfallData,seoData, sectionsContent, introContent, obj4Table, capstoneTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function FibonacciSequencePage({ pageTheorems,  formulaSummaryData,binetApply,  pitfallData,seoData, sectionsContent, introContent, obj4Table, capstoneTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -855,6 +839,8 @@ Taking the 10th entry of $0, 1, 1, 2, 3, 5, 8, 13, 21, 34, \\ldots$ as $F_{10}$ 
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-binet-formula'} id="binet-formula" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule1,
           <div key={'unit-binet'} dangerouslySetInnerHTML={{ __html: demoUnits.binet }} />,
           `Growth per step is the factor φ ≈ 1.618, the same φ the ratios converge to.`,
           <DiagramFrame
@@ -875,6 +861,14 @@ Taking the 10th entry of $0, 1, 1, 2, 3, 5, 8, 13, 21, 34, \\ldots$ as $F_{10}$ 
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-cassini-identity'} id="cassini-identity" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule2,
+          <Theorem key={'thm-fibonacci-sums'} id="fibonacci-sums" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule2AfterRule3,
+          <Theorem key={'thm-fibonacci-gcd'} id="fibonacci-gcd" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule2AfterRule3AfterRule4,
+          <Theorem key={'thm-zeckendorf-theorem'} id="zeckendorf-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule2AfterRule3AfterRule4AfterRule5,
           <DiagramFrame
             key={'feature-matrix-fibonacci-identities-properties-matrix'}
             id="fibonacci-identities-properties-matrix"
@@ -892,6 +886,8 @@ Taking the 10th entry of $0, 1, 1, 2, 3, 5, 8, 13, 21, 34, \\ldots$ as $F_{10}$ 
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-lucas-fibonacci'} id="lucas-fibonacci" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule6,
         ]
     },
     {

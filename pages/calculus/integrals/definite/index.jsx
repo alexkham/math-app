@@ -76,7 +76,14 @@ const skillsToLearn = {
   hub: { href: "/calculus/integrals/techniques", label: "All integration techniques" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/calculus/integrals/definite')
 const keyWords = [
   "definite integral",
   "definite integral definition",
@@ -388,8 +395,6 @@ As $n \\to \\infty$ and the rectangles become infinitely thin, the Riemann sum a
 @academic[formula_callout:The Riemann Sum Construction
 $$\\int_a^b f(x)\\, dx = \\lim_{n \\to \\infty} \\sum_{i=1}^{n} f(x_i^*) \\Delta x$$]@
 
-@academic[rule_theorem_plain:The choice of sample points—left endpoints, right endpoints, midpoints—affects individual Riemann sums but not the limit, provided $f$ is integrable.]@
-
 
 Filling a curved region with simpler shapes of known area is far older than the integral sign. Greek geometers did it by what is now called the method of exhaustion: pieces are added until the region left over is smaller than any given amount, and a proposed value is confirmed by showing that the area can be neither larger nor smaller than it. A Riemann sum does the same with thin rectangles, and the limit replaces the two-sided argument with a single step.
 `,
@@ -482,12 +487,8 @@ Computing $\\int_a^b |f(x)|\\, dx$ starts with the zeros of $f$ in $[a, b]$. Bet
     content: `
 Definite integrals satisfy several fundamental properties.
 
-**Additivity over intervals:**
-
-@academic[formula_callout:Additivity Over Intervals
-$$\\int_a^b f(x)\\, dx + \\int_b^c f(x)\\, dx = \\int_a^c f(x)\\, dx$$
-/calculus/formulas#additivity_over_intervals]@
-
+**Additivity over intervals:**`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all integral formulas
 /calculus/formulas]@
 
@@ -515,11 +516,8 @@ $$\\int_a^a f(x)\\, dx = 0$$
 @academic[formulas_link:Browse all integral formulas
 /calculus/formulas]@
 
-**Comparison:** If $f(x) \\leq g(x)$ on $[a, b]$, then
-
-@academic[formula_callout:Properties of Definite Integrals
-$$\\int_a^b f(x)\\, dx \\leq \\int_a^b g(x)\\, dx$$]@
-`,
+**Comparison:** If $f(x) \\leq g(x)$ on $[a, b]$, then`,
+  contentAfterRule1AfterRule3: ``,
     before: ``,
     after: ``,
     link: ``
@@ -527,18 +525,8 @@ $$\\int_a^b f(x)\\, dx \\leq \\int_a^b g(x)\\, dx$$]@
   obj5: {
     title: `Linearity`,
     content: `
-Definite integrals respect addition and scalar multiplication.
-
-**Sum rule:**
-
-@academic[formula_callout:Linearity
-$$\\int_a^b [f(x) + g(x)]\\, dx = \\int_a^b f(x)\\, dx + \\int_a^b g(x)\\, dx$$]@
-
-**Constant multiple rule:**
-
-@academic[formula_callout:Linearity
-$$\\int_a^b c \\cdot f(x)\\, dx = c \\int_a^b f(x)\\, dx$$]@
-
+Definite integrals respect addition and scalar multiplication.`,
+  contentAfterRule2: `
 @academic[pitfall,aside:true,width:35%:Integrating a product factor by factor
 Splitting $\\int_0^1 x \\cdot x\\, dx$ into $\\int_0^1 x\\, dx \\cdot \\int_0^1 x\\, dx$ gives $\\frac{1}{2} \\cdot \\frac{1}{2} = \\frac{1}{4}$. Linearity covers sums and constant factors only; $\\int_0^1 x^2\\, dx = \\frac{1}{3}$.
 [Read more](!#pitfall-integrating-a-product-factor-by-factor)]@
@@ -554,11 +542,8 @@ These [rules](!/calculus/integrals/rules) allow complex integrands to be broken 
     content: `
 Direct computation via Riemann sums is tedious. The Fundamental Theorem of Calculus provides the shortcut.
 
-If $F$ is any antiderivative of $f$—meaning $F'(x) = f(x)$—then:
-
-@academic[formula_callout:Computing Definite Integrals
-$$\\int_a^b f(x)\\, dx = F(b) - F(a)$$]@
-
+If $F$ is any antiderivative of $f$—meaning $F'(x) = f(x)$—then:`,
+  contentAfterRule4: `
 @academic[pitfall,aside:true,width:35%:Dropping the lower-limit term
 Assuming $F(0) = 0$ in $\\int_0^{\\pi} \\sin x\\, dx = \\left[-\\cos x\\right]_0^{\\pi}$ gives $-\\cos \\pi = 1$. But $F(0) = -\\cos 0 = -1$, so the integral is $1 - (-1) = 2$.
 [Read more](!#pitfall-dropping-the-lower-limit-term)]@
@@ -905,6 +890,7 @@ const schemas = {
 
     return {
       props: {
+        pageTheorems,
     formulaSummaryData,
     pitfallData,
     demoUnits,
@@ -926,7 +912,9 @@ const schemas = {
     }
 
    }
-export default function PageTemplate({ formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj1Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
+
+export default function PageTemplate({ pageTheorems,  formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj1Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -984,7 +972,12 @@ $$S_n = \\sum_{i=1}^{n} f(x_i^*) \\Delta x$$]@`,
           `As $n \\to \\infty$ and the rectangles become infinitely thin, the Riemann sum approaches the definite integral:`,
           `@academic[formula_callout:The Riemann Sum Construction
 $$\\int_a^b f(x)\\, dx = \\lim_{n \\to \\infty} \\sum_{i=1}^{n} f(x_i^*) \\Delta x$$]@`,
-          `@academic[rule_theorem_plain:The choice of sample points—left endpoints, right endpoints, midpoints—affects individual Riemann sums but not the limit, provided $f$ is integrable.]@`,
+          `@academic[fact,id:sample-points-do-not-matter:The sample points do not change the integral
+Left sums and right sums give different numbers, so the choice seems to matter. An integrable function is one whose Riemann sums approach one number however the sample points are chosen, as the subintervals shrink. So left, right and midpoint sums all tend to the same integral, even though each finite sum differs.
+---
+builton: Riemann sum | /calculus/definitions#riemann_sum
+builton: Definite integral | /calculus/definitions#definite_integral
+summary: Left, right or midpoint: same limit for an integrable $f$.]@`,
         ],
         footer: `So $\\int_0^3 x^2\\, dx = 9$.`,
       },
@@ -1061,6 +1054,10 @@ $$\\int_a^b f(x)\\, dx = \\lim_{n \\to \\infty} \\sum_{i=1}^{n} f(x_i^*) \\Delta
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-additivity-over-intervals'} id="additivity-over-intervals" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule1,
+          <Theorem key={'thm-integral-comparison'} id="integral-comparison" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule1AfterRule3,
         ]
     },
     {
@@ -1069,6 +1066,8 @@ $$\\int_a^b f(x)\\, dx = \\lim_{n \\to \\infty} \\sum_{i=1}^{n} f(x_i^*) \\Delta
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-definite-integral-linearity'} id="definite-integral-linearity" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule2,
         ]
     },
     {
@@ -1077,6 +1076,8 @@ $$\\int_a^b f(x)\\, dx = \\lim_{n \\to \\infty} \\sum_{i=1}^{n} f(x_i^*) \\Delta
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-ftc-part-2'} id="ftc-part-2" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule4,
                   <div key={'unit-ftc'} dangerouslySetInnerHTML={{ __html: demoUnits.ftc }} />,
           `This is why antiderivatives, not rectangles, do the computing in practice.`,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to evaluate a definite integral with the Fundamental Theorem](!/calculus/integrals/techniques/definite-integrals-ftc) →@`,

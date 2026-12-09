@@ -57,7 +57,15 @@ const skillsToLearn = {
   hub: { href: "/algebra/methods", label: "All algebra methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/roots')
 const keyWords = [
   'roots algebra',
   'radicals math',
@@ -388,7 +396,8 @@ When both roots are needed, write $\\pm\\sqrt{25} = \\pm 5$ explicitly. This not
 
 Odd-index roots have no such ambiguity.
 
-@academic[rule_theorem_plain:Every real number has exactly one real cube root, one real fifth root, and so on.]@
+`,
+  contentAfterRule4: `
 
 The principal root is simply that unique value.
 
@@ -438,12 +447,8 @@ $$\\sqrt[n]{a} = a^{1/n}$$
 /algebra/formulas#radical_to_exponent_conversion]@
 
 @academic[formulas_link:Browse all algebra formulas
-/algebra/formulas]@
-
-@academic[formula_callout:Power Rule (Radicals)
-$$\\sqrt[n]{a^m} = a^{m/n}$$
-/algebra/formulas#power_rule_radicals]@
-
+/algebra/formulas]@`,
+  contentAfterRule5: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
@@ -461,36 +466,28 @@ $$\\sqrt[3]{8^2} = 8^{2/3} = \\left(\\sqrt[3]{8}\\right)^2 = 2^2 = 4$$]@`,
     title: `Rules for Radicals`,
     content: `Radicals follow specific rules that enable simplification and combination.
 
-The product rule allows a radical of a product to split:
-
-@academic[formula_callout:Product Rule (Radicals)
-$$\\sqrt[n]{ab} = \\sqrt[n]{a} \\cdot \\sqrt[n]{b}$$
-/algebra/formulas#product_rule_radicals]@
-
+The product rule allows a radical of a product to split:`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
-The quotient rule does the same for division:
-
-@academic[formula_callout:Quotient Rule (Radicals)
-$$\\sqrt[n]{\\frac{a}{b}} = \\frac{\\sqrt[n]{a}}{\\sqrt[n]{b}}$$
-/algebra/formulas#quotient_rule_radicals]@
-
+The quotient rule does the same for division:`,
+  contentAfterRule1AfterRule2: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
-Nested radicals combine by multiplying indices:
-
-@academic[formula_callout:Nested Radicals
-$$\\sqrt[m]{\\sqrt[n]{a}} = \\sqrt[mn]{a}$$
-/algebra/formulas#nested_radicals]@
-
+Nested radicals combine by multiplying indices:`,
+  contentAfterRule1AfterRule2AfterRule3: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
 These rules work when the indices match and when the radicands satisfy certain conditions.
 
-@academic[rule_plain:Even-index roots require non-negative radicands in the real number system — a restriction detailed in [properties of radicals](!/algebra/roots/properties).]@
+@academic[fact,id:even-root-nonnegative-radicand-alg:Even roots need a nonnegative radicand
+Roots of negative numbers look like they should work the way cube roots do. An even power of a real number is never negative, so no real number raised to an even power gives a negative result. $\\sqrt{-4}$ has no real value.
+---
+builton: Radical | /algebra/definitions#radical
+summary: $\\sqrt[n]{a}$, $n$ even, needs $a \\geq 0$.]@
 
 @academic[pitfall,aside:true,width:35%:Splitting a root over a sum
 Taking $\\sqrt{9 + 16}$ term by term gives $\\sqrt{9} + \\sqrt{16} = 3 + 4 = 7$. The rules cover products and quotients only; the radicand is added first: $\\sqrt{9 + 16} = \\sqrt{25} = 5$.
@@ -515,7 +512,11 @@ $$\\sqrt{72} = \\sqrt{36 \\cdot 2} = 6\\sqrt{2}$$]@
 
 The factor 36 is a perfect square and comes out; the factor 2 remains.
 
-@academic[rule_plain:Radicals can be added or subtracted only when they are like radicals — same index and same radicand.]@
+@academic[fact,id:only-like-radicals-add:Only like radicals combine
+Since roots multiply under one radical, they might seem to add under one too. $a\\sqrt{2} + b\\sqrt{2} = (a + b)\\sqrt{2}$ is the distributive law. $\\sqrt{2} + \\sqrt{3}$ has no common factor to pull out, and it is not $\\sqrt{5}$: $1.414 + 1.732 \\neq 2.236$.
+---
+builton: Like radicals | /algebra/definitions#like_radicals
+summary: $\\sqrt{2} + \\sqrt{3}$ does not simplify.]@
 
 @academic[formula_callout:Simplifying and Operating
 $$3\\sqrt{5} + 7\\sqrt{5} = 10\\sqrt{5}$$]@
@@ -902,6 +903,7 @@ $$= \\sqrt{25} = 5$$`, `An expression such as $\\sqrt{x^2 + 9}$ stays as it is; 
 
    return {
   props: {
+    pageTheorems,
     formulaSummaryData,
     pitfallData,
     faqQuestions,
@@ -931,7 +933,9 @@ $$= \\sqrt{25} = 5$$`, `An expression such as $\\sqrt{x^2 + 9}$ stays as it is; 
 
 const figureTheme = { title: '#06357A', parentBg: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
-export default function RootsAndRadicalsPage({ formulaSummaryData, pitfallData,faqQuestions, rootsSubtreeOutline, radicalFunctionCases,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function RootsAndRadicalsPage({ pageTheorems,  formulaSummaryData, pitfallData,faqQuestions, rootsSubtreeOutline, radicalFunctionCases,
   seoData,
   sectionsContent,
   introContent,
@@ -1038,6 +1042,8 @@ $$\\sqrt[4]{81} = 3 \\quad \\text{because} \\quad 3^4 = 81$$]@`,
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-odd-root-unique'} id="odd-root-unique" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule4,
           <div key={'unit-principal'} dangerouslySetInnerHTML={{ __html: demoUnits.principal }} />,
           `To get both solutions of x² = 25, write x = ±√25 explicitly.`,
         ]
@@ -1065,6 +1071,8 @@ $$\\sqrt[4]{81} = 3 \\quad \\text{because} \\quad 3^4 = 81$$]@`,
             current={'/algebra/roots'}
           />,
           sectionsContent.obj4.content,
+          <Theorem key={'thm-rational-exponent-two-forms'} id="rational-exponent-two-forms" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule5,
           <DiagramFrame
             key={'feature-matrix-roots-radical-exponent-notation-matrix'}
             id="roots-radical-exponent-notation-matrix"
@@ -1083,6 +1091,12 @@ $$\\sqrt[4]{81} = 3 \\quad \\text{because} \\quad 3^4 = 81$$]@`,
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-radical-product-rule'} id="radical-product-rule" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule1,
+          <Theorem key={'thm-radical-quotient-rule'} id="radical-quotient-rule" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule1AfterRule2,
+          <Theorem key={'thm-nested-radicals'} id="nested-radicals" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule1AfterRule2AfterRule3,
           <DiagramFrame
             key={'feature-matrix-roots-rules-radicals-matrix'}
             id="roots-rules-radicals-matrix"

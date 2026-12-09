@@ -986,7 +986,15 @@ const skillsToLearn = {
   hub: { href: "/trigonometry/methods", label: "All trigonometry methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/trigonometry/sines-cosines-law')
 
   const keyWords=[
     'law of sines',
@@ -1387,12 +1395,8 @@ The six geometric subcases — four for an acute $A$ and two for an obtuse $A$ �
   },
   obj5: {
     title: `The Law of Cosines`,
-    content: `The Law of Cosines relates the three sides of a triangle to the cosine of one of its angles:
-
-@academic[formula_callout:Law of Cosines
-$$c^2 = a^2 + b^2 - 2ab\\cos C$$
-/trigonometry/formulas#law_of_cosines]@
-
+    content: `The Law of Cosines relates the three sides of a triangle to the cosine of one of its angles:`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all trigonometry formulas
 /trigonometry/formulas]@
 
@@ -1490,12 +1494,8 @@ Any other combination of three pieces of information (out of three sides and thr
   },
   obj8: {
     title: `Area of a Triangle Using Trigonometry`,
-    content: `The standard area formula $A = \\frac{1}{2} \\times \\text{base} \\times \\text{height}$ requires knowing the height, which is often not directly given. Trigonometry provides an alternative that uses two sides and the included angle:
-
-@academic[formula_callout:Triangle Area - SAS
-$$A = \\frac{1}{2}ab\\sin C$$
-/trigonometry/formulas#triangle_area_-_sas]@
-
+    content: `The standard area formula $A = \\frac{1}{2} \\times \\text{base} \\times \\text{height}$ requires knowing the height, which is often not directly given. Trigonometry provides an alternative that uses two sides and the included angle:`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all trigonometry formulas
 /trigonometry/formulas]@
 
@@ -1528,12 +1528,8 @@ Compute the semi-perimeter:
 @academic[formula_callout:Heron&apos;s Formula
 $$s = \\frac{a + b + c}{2}$$]@
 
-Then the area is:
-
-@academic[formula_callout:Herons Formula
-$$A = \\sqrt{s(s-a)(s-b)(s-c)}$$
-/trigonometry/formulas#herons_formula]@
-
+Then the area is:`,
+  contentAfterRule3: `
 @academic[formulas_link:Browse all trigonometry formulas
 /trigonometry/formulas]@
 
@@ -1853,6 +1849,7 @@ The Law of Sines and the Law of Cosines are those tools. Together, they provide 
 
    return {
       props:{
+        pageTheorems,
     proofStepsData,
     formulaSummaryData,
     pitfallData,
@@ -1881,7 +1878,9 @@ The Law of Sines and the Law of Cosines are those tools. Together, they provide 
 
 const figureTheme = { title: '#06357A', parentBg: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
-export default function SinesCosinesLawPage({ proofStepsData, formulaSummaryData, pitfallData,heronAnatomy, lawChoiceCases, 
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function SinesCosinesLawPage({ pageTheorems,  proofStepsData, formulaSummaryData, pitfallData,heronAnatomy, lawChoiceCases, 
   seoData,
   sectionsContent,
   introContent,
@@ -1932,9 +1931,7 @@ $$h = b\\sin A \\quad \\text{and} \\quad h = a\\sin B$$]@`,
         statement: `The [law of sines](!/trigonometry/definitions#law_of_sines) states that in any triangle each side divided by the sine of its opposite angle gives the same value: $\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C}$.`,
         formula: [
           `The Law of Sines states that in any triangle, the ratio of each side to the sine of its opposite angle is constant:`,
-          `@academic[formula_callout:Law of Sines
-$$\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C}$$
-/trigonometry/formulas#law_of_sines]@`,
+          <Theorem key={'thm-law-of-sines'} id="law-of-sines" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `@academic[formulas_link:Browse all trigonometry formulas
 /trigonometry/formulas]@`,
           `Equivalently, the sines are proportional to their opposite sides:`,
@@ -2044,6 +2041,8 @@ $$\\frac{\\sin A}{a} = \\frac{\\sin B}{b} = \\frac{\\sin C}{c}$$]@`,
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-law-of-cosines'} id="law-of-cosines" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule1,
           <DiagramFrame
             key={'proof-steps-law-of-cosines-derivation-steps'}
             id="law-of-cosines-derivation-steps"
@@ -2092,6 +2091,8 @@ $$\\frac{\\sin A}{a} = \\frac{\\sin B}{b} = \\frac{\\sin C}{c}$$]@`,
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-triangle-area-sas'} id="triangle-area-sas" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule2,
           <div key={'unit-areaSAS'} dangerouslySetInnerHTML={{ __html: demoUnits.areaSAS }} />,
           `Because $\\sin C$ peaks at $90°$, two fixed sides enclose the most area when they meet at a right angle.`,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to find the area of a triangle with trigonometry](!/trigonometry/methods/triangle-area) →@`,
@@ -2103,6 +2104,8 @@ $$\\frac{\\sin A}{a} = \\frac{\\sin B}{b} = \\frac{\\sin C}{c}$$]@`,
         link:sectionsContent.obj9.link,
         content:[
           sectionsContent.obj9.content,
+          <Theorem key={'thm-heron-formula'} id="heron-formula" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj9.contentAfterRule3,
           <DiagramFrame
             key={'feature-matrix-sines-cosines-law-heron-apos-matrix'}
             id="sines-cosines-law-heron-apos-matrix"

@@ -997,7 +997,16 @@ const skillsToLearn = {
   hub: { href: "/probability/methods", label: "All probability methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/probability/total-probability')
 
   const keyWords = [
     'total probability',
@@ -1488,12 +1497,8 @@ Now we formalize the phenomenon described in the previous sections.
 
 If an event A can occur through several disjoint cases B₁, B₂, ..., Bₙ that cover the entire sample space, then the probability of A is the sum of its probability within each case, weighted by the probability of that case occurring.
 
-**The formula:**
-
-@academic[formula_callout:Law of Total Probability
-$$P(A) = P(A | B₁)·P(B₁) + P(A | B₂)·P(B₂) + ... + P(A | Bₙ)·P(Bₙ)$$
-/probability/formulas#law_of_total_probability]@
-
+**The formula:**`,
+  contentAfterRule2: `
 Or using summation notation:
 
 @academic[formula_callout:Law of Total Probability
@@ -1518,8 +1523,6 @@ This is the form shown above, used when you have a finite or countable number of
 
 When the partition becomes continuous (like a range of values), the sum becomes an integral:
 
-@academic[formula_callout:The Law of Total Probability
-$$P(A) = ∫ P(A | B=b)·f(b) db$$]@
 
 where $f(b)$ is the probability density of the conditioning variable.
 
@@ -1721,20 +1724,13 @@ Total probability and the chain rule work together but serve different purposes.
 
 **Chain rule: multiply along a path**
 
-The chain rule breaks a joint probability into a sequence of conditional steps:
-
-@academic[formula_callout:Multiplication Rule
-$$P(A ∩ B) = P(A | B)·P(B)$$
-/probability/formulas#multiplication_rule]@
-
+The chain rule breaks a joint probability into a sequence of conditional steps:`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
 Or for longer sequences:
 
-@academic[formula_callout:Chain Rule
-$$P(A ∩ B ∩ C) = P(A | B ∩ C)·P(B | C)·P(C)$$
-/probability/formulas#chain_rule]@
 
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
@@ -1776,12 +1772,8 @@ Together, they form the computational foundation for Bayes' theorem. Bayes uses 
       content:`
 Bayes' theorem cannot exist without total probability. They're inseparable.
 
-**Bayes' theorem:**
-
-@academic[formula_callout:Bayes Theorem
-$$P(Bᵢ | A) = P(A | Bᵢ)·P(Bᵢ) / P(A)$$
-/probability/formulas#bayes_theorem]@
-
+**Bayes' theorem:**`,
+  contentAfterRule3: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -1805,7 +1797,8 @@ $$P(Bᵢ | A) = P(A | Bᵢ)·P(Bᵢ) / [∑ P(A | Bⱼ)·P(Bⱼ)]$$
 /probability/formulas#bayes_theorem]@
 
 @academic[formulas_link:Browse all probability formulas
-/probability/formulas]@`,
+/probability/formulas]@
+`,
       afterProof: `**Why this matters:**
 
 The numerator uses the chain rule for one specific case.
@@ -2126,6 +2119,7 @@ This structure also sets the stage for Bayes' theorem. Bayes reverses conditiona
 
   return {
     props: {
+      pageTheorems,
     proofStepsData2,
     proofStepsData,
     formulaSummaryData,
@@ -2152,7 +2146,9 @@ This structure also sets the stage for Bayes' theorem. Bayes reverses conditiona
   }
 }
 
-export default function TotalProbabilityPage({ proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+
+export default function TotalProbabilityPage({ pageTheorems,  proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -2297,6 +2293,8 @@ export default function TotalProbabilityPage({ proofStepsData2, proofStepsData, 
         link:'',
         content:[
           sectionsContent.law.content,
+          <Theorem key={'thm-total-probability'} id="total-probability" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.law.contentAfterRule2,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to use the law of total probability](!/probability/methods/total-probability) →@`,
         ]
     },
@@ -2366,6 +2364,8 @@ export default function TotalProbabilityPage({ proofStepsData2, proofStepsData, 
         link:'',
         content:[
           sectionsContent.chain.content,
+          <Theorem key={'thm-multiplication-rule'} id="multiplication-rule" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.chain.contentAfterRule1,
         ]
     },
     {
@@ -2374,6 +2374,8 @@ export default function TotalProbabilityPage({ proofStepsData2, proofStepsData, 
         link:'',
         content:[
           sectionsContent.bayes.content,
+          <Theorem key={'thm-bayes-theorem'} id="bayes-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.bayes.contentAfterRule3,
           <DiagramFrame
             key={'proof-steps-total-probability-bayes-denominator-steps'}
             id="total-probability-bayes-denominator-steps"

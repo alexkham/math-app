@@ -70,7 +70,16 @@ const skillsToLearn = {
   hub: { href: "/probability/methods", label: "All probability methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/probability/probability-function/pdf')
 const keyWords = [
   "probability density function",
   "PDF probability",
@@ -241,12 +250,8 @@ The PDF is the continuous analog of mass in the discrete case. Where mass concen
     parentHref:`/probability`,
     parentLabel:`Probability`,
     content: `@academic[formula_callout:Notation
-$$f_X(x)$$]@
-
-@academic[formula_callout:Probability of Interval Continuous
-$$P(a \\leq X \\leq b) = \\int_a^b f_X(x)dx$$
-/probability/formulas#probability_of_interval_continuous]@
-
+$$f_X(x)$$]@`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -308,12 +313,8 @@ When computing $P(X \\in A)$ for some set $A$, only integrate over the intersect
     content: `
 Every valid PDF must satisfy two non-negotiable rules. Just like the [PMF](!/probability/probability-function/pmf#3) in the discrete case, the PDF must obey the same foundational constraints.
 
-## Axiom 1: Non-Negativity
-
-@academic[formula_callout:PDF Non-negativity
-$$f_X(x) \\geq 0 \\text{ for all } x$$
-/probability/formulas#pdf_non-negativity]@
-
+## Axiom 1: Non-Negativity`,
+  contentAfterRule3: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -323,9 +324,6 @@ Each point gets zero or positive density. If $f(5) = -0.3$, you've made an error
 
 ## Axiom 2: Normalization
 
-@academic[formula_callout:PDF Normalization
-$$\\int_{-\\infty}^{\\infty} f_X(x)dx = 1$$
-/probability/formulas#pdf_normalization]@
 
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
@@ -675,34 +673,22 @@ $$\\text{Var}(X) = \\int_{-\\infty}^{\\infty} (x - E[X])^2 \\cdot f_X(x)dx$$]@
 
 Each squared distance from the mean is weighted by density. High-density regions far from the mean contribute heavily to variance.
 
-Computational shortcut:
-
-@academic[formula_callout:Variance Computational Formula
-$$\\text{Var}(X) = E[X^2] - (E[X])^2$$
-/probability/formulas#variance_computational_formula]@
-
+Computational shortcut:`,
+  contentAfterRule5: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
 where $E[X^2] = \\int_{-\\infty}^{\\infty} x^2 \\cdot f_X(x)dx$
 
-Example: [Uniform distribution](!/probability/distributions/continuous/uniform) on $[a, b]$.
-
-@academic[formula_callout:Continuous Uniform Variance
-$$\\text{Var}(X) = \\frac{(b-a)^2}{12}$$
-/probability/formulas#continuous_uniform_variance]@
-
+Example: [Uniform distribution](!/probability/distributions/continuous/uniform) on $[a, b]$.`,
+  contentAfterRule5AfterRule6: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
 Wider intervals produce larger variance.
 
-Example: [Exponential distribution](!/probability/distributions/continuous/exponential) with parameter $\\lambda$.
-
-@academic[formula_callout:Exponential Variance
-$$\\text{Var}(X) = \\frac{1}{\\lambda^2}$$
-/probability/formulas#exponential_variance]@
-
+Example: [Exponential distribution](!/probability/distributions/continuous/exponential) with parameter $\\lambda$.`,
+  contentAfterRule5AfterRule6AfterRule7: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -757,12 +743,8 @@ The new PDF $f_Y(y)$ must account for how $g$ stretches or compresses intervals�
 
 ## Linear Transformations
 
-For $Y = aX + b$ where $a \\neq 0$:
-
-@academic[formula_callout:PDF of Linear Transformation
-$$f_Y(y) = \\frac{1}{|a|} f_X\\left(\\frac{y - b}{a}\\right)$$
-/probability/formulas#pdf_of_linear_transformation]@
-
+For $Y = aX + b$ where $a \\neq 0$:`,
+  contentAfterRule4: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -790,9 +772,6 @@ $$f_Y(y) = f_X(y - 5)$$]@
 
 For invertible $g$ (strictly increasing or decreasing), the transformation formula includes the Jacobian:
 
-@academic[formula_callout:PDF of Monotone Transformation
-$$f_Y(y) = f_X(g^{-1}(y)) \\cdot \\left|\\frac{d}{dy}g^{-1}(y)\\right|$$
-/probability/formulas#pdf_of_monotone_transformation]@
 
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
@@ -872,16 +851,16 @@ Example: [Uniform distribution](!/probability/distributions/continuous/uniform) 
 @academic[formula_callout:Connection to CDF (The Fundamental Theorem)
 $$F_X(x) = \\int_0^x \\frac{1}{10}dt = \\frac{x}{10} \\text{ for } x \\in [0, 10]$$]@
 
-@academic[rule_plain:The CDF is continuous and always increasing (or at least non-decreasing) for continuous [random variables](!/probability/random-variables).]@
+@academic[fact,id:continuous-cdf-no-jumps:The CDF of a density has no jumps
+Every CDF seems to be a staircase, as for dice. A jump in $F$ at $a$ would mean $P(X = a) > 0$, but a density gives single points probability $0$. So the CDF rises without breaks.
+---
+builton: CDF | /probability/definitions#cumulative_distribution_function
+summary: $F$ is continuous when $X$ has a density.]@
 
 ## From CDF to PDF (Differentiation)
 
-The PDF is the derivative of the CDF:
-
-@academic[formula_callout:PDF as CDF Derivative
-$$f_X(x) = \\frac{d}{dx}F_X(x)$$
-/probability/formulas#pdf_as_cdf_derivative]@
-
+The PDF is the derivative of the CDF:`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -1389,6 +1368,7 @@ $$= \\frac{1}{3} \\text{ for } y \\in [0, 3]$$`, `The area is $\\frac{1}{3} \\cd
 
    return {
   props:{
+    pageTheorems,
     pdfCorePatternSteps,
     buildPdfSteps,
     formulaSummaryData,
@@ -1414,7 +1394,9 @@ $$= \\frac{1}{3} \\text{ for } y \\in [0, 3]$$`, `The area is $\\frac{1}{3} \\cd
 
 const theoremTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' }
 
-export default function PDFPage({ pdfCorePatternSteps, buildPdfSteps, formulaSummaryData, pitfallData,pdfCdfChain, pdfViewTree, seoData, sectionsContent, introContent, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+
+export default function PDFPage({ pageTheorems,  pdfCorePatternSteps, buildPdfSteps, formulaSummaryData, pitfallData,pdfCdfChain, pdfViewTree, seoData, sectionsContent, introContent, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const ciTable = (key) => <div key={key} dangerouslySetInnerHTML={{ __html: conceptIntroFigures[key] }} />
 
@@ -1446,11 +1428,13 @@ export default function PDFPage({ pdfCorePatternSteps, buildPdfSteps, formulaSum
           `## The Zero Probability Paradox`,
           `For any specific value $a$:`,
           `@academic[formula_callout:Definition & Physical Intuition
-$$P(X = a) = 0$$]@`,
+$$P(X = a) = 0$$]@
+`,
           `This seems impossible. How can every individual outcome have zero probability, yet something must happen?`,
           `The resolution: Probability for continuous variables lives in intervals, not points. A single point is infinitesimally thin—it has no width, so it captures no probability mass. Just as a geometric point on a line has zero length, a single value in a continuous distribution has zero probability.`,
           `@academic[example:Example
-Pick a random number between 0 and 1. What's $P(X = 0.5)$? Exactly zero. What's $P(0.49 < X < 0.51)$? Positive. Probability only exists across ranges.]@`,
+Pick a random number between 0 and 1. What's $P(X = 0.5)$? Exactly zero. What's $P(0.49 < X < 0.51)$? Positive. Probability only exists across ranges.]@
+`,
         ],
       },
       {
@@ -1462,9 +1446,11 @@ Pick a random number between 0 and 1. What's $P(X = 0.5)$? Exactly zero. What's 
           `The PDF value $f(x)$ is **not** a probability. It's a density—a rate of probability per unit.`,
           `@academic[formula_callout:Probability of Interval Continuous
 $$P(a \\leq X \\leq b) = \\int_a^b f(x)dx$$
-/probability/formulas#probability_of_interval_continuous]@`,
+/probability/formulas#probability_of_interval_continuous]@
+`,
           `@academic[formulas_link:Browse all probability formulas
-/probability/formulas]@`,
+/probability/formulas]@
+`,
           `Probability is the **area** under the curve, not the height. This means $f(x)$ can exceed 1, unlike a PMF where $p(x) \\leq 1$ always.`,
         ],
         footer: `So for the uniform variable on $[0, 0.5]$, $P(0.1 \\le X \\le 0.2) = 2 \\times 0.1 = 0.2$.`,
@@ -1544,6 +1530,8 @@ Uniform [distribution](!/probability/distributions) on $[0, 0.5]$ has $f(x) = 2$
             current={'/probability/probability-function/pdf'}
           />,
           sectionsContent.obj3.content,
+          <Theorem key={'thm-pdf-interval-probability'} id="pdf-interval-probability" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule2,
         ]
     },
     {
@@ -1569,6 +1557,8 @@ Uniform [distribution](!/probability/distributions) on $[0, 0.5]$ has $f(x) = 2$
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-pdf-properties'} id="pdf-properties" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule3,
                   <div key={'unit-densityTall'} dangerouslySetInnerHTML={{ __html: demoUnits.densityTall }} />,
           `Narrow the interval to [0, 0.1] and the height rises to 10, still a valid density.`,
         ]
@@ -1633,6 +1623,12 @@ Uniform [distribution](!/probability/distributions) on $[0, 0.5]$ has $f(x) = 2$
         link:sectionsContent.obj10.link,
         content:[
           sectionsContent.obj10.content,
+          <Theorem key={'thm-variance-computational'} id="variance-computational" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj10.contentAfterRule5,
+          <Theorem key={'thm-continuous-uniform-variance'} id="continuous-uniform-variance" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj10.contentAfterRule5AfterRule6,
+          <Theorem key={'thm-exponential-variance'} id="exponential-variance" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj10.contentAfterRule5AfterRule6AfterRule7,
         ]
     },
     {
@@ -1641,6 +1637,8 @@ Uniform [distribution](!/probability/distributions) on $[0, 0.5]$ has $f(x) = 2$
         link:sectionsContent.obj11.link,
         content:[
           sectionsContent.obj11.content,
+          <Theorem key={'thm-pdf-change-of-variables'} id="pdf-change-of-variables" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj11.contentAfterRule4,
                   <div key={'unit-stretch'} dangerouslySetInnerHTML={{ __html: demoUnits.stretch }} />,
           `A shift, Y = X + 5, moves the rectangle without changing its height.`,
         ]
@@ -1651,6 +1649,8 @@ Uniform [distribution](!/probability/distributions) on $[0, 0.5]$ has $f(x) = 2$
         link:sectionsContent.obj12.link,
         content:[
           sectionsContent.obj12.content,
+          <Theorem key={'thm-cdf-pdf-relation'} id="cdf-pdf-relation" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj12.contentAfterRule1,
                   <div key={'unit-u_12_1'} dangerouslySetInnerHTML={{ __html: demoUnits.u_12_1 }} />,
           `The named continuous families are catalogued next.`,
           <DiagramFrame

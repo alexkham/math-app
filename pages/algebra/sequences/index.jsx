@@ -45,7 +45,15 @@ const skillsToLearn = {
   hub: { href: "/algebra/methods", label: "All algebra methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/sequences')
 
  const keyWords = [
   "sequences",
@@ -195,12 +203,8 @@ Some sequences admit both forms. The [arithmetic sequence](!/algebra/sequences/a
   },
   obj3: {
     title: `Arithmetic Sequences`,
-    content: `An arithmetic sequence is built by adding the same fixed value — the **common difference** $d$ — to each term to produce the next. Starting from an initial term $a_1$, the sequence unfolds as $a_1, a_1 + d, a_1 + 2d, a_1 + 3d, \\ldots$, and the general term is:
-
-@academic[formula_callout:General Term (Arithmetic Sequence)
-$$a_n = a_1 + (n - 1)d$$
-/algebra/formulas#general_term_arithmetic_sequence]@
-
+    content: `An arithmetic sequence is built by adding the same fixed value — the **common difference** $d$ — to each term to produce the next. Starting from an initial term $a_1$, the sequence unfolds as $a_1, a_1 + d, a_1 + 2d, a_1 + 3d, \\ldots$, and the general term is:`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
@@ -210,12 +214,8 @@ Writing $a_n = a_1 + nd$ for $7, 3, -1, -5, \\ldots$ gives $a_4 = 7 + 4 \\cdot (
 
 The common difference governs direction and spacing. When $d > 0$, the sequence increases; when $d < 0$, it decreases; when $d = 0$, every term is identical. The sequence $7, 3, -1, -5, \\ldots$ has $d = -4$, each term falling four units below the previous.
 
-Arithmetic sequences produce the simplest summation formula in all of mathematics. The sum of the first $n$ terms — the arithmetic series — is:
-
-@academic[formula_callout:Arithmetic Series Sum
-$$S_n = \\frac{n}{2}(a_1 + a_n)$$
-/algebra/formulas#arithmetic_series_sum]@
-
+Arithmetic sequences produce the simplest summation formula in all of mathematics. The sum of the first $n$ terms — the arithmetic series — is:`,
+  contentAfterRule1AfterRule2: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
@@ -229,23 +229,17 @@ To find a term, a sum or a missing value for a specific sequence, use the [arith
   },
   obj4: {
     title: `Geometric Sequences`,
-    content: `A geometric sequence is built by multiplying each term by a fixed value — the **common ratio** $r$ — to produce the next. Starting from $a_1$, the terms are $a_1, a_1 r, a_1 r^2, a_1 r^3, \\ldots$, and the general term is:
-
-@academic[formula_callout:General Term (Geometric Sequence)
-$$a_n = a_1 \\cdot r^{n-1}$$
-/algebra/formulas#general_term_geometric_sequence]@
-
+    content: `A geometric sequence is built by multiplying each term by a fixed value — the **common ratio** $r$ — to produce the next. Starting from $a_1$, the terms are $a_1, a_1 r, a_1 r^2, a_1 r^3, \\ldots$, and the general term is:`,
+  contentAfterRule3: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
 Where arithmetic sequences grow (or shrink) by equal steps, geometric sequences grow (or shrink) by equal factors. The sequence $3, 12, 48, 192, \\ldots$ has $r = 4$; the sequence $100, -50, 25, -12.5, \\ldots$ has $r = -\\frac{1}{2}$, alternating in sign with each term.
 
-The sum of a finite geometric series has its own closed form:
-
-@academic[formula_callout:Geometric Sequences
-$$S_n = a_1 \\cdot \\frac{1 - r^n}{1 - r} \\quad (r \\neq 1)$$]@
-
-@academic[rule_plain:When $|r| < 1$, the terms shrink toward zero fast enough that the infinite series converges to $S = \\frac{a_1}{1 - r}$. When $|r| \\geq 1$, the terms do not diminish and the series diverges.]@
+The sum of a finite geometric series has its own closed form:`,
+  contentAfterRule3AfterRule4: `
+`,
+  contentAfterRule3AfterRule4AfterRule5: `
 
 @academic[pitfall,aside:true,width:35%:Summing a series that diverges
 Applying $\\frac{a_1}{1 - r}$ to $3 + 12 + 48 + 192 + \\cdots$ gives $\\frac{3}{1 - 4} = -1$, a negative total for positive terms. With $r = 4$ the partial sums $3, 15, 63, 255, \\ldots$ grow without bound, so there is no sum.
@@ -272,8 +266,7 @@ The simplest example is $1, \\frac{1}{2}, \\frac{1}{3}, \\frac{1}{4}, \\ldots$ �
 
 The harmonic series $\\sum_{n=1}^{\\infty} \\frac{1}{n}$ diverges, even though its terms approach zero. This stands in sharp contrast to the geometric series $\\sum \\frac{1}{2^n}$, which converges. Approaching zero is necessary for convergence but not sufficient — the harmonic series is the most important illustration of this distinction.
 
-@academic[rule_theorem:Inequality of means
-The harmonic sequence connects to the other two progressions through the inequality of means: for any set of positive numbers, the harmonic mean is never greater than the geometric mean, which is never greater than the arithmetic mean ($H \\leq G \\leq A$).]@`,
+`,
     before: ``,
     after: `
 @span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[Harmonic Sequences](!/algebra/sequences/harmonic) →@`,
@@ -288,14 +281,11 @@ $$F_1 = 1, \\quad F_2 = 1, \\quad F_n = F_{n-1} + F_{n-2} \\quad (n \\geq 3)$$]@
 
 This produces the sequence $1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, \\ldots$, where growth accelerates because each new term inherits the size of both its parents.
 
-@academic[rule_theorem_plain:The ratio of consecutive Fibonacci numbers $\\frac{F_{n+1}}{F_n}$ converges to the golden ratio $\\phi = \\frac{1 + \\sqrt{5}}{2} \\approx 1.618$, a number that satisfies $\\phi^2 = \\phi + 1$.]@
+`,
+  contentAfterRule7: `
 
-Despite its recursive definition, the Fibonacci sequence has a closed-form expression known as Binet's formula:
-
-@academic[formula_callout:Binet's Formula
-$$F_n = \\frac{\\phi^n - \\psi^n}{\\sqrt{5}}$$
-/algebra/formulas#binets_formula]@
-
+Despite its recursive definition, the Fibonacci sequence has a closed-form expression known as Binet's formula:`,
+  contentAfterRule7AfterRule8: `
 where $\\psi = \\frac{1 - \\sqrt{5}}{2}$. The formula involves irrational numbers yet always yields an integer — a striking consequence of the algebraic relationship between $\\phi$ and $\\psi$.`,
     before: ``,
     after: `
@@ -304,16 +294,14 @@ where $\\psi = \\frac{1 - \\sqrt{5}}{2}$. The formula involves irrational number
   },
   obj7: {
     title: `Triangular Numbers`,
-    content: `The triangular numbers count dots arranged in successively larger equilateral triangles: one dot in the first row, two in the second, three in the third, and so on. The $n$-th triangular number is the sum of the first $n$ natural numbers:
-
-@academic[formula_callout:Triangular Numbers
-$$T_n = 1 + 2 + 3 + \\cdots + n = \\frac{n(n+1)}{2}$$]@
-
+    content: `The triangular numbers count dots arranged in successively larger equilateral triangles: one dot in the first row, two in the second, three in the third, and so on. The $n$-th triangular number is the sum of the first $n$ natural numbers:`,
+  contentAfterRule12: `
 The first terms are $1, 3, 6, 10, 15, 21, 28, 36, \\ldots$. Recursively, $T_n = T_{n-1} + n$ — each triangular number is built from the previous one by adding a new row.
 
 The formula $T_n = \\frac{n(n+1)}{2}$ also equals the binomial coefficient $\\binom{n+1}{2}$, the number of ways to choose $2$ items from $n + 1$. This connection places triangular numbers at the intersection of summation, geometry, and **combinatorics**.
 
-@academic[rule_plain:A key identity ties triangular and square numbers together: the sum of two consecutive triangular numbers is always a perfect square, $T_n + T_{n-1} = n^2$.]@
+`,
+  contentAfterRule12AfterRule13: `
 
 Geometrically, two triangles of consecutive sizes fit together to form a square.`,
     before: ``,
@@ -325,21 +313,18 @@ Geometrically, two triangles of consecutive sizes fit together to form a square.
     title: `Square Numbers`,
     content: `The square numbers are the perfect squares $1, 4, 9, 16, 25, 36, \\ldots$, given by $S_n = n^2$. Each can be visualized as dots filling a square grid with $n$ rows and $n$ columns.
 
-Recursively, the sequence satisfies $S_n = S_{n-1} + (2n - 1)$. Each new square is built from the previous one by adding an L-shaped border of $2n - 1$ dots. This means every perfect square is a sum of consecutive odd numbers:
-
-@academic[formula_callout:Square Numbers
-$$n^2 = 1 + 3 + 5 + \\cdots + (2n - 1)$$]@
-
-@academic[rule_plain:The difference between consecutive squares is always odd: $S_n - S_{n-1} = 2n - 1$.]@
+Recursively, the sequence satisfies $S_n = S_{n-1} + (2n - 1)$. Each new square is built from the previous one by adding an L-shaped border of $2n - 1$ dots. This means every perfect square is a sum of consecutive odd numbers:`,
+  contentAfterRule10: `
+@academic[fact,id:consecutive-squares-difference:Consecutive squares differ by an odd number
+Squares look irregularly spaced: $1, 4, 9, 16, 25$. $n^2 - (n - 1)^2 = 2n - 1$, the $n$-th odd number. So the gaps between squares are $1, 3, 5, 7, \\ldots$ and grow by $2$ each time.
+---
+builton: Square number | /algebra/definitions#square_number
+summary: $n^2 - (n - 1)^2 = 2n - 1$.]@
 
 This connects square numbers to [arithmetic sequences](!/algebra/sequences/arithmetic), since the odd numbers $1, 3, 5, 7, \\ldots$ form an arithmetic progression with common difference $2$.
 
-The sum of the first $n$ squares has its own closed form:
-
-@academic[formula_callout:Sum of Squares
-$$\\sum_{k=1}^{n} k^2 = \\frac{n(n+1)(2n+1)}{6}$$
-/algebra/formulas#sum_of_squares]@
-
+The sum of the first $n$ squares has its own closed form:`,
+  contentAfterRule10AfterRule11: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
@@ -369,8 +354,8 @@ The construction works for any finite list of primes. For the list $2, 3, 5$ it 
 
 Although primes never run out, they do thin out.
 
-@academic[rule_theorem:Prime number theorem
-The prime number theorem describes the rate: among integers near $n$, roughly one in every $\\ln n$ is prime.]@
+`,
+  contentAfterRule9: `
 
 The primes become sparser as numbers grow, but they never vanish entirely.
 
@@ -627,6 +612,7 @@ $$N = 2 \\cdot 3 \\cdot 5 \\cdot 7 \\cdot 11 \\cdot 13 + 1 = 30031 \\text{ is pr
 
    return {
   props:{
+    pageTheorems,
     pitfallData,
     formulaSummaryData,
     faqQuestions,
@@ -649,7 +635,9 @@ $$N = 2 \\cdot 3 \\cdot 5 \\cdot 7 \\cdot 11 \\cdot 13 + 1 = 30031 \\text{ is pr
 
 const figureTheme = { title: '#06357A', parentBg: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
-export default function SequencesPage({ pitfallData,formulaSummaryData,faqQuestions, arithmeticDiffCases, seoData, sectionsContent, introContent, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function SequencesPage({ pageTheorems,  pitfallData,formulaSummaryData,faqQuestions, arithmeticDiffCases, seoData, sectionsContent, introContent, schemas, demoUnits, conceptIntroFigures}) {
 
   const ciTable = (key) => <div key={key} dangerouslySetInnerHTML={{ __html: conceptIntroFigures[key] }} />
 
@@ -764,6 +752,10 @@ export default function SequencesPage({ pitfallData,formulaSummaryData,faqQuesti
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-arithmetic-general-term'} id="arithmetic-general-term" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule1,
+          <Theorem key={'thm-arithmetic-series-sum'} id="arithmetic-series-sum" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule1AfterRule2,
           <DiagramFrame
             key={'obj3-diagram'}
             id="arithmetic-sequence-difference-cases"
@@ -780,6 +772,12 @@ export default function SequencesPage({ pitfallData,formulaSummaryData,faqQuesti
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-geometric-general-term'} id="geometric-general-term" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule3,
+          <Theorem key={'thm-geometric-series-sum'} id="geometric-series-sum" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule3AfterRule4,
+          <Theorem key={'thm-infinite-geometric-series'} id="infinite-geometric-series" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule3AfterRule4AfterRule5,
           <div key={'unit-stepsFactors'} dangerouslySetInnerHTML={{ __html: demoUnits.stepsFactors }} />,
           `Any geometric sequence with a₁ > 0 and r > 1 eventually passes any arithmetic one, whatever its d.`,
         ]
@@ -790,6 +788,7 @@ export default function SequencesPage({ pitfallData,formulaSummaryData,faqQuesti
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-am-gm-hm'} id="am-gm-hm" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {
@@ -798,6 +797,10 @@ export default function SequencesPage({ pitfallData,formulaSummaryData,faqQuesti
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-golden-ratio-limit'} id="golden-ratio-limit" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule7,
+          <Theorem key={'thm-binet-formula'} id="binet-formula" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule7AfterRule8,
         ]
     },
     {
@@ -806,6 +809,10 @@ export default function SequencesPage({ pitfallData,formulaSummaryData,faqQuesti
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-triangular-number-formula'} id="triangular-number-formula" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule12,
+          <Theorem key={'thm-consecutive-triangular-sum'} id="consecutive-triangular-sum" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule12AfterRule13,
                   <div key={'unit-triangular'} dangerouslySetInnerHTML={{ __html: demoUnits.triangular }} />,
           `The square numbers, treated next, are sums of two consecutive triangular numbers.`,
         ]
@@ -816,6 +823,10 @@ export default function SequencesPage({ pitfallData,formulaSummaryData,faqQuesti
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-sum-of-odd-numbers'} id="sum-of-odd-numbers" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule10,
+          <Theorem key={'thm-sum-of-squares-formula'} id="sum-of-squares-formula" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule10AfterRule11,
         ]
     },
     {
@@ -824,6 +835,8 @@ export default function SequencesPage({ pitfallData,formulaSummaryData,faqQuesti
         link:sectionsContent.obj9.link,
         content:[
           sectionsContent.obj9.content,
+          <Theorem key={'thm-prime-number-theorem'} id="prime-number-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj9.contentAfterRule9,
         ]
     },
     {

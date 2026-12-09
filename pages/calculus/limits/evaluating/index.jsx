@@ -132,7 +132,14 @@ const skillsToLearn = {
   hub: { href: "/calculus/limits/methods", label: "All limit methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/calculus/limits/evaluating')
 const keyWords = [
   "evaluating limits",
   "how to find limits",
@@ -689,12 +696,8 @@ $$\\lim_{x \\to 3} \\frac{x^2 - 9}{x - 3} = \\lim_{x \\to 3} \\frac{(x-3)(x+3)}{
 @academic[formula_callout:Worked Examples
 $$\\lim_{x \\to 4} \\frac{\\sqrt{x} - 2}{x - 4} = \\lim_{x \\to 4} \\frac{(\\sqrt{x} - 2)(\\sqrt{x} + 2)}{(x - 4)(\\sqrt{x} + 2)} = \\lim_{x \\to 4} \\frac{x - 4}{(x - 4)(\\sqrt{x} + 2)} = \\frac{1}{4}$$]@
 
-## Example 3: Using Special Limits
-
-@academic[formula_callout:Cosine Quadratic Limit at Zero
-$$\\lim_{x \\to 0} \\frac{1 - \\cos x}{x^2} = \\frac{1}{2}$$
-/calculus/formulas#cosine_quadratic_limit_at_zero]@
-
+## Example 3: Using Special Limits`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all calculus formulas
 /calculus/formulas]@
 
@@ -1068,6 +1071,7 @@ const schemas = {
 
 return {
   props: {
+    pageTheorems,
     pitfallData,
       substitutionScope,
     demoUnits,
@@ -1097,7 +1101,9 @@ return {
 
 const scopeTheme = { title: '#06357A', accent: '#2563EB', indigoSoft: '#dbeafe', warm: '#B45309' }
 
-export default function PageTemplate({ pitfallData,substitutionScope, seoData, sectionsContent, introContent, obj1Table, obj11Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures, factorCancelSteps, conjugateLimitSteps, expandSimplifySteps, strategicOneSteps, knownLimitSteps}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
+
+export default function PageTemplate({ pageTheorems,  pitfallData,substitutionScope, seoData, sectionsContent, introContent, obj1Table, obj11Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures, factorCancelSteps, conjugateLimitSteps, expandSimplifySteps, strategicOneSteps, knownLimitSteps}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1215,6 +1221,7 @@ $$0^0 \\qquad 1^\\infty \\qquad \\infty^0$$]@`,
         link:sectionsContent.obj3.link,
         content:[
           <ConceptIntro key={'obj3-intro'} data={conceptIntro} />,
+          <Theorem key={'thm-lhopital-rule'} id="lhopital-rule" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to evaluate indeterminate powers](!/calculus/limits/methods/indeterminate-powers) →@`,
         ]
     },
@@ -1401,6 +1408,8 @@ $$0^0 \\qquad 1^\\infty \\qquad \\infty^0$$]@`,
         link:sectionsContent.obj12.link,
         content:[
           sectionsContent.obj12.content,
+          <Theorem key={'thm-one-minus-cos-over-x-squared-limit'} id="one-minus-cos-over-x-squared-limit" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj12.contentAfterRule1,
         ]
     },
     {

@@ -714,7 +714,16 @@ const skillsToLearn = {
   hub: { href: "/probability/methods", label: "All probability methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/probability/conditional-probability')
 
   const keyWords = [
     'conditional probability',
@@ -1366,6 +1375,7 @@ The rest of the page explains how this change of viewpoint works, how it is expr
 
   return {
     props: {
+      pageTheorems,
     demoUnits,
     conditionalFormulaAnatomy,
       sectionsContent,
@@ -1391,7 +1401,9 @@ const siteTheme = {
   title: '#06357A', accent: '#2563EB', panelSoft: '#eff6ff', panelSofter: '#f8fafc',
 }
 
-export default function ConditionalProbabilityPage({
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+
+export default function ConditionalProbabilityPage({ pageTheorems, 
   seoData,
   conditionalFormulaAnatomy,
   sectionsContent,
@@ -1439,6 +1451,7 @@ The event is described exactly as before, in words and in outcomes. What has cha
         link:'',
         content:[
             sectionsContent.meaning.content,
+            <Theorem key={'thm-conditional-equally-likely'} id="conditional-equally-likely" data={pageTheorems} components={THEOREM_COMPONENTS} />,
                   <div key={'unit-u_meaning_0'} dangerouslySetInnerHTML={{ __html: demoUnits.u_meaning_0 }} />,
           `@academic[pitfall,aside:true,width:35%:Using the complement of the condition
 Expecting $P(A \\mid B) + P(A \\mid B^c) = 1$ mixes two different conditions. For the dice, $P(\\text{first even} \\mid \\text{sum } 8) + P(\\text{first even} \\mid \\text{sum not } 8) = \\frac{3}{5} + \\frac{15}{31} = \\frac{168}{155}$. The pair that sums to 1 is $P(A \\mid B) + P(A^c \\mid B) = \\frac{3}{5} + \\frac{2}{5}$.
@@ -1480,6 +1493,7 @@ Under a different condition, a different set of outcomes remains. The probabilit
         link:'',
         content:[
             sectionsContent.formula.content,
+            <Theorem key={'thm-multiplication-rule'} id="multiplication-rule" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `
 
 The formula has three parts, and the lines above have named each of them: the conditional probability on the left, the joint probability $P(A \\cap B)$ in the numerator, and the probability of the condition, $P(B)$, in the denominator. Here they are taken apart and labelled.`,

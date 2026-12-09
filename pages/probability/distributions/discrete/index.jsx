@@ -189,7 +189,16 @@ const skillsToLearn = {
   hub: { href: "/probability/distributions/methods", label: "All distribution methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/probability/distributions/discrete')
 
   const keyWords=['bernoulli trial','bernoulli experiment','discrete distributions','binomial distribution',
     'uniform discrete distribution']
@@ -1352,16 +1361,9 @@ The Bernoulli distribution of a single trial with success probability $p$ has:
 
 @academic[formula_callout:Bernoulli PMF
 $$P(X = k) = p^k(1-p)^{1-k}, \\quad k \\in \\{0, 1\\}$$
-/probability/formulas#bernoulli_pmf]@
-
-@academic[formula_callout:Bernoulli Mean
-$$E[X] = p$$
-/probability/formulas#bernoulli_mean]@
-
-@academic[formula_callout:Bernoulli Variance
-$$\\operatorname{Var}(X) = p(1-p)$$
-/probability/formulas#bernoulli_variance]@
-
+/probability/formulas#bernoulli_pmf]@`,
+  beforeAfterRule1: ``,
+  beforeAfterRule1AfterRule2: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
       `,
@@ -1442,7 +1444,11 @@ The most fundamental difference lies in the **support structure**, or the set of
 
 This structural difference directly affects how **probability is assigned at specific points**.
 
-@academic[rule_plain:For discrete distributions, $P(X = k)$ can be positive — probabilities are assigned to exact values. For continuous distributions, $P(X = x) = 0$ for all $x$.]@
+@academic[fact,id:discrete-point-probabilities:Discrete values carry positive probability
+Single values seem to have probability $0$ in every case. A discrete variable puts its probability on separate values, so a single value can have positive probability, like $P(\\text{die} = 3) = \\frac{1}{6}$. For a continuous variable every single value has probability $0$.
+---
+builton: PMF | /probability/definitions#probability_mass_function
+summary: $P(X = k) > 0$ is possible.]@
 
 This happens because there are uncountably many points in any interval, so the probability must be spread infinitely thin across them. If every single point had the same positive probability, the total probability would exceed 1. Only intervals have positive probability in the continuous case.
 
@@ -2061,6 +2067,7 @@ $$P(X = 0) = e^{-4} \\approx 0.018$$`],
 
    return {
       props:{
+        pageTheorems,
     pitfallData,
     faqQuestions,
     discreteFamilyTree,
@@ -2089,7 +2096,9 @@ $$P(X = 0) = e^{-4} \\approx 0.018$$`],
     }
    }
 
-export default function DiscreteDistributionsPage({ pitfallData,discreteFamilyTree, seoData,sectionsContent , introContent,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+
+export default function DiscreteDistributionsPage({ pageTheorems,  pitfallData,discreteFamilyTree, seoData,sectionsContent , introContent,
       uniformTable,
       binomialTable,
       geometricTable,
@@ -2241,6 +2250,10 @@ export default function DiscreteDistributionsPage({ pitfallData,discreteFamilyTr
         link:'',
         content:[
           sectionsContent.bernoulli.before,
+          <Theorem key={'thm-bernoulli-mean'} id="bernoulli-mean" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.bernoulli.beforeAfterRule1,
+          <Theorem key={'thm-bernoulli-variance'} id="bernoulli-variance" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.bernoulli.beforeAfterRule1AfterRule2,
            <div style={{margin:'auto',width:'100%',transform:'scale(0.85)'}} dangerouslySetInnerHTML={{ __html: distributionsDiagramsData["bernoulli experiment"].svg }} key="table" />,
           sectionsContent.bernoulli.after,
         ]

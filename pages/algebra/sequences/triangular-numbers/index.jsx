@@ -27,7 +27,15 @@ const hubMeta = {
 }
 
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/sequences/triangular-numbers')
 
   const keyWords = [
   "triangular numbers",
@@ -277,9 +285,6 @@ $$S = n + (n-1) + (n-2) + \\cdots + 1$$]@
 Adding term by term: each pair sums to $n + 1$, and there are $n$ pairs, giving $2S = n(n+1)$ and $S = \\frac{n(n+1)}{2}$.`,
     afterProof: `An alternative perspective: $T_n = \\binom{n+1}{2}$, the number of ways to choose $2$ items from a set of $n+1$. The binomial coefficient $\\binom{n+1}{2} = \\frac{(n+1)!}{2!(n-1)!} = \\frac{(n+1)n}{2}$ yields the same formula. This connection places triangular numbers inside **combinatorics** — they count unordered pairs. For example, $T_4 = 10$ equals the number of handshakes among $5$ people.
 
-@academic[formula_callout:Triangular Number as Binomial Coefficient
-$$T_n = \\binom{n+1}{2}$$
-/algebra/formulas#triangular_number_as_binomial_coefficient]@
 
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
@@ -297,15 +302,12 @@ In counting problems the binomial form is usually where the work starts: a group
     title: `Properties`,
     content: `The parity of triangular numbers follows a repeating cycle. $T_n$ is odd when $n \\equiv 1$ or $2 \\pmod{4}$, and even when $n \\equiv 0$ or $3 \\pmod{4}$. The pattern of parities is odd, odd, even, even, odd, odd, even, even, $\\ldots$.
 
-The sum of two consecutive triangular numbers is a perfect square:
-
-@academic[formula_callout:Sum of Consecutive Triangular Numbers
-$$T_n + T_{n-1} = \\frac{n(n+1)}{2} + \\frac{(n-1)n}{2} = n^2$$
-/algebra/formulas#sum_of_consecutive_triangular_numbers]@
-
+The sum of two consecutive triangular numbers is a perfect square:`,
+  contentAfterRule1: `
 Geometrically, two triangles of consecutive sizes fit together to form a [square](!/algebra/sequences/square-numbers). This identity connects the two simplest figurate number sequences.
 
-@academic[rule_theorem_plain:A number $m$ is triangular if and only if $8m + 1$ is a perfect square.]@
+`,
+  contentAfterRule1AfterRule2: `
 
 Solving $m = \\frac{n(n+1)}{2}$ for $n$ gives $n = \\frac{-1 + \\sqrt{1 + 8m}}{2}$, which is a positive integer precisely when $8m + 1$ is a perfect square. This provides a direct test: $m = 15$ gives $8(15) + 1 = 121 = 11^2$, so $15$ is triangular ($T_5 = 15$).
 
@@ -318,12 +320,8 @@ The same formula answers a second question: which triangular number $m$ is.
 @academic[example:Example
 For $m = 55$, $8(55) + 1 = 441 = 21^2$, so $55$ is triangular, and its position is $n = \\frac{-1 + 21}{2} = 10$: indeed $T_{10} = 55$.]@
 
-The sum of the first $n$ triangular numbers produces the tetrahedral numbers:
-
-@academic[formula_callout:Sum of Triangular Numbers
-$$\\sum_{k=1}^{n} T_k = \\frac{n(n+1)(n+2)}{6}$$
-/algebra/formulas#sum_of_triangular_numbers]@
-
+The sum of the first $n$ triangular numbers produces the tetrahedral numbers:`,
+  contentAfterRule1AfterRule2AfterRule3: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
@@ -564,6 +562,7 @@ const schemas = {
 
    return {
   props:{
+    pageTheorems,
     proofStepsData,
     formulaSummaryData,
     pitfallData,
@@ -584,7 +583,9 @@ const schemas = {
 }
    }
 
-export default function TriangularNumbersPage({ proofStepsData, formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function TriangularNumbersPage({ pageTheorems,  proofStepsData, formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const ciSvg = (key) => <div dangerouslySetInnerHTML={{ __html: conceptIntroFigures[key] }} />
   const ciTable = (key) => <div key={key} dangerouslySetInnerHTML={{ __html: conceptIntroFigures[key] }} />
@@ -621,9 +622,7 @@ export default function TriangularNumbersPage({ proofStepsData, formulaSummaryDa
         statement: `The $n$-th **triangular number** $T_n$ is the number of dots in a triangle with $n$ rows: the sum $1 + 2 + \\cdots + n$.`,
         formula: [
           `The $n$-th triangular number $T_n$ is the sum of the first $n$ positive integers:`,
-          `@academic[formula_callout:Triangular Number Formula
-$$T_n = 1 + 2 + 3 + \\cdots + n = \\frac{n(n+1)}{2}$$
-/algebra/formulas#triangular_number_formula]@`,
+          <Theorem key={'thm-triangular-number-formula'} id="triangular-number-formula" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `@academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@`,
         ],
@@ -733,6 +732,12 @@ $$1, 3, 6, 10, 15, 21, 28, 36, 45, 55, \\ldots$$]@`,
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-consecutive-triangular-sum'} id="consecutive-triangular-sum" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule1,
+          <Theorem key={'thm-triangular-number-test'} id="triangular-number-test" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule1AfterRule2,
+          <Theorem key={'thm-sum-of-triangular-numbers'} id="sum-of-triangular-numbers" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule1AfterRule2AfterRule3,
         ]
     },
     {

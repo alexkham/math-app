@@ -70,7 +70,15 @@ const binomialCubeTiles = {
   ],
 }
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps() {
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/identities')
 
   const keyWords = [
   "algebraic identities",
@@ -356,11 +364,8 @@ The structural pattern — descending powers of $a$, ascending powers of $b$, sy
 
     obj3: {
       title: `Higher Powers and the Binomial Theorem`,
-      content: `The pattern in $(a+b)^2$ and $(a+b)^3$ generalizes. For any positive integer $n$:
-
-@academic[formula_callout:Higher Powers and the Binomial Theorem
-$$(a+b)^n = \\sum_{k=0}^{n} \\binom{n}{k} a^{n-k} b^k$$]@
-
+      content: `The pattern in $(a+b)^2$ and $(a+b)^3$ generalizes. For any positive integer $n$:`,
+  contentAfterRule5: `
 This is the [binomial theorem](!/combinatorics/binomial-theorem). The expansion has $n+1$ terms; the powers of $a$ descend from $n$ to $0$ while the powers of $b$ ascend from $0$ to $n$. The numerical coefficients are the [binomial coefficients](!/combinatorics/binomial-coefficient) $\\binom{n}{k}$, which can be read directly off Pascal's triangle.
 
 The fourth and fifth powers expand to:
@@ -373,7 +378,11 @@ $$(a+b)^5 = a^5 + 5a^4b + 10a^3b^2 + 10a^2b^3 + 5ab^4 + b^5$$]@
 
 The coefficients $1,4,6,4,1$ and $1,5,10,10,5,1$ are the corresponding rows of Pascal's triangle.
 
-@academic[rule_corollary_plain:For a difference $(a-b)^n$, the same coefficients appear with alternating signs: every odd-indexed term (counting from $k=0$) flips sign, since $(-b)^k$ is negative when $k$ is odd.]@
+@academic[fact,id:binomial-difference-signs:(a − b)ⁿ has alternating signs
+$(a - b)^n$ looks like it needs its own table of coefficients. Write $a - b = a + (-b)$. The term with $b^k$ gets $(-b)^k = (-1)^kb^k$, so terms with odd $k$ are negative and the coefficients are otherwise the same.
+---
+builton: Binomial theorem | /algebra/definitions#binomial_theorem
+summary: $(a - b)^n = \\sum (-1)^k\\binom{n}{k}a^{n-k}b^k$.]@
 
 Memorizing every higher power is unnecessary. The formula handles them all. What matters is recognizing when the binomial theorem applies and being able to read off any specific term — the term containing $b^k$ is $\\binom{n}{k} a^{n-k} b^k$, no full expansion required.
 
@@ -391,14 +400,9 @@ Reading off one term is the usual task in practice. In $(x + 2)^5$ the role of $
       title: `Trinomial Expansions`,
       content: `When three terms are squared or cubed, the expansion produces every pairwise product of the original terms, each appearing twice (or more) due to the multiple ways factors can combine.
 
-The square of a trinomial follows directly from term-by-term [multiplication](!/algebra/polynomials/operations#5):
-
-@academic[formula_callout:Trinomial Expansions
-$$(a+b+c)^2 = a^2 + b^2 + c^2 + 2ab + 2ac + 2bc$$]@
-
+The square of a trinomial follows directly from term-by-term [multiplication](!/algebra/polynomials/operations#5):`,
+  contentAfterRule1: `
 Three squared terms and three doubled cross-products — one for each pair of original terms.
-
-@academic[rule_corollary_plain:The pattern generalizes: squaring a sum of $k$ terms produces $k$ squares plus $\\binom{k}{2}$ doubled cross-products.]@
 
 The cube of a trinomial is heavier:
 
@@ -419,18 +423,11 @@ A useful identity hidden in the cubic case is $a^3 + b^3 + c^3 - 3abc = (a+b+c)(
 
 The difference of squares $a^2 - b^2 = (a+b)(a-b)$ is the most-used factoring identity in algebra, appearing constantly in simplification, rationalization, and solving equations.
 
-@academic[rule_plain:Its sum counterpart $a^2 + b^2$ does not factor over the real numbers — but over the [complex numbers](!/complex-numbers) it splits as $(a+bi)(a-bi)$, with the imaginary unit supplying what the reals lack.]@
+`,
+  contentAfterRule6: `
 
-The cubes split cleanly in both directions:
-
-@academic[formula_callout:Difference of Cubes
-$$a^3 - b^3 = (a-b)(a^2 + ab + b^2)$$
-/algebra/formulas#difference_of_cubes]@
-
-@academic[formula_callout:Sum of Cubes
-$$a^3 + b^3 = (a+b)(a^2 - ab + b^2)$$
-/algebra/formulas#sum_of_cubes]@
-
+The cubes split cleanly in both directions:`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
@@ -440,15 +437,10 @@ Writing $x^3 + 8$ as $(x + 2)(x^2 + 2x + 4)$ copies the plus sign into the middl
 
 The quadratic factors $a^2 \\pm ab + b^2$ are irreducible over the reals (their discriminants are negative), so this factorization is the end of the line for cubes over $\\mathbb{R}$.
 
-For higher powers, two general patterns govern everything. The difference $a^n - b^n$ always factors — $(a-b)$ divides it for any positive integer $n$:
-
-@academic[formula_callout:Sums and Differences of Powers
-$$a^n - b^n = (a-b)(a^{n-1} + a^{n-2}b + a^{n-3}b^2 + \\cdots + b^{n-1})$$]@
-
+For higher powers, two general patterns govern everything. The difference $a^n - b^n$ always factors — $(a-b)$ divides it for any positive integer $n$:`,
+  contentAfterRule2AfterRule3: `
 The sum $a^n + b^n$ has $(a+b)$ as a divisor only when $n$ is odd:
 
-@academic[formula_callout:Sums and Differences of Powers
-$$a^n + b^n = (a+b)(a^{n-1} - a^{n-2}b + a^{n-3}b^2 - \\cdots + b^{n-1}) \\quad (n \\text{ odd})$$]@
 
 When $n$ is even, $a^n + b^n$ has no factor $(a+b)$; of these, only $a^2 + b^2$ is irreducible over the reals, while for example $a^6 + b^6 = (a^2 + b^2)(a^4 - a^2b^2 + b^4)$. The case $a^4 - b^4$ is worth noting separately because it factors twice — first as a difference of squares, then again because $a^2 - b^2$ factors further: $(a-b)(a+b)(a^2+b^2)$.`,
       before: ``,
@@ -460,11 +452,8 @@ When $n$ is even, $a^n + b^n$ has no factor $(a+b)$; of these, only $a^2 + b^2$ 
       title: `Useful Specials`,
       content: `A handful of less common identities recur often enough to deserve a place alongside the standard ones. None of them follow from a general theorem the way the binomial expansions do — each is a specific algebraic fact worth recognizing on sight.
 
-The Sophie Germain identity factors $a^4 + 4b^4$, an expression that looks irreducible at first glance:
-
-@academic[formula_callout:Useful Specials
-$$a^4 + 4b^4 = (a^2 + 2ab + 2b^2)(a^2 - 2ab + 2b^2)$$]@
-
+The Sophie Germain identity factors $a^4 + 4b^4$, an expression that looks irreducible at first glance:`,
+  contentAfterRule4: `
 It surfaces in number theory and contest problems where $a^4 + 4b^4$ appears and would otherwise resist factoring.
 
 
@@ -764,6 +753,7 @@ $$= (x + 2)(x^2 - 2x + 4)$$`],
 
   return {
   props: {
+    pageTheorems,
     identityPitfalls,
     identitiesOutline,
     demoUnits,
@@ -787,7 +777,9 @@ $$= (x + 2)(x^2 - 2x + 4)$$`],
 }
 }
 
-export default function AlgebraicIdentitiesPage({identitiesOutline, identityPitfalls,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function AlgebraicIdentitiesPage({ pageTheorems, identitiesOutline, identityPitfalls,
   seoData,
   sectionsContent,
   introContent,
@@ -916,6 +908,8 @@ Writing $(2x + 3)^2$ as $2x^2 + 12x + 9$ squares the $x$ but not the $2$; at $x 
       link: sectionsContent.obj3.link,
       content: [
         sectionsContent.obj3.content,
+        <Theorem key={'thm-binomial-theorem'} id="binomial-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+        sectionsContent.obj3.contentAfterRule5,
                 <div key={'unit-binomial'} dangerouslySetInnerHTML={{ __html: demoUnits.binomial }} />,
           `Pascal&#8217;s triangle is the binomial theorem with the algebra stripped away.`,
         ]
@@ -926,6 +920,8 @@ Writing $(2x + 3)^2$ as $2x^2 + 12x + 9$ squares the $x$ but not the $2$; at $x 
       link: sectionsContent.obj4.link,
       content: [
         sectionsContent.obj4.content,
+        <Theorem key={'thm-trinomial-square'} id="trinomial-square" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+        sectionsContent.obj4.contentAfterRule1,
                 <div key={'unit-trinomial'} dangerouslySetInnerHTML={{ __html: demoUnits.trinomial }} />,
           `Squaring a sum of k terms works the same way: k squares on the diagonal and every pair twice off it.`,
       ]
@@ -936,6 +932,12 @@ Writing $(2x + 3)^2$ as $2x^2 + 12x + 9$ squares the $x$ but not the $2$; at $x 
       link: sectionsContent.obj5.link,
       content: [
         sectionsContent.obj5.content,
+        <Theorem key={'thm-sum-of-squares-irreducible'} id="sum-of-squares-irreducible" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+        sectionsContent.obj5.contentAfterRule6,
+        <Theorem key={'thm-sum-difference-of-cubes'} id="sum-difference-of-cubes" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+        sectionsContent.obj5.contentAfterRule2,
+        <Theorem key={'thm-difference-of-powers'} id="difference-of-powers" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+        sectionsContent.obj5.contentAfterRule2AfterRule3,
         <DiagramFrame
           key={'feature-matrix-identities-sums-differences-powers-matrix'}
           id="identities-sums-differences-powers-matrix"
@@ -956,6 +958,8 @@ Writing $(2x + 3)^2$ as $2x^2 + 12x + 9$ squares the $x$ but not the $2$; at $x 
       link: sectionsContent.obj6.link,
       content: [
         sectionsContent.obj6.content,
+        <Theorem key={'thm-sophie-germain-identity'} id="sophie-germain-identity" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+        sectionsContent.obj6.contentAfterRule4,
       ]
     },
     {

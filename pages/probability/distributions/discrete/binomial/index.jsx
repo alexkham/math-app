@@ -83,7 +83,16 @@ const skillsToLearn = {
   hub: { href: "/probability/distributions/methods", label: "All distribution methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/probability/distributions/discrete/binomial')
 
   const keyWords = [
     'binomial distribution',
@@ -263,10 +272,6 @@ It's useful to compare with the negative binomial, where instead of fixing how m
       content:`
 The **probability mass function (PMF)** of a **binomial distribution** is given by:
 
-@academic[formula_callout:Binomial PMF
-$$P(X = k) = \\binom{n}{k} p^k (1-p)^{n-k}, \\quad k = 0, 1, 2, \\ldots, n$$
-/probability/formulas#binomial_pmf]@
-
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -356,12 +361,8 @@ $$E[X] = \\sum_{x} x \\cdot P(X = x)$$
 
 For the **binomial distribution**, we apply this general formula to the specific probability mass function of this distribution.
 
-### Formula
-
-@academic[formula_callout:Binomial Mean
-$$E[X] = np$$
-/probability/formulas#binomial_mean]@
-
+### Formula`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -378,7 +379,8 @@ Each Bernoulli variable has expected value $E[X_i] = p$.
 By the linearity of expectation:
 
 @academic[formula_callout:Expected Value (Mean)
-$$E[X] = E[X_1 + X_2 + \\cdots + X_n] = E[X_1] + E[X_2] + \\cdots + E[X_n] = p + p + \\cdots + p = np$$]@`,
+$$E[X] = E[X_1 + X_2 + \\cdots + X_n] = E[X_1] + E[X_2] + \\cdots + E[X_n] = p + p + \\cdots + p = np$$]@
+`,
      afterProof: `The result $E[X] = np$ captures a simple and intuitive fact: if you perform $n$ trials, each with probability $p$ of success, you expect on average to get $np$ successes. This is the most natural interpretation of "average number of successes."
 
 ### Example
@@ -418,12 +420,8 @@ $$\\mathrm{Var}(X) = \\mathbb{E}[X^2] - \\mu^2$$]@
 
 For the **binomial distribution**, we apply this formula to derive the variance.
 
-### Formula
-
-@academic[formula_callout:Binomial Variance
-$$\\mathrm{Var}(X) = np(1-p)$$
-/probability/formulas#binomial_variance]@
-
+### Formula`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -448,10 +446,15 @@ $$\\mathrm{Var}(X) = np(1-p)$$
 /probability/formulas#binomial_variance]@
 
 @academic[formulas_link:Browse all probability formulas
-/probability/formulas]@`,
+/probability/formulas]@
+`,
   afterProof: `The result $\\mathrm{Var}(X) = np(1-p)$ shows that variance depends on both the number of trials and the probability structure.
 
-@academic[rule_corollary_plain:The term $p(1-p)$ is maximized when $p = 0.5$ (a fair coin), meaning maximum variability occurs when success and failure are equally likely.]@
+@academic[fact,id:binomial-variance-max-half:Binomial spread is largest at p = 1/2
+The variance seems to grow with $p$, like the mean $np$. $p(1 - p) = \\frac{1}{4} - \\left(p - \\frac{1}{2}\\right)^2$. A fair coin is the hardest to predict; as $p$ moves toward $0$ or $1$ the results become more certain and the variance shrinks.
+---
+builton: Binomial distribution | /probability/definitions#binomial_distribution
+summary: $p(1 - p) \\leq \\frac{1}{4}$, equality at $p = \\frac{1}{2}$.]@
 
 As $p$ approaches 0 or 1, variance decreases because outcomes become more predictable.
 
@@ -622,11 +625,8 @@ The binomial distribution sits at the centre of the discrete family. One relativ
 
 ### Bernoulli: a single trial
 
-A [Bernoulli](!/probability/distributions/discrete#bernoulli) variable is one trial that gives $1$ with probability $p$ and $0$ otherwise, so it is the binomial with $n = 1$. In the other direction, a binomial count is the sum of $n$ independent Bernoulli variables with the same $p$. It follows that independent counts with the same $p$ add up to another binomial: if $X \\sim \\operatorname{Bin}(n_1, p)$ and $Y \\sim \\operatorname{Bin}(n_2, p)$ are independent, then
-
-@academic[formula_callout:Related Distributions
-$$X + Y \\sim \\operatorname{Bin}(n_1 + n_2, p)$$]@
-
+A [Bernoulli](!/probability/distributions/discrete#bernoulli) variable is one trial that gives $1$ with probability $p$ and $0$ otherwise, so it is the binomial with $n = 1$. In the other direction, a binomial count is the sum of $n$ independent Bernoulli variables with the same $p$. It follows that independent counts with the same $p$ add up to another binomial: if $X \\sim \\operatorname{Bin}(n_1, p)$ and $Y \\sim \\operatorname{Bin}(n_2, p)$ are independent, then`,
+  contentAfterRule3: `
 ### Poisson: many trials, rare success
 
 Let $n$ grow and $p$ shrink so that the mean $np$ stays at a fixed value $\\lambda$. The binomial probabilities then approach those of the [Poisson](!/probability/distributions/discrete/poisson) distribution:
@@ -1043,6 +1043,7 @@ $$= 0.3125$$`],
 
    return {
       props:{
+        pageTheorems,
     proofStepsData2,
     proofStepsData,
     formulaSummaryData,
@@ -1067,7 +1068,9 @@ $$= 0.3125$$`],
     }
    }
 
-export default function BinomialDistributionPage({ proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+
+export default function BinomialDistributionPage({ pageTheorems,  proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -1205,6 +1208,7 @@ export default function BinomialDistributionPage({ proofStepsData2, proofStepsDa
            <div key={'pmf-binomial'} style={{background: 'linear-gradient(to right, #eff6ff 0%, #dbeafe 100%)', padding: '20px', margin: '16px 0', borderRadius: '8px', border: '2px solid #60a5fa',transform:'scale(0.9)'}}>
                   {processContent(sectionsContent.obj4.content)}
                   </div>,
+                  <Theorem key={'thm-binomial-pmf'} id="binomial-pmf" data={pageTheorems} components={THEOREM_COMPONENTS} />,
                   <div key={'binomial-pmf-visualization'} style={{transform:'scale(0.8)'}}>
                   <BinomialDistribution/>
                   </div>,
@@ -1234,6 +1238,8 @@ export default function BinomialDistributionPage({ proofStepsData2, proofStepsDa
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-binomial-mean'} id="binomial-mean" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule1,
           <DiagramFrame
             key={'proof-steps-binomial-mean-steps'}
             id="binomial-mean-steps"
@@ -1254,6 +1260,8 @@ export default function BinomialDistributionPage({ proofStepsData2, proofStepsDa
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-binomial-variance'} id="binomial-variance" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule2,
           <DiagramFrame
             key={'proof-steps-binomial-variance-steps'}
             id="binomial-variance-steps"
@@ -1307,6 +1315,8 @@ export default function BinomialDistributionPage({ proofStepsData2, proofStepsDa
         link:sectionsContent.obj14.link,
         content:[
           sectionsContent.obj14.content,
+          <Theorem key={'thm-binomial-sum'} id="binomial-sum" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj14.contentAfterRule3,
           <DiagramFrame
             key={'concept-map-binomial-related-distributions'}
             id="binomial-related-distributions"

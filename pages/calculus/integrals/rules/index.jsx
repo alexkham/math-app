@@ -47,7 +47,14 @@ const skillsToLearn = {
   hub: { href: "/calculus/integrals/techniques", label: "All integration techniques" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/calculus/integrals/rules')
 const keyWords = [
   "integration rules",
   "integral properties",
@@ -430,12 +437,8 @@ In the example the two terms are integrated independently: $x^3$ by the power ru
   obj2: {
     title: `Constant Multiple Rule`,
     content: `
-Constants factor out of integrals:
-
-@academic[formula_callout:Constant Multiple Rule (Integrals)
-$$\\int c \\cdot f(x)\\, dx = c \\int f(x)\\, dx$$
-/calculus/formulas#constant_multiple_rule_integrals]@
-
+Constants factor out of integrals:`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all integral formulas
 /calculus/formulas]@
 
@@ -464,12 +467,8 @@ The coefficients $a$ and $b$ here are fixed numbers, like the $7$ in the example
   obj3: {
     title: `Additivity Over Intervals`,
     content: `
-For [definite integrals](!/calculus/integrals/definite), integration over adjacent intervals combines:
-
-@academic[formula_callout:Additivity Over Intervals
-$$\\int_a^b f(x)\\, dx + \\int_b^c f(x)\\, dx = \\int_a^c f(x)\\, dx$$
-/calculus/formulas#additivity_over_intervals]@
-
+For [definite integrals](!/calculus/integrals/definite), integration over adjacent intervals combines:`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all integral formulas
 /calculus/formulas]@
 
@@ -517,17 +516,8 @@ No interval means no accumulation.
 Define the accumulation function:
 
 @academic[formula_callout:Fundamental Theorem of Calculus — Part 1
-$$F(x) = \\int_a^x f(t)\\, dt$$]@
-
-Part 1 of the Fundamental Theorem states that if $f$ is continuous, then $F$ is differentiable and:
-
-@academic[formula_callout:Fundamental Theorem of Calculus — Part 1
-$$F'(x) = f(x)$$]@
-
-@academic[formula_callout:Fundamental Theorem of Calculus, Part 1
-$$\\frac{d}{dx}\\left[\\int_a^x f(t)\\, dt\\right] = f(x) \\quad \\text{when } f \\text{ is continuous}$$
-/calculus/formulas#fundamental_theorem_of_calculus,_part_1]@
-
+$$F(x) = \\int_a^x f(t)\\, dt$$]@`,
+  contentAfterRule5: `
 @academic[formulas_link:Browse all integral formulas
 /calculus/formulas]@
 
@@ -546,12 +536,8 @@ This result establishes that every continuous function has an antiderivative—n
   obj6: {
     title: `Fundamental Theorem of Calculus — Part 2`,
     content: `
-If $F$ is any antiderivative of $f$ (meaning $F'(x) = f(x)$), then:
-
-@academic[formula_callout:Fundamental Theorem of Calculus, Part 2
-$$\\int_a^b f(x)\\, dx = F(b) - F(a) \\quad \\text{where } F'(x) = f(x)$$
-/calculus/formulas#fundamental_theorem_of_calculus,_part_2]@
-
+If $F$ is any antiderivative of $f$ (meaning $F'(x) = f(x)$), then:`,
+  contentAfterRule6: `
 @academic[formulas_link:Browse all integral formulas
 /calculus/formulas]@
 
@@ -602,25 +588,10 @@ These are two directions of the same relationship. Integration accumulates; diff
   obj8: {
     title: `Comparison Properties`,
     content: `
-Inequalities between integrands yield inequalities between integrals.
-
-**Nonnegativity:** If $f(x) \\geq 0$ on $[a, b]$, then:
-
-@academic[formula_callout:Comparison Properties
-$$\\int_a^b f(x)\\, dx \\geq 0$$]@
-
-**Monotonicity:** If $f(x) \\leq g(x)$ on $[a, b]$, then:
-
-@academic[formula_callout:Comparison Property (Integrals)
-$$f(x) \\leq g(x) \\text{ on } [a, b] \\implies \\int_a^b f(x)\\, dx \\leq \\int_a^b g(x)\\, dx$$
-/calculus/formulas#comparison_property_integrals]@
-
-**Bounding:** If $m \\leq f(x) \\leq M$ on $[a, b]$, then:
-
-@academic[formula_callout:Bounding Property (Integrals)
-$$m \\leq f(x) \\leq M \\text{ on } [a, b] \\implies m(b - a) \\leq \\int_a^b f(x)\\, dx \\leq M(b - a)$$
-/calculus/formulas#bounding_property_integrals]@
-
+Inequalities between integrands yield inequalities between integrals.`,
+  contentAfterRule3: `
+**Bounding:** If $m \\leq f(x) \\leq M$ on $[a, b]$, then:`,
+  contentAfterRule3AfterRule4: `
 @academic[formulas_link:Browse all integral formulas
 /calculus/formulas]@
 
@@ -919,6 +890,7 @@ const schemas = {
 
   return {
   props: {
+    pageTheorems,
     formulaSummaryData,
     pitfallData,
       ftcChain,
@@ -944,7 +916,9 @@ const schemas = {
 
 const theoremTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' }
 
-export default function RulesPage({ formulaSummaryData, pitfallData,ftcChain, seoData, sectionsContent, introContent, obj7Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
+
+export default function RulesPage({ pageTheorems,  formulaSummaryData, pitfallData,ftcChain, seoData, sectionsContent, introContent, obj7Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -983,9 +957,7 @@ export default function RulesPage({ formulaSummaryData, pitfallData,ftcChain, se
         statement: `The **sum and difference rules** state that the integral of a sum or difference is the sum or difference of the integrals: $\\int [f(x) \\pm g(x)]\\,dx = \\int f(x)\\,dx \\pm \\int g(x)\\,dx$.`,
         formula: [
           `Integrals distribute over addition and subtraction:`,
-          `@academic[formula_callout:Sum and Difference Rule (Integrals)
-$$\\int [f(x) \\pm g(x)]\\, dx = \\int f(x)\\, dx \\pm \\int g(x)\\, dx$$
-/calculus/formulas#sum_and_difference_rule_integrals]@`,
+          <Theorem key={'thm-integral-sum-difference'} id="integral-sum-difference" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `@academic[formulas_link:Browse all integral formulas
 /calculus/formulas]@`,
         ],
@@ -1033,6 +1005,8 @@ Integrating each factor of $\\int x \\cdot x\\, dx$ separately gives $\\frac{x^2
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-integral-constant-multiple'} id="integral-constant-multiple" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
         ]
     },
     {
@@ -1041,6 +1015,8 @@ Integrating each factor of $\\int x \\cdot x\\, dx$ separately gives $\\frac{x^2
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-additivity-over-intervals'} id="additivity-over-intervals" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule2,
         ]
     },
     {
@@ -1057,6 +1033,8 @@ Integrating each factor of $\\int x \\cdot x\\, dx$ separately gives $\\frac{x^2
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-ftc-part-1'} id="ftc-part-1" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule5,
                   <div key={'unit-ftc1'} dangerouslySetInnerHTML={{ __html: demoUnits.ftc1 }} />,
           `Part 1 is the statement that accumulating and differentiating undo each other.`,
         ]
@@ -1067,6 +1045,8 @@ Integrating each factor of $\\int x \\cdot x\\, dx$ separately gives $\\frac{x^2
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-ftc-part-2'} id="ftc-part-2" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule6,
           <DiagramFrame
             key={'obj6-theorem'}
             id="fundamental-theorem-chain"
@@ -1103,6 +1083,10 @@ Integrating each factor of $\\int x \\cdot x\\, dx$ separately gives $\\frac{x^2
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-integral-comparison'} id="integral-comparison" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule3,
+          <Theorem key={'thm-integral-bounds'} id="integral-bounds" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule3AfterRule4,
           <div key={'unit-bounds'} dangerouslySetInnerHTML={{ __html: demoUnits.bounds }} />,
           `Splitting [1, 4] and bounding each piece separately would tighten both estimates.`,
           `@academic[punchline:An integral that cannot be computed can still be trapped between integrals that can.]@`,

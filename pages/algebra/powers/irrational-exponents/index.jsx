@@ -57,7 +57,15 @@ const fm_extensionStages = {
   ],
 }
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/powers/irrational-exponents')
 const keyWords = [
   "irrational exponents",
   "2^pi meaning",
@@ -287,7 +295,8 @@ The product rule $a^m \\cdot a^n = a^{m+n}$ holds when $m$ and $n$ are irrationa
 
 The same continuity argument extends every other law — quotient rule, power of a power, power of a product, power of a quotient.
 
-@academic[rule_theorem_plain:If a rule works for every rational exponent, and irrational exponents are defined as limits of rational ones, then the rule works for irrational exponents as well.]@
+`,
+  contentAfterRule1: `
 
 @academic[pitfall,aside:true,width:35%:Multiplying the exponents
 Multiplying the exponents in $2^{\\pi} \\cdot 2^{1-\\pi}$ gives $2^{\\pi(1-\\pi)} = 2^{\\pi - \\pi^2} \\approx 0.0094$. The product rule adds them: $2^{\\pi + (1-\\pi)} = 2^1 = 2$.
@@ -315,8 +324,6 @@ obj6: {
 [Rational exponents](!/algebra/powers/rational-exponents) defined $a^{m/n} = \\sqrt[n]{a^m}$, filling in every fraction between and beyond the integers.
 
 Irrational exponents defined $a^x$ for the remaining points through continuous extension, completing the real number line.
-
-@academic[rule_corollary_plain:The result: for any base $a > 0$ and any real exponent $x$, the expression $a^x$ is defined, positive, and obeys every law of exponents.]@
 
 This is the foundation on which [exponential functions](!/algebra/powers/exponential-functions) are built — functions where the base is fixed and $x$ becomes a variable free to range over all real numbers.`,
   before: ``,
@@ -608,6 +615,7 @@ $$= 2^{\\pi + (1-\\pi)} = 2^1 = 2$$`],
 
 return {
   props: {
+    pageTheorems,
     pitfallData,
     exponentNest,
     baseRestrictionLevels,
@@ -634,7 +642,9 @@ return {
 
 const hierarchyTheme = { title: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
-export default function IrrationalExponentsPage({ pitfallData,exponentNest, baseRestrictionLevels, seoData, sectionsContent, introContent, obj2Table, summaryTable, faqQuestions, schemas, demoUnits}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function IrrationalExponentsPage({ pageTheorems,  pitfallData,exponentNest, baseRestrictionLevels, seoData, sectionsContent, introContent, obj2Table, summaryTable, faqQuestions, schemas, demoUnits}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
     
@@ -706,6 +716,8 @@ export default function IrrationalExponentsPage({ pitfallData,exponentNest, base
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-laws-hold-for-real-exponents'} id="laws-hold-for-real-exponents" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule1,
         ]
     },
 

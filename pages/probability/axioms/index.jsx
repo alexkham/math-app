@@ -801,7 +801,16 @@ const skillsToLearn = {
   hub: { href: "/probability/methods", label: "All probability methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/probability/axioms')
 
   const keyWords = [
     'probability axioms',
@@ -1224,12 +1233,8 @@ Probability is meant to measure plausibility. At the most basic level, this meas
 
 This axiom states that every event is assigned a probability that is zero or greater. It rules out assignments that would contradict the interpretation of probability as a measure of possibility.
 
-In symbolic form, the axiom is written as:
-
-@academic[formula_callout:Non-negativity Axiom
-$$P(A) \\ge 0 \\quad \\text{for every event } A$$
-/probability/formulas#non-negativity_axiom]@
-
+In symbolic form, the axiom is written as:`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -1246,12 +1251,8 @@ Probability is measured on a fixed scale. The event that represents absolute cer
 
 This axiom states that the probability of the entire sample space is equal to one. It establishes what "100% certainty" means and ensures that all other probabilities are measured relative to this reference point.
 
-In symbolic form, the axiom is written as:
-
-@academic[formula_callout:Normalization Axiom
-$$P(\\Omega) = 1$$
-/probability/formulas#normalization_axiom]@
-
+In symbolic form, the axiom is written as:`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -1275,12 +1276,8 @@ In symbolic form, the axiom is written as:
 
 $P(A \\cup B) = P(A) + P(B)$  whenever $A \\cap B = \\varnothing$
 
-More generally, for any countable family of pairwise disjoint events:
-
-@academic[formula_callout:Countable Additivity Axiom
-$$P\\!\\left(\\bigcup_{i=1}^{\\infty} A_i\\right) = \\sum_{i=1}^{\\infty} P(A_i)$$
-/probability/formulas#countable_additivity_axiom]@
-
+More generally, for any countable family of pairwise disjoint events:`,
+  contentAfterRule3: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -1311,16 +1308,8 @@ Once the axioms are in place, several basic results follow automatically. These 
 - **Additivity for two events**  
   For any two events, the probability of their union can be expressed by combining their individual probabilities while correcting for any overlap.
 
-Two of these results, written out:
-
-@academic[formula_callout:Probability Bounds
-$$0 \\leq P(A) \\leq 1$$
-/probability/formulas#probability_bounds]@
-
-@academic[formula_callout:Probability of Empty Event
-$$P(\\emptyset) = 0$$
-/probability/formulas#probability_of_empty_event]@
-
+Two of these results, written out:`,
+  contentAfterRule4: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -1563,6 +1552,7 @@ $$P(\\text{sum} = 7) = \\frac{6}{36} = \\frac{1}{6}$$`],
 
   return {
     props: {
+      pageTheorems,
     formulaSummaryData,
     pitfallData,
     demoUnits,
@@ -1586,7 +1576,9 @@ $$P(\\text{sum} = 7) = \\frac{6}{36} = \\frac{1}{6}$$`],
   }
 }
 
-export default function AxiomsPage({ formulaSummaryData, pitfallData,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+
+export default function AxiomsPage({ pageTheorems,  formulaSummaryData, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -1730,6 +1722,8 @@ When two events cannot occur together, the probability that one or the other occ
         link:'',
         content:[
             sectionsContent.axiom1.content,
+            <Theorem key={'thm-axiom-nonnegativity'} id="axiom-nonnegativity" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+            sectionsContent.axiom1.contentAfterRule1,
         ]
     },
     {
@@ -1738,6 +1732,8 @@ When two events cannot occur together, the probability that one or the other occ
         link:'',
         content:[
           sectionsContent.axiom2.content,
+          <Theorem key={'thm-axiom-normalization'} id="axiom-normalization" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.axiom2.contentAfterRule2,
         ]
     },
     {
@@ -1746,6 +1742,8 @@ When two events cannot occur together, the probability that one or the other occ
         link:'',
         content:[
           sectionsContent.axiom3.content,
+          <Theorem key={'thm-axiom-countable-additivity'} id="axiom-countable-additivity" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.axiom3.contentAfterRule3,
                   <div key={'unit-disjoint'} dangerouslySetInnerHTML={{ __html: demoUnits.disjoint }} />,
           `With overlapping events the shared outcomes would be counted twice, which is why the axiom requires disjointness.`,
         ]
@@ -1756,6 +1754,13 @@ When two events cannot occur together, the probability that one or the other occ
         link:'',
         content:[
           sectionsContent.consequences.content,
+          <Theorem key={'thm-probability-bounds'} id="probability-bounds" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.consequences.contentAfterRule4,
+          <Theorem key={'thm-complement-rule'} id="complement-rule" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-difference-and-monotonicity'} id="difference-and-monotonicity" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-addition-rule'} id="addition-rule" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-prob-inclusion-exclusion'} id="prob-inclusion-exclusion" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-boole-inequality'} id="boole-inequality" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'feature-matrix-axioms-immediate-consequences-axioms-matrix-2'}
             id="axioms-immediate-consequences-axioms-matrix-2"

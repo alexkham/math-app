@@ -739,7 +739,16 @@ const skillsToLearn = {
   hub: { href: "/probability/methods", label: "All probability methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/probability/models/dice-roll')
 
   const keyWords = [
     "dice roll probability model",
@@ -1108,7 +1117,8 @@ This richer event structure is one of the main differences between the dice roll
       content:`
 To complete the dice roll model, a probability is assigned to each outcome in the outcome space.
 
-@academic[rule_axiom_plain:Each outcome receives a non-negative number, and the total probability across all outcomes is equal to 1.]@
+`,
+  contentAfterRule1: `
 
 These probabilities are part of the model definition and must be specified explicitly.
 
@@ -1415,6 +1425,7 @@ $$= \\frac{12}{36} = \\frac{1}{3}$$`],
 
   return {
     props: {
+      pageTheorems,
     pitfallData,
     demoUnits,
     conceptIntroFigures,
@@ -1436,7 +1447,9 @@ $$= \\frac{12}{36} = \\frac{1}{3}$$`],
   }
 }
 
-export default function DiceRollPage({ pitfallData,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+
+export default function DiceRollPage({ pageTheorems,  pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -1555,6 +1568,8 @@ With two dice, an outcome records the face of the first die and the face of the 
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-axiom-nonnegativity'} id="axiom-nonnegativity" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule1,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to solve dice probability problems](!/probability/methods/dice-problems) →@`,
         ]
     },

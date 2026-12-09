@@ -47,7 +47,15 @@ const skillsToLearn = {
   hub: { href: "/algebra/methods", label: "All algebra methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/roots/rational-exponents')
 const keyWords = [
   "rational exponents",
   "fractional exponents",
@@ -605,11 +613,8 @@ This connection to the [powers](!/algebra/powers) section shows that rational ex
 
   obj2: {
     title: `General Rational Exponents`,
-    content: `When the numerator is not 1, both root and power apply.
-
-@academic[formula_callout:General Rational Exponents
-$$a^{m/n} = \\sqrt[n]{a^m} = (\\sqrt[n]{a})^m$$]@
-
+    content: `When the numerator is not 1, both root and power apply.`,
+  contentAfterRule1: `
 For $a \\geq 0$, either interpretation gives the same result. The root can be taken first, or the power can be applied first.
 
 @academic[formula_callout:General Rational Exponents
@@ -712,9 +717,11 @@ To evaluate a root numerically in either form, use the [root calculator](!/calcu
 
   obj5: {
     title: `Domain Restrictions`,
-    content: `@academic[rule_plain:Rational exponents inherit the domain restrictions of radicals.
-
-When the denominator of the exponent is even, the base must be non-negative.]@
+    content: `@academic[fact,id:rational-exponent-domain-roots:Rational exponents inherit radical domains
+Fractional exponents look like they work for any base. $a^{m/n}$ means $\\sqrt[n]{a^m}$ (lowest terms), so an even $n$ needs a nonnegative radicand, exactly as for the radical.
+---
+builton: Rational exponent | /algebra/definitions#rational_exponent
+summary: Even denominator ⟹ base $\\geq 0$.]@
 
 @academic[formula_callout:Domain Restrictions
 $$(-4)^{1/2} \\quad \\text{is not real}$$]@
@@ -740,7 +747,8 @@ These domain considerations matter when [simplifying](!/algebra/roots/simplifyin
 
   obj6: {
     title: `Laws of Exponents with Rationals`,
-    content: `@academic[rule_theorem_plain:All exponent laws extend to rational exponents.]@
+    content: ``,
+  contentAfterRule2: `
 
 Product rule — same base, add exponents:
 
@@ -1146,6 +1154,7 @@ $$= x^{1/2}(1 + x)$$`],
 
 return {
   props: {
+    pageTheorems,
     formulaSummaryData,
     pitfallData,
     ratExpDomainCases,
@@ -1175,7 +1184,9 @@ return {
 
 const figureTheme = { title: '#06357A', parentBg: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
-export default function RationalExponentsPage({ formulaSummaryData, pitfallData,ratExpDomainCases, combineRadicalsSteps, seoData, sectionsContent, introContent, obj4Table, obj9Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function RationalExponentsPage({ pageTheorems,  formulaSummaryData, pitfallData,ratExpDomainCases, combineRadicalsSteps, seoData, sectionsContent, introContent, obj4Table, obj9Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1282,6 +1293,8 @@ Reading $8^{1/3}$ as $8 \\cdot \\frac{1}{3} = \\frac{8}{3}$ treats the exponent 
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-rational-exponent-two-forms'} id="rational-exponent-two-forms" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
           `@academic[punchline:In a rational exponent the denominator is the root and the numerator is the power: $a^{m/n}$ does both.]@`,
         ]
     },
@@ -1334,6 +1347,8 @@ Reading $8^{1/3}$ as $8 \\cdot \\frac{1}{3} = \\frac{8}{3}$ treats the exponent 
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-laws-hold-for-real-exponents'} id="laws-hold-for-real-exponents" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule2,
         ]
     },
     {

@@ -738,7 +738,15 @@ const skillsToLearn = {
   hub: { href: "/algebra/methods", label: "All algebra methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/powers')
 const keyWords = [
   'powers algebra',
   'exponents',
@@ -1074,7 +1082,11 @@ $$a^{-n} = \\frac{1}{a^n}, \\quad a \\neq 0$$]@
 
 The definition extends the descending pattern below $a^0$. From $3^1 = 3$ and $3^0 = 1$, dividing by 3 once more gives $3^{-1} = 1/3$. Then $3^{-2} = 1/9$, $3^{-3} = 1/27$, and so on.
 
-@academic[rule_plain:The base cannot be zero — $0^{-n}$ would require dividing by $0^n = 0$, which is undefined.]@
+@academic[fact,id:zero-base-negative-exponent:Zero has no negative powers
+Since $0^n = 0$ for positive $n$, one might expect $0^{-n} = 0$ too. A negative exponent means a reciprocal: $0^{-n} = \\frac{1}{0^n} = \\frac{1}{0}$, and division by $0$ is undefined.
+---
+builton: Negative exponent | /algebra/definitions#negative_exponent
+summary: $0^{-n}$ is undefined.]@
 
 @academic[pitfall,aside:true,width:35%:Making the result negative
 Reading $2^{-3}$ as $-2^3 = -8$ moves the minus sign onto the result. A negative exponent means a reciprocal: $2^{-3} = \\frac{1}{2^3} = \\frac{1}{8}$.
@@ -1093,17 +1105,18 @@ Negative exponents rewrite fractions without denominators: $1/a^3 = a^{-3}$. Thi
 
   obj6: {
     title: `Rational Exponents`,
-    content: `When the exponent is a fraction $m/n$, the denominator indicates a root and the numerator indicates a power:
-
-@academic[formula_callout:Rational Exponents
-$$a^{m/n} = \\sqrt[n]{a^m} = \\left(\\sqrt[n]{a}\\right)^m$$]@
-
+    content: `When the exponent is a fraction $m/n$, the denominator indicates a root and the numerator indicates a power:`,
+  contentAfterRule2: `
 This equivalence bridges exponents and [roots](!/algebra/roots).
 
 @academic[example:Example
 Computing $8^{2/3}$: the denominator 3 means cube root, the numerator 2 means square. So $8^{2/3} = (\\sqrt[3]{8})^2 = 2^2 = 4$.]@
 
-@academic[rule_plain:For even denominators, the base must be non-negative in real numbers — $(-4)^{1/2}$ has no real value. Odd denominators accept any real base.]@
+@academic[fact,id:even-denominator-needs-nonnegative-base:Even roots need a nonnegative base
+Fractional exponents look like ordinary numbers, so any base seems allowed. $a^{1/n}$ with even $n$ is a square root, fourth root, …, and an even power of a real number is never negative. So $(-4)^{1/2}$ has no real value, while $(-8)^{1/3} = -2$ is fine.
+---
+builton: Rational exponent | /algebra/definitions#rational_exponent
+summary: $a^{m/n}$ with even $n$ needs $a \\geq 0$.]@
 
 Rational exponents provide a single framework for roots and powers. The [rational exponents](!/algebra/powers/rational-exponents) page develops the notation, the domain restrictions, and the connection to radical form.`,
     before: ``,
@@ -1132,7 +1145,8 @@ This construction requires the base to be positive. For $a > 0$, the function $a
 
   obj8: {
     title: `Laws of Exponents`,
-    content: `@academic[rule_theorem_plain:A single set of rules governs all exponent types. The product rule $a^m \\cdot a^n = a^{m+n}$, the quotient rule $a^m / a^n = a^{m-n}$, the power-of-a-power rule $(a^m)^n = a^{mn}$, and the remaining laws hold whether the exponents are natural, zero, negative, rational, or irrational.]@
+    content: ``,
+  contentAfterRule1: `
 
 @academic[pitfall,aside:true,width:35%:Multiplying the exponents in a product
 Writing $x^3 \\cdot x^4 = x^{12}$ multiplies the exponents, as for a power of a power. The product rule adds them: $x^3 \\cdot x^4 = x^{3+4} = x^7$.
@@ -1168,9 +1182,8 @@ To solve a specific equation step by step, the [exponential equation solver](!/a
     title: `Exponential Inequalities`,
     content: `Inequalities involving powers require attention to the base. The expression $2^x > 8$ and $(1/3)^x \\leq 9$ are both exponential inequalities, but they behave differently.
 
-@academic[rule_plain:When the base satisfies $a > 1$, the exponential function is increasing: larger exponents produce larger values. The inequality direction is preserved when applying logarithms.
-
-When $0 < a < 1$, the function is decreasing: larger exponents produce smaller values. The inequality reverses when solving.]@
+`,
+  contentAfterRule3: `
 
 @academic[pitfall,aside:true,width:35%:Keeping the sign with a base below 1
 Comparing exponents in $\\left(\\frac{1}{3}\\right)^x \\leq \\left(\\frac{1}{3}\\right)^{-2}$ with the sign kept gives $x \\leq -2$, which includes $x = -3$, where $\\left(\\frac{1}{3}\\right)^{-3} = 27 > 9$. With a base below $1$ the sign flips: $x \\geq -2$.
@@ -1192,7 +1205,11 @@ The [exponential inequality solver](!/algebra/calculators/inequalities/exponenti
 
 For $a > 1$, the function grows — each unit increase in $x$ multiplies the output by $a$. For $0 < a < 1$, the function decays.
 
-@academic[rule_theorem_plain:The number $e \\approx 2.718$ occupies a central role: the function $e^x$ is its own derivative, making it foundational in calculus.]@
+@academic[fact,id:e-is-its-own-derivative:eˣ is its own derivative
+$e \\approx 2.718$ looks like an arbitrary choice of base. Among all bases, $e$ is the one for which the graph of $a^x$ crosses the $y$-axis with slope $1$. Since $a^{x+h} - a^x = a^x(a^h - 1)$, every slope of $e^x$ is then $e^x$ times that slope $1$.
+---
+builton: Exponential function | /algebra/definitions#exponential_function
+summary: $\\frac{d}{dx}e^x = e^x$.]@
 
 
 Exponential functions are the counterpart of [polynomial functions](!/algebra/polynomials). In a polynomial, the base varies and the exponent is fixed ($x^3$). In an exponential function, the base is fixed and the exponent varies ($3^x$). The behaviors are fundamentally different.
@@ -1461,6 +1478,7 @@ $$= x^{3+4} = x^7$$`, `Multiplying the exponents belongs to a power raised to a 
 
    return {
   props: {
+    pageTheorems,
     specialCasesData,
     formulaSummaryData,
     pitfallData,
@@ -1488,7 +1506,9 @@ $$= x^{3+4} = x^7$$`, `Multiplying the exponents belongs to a power raised to a 
 
  const figureTheme = { title: '#06357A', parentBg: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
-export default function PowersAndExponentsPage({ specialCasesData, formulaSummaryData, pitfallData,faqQuestions, exponentTypeCases,seoData, sectionsContent, introContent, obj10Table, obj11Table, summaryTable, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function PowersAndExponentsPage({ pageTheorems,  specialCasesData, formulaSummaryData, pitfallData,faqQuestions, exponentTypeCases,seoData, sectionsContent, introContent, obj10Table, obj11Table, summaryTable, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1628,6 +1648,8 @@ Reading $4^3$ as $4 \\cdot 3 = 12$ treats the exponent as a factor. The exponent
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-rational-exponent-two-forms'} id="rational-exponent-two-forms" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule2,
         ]
     },
     {
@@ -1656,6 +1678,8 @@ Reading $4^3$ as $4 \\cdot 3 = 12$ treats the exponent as a factor. The exponent
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-laws-hold-for-real-exponents'} id="laws-hold-for-real-exponents" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule1,
           <DiagramFrame
             key={'obj8-diagram'}
             id="exponent-type-domain-cases"
@@ -1682,6 +1706,8 @@ Reading $4^3$ as $4 \\cdot 3 = 12$ treats the exponent as a factor. The exponent
         link:sectionsContent.obj10.link,
         content:[
           sectionsContent.obj10.content,
+          <Theorem key={'thm-exponential-monotonic'} id="exponential-monotonic" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj10.contentAfterRule3,
           <DiagramFrame
             key={'case-graph-exponential-inequality-base-grid'}
             id="exponential-inequality-base-grid"

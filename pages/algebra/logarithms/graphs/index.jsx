@@ -38,7 +38,15 @@ const fm_obj5Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563E
 const fm_obj4Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Anchor point","features":[{"id":"c1","name":"Why it lies on every graph","type":"text"},{"id":"c2","name":"Concrete coordinates","type":"text"}],"items":[{"id":"r1","name":"(1, 0)","values":{"c1":"logₐ(1) = 0 because a⁰ = 1 for every valid base","c2":"(1, 0) for log₂, ln, log₁₀ — the same point on all of them"}},{"id":"r2","name":"(a, 1)","values":{"c1":"logₐ(a) = 1 because a¹ = a","c2":"(2, 1) for log₂; (e, 1) ≈ (2.718, 1) for ln; (10, 1) for log₁₀"}},{"id":"r3","name":"(1⁄a, −1)","values":{"c1":"logₐ(1⁄a) = −1 because a⁻¹ = 1⁄a","c2":"(0.5, −1) for log₂; (1⁄e, −1) ≈ (0.368, −1) for ln; (0.1, −1) for log₁₀"}}]};
 
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/logarithms/graphs')
 const keyWords = [
   "logarithmic graphs",
   "graph of log x",
@@ -225,8 +233,6 @@ The curve is concave down throughout — it bends toward the $x$-axis. Growth sl
 
 In base $10$ the steps are easy to read off the axis: $\\log_{10}(10) = 1$, $\\log_{10}(100) = 2$ and $\\log_{10}(1000) = 3$. Each new unit of height needs one more zero on $x$, so the horizontal distance covered by each unit grows from $9$ to $90$ to $900$.
 
-@academic[rule_plain:Each multiplication of $x$ by $a$ adds exactly $1$ to the output.]@
-
 For $0 < a < 1$, the shape mirrors vertically. The curve descends from upper left toward lower right, still passing through $(1, 0)$ but now through $(a, 1)$ where $a < 1$ means this point lies to the left of $x = 1$.`,
     before: ``,
     after: ``,
@@ -238,7 +244,11 @@ For $0 < a < 1$, the shape mirrors vertically. The curve descends from upper lef
 
 The range $(-\\infty, \\infty)$ appears as the vertical extent. The curve spans all $y$-values, extending upward and downward without bound.
 
-@academic[rule_plain:No horizontal asymptote exists. As $x \\to \\infty$, the function continues increasing (for $a > 1$) or decreasing (for $0 < a < 1$), never leveling off.]@
+@academic[fact,id:log-no-horizontal-asymptote:A logarithm has no horizontal asymptote
+The graph flattens so much that it looks like it approaches a horizontal line. The graph flattens, but for any height $M$ it passes $M$ at $x = a^M$ (base $a > 1$). So it never levels off at a fixed height.
+---
+builton: Logarithmic function | /algebra/definitions#logarithmic_function
+summary: $\\log_a x$ is unbounded as $x \\to \\infty$.]@
 
 This contrasts with exponential functions, which have horizontal asymptotes.`,
     before: ``,
@@ -249,15 +259,15 @@ This contrasts with exponential functions, which have horizontal asymptotes.`,
     title: `The Vertical Asymptote`,
     content: `The line $x = 0$ is a vertical asymptote for every logarithmic function.
 
-As $x \\to 0^+$:
-@academic[formula_callout:The Vertical Asymptote
-$$\\lim_{x \\to 0^+} \\log_a(x) = -\\infty \\quad \\text{for } a > 1$$]@
-@academic[formula_callout:The Vertical Asymptote
-$$\\lim_{x \\to 0^+} \\log_a(x) = +\\infty \\quad \\text{for } 0 < a < 1$$]@
-
+As $x \\to 0^+$:`,
+  contentAfterRule1: `
 The graph approaches the $y$-axis but never touches or crosses it. For $a > 1$, the curve plunges downward as it nears the asymptote. For $0 < a < 1$, the curve rises upward.
 
-@academic[rule_plain:Under horizontal transformations, the asymptote shifts. The function $y = \\log_a(x - h)$ has vertical asymptote at $x = h$.]@`,
+@academic[fact,id:log-asymptote-shifts:The asymptote moves with horizontal shifts
+The $y$-axis seems to be the asymptote of every logarithm. $\\log_a(x - h)$ needs $x - h > 0$, so its domain is $x > h$ and the graph runs down along the line $x = h$. Vertical shifts and stretches do not move it.
+---
+builton: Logarithmic function | /algebra/definitions#logarithmic_function
+summary: $\\log_a(x - h)$ has asymptote $x = h$.]@`,
     before: ``,
     after: ``,
     link: '',
@@ -404,7 +414,8 @@ In the example, the asymptote was read first and turned straight into the argume
   },
   obj11: {
     title: `Inverse Relationship with Exponential Graphs`,
-    content: `@academic[rule_theorem_plain:The graphs of $y = \\log_a(x)$ and $y = a^x$ are reflections of each other across the line $y = x$.]@
+    content: ``,
+  contentAfterRule2: `
 
 
 Every point $(p, q)$ on the logarithmic curve corresponds to a point $(q, p)$ on the exponential curve. The curves intersect the line $y = x$ at the same location only if $a^c = c$ for some $c$.
@@ -748,6 +759,7 @@ const schemas = {
   }
 return {
   props: {
+    pageTheorems,
     gsFigures,
     logFromGraphSteps,
     pitfallData,
@@ -775,7 +787,9 @@ return {
 // export default function GraphsPage({seoData,sectionsContent , introContent}) {
 
 
-export default function GraphsPage({ gsFigures, logFromGraphSteps, pitfallData,shiftedLogProfile, 
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function GraphsPage({ pageTheorems,  gsFigures, logFromGraphSteps, pitfallData,shiftedLogProfile, 
   seoData,
   sectionsContent,
   introContent,
@@ -825,7 +839,11 @@ export default function GraphsPage({ gsFigures, logFromGraphSteps, pitfallData,s
         lead: `They had to agree: log₂ x undoes 2^x, so its graph is the exponential's graph with inputs and outputs swapped.`,
         content: [
           `$2^q = p$ and $\\log_2(p) = q$ say the same thing. So $(q, p)$ is on the exponential exactly when $(p, q)$ is on the logarithm.`,
-          `@academic[rule_plain:Each multiplication of $x$ by $a$ adds exactly $1$ to the output.]@`,
+          `@academic[fact,id:times-a-adds-one:Multiplying the input by the base adds 1
+A curve that keeps rising seems to rise at a steady pace. By the product rule, $\\log_a(ax) = \\log_a a + \\log_a x = 1 + \\log_a x$. Equal steps up the graph need ever larger steps to the right: $1, a, a^2, \\ldots$
+---
+builton: Logarithmic function | /algebra/definitions#logarithmic_function
+summary: $\\log_a(ax) = \\log_a x + 1$.]@`,
         ],
       },
       {
@@ -892,6 +910,8 @@ export default function GraphsPage({ gsFigures, logFromGraphSteps, pitfallData,s
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-logarithm-vertical-asymptote'} id="logarithm-vertical-asymptote" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule1,
           <div key={'unit-asymptote'} dangerouslySetInnerHTML={{ __html: demoUnits.asymptote }} />,
           `Only a horizontal shift can move this asymptote.`,
         ]
@@ -1004,6 +1024,8 @@ export default function GraphsPage({ gsFigures, logFromGraphSteps, pitfallData,s
         link:sectionsContent.obj11.link,
         content:[
           sectionsContent.obj11.content,
+          <Theorem key={'thm-inverse-graph-reflection'} id="inverse-graph-reflection" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj11.contentAfterRule2,
           <GraphSliders key={'gs-expLogMirror'} picture={gsFigures.expLogMirror} caption={"The exponential $a^x$ (blue) and the logarithm $\\log_a x$ (amber) are mirror images in the line $y = x$. Lower $a$ below about $1.44$ and the two curves meet, on the mirror line; above that they never touch."} calculatorHref="/functions/calculators/graphing-calculator" />,
           "Whatever one curve does along the $x$-axis, the other does along the $y$-axis. That is all an inverse is.", /* gs-remark: the closing words after the small graph */
         ]

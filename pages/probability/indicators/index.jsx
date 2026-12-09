@@ -752,7 +752,16 @@ const skillsToLearn = {
   hub: { href: "/probability/methods", label: "All probability methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/probability/indicators')
 
   const keyWords = [
     "indicator random variable",
@@ -1084,15 +1093,8 @@ Simple relationships follow directly from the definition:
 • The indicator of the complement event equals $1 - I_A$
 • Indicators reflect set operations at the level of outcomes
 
-Stated formally, for events $A$ and $B$:
-
-@academic[formula_callout:Indicator of Intersection
-$$I_{A \\cap B} = I_A \\cdot I_B$$
-/probability/formulas#indicator_of_intersection]@
-
-@academic[formula_callout:Indicator of Complement
-$$I_{A^c} = 1 - I_A$$
-/probability/formulas#indicator_of_complement]@
+Stated formally, for events $A$ and $B$:`,
+  contentAfterRule2: `
 
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
@@ -1105,9 +1107,6 @@ A union is built from the two formulas above. An outcome lies outside $A \\cup B
 
 Because an indicator takes only the values $0$ and $1$, its variance is fixed by the probability of the event:
 
-@academic[formula_callout:Variance of Indicator
-$$\\operatorname{Var}(I_A) = P(A)\\bigl(1 - P(A)\\bigr)$$
-/probability/formulas#variance_of_indicator]@
 
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
@@ -1126,9 +1125,6 @@ The expected value of an indicator random variable equals the probability of its
 
 For an event $A$ with indicator $I_A$,
 
-@academic[formula_callout:Expectation of Indicator
-$$E[I_A]=P(A)$$
-/probability/formulas#expectation_of_indicator]@
 
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
@@ -1146,8 +1142,8 @@ This identity connects events directly to expectation without introducing a full
     obj5:{
       title:`Linearity of Expectation and Indicators`,
       content:`
-@academic[rule:Linearity of expectation
-Expectation is linear.]@
+`,
+  contentAfterRule1: `
 
 For indicator random variables, this means:
 
@@ -1189,8 +1185,6 @@ This approach converts counting questions into expectation calculations and allo
       title:`Indicators and Dependence`,
       content:`
 Indicator [random variables](!/probability/random-variables) may be dependent.
-
-@academic[rule_plain:Dependence does not affect the validity of linearity of expectation, so expectations of sums of indicators can still be computed term by term.]@
 
 
 @academic[pitfall,aside:true,width:35%:Adding variances of dependent indicators
@@ -1420,6 +1414,7 @@ $$\\operatorname{Var}(I_A + I_{A^c}) = \\frac{1}{4} + \\frac{1}{4} + 2\\left(-\\
 
   return {
     props: {
+      pageTheorems,
     formulaSummaryData,
     pitfallData,
     demoUnits,
@@ -1440,7 +1435,9 @@ $$\\operatorname{Var}(I_A + I_{A^c}) = \\frac{1}{4} + \\frac{1}{4} + 2\\left(-\\
   }
 }
 
-export default function IndicatorsPage({ formulaSummaryData, pitfallData,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+
+export default function IndicatorsPage({ pageTheorems,  formulaSummaryData, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -1570,6 +1567,8 @@ An indicator random variable assigns the value $1$ to outcomes in a given event 
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-indicator-properties'} id="indicator-properties" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule2,
           <DiagramFrame
             key={'set-diagram-indicator-operations'}
             id="indicators-of-set-operations"
@@ -1596,6 +1595,8 @@ An indicator random variable assigns the value $1$ to outcomes in a given event 
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-linearity-of-expectation'} id="linearity-of-expectation" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule1,
         ]
     },
     {

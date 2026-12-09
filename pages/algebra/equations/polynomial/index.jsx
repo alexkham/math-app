@@ -57,7 +57,15 @@ const skillsToLearn = {
   hub: { href: "/algebra/equations/methods", label: "All equation methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/equations/polynomial')
 
 
 const keyWords = [
@@ -504,8 +512,6 @@ where $a_n \\neq 0$ and $n$ is a positive integer. The integer $n$ is the degree
 
 The degree governs the maximum number of roots.
 
-@academic[rule_theorem_plain:A polynomial of degree $n$ has at most $n$ real roots, and when counted with multiplicity over the complex numbers, it has exactly $n$ roots.]@
-
 Counted with multiplicity, a cubic may have one or three real roots, a quartic may have zero, two, or four, and the possible counts depend on the specific coefficients involved.`,
     before: ``,
     after: ``,
@@ -516,16 +522,14 @@ Counted with multiplicity, a cubic may have one or three real roots, a quartic m
     title: `The Fundamental Theorem of Algebra`,
     content: `The Fundamental Theorem of Algebra states that every polynomial of degree $n \\geq 1$ with complex coefficients has at least one root in $\\mathbb{C}$. Repeated application of this fact yields a stronger conclusion: every such polynomial has exactly $n$ roots in $\\mathbb{C}$ when counted with multiplicity.
 
-The consequence for factoring is immediate. A degree-$n$ polynomial $P(x)$ with leading coefficient $a_n$ decomposes completely as
-
-@academic[formula_callout:The Fundamental Theorem of Algebra
-$$P(x) = a_n(x - r_1)(x - r_2) \\cdots (x - r_n)$$]@
-
+The consequence for factoring is immediate. A degree-$n$ polynomial $P(x)$ with leading coefficient $a_n$ decomposes completely as`,
+  contentAfterRule2: `
 where $r_1, r_2, \\dots, r_n$ are the $n$ roots (not necessarily distinct). Over the complex numbers, every polynomial splits into linear factors. No irreducible quadratic or higher-degree factors remain.
 
 Over the real numbers, the picture is slightly different.
 
-@academic[rule_theorem_plain:Complex roots of a polynomial with real coefficients always appear in conjugate pairs: if $r = a + bi$ is a root, then $\\overline{r} = a - bi$ is also a root.]@
+`,
+  contentAfterRule2AfterRule3: `
 
 Each conjugate pair combines into a quadratic factor $x^2 - 2ax + (a^2 + b^2)$ with real coefficients and negative discriminant. A real polynomial therefore factors into a product of linear factors (from real roots) and irreducible quadratic factors (from conjugate pairs).`,
     before: ``,
@@ -535,11 +539,11 @@ Each conjugate pair combines into a quadratic factor $x^2 - 2ax + (a^2 + b^2)$ w
 
   obj3: {
     title: `The Factor Theorem and Remainder Theorem`,
-    content: `@academic[rule_theorem:Remainder Theorem
-The Remainder Theorem connects evaluation and division: when a polynomial $P(x)$ is divided by the binomial $(x - r)$, the remainder equals $P(r)$. In symbols, $P(x) = (x - r)Q(x) + P(r)$, where $Q(x)$ is the quotient polynomial of degree one less than $P(x)$.]@
+    content: ``,
+  contentAfterRule4: `
 
-@academic[rule_theorem:Factor Theorem
-The Factor Theorem is the special case where $P(r) = 0$. If substituting $r$ into $P(x)$ yields zero, then the remainder is zero, which means $(x - r)$ divides $P(x)$ evenly. Conversely, if $(x - r)$ is a factor, then $P(r) = 0$.]@
+`,
+  contentAfterRule4AfterRule5: `
 
 Finding roots and finding factors are two expressions of the same problem.
 
@@ -602,7 +606,8 @@ Cardano's formula yields all three roots, but its practical use is limited. The 
 
 The practical approach to most cubics encountered in coursework begins with the rational root theorem. If a rational root exists, polynomial division reduces the cubic to a quadratic, and the remaining roots follow from the quadratic formula. When no rational root exists, numerical methods such as Newton's method or graphical estimation provide the real roots to any required precision.
 
-@academic[rule_corollary_plain:Every cubic with real coefficients has at least one real root.]@
+`,
+  contentAfterRule6: `
 
 This is a consequence of the intermediate value theorem: a real cubic changes sign as $x$ ranges from $-\\infty$ to $+\\infty$, so it must cross zero somewhere.
 
@@ -649,7 +654,8 @@ For equations of any degree, the practical toolkit consists of the rational root
     title: `Root Multiplicity`,
     content: `A root $r$ of the polynomial $P(x)$ has multiplicity $k$ if $(x - r)^k$ divides $P(x)$ but $(x - r)^{k+1}$ does not. A root of multiplicity $1$ is called a simple root, multiplicity $2$ a double root, multiplicity $3$ a triple root, and so on.
 
-@academic[rule_plain:The sum of all multiplicities across all roots equals the degree of the polynomial.]@
+`,
+  contentAfterRule7: `
 
 The equation $x^3 - 3x^2 + 3x - 1 = 0$ factors as $(x - 1)^3 = 0$, so $x = 1$ is a triple root and the three roots (counted with multiplicity) are all equal to $1$.
 
@@ -663,12 +669,8 @@ The general pattern is: odd multiplicity means the graph crosses the axis, even 
 
   obj9: {
     title: `Relationships Between Roots and Coefficients`,
-    content: `Vieta's formulas, introduced for the quadratic case on the [quadratic equations](!/algebra/equations/quadratic) page, extend to polynomials of any degree.
-
-@academic[formula_callout:Vieta's Formulas (General)
-$$r_1 + r_2 + \\cdots + r_n = -\\frac{a_{n-1}}{a_n} \\qquad r_1 r_2 \\cdots r_n = (-1)^n \\frac{a_0}{a_n}$$
-/algebra/formulas#vietas_formulas_general]@
-
+    content: `Vieta's formulas, introduced for the quadratic case on the [quadratic equations](!/algebra/equations/quadratic) page, extend to polynomials of any degree.`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
@@ -1002,6 +1004,7 @@ $$r_1 r_2 r_3 = (-1)^3 \\cdot \\frac{12}{2} = -6$$`, `The roots $-2$, $\\frac{3}
 
    return {
   props: {
+    pageTheorems,
     rationalRootSearchSteps,
     formulaSummaryData,
     pitfallData,
@@ -1025,7 +1028,9 @@ $$r_1 r_2 r_3 = (-1)^3 \\cdot \\frac{12}{2} = -6$$`, `The roots $-2$, $\\frac{3}
   }
 }
    }
-export default function PolynomialEquationsPage({ rationalRootSearchSteps, formulaSummaryData, pitfallData,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function PolynomialEquationsPage({ pageTheorems,  rationalRootSearchSteps, formulaSummaryData, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -1077,7 +1082,7 @@ $$a_nx^n + a_{n-1}x^{n-1} + \\cdots + a_1x + a_0 = 0$$]@`,
         lead: `The degree caps the number of roots: at most n real roots, and exactly n when complex roots are counted with multiplicity.`,
         content: [
           `The degree governs the maximum number of roots.`,
-          `@academic[rule_theorem_plain:A polynomial of degree $n$ has at most $n$ real roots, and when counted with multiplicity over the complex numbers, it has exactly $n$ roots.]@`,
+          `A polynomial of degree $n$ has at most $n$ real roots, and when counted with multiplicity over the complex numbers, it has exactly $n$ roots.`,
           `Counted with multiplicity, a cubic may have one or three real roots, a quartic may have zero, two, or four, and the possible counts depend on the specific coefficients involved.`,
           <div key={'unit-degree'} dangerouslySetInnerHTML={{ __html: demoUnits.degree }} />,
           `The theorems below say how many roots exist over the complex numbers; the picture shows the real ones.`,
@@ -1119,6 +1124,7 @@ $$a_nx^n + a_{n-1}x^{n-1} + \\cdots + a_1x + a_0 = 0$$]@`,
         link:sectionsContent.obj1.link,
         content:[
           <ConceptIntro key={'obj1-intro'} data={conceptIntro} />,
+          <Theorem key={'thm-at-most-n-roots'} id="at-most-n-roots" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {
@@ -1127,6 +1133,10 @@ $$a_nx^n + a_{n-1}x^{n-1} + \\cdots + a_1x + a_0 = 0$$]@`,
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-fundamental-theorem'} id="fundamental-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule2,
+          <Theorem key={'thm-conjugate-root'} id="conjugate-root" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule2AfterRule3,
           <div key={'unit-conjugatePairs'} dangerouslySetInnerHTML={{ __html: demoUnits.conjugatePairs }} />,
           `Real roots appear on the real axis; every non-real root brings its conjugate with it.`,
         ]
@@ -1137,6 +1147,10 @@ $$a_nx^n + a_{n-1}x^{n-1} + \\cdots + a_1x + a_0 = 0$$]@`,
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-remainder-theorem'} id="remainder-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule4,
+          <Theorem key={'thm-factor-theorem'} id="factor-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule4AfterRule5,
         ]
     },
     {
@@ -1160,6 +1174,8 @@ $$a_nx^n + a_{n-1}x^{n-1} + \\cdots + a_1x + a_0 = 0$$]@`,
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-odd-degree-real-root'} id="odd-degree-real-root" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule6,
         ]
     },
     {
@@ -1196,6 +1212,8 @@ $$a_nx^n + a_{n-1}x^{n-1} + \\cdots + a_1x + a_0 = 0$$]@`,
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-factorization-with-multiplicities'} id="factorization-with-multiplicities" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule7,
           <DiagramFrame
             key={'feature-matrix-polynomial-root-multiplicity-matrix'}
             id="polynomial-root-multiplicity-matrix"
@@ -1215,6 +1233,8 @@ $$a_nx^n + a_{n-1}x^{n-1} + \\cdots + a_1x + a_0 = 0$$]@`,
         link:sectionsContent.obj9.link,
         content:[
           sectionsContent.obj9.content,
+          <Theorem key={'thm-vieta'} id="vieta" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj9.contentAfterRule1,
           <DiagramFrame
             key={'feature-matrix-polynomial-relationships-between-roots-coefficients-matrix'}
             id="polynomial-relationships-between-roots-coefficients-matrix"

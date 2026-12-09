@@ -52,7 +52,14 @@ const skillsToLearn = {
   hub: { href: "/calculus/limits/methods", label: "All limit methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/calculus/limits/special')
 const keyWords = [
   "special limits calculus",
   "limit sin x over x",
@@ -537,11 +544,8 @@ Memorizing them provides immediate payoff:
   },
   obj2: {
     title: `The Fundamental Trigonometric Limit`,
-    content: `
-@academic[formula_callout:Sine Limit at Zero
-$$\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1$$
-/calculus/formulas#sine_limit_at_zero]@
-
+    content: ``,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all limit formulas
 /calculus/formulas]@
 
@@ -575,20 +579,10 @@ This limit determines the derivative of $\\sin x$: the fact that $(\\sin x)' = \
   obj3: {
     title: `Related Trigonometric Limits`,
     content: `
-Several limits follow from the fundamental trigonometric limit.
-
-@academic[formula_callout:Cosine Limit at Zero
-$$\\lim_{x \\to 0} \\frac{1 - \\cos x}{x} = 0$$
-/calculus/formulas#cosine_limit_at_zero]@
-
-@academic[formula_callout:Cosine Quadratic Limit at Zero
-$$\\lim_{x \\to 0} \\frac{1 - \\cos x}{x^2} = \\frac{1}{2}$$
-/calculus/formulas#cosine_quadratic_limit_at_zero]@
-
-@academic[formula_callout:Tangent Limit at Zero
-$$\\lim_{x \\to 0} \\frac{\\tan x}{x} = 1$$
-/calculus/formulas#tangent_limit_at_zero]@
-
+Several limits follow from the fundamental trigonometric limit.`,
+  contentAfterRule2: ``,
+  contentAfterRule2AfterRule3: ``,
+  contentAfterRule2AfterRule3AfterRule4: `
 @academic[formulas_link:Browse all limit formulas
 /calculus/formulas]@
 
@@ -636,11 +630,8 @@ The conjugate turns a quotient that no rule handles directly into a product of t
   },
   obj5: {
     title: `The Natural Exponential Limit`,
-    content: `
-@academic[formula_callout:Exponential Limit at Zero
-$$\\lim_{x \\to 0} \\frac{e^x - 1}{x} = 1$$
-/calculus/formulas#exponential_limit_at_zero]@
-
+    content: ``,
+  contentAfterRule5: `
 @academic[formulas_link:Browse all limit formulas
 /calculus/formulas]@
 
@@ -649,7 +640,8 @@ Direct substitution gives $0/0$. This limit defines the derivative of $e^x$ at $
 @academic[formula_callout:The Natural Exponential Limit
 $$\\frac{d}{dx} e^x \\bigg|_{x=0} = \\lim_{h \\to 0} \\frac{e^{0+h} - e^0}{h} = \\lim_{h \\to 0} \\frac{e^h - 1}{h} = 1$$]@
 
-@academic[rule_theorem_plain:The exponential function is the unique function satisfying $f'(x) = f(x)$ with $f(0) = 1$.]@
+`,
+  contentAfterRule5AfterRule11: `
 
 This limit is the cornerstone of that property.
 
@@ -667,11 +659,8 @@ $$\\lim_{h \\to 0} \\frac{e^h - 1}{h} = 1$$]@
   obj6: {
     title: `Related Exponential Limits`,
     content: `
-For any base $a > 0$:
-
-@academic[formula_callout:Related Exponential Limits
-$$\\lim_{x \\to 0} \\frac{a^x - 1}{x} = \\ln a$$]@
-
+For any base $a > 0$:`,
+  contentAfterRule6: `
 When $a = e$, this reduces to the natural exponential limit since $\\ln e = 1$.
 
 @academic[pitfall,aside:true,width:35%:Using the base-e value for every base
@@ -680,12 +669,8 @@ Applying $\\lim_{x \\to 0} \\frac{e^x - 1}{x} = 1$ to $\\frac{2^x - 1}{x}$ gives
 
 The base enters the answer only through its natural logarithm. A base larger than $e$ gives a limit larger than $1$, a base between $1$ and $e$ gives a limit between $0$ and $1$, and a base between $0$ and $1$ gives a negative limit, because then $a^x - 1$ and $x$ have opposite signs.
 
-For the natural logarithm:
-
-@academic[formula_callout:Logarithm Taylor Limit
-$$\\lim_{x \\to 0} \\frac{\\ln(1 + x)}{x} = 1$$
-/calculus/formulas#logarithm_taylor_limit]@
-
+For the natural logarithm:`,
+  contentAfterRule6AfterRule7: `
 @academic[formulas_link:Browse all limit formulas
 /calculus/formulas]@
 
@@ -735,12 +720,8 @@ The value is $e \\approx 2.71828$. This limit arises naturally in compound inter
   obj8: {
     title: `Limits Involving Logarithms`,
     content: `
-Logarithms grow slowly—slower than any positive power of $x$.
-
-@academic[formula_callout:x ln x Limit at Zero
-$$\\lim_{x \\to 0^+} x \\ln x = 0$$
-/calculus/formulas#x_ln_x_limit_at_zero]@
-
+Logarithms grow slowly—slower than any positive power of $x$.`,
+  contentAfterRule8: `
 @academic[formulas_link:Browse all limit formulas
 /calculus/formulas]@
 
@@ -770,16 +751,9 @@ As $x \\to \\infty$, functions grow at different rates. The hierarchy:
 @academic[formula_callout:Growth Rate Comparisons
 $$\\text{logarithmic} \\ll \\text{polynomial} \\ll \\text{exponential}$$]@
 
-Specifically:
-
-@academic[formula_callout:Polynomial Beats Logarithm
-$$\\lim_{x \\to \\infty} \\frac{\\ln x}{x^n} = 0, \\quad n > 0$$
-/calculus/formulas#polynomial_beats_logarithm]@
-
-@academic[formula_callout:Exponential Beats Polynomial
-$$\\lim_{x \\to \\infty} \\frac{x^n}{e^x} = 0$$
-/calculus/formulas#exponential_beats_polynomial]@
-
+Specifically:`,
+  contentAfterRule9: ``,
+  contentAfterRule9AfterRule10: `
 @academic[formulas_link:Browse all limit formulas
 /calculus/formulas]@
 
@@ -1185,6 +1159,7 @@ const schemas = {
   }
 return {
   props: {
+    pageTheorems,
     gsFigures,
     proofStepsData2,
     proofStepsData,
@@ -1213,7 +1188,9 @@ return {
 
 }
 
-export default function SpecialPage({ gsFigures, proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,specialLimitsOutline, oneMinusCosSteps, seoData, sectionsContent, introContent, obj3Table, obj9Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
+
+export default function SpecialPage({ pageTheorems,  gsFigures, proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,specialLimitsOutline, oneMinusCosSteps, seoData, sectionsContent, introContent, obj3Table, obj9Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1293,6 +1270,8 @@ export default function SpecialPage({ gsFigures, proofStepsData2, proofStepsData
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-sin-x-over-x-limit'} id="sin-x-over-x-limit" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
           <DiagramFrame
             key={'proof-steps-sine-limit-squeeze-proof'}
             id="sine-limit-squeeze-proof"
@@ -1315,6 +1294,12 @@ export default function SpecialPage({ gsFigures, proofStepsData2, proofStepsData
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-one-minus-cos-over-x-limit'} id="one-minus-cos-over-x-limit" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule2,
+          <Theorem key={'thm-one-minus-cos-over-x-squared-limit'} id="one-minus-cos-over-x-squared-limit" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule2AfterRule3,
+          <Theorem key={'thm-tan-x-over-x-limit'} id="tan-x-over-x-limit" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule2AfterRule3AfterRule4,
           <DiagramFrame
             key={'feature-matrix-special-related-trigonometric-limits-matrix'}
             id="special-related-trigonometric-limits-matrix"
@@ -1355,6 +1340,10 @@ export default function SpecialPage({ gsFigures, proofStepsData2, proofStepsData
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-exp-limit-at-zero'} id="exp-limit-at-zero" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule5,
+          <Theorem key={'thm-exp-unique-solution'} id="exp-unique-solution" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule5AfterRule11,
           <GraphPictureLive key={'gs-expLimit'} picture={gsFigures.expLimit} caption={"The graph of $\\dfrac{e^x - 1}{x}$ has a hole at $x = 0$, where the formula gives $0/0$. From both sides the curve heads for the height $1$."} calculatorHref="/functions/calculators/graphing-calculator" />,
           "The formula breaks at $0$, but the curve hardly notices. It passes straight through the height $1$.", /* gs-remark: the closing words after the small graph */
         ]
@@ -1365,6 +1354,10 @@ export default function SpecialPage({ gsFigures, proofStepsData2, proofStepsData
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-a-exp-limit-at-zero'} id="a-exp-limit-at-zero" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule6,
+          <Theorem key={'thm-log-limit-at-zero'} id="log-limit-at-zero" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule6AfterRule7,
           <DiagramFrame
             key={'proof-steps-log-limit-substitution-proof'}
             id="log-limit-substitution-proof"
@@ -1395,6 +1388,8 @@ export default function SpecialPage({ gsFigures, proofStepsData2, proofStepsData
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-x-ln-x-limit'} id="x-ln-x-limit" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule8,
           <GraphTry key={'gs-logsLose'} picture={gsFigures.logsLose} caption={"$x\\ln x$ returns to $0$ as $x \\to 0^+$: the factor $x$ wins. Press $\\dfrac{\\ln x}{x}$ for the other limit: the curve sinks back toward the axis as $x$ grows."} calculatorHref="/functions/calculators/graphing-calculator" />,
           "In every case the logarithm is the weaker partner. However the two are combined, the power decides where the curve ends up.", /* gs-remark: the closing words after the small graph */
         ]
@@ -1405,6 +1400,10 @@ export default function SpecialPage({ gsFigures, proofStepsData2, proofStepsData
         link:sectionsContent.obj9.link,
         content:[
           sectionsContent.obj9.content,
+          <Theorem key={'thm-log-over-power-limit'} id="log-over-power-limit" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj9.contentAfterRule9,
+          <Theorem key={'thm-power-over-exp-limit'} id="power-over-exp-limit" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj9.contentAfterRule9AfterRule10,
           <DiagramFrame
             key={'feature-matrix-special-growth-rate-comparisons-matrix'}
             id="special-growth-rate-comparisons-matrix"

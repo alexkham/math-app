@@ -2642,7 +2642,15 @@ const skillsToLearn = {
   hub: { href: "/trigonometry/methods", label: "All trigonometry methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/trigonometry/right-triangle')
 
   const keyWords=[
     'right triangle trigonometry',
@@ -3348,8 +3356,6 @@ Because the hypotenuse is always the longest side of a right triangle, both $\\s
 
 A fundamental observation: these ratios do not depend on the size of the triangle.
 
-@academic[rule_theorem_plain:If two right triangles share the same acute angle $\\theta$, they are similar, and all corresponding side ratios are equal.]@
-
 @academic[pitfall,aside:true,width:35%:Taking the hypotenuse as the adjacent side
 Using the hypotenuse 5 of the 3-4-5 triangle as the side adjacent to $\\theta$ (opposite 3) gives $\\tan(\\theta) = \\frac{3}{5}$ and even $\\cos(\\theta) = \\frac{5}{5} = 1$. The adjacent side is the leg 4: $\\cos(\\theta) = \\frac{4}{5}$, $\\tan(\\theta) = \\frac{3}{4}$.
 [Read more](!#pitfall-taking-the-hypotenuse-as-the-adjacent-side)]@
@@ -3485,7 +3491,8 @@ The solver patterns for the most common right-triangle problems — six scenario
   },
   obj6: {
     title: `The 45-45-90 Triangle`,
-    content: `@academic[rule_theorem_plain:An isosceles right triangle — two equal legs and a right angle — has acute angles of $45°$ each. Its side ratios are $1 : 1 : \\sqrt{2}$, meaning that if each leg has length $a$, the hypotenuse has length $a\\sqrt{2}$.]@
+    content: ``,
+  contentAfterRule1: `
 
 This follows from the Pythagorean theorem: $a^2 + a^2 = c^2$ gives $c = a\\sqrt{2}$.
 
@@ -3511,7 +3518,8 @@ The reciprocal values are $\\csc(45°) = \\sqrt{2}$, $\\sec(45°) = \\sqrt{2}$, 
   },
   obj7: {
     title: `The 30-60-90 Triangle`,
-    content: `@academic[rule_theorem_plain:The 30-60-90 triangle has side ratios $1 : \\sqrt{3} : 2$, where the shortest side is opposite the $30°$ angle, the medium side (of length $\\sqrt{3}$ relative to the shortest) is opposite the $60°$ angle, and the hypotenuse is twice the shortest side.]@
+    content: ``,
+  contentAfterRule2: `
 
 This triangle arises from bisecting an equilateral triangle. An equilateral triangle with side length 2 has all angles equal to $60°$. Dropping an altitude from one vertex to the opposite side bisects that side (creating a segment of length 1) and bisects the vertex angle (creating a $30°$ angle). The altitude has length $\\sqrt{2^2 - 1^2} = \\sqrt{3}$ by the Pythagorean theorem. The result is a right triangle with angles $30°$, $60°$, $90°$ and sides $1$, $\\sqrt{3}$, $2$.
 
@@ -3556,26 +3564,8 @@ $$\\sec(\\theta) = \\frac{\\text{hypotenuse}}{\\text{adjacent}} = \\csc(90° - \
 
 Each function, evaluated at an angle, equals its cofunction evaluated at the complementary angle. The prefix "co-" in cosine, cotangent, and cosecant is not accidental — it stands for "complement." Cosine is literally the sine of the complement. Cotangent is the tangent of the complement. Cosecant is the secant of the complement.
 
-These relationships are verified by the special triangles: $\\sin(30°) = \\frac{1}{2} = \\cos(60°)$, $\\tan(45°) = 1 = \\cot(45°)$ (since $45°$ is its own complement). They generalize beyond right triangles into the cofunction [identities](!/trigonometry/identities), which hold for all angles — not just acute ones — through the unit circle extension:
-
-@academic[formula_callout:Sine-Cosine Cofunction
-$$\\sin\\!\\left(\\frac{\\pi}{2} - \\theta\\right) = \\cos\\theta$$
-/trigonometry/formulas#sine-cosine_cofunction]@
-
-@academic[formulas_link:Browse all trigonometry formulas
-/trigonometry/formulas]@
-
-@academic[formula_callout:Cosine-Sine Cofunction
-$$\\cos\\!\\left(\\frac{\\pi}{2} - \\theta\\right) = \\sin\\theta$$
-/trigonometry/formulas#cosine-sine_cofunction]@
-
-@academic[formulas_link:Browse all trigonometry formulas
-/trigonometry/formulas]@
-
-@academic[formula_callout:Tangent-Cotangent Cofunction
-$$\\tan\\!\\left(\\frac{\\pi}{2} - \\theta\\right) = \\cot\\theta$$
-/trigonometry/formulas#tangent-cotangent_cofunction]@
-
+These relationships are verified by the special triangles: $\\sin(30°) = \\frac{1}{2} = \\cos(60°)$, $\\tan(45°) = 1 = \\cot(45°)$ (since $45°$ is its own complement). They generalize beyond right triangles into the cofunction [identities](!/trigonometry/identities), which hold for all angles — not just acute ones — through the unit circle extension:`,
+  contentAfterRule3: `
 @academic[formulas_link:Browse all trigonometry formulas
 /trigonometry/formulas]@
 
@@ -3880,6 +3870,7 @@ Right triangle trigonometry is limited to acute angles: $\\theta$ must satisfy $
 
    return {
       props:{
+        pageTheorems,
     formulaSummaryData,
     pitfallData,
     demoUnits,
@@ -3904,7 +3895,9 @@ Right triangle trigonometry is limited to acute angles: $\\theta$ must satisfy $
     }
    }
 
-export default function RightTrianglePage({ formulaSummaryData, pitfallData,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function RightTrianglePage({ pageTheorems,  formulaSummaryData, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -3944,7 +3937,7 @@ export default function RightTrianglePage({ formulaSummaryData, pitfallData,
         lead: `Side ratios belong to the angle, not to the triangle.`,
         content: [
           `A fundamental observation: these ratios do not depend on the size of the triangle.`,
-          `@academic[rule_theorem_plain:If two right triangles share the same acute angle $\\theta$, they are similar, and all corresponding side ratios are equal.]@`,
+          `If two right triangles share the same acute angle $\\theta$, they are similar, and all corresponding side ratios are equal.`,
           `A right triangle with legs 3 and 4 and hypotenuse 5 gives $\\sin(\\theta) = \\frac{3}{5}$ for the angle opposite the side of length 3 — and any similar triangle, no matter how large or small, produces the same value. The trigonometric functions are properties of the angle alone.`,
         ],
       },
@@ -4013,6 +4006,7 @@ Using the hypotenuse 5 of the 3-4-5 triangle as the side adjacent to $\\theta$ (
         link:sectionsContent.obj2.link,
         content:[
           <ConceptIntro key={'obj2-intro'} data={conceptIntro} />,
+          <Theorem key={'thm-ratios-depend-on-angle'} id="ratios-depend-on-angle" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {
@@ -4093,6 +4087,8 @@ Using the hypotenuse 5 of the 3-4-5 triangle as the side adjacent to $\\theta$ (
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-isosceles-right-triangle'} id="isosceles-right-triangle" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule1,
                   <div key={'unit-t45'} dangerouslySetInnerHTML={{ __html: demoUnits.t45 }} />,
           `Every 45&#176; value in trigonometry traces back to this one triangle.`,
         ]
@@ -4103,6 +4099,8 @@ Using the hypotenuse 5 of the 3-4-5 triangle as the side adjacent to $\\theta$ (
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-thirty-sixty-ninety-triangle'} id="thirty-sixty-ninety-triangle" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule2,
                   <div key={'unit-t3060'} dangerouslySetInnerHTML={{ __html: demoUnits.t3060 }} />,
           `Together with the 45-45-90 triangle it supplies every exact value on the standard-angle table.`,
         ]
@@ -4113,6 +4111,8 @@ Using the hypotenuse 5 of the 3-4-5 triangle as the side adjacent to $\\theta$ (
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-cofunction-identities'} id="cofunction-identities" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule3,
           <div key={'unit-cofunction'} dangerouslySetInnerHTML={{ __html: demoUnits.cofunction }} />,
           `The same argument pairs tangent with cotangent, and secant with cosecant.`,
           <DiagramFrame

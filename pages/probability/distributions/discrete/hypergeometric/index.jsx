@@ -891,7 +891,16 @@ const cm_hypergeometricRelated = {
 };
 import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaSheet'
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/probability/distributions/discrete/hypergeometric')
 
   const keyWords = [
     'hypergeometric distribution',
@@ -1167,12 +1176,8 @@ $$E[X] = \\sum_{x} x \\cdot P(X = x)$$
 
 For the **hypergeometric distribution**, we apply this general formula to the specific probability mass function of this distribution.
 
-### Formula
-
-@academic[formula_callout:Hypergeometric Mean
-$$E[X] = n \\cdot \\frac{K}{N}$$
-/probability/formulas#hypergeometric_mean]@
-
+### Formula`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -1187,7 +1192,8 @@ The hypergeometric distribution describes sampling without replacement. Although
 
 The proportion of successes in the population is $\\frac{K}{N}$.
 
-@academic[rule_theorem_plain:When drawing $n$ items, each draw has the same marginal probability $\\frac{K}{N}$ of being a success (even though the draws are dependent).]@
+`,
+  contentAfterRule1AfterRule2: `
 
 By symmetry and linearity of expectation, the expected number of successes in $n$ draws is:
 
@@ -1236,12 +1242,8 @@ $$\\mathrm{Var}(X) = \\mathbb{E}[X^2] - \\mu^2$$]@
 
 For the **hypergeometric distribution**, we apply this formula to derive the variance.
 
-### Formula
-
-@academic[formula_callout:Hypergeometric Variance
-$$\\mathrm{Var}(X) = n \\cdot \\frac{K}{N} \\cdot \\frac{N-K}{N} \\cdot \\frac{N-n}{N-1}$$
-/probability/formulas#hypergeometric_variance]@
-
+### Formula`,
+  contentAfterRule3: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -1421,11 +1423,8 @@ The hypergeometric distribution belongs to sampling without replacement. Its rel
 
 ### Binomial: the same sample with replacement
 
-Put each item back before the next draw and the draws become independent, each a success with probability $p = \\frac{K}{N}$. The count of successes is then [binomial](!/probability/distributions/discrete/binomial). Both distributions have the mean $n \\cdot \\frac{K}{N}$; the hypergeometric variance is smaller by the factor $\\frac{N-n}{N-1}$. As the population grows with the share of successes held at $p$, that factor goes to $1$ and the probabilities agree:
-
-@academic[formula_callout:Related Distributions
-$$\\frac{\\binom{K}{k}\\binom{N-K}{n-k}}{\\binom{N}{n}} \\to \\binom{n}{k} p^k (1-p)^{n-k} \\quad \\text{as } N \\to \\infty \\text{ with } \\frac{K}{N} = p$$]@
-
+Put each item back before the next draw and the draws become independent, each a success with probability $p = \\frac{K}{N}$. The count of successes is then [binomial](!/probability/distributions/discrete/binomial). Both distributions have the mean $n \\cdot \\frac{K}{N}$; the hypergeometric variance is smaller by the factor $\\frac{N-n}{N-1}$. As the population grows with the share of successes held at $p$, that factor goes to $1$ and the probabilities agree:`,
+  contentAfterRule4: `
 For $5$ cards from a deck of $52$ the two already differ only a little: two hearts have probability about $0.274$ without replacement and $0.264$ with it.
 
 ### Bernoulli: a single draw
@@ -1794,6 +1793,7 @@ $$= \\frac{78 \\cdot 9139}{2598960} \\approx 0.274$$`],
 
    return {
       props:{
+        pageTheorems,
     formulaSummaryData,
     pitfallData,
     demoUnits,
@@ -1816,7 +1816,9 @@ $$= \\frac{78 \\cdot 9139}{2598960} \\approx 0.274$$`],
     }
    }
 
-export default function HypergeometricDistributionPage({ formulaSummaryData, pitfallData,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+
+export default function HypergeometricDistributionPage({ pageTheorems,  formulaSummaryData, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -1976,6 +1978,9 @@ export default function HypergeometricDistributionPage({ formulaSummaryData, pit
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-hypergeometric-mean'} id="hypergeometric-mean" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule1,
+          sectionsContent.obj6.contentAfterRule1AfterRule2,
         ]
     },
     {
@@ -1984,6 +1989,8 @@ export default function HypergeometricDistributionPage({ formulaSummaryData, pit
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-hypergeometric-variance'} id="hypergeometric-variance" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule3,
                   <div key={'unit-hyperVsBinom'} dangerouslySetInnerHTML={{ __html: demoUnits.hyperVsBinom }} />,
           `The factor (N − n)/(N − 1) is the whole difference: here 10/19, about one half.`,
         ]
@@ -2023,6 +2030,8 @@ export default function HypergeometricDistributionPage({ formulaSummaryData, pit
         link:sectionsContent.obj14.link,
         content:[
           sectionsContent.obj14.content,
+          <Theorem key={'thm-hypergeometric-binomial-limit'} id="hypergeometric-binomial-limit" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj14.contentAfterRule4,
           <DiagramFrame
             key={'concept-map-hypergeometric-related-distributions'}
             id="hypergeometric-related-distributions"

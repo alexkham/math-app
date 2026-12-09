@@ -1384,7 +1384,16 @@ const skillsToLearn = {
   hub: { href: "/probability/methods", label: "All probability methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/probability/probability-function/pmf')
 const keyWords = [
   "probability mass function",
   "PMF probability",
@@ -1812,12 +1821,8 @@ If you're computing $P(X \\in A)$ for some set $A$, you only sum over values in 
     content: `
 Every valid PMF must satisfy two non-negotiable rules. Break either one, and you don't have a PMF.
 
-## Axiom 1: Non-Negativity
-
-@academic[formula_callout:PMF Non-negativity
-$$p_X(x) \\geq 0 \\text{ for all } x$$
-/probability/formulas#pmf_non-negativity]@
-
+## Axiom 1: Non-Negativity`,
+  contentAfterRule3: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -1827,9 +1832,6 @@ Each point gets zero or positive mass. If $p_X(5) = -0.2$, you've made an error.
 
 ## Axiom 2: Normalization
 
-@academic[formula_callout:PMF Normalization
-$$\\sum_{x \\in \\text{Support}} p_X(x) = 1$$
-/probability/formulas#pmf_normalization]@
 
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
@@ -2182,11 +2184,8 @@ Start with random variable $X$ with PMF $p_X(x)$.
 
 Apply function $g$ to get $Y = g(X)$.
 
-The new PMF $p_Y(y)$ is found by collecting all the probability mass from $X$ values that map to each $y$ value.
-
-@academic[formula_callout:Transformations
-$$p_Y(y) = \\sum_{x: g(x) = y} p_X(x)$$]@
-
+The new PMF $p_Y(y)$ is found by collecting all the probability mass from $X$ values that map to each $y$ value.`,
+  contentAfterRule4: `
 Sum over all $x$ values that produce the same $y$ after transformation.
 
 ## Linear Transformations
@@ -2216,12 +2215,8 @@ Multiple values map to the same squared distance:
 
 ## Effect on Expected Value
 
-For any transformation $g$:
-
-@academic[formula_callout:LOTUS Discrete
-$$E[g(X)] = \\sum_{x} g(x) \\cdot p_X(x)$$
-/probability/formulas#lotus_discrete]@
-
+For any transformation $g$:`,
+  contentAfterRule4AfterRule5: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -2259,11 +2254,8 @@ The PMF and the [CDF](!/probability/cdf) (Cumulative Distribution Function) are 
 
 ## From PMF to CDF
 
-The [CDF](!/probability/cdf) accumulates probability from the PMF:
-
-@academic[formula_callout:Connection to CDF
-$$F_X(x) = P(X \\leq x) = \\sum_{k \\leq x} p_X(k)$$]@
-
+The [CDF](!/probability/cdf) accumulates probability from the PMF:`,
+  contentAfterRule1: `
 The CDF at any point equals the sum of all PMF values up to and including that point.
 
 @academic[example:Example
@@ -2271,7 +2263,8 @@ Fair die.
 - $F_X(3) = p_X(1) + p_X(2) + p_X(3) = \\frac{1}{6} + \\frac{1}{6} + \\frac{1}{6} = \\frac{1}{2}$
 - $F_X(5.7) = p_X(1) + \\cdots + p_X(5) = \\frac{5}{6}$]@
 
-@academic[rule_plain:The CDF is a step function for discrete variables—it jumps at each value in the support, with jump height equal to the PMF at that point.]@
+`,
+  contentAfterRule1AfterRule2: `
 
 ## From CDF to PMF
 
@@ -2935,6 +2928,7 @@ $$= \\frac{17.5}{6} = \\frac{35}{12}$$`],
 
   return {
   props:{
+    pageTheorems,
     formulaSummaryData,
     pitfallData,
     pmfViewTree,
@@ -2964,7 +2958,9 @@ $$= \\frac{17.5}{6} = \\frac{35}{12}$$`],
 }
    }
 
-export default function PMFPage({ formulaSummaryData, pitfallData,pmfViewTree, varianceBeforeAfter,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+
+export default function PMFPage({ pageTheorems,  formulaSummaryData, pitfallData,pmfViewTree, varianceBeforeAfter,
   seoData,
   sectionsContent,
   introContent,
@@ -3138,6 +3134,8 @@ export default function PMFPage({ formulaSummaryData, pitfallData,pmfViewTree, v
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-pmf-properties'} id="pmf-properties" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule3,
         ]
     },
     {
@@ -3247,6 +3245,10 @@ export default function PMFPage({ formulaSummaryData, pitfallData,pmfViewTree, v
         link:sectionsContent.obj9.link,
         content:[
           sectionsContent.obj9.content,
+          <Theorem key={'thm-pmf-transformation'} id="pmf-transformation" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj9.contentAfterRule4,
+          <Theorem key={'thm-lotus'} id="lotus" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj9.contentAfterRule4AfterRule5,
                   <div key={'unit-squareCollapse'} dangerouslySetInnerHTML={{ __html: demoUnits.squareCollapse }} />,
           `E[Y] = (0.25 + 2.25 + 6.25)/3 = 35/12, the variance of the die.`,
         ]
@@ -3257,6 +3259,9 @@ export default function PMFPage({ formulaSummaryData, pitfallData,pmfViewTree, v
         link:sectionsContent.obj10.link,
         content:[
           sectionsContent.obj10.content,
+          <Theorem key={'thm-cdf-from-pmf'} id="cdf-from-pmf" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj10.contentAfterRule1,
+          sectionsContent.obj10.contentAfterRule1AfterRule2,
                   <div key={'unit-u_10_1'} dangerouslySetInnerHTML={{ __html: demoUnits.u_10_1 }} />,
           `The common discrete families are catalogued next.`,
         ]

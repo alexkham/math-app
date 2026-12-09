@@ -71,7 +71,14 @@ const skillsToLearn = {
   hub: { href: "/calculus/limits/methods", label: "All limit methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/calculus/limits')
 const keyWords = [
   "limits calculus",
   "limit of a function",
@@ -360,7 +367,8 @@ $$\\lim_{x \\to a} f(x) = L$$]@
 
 requires $x$ to approach $a$ from both directions simultaneously. Values less than $a$ must yield function outputs approaching $L$, and values greater than $a$ must do the same. This is the [two-sided limit](!/calculus/limits/two-sided).
 
-@academic[rule_theorem_plain:The existence condition is precise: a two-sided limit exists if and only if both one-sided limits exist and are equal.]@
+`,
+  contentAfterRule3: `
 
 If
 
@@ -411,26 +419,15 @@ The two-sided limit exists precisely when both one-sided limits exist and match.
   obj5: {
     title: `Limit Rules`,
     content: `
-Computing limits directly from definitions is tedious. [Limit rules](!/calculus/limits/rules) provide shortcuts by breaking complex expressions into simpler pieces.
-
-If both $\\lim_{x \\to a} f(x)$ and $\\lim_{x \\to a} g(x)$ exist, then:
-
-@academic[formula_callout:Limit Rules
-$$\\lim_{x \\to a} [f(x) + g(x)] = \\lim_{x \\to a} f(x) + \\lim_{x \\to a} g(x)$$]@
-
-@academic[formula_callout:Product Rule (Limits)
-$$\\lim_{x \\to a} [f(x) \\cdot g(x)] = \\lim_{x \\to a} f(x) \\cdot \\lim_{x \\to a} g(x)$$
-/calculus/formulas#product_rule_limits]@
-
-@academic[formula_callout:Limit Rules
-$$\\lim_{x \\to a} \\frac{f(x)}{g(x)} = \\frac{\\lim_{x \\to a} f(x)}{\\lim_{x \\to a} g(x)} \\quad \\text{provided } \\lim_{x \\to a} g(x) \\neq 0$$]@
+Computing limits directly from definitions is tedious. [Limit rules](!/calculus/limits/rules) provide shortcuts by breaking complex expressions into simpler pieces.`,
+  contentAfterRule1: `
 
 Similar rules hold for differences, constant multiples, and powers. The critical requirement: the component limits must exist. When they don't—when you encounter indeterminate forms like $0/0$—these rules cannot be applied directly.
 
 The [Squeeze Theorem](!/calculus/limits/rules) offers another approach.
 
-@academic[rule_theorem:Squeeze Theorem
-If $g(x) \\leq f(x) \\leq h(x)$ near $a$ and both $g$ and $h$ approach the same limit $L$, then $f$ must also approach $L$.]@
+`,
+  contentAfterRule1AfterRule2: `
 
 The function is trapped between two bounds converging to the same value.
 
@@ -479,12 +476,8 @@ The goal in every case is to rewrite the expression so that direct substitution 
     content: `
 Certain limits appear so frequently that memorizing them pays dividends. These [special limits](!/calculus/limits/special) cannot be evaluated by substitution—each gives an indeterminate form—but their values are well established.
 
-The fundamental trigonometric limit:
-
-@academic[formula_callout:Sine Limit at Zero
-$$\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1$$
-/calculus/formulas#sine_limit_at_zero]@
-
+The fundamental trigonometric limit:`,
+  contentAfterRule4: `
 @academic[formulas_link:Browse all calculus formulas
 /calculus/formulas]@
 
@@ -496,12 +489,8 @@ Giving $\\lim_{x \\to 0} \\frac{\\sin 3x}{x}$ the value $1$ ignores that the ang
 
 The limit applies to one exact shape: the sine of a quantity divided by the same quantity, with that quantity tending to $0$. Since $5x \\to 0$ and $x^2 \\to 0$ as $x \\to 0$, the expressions $\\frac{\\sin 5x}{5x}$ and $\\frac{\\sin(x^2)}{x^2}$ have this shape and also tend to $1$.
 
-The fundamental exponential limit:
-
-@academic[formula_callout:Exponential Limit at Zero
-$$\\lim_{x \\to 0} \\frac{e^x - 1}{x} = 1$$
-/calculus/formulas#exponential_limit_at_zero]@
-
+The fundamental exponential limit:`,
+  contentAfterRule4AfterRule5: `
 @academic[formulas_link:Browse all calculus formulas
 /calculus/formulas]@
 
@@ -561,8 +550,8 @@ For $f(x) = \\frac{x^2 - 1}{x - 1}$ when $x \\neq 1$ and $f(1) = 5$, substitutin
 
 Failure of any condition creates a discontinuity. A hole in the graph (removable discontinuity) occurs when the limit exists but differs from the function value or the function is undefined. A jump discontinuity occurs when left and right limits differ. An infinite discontinuity occurs when the function blows up.
 
-@academic[rule_theorem:Intermediate Value Theorem
-The Intermediate Value Theorem guarantees that continuous functions on closed intervals attain every value between their endpoints.]@
+`,
+  contentAfterRule6: `
 
 This result has profound consequences for proving that equations have solutions.
 `,
@@ -870,6 +859,7 @@ const schemas = {
   }
    return {
   props: {
+    pageTheorems,
     gsFigures,
     formulaSummaryData,
     pitfallData,
@@ -893,7 +883,9 @@ const schemas = {
   }
 }
    }
-export default function LimitsPage({ gsFigures, formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj2Table, obj4Table, obj8Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
+
+export default function LimitsPage({ pageTheorems,  gsFigures, formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj2Table, obj4Table, obj8Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -994,6 +986,8 @@ $$\\lim_{x \\to a} f(x) = L$$]@`,
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-two-sided-iff-one-sided'} id="two-sided-iff-one-sided" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule3,
           <GraphSteps key={'gs-twoSided'} steps={gsFigures.twoSided} caption={"A two-sided limit needs both sides to arrive at the same height."} calculatorHref="/functions/calculators/graphing-calculator" />,
           "The value at the point never entered the picture. Only the two approaches did, and they have to agree.", /* gs-remark: the closing words after the small graph */
         ]
@@ -1023,6 +1017,12 @@ $$\\lim_{x \\to a} f(x) = L$$]@`,
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-limit-sum-difference'} id="limit-sum-difference" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-limit-product'} id="limit-product" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-limit-quotient'} id="limit-quotient" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule1,
+          <Theorem key={'thm-squeeze-theorem'} id="squeeze-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule1AfterRule2,
         ]
     },
     {
@@ -1039,6 +1039,10 @@ $$\\lim_{x \\to a} f(x) = L$$]@`,
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-sin-x-over-x-limit'} id="sin-x-over-x-limit" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule4,
+          <Theorem key={'thm-exp-limit-at-zero'} id="exp-limit-at-zero" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule4AfterRule5,
         ]
     },
     {
@@ -1066,6 +1070,8 @@ $$\\lim_{x \\to a} f(x) = L$$]@`,
         link:sectionsContent.obj9.link,
         content:[
           sectionsContent.obj9.content,
+          <Theorem key={'thm-intermediate-value-theorem'} id="intermediate-value-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj9.contentAfterRule6,
                   <div key={'unit-continuity'} dangerouslySetInnerHTML={{ __html: demoUnits.continuity }} />,
           `The dedicated page treats each of the three conditions and each way it can fail.`,
         ]

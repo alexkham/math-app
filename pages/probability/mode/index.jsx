@@ -91,7 +91,16 @@ const skillsToLearn = {
   hub: { href: "/probability/methods", label: "All probability methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/probability/mode')
 
   const keyWords=[
     'mode in probability',
@@ -775,11 +784,8 @@ The mode exhibits specific mathematical behaviors that distinguish it from other
 
 For a [random variable](!/probability/random-variables) $X$ with mode $m$, consider the transformation $Y = aX + b$ where $a \\neq 0$.
 
-The mode of $Y$ is:
-
-@academic[formula_callout:Properties of the Mode
-$$\\text{mode}(Y) = a \\cdot \\text{mode}(X) + b$$]@
-
+The mode of $Y$ is:`,
+  contentAfterRule1: `
 Linear transformations shift and scale the mode predictably. Multiply by $a$, add $b$—the peak moves accordingly.
 
 @academic[example:Example
@@ -1711,6 +1717,7 @@ const schemas = {
 
    return {
       props:{
+        pageTheorems,
     findModeSteps,
     specialCasesData,
     formulaSummaryData,
@@ -1738,7 +1745,9 @@ const schemas = {
     }
    }
 
-export default function ModePage({ findModeSteps, specialCasesData, formulaSummaryData,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+
+export default function ModePage({ pageTheorems,  findModeSteps, specialCasesData, formulaSummaryData,
   seoData,
   sectionsContent,
   introContent,
@@ -1921,6 +1930,8 @@ The mode complements mean and median by revealing where probability actually con
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-mode-linear-transform'} id="mode-linear-transform" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule1,
           <DiagramFrame
             key={'property-sheet-mode-properties'}
             id="mode-properties"

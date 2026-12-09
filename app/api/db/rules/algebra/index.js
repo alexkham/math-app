@@ -4,8 +4,15 @@
 // Field reference: app/api/db/rules/README.md
 
 import polynomials from './polynomials.rules.js';
+import powers from './powers.rules.js';
+import roots from './roots.rules.js';
+import logarithms from './logarithms.rules.js';
+import equations from './equations.rules.js';
+import inequalities from './inequalities.rules.js';
+import absolute_value from './absolute-value.rules.js';
+import sequences from './sequences.rules.js';
 
-const GROUPS = [polynomials];
+const GROUPS = [polynomials, powers, roots, logarithms, equations, inequalities, absolute_value, sequences];
 
 const algebraRules = {
   subject: 'Algebra',

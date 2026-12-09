@@ -69,7 +69,14 @@ const skillsToLearn = {
   hub: { href: "/calculus/integrals/techniques", label: "All integration techniques" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/calculus/integrals')
 const keyWords = [
   "integrals calculus",
   "integration",
@@ -459,7 +466,8 @@ $$\\int f(x)\\, dx = F(x) + C$$]@
 
 The constant $C$ is essential.
 
-@academic[rule_corollary_plain:Since the derivative of any constant is zero, infinitely many functions share the same derivative.]@
+`,
+  contentAfterRule1: `
 
 The "$+ C$" represents this entire family.
 
@@ -480,15 +488,9 @@ Finding antiderivatives is the core skill of indefinite integration. Unlike diff
     content: `
 [Integration rules](!/calculus/integrals/rules) provide the algebraic structure for computing integrals.
 
-Linearity allows integrals to be split and scaled:
-
-@academic[formula_callout:Integration Rules
-$$\\int [f(x) + g(x)]\\, dx = \\int f(x)\\, dx + \\int g(x)\\, dx$$]@
-
-@academic[formula_callout:Constant Multiple Rule (Integrals)
-$$\\int c \\cdot f(x)\\, dx = c \\int f(x)\\, dx$$
-/calculus/formulas#constant_multiple_rule_integrals]@
-
+Linearity allows integrals to be split and scaled:`,
+  contentAfterRule2: ``,
+  contentAfterRule2AfterRule3: `
 @academic[formulas_link:Browse all calculus formulas
 /calculus/formulas]@
 
@@ -498,11 +500,8 @@ Splitting $\\int x \\cdot x\\, dx$ into $\\int x\\, dx \\cdot \\int x\\, dx$ giv
 
 Together the two rules break an integrand built from sums and constant multiples into single pieces. A polynomial, for instance, is integrated one power at a time: $\\int (3x^2 + 4x)\\, dx = 3\\int x^2\\, dx + 4\\int x\\, dx = x^3 + 2x^2 + C$.
 
-The Fundamental Theorem of Calculus connects definite and indefinite integrals. If $F$ is any antiderivative of $f$:
-
-@academic[formula_callout:Integration Rules
-$$\\int_a^b f(x)\\, dx = F(b) - F(a)$$]@
-
+The Fundamental Theorem of Calculus connects definite and indefinite integrals. If $F$ is any antiderivative of $f$:`,
+  contentAfterFtc: `
 This theorem transforms the problem of computing areas into the problem of finding antiderivatives—a profound simplification.
 `,
     before: ``,
@@ -516,12 +515,8 @@ Not every function yields to direct antidifferentiation. [Integration techniques
 
 **Substitution** reverses the chain rule. Identify an inner function and its derivative, change variables, and integrate.
 
-**Integration by parts** reverses the product rule:
-
-@academic[formula_callout:Integration by Parts
-$$\\int u\\, dv = uv - \\int v\\, du$$
-/calculus/formulas#integration_by_parts]@
-
+**Integration by parts** reverses the product rule:`,
+  contentAfterRule4: `
 @academic[formulas_link:Browse all calculus formulas
 /calculus/formulas]@
 
@@ -536,26 +531,11 @@ Choosing the right technique is an acquired skill—pattern recognition develope
   obj8: {
     title: `Special Integrals`,
     content: `
-Certain [special integrals](!/calculus/integrals/special) appear so frequently that memorizing them accelerates all subsequent work.
-
-@academic[formula_callout:Power Rule (Integrals)
-$$\\int x^n\\, dx = \\frac{x^{n+1}}{n+1} + C \\quad (n \\neq -1)$$
-/calculus/formulas#power_rule_integrals]@
-
-@academic[formula_callout:Reciprocal Antiderivative
-$$\\int \\frac{1}{x}\\, dx = \\ln|x| + C$$
-/calculus/formulas#reciprocal_antiderivative]@
-
-@academic[formula_callout:Exponential Antiderivative
-$$\\int e^x\\, dx = e^x + C$$
-/calculus/formulas#exponential_antiderivative]@
-
-@academic[formula_callout:Special Integrals
-$$\\int \\sin x\\, dx = -\\cos x + C \\qquad \\int \\cos x\\, dx = \\sin x + C$$]@
-
-@academic[formula_callout:Special Integrals
-$$\\int \\frac{1}{1 + x^2}\\, dx = \\arctan x + C$$]@
-
+Certain [special integrals](!/calculus/integrals/special) appear so frequently that memorizing them accelerates all subsequent work.`,
+  contentAfterRule5: ``,
+  contentAfterRule5AfterRule6: ``,
+  contentAfterRule5AfterRule6AfterRule7: ``,
+  contentAfterRule5AfterRule6AfterRule7AfterRule8: `
 These formulas serve as building blocks. Complex integrals often reduce to combinations of these standard forms.
 `,
     before: ``,
@@ -878,6 +858,7 @@ const schemas = {
 
    return {
   props: {
+    pageTheorems,
     formulaSummaryData,
     pitfallData,
     integralTypeTree,
@@ -902,7 +883,9 @@ const schemas = {
 }
    }
 
-export default function IntegralsPage({ formulaSummaryData, pitfallData,integralTypeTree, seoData, sectionsContent, introContent, obj2Table, obj7Table, obj8Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
+
+export default function IntegralsPage({ pageTheorems,  formulaSummaryData, pitfallData,integralTypeTree, seoData, sectionsContent, introContent, obj2Table, obj7Table, obj8Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1054,6 +1037,8 @@ $$\\int_a^b v(t)\\, dt$$]@`,
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-antiderivatives-differ-by-constant'} id="antiderivatives-differ-by-constant" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule1,
         ]
     },
     {
@@ -1062,6 +1047,12 @@ $$\\int_a^b v(t)\\, dt$$]@`,
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-integral-sum-difference'} id="integral-sum-difference" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule2,
+          <Theorem key={'thm-integral-constant-multiple'} id="integral-constant-multiple" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule2AfterRule3,
+          <Theorem key={'thm-ftc-part-2'} id="ftc-part-2" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterFtc,
         ]
     },
     {
@@ -1070,6 +1061,8 @@ $$\\int_a^b v(t)\\, dt$$]@`,
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-integration-by-parts'} id="integration-by-parts" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule4,
           <DiagramFrame
             key={'feature-matrix-integrals-integration-techniques-matrix'}
             id="integrals-integration-techniques-matrix"
@@ -1094,6 +1087,15 @@ $$\\int_a^b v(t)\\, dt$$]@`,
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-power-rule-integral'} id="power-rule-integral" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule5,
+          <Theorem key={'thm-reciprocal-antiderivative'} id="reciprocal-antiderivative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule5AfterRule6,
+          <Theorem key={'thm-exp-antiderivative'} id="exp-antiderivative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule5AfterRule6AfterRule7,
+          <Theorem key={'thm-sin-antiderivative'} id="sin-antiderivative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-cos-antiderivative'} id="cos-antiderivative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule5AfterRule6AfterRule7AfterRule8,
           <DiagramFrame
             key={'feature-matrix-integrals-special-integrals-matrix'}
             id="integrals-special-integrals-matrix"

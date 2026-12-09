@@ -55,7 +55,14 @@ const skillsToLearn = {
   hub: { href: "/calculus/derivatives/techniques", label: "All derivative techniques" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/calculus/derivatives/common')
 const keyWords = [
   "common derivatives",
   "derivative formulas",
@@ -474,12 +481,8 @@ Under differentiation, constant terms vanish. In any sum $f(x) + c$, the constan
   obj2: {
     title: `Power Functions`,
     content: `
-For any real exponent $n$:
-
-@academic[formula_callout:Power Rule (Derivatives)
-$$\\frac{d}{dx}[x^n] = nx^{n-1}$$
-/calculus/formulas#power_rule_derivatives]@
-
+For any real exponent $n$:`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all derivative formulas
 /calculus/formulas]@
 
@@ -516,16 +519,9 @@ Polynomials are [differentiable](!/calculus/derivatives/differentiability) at ev
   obj4: {
     title: `Trigonometric Functions — Sine and Cosine`,
     content: `
-The two fundamental trigonometric derivatives are:
-
-@academic[formula_callout:Derivative of Sine
-$$\\frac{d}{dx}[\\sin x] = \\cos x$$
-/calculus/formulas#derivative_of_sine]@
-
-@academic[formula_callout:Derivative of Cosine
-$$\\frac{d}{dx}[\\cos x] = -\\sin x$$
-/calculus/formulas#derivative_of_cosine]@
-
+The two fundamental trigonometric derivatives are:`,
+  contentAfterRule2: ``,
+  contentAfterRule2AfterRule3: `
 @academic[formulas_link:Browse all derivative formulas
 /calculus/formulas]@
 
@@ -549,24 +545,11 @@ Repeated differentiation cycles with period four: $\\sin x \\to \\cos x \\to -\\
   obj5: {
     title: `Trigonometric Functions — Tangent, Cotangent, Secant, Cosecant`,
     content: `
-The remaining four trigonometric derivatives follow from sine and cosine via the quotient rule or rewriting in terms of sine and cosine.
-
-@academic[formula_callout:Derivative of Tangent
-$$\\frac{d}{dx}[\\tan x] = \\sec^2 x$$
-/calculus/formulas#derivative_of_tangent]@
-
-@academic[formula_callout:Derivative of Cotangent
-$$\\frac{d}{dx}[\\cot x] = -\\csc^2 x$$
-/calculus/formulas#derivative_of_cotangent]@
-
-@academic[formula_callout:Derivative of Secant
-$$\\frac{d}{dx}[\\sec x] = \\sec x \\tan x$$
-/calculus/formulas#derivative_of_secant]@
-
-@academic[formula_callout:Derivative of Cosecant
-$$\\frac{d}{dx}[\\csc x] = -\\csc x \\cot x$$
-/calculus/formulas#derivative_of_cosecant]@
-
+The remaining four trigonometric derivatives follow from sine and cosine via the quotient rule or rewriting in terms of sine and cosine.`,
+  contentAfterRule4: ``,
+  contentAfterRule4AfterRule5: ``,
+  contentAfterRule4AfterRule5AfterRule6: ``,
+  contentAfterRule4AfterRule5AfterRule6AfterRule7: `
 @academic[formulas_link:Browse all derivative formulas
 /calculus/formulas]@
 
@@ -582,24 +565,17 @@ Each derivative is valid on the domain of the original function. The derivatives
   obj6: {
     title: `Exponential Functions`,
     content: `
-The natural exponential function has the unique property of being its own derivative:
-
-@academic[formula_callout:Derivative of Natural Exponential
-$$\\frac{d}{dx}[e^x] = e^x$$
-/calculus/formulas#derivative_of_natural_exponential]@
-
-@academic[rule_theorem_plain:No other function satisfies $f'(x) = f(x)$ except constant multiples $Ce^x$.]@
+The natural exponential function has the unique property of being its own derivative:`,
+  contentAfterRule8: `
+`,
+  contentAfterRule8AfterRule12: `
 
 This self-replicating property is what makes $e$ the natural base for exponential functions.
 
 The proof from the limit definition uses the [special limit](!/calculus/limits/special) $\\lim_{h \\to 0} \\frac{e^h - 1}{h} = 1$. The difference quotient for $e^x$ factors as $e^x \\cdot \\frac{e^h - 1}{h}$, and the limit gives $e^x \\cdot 1 = e^x$.
 
-For a general base $a > 0$, $a \\neq 1$:
-
-@academic[formula_callout:Derivative of General Exponential
-$$\\frac{d}{dx}[a^x] = a^x \\ln a$$
-/calculus/formulas#derivative_of_general_exponential]@
-
+For a general base $a > 0$, $a \\neq 1$:`,
+  contentAfterRule8AfterRule9: `
 @academic[formulas_link:Browse all derivative formulas
 /calculus/formulas]@
 
@@ -616,21 +592,13 @@ This follows from rewriting $a^x = e^{x \\ln a}$ and applying the chain rule. Th
   obj7: {
     title: `Logarithmic Functions`,
     content: `
-The natural logarithm has derivative:
-
-@academic[formula_callout:Derivative of Natural Logarithm
-$$\\frac{d}{dx}[\\ln x] = \\frac{1}{x}$$
-/calculus/formulas#derivative_of_natural_logarithm]@
-
+The natural logarithm has derivative:`,
+  contentAfterRule10: `
 This can be derived by [implicit differentiation](!/calculus/derivatives/techniques). If $y = \\ln x$, then $e^y = x$. Differentiating both sides: $e^y \\frac{dy}{dx} = 1$, so $\\frac{dy}{dx} = \\frac{1}{e^y} = \\frac{1}{x}$.`,
     afterProof: `Alternatively, the limit definition gives $\\lim_{h \\to 0} \\frac{\\ln(x+h) - \\ln x}{h} = \\lim_{h \\to 0} \\frac{1}{h}\\ln\\left(\\frac{x+h}{x}\\right) = \\lim_{h \\to 0} \\frac{1}{h}\\ln\\left(1 + \\frac{h}{x}\\right)$, which evaluates to $\\frac{1}{x}$ using the limit definition of $e$.
 
-For a general base $a > 0$, $a \\neq 1$:
-
-@academic[formula_callout:Derivative of General Logarithm
-$$\\frac{d}{dx}[\\log_a x] = \\frac{1}{x \\ln a}$$
-/calculus/formulas#derivative_of_general_logarithm]@
-
+For a general base $a > 0$, $a \\neq 1$:`,
+  afterProofAfterRule11: `
 @academic[formulas_link:Browse all derivative formulas
 /calculus/formulas]@
 
@@ -640,7 +608,8 @@ Using $\\frac{1}{x}$ as the derivative of $\\log_{10} x$ gives slope $1$ at $x =
 
 This follows from the change of base formula $\\log_a x = \\frac{\\ln x}{\\ln a}$ and the constant multiple rule. The natural logarithm gives the simplest derivative—another reason $e$ is the preferred base.
 
-@academic[rule_plain:The function $\\ln|x|$ extends the domain to all $x \\neq 0$, and its derivative is $\\frac{1}{x}$ for both positive and negative $x$.]@
+`,
+  afterProofAfterRule11AfterRule13: `
 
 This extended form appears frequently in [integration](!/calculus/integrals).
 `,
@@ -1015,6 +984,7 @@ const schemas = {
 
   return {
   props: {
+    pageTheorems,
     proofStepsData4,
     proofStepsData3,
     proofStepsData2,
@@ -1042,7 +1012,9 @@ const schemas = {
 }
    }
 
-export default function PageTemplate({ proofStepsData4, proofStepsData3, proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,commonDerivativesOutline, seoData, sectionsContent, introContent, obj2Table, obj5Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
+
+export default function PageTemplate({ pageTheorems,  proofStepsData4, proofStepsData3, proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,commonDerivativesOutline, seoData, sectionsContent, introContent, obj2Table, obj5Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1080,9 +1052,7 @@ export default function PageTemplate({ proofStepsData4, proofStepsData3, proofSt
         statement: `**Constant rule:** the derivative of any constant function is zero, $\\frac{d}{dx}[c] = 0$.`,
         formula: [
           `For any constant $c$:`,
-          `@academic[formula_callout:Constant Rule (Derivatives)
-$$\\frac{d}{dx}[c] = 0$$
-/calculus/formulas#constant_rule_derivatives]@`,
+          <Theorem key={'thm-constant-rule'} id="constant-rule" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `@academic[formulas_link:Browse all derivative formulas
 /calculus/formulas]@`,
         ],
@@ -1127,6 +1097,8 @@ Reading $e^3$ as a power and writing $\\frac{d}{dx}[e^3] = 3e^2$ treats a number
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-power-rule'} id="power-rule" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
           <DiagramFrame
             key={'proof-steps-power-rule-real-exponent-proof'}
             id="power-rule-real-exponent-proof"
@@ -1165,6 +1137,10 @@ Reading $e^3$ as a power and writing $\\frac{d}{dx}[e^3] = 3e^2$ treats a number
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-derivative-sin'} id="derivative-sin" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule2,
+          <Theorem key={'thm-derivative-cos'} id="derivative-cos" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule2AfterRule3,
           <DiagramFrame
             key={'proof-steps-sine-derivative-proof'}
             id="sine-derivative-proof"
@@ -1187,6 +1163,14 @@ Reading $e^3$ as a power and writing $\\frac{d}{dx}[e^3] = 3e^2$ treats a number
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-derivative-tan'} id="derivative-tan" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule4,
+          <Theorem key={'thm-derivative-cot'} id="derivative-cot" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule4AfterRule5,
+          <Theorem key={'thm-derivative-sec'} id="derivative-sec" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule4AfterRule5AfterRule6,
+          <Theorem key={'thm-derivative-csc'} id="derivative-csc" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule4AfterRule5AfterRule6AfterRule7,
           <DiagramFrame
             key={'proof-steps-tangent-derivative-proof'}
             id="tangent-derivative-proof"
@@ -1217,6 +1201,13 @@ Reading $e^3$ as a power and writing $\\frac{d}{dx}[e^3] = 3e^2$ treats a number
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-derivative-exp'} id="derivative-exp" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule8,
+          <Theorem key={'thm-exp-ode-solutions'} id="exp-ode-solutions" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-zero-derivative-constant'} id="zero-derivative-constant" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule8AfterRule12,
+          <Theorem key={'thm-derivative-exp-general'} id="derivative-exp-general" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule8AfterRule9,
                   <div key={'unit-exp'} dangerouslySetInnerHTML={{ __html: demoUnits.exp }} />,
           `Every other exponential differs from its derivative only by the constant factor ln a.`,
         ]
@@ -1227,6 +1218,8 @@ Reading $e^3$ as a power and writing $\\frac{d}{dx}[e^3] = 3e^2$ treats a number
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-derivative-ln'} id="derivative-ln" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule10,
           <DiagramFrame
             key={'proof-steps-natural-log-derivative-proof'}
             id="natural-log-derivative-proof"
@@ -1239,6 +1232,10 @@ Reading $e^3$ as a power and writing $\\frac{d}{dx}[e^3] = 3e^2$ treats a number
             <ProofSteps data={proofStepsData4} variant="chain" />
           </DiagramFrame>,
           sectionsContent.obj7.afterProof,
+          <Theorem key={'thm-derivative-log-general'} id="derivative-log-general" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.afterProofAfterRule11,
+          <Theorem key={'thm-derivative-ln-abs'} id="derivative-ln-abs" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.afterProofAfterRule11AfterRule13,
                   <div key={'unit-log'} dangerouslySetInnerHTML={{ __html: demoUnits.log }} />,
           `The reciprocal derivative is what makes the logarithm the antiderivative of 1/x.`,
         ]

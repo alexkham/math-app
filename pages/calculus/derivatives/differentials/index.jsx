@@ -961,7 +961,14 @@ const skillsToLearn = {
   hub: { href: "/calculus/derivatives/techniques", label: "All derivative techniques" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/calculus/derivatives/differentials')
 const keyWords = [
   "differentials calculus",
   "differential dx dy",
@@ -1382,8 +1389,6 @@ Writing $dy = 3x^2$ for $y = x^3$ leaves out $dx$ and gives $dy = 12$ at $x = 2$
 
 Geometrically, $dy$ is the vertical change along the tangent line at $x$ when the horizontal position shifts by $dx$. The tangent line rises (or falls) at rate $f'(x)$, so a horizontal shift of $dx$ produces a vertical shift of $f'(x) \\cdot dx$.
 
-@academic[rule_plain:For a linear function $f(x) = mx + b$, the differential $dy = m \\cdot dx$ equals the actual change in $f$ exactly, because the tangent line to a linear function is the function itself.]@
-
 For nonlinear functions, $dy$ is an approximation—exact in the limit as $dx \\to 0$, and increasingly approximate as $dx$ grows.
 `,
     before: ``,
@@ -1403,7 +1408,8 @@ $$dy = f'(x) \\cdot dx \\qquad \\text{(tangent line estimate)}$$]@
 
 The actual change $\\Delta y$ follows the curve. The differential $dy$ follows the tangent line. The difference $\\Delta y - dy$ is the error introduced by the linear approximation.
 
-@academic[rule_theorem_plain:For small $dx$, the error $\\Delta y - dy$ is much smaller than $dx$ itself. Precisely, $\\lim_{dx \\to 0} \\frac{\\Delta y - dy}{dx} = 0$—the error shrinks faster than the increment.]@
+`,
+  contentAfterRule1: `
 
 This is what makes the tangent line a good approximation near the point of tangency.
 
@@ -1511,12 +1517,8 @@ The relative error normalizes by the function value:
 @academic[formula_callout:Error Estimation
 $$\\text{relative error in } f \\approx \\frac{|dy|}{|f(x)|} = \\frac{|f'(x)|}{|f(x)|} \\cdot |dx|$$]@
 
-The ratio $\\frac{f'(x)}{f(x)} = \\frac{d}{dx}[\\ln|f(x)|]$ is the logarithmic derivative. Relative error in the output is approximately the absolute value of the logarithmic derivative times the absolute error in the input.
-
-@academic[formula_callout:Logarithmic Derivative
-$$\\frac{d}{dx}[\\ln f(x)] = \\frac{f'(x)}{f(x)}$$
-/calculus/formulas#logarithmic_derivative]@
-
+The ratio $\\frac{f'(x)}{f(x)} = \\frac{d}{dx}[\\ln|f(x)|]$ is the logarithmic derivative. Relative error in the output is approximately the absolute value of the logarithmic derivative times the absolute error in the input.`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all derivative formulas
 /calculus/formulas]@
 
@@ -1858,6 +1860,7 @@ const schemas = {
 
   return {
   props: {
+    pageTheorems,
     formulaSummaryData,
     pitfallData,
     demoUnits,
@@ -1881,7 +1884,9 @@ const schemas = {
 }
    }
 
-export default function PageTemplate({ formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj3Table, obj7Table, obj8Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
+
+export default function PageTemplate({ pageTheorems,  formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj3Table, obj7Table, obj8Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1943,7 +1948,11 @@ Writing $dy = 3x^2$ for $y = x^3$ leaves out $dx$ and gives $dy = 12$ at $x = 2$
         id: 'caveat',
         lead: `What generalizes and what does not: dy is exact only for straight lines.`,
         content: [
-          `@academic[rule_plain:For a linear function $f(x) = mx + b$, the differential $dy = m \\cdot dx$ equals the actual change in $f$ exactly, because the tangent line to a linear function is the function itself.]@`,
+          `@academic[fact,id:linear-differential-exact:For a line, the differential is exact
+The differential is called an approximation, so one expects some error. The differential follows the tangent line, and the tangent line of a line is the line itself. So $\\Delta y = m\\,dx = dy$ for every step.
+---
+builton: Differential | /calculus/definitions#differential
+summary: For $mx + b$, $dy = \\Delta y$.]@`,
           `For nonlinear functions, $dy$ is an approximation—exact in the limit as $dx \\to 0$, and increasingly approximate as $dx$ grows.`,
           `The gap between $dy$ and the actual change is measured in the [next section](!/calculus/derivatives/differentials#3).`,
         ],
@@ -1978,6 +1987,8 @@ Writing $dy = 3x^2$ for $y = x^3$ leaves out $dx$ and gives $dy = 12$ at $x = 2$
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-differential-error'} id="differential-error" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule1,
           <div key={'unit-dyDelta'} dangerouslySetInnerHTML={{ __html: demoUnits.dyDelta }} />,
           `For f(x) = x² the error is exactly (dx)²: halve dx and the error drops to a quarter.`,
           <DiagramFrame
@@ -2032,6 +2043,8 @@ Writing $dy = 3x^2$ for $y = x^3$ leaves out $dx$ and gives $dy = 12$ at $x = 2$
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-logarithmic-derivative'} id="logarithmic-derivative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule2,
         ]
     },
     {

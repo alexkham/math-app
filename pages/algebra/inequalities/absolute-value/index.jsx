@@ -78,7 +78,15 @@ const il_linearExamples = {
   }
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/inequalities/absolute-value')
 const keyWords = [
   "absolute value inequalities",
   "solving absolute value inequalities",
@@ -499,8 +507,6 @@ $$f(x) < -k \\quad \\text{or} \\quad f(x) > k$$]@
 
 At least one condition must hold. The solution is the set of $x$ values for which $f(x)$ falls outside the interval $[-k, k]$.
 
-@academic[rule_corollary_plain:The non-strict versions $\\leq$ and $\\geq$ work identically, with the boundary values included rather than excluded.]@
-
 The conversions are the same; only the inequality symbols change from strict to non-strict throughout.
 
 These two translations — less-than becomes a conjunction, greater-than becomes a disjunction — are the entire method. Everything that follows is the application of this principle to increasingly complex expressions inside the absolute value.`,
@@ -516,8 +522,6 @@ These two translations — less-than becomes a conjunction, greater-than becomes
 When $k > 0$, the double inequality defines a bounded region. The two inequalities $f(x) > -k$ and $f(x) < k$ are solved simultaneously, and the solution is their intersection — the set of $x$ values satisfying both.
 
 When $k = 0$, the inequality $|f(x)| < 0$ asks for the [absolute value](!/algebra/equations/absolute-value) to be strictly negative, which is impossible. The solution set is empty. The non-strict version $|f(x)| \\leq 0$ has a solution only at the roots of $f(x) = 0$, because zero is the only non-negative value that satisfies $\\leq 0$.
-
-@academic[rule_corollary_plain:When $k < 0$, both $|f(x)| < k$ and $|f(x)| \\leq k$ have empty solution sets. Absolute value is never negative, so it can never be less than a negative number.]@
 
 For linear $f(x)$, the double inequality is a three-part chain solved by isolating $x$ in the middle.
 
@@ -535,8 +539,6 @@ The inequality $|2x - 3| < 5$ becomes $-5 < 2x - 3 < 5$. Adding $3$ throughout: 
 When $k > 0$, each part contributes a separate region, and the union typically produces two rays — one extending to the left and one to the right.
 
 When $k = 0$, the inequality $|f(x)| > 0$ asks where $f(x)$ is nonzero. The solution is all real numbers except the roots of $f(x) = 0$. The non-strict version $|f(x)| \\geq 0$ is satisfied by every real number, since absolute value is always non-negative.
-
-@academic[rule_corollary_plain:When $k < 0$, the inequality $|f(x)| > k$ is satisfied by every real number — absolute value is always at least zero, which exceeds any negative number.]@
 
 The solution is $(-\\infty, \\infty)$.
 
@@ -612,7 +614,8 @@ The absolute value conversion reduces the problem to standard inequality types. 
     title: `Inequalities with Absolute Value on Both Sides`,
     content: `When absolute value appears on both sides — $|f(x)| < |g(x)|$ or $|f(x)| > |g(x)|$ — the standard less-than/greater-than conversion does not apply directly because the right-hand side is not a constant. Two alternative approaches handle these cases.
 
-@academic[rule_plain:The squaring method exploits the fact that $|A| < |B|$ if and only if $A^2 < B^2$ (since both sides are non-negative).]@
+`,
+  contentAfterRule1: `
 
 The inequality $|f(x)| < |g(x)|$ becomes $[f(x)]^2 < [g(x)]^2$, which rearranges to $[g(x)]^2 - [f(x)]^2 > 0$. Factoring the difference of squares:
 
@@ -912,6 +915,7 @@ $$-2x \\geq 4 \\implies x \\leq -2$$`, `The solution is $(-\\infty, -2] \\cup [3
 
   return {
   props: {
+    pageTheorems,
     lessThanFormSteps,
     pitfallData,
     faqQuestions,
@@ -934,7 +938,9 @@ $$-2x \\geq 4 \\implies x \\leq -2$$`, `The solution is $(-\\infty, -2] \\cup [3
 }
    }
 
-export default function AbsoluteValueInequalitiesPage({ lessThanFormSteps, pitfallData,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function AbsoluteValueInequalitiesPage({ pageTheorems,  lessThanFormSteps, pitfallData,
   faqQuestions,
   seoData,
   sectionsContent,
@@ -1018,7 +1024,7 @@ $$|p| < b \\implies -b < p < b \\qquad |p| > b \\implies p < -b \\text{ or } p >
           `@academic[formula_callout:Two Fundamental Forms
 $$f(x) < -k \\quad \\text{or} \\quad f(x) > k$$]@`,
           `At least one condition must hold. The solution is the set of $x$ values for which $f(x)$ falls outside the interval $[-k, k]$.`,
-          `@academic[rule_corollary_plain:The non-strict versions $\\leq$ and $\\geq$ work identically, with the boundary values included rather than excluded.]@`,
+          `The non-strict versions $\\leq$ and $\\geq$ work identically, with the boundary values included rather than excluded.`,
           `The conversions are the same; only the inequality symbols change from strict to non-strict throughout. One edge the conversion hides: a distance is never negative, so when $k$ is negative $|f(x)| < k$ has no solutions at all and $|f(x)| > k$ holds for every $x$.`,
         ],
       },
@@ -1048,6 +1054,7 @@ $$f(x) < -k \\quad \\text{or} \\quad f(x) > k$$]@`,
         link:sectionsContent.obj1.link,
         content:[
           <ConceptIntro key={'obj1-intro'} data={conceptIntro} />,
+          <Theorem key={'thm-absolute-value-less-than'} id="absolute-value-less-than" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {
@@ -1126,6 +1133,8 @@ $$f(x) < -k \\quad \\text{or} \\quad f(x) > k$$]@`,
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-abs-compare-squares'} id="abs-compare-squares" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule1,
           <DiagramFrame
             key={'feature-matrix-absolute-value-inequalities-absolute-value-matrix'}
             id="absolute-value-inequalities-absolute-value-matrix"

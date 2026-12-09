@@ -86,7 +86,15 @@ const skillsToLearn = {
   hub: { href: "/algebra/methods", label: "All algebra methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/powers/exponential-equations')
 
  const keyWords = [
   "exponential equations",
@@ -472,11 +480,8 @@ To solve your own exponential equation with each step shown, use the [exponentia
 
   obj5: {
     title: `Method: Matching Bases`,
-    content: `The simplest exponential equations yield to a single principle: if two powers of the same base are equal and the base is positive and not equal to $1$, then their exponents must be equal.
-
-@academic[formula_callout:Method: Matching Bases
-$$a^x = a^y \\implies x = y \\qquad (a > 0,\\; a \\neq 1)$$]@
-
+    content: `The simplest exponential equations yield to a single principle: if two powers of the same base are equal and the base is positive and not equal to $1$, then their exponents must be equal.`,
+  contentAfterRule1: `
 This works because [exponential functions](!/algebra/powers/exponential-functions) with base $a > 0$, $a \\neq 1$ are one-to-one — different exponents always produce different outputs.
 
 @academic[example:Example
@@ -925,6 +930,7 @@ $$\\approx \\frac{0.699}{0.301} \\approx 2.322$$`],
 
 return {
   props:{
+    pageTheorems,
     exponentLawSteps,
     substitutionSteps,
     matchingBasesSteps,
@@ -954,7 +960,9 @@ return {
    }
 
 // export default function ExponentialEquationsPage({seoData,sectionsContent , introContent}) {
-export default function ExponentialEquationsPage({ exponentLawSteps, substitutionSteps, matchingBasesSteps, pitfallData,expEquationTree, commonBaseBeforeAfter, seoData, sectionsContent, introContent, obj4Table, obj7Table, obj8Table, obj9Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function ExponentialEquationsPage({ pageTheorems,  exponentLawSteps, substitutionSteps, matchingBasesSteps, pitfallData,expEquationTree, commonBaseBeforeAfter, seoData, sectionsContent, introContent, obj4Table, obj7Table, obj8Table, obj9Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1105,6 +1113,8 @@ export default function ExponentialEquationsPage({ exponentLawSteps, substitutio
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-exponential-one-to-one'} id="exponential-one-to-one" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule1,
           <DiagramFrame
             key={'obj5-procedure'}
             id="matching-bases-steps"

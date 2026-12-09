@@ -692,7 +692,16 @@ const skillsToLearn = {
   hub: { href: "/probability/methods", label: "All probability methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/probability/bayes-theorem')
 
   const keyWords = [
     'Bayes theorem',
@@ -1069,12 +1078,8 @@ Because of this, Bayes' theorem cannot be understood in isolation. It is a direc
     formula:{
       title:`Bayes' Theorem (The Formula)`,
       content:`
-Bayes' theorem expresses the update of probability in a single relation built from conditional probability:
-
-@academic[formula_callout:Bayes Theorem
-$$P(A \\mid B) = \\dfrac{P(B \\mid A)\\,P(A)}{P(B)}$$
-/probability/formulas#bayes_theorem]@
-
+Bayes' theorem expresses the update of probability in a single relation built from conditional probability:`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -1349,6 +1354,7 @@ This idea is not an add-on to probability theory. Bayes' theorem sits at the int
 
   return {
     props: {
+      pageTheorems,
     bayesAnatomy,
     bayesFoundationLevels,
     demoUnits,
@@ -1373,7 +1379,9 @@ This idea is not an add-on to probability theory. Bayes' theorem sits at the int
 
 const hierarchyTheme = { title: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
-export default function BayesPage({bayesAnatomy, bayesFoundationLevels, 
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+
+export default function BayesPage({ pageTheorems, bayesAnatomy, bayesFoundationLevels, 
   seoData,
   sectionsContent,
   introContent,
@@ -1516,6 +1524,8 @@ Both quantities are built from the same joint probability $P(A \\cap B)$, but ea
         link:'',
         content:[
           sectionsContent.formula.content,
+          <Theorem key={'thm-bayes-theorem'} id="bayes-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.formula.contentAfterRule1,
           <DiagramFrame
             key={'feature-matrix-bayes-theorem-bayes-theorem-formula-matrix'}
             id="bayes-theorem-bayes-theorem-formula-matrix"
@@ -1561,6 +1571,7 @@ The numerator of Bayes' theorem is one of these contributions, and the denominat
         link:'',
         content:[
           sectionsContent.chain.content,
+          <Theorem key={'thm-multiplication-rule'} id="multiplication-rule" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {

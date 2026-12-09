@@ -108,7 +108,15 @@ const fm_zeroBaseStages = {
   ],
 }
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/powers/zero-powers')
 const keyWords = [
   "zero exponent",
   "zero power",
@@ -357,7 +365,11 @@ obj0: {
 
     obj1: {
   title: `Zero as a Base — Positive Exponents`,
-  content: `@academic[rule_plain:Raising zero to any positive power gives zero.]@
+  content: `@academic[fact,id:zero-to-positive-power:Zero to a positive power is zero
+Since $a^0 = 1$ for every other base, zero might seem special in every power. $0^n$ is a product of $n$ zeros, and a product with a factor $0$ is $0$.
+---
+builton: Power | /algebra/definitions#power
+summary: $0^n = 0$ for $n > 0$.]@
 
 No amount of repetition changes the outcome:
 
@@ -395,7 +407,7 @@ At $a = 0$ the growth is not just large — it is undefined. There is no finite 
 
 obj3: {
   title: `Zero as an Exponent — Why $a^0 = 1$`,
-  content: `@academic[rule_plain:Setting the exponent to zero produces a result that surprises at first glance: $a^0 = 1$ for every nonzero $a$.]@
+  content: `
 
 The number $5^0 = 1$. The number $(-3)^0 = 1$. The number $(0.0001)^0 = 1$. The base is irrelevant — the answer is always $1$.
 
@@ -924,6 +936,7 @@ $$5x^0 = 5 \\cdot x^0 = 5 \\cdot 1 = 5 \\quad (x \\neq 0)$$`, `With parentheses 
 
 return {
   props:{
+    pageTheorems,
     formulaSummaryData,
     pitfallData,
     demoUnits,
@@ -948,7 +961,9 @@ return {
    }
 
 // export default function ZeroPowersPage({seoData,sectionsContent , introContent}) {
-export default function ZeroPowersPage({ formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj3Table, obj6Table, obj7Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function ZeroPowersPage({ pageTheorems,  formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj3Table, obj6Table, obj7Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -999,7 +1014,7 @@ export default function ZeroPowersPage({ formulaSummaryData, pitfallData,seoData
         id: 'definition',
         kind: 'definition',
         statement: `The [zero exponent](!/algebra/definitions#zero_exponent): for any nonzero number $a$, the power $a^0$ is defined to be $1$.`,
-        formula: `@academic[rule_plain:Setting the exponent to zero produces a result that surprises at first glance: $a^0 = 1$ for every nonzero $a$.]@`,
+        formula: ``,
         footer: `So $3^0 = 1$ — the bottom row of the staircase.`,
       },
       {
@@ -1067,6 +1082,7 @@ Applying the exponent to the whole term gives $-3^0 = 1$ and $5x^0 = 1$. The exp
         link:sectionsContent.obj3.link,
         content:[
           <ConceptIntro key={'obj3-intro'} data={conceptIntro} />,
+          <Theorem key={'thm-zero-exponent'} id="zero-exponent" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {

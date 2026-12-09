@@ -76,7 +76,15 @@ const fm_ratioRanges = {
   ],
 }
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/sequences/geometric')
 const keyWords = [
   "geometric sequence",
   "geometric progression",
@@ -558,7 +566,12 @@ The sequence $12, 6, 3, 1.5$ has ratios $0.5, 0.5, 0.5$. Geometric with $r = \\f
 
 The sequence $1, 2, 4, 7$ has ratios $2, 2, 1.75$. The final ratio differs, so the sequence is not geometric.
 
-@academic[rule_theorem_plain:A constant sequence like $5, 5, 5, 5$ is both arithmetic (with $d = 0$) and geometric (with $r = 1$). This is the only type of sequence that belongs to both families.]@
+@academic[fact,id:constant-sequence-both:A constant sequence is arithmetic and geometric
+Arithmetic and geometric sequences seem to be two separate kinds. A constant nonzero sequence adds $0$ each step and multiplies by $1$ each step. It is the only kind of sequence that is both arithmetic and geometric.
+---
+builton: Arithmetic sequence | /algebra/definitions#arithmetic_sequence
+builton: Geometric sequence | /algebra/definitions#geometric_sequence
+summary: Constant: $d = 0$ and $r = 1$.]@
 
 @academic[pitfall,aside:true,width:35%:Dividing in the wrong order
 Dividing each term by the next: for $54, 18, 6, 2$ that gives $\\frac{54}{18} = 3$, so $r = 3$, as if the sequence grew. The ratio is later over earlier, $\\frac{18}{54} = \\frac{1}{3}$, so $r = \\frac{1}{3}$.
@@ -620,12 +633,8 @@ Both representations define the same sequence. The explicit form is better for c
 @academic[formula_callout:Finite Geometric Series
 $$S_n = a_1 + a_1 r + a_1 r^2 + \\cdots + a_1 r^{n-1}$$]@
 
-The closed form is:
-
-@academic[formula_callout:Finite Geometric Series Sum
-$$S_n = a_1 \\cdot \\frac{1 - r^n}{1 - r} \\quad (r \\neq 1)$$
-/algebra/formulas#finite_geometric_series_sum]@
-
+The closed form is:`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
@@ -663,12 +672,8 @@ The closed form needs three inputs: the first term, the ratio and the number of 
   },
   obj6: {
     title: `Infinite Geometric Series`,
-    content: `When $|r| < 1$, the terms of a geometric sequence shrink toward zero, and the partial sums $S_n$ approach a finite limit as $n \\to \\infty$. Since $r^n \\to 0$, the finite sum formula $S_n = a_1 \\cdot \\frac{1 - r^n}{1 - r}$ simplifies to:
-
-@academic[formula_callout:Infinite Geometric Series Sum
-$$S = \\frac{a_1}{1 - r} \\quad (|r| < 1)$$
-/algebra/formulas#infinite_geometric_series_sum]@
-
+    content: `When $|r| < 1$, the terms of a geometric sequence shrink toward zero, and the partial sums $S_n$ approach a finite limit as $n \\to \\infty$. Since $r^n \\to 0$, the finite sum formula $S_n = a_1 \\cdot \\frac{1 - r^n}{1 - r}$ simplifies to:`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
@@ -680,8 +685,6 @@ Repeating decimals provide another illustration.
 
 @academic[example:Example
 The decimal $0.333\\ldots = \\frac{3}{10} + \\frac{3}{100} + \\frac{3}{1000} + \\cdots$ is a geometric series with $a_1 = \\frac{3}{10}$ and $r = \\frac{1}{10}$, summing to $\\frac{3/10}{9/10} = \\frac{1}{3}$.]@
-
-@academic[rule_plain:When $|r| \\geq 1$, the terms do not diminish (or grow in magnitude), and the partial sums do not settle to a limit. The series diverges and no finite sum exists.]@
 
 @academic[pitfall,aside:true,width:35%:Summing a series that diverges
 Applying $\\frac{a_1}{1 - r}$ to $1 + 2 + 4 + 8 + \\cdots$ gives $\\frac{1}{1 - 2} = -1$, a negative total for positive terms. With $r = 2$ the partial sums $1, 3, 7, 15, \\ldots$ grow without bound, so there is no sum.
@@ -702,12 +705,8 @@ Both series summed earlier in this section pass the test: $|r| = \\frac{1}{2}$ f
 $$G = \\sqrt{ab}$$
 /algebra/formulas#geometric_mean]@
 
-In a geometric sequence with positive terms, every term is the geometric mean of its two neighbors:
-
-@academic[formula_callout:Geometric Mean Property
-$$a_n = \\sqrt{a_{n-1} \\cdot a_{n+1}}$$
-/algebra/formulas#geometric_mean_property]@
-
+In a geometric sequence with positive terms, every term is the geometric mean of its two neighbors:`,
+  contentAfterRule3: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
@@ -992,6 +991,7 @@ $$S = \\frac{1 - 2^9}{1 - 2} = \\frac{1 - 512}{-1} = 511$$`],
 
    return {
   props:{
+    pageTheorems,
     proofStepsData,
     formulaSummaryData,
     pitfallData,
@@ -1015,7 +1015,9 @@ $$S = \\frac{1 - 2^9}{1 - 2} = \\frac{1 - 512}{-1} = 511$$`],
 }
    }
 
-export default function GeometricSequencesPage({ proofStepsData, formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj1Table, obj3Table, capstoneTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function GeometricSequencesPage({ pageTheorems,  proofStepsData, formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj1Table, obj3Table, capstoneTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1056,9 +1058,7 @@ export default function GeometricSequencesPage({ proofStepsData, formulaSummaryD
 $$\\frac{a_{n+1}}{a_n} = r$$
 /algebra/formulas#common_ratio]@`,
           `Starting from a first term $a_1 \\neq 0$, the sequence unfolds as $a_1, a_1 r, a_1 r^2, a_1 r^3, \\ldots$. The general term is:`,
-          `@academic[formula_callout:General Term (Geometric Sequence)
-$$a_n = a_1 \\cdot r^{n-1}$$
-/algebra/formulas#general_term_geometric_sequence]@`,
+          <Theorem key={'thm-geometric-general-term'} id="geometric-general-term" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `@academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@`,
         ],
@@ -1180,6 +1180,8 @@ $$a_n = a_1 \\cdot r^{n-1}$$
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-geometric-series-sum'} id="geometric-series-sum" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule1,
           <DiagramFrame
             key={'proof-steps-geometric-series-sum-steps'}
             id="geometric-series-sum-steps"
@@ -1201,6 +1203,8 @@ $$a_n = a_1 \\cdot r^{n-1}$$
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-infinite-geometric-series'} id="infinite-geometric-series" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule2,
           <div key={'unit-halvesFill'} dangerouslySetInnerHTML={{ __html: demoUnits.halvesFill }} />,
           `With r = 2 the gap would never close: each term would be larger than everything before it.`,
           `@academic[punchline:Infinitely many terms can have a finite sum, and for a geometric series that happens exactly when $|r| < 1$.]@`,
@@ -1213,6 +1217,8 @@ $$a_n = a_1 \\cdot r^{n-1}$$
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-geometric-mean-property'} id="geometric-mean-property" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule3,
         ]
     },
     {

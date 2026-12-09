@@ -706,7 +706,16 @@ const skillsToLearn = {
   hub: { href: "/probability/methods", label: "All probability methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/probability/inequalities/markov')
 
   const keyWords = [
     "Markov inequality",
@@ -1027,9 +1036,6 @@ No additional assumptions on the distribution of $X$ are required.
   
       title:`What the Inequality Is Saying`,
       content:`
-@academic[rule_theorem:Markov's inequality
-Markov's inequality states that a non-negative random variable cannot take large values too frequently if its average size is small.]@
-
 If the expected value of a quantity is limited, then the probability of observing values far above that average must also be limited. The larger the threshold chosen, the smaller the guaranteed upper bound on the probability of exceeding it.
 
 The inequality does not attempt to predict how likely large values actually are.  
@@ -1316,6 +1322,7 @@ $$\\le \\frac{4}{9} \\approx 0.44$$`, `This is Chebyshev's bound $\\frac{\\sigma
 
   return {
     props: {
+      pageTheorems,
     pitfallData,
     markovFamilyLevels,
     demoUnits,
@@ -1338,7 +1345,9 @@ $$\\le \\frac{4}{9} \\approx 0.44$$`, `This is Chebyshev's bound $\\frac{\\sigma
 
 const hierarchyTheme = { title: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
-export default function MarkovInequalityPage({ pitfallData,markovFamilyLevels, 
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+
+export default function MarkovInequalityPage({ pageTheorems,  pitfallData,markovFamilyLevels, 
   seoData,
   sectionsContent,
   introContent,
@@ -1386,7 +1395,8 @@ export default function MarkovInequalityPage({ pitfallData,markovFamilyLevels,
           `Let $X$ be a non-negative random variable with finite expected value $\\mathbb{E}[X]$.`,
           `For any real number $a > 0$, Markov's inequality states:`,
           `@academic[formula_callout:Statement of Markov's Inequality
-$$\\mathbb{P}(X \\ge a) \\le \\frac{\\mathbb{E}[X]}{a}$$]@`,
+$$\\mathbb{P}(X \\ge a) \\le \\frac{\\mathbb{E}[X]}{a}$$]@
+`,
         ],
         footer: `So with $\\mathbb{E}[X] = 5$, $\\mathbb{P}(X \\ge 20) \\le \\frac{5}{20} = \\frac{1}{4}$, whatever the distribution.`,
       },
@@ -1439,6 +1449,7 @@ For $X$ equal to $-10$ or $10$ with probability $\\frac{1}{2}$ each, the bound g
         link:sectionsContent.obj2.link,
         content:[
           <ConceptIntro key={'obj2-intro'} data={conceptIntro} />,
+          <Theorem key={'thm-markov-inequality'} id="markov-inequality" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {

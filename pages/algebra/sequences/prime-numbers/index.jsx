@@ -31,7 +31,15 @@ const hubMeta = {
 }
 
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/sequences/prime-numbers')
 
   const keyWords = [
   "prime numbers",
@@ -241,8 +249,6 @@ The first primes are:
 @academic[formula_callout:Definition
 $$2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, \\ldots$$]@
 
-@academic[rule_theorem_plain:The number $2$ is the only even prime — every other even number is divisible by $2$ and therefore composite.]@
-
 The number $1$ is neither prime nor composite: it has exactly one positive divisor (itself), while primes are required to have exactly two.
 
 The exclusion of $1$ is not arbitrary. If $1$ were prime, the fundamental theorem of arithmetic would fail: $12$ could be factored as $2^2 \\cdot 3$ or $1 \\cdot 2^2 \\cdot 3$ or $1^5 \\cdot 2^2 \\cdot 3$, and uniqueness of prime factorization would be lost.`,
@@ -291,7 +297,8 @@ The exclusion of $1$ is not arbitrary. If $1$ were prime, the fundamental theore
 
   obj2: {
     title: `Infinitude of Primes`,
-    content: `@academic[rule_theorem_plain:There are infinitely many prime numbers.]@
+    content: ``,
+  contentAfterRule2: `
 
 Euclid's proof, over two thousand years old, is one of the most celebrated arguments in all of mathematics.
 
@@ -355,11 +362,8 @@ Trial division works well for numbers up to several digits. For very large numbe
   },
   obj5: {
     title: `Prime Factorization`,
-    content: `The **fundamental theorem of arithmetic** states that every integer greater than $1$ can be expressed as a product of prime numbers, and this factorization is unique up to the order of the factors.
-
-@academic[formula_callout:Prime Factorization
-$$60 = 2^2 \\cdot 3 \\cdot 5, \\quad 360 = 2^3 \\cdot 3^2 \\cdot 5, \\quad 1001 = 7 \\cdot 11 \\cdot 13$$]@
-
+    content: `The **fundamental theorem of arithmetic** states that every integer greater than $1$ can be expressed as a product of prime numbers, and this factorization is unique up to the order of the factors.`,
+  contentAfterRule3: `
 No matter how the factorization is carried out — whether starting by dividing out $2$s or by noticing that $1001 = 7 \\times 143$ — the final set of prime factors and their multiplicities is always the same.
 
 Finding the factorization uses repeated division by the smallest available prime. Divide $n$ by $2$ as many times as possible, then by $3$, then by $5$, and so on.
@@ -369,7 +373,8 @@ For $252$: $252 \\div 2 = 126$, $126 \\div 2 = 63$, $63 \\div 3 = 21$, $21 \\div
 
 Prime factorization connects directly to the [GCD](!/arithmetic/divisibility/gcd) and [LCM](!/arithmetic/divisibility/lcm).
 
-@academic[rule_plain:Given the factorizations of two numbers, the GCD takes the minimum [power](!/algebra/powers) of each shared prime, and the LCM takes the maximum power of each prime that appears in either factorization.]@
+`,
+  contentAfterRule3AfterRule4: `
 
 @academic[pitfall,aside:true,width:35%:Using the larger powers for the GCD
 Taking the larger exponents of the shared primes gives $\\gcd(60, 252) = 2^2 \\cdot 3^2 = 36$, which does not even divide $60$. The GCD takes the smaller ones, $2^2 \\cdot 3 = 12$; the larger powers of all primes give the LCM, $1260$.
@@ -384,12 +389,8 @@ With two factorizations side by side, the work is a comparison prime by prime: w
     title: `The Prime Number Theorem`,
     content: `Although primes are infinite, they become rarer among larger integers. Among the first $100$ integers, $25$ are prime. Among the first $1{,}000$, only $168$. Among the first $1{,}000{,}000$, only $78{,}498$.
 
-The **prime number theorem** makes this thinning precise. Let $\\pi(n)$ denote the number of primes less than or equal to $n$. Then:
-
-@academic[formula_callout:Prime Number Theorem
-$$\\pi(n) \\approx \\frac{n}{\\ln n}$$
-/algebra/formulas#prime_number_theorem]@
-
+The **prime number theorem** makes this thinning precise. Let $\\pi(n)$ denote the number of primes less than or equal to $n$. Then:`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
@@ -846,6 +847,7 @@ $$\\text{lcm}(60, 252) = 2^2 \\cdot 3^2 \\cdot 5 \\cdot 7 = 1260$$`],
 
    return {
   props:{
+    pageTheorems,
     repeatedDivisionSteps,
     trialDivisionSteps,
     sieveSteps,
@@ -872,7 +874,9 @@ description: "Learn prime numbers: definition, Euclid's infinitude proof, sieve 
 
 const theoremTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' }
 
-export default function PrimeNumbersPage({ repeatedDivisionSteps, trialDivisionSteps, sieveSteps, proofStepsData,primeNumberApply,  pitfallData,primeTypeTree, seoData, sectionsContent, introContent, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function PrimeNumbersPage({ pageTheorems,  repeatedDivisionSteps, trialDivisionSteps, sieveSteps, proofStepsData,primeNumberApply,  pitfallData,primeTypeTree, seoData, sectionsContent, introContent, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const ciTable = (key) => <div key={key} dangerouslySetInnerHTML={{ __html: conceptIntroFigures[key] }} />
 
@@ -917,7 +921,11 @@ export default function PrimeNumbersPage({ repeatedDivisionSteps, trialDivisionS
           `The first primes are:`,
           `@academic[formula_callout:Definition
 $$2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, \\ldots$$]@`,
-          `@academic[rule_theorem_plain:The number $2$ is the only even prime — every other even number is divisible by $2$ and therefore composite.]@`,
+          `@academic[fact,id:two-only-even-prime:2 is the only even prime
+Primes seem to have no special connection to parity. An even number $n > 2$ has the divisor $2$ besides $1$ and $n$, so it is not prime. That leaves $2$ as the only even prime.
+---
+builton: Prime number | /algebra/definitions#prime_number
+summary: Every even number above $2$ is composite.]@`,
         ],
       },
       {
@@ -983,6 +991,8 @@ $$2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, \\ldots$$]@`,
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-infinitely-many-primes'} id="infinitely-many-primes" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule2,
           <DiagramFrame
             key={'proof-steps-infinitude-of-primes-proof'}
             id="infinitude-of-primes-proof"
@@ -1034,6 +1044,10 @@ $$2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, \\ldots$$]@`,
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-fundamental-theorem-of-arithmetic'} id="fundamental-theorem-of-arithmetic" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule3,
+          <Theorem key={'thm-gcd-by-exponents'} id="gcd-by-exponents" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule3AfterRule4,
           <div key={'unit-factorTree'} dangerouslySetInnerHTML={{ __html: demoUnits.factorTree }} />,
           `Uniqueness is why 1 is not prime: a leaf 1 could be added any number of times.`,
           <DiagramFrame key={'obj5-procedure'} id="prime-factorization-steps" title="Factoring 252 by repeated division"
@@ -1049,6 +1063,8 @@ $$2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, \\ldots$$]@`,
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-prime-number-theorem'} id="prime-number-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule1,
           <div key={'unit-primeCount'} dangerouslySetInnerHTML={{ __html: demoUnits.primeCount }} />,
           `Below 100 the estimate runs low by about 3; in relative terms the gap shrinks as n grows.`,
           `@academic[punchline:Primes never run out, but they thin out at a steady rate: near $n$, about one integer in $\\ln n$ is prime.]@`,

@@ -1362,7 +1362,15 @@ const skillsToLearn = {
   hub: { href: "/trigonometry/methods", label: "All trigonometry methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/trigonometry/unit-circle')
 
   const keyWords=[
     'unit circle',
@@ -2101,7 +2109,8 @@ At quadrantal angles, some trigonometric functions are undefined. Tangent and se
 
 The mnemonic ASTC — "All, Sine, Tangent, Cosine" — lists which group of functions is positive in each quadrant, starting from Quadrant I and moving counterclockwise. Various phrase mnemonics exist ("All Students Take Calculus" being the most common), but the underlying logic is more reliable than any mnemonic: $\\cos\\theta$ has the same sign as $x$, $\\sin\\theta$ has the same sign as $y$, and $\\tan\\theta$ is positive when $x$ and $y$ share the same sign.
 
-@academic[rule_plain:Knowing the quadrant of an angle immediately determines the sign of every trigonometric function at that angle.]@
+`,
+  contentAfterRule2: `
 
 This information, combined with the magnitude obtained from a reference angle, is sufficient to evaluate any trigonometric function at any standard angle.
 
@@ -2157,11 +2166,8 @@ The computation depends on the quadrant:
 - **Quadrant III**: reference angle $= \\theta - 180°$ (or $\\theta - \\pi$)
 - **Quadrant IV**: reference angle $= 360° - \\theta$ (or $2\\pi - \\theta$)
 
-The key property: the trigonometric function values at any angle $\\theta$ equal the function values at the reference angle, up to a sign determined by the quadrant. Formally:
-
-@academic[formula_callout:Reference Angles
-$$|\\sin\\theta| = \\sin(\\text{reference angle}), \\quad |\\cos\\theta| = \\cos(\\text{reference angle})$$]@
-
+The key property: the trigonometric function values at any angle $\\theta$ equal the function values at the reference angle, up to a sign determined by the quadrant. Formally:`,
+  contentAfterRule3: `
 @academic[pitfall,aside:true,width:35%:Measuring the reference angle to the y-axis
 Taking the reference angle of $120°$ as $120° - 90° = 30°$ measures to the $y$-axis and gives $\\sin 120° = \\frac{1}{2}$. Measured to the $x$-axis it is $180° - 120° = 60°$, so $\\sin 120° = \\frac{\\sqrt{3}}{2}$.
 [Read more](!#pitfall-measuring-the-reference-angle-to-the-y-axis)]@
@@ -2211,12 +2217,8 @@ Beyond the standard angles, exact values quickly grow more complicated. The sine
   },
   obj7: {
     title: `The Pythagorean Identity`,
-    content: `Every point on the unit circle satisfies $x^2 + y^2 = 1$. Since $x = \\cos\\theta$ and $y = \\sin\\theta$, substitution gives:
-
-@academic[formula_callout:Pythagorean Identity - Sine Cosine
-$$\\sin^2\\theta + \\cos^2\\theta = 1$$
-/trigonometry/formulas#pythagorean_identity_-_sine_cosine]@
-
+    content: `Every point on the unit circle satisfies $x^2 + y^2 = 1$. Since $x = \\cos\\theta$ and $y = \\sin\\theta$, substitution gives:`,
+  contentAfterRule4: `
 @academic[formulas_link:Browse all trigonometry formulas
 /trigonometry/formulas]@
 
@@ -2233,21 +2235,13 @@ Writing $\\sin\\theta = \\sqrt{1 - \\cos^2\\theta}$ for a Quadrant IV angle with
 
 These substitutions appear constantly in simplification and equation solving. If an expression contains $\\sin^2\\theta$ and it would be simpler in terms of $\\cos\\theta$, replace $\\sin^2\\theta$ with $1 - \\cos^2\\theta$. The reverse substitution is equally common.
 
-Dividing the Pythagorean identity by $\\cos^2\\theta$ (where $\\cos\\theta \\neq 0$) produces:
-
-@academic[formula_callout:Pythagorean Identity - Tangent Secant
-$$1 + \\tan^2\\theta = \\sec^2\\theta$$
-/trigonometry/formulas#pythagorean_identity_-_tangent_secant]@
-
+Dividing the Pythagorean identity by $\\cos^2\\theta$ (where $\\cos\\theta \\neq 0$) produces:`,
+  contentAfterRule4AfterRule5: `
 @academic[formulas_link:Browse all trigonometry formulas
 /trigonometry/formulas]@
 
-Dividing by $\\sin^2\\theta$ (where $\\sin\\theta \\neq 0$) produces:
-
-@academic[formula_callout:Pythagorean Identity - Cotangent Cosecant
-$$1 + \\cot^2\\theta = \\csc^2\\theta$$
-/trigonometry/formulas#pythagorean_identity_-_cotangent_cosecant]@
-
+Dividing by $\\sin^2\\theta$ (where $\\sin\\theta \\neq 0$) produces:`,
+  contentAfterRule4AfterRule5AfterRule6: `
 @academic[formulas_link:Browse all trigonometry formulas
 /trigonometry/formulas]@
 
@@ -2262,7 +2256,8 @@ These are the three Pythagorean [identities](!/trigonometry/identities) — all 
 
 This is the geometric meaning of coterminal angles: different amounts of rotation that end at the same point on the circle.
 
-@academic[rule_plain:Since the trigonometric values depend only on the terminal point — not on how many times the terminal side wound around to get there — coterminal angles always produce identical function values.]@
+`,
+  contentAfterRule1: `
 
 @academic[pitfall,aside:true,width:35%:Turning a negative angle counterclockwise
 Turning $150°$ counterclockwise for $-150°$ lands on the $150°$ point and gives $\\sin(-150°) = \\frac{1}{2}$. The clockwise turn ends where $210°$ does, so $\\sin(-150°) = -\\frac{1}{2}$.
@@ -2519,6 +2514,7 @@ The unit circle reveals structure that [right triangle trigonometry](!/trigonome
 
    return {
       props:{
+        pageTheorems,
     proofStepsData,
     pitfallData,
     demoUnits,
@@ -2556,7 +2552,9 @@ More than just a diagram, the unit circle acts as a **conceptual bridge** betwee
     }
    }
 
-export default function UnitCirclePage({ proofStepsData, pitfallData,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function UnitCirclePage({ pageTheorems,  proofStepsData, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -2681,6 +2679,8 @@ $$x^2 + y^2 = 1$$]@`,
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-quadrant-signs'} id="quadrant-signs" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule2,
           <DiagramFrame
             key={'case-graph-unit-circle-quadrant-sign-grid'}
             id="unit-circle-quadrant-sign-grid"
@@ -2726,6 +2726,8 @@ $$x^2 + y^2 = 1$$]@`,
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-reference-angle-values'} id="reference-angle-values" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule3,
           <DiagramFrame
             key={'feature-matrix-unit-circle-reference-angles-matrix'}
             id="unit-circle-reference-angles-matrix"
@@ -2756,6 +2758,12 @@ $$x^2 + y^2 = 1$$]@`,
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-pythagorean-identity'} id="pythagorean-identity" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule4,
+          <Theorem key={'thm-pythagorean-tan-sec'} id="pythagorean-tan-sec" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule4AfterRule5,
+          <Theorem key={'thm-pythagorean-cot-csc'} id="pythagorean-cot-csc" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule4AfterRule5AfterRule6,
           <DiagramFrame
             key={'proof-steps-pythagorean-identities-derivation-steps'}
             id="pythagorean-identities-derivation-steps"
@@ -2778,6 +2786,8 @@ $$x^2 + y^2 = 1$$]@`,
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-coterminal-same-values'} id="coterminal-same-values" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule1,
                   <div key={'unit-coterminal'} dangerouslySetInnerHTML={{ __html: demoUnits.coterminal }} />,
           `Every trigonometric function is therefore periodic, and the period of sine and cosine is one full rotation.`,
         ]

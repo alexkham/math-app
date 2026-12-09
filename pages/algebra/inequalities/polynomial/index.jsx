@@ -160,7 +160,15 @@ const il_polyExamples = {
   }
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/inequalities/polynomial')
 const keyWords = [
   "polynomial inequalities",
   "sign chart method",
@@ -430,8 +438,6 @@ $$P(x) > 0$$]@
 
 [Linear](!/algebra/inequalities/linear) and [quadratic](!/algebra/inequalities/quadratic) inequalities are special cases corresponding to $n = 1$ and $n = 2$. At those low degrees, the structure is simple enough that dedicated methods suffice. From degree three onward, the number of roots and the variety of sign patterns increase, and a general method is needed. The sign chart provides that method.
 
-@academic[rule_theorem_plain:As with [polynomial equations](!/algebra/equations/polynomial), the degree $n$ sets an upper bound: a polynomial of degree $n$ has at most $n$ real roots, and these roots create at most $n + 1$ intervals on the number line. Within each interval, the polynomial maintains a constant sign.]@
-
 The task is to determine that sign in every interval and select those that satisfy the inequality.`,
     before: ``,
     after: ``,
@@ -492,11 +498,10 @@ This approach is faster than substituting test points into the expanded polynomi
     title: `Root Multiplicity and Sign Changes`,
     content: `Not every root causes the sign of the polynomial to change. Whether the sign flips at a root depends on the root's multiplicity.
 
-@academic[rule_plain:At a root of odd multiplicity (simple root, triple root, etc.), the polynomial changes sign. The graph crosses the $x$-axis, and the intervals on either side have opposite signs.]@
+`,
+  contentAfterRule1: `
 
 A factor $(x - r)^1$ is negative to the left of $r$ and positive to the right, so crossing it flips the sign of the product.
-
-@academic[rule_plain:At a root of even multiplicity (double root, quadruple root, etc.), the polynomial keeps its sign. The graph touches the $x$-axis and turns back without crossing.]@
 
 A factor $(x - r)^2$ is positive on both sides of $r$ (and zero at $r$ itself), so crossing it does not flip the sign of the product.
 
@@ -517,7 +522,8 @@ In practice the chart is filled by walking along the number line one root at a t
 
   obj5: {
     title: `End Behavior`,
-    content: `@academic[rule_plain:The sign of a polynomial for very large values of $|x|$ is controlled entirely by the leading term $a_nx^n$.]@
+    content: ``,
+  contentAfterRule2: `
 
 This provides a guaranteed starting point for the sign chart: the sign in the outermost intervals is known before any test points are evaluated.
 
@@ -848,6 +854,7 @@ const schemas = {
 
    return {
   props: {
+    pageTheorems,
     signChartSteps,
     pitfallData,
     faqQuestions,
@@ -874,7 +881,9 @@ const schemas = {
 
 
 
-   export default function PolynomialInequalitiesPage({ signChartSteps, pitfallData,factorSignProfile, faqQuestions,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+   export default function PolynomialInequalitiesPage({ pageTheorems,  signChartSteps, pitfallData,factorSignProfile, faqQuestions,
   seoData,
   sectionsContent,
   introContent,
@@ -946,7 +955,7 @@ $$P(x) > 0$$]@`,
         lead: `A polynomial inequality is a statement about the sign of a polynomial, and its answer is a set.`,
         content: [
           `It is not a number and not a function. It asks where a polynomial is above or below the axis, and its answer collects those stretches of the line. [Linear](!/algebra/inequalities/linear) and [quadratic](!/algebra/inequalities/quadratic) inequalities are the special cases $n = 1$ and $n = 2$; from degree three onward the stretches multiply.`,
-          `@academic[rule_theorem_plain:As with [polynomial equations](!/algebra/equations/polynomial), the degree $n$ sets an upper bound: a polynomial of degree $n$ has at most $n$ real roots, and these roots create at most $n + 1$ intervals on the number line. Within each interval, the polynomial maintains a constant sign.]@`,
+          `As with [polynomial equations](!/algebra/equations/polynomial), the degree $n$ sets an upper bound: a polynomial of degree $n$ has at most $n$ real roots, and these roots create at most $n + 1$ intervals on the number line. Within each interval, the polynomial maintains a constant sign.`,
         ],
         visual: ciSvg('set'),
         caption: `A's answer: two of its four pieces. The open dots are the roots $-1$, $0$ and $1$, where the product is $0$ and so not below it.`,
@@ -984,6 +993,7 @@ $$P(x) > 0$$]@`,
         link:sectionsContent.obj1.link,
         content:[
           <ConceptIntro key={'obj1-intro'} data={conceptIntro} />,
+          <Theorem key={'thm-at-most-n-roots'} id="at-most-n-roots" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
 
@@ -1045,6 +1055,8 @@ $$P(x) > 0$$]@`,
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-multiplicity-crossing'} id="multiplicity-crossing" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule1,
           <DiagramFrameV2
             key={'case-graph-root-multiplicity-sign-grid'}
             id="root-multiplicity-sign-grid"
@@ -1068,6 +1080,8 @@ $$P(x) > 0$$]@`,
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-end-behavior'} id="end-behavior" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule2,
           <DiagramFrameV2
             key={'case-graph-polynomial-end-behavior-grid'}
             id="polynomial-end-behavior-grid"

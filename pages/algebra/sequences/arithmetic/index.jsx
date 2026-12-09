@@ -50,7 +50,15 @@ const skillsToLearn = {
   hub: { href: "/algebra/methods", label: "All algebra methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/sequences/arithmetic')
 const keyWords = [
   "arithmetic sequence",
   "arithmetic progression",
@@ -501,12 +509,8 @@ Both representations define the same sequence. The explicit form is better for c
 @academic[formula_callout:Arithmetic Series
 $$S_n = a_1 + a_2 + a_3 + \\cdots + a_n$$]@
 
-The closed-form formula is:
-
-@academic[formula_callout:Arithmetic Series Sum
-$$S_n = \\frac{n}{2}(a_1 + a_n)$$
-/algebra/formulas#arithmetic_series_sum]@
-
+The closed-form formula is:`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
@@ -548,12 +552,8 @@ With $d = 1$ the formula sums any run of consecutive whole numbers. A run of $k$
 $$M = \\frac{a + b}{2}$$
 /algebra/formulas#arithmetic_mean]@
 
-In an arithmetic sequence, every term (except the first and last) is the arithmetic mean of its two neighbors:
-
-@academic[formula_callout:Arithmetic Mean Property
-$$a_n = \\frac{a_{n-1} + a_{n+1}}{2}$$
-/algebra/formulas#arithmetic_mean_property]@
-
+In an arithmetic sequence, every term (except the first and last) is the arithmetic mean of its two neighbors:`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
@@ -820,6 +820,7 @@ $$\\implies d = -3$$`],
 
    return {
   props:{
+    pageTheorems,
     proofStepsData,
     formulaSummaryData,
     pitfallData,
@@ -842,7 +843,9 @@ $$\\implies d = -3$$`],
 }
    }
 
-export default function ArithmeticSequencesPage({ proofStepsData, formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj3Table, capstoneTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function ArithmeticSequencesPage({ pageTheorems,  proofStepsData, formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj3Table, capstoneTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -890,9 +893,7 @@ export default function ArithmeticSequencesPage({ proofStepsData, formulaSummary
 $$a_{n+1} - a_n = d$$
 /algebra/formulas#common_difference]@`,
           `Starting from a first term $a_1$, the sequence unfolds as $a_1, a_1 + d, a_1 + 2d, a_1 + 3d, \\ldots$. The general term is:`,
-          `@academic[formula_callout:General Term (Arithmetic Sequence)
-$$a_n = a_1 + (n - 1)d$$
-/algebra/formulas#general_term_arithmetic_sequence]@`,
+          <Theorem key={'thm-arithmetic-general-term'} id="arithmetic-general-term" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `@academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@`,
         ],
@@ -1001,6 +1002,8 @@ $$a_n = a_1 + (n - 1)d$$
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-arithmetic-series-sum'} id="arithmetic-series-sum" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule1,
           <DiagramFrame
             key={'proof-steps-arithmetic-series-pairing-proof'}
             id="arithmetic-series-pairing-proof"
@@ -1025,6 +1028,8 @@ $$a_n = a_1 + (n - 1)d$$
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-arithmetic-mean-property'} id="arithmetic-mean-property" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule2,
         ]
     },
     {

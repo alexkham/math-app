@@ -921,7 +921,16 @@ const skillsToLearn = {
   hub: { href: "/probability/distributions/methods", label: "All distribution methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/probability/distributions/discrete/geometric')
 
   const keyWords = [
     'geometric distribution',
@@ -1184,7 +1193,8 @@ The event that the first success comes within $k$ trials can happen in $k$ diffe
 We can verify this by summing the PMF:
 
 @academic[formula_callout:Cumulative Distribution Function (CDF)
-$$P(X \\leq k) = \\sum_{i=1}^{k} (1-p)^{i-1}p = p\\sum_{i=0}^{k-1} (1-p)^i = p \\cdot \\frac{1-(1-p)^k}{1-(1-p)} = 1-(1-p)^k$$]@`,
+$$P(X \\leq k) = \\sum_{i=1}^{k} (1-p)^{i-1}p = p\\sum_{i=0}^{k-1} (1-p)^i = p \\cdot \\frac{1-(1-p)^k}{1-(1-p)} = 1-(1-p)^k$$]@
+`,
      afterProof: `**Monotonic Property**: As $k$ increases, $(1-p)^k$ decreases toward 0, so $F_X(k)$ increases toward 1, which reflects the increasing certainty that success will eventually occur.
 
 
@@ -1209,12 +1219,8 @@ $$E[X] = \\sum_{x} x \\cdot P(X = x)$$
 
 For the **geometric distribution**, we apply this general formula to the specific probability mass function of this distribution.
 
-### Formula
-
-@academic[formula_callout:Geometric Mean
-$$E[X] = \\frac{1}{p}$$
-/probability/formulas#geometric_mean]@
-
+### Formula`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -1236,7 +1242,8 @@ $$\\sum_{k=1}^{\\infty} k \\cdot r^{k-1} = \\frac{1}{(1-r)^2}$$]@
 Substituting $r = 1-p$:
 
 @academic[formula_callout:Expected Value (Mean)
-$$E[X] = p \\cdot \\frac{1}{(1-(1-p))^2} = p \\cdot \\frac{1}{p^2} = \\frac{1}{p}$$]@`,
+$$E[X] = p \\cdot \\frac{1}{(1-(1-p))^2} = p \\cdot \\frac{1}{p^2} = \\frac{1}{p}$$]@
+`,
     afterProof: `The result $E[X] = \\frac{1}{p}$ captures an intuitive relationship: if the probability of success on each trial is $p$, then on average you need $\\frac{1}{p}$ trials to achieve the first success. The smaller the probability of success, the more trials you expect to need.
 
 ### Example
@@ -1270,12 +1277,8 @@ $$\\mathrm{Var}(X) = \\mathbb{E}[X^2] - \\mu^2$$]@
 
 For the **geometric distribution**, we apply this formula to derive the variance.
 
-### Formula
-
-@academic[formula_callout:Geometric Variance
-$$\\mathrm{Var}(X) = \\frac{1-p}{p^2}$$
-/probability/formulas#geometric_variance]@
-
+### Formula`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -1297,7 +1300,8 @@ $$\\mathbb{E}[X^2] = \\sum_{k=1}^{\\infty} k^2 (1-p)^{k-1} p = \\frac{2-p}{p^2}$
 Applying the shortcut formula:
 
 @academic[formula_callout:Variance and Standard Deviation
-$$\\mathrm{Var}(X) = \\frac{2-p}{p^2} - \\left(\\frac{1}{p}\\right)^2 = \\frac{2-p}{p^2} - \\frac{1}{p^2} = \\frac{1-p}{p^2}$$]@`,
+$$\\mathrm{Var}(X) = \\frac{2-p}{p^2} - \\left(\\frac{1}{p}\\right)^2 = \\frac{2-p}{p^2} - \\frac{1}{p^2} = \\frac{1-p}{p^2}$$]@
+`,
       afterProof: `The result $\\mathrm{Var}(X) = \\frac{1-p}{p^2}$ shows that variance increases as $p$ decreases. When success is rare (small $p$), the waiting time becomes highly variable—sometimes you succeed quickly, sometimes you wait a very long time. The quadratic relationship with $p$ in the denominator means variance grows rapidly as $p$ approaches zero.
 
 ### Standard Deviation
@@ -1459,11 +1463,8 @@ The geometric distribution is the simplest waiting-time distribution. Its relati
 
 ### Negative binomial: waiting for several successes
 
-The [negative binomial](!/probability/distributions/discrete/negative-binomial) distribution counts the trials needed to reach the $r$-th success, and the geometric is its case $r = 1$. After each success the wait for the next one starts afresh, so the total is a sum of $r$ independent geometric waits $X_1, \\ldots, X_r$:
-
-@academic[formula_callout:Related Distributions
-$$X_1 + X_2 + \\cdots + X_r \\sim \\operatorname{NegBin}(r, p)$$]@
-
+The [negative binomial](!/probability/distributions/discrete/negative-binomial) distribution counts the trials needed to reach the $r$-th success, and the geometric is its case $r = 1$. After each success the wait for the next one starts afresh, so the total is a sum of $r$ independent geometric waits $X_1, \\ldots, X_r$:`,
+  contentAfterRule3: `
 The mean and the variance are therefore $r$ times the geometric ones, $\\frac{r}{p}$ and $\\frac{r(1-p)}{p^2}$.
 
 ### Binomial: the same trials, a fixed number of them
@@ -1878,6 +1879,7 @@ $$\\approx 0.096$$`],
 
    return {
       props:{
+        pageTheorems,
     proofStepsData3,
     proofStepsData2,
     proofStepsData,
@@ -1903,7 +1905,9 @@ $$\\approx 0.096$$`],
     }
    }
 
-export default function GeometricDistributionPage({ proofStepsData3, proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+
+export default function GeometricDistributionPage({ pageTheorems,  proofStepsData3, proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -1966,11 +1970,10 @@ export default function GeometricDistributionPage({ proofStepsData3, proofStepsD
         content: [
           `A defining characteristic of the geometric distribution is the memoryless property: the probability that success occurs in future trials does not depend on how many failures have already occurred. The process effectively "restarts" after each failure.`,
           `In symbols:`,
-          `@academic[formula_callout:Geometric Memoryless
-$$P(X > m + n \\mid X > m) = P(X > n)$$
-/probability/formulas#geometric_memoryless]@`,
+          <Theorem key={'thm-memoryless-property'} id="memoryless-property" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `@academic[formulas_link:Browse all probability formulas
-/probability/formulas]@`,
+/probability/formulas]@
+`,
           `@academic[pitfall,aside:true,width:35%:Expecting a success to be due
 For a fair coin after five tails, reading $P(X > 6) = \\frac{1}{64}$ as the chance that flip six is a tail too makes heads look $\\frac{63}{64}$ likely. Given the five tails, $P(X = 6 \\mid X > 5) = \\frac{1}{2}$, as on the first flip.
 [Read more](!#pitfall-expecting-a-success-to-be-due)]@`,
@@ -2096,6 +2099,8 @@ For a fair coin after five tails, reading $P(X > 6) = \\frac{1}{64}$ as the chan
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-geometric-mean'} id="geometric-mean" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule1,
           <DiagramFrame
             key={'proof-steps-geometric-mean-steps'}
             id="geometric-mean-steps"
@@ -2116,6 +2121,8 @@ For a fair coin after five tails, reading $P(X > 6) = \\frac{1}{64}$ as the chan
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-geometric-variance'} id="geometric-variance" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule2,
           <DiagramFrame
             key={'proof-steps-geometric-variance-steps'}
             id="geometric-variance-steps"
@@ -2167,6 +2174,8 @@ For a fair coin after five tails, reading $P(X > 6) = \\frac{1}{64}$ as the chan
         link:sectionsContent.obj14.link,
         content:[
           sectionsContent.obj14.content,
+          <Theorem key={'thm-negbin-sum-of-geometrics'} id="negbin-sum-of-geometrics" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj14.contentAfterRule3,
           <DiagramFrame
             key={'concept-map-geometric-related-distributions'}
             id="geometric-related-distributions"

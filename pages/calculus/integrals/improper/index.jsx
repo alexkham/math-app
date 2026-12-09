@@ -79,7 +79,14 @@ const skillsToLearn = {
   hub: { href: "/calculus/integrals/techniques", label: "All integration techniques" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/calculus/integrals/improper')
 const keyWords = [
   "improper integrals",
   "improper integral convergence",
@@ -437,20 +444,13 @@ How fast is measured against powers of $x$. At $x = 100$, $\\frac{1}{x^2} = 0.00
     content: `
 The integrals of $1/x^p$ serve as benchmarks.
 
-**At infinity:**
-
-@academic[formula_callout:p-Test for Improper Integrals
-$$\\int_1^{\\infty} \\frac{1}{x^p}\\, dx \\quad \\begin{cases} \\text{converges} & p > 1 \\\\ \\text{diverges} & p \\leq 1 \\end{cases}$$
-/calculus/formulas#p-test_for_improper_integrals]@
-
+**At infinity:**`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all integral formulas
 /calculus/formulas]@
 
-**At zero:**
-
-@academic[formula_callout:The p-Test
-$$\\int_0^1 \\frac{1}{x^p}\\, dx \\quad \\begin{cases} \\text{converges} & p < 1 \\\\ \\text{diverges} & p \\geq 1 \\end{cases}$$]@
-
+**At zero:**`,
+  contentAfterRule1AfterRule2: `
 @academic[pitfall,aside:true,width:35%:Using the rule for infinity near zero
 Calling $\\int_0^1 \\frac{1}{x^{3/2}}\\, dx$ convergent because $p = \\frac{3}{2} > 1$ uses the wrong half of the test. $\\int_t^1 x^{-3/2}\\, dx = \\frac{2}{\\sqrt{t}} - 2 \\to \\infty$ as $t \\to 0^+$, so it diverges.
 [Read more](!#pitfall-using-the-rule-for-infinity-near-zero)]@
@@ -496,11 +496,8 @@ Nothing here needs an antiderivative. The square root never has to be integrated
     content: `
 When direct comparison is awkward, use limits.
 
-For $f(x) > 0$ and $g(x) > 0$, if:
-
-@academic[formula_callout:Limit Comparison Test
-$$\\lim_{x \\to \\infty} \\frac{f(x)}{g(x)} = L \\quad \\text{where } 0 < L < \\infty$$]@
-
+For $f(x) > 0$ and $g(x) > 0$, if:`,
+  contentAfterRule3: `
 then $\\int f$ and $\\int g$ both converge or both diverge.
 
 @academic[example:Example
@@ -841,6 +838,7 @@ const schemas = {
 
   return {
   props: {
+    pageTheorems,
     formulaSummaryData,
     pitfallData,
     improperConvergenceComparison,
@@ -865,7 +863,9 @@ const schemas = {
 }
    }
 
-export default function PageTemplate({ formulaSummaryData, pitfallData,improperConvergenceComparison, improperTestTree, seoData, sectionsContent, introContent, obj3Table, obj5Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
+
+export default function PageTemplate({ pageTheorems,  formulaSummaryData, pitfallData,improperConvergenceComparison, improperTestTree, seoData, sectionsContent, introContent, obj3Table, obj5Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1034,6 +1034,10 @@ $$\\int_0^{\\infty} \\frac{1}{\\sqrt{x}(1 + x)}\\, dx$$]@`,
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-p-test-infinity'} id="p-test-infinity" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule1,
+          <Theorem key={'thm-p-test-zero'} id="p-test-zero" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule1AfterRule2,
           <DiagramFrame
             key={'feature-matrix-improper-p-test-matrix'}
             id="improper-p-test-matrix"
@@ -1062,6 +1066,8 @@ $$\\int_0^{\\infty} \\frac{1}{\\sqrt{x}(1 + x)}\\, dx$$]@`,
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-limit-comparison-integrals'} id="limit-comparison-integrals" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule3,
         ]
     },
     {

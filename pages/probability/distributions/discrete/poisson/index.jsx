@@ -919,7 +919,16 @@ const skillsToLearn = {
   hub: { href: "/probability/distributions/methods", label: "All distribution methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/probability/distributions/discrete/poisson')
 
   const keyWords = [
     'poisson distribution',
@@ -1192,12 +1201,8 @@ $$E[X] = \\sum_{x} x \\cdot P(X = x)$$
 
 For the **Poisson distribution**, we apply this general formula to the specific probability mass function of this distribution.
 
-### Formula
-
-@academic[formula_callout:Poisson Mean
-$$E[X] = \\lambda$$
-/probability/formulas#poisson_mean]@
-
+### Formula`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -1219,7 +1224,8 @@ $$E[X] = \\sum_{k=1}^{\\infty} k \\cdot \\frac{\\lambda^k e^{-\\lambda}}{k!} = e
 Substituting $j = k - 1$:
 
 @academic[formula_callout:Expected Value (Mean)
-$$E[X] = e^{-\\lambda} \\lambda \\sum_{j=0}^{\\infty} \\frac{\\lambda^j}{j!} = e^{-\\lambda} \\lambda \\cdot e^{\\lambda} = \\lambda$$]@`,
+$$E[X] = e^{-\\lambda} \\lambda \\sum_{j=0}^{\\infty} \\frac{\\lambda^j}{j!} = e^{-\\lambda} \\lambda \\cdot e^{\\lambda} = \\lambda$$]@
+`,
      afterProof: `The result $E[X] = \\lambda$ has a particularly elegant interpretation: the parameter $\\lambda$ is both the rate of occurrence and the expected value. The Poisson distribution is parameterized directly by its mean.
 
 ### Example
@@ -1253,12 +1259,8 @@ $$\\mathrm{Var}(X) = \\mathbb{E}[X^2] - \\mu^2$$]@
 
 For the **Poisson distribution**, we apply this formula to derive the variance.
 
-### Formula
-
-@academic[formula_callout:Poisson Variance
-$$\\mathrm{Var}(X) = \\lambda$$
-/probability/formulas#poisson_variance]@
-
+### Formula`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -1284,7 +1286,8 @@ $$\\mathbb{E}[X^2] = \\lambda^2 + \\lambda$$]@
 Applying the shortcut formula:
 
 @academic[formula_callout:Variance and Standard Deviation
-$$\\mathrm{Var}(X) = (\\lambda^2 + \\lambda) - \\lambda^2 = \\lambda$$]@`,
+$$\\mathrm{Var}(X) = (\\lambda^2 + \\lambda) - \\lambda^2 = \\lambda$$]@
+`,
       afterProof: `
 The result $\\mathrm{Var}(X) = \\lambda$ reveals a remarkable property: **the Poisson distribution's variance equals its mean**. This equality is a hallmark of the Poisson distribution. The single parameter $\\lambda$ completely determines both the center and the spread of the distribution.
 
@@ -1414,12 +1417,8 @@ The rate in this example is stated per hour, and the probability $0.104$ belongs
 
 Note: The Poisson distribution is often used as an approximation to the binomial distribution when $n$ is large and $p$ is small, with $\\lambda = np$.
 
-Poisson variables also add: independent Poisson counts combine into another Poisson count whose rate is the sum of the rates.
-
-@academic[formula_callout:Poisson Sum (Independent)
-$$X \\sim \\text{Poisson}(\\lambda_X),\\; Y \\sim \\text{Poisson}(\\lambda_Y) \\implies X + Y \\sim \\text{Poisson}(\\lambda_X + \\lambda_Y)$$
-/probability/formulas#poisson_sum_independent]@
-
+Poisson variables also add: independent Poisson counts combine into another Poisson count whose rate is the sum of the rates.`,
+  contentAfterRule3: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
       `,
@@ -1455,11 +1454,8 @@ The Poisson distribution counts events that arrive at a steady average rate. Its
 
 ### Binomial: the limit for rare events
 
-Take a [binomial](!/probability/distributions/discrete/binomial) count, let the number of trials $n$ grow and the chance $p$ shrink so that the mean $np$ stays at $\\lambda$. The probabilities approach the Poisson ones:
-
-@academic[formula_callout:Related Distributions
-$$\\binom{n}{k} p^k (1-p)^{n-k} \\to \\frac{\\lambda^k e^{-\\lambda}}{k!} \\quad \\text{as } n \\to \\infty \\text{ with } np = \\lambda$$]@
-
+Take a [binomial](!/probability/distributions/discrete/binomial) count, let the number of trials $n$ grow and the chance $p$ shrink so that the mean $np$ stays at $\\lambda$. The probabilities approach the Poisson ones:`,
+  contentAfterRule4: `
 A text of $2000$ characters, each mistyped with probability $0.001$, has no typo with probability $0.999^{2000} \\approx 0.1352$. The Poisson value with $\\lambda = 2$ is $e^{-2} \\approx 0.1353$.
 
 ### Exponential and gamma: the waits between events
@@ -1892,6 +1888,7 @@ $$P(X = 0) = e^{-4} \\approx 0.018$$`],
 
    return {
       props:{
+        pageTheorems,
     proofStepsData3,
     proofStepsData2,
     proofStepsData,
@@ -1917,7 +1914,9 @@ $$P(X = 0) = e^{-4} \\approx 0.018$$`],
     }
    }
 
-export default function PoissonDistributionPage({ proofStepsData3, proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+
+export default function PoissonDistributionPage({ pageTheorems,  proofStepsData3, proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -2097,6 +2096,8 @@ export default function PoissonDistributionPage({ proofStepsData3, proofStepsDat
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-poisson-mean'} id="poisson-mean" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule1,
           <DiagramFrame
             key={'proof-steps-poisson-mean-steps'}
             id="poisson-mean-steps"
@@ -2117,6 +2118,8 @@ export default function PoissonDistributionPage({ proofStepsData3, proofStepsDat
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-poisson-variance'} id="poisson-variance" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule2,
           <DiagramFrame
             key={'proof-steps-poisson-variance-steps'}
             id="poisson-variance-steps"
@@ -2147,6 +2150,8 @@ export default function PoissonDistributionPage({ proofStepsData3, proofStepsDat
         link:sectionsContent.obj11.link,
         content:[
           sectionsContent.obj11.content,
+          <Theorem key={'thm-poisson-sum'} id="poisson-sum" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj11.contentAfterRule3,
         ]
     },
     {
@@ -2168,6 +2173,8 @@ export default function PoissonDistributionPage({ proofStepsData3, proofStepsDat
         link:sectionsContent.obj14.link,
         content:[
           sectionsContent.obj14.content,
+          <Theorem key={'thm-poisson-limit'} id="poisson-limit" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj14.contentAfterRule4,
           <DiagramFrame
             key={'concept-map-poisson-related-distributions'}
             id="poisson-related-distributions"

@@ -749,7 +749,15 @@ const skillsToLearn = {
   hub: { href: "/algebra/methods", label: "All algebra methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/logarithms')
 const keyWords = [
   'logarithms',
   'logarithm definition',
@@ -1035,7 +1043,8 @@ The base $a$ must satisfy $a > 0$ and $a \\neq 1$. A negative base would produce
 
 The argument $b$ must satisfy $b > 0$.
 
-@academic[rule_plain:No real exponent applied to a positive base can produce zero or a negative number. Since $a^c$ is always positive when $a > 0$, logarithms of zero or negative numbers do not exist in the real number system.]@
+`,
+  contentAfterRule1: `
 
 Attempting to compute $\\log_2(-4)$ or $\\log_3(0)$ has no solution.
 
@@ -1082,7 +1091,8 @@ The common logarithm uses base $10$ and is written $\\log(x)$ without a subscrip
 
 The natural logarithm uses base $e \\approx 2.71828$ and is written $\\ln(x)$.
 
-@academic[rule_theorem_plain:The number $e$ emerges from calculus — it is the unique base for which the derivative of $a^x$ equals $a^x$ itself.]@
+`,
+  contentAfterRule3: `
 
 Natural logarithms dominate theoretical mathematics, physics, and any context involving continuous growth or decay.
 
@@ -1102,7 +1112,8 @@ The domain of $\\log_a(x)$ is all positive real numbers — only positive argume
 
 Monotonicity depends on the base.
 
-@academic[rule_plain:When $a > 1$, the function is strictly increasing: larger inputs produce larger outputs. When $0 < a < 1$, the function is strictly decreasing: larger inputs produce smaller outputs.]@
+`,
+  contentAfterRule2: `
 
 This property is critical when solving [inequalities](!/algebra/logarithms/inequalities).
 
@@ -1456,6 +1467,7 @@ $$\\approx \\frac{0.845}{0.477} \\approx 1.771$$`],
 
    return {
   props: {
+    pageTheorems,
     pitfallData,
     faqQuestions,
     logInequalityCases,
@@ -1481,7 +1493,9 @@ $$\\approx \\frac{0.845}{0.477} \\approx 1.771$$`],
 
 const figureTheme = { title: '#06357A', parentBg: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
-export default function LogarithmsPage({ pitfallData,faqQuestions, logInequalityCases,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function LogarithmsPage({ pageTheorems,  pitfallData,faqQuestions, logInequalityCases,
   seoData,
   sectionsContent,
   introContent,
@@ -1581,6 +1595,8 @@ Rewriting $\\log_2(8) = 3$ as $3^2 = 8$ puts the answer in the base, and $3^2 = 
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-logarithm-domain-range'} id="logarithm-domain-range" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
           <DiagramFrame
             key={'feature-matrix-logarithms-restrictions-base-argument-matrix'}
             id="logarithms-restrictions-base-argument-matrix"
@@ -1619,6 +1635,8 @@ Rewriting $\\log_2(8) = 3$ as $3^2 = 8$ puts the answer in the base, and $3^2 = 
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-derivative-exp'} id="derivative-exp" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule3,
         ]
     },
     {
@@ -1627,6 +1645,8 @@ Rewriting $\\log_2(8) = 3$ as $3^2 = 8$ puts the answer in the base, and $3^2 = 
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-logarithm-monotonic'} id="logarithm-monotonic" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule2,
           <DiagramFrame
             key={'feature-matrix-logarithms-properties-logarithms-matrix'}
             id="logarithms-properties-logarithms-matrix"

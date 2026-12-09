@@ -193,7 +193,16 @@ const skillsToLearn = {
   hub: { href: "/probability/distributions/methods", label: "All distribution methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/probability/distributions/continuous')
 
   const keyWords=['continuous distribution','probability','probability distribution',
     'random variable','continuous distribution function',
@@ -1072,7 +1081,8 @@ F always measures the area to the left of its argument. An event that lies to th
 
 The PDF and CDF are intimately connected: F(x) = ∫[-∞ to x] f(t)dt, and conversely, f(x) = dF(x)/dx.
 
-@academic[rule_theorem_plain:The CDF is the accumulated area under the PDF from the left, while the PDF is the rate of change of the CDF.]@
+`,
+  contentAfterRule1: `
 
 This means if you have one, you can find the other through calculus.
 
@@ -1160,7 +1170,8 @@ The probability density function appears as a smooth curve when plotted. The sha
 
 **Probability as Area**
 
-@academic[rule_plain:The fundamental principle of continuous distributions is that probability equals area under the density curve.]@
+`,
+  contentAfterRule2: `
 
 To find P(2 ≤ X ≤ 5), locate 2 and 5 on the horizontal axis and measure the area between them under the curve. A wider interval captures more area, hence higher probability. The total area under any PDF always equals 1, representing certainty that some outcome will occur. This visual interpretation makes integration meaningful—you're literally measuring regions under curves.
 
@@ -1436,6 +1447,7 @@ $$z = \\frac{7 - 5}{4} = 0.5$$`],
   }
    return {
       props:{
+        pageTheorems,
     gsFigures,
     pitfallData,
     faqQuestions,
@@ -1460,7 +1472,9 @@ $$z = \\frac{7 - 5}{4} = 0.5$$`],
     }
    }
 
-export default function ContinuousDistributionsPage({ gsFigures, pitfallData,discreteContinuousComparison, continuousFamilyOutline, seoData,sectionsContent , introContent,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+
+export default function ContinuousDistributionsPage({ pageTheorems,  gsFigures, pitfallData,discreteContinuousComparison, continuousFamilyOutline, seoData,sectionsContent , introContent,
     normalTable,
          exponentialTable,
          continuousUniformTable, demoUnits, conceptIntroFigures, faqQuestions
@@ -1863,6 +1877,8 @@ export default function ContinuousDistributionsPage({ gsFigures, pitfallData,dis
         link:'',
         content:[
           sectionsContent.working.content,
+          <Theorem key={'thm-cdf-pdf-relation'} id="cdf-pdf-relation" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.working.contentAfterRule1,
                   <div key={'unit-u_working_2'} dangerouslySetInnerHTML={{ __html: demoUnits.u_working_2 }} />,
           `Fitting the parameters to data comes next.`,
           `@academic[punchline:A density value is never a probability; probabilities are areas, and the CDF delivers them by subtraction.]@`,
@@ -1892,6 +1908,8 @@ export default function ContinuousDistributionsPage({ gsFigures, pitfallData,dis
         link:'',
         content:[
           sectionsContent.visualization.content,
+          <Theorem key={'thm-pdf-interval-probability'} id="pdf-interval-probability" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.visualization.contentAfterRule2,
           <GraphSliders key={'gs-normalCurve'} picture={gsFigures.normalCurve} caption={"The normal density with mean $m$ and standard deviation $s$. Move $m$ and the bell slides along the axis; move $s$ and it narrows and rises or widens and sinks, while the area under it stays $1$."} calculatorHref="/functions/calculators/graphing-calculator" />,
           "The shape is always the same bell; only its place and its width change. Two numbers are enough to describe the whole distribution.", /* gs-remark: the closing words after the small graph */
         ]

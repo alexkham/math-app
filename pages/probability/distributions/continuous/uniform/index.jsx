@@ -1215,7 +1215,16 @@ const skillsToLearn = {
   hub: { href: "/probability/distributions/methods", label: "All distribution methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/probability/distributions/continuous/uniform')
 
   const keyWords = [
     'continuous uniform distribution',
@@ -1347,8 +1356,6 @@ export async function getStaticProps(){
 This type of experiment arises when the only information available is that a value lies somewhere between two limits, and there is no mechanism that biases one sub-interval over another. The uncertainty is purely geometric: probability corresponds to relative length, not to isolated points. Because the outcomes form a continuum, individual values have zero probability; only ranges matter.
 
 The defining feature of this experiment is complete symmetry across the interval.
-
-@academic[rule_plain:If one interval is twice as long as another, it is twice as likely to contain the outcome.]@
 
 Nothing else distinguishes outcomes.
 
@@ -1519,12 +1526,8 @@ $$E[X] = \\int_{-\\infty}^{\\infty} x \\cdot f(x) \\, dx$$
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
-### Formula
-
-@academic[formula_callout:Continuous Uniform Mean
-$$E[X] = \\frac{a + b}{2}$$
-/probability/formulas#continuous_uniform_mean]@
-
+### Formula`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -1543,7 +1546,8 @@ $$E[X] = \\int_{a}^{b} x \\cdot \\frac{1}{b-a} \\, dx = \\frac{1}{b-a} \\int_{a}
 $$E[X] = \\frac{1}{b-a} \\left[\\frac{x^2}{2}\\right]_{a}^{b} = \\frac{1}{b-a} \\cdot \\frac{b^2 - a^2}{2}$$]@
 
 @academic[formula_callout:Expected Value (Mean)
-$$E[X] = \\frac{1}{b-a} \\cdot \\frac{(b-a)(b+a)}{2} = \\frac{b+a}{2}$$]@`,
+$$E[X] = \\frac{1}{b-a} \\cdot \\frac{(b-a)(b+a)}{2} = \\frac{b+a}{2}$$]@
+`,
       afterProof: `The result $E[X] = \\frac{a+b}{2}$ is the midpoint of the interval $[a, b]$. This makes perfect intuitive sense: when all values in an interval are equally likely, the average value is simply the center of that interval. The distribution is perfectly symmetric, and the expected value is the balance point.
 
 This formula is identical to the [discrete uniform distribution](!/probability/distributions/discrete/uniform#expected-value), showing that whether we count discrete equally-spaced values or measure continuous equally-dense values, the average lands at the center.
@@ -1583,12 +1587,8 @@ $$\\mathrm{Var}(X) = \\mathbb{E}[X^2] - \\mu^2$$]@
 
 For the **continuous uniform distribution**, this calculation produces a simple relationship with the interval length.
 
-### Formula
-
-@academic[formula_callout:Continuous Uniform Variance
-$$\\mathrm{Var}(X) = \\frac{(b-a)^2}{12}$$
-/probability/formulas#continuous_uniform_variance]@
-
+### Formula`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -1627,7 +1627,8 @@ $$\\mathrm{Var}(X) = \\frac{(b-a)^2}{12}$$
 /probability/formulas#continuous_uniform_variance]@
 
 @academic[formulas_link:Browse all probability formulas
-/probability/formulas]@`,
+/probability/formulas]@
+`,
       afterProof: `The result $\\mathrm{Var}(X) = \\frac{(b-a)^2}{12}$ shows that variance depends only on the interval width $(b-a)$. The divisor of 12 appears because probability mass is spread uniformly—not concentrated anywhere. A wider interval means greater spread; location doesn't matter, only the range size.
 
 This formula mirrors the [discrete uniform distribution](!/probability/distributions/discrete/uniform#variance), differing only in technical details between continuous and discrete cases.
@@ -1708,7 +1709,8 @@ $$\\frac{m - a}{b - a} = 0.5$$]@
 $$m - a = 0.5(b - a)$$]@
 
 @academic[formula_callout:Mode and Median
-$$m = a + 0.5(b - a) = \\frac{a + b}{2}$$]@`,
+$$m = a + 0.5(b - a) = \\frac{a + b}{2}$$]@
+`,
       afterProof: `**Intuition:** Because the distribution is perfectly symmetric and uniform, the point that divides probability in half is simply the midpoint of the interval. This also equals the [mean](!/probability/expected-value), as with all symmetric distributions.
 
 **Example:**
@@ -1761,7 +1763,8 @@ $$\\frac{x_p - a}{b - a} = p$$]@
 $$x_p - a = p(b - a)$$]@
 
 @academic[formula_callout:Quantiles/Percentiles
-$$x_p = a + p(b - a)$$]@`,
+$$x_p = a + p(b - a)$$]@
+`,
       afterProof: `This gives the simple quantile formula:
 
 @academic[formula_callout:Quantiles/Percentiles
@@ -2117,11 +2120,8 @@ The uniform distribution is the raw material of the others. A computer's random 
 
 ### Any continuous distribution: the inverse CDF
 
-Let $U$ be uniform on $(0, 1)$ and let $F$ be the [CDF](!/probability/cdf) of the distribution that is wanted. Then $X = F^{-1}(U)$ has that distribution:
-
-@academic[formula_callout:Related Distributions
-$$P(X \\leq x) = P(F^{-1}(U) \\leq x) = P(U \\leq F(x)) = F(x)$$]@
-
+Let $U$ be uniform on $(0, 1)$ and let $F$ be the [CDF](!/probability/cdf) of the distribution that is wanted. Then $X = F^{-1}(U)$ has that distribution:`,
+  contentAfterRule3: `
 The last step uses the uniform's own rule, $P(U \\leq u) = u$. Read the other way, the same line says that $F(X)$ is uniform on $(0, 1)$ for any continuous variable $X$, so the percentile ranks of data are spread evenly.
 
 ### Exponential: the logarithm of a uniform
@@ -2518,6 +2518,7 @@ $$= 10 + 0.25 \\cdot 20 = 15$$`],
 
    return {
       props:{
+        pageTheorems,
     specialCasesData,
     proofStepsData4,
     proofStepsData3,
@@ -2544,7 +2545,9 @@ $$= 10 + 0.25 \\cdot 20 = 15$$`],
     }
    }
 
-export default function ContinuousUniformDistributionPage({ specialCasesData, proofStepsData4, proofStepsData3, proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+
+export default function ContinuousUniformDistributionPage({ pageTheorems,  specialCasesData, proofStepsData4, proofStepsData3, proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -2583,7 +2586,11 @@ export default function ContinuousUniformDistributionPage({ specialCasesData, pr
         content: [
           `This type of experiment arises when the only information available is that a value lies somewhere between two limits, and there is no mechanism that biases one sub-interval over another. The uncertainty is purely geometric: probability corresponds to relative length, not to isolated points. Because the outcomes form a continuum, individual values have zero probability; only ranges matter.`,
           `The defining feature of this experiment is complete symmetry across the interval.`,
-          `@academic[rule_plain:If one interval is twice as long as another, it is twice as likely to contain the outcome.]@`,
+          `@academic[fact,id:uniform-length-proportional:Probability is proportional to length
+Values near the middle of the interval seem more likely. The density is the constant $\\frac{1}{b - a}$, so the area over a sub-interval is its length divided by $b - a$. Where the interval sits does not matter, only how long it is.
+---
+builton: Uniform distribution | /probability/definitions#uniform_distribution
+summary: $P(X \\in I) = \\frac{\\text{length}(I)}{b - a}$.]@`,
           `Nothing else distinguishes outcomes.`,
         ],
       },
@@ -2713,6 +2720,8 @@ export default function ContinuousUniformDistributionPage({ specialCasesData, pr
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-continuous-uniform-mean'} id="continuous-uniform-mean" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule1,
           <DiagramFrame
             key={'proof-steps-continuous-uniform-mean-steps'}
             id="continuous-uniform-mean-steps"
@@ -2733,6 +2742,8 @@ export default function ContinuousUniformDistributionPage({ specialCasesData, pr
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-continuous-uniform-variance'} id="continuous-uniform-variance" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule2,
           <DiagramFrame
             key={'proof-steps-continuous-uniform-variance-steps'}
             id="continuous-uniform-variance-steps"
@@ -2853,6 +2864,8 @@ export default function ContinuousUniformDistributionPage({ specialCasesData, pr
         link:sectionsContent.obj16.link,
         content:[
           sectionsContent.obj16.content,
+          <Theorem key={'thm-inverse-transform-sampling'} id="inverse-transform-sampling" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj16.contentAfterRule3,
           <DiagramFrame
             key={'concept-map-uniform-related-distributions'}
             id="continuous-uniform-related-distributions"

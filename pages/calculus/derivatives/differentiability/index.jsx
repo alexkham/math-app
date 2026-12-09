@@ -79,7 +79,14 @@ const skillsToLearn = {
   hub: { href: "/calculus/derivatives/techniques", label: "All derivative techniques" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/calculus/derivatives/differentiability')
 // Concept introduction (section 1) — template B, definition first. Running
 // instance: f(x) = x² at x = 1, with |x| at 0 as the contrast. Old obj1 text
 // is kept in sectionsContent.obj1, unused; its formula box is carried in
@@ -470,12 +477,8 @@ If the limit does not exist, or if it equals $\\pm\\infty$, or if $f(a)$ itself 
   obj2: {
     title: `Differentiability Implies Continuity`,
     content: `
-If $f$ is differentiable at $a$, then $f$ is continuous at $a$. The proof is direct.
-
-@academic[formula_callout:Differentiability Implies Continuity
-$$f \\text{ differentiable at } a \\implies f \\text{ continuous at } a$$
-/calculus/formulas#differentiability_implies_continuity]@
-
+If $f$ is differentiable at $a$, then $f$ is continuous at $a$. The proof is direct.`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all derivative formulas
 /calculus/formulas]@
 
@@ -551,8 +554,6 @@ A vertical tangent line has undefined slope, so the derivative does not exist in
   obj6: {
     title: `Discontinuities`,
     content: `
-@academic[rule_corollary_plain:If $f$ is not [continuous](!/calculus/limits/continuity) at $a$, then $f$ is not differentiable at $a$.]@
-
 Since differentiability implies continuity, any discontinuity automatically rules out differentiability.
 
 At a jump discontinuity, the function leaps from one value to another. No tangent line can bridge the gap. At an infinite discontinuity (vertical asymptote), the function blows up—even if $f(a)$ is assigned a value, the graph near $a$ does not approach the point $(a, f(a))$, so no tangent can pass through it. At a removable discontinuity, the limit exists but either $f(a)$ is undefined or differs from the limit; redefining $f(a)$ to equal the limit restores continuity and may restore differentiability.
@@ -583,7 +584,8 @@ $$f'_-(a) = \\lim_{h \\to 0^-} \\frac{f(a + h) - f(a)}{h} \\qquad f'_+(a) = \\li
 @academic[formulas_link:Browse all derivative formulas
 /calculus/formulas]@
 
-@academic[rule_theorem_plain:The two-sided derivative $f'(a)$ exists if and only if both one-sided derivatives exist, are finite, and are equal: $f'_-(a) = f'_+(a)$.]@
+`,
+  contentAfterRule2: `
 
 @academic[pitfall,aside:true,width:35%:Differentiating the pieces instead of using f(a)
 For $f(x) = x^2$ on $x \\leq 1$ and $2x + 1$ on $x > 1$, the piece formulas give slopes $2$ and $2$ at $x = 1$. But $f(1) = 1$ while the right piece tends to $3$, so $f'_+(1) = \\lim_{h \\to 0^+} \\frac{2 + 2h}{h} = +\\infty$ and $f$ is not differentiable at $1$.
@@ -975,6 +977,7 @@ const schemas = {
   }
   return {
   props: {
+    pageTheorems,
     gsFigures,
     proofStepsData,
     formulaSummaryData,
@@ -1000,7 +1003,9 @@ const schemas = {
 }
    }
 
-export default function PageTemplate({ gsFigures, proofStepsData, formulaSummaryData, pitfallData,differentiabilityFailureTree, seoData, sectionsContent, introContent, obj7Table, obj8Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
+
+export default function PageTemplate({ pageTheorems,  gsFigures, proofStepsData, formulaSummaryData, pitfallData,differentiabilityFailureTree, seoData, sectionsContent, introContent, obj7Table, obj8Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1110,6 +1115,8 @@ $$f'(a) = \\lim_{h \\to 0} \\frac{f(a + h) - f(a)}{h}$$]@`,
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-differentiable-implies-continuous'} id="differentiable-implies-continuous" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
           <DiagramFrame
             key={'proof-steps-differentiability-implies-continuity-proof'}
             id="differentiability-implies-continuity-proof"
@@ -1179,6 +1186,8 @@ $$f'(a) = \\lim_{h \\to 0} \\frac{f(a + h) - f(a)}{h}$$]@`,
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-derivative-iff-one-sided'} id="derivative-iff-one-sided" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule2,
           <DiagramFrame
             key={'feature-matrix-differentiability-one-sided-derivatives-matrix'}
             id="differentiability-one-sided-derivatives-matrix"

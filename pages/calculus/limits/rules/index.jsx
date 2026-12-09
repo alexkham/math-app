@@ -53,7 +53,14 @@ const skillsToLearn = {
   hub: { href: "/calculus/limits/methods", label: "All limit methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/calculus/limits/rules')
 const keyWords = [
   "limit rules",
   "limit laws calculus",
@@ -546,12 +553,8 @@ The rules also reveal structure. They show that limits behave like algebraic ope
   obj2: {
     title: `Limit of a Constant`,
     content: `
-For any constant $c$:
-
-@academic[formula_callout:Limit of a Constant
-$$\\lim_{x \\to a} c = c$$
-/calculus/formulas#limit_of_a_constant]@
-
+For any constant $c$:`,
+  contentAfterRule1: `
 A constant function $f(x) = c$ outputs the same value regardless of input. As $x$ approaches $a$, the output remains $c$. The limit is simply $c$.
 
 This rule seems trivial but serves as a foundation. Combined with other rules, it handles constant terms in any expression.
@@ -563,12 +566,8 @@ This rule seems trivial but serves as a foundation. Combined with other rules, i
   obj3: {
     title: `Limit of the Identity Function`,
     content: `
-For the identity function $f(x) = x$:
-
-@academic[formula_callout:Limit of the Identity Function
-$$\\lim_{x \\to a} x = a$$
-/calculus/formulas#limit_of_the_identity_function]@
-
+For the identity function $f(x) = x$:`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all limit formulas
 /calculus/formulas]@
 
@@ -581,12 +580,8 @@ As $x$ approaches $a$, the value of $x$ approaches $a$. This tautology provides 
   obj4: {
     title: `Sum and Difference Rules`,
     content: `
-If $\\lim_{x \\to a} f(x) = L$ and $\\lim_{x \\to a} g(x) = M$, then:
-
-@academic[formula_callout:Sum and Difference Rule (Limits)
-$$\\lim_{x \\to a} [f(x) \\pm g(x)] = \\lim_{x \\to a} f(x) \\pm \\lim_{x \\to a} g(x)$$
-/calculus/formulas#sum_and_difference_rule_limits]@
-
+If $\\lim_{x \\to a} f(x) = L$ and $\\lim_{x \\to a} g(x) = M$, then:`,
+  contentAfterRule3: `
 @academic[formulas_link:Browse all limit formulas
 /calculus/formulas]@
 
@@ -605,12 +600,8 @@ Both component limits must exist. If either fails to exist, these rules do not a
   obj5: {
     title: `Constant Multiple Rule`,
     content: `
-If $\\lim_{x \\to a} f(x) = L$ and $c$ is a constant:
-
-@academic[formula_callout:Constant Multiple Rule (Limits)
-$$\\lim_{x \\to a} [c \\cdot f(x)] = c \\cdot \\lim_{x \\to a} f(x)$$
-/calculus/formulas#constant_multiple_rule_limits]@
-
+If $\\lim_{x \\to a} f(x) = L$ and $c$ is a constant:`,
+  contentAfterRule4: `
 @academic[formulas_link:Browse all limit formulas
 /calculus/formulas]@
 
@@ -625,12 +616,8 @@ Scaling a function by a constant scales its limit by the same constant.
   obj6: {
     title: `Product Rule`,
     content: `
-If $\\lim_{x \\to a} f(x) = L$ and $\\lim_{x \\to a} g(x) = M$, then:
-
-@academic[formula_callout:Product Rule (Limits)
-$$\\lim_{x \\to a} [f(x) \\cdot g(x)] = \\lim_{x \\to a} f(x) \\cdot \\lim_{x \\to a} g(x)$$
-/calculus/formulas#product_rule_limits]@
-
+If $\\lim_{x \\to a} f(x) = L$ and $\\lim_{x \\to a} g(x) = M$, then:`,
+  contentAfterRule5: `
 @academic[formulas_link:Browse all limit formulas
 /calculus/formulas]@
 
@@ -649,12 +636,8 @@ The indeterminate form $0 \\cdot \\infty$ shows the rule's limitation. When one 
   obj7: {
     title: `Quotient Rule`,
     content: `
-If $\\lim_{x \\to a} f(x) = L$ and $\\lim_{x \\to a} g(x) = M$ with $M \\neq 0$, then:
-
-@academic[formula_callout:Quotient Rule (Limits)
-$$\\lim_{x \\to a} \\frac{f(x)}{g(x)} = \\frac{\\lim_{x \\to a} f(x)}{\\lim_{x \\to a} g(x)}, \\quad \\lim_{x \\to a} g(x) \\neq 0$$
-/calculus/formulas#quotient_rule_limits]@
-
+If $\\lim_{x \\to a} f(x) = L$ and $\\lim_{x \\to a} g(x) = M$ with $M \\neq 0$, then:`,
+  contentAfterRule6: `
 @academic[formulas_link:Browse all limit formulas
 /calculus/formulas]@
 
@@ -669,22 +652,15 @@ When $M = 0$, the rule fails. If $L \\neq 0$ and $M = 0$, the limit is never fin
   obj8: {
     title: `Power Rule`,
     content: `
-If $\\lim_{x \\to a} f(x) = L$ and $n$ is a positive integer:
-
-@academic[formula_callout:Power Rule (Limits)
-$$\\lim_{x \\to a} [f(x)]^n = \\left[\\lim_{x \\to a} f(x)\\right]^n$$
-/calculus/formulas#power_rule_limits]@
-
+If $\\lim_{x \\to a} f(x) = L$ and $n$ is a positive integer:`,
+  contentAfterRule7: `
 @academic[formulas_link:Browse all limit formulas
 /calculus/formulas]@
 
 Repeated application of the product rule yields this result. The limit of a power is the power of the limit.
 
-For rational exponents:
-
-@academic[formula_callout:Power Rule
-$$\\lim_{x \\to a} [f(x)]^{m/n} = L^{m/n}$$]@
-
+For rational exponents:`,
+  contentAfterRule7AfterRule9: `
 provided that, with $m/n$ in lowest terms, $L$ is any real number when $n$ is odd and $L \\geq 0$ when $n$ is even (and $L \\neq 0$ if $m/n < 0$). Root functions require care with domain restrictions.
 `,
     before: ``,
@@ -694,12 +670,8 @@ provided that, with $m/n$ in lowest terms, $L$ is any real number when $n$ is od
   obj9: {
     title: `Root Rule`,
     content: `
-If $\\lim_{x \\to a} f(x) = L$ and the $n$-th root exists:
-
-@academic[formula_callout:Root Rule (Limits)
-$$\\lim_{x \\to a} \\sqrt[n]{f(x)} = \\sqrt[n]{\\lim_{x \\to a} f(x)}$$
-/calculus/formulas#root_rule_limits]@
-
+If $\\lim_{x \\to a} f(x) = L$ and the $n$-th root exists:`,
+  contentAfterRule8: `
 @academic[formulas_link:Browse all limit formulas
 /calculus/formulas]@
 
@@ -714,12 +686,8 @@ This is the power rule with exponent $1/n$. The limit of a root is the root of t
   obj10: {
     title: `Absolute Value Rule`,
     content: `
-If $\\lim_{x \\to a} f(x) = L$, then:
-
-@academic[formula_callout:Absolute Value Rule (Limits)
-$$\\lim_{x \\to a} |f(x)| = \\left|\\lim_{x \\to a} f(x)\\right|$$
-/calculus/formulas#absolute_value_rule_limits]@
-
+If $\\lim_{x \\to a} f(x) = L$, then:`,
+  contentAfterRule10: `
 @academic[formulas_link:Browse all limit formulas
 /calculus/formulas]@
 
@@ -734,12 +702,8 @@ The converse does not hold: $\\lim_{x \\to a} |f(x)|$ may exist even when $\\lim
   obj11: {
     title: `Limits of Polynomials`,
     content: `
-For any polynomial $p(x) = a_n x^n + a_{n-1} x^{n-1} + \\cdots + a_1 x + a_0$:
-
-@academic[formula_callout:Limit of a Polynomial
-$$\\lim_{x \\to a} p(x) = p(a)$$
-/calculus/formulas#limit_of_a_polynomial]@
-
+For any polynomial $p(x) = a_n x^n + a_{n-1} x^{n-1} + \\cdots + a_1 x + a_0$:`,
+  contentAfterRule11: `
 @academic[formulas_link:Browse all limit formulas
 /calculus/formulas]@
 
@@ -754,12 +718,8 @@ Polynomials are [continuous](!/calculus/limits/continuity) everywhere, so the li
   obj12: {
     title: `Limits of Rational Functions`,
     content: `
-For a rational function $r(x) = \\dfrac{p(x)}{q(x)}$ where $p$ and $q$ are polynomials:
-
-@academic[formula_callout:Limit of a Rational Function
-$$\\lim_{x \\to a} \\frac{p(x)}{q(x)} = \\frac{p(a)}{q(a)}, \\quad q(a) \\neq 0$$
-/calculus/formulas#limit_of_a_rational_function]@
-
+For a rational function $r(x) = \\dfrac{p(x)}{q(x)}$ where $p$ and $q$ are polynomials:`,
+  contentAfterRule12: `
 @academic[formulas_link:Browse all limit formulas
 /calculus/formulas]@
 
@@ -774,12 +734,8 @@ If $q(a) = 0$ but $p(a) \\neq 0$, the one-sided limits are infinite ($\\pm\\inft
   obj13: {
     title: `Composition Rule`,
     content: `
-If $\\lim_{x \\to a} g(x) = L$ and $f$ is [continuous](!/calculus/limits/continuity) at $L$, then:
-
-@academic[formula_callout:Composition Rule (Limits)
-$$\\lim_{x \\to a} f(g(x)) = f\\left(\\lim_{x \\to a} g(x)\\right) \\quad \\text{if } f \\text{ continuous at } \\lim_{x \\to a} g(x)$$
-/calculus/formulas#composition_rule_limits]@
-
+If $\\lim_{x \\to a} g(x) = L$ and $f$ is [continuous](!/calculus/limits/continuity) at $L$, then:`,
+  contentAfterRule13: `
 @academic[formulas_link:Browse all limit formulas
 /calculus/formulas]@
 
@@ -797,21 +753,8 @@ Continuity of $f$ at $L$ is essential. Without it, the behavior of $f$ near $L$ 
   },
   obj14: {
     title: `The Squeeze Theorem`,
-    content: `
-Suppose $g(x) \\leq f(x) \\leq h(x)$ for all $x$ near $a$ (except possibly at $a$ itself). If:
-
-@academic[formula_callout:The Squeeze Theorem
-$$\\lim_{x \\to a} g(x) = L \\quad \\text{and} \\quad \\lim_{x \\to a} h(x) = L$$]@
-
-then:
-
-@academic[formula_callout:The Squeeze Theorem
-$$\\lim_{x \\to a} f(x) = L$$]@
-
-@academic[formula_callout:Squeeze Theorem
-$$g(x) \\leq f(x) \\leq h(x) \\text{ near } a, \\; \\lim_{x \\to a} g(x) = \\lim_{x \\to a} h(x) = L \\implies \\lim_{x \\to a} f(x) = L$$
-/calculus/formulas#squeeze_theorem]@
-
+    content: ``,
+  contentAfterRule14: `
 @academic[formulas_link:Browse all limit formulas
 /calculus/formulas]@
 
@@ -1129,6 +1072,7 @@ const schemas = {
 
   return {
   props: {
+    pageTheorems,
     formulaSummaryData,
     pitfallData,
       squeezeCard,
@@ -1157,7 +1101,9 @@ const figureTheme = { title: '#06357A', parentBg: '#06357A', accent: '#2563EB', 
 
 const theoremTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' }
 
-export default function RulesPage({ formulaSummaryData, pitfallData,squeezeCard, seoData, sectionsContent, introContent, quotientRuleCases, obj12Table, obj15Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
+
+export default function RulesPage({ pageTheorems,  formulaSummaryData, pitfallData,squeezeCard, seoData, sectionsContent, introContent, quotientRuleCases, obj12Table, obj15Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1231,6 +1177,8 @@ export default function RulesPage({ formulaSummaryData, pitfallData,squeezeCard,
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-limit-of-constant'} id="limit-of-constant" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
         ]
     },
     {
@@ -1239,6 +1187,8 @@ export default function RulesPage({ formulaSummaryData, pitfallData,squeezeCard,
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-limit-of-identity'} id="limit-of-identity" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule2,
         ]
     },
     {
@@ -1247,6 +1197,8 @@ export default function RulesPage({ formulaSummaryData, pitfallData,squeezeCard,
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-limit-sum-difference'} id="limit-sum-difference" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule3,
         ]
     },
     {
@@ -1255,6 +1207,8 @@ export default function RulesPage({ formulaSummaryData, pitfallData,squeezeCard,
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-limit-constant-multiple'} id="limit-constant-multiple" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule4,
         ]
     },
     {
@@ -1263,6 +1217,8 @@ export default function RulesPage({ formulaSummaryData, pitfallData,squeezeCard,
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-limit-product'} id="limit-product" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule5,
         ]
     },
     {
@@ -1271,6 +1227,8 @@ export default function RulesPage({ formulaSummaryData, pitfallData,squeezeCard,
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-limit-quotient'} id="limit-quotient" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule6,
           <DiagramFrame
             key={'obj7-diagram'}
             id="limit-quotient-rule-cases"
@@ -1287,6 +1245,10 @@ export default function RulesPage({ formulaSummaryData, pitfallData,squeezeCard,
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-limit-power'} id="limit-power" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule7,
+          <Theorem key={'thm-limit-rational-power'} id="limit-rational-power" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule7AfterRule9,
         ]
     },
     {
@@ -1295,6 +1257,8 @@ export default function RulesPage({ formulaSummaryData, pitfallData,squeezeCard,
         link:sectionsContent.obj9.link,
         content:[
           sectionsContent.obj9.content,
+          <Theorem key={'thm-limit-root'} id="limit-root" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj9.contentAfterRule8,
         ]
     },
     {
@@ -1303,6 +1267,8 @@ export default function RulesPage({ formulaSummaryData, pitfallData,squeezeCard,
         link:sectionsContent.obj10.link,
         content:[
           sectionsContent.obj10.content,
+          <Theorem key={'thm-limit-absolute-value'} id="limit-absolute-value" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj10.contentAfterRule10,
         ]
     },
     {
@@ -1311,6 +1277,8 @@ export default function RulesPage({ formulaSummaryData, pitfallData,squeezeCard,
         link:sectionsContent.obj11.link,
         content:[
           sectionsContent.obj11.content,
+          <Theorem key={'thm-limit-polynomial'} id="limit-polynomial" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj11.contentAfterRule11,
         ]
     },
     {
@@ -1319,6 +1287,8 @@ export default function RulesPage({ formulaSummaryData, pitfallData,squeezeCard,
         link:sectionsContent.obj12.link,
         content:[
           sectionsContent.obj12.content,
+          <Theorem key={'thm-limit-rational-function'} id="limit-rational-function" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj12.contentAfterRule12,
           <DiagramFrame
             key={'feature-matrix-rules-limits-rational-functions-matrix'}
             id="rules-limits-rational-functions-matrix"
@@ -1336,6 +1306,8 @@ export default function RulesPage({ formulaSummaryData, pitfallData,squeezeCard,
         link:sectionsContent.obj13.link,
         content:[
           sectionsContent.obj13.content,
+          <Theorem key={'thm-limit-composition'} id="limit-composition" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj13.contentAfterRule13,
         ]
     },
     {
@@ -1344,6 +1316,8 @@ export default function RulesPage({ formulaSummaryData, pitfallData,squeezeCard,
         link:sectionsContent.obj14.link,
         content:[
           sectionsContent.obj14.content,
+          <Theorem key={'thm-squeeze-theorem'} id="squeeze-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj14.contentAfterRule14,
           <div key={'unit-squeeze'} dangerouslySetInnerHTML={{ __html: demoUnits.squeeze }} />,
           `Without the factor x² the band would stay between −1 and 1 and the squeeze would fail.`,
           `@academic[punchline:A limit no rule can reach can still be forced: trap the function between two bounds that meet.]@`,

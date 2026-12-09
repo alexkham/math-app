@@ -699,7 +699,16 @@ const skillsToLearn = {
   hub: { href: "/probability/methods", label: "All probability methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/probability/inequalities/chebyshev')
 
   const keyWords = [
     "Chebyshev inequality",
@@ -1034,9 +1043,6 @@ In a problem, the two forms are fed with whatever numbers it supplies: a mean, a
   
       title:`What the Inequality Is Saying`,
       content:`
-@academic[rule_theorem:Chebyshev's inequality
-Chebyshev's inequality states that a random variable with small variance cannot stray far from its mean very often.]@
-
 
 The variance measures how spread out the values of the variable are. If this spread is limited, then large deviations from the mean must be rare. The inequality makes this idea precise by turning variability into a bound on deviation probabilities.
 
@@ -1305,6 +1311,7 @@ $$\\mathbb{P}\\big(|\\bar{X}_n - 3.5| \\ge 0.5\\big) \\le \\frac{35/12}{0.25\\, 
 
   return {
     props: {
+      pageTheorems,
     pitfallData,
     demoUnits,
     conceptIntroFigures,
@@ -1324,7 +1331,9 @@ $$\\mathbb{P}\\big(|\\bar{X}_n - 3.5| \\ge 0.5\\big) \\le \\frac{35/12}{0.25\\, 
   }
 }
 
-export default function ChebyshevInequalityPage({ pitfallData,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+
+export default function ChebyshevInequalityPage({ pageTheorems,  pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -1372,10 +1381,12 @@ export default function ChebyshevInequalityPage({ pitfallData,
           `Let $X$ be a random variable with finite mean $\\mu$ and finite variance $\\sigma^2$.`,
           `For any real number $k > 0$, Chebyshev's inequality states:`,
           `@academic[formula_callout:Statement of Chebyshev's Inequality
-$$\\mathbb{P}\\big(|X - \\mu| \\ge k\\,\\sigma\\big) \\le \\frac{1}{k^2}$$]@`,
+$$\\mathbb{P}\\big(|X - \\mu| \\ge k\\,\\sigma\\big) \\le \\frac{1}{k^2}$$]@
+`,
           `Equivalently, for any $\\varepsilon > 0$,`,
           `@academic[formula_callout:Statement of Chebyshev's Inequality
-$$\\mathbb{P}\\big(|X - \\mu| \\ge \\varepsilon\\big) \\le \\frac{\\sigma^2}{\\varepsilon^2}$$]@`,
+$$\\mathbb{P}\\big(|X - \\mu| \\ge \\varepsilon\\big) \\le \\frac{\\sigma^2}{\\varepsilon^2}$$]@
+`,
         ],
         footer: `So with $\\mu = 70$ and $\\sigma = 10$, at most $\\frac{1}{4}$ of the scores lie outside $50$ to $90$.`,
       },
@@ -1429,6 +1440,7 @@ With variance $4$ and a deviation of $3$, taking $\\sigma = 4$ gives $k = \\frac
         link:sectionsContent.obj2.link,
         content:[
           <ConceptIntro key={'obj2-intro'} data={conceptIntro} />,
+          <Theorem key={'thm-chebyshev-inequality'} id="chebyshev-inequality" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {

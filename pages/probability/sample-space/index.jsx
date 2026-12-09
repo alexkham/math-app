@@ -640,7 +640,16 @@ const skillsToLearn = {
   hub: { href: "/probability/methods", label: "All probability methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/probability/sample-space')
 
   const keyWords = [
     'sample space',
@@ -1087,12 +1096,8 @@ Taking $\\Omega = \\{\\text{heart}, \\text{king}, \\text{other}\\}$ for one card
 
 The two middle requirements are checked together: every result of the experiment must match exactly one listed outcome. For a single card drawn from a deck, the 52 individual cards pass this test at once, and outcomes that describe groups of cards have to be tested group by group.
 
-When the outcomes are equally likely, probability reduces to counting:
-
-@academic[formula_callout:Classical Probability Formula
-$$P(A) = \\frac{|A|}{|\\Omega|}$$
-/probability/formulas#classical_probability_formula]@
-
+When the outcomes are equally likely, probability reduces to counting:`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -1299,6 +1304,7 @@ $$|\\Omega| = 11, \\quad P(\\text{sum} = 7) = \\frac{1}{11}$$`],
 
   return {
     props: {
+      pageTheorems,
     pitfallData,
     sampleSpaceSizeLevels,
     demoUnits,
@@ -1323,7 +1329,9 @@ $$|\\Omega| = 11, \\quad P(\\text{sum} = 7) = \\frac{1}{11}$$`],
 
 const hierarchyTheme = { title: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
-export default function SampleSpacePage({ pitfallData,sampleSpaceSizeLevels, 
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+
+export default function SampleSpacePage({ pageTheorems,  pitfallData,sampleSpaceSizeLevels, 
   seoData,
   sectionsContent,
   introContent,
@@ -1485,6 +1493,8 @@ Rolling a die → {1, 2, 3, 4, 5, 6}
         link:'',
         content:[
           sectionsContent.properties.content,
+          <Theorem key={'thm-classical-probability'} id="classical-probability" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.properties.contentAfterRule1,
           <DiagramFrame
             key={'four-sides-sample-space-requirements'}
             id="sample-space-requirements"

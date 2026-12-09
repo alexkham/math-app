@@ -1069,7 +1069,16 @@ const skillsToLearn = {
   hub: { href: "/probability/methods", label: "All probability methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/probability/variance')
 
   const keyWords = [
     'variance',
@@ -1736,24 +1745,16 @@ Variance behaves according to several fundamental rules that govern how it respo
 
 **Scaling rule**: Multiplying a random variable by a constant $a$ scales its variance by $a^2$:
 
-@academic[formula_callout:Properties of Variance
-$$\\mathrm{Var}(aX) = a^2 \\mathrm{Var}(X)$$]@
 
 This quadratic relationship reflects the squaring in the definition. Doubling a random variable quadruples its variance.
 
 **Shifting rule**: Adding a constant $b$ to a random variable does not change its variance:
 
-@academic[formula_callout:Properties of Variance
-$$\\mathrm{Var}(X + b) = \\mathrm{Var}(X)$$]@
 
 Shifting all outcomes by the same amount shifts the mean by the same amount, leaving all deviations unchanged.
 
-Together, the two rules give the variance of a linear transformation:
-
-@academic[formula_callout:Variance of Linear Transform
-$$\\operatorname{Var}(aX + b) = a^2\\,\\operatorname{Var}(X)$$
-/probability/formulas#variance_of_linear_transform]@
-
+Together, the two rules give the variance of a linear transformation:`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -1765,21 +1766,13 @@ In the combined rule the two constants play different parts. The factor $a$ chan
 
 The constant $b$ only moves the whole distribution along the line. The values and the mean move together, the deviations stay as they were, and so $b$ leaves no trace in the result. This is the same pattern that appears whenever a variable is converted to new units, such as items to dollars or metres to centimetres.
 
-**Computational formula**: Variance can also be computed from the first two moments:
-
-@academic[formula_callout:Variance Computational Formula
-$$\\operatorname{Var}(X) = E[X^2] - (E[X])^2$$
-/probability/formulas#variance_computational_formula]@
-
+**Computational formula**: Variance can also be computed from the first two moments:`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
-**Independence and additivity**: For independent random variables $X$ and $Y$, variances add:
-
-@academic[formula_callout:Variance of Sum (Independent)
-$$\\mathrm{Var}(X + Y) = \\mathrm{Var}(X) + \\mathrm{Var}(Y)$$
-/probability/formulas#variance_of_sum_independent]@
-
+**Independence and additivity**: For independent random variables $X$ and $Y$, variances add:`,
+  contentAfterRule1AfterRule3: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -1814,17 +1807,12 @@ When combining random variables, understanding how their variances interact is e
 
 **Independent case**: When $X$ and $Y$ are independent random variables, the variance of their sum equals the sum of their variances:
 
-@academic[formula_callout:Variance of Sum (Independent)
-$$\\mathrm{Var}(X + Y) = \\mathrm{Var}(X) + \\mathrm{Var}(Y)$$
-/probability/formulas#variance_of_sum_independent]@
 
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
 This result extends to any finite collection of independent variables. For $X_1, X_2, \\ldots, X_n$ independent:
 
-@academic[formula_callout:Variance of a Sum
-$$\\mathrm{Var}(X_1 + X_2 + \\cdots + X_n) = \\mathrm{Var}(X_1) + \\mathrm{Var}(X_2) + \\cdots + \\mathrm{Var}(X_n)$$]@
 
 @academic[pitfall,aside:true,width:35%:Subtracting variances for a difference
 Writing $\\mathrm{Var}(X - Y) = \\mathrm{Var}(X) - \\mathrm{Var}(Y)$: with variances $4$ and $9$ this gives $-5$, a negative variance. For independent $X$ and $Y$ the variances still add: $\\mathrm{Var}(X - Y) = 4 + 9 = 13$.
@@ -1836,12 +1824,8 @@ The second variable then enters with the factor $-1$ in front of it. How that fa
 
 **General case with dependence**: When $X$ and $Y$ are not independent, an additional term appears:
 
-@academic[formula_callout:Variance of a Sum
-$$\\mathrm{Var}(X + Y) = \\mathrm{Var}(X) + \\mathrm{Var}(Y) + 2\\mathrm{Cov}(X, Y)$$]@
 
 The quantity $\\mathrm{Cov}(X, Y)$ is the covariance between $X$ and $Y$, which measures how the two variables vary together.
-
-@academic[rule_corollary_plain:Positive covariance increases the variance of the sum, while negative covariance decreases it.]@
 
 @academic[pitfall,aside:true,width:35%:Adding variances of dependent variables
 Adding $\\mathrm{Var}(X) + \\mathrm{Var}(Y)$ when $Y = X$: for the shop's sales, $0.81 + 0.81 = 1.62$. Here $\\mathrm{Cov}(X, X) = 0.81$, so $\\mathrm{Var}(X + X) = 0.81 + 0.81 + 2(0.81) = 3.24$.
@@ -1851,12 +1835,8 @@ When variables are independent, their covariance is zero, recovering the simpler
 
 Whether the covariance term can be left out is a question about how the variables were produced, not about the formula. Two measurements taken on the same person, the sales of the same shop on two neighbouring days, or a variable added to itself all share information, and the covariance between them is part of the variance of their sum.
 
-When $X$ is split by the value of another variable $Y$, the variance decomposes into two parts:
-
-@academic[formula_callout:Law of Total Variance
-$$\\operatorname{Var}(X) = E\\!\\left[\\operatorname{Var}(X \\mid Y)\\right] + \\operatorname{Var}\\!\\left(E[X \\mid Y]\\right)$$
-/probability/formulas#law_of_total_variance]@
-
+When $X$ is split by the value of another variable $Y$, the variance decomposes into two parts:`,
+  contentAfterRule4: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -1872,56 +1852,38 @@ For a deeper understanding of how variables interact, see the [covariance](!/pro
       content:`
 Many commonly used probability distributions have closed-form expressions for their variance. The formulas below are given without derivation:
 
-**Bernoulli distribution** (parameter $p$):
-@academic[formula_callout:Bernoulli Variance
-$$\\mathrm{Var}(X) = p(1-p)$$
-/probability/formulas#bernoulli_variance]@
-
+**Bernoulli distribution** (parameter $p$):`,
+  contentAfterRule5: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
 
-**Binomial distribution** (parameters $n$, $p$):
-@academic[formula_callout:Binomial Variance
-$$\\mathrm{Var}(X) = np(1-p)$$
-/probability/formulas#binomial_variance]@
-
+**Binomial distribution** (parameters $n$, $p$):`,
+  contentAfterRule5AfterRule6: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 See the [binomial distribution](!/probability/distributions/discrete#binomial) page.
 
-**Poisson distribution** (parameter $\\lambda$):
-@academic[formula_callout:Poisson Variance
-$$\\mathrm{Var}(X) = \\lambda$$
-/probability/formulas#poisson_variance]@
-
+**Poisson distribution** (parameter $\\lambda$):`,
+  contentAfterRule5AfterRule6AfterRule7: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 See the [Poisson distribution](!/probability/distributions/discrete#poisson) page.
 
-**Uniform distribution** on $[a, b]$:
-@academic[formula_callout:Continuous Uniform Variance
-$$\\mathrm{Var}(X) = \\frac{(b-a)^2}{12}$$
-/probability/formulas#continuous_uniform_variance]@
-
+**Uniform distribution** on $[a, b]$:`,
+  contentAfterRule5AfterRule6AfterRule7AfterRule8: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 See the [uniform distribution](!/probability/distributions/continuous#uniform) page.
 
-**Exponential distribution** (parameter $\\lambda$):
-@academic[formula_callout:Exponential Variance
-$$\\mathrm{Var}(X) = \\frac{1}{\\lambda^2}$$
-/probability/formulas#exponential_variance]@
-
+**Exponential distribution** (parameter $\\lambda$):`,
+  contentAfterRule5AfterRule6AfterRule7AfterRule8AfterRule9: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 See the [exponential distribution](!/probability/distributions/continuous#exponential) page.
 
-**Normal distribution** (parameters $\\mu$, $\\sigma^2$):
-@academic[formula_callout:Normal Variance
-$$\\mathrm{Var}(X) = \\sigma^2$$
-/probability/formulas#normal_variance]@
-
+**Normal distribution** (parameters $\\mu$, $\\sigma^2$):`,
+  contentAfterRule5AfterRule6AfterRule7AfterRule8AfterRule9AfterRule10: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 See the [normal distribution](!/probability/distributions/continuous#normal) page.`,
@@ -2309,6 +2271,7 @@ const continuousVarianceFormulasData = {
 
   return {
     props: {
+      pageTheorems,
     formulaSummaryData,
     varianceExpectationMoves,
     demoUnits,
@@ -2335,7 +2298,9 @@ const continuousVarianceFormulasData = {
   }
 }
 
-export default function VariancePage({ formulaSummaryData,varianceExpectationMoves, 
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+
+export default function VariancePage({ pageTheorems,  formulaSummaryData,varianceExpectationMoves, 
   seoData,
   sectionsContent,
   introContent,
@@ -2402,9 +2367,11 @@ export default function VariancePage({ formulaSummaryData,varianceExpectationMov
         statement: `[Variance](!/probability/definitions#variance) of a [random variable](!/probability/random-variables) is a quantitative characteristic of how far, on average, the outcomes of a [random variable](!/probability/random-variables) fall from what we expect.  In symbols, with $\\mu$ the mean:`,
         formula: `@academic[formula_callout:Variance Definition
 $$\\operatorname{Var}(X) = E\\!\\left[(X - \\mu)^2\\right]$$
-/probability/formulas#variance_definition]@`,
+/probability/formulas#variance_definition]@
+`,
         footer: `@academic[formulas_link:Browse all probability formulas
-/probability/formulas]@`,
+/probability/formulas]@
+`,
       },
       {
         id: 'kind',
@@ -2579,6 +2546,12 @@ $$\\operatorname{Var}(X) = E\\!\\left[(X - \\mu)^2\\right]$$
         link:'',
         content:[
             sectionsContent.properties.content,
+            <Theorem key={'thm-variance-linear-transform'} id="variance-linear-transform" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+            sectionsContent.properties.contentAfterRule2,
+            <Theorem key={'thm-variance-computational'} id="variance-computational" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+            sectionsContent.properties.contentAfterRule1,
+            <Theorem key={'thm-variance-of-sum'} id="variance-of-sum" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+            sectionsContent.properties.contentAfterRule1AfterRule3,
             `The rules above, set beside the matching rules for [expected value](!/probability/expected-value). Each row is one move made on the random variable; the two columns show what it does to the mean and to the spread.`,
             <DiagramFrameV2
               key={'properties-propsheet'}
@@ -2597,6 +2570,8 @@ $$\\operatorname{Var}(X) = E\\!\\left[(X - \\mu)^2\\right]$$
         link:'',
         content:[
             sectionsContent.sum.content,
+            <Theorem key={'thm-law-of-total-variance'} id="law-of-total-variance" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+            sectionsContent.sum.contentAfterRule4,
         ]
     },
     {
@@ -2605,6 +2580,18 @@ $$\\operatorname{Var}(X) = E\\!\\left[(X - \\mu)^2\\right]$$
         link:'',
         content:[
             sectionsContent.distributions.content,
+            <Theorem key={'thm-bernoulli-variance'} id="bernoulli-variance" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+            sectionsContent.distributions.contentAfterRule5,
+            <Theorem key={'thm-binomial-variance'} id="binomial-variance" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+            sectionsContent.distributions.contentAfterRule5AfterRule6,
+            <Theorem key={'thm-poisson-variance'} id="poisson-variance" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+            sectionsContent.distributions.contentAfterRule5AfterRule6AfterRule7,
+            <Theorem key={'thm-continuous-uniform-variance'} id="continuous-uniform-variance" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+            sectionsContent.distributions.contentAfterRule5AfterRule6AfterRule7AfterRule8,
+            <Theorem key={'thm-exponential-variance'} id="exponential-variance" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+            sectionsContent.distributions.contentAfterRule5AfterRule6AfterRule7AfterRule8AfterRule9,
+            <Theorem key={'thm-normal-variance'} id="normal-variance" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+            sectionsContent.distributions.contentAfterRule5AfterRule6AfterRule7AfterRule8AfterRule9AfterRule10,
             <DiagramFrameV2
               key={'feature-matrix-standard-distribution-variances'}
               id="standard-distribution-variances"

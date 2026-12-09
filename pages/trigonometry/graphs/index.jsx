@@ -1131,7 +1131,15 @@ const skillsToLearn = {
   hub: { href: "/trigonometry/methods", label: "All trigonometry methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/trigonometry/graphs')
 
   const keyWords=[
     'trigonometric graphs',
@@ -1560,11 +1568,8 @@ Five key points for one period:
 
 The graph is symmetric about the $y$-axis — the hallmark of an even function. For any $x$, the graph at $-x$ has the same height as at $x$. This contrasts with sine's origin symmetry and is the visual expression of $\\cos(-x) = \\cos(x)$.
 
-The horizontal shift between sine and cosine is precisely $\\frac{\\pi}{2}$:
-
-@academic[formula_callout:Graph of the Cosine Function
-$$\\cos(x) = \\sin\\left(x + \\frac{\\pi}{2}\\right)$$]@
-
+The horizontal shift between sine and cosine is precisely $\\frac{\\pi}{2}$:`,
+  contentAfterRule2: `
 This means any statement about the sine graph can be translated into a statement about the cosine graph by shifting the reference point. The two functions are, in a sense, the same function observed from two different starting positions on the [unit circle](!/trigonometry/unit-circle) — one starting at the rightmost point (cosine) and the other starting at the top (sine, after a quarter turn).
 
 The zeros of cosine occur at odd multiples of $\\frac{\\pi}{2}$: $\\ldots, -\\frac{3\\pi}{2}, -\\frac{\\pi}{2}, \\frac{\\pi}{2}, \\frac{3\\pi}{2}, \\ldots$ These are precisely the angles where the [tangent and secant functions](!/trigonometry/functions) are undefined.`,
@@ -1586,7 +1591,8 @@ Within the principal period $\\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)$, 
 - $\\left(\\frac{\\pi}{4}, 1\\right)$
 - As $x \\to \\frac{\\pi}{2}^-$: $\\tan(x) \\to +\\infty$
 
-@academic[rule_plain:The period of tangent is $\\pi$, not $2\\pi$.]@
+`,
+  contentAfterRule1: `
 
 Each branch is an exact copy of the previous one, shifted $\\pi$ units to the right. This shorter period reflects the algebraic identity $\\tan(x + \\pi) = \\tan(x)$, which in turn reflects the geometry of the [unit circle](!/trigonometry/unit-circle): after a half rotation, both the $x$- and $y$-coordinates reverse sign, and their ratio is preserved.
 
@@ -1638,7 +1644,8 @@ For tangent and cotangent, the form is the same — $y = A\\tan(Bx - C) + D$ —
     title: `Amplitude`,
     content: `The amplitude of a sinusoidal function is the maximum vertical distance from the midline to a peak (or valley).
 
-@academic[rule_plain:For $y = A\\sin(Bx - C) + D$, the amplitude is $|A|$.]@
+`,
+  contentAfterRule3: `
 
 When $|A| > 1$, the wave is stretched vertically — it oscillates over a larger range. When $0 < |A| < 1$, the wave is compressed — it oscillates over a smaller range. The maximum value of the function is $D + |A|$ and the minimum is $D - |A|$.
 
@@ -1660,11 +1667,8 @@ Amplitude is specific to bounded oscillating functions. It applies naturally to 
     title: `Period`,
     content: `The period is the horizontal length of one complete cycle — the smallest positive value $T$ such that $f(x + T) = f(x)$ for all $x$. For the unmodified functions, the periods are $2\\pi$ (sine, cosine, cosecant, secant) and $\\pi$ (tangent, cotangent).
 
-For $y = A\\sin(Bx - C) + D$, the period is:
-
-@academic[formula_callout:Period
-$$T = \\frac{2\\pi}{|B|}$$]@
-
+For $y = A\\sin(Bx - C) + D$, the period is:`,
+  contentAfterRule4: `
 For tangent and cotangent:
 
 @academic[formula_callout:Period
@@ -1689,11 +1693,8 @@ The period is arguably the most important parameter for applications. When model
   },
   obj8: {
     title: `Phase Shift`,
-    content: `Phase shift is the horizontal displacement of the graph from its standard starting position. For $y = A\\sin(Bx - C) + D$, the phase shift is:
-
-@academic[formula_callout:Phase Shift
-$$\\text{phase shift} = \\frac{C}{B}$$]@
-
+    content: `Phase shift is the horizontal displacement of the graph from its standard starting position. For $y = A\\sin(Bx - C) + D$, the phase shift is:`,
+  contentAfterRule5: `
 A positive phase shift moves the graph to the right; a negative one moves it to the left. The shift is found by setting the argument of the function equal to zero: $Bx - C = 0$ gives $x = \\frac{C}{B}$, which is where the "standard" cycle begins.
 
 It is important to factor correctly. The expression $y = \\sin(2x - \\pi)$ has $B = 2$ and $C = \\pi$, so the phase shift is $\\frac{\\pi}{2}$ to the right — not $\\pi$. A common error is reading $C$ directly as the shift without dividing by $B$. The form $y = \\sin(2(x - \\frac{\\pi}{2}))$ makes the shift explicit by factoring $B$ out of the argument.
@@ -1720,11 +1721,8 @@ Examples:
 - $y = \\sin(x) + 3$ oscillates between $2$ and $4$, centered on $y = 3$.
 - $y = 2\\cos(x) - 1$ oscillates between $-3$ and $1$, centered on $y = -1$.
 
-Reading the midline from a graph is straightforward: it is the horizontal line halfway between the maximum and minimum values. Algebraically:
-
-@academic[formula_callout:Vertical Shift and Midline
-$$D = \\frac{\\text{max} + \\text{min}}{2}$$]@
-
+Reading the midline from a graph is straightforward: it is the horizontal line halfway between the maximum and minimum values. Algebraically:`,
+  contentAfterRule6: `
 And the amplitude is:
 
 @academic[formula_callout:Vertical Shift and Midline
@@ -2338,6 +2336,7 @@ Beyond recognition, the central skill is transformation. The general sinusoidal 
 
    return {
       props:{
+        pageTheorems,
     pitfallData,
     formulaSummaryData,
     phaseShiftBeforeAfter,
@@ -2368,7 +2367,9 @@ Beyond recognition, the central skill is transformation. The general sinusoidal 
     }
    }
 
-export default function GraphsPage({ pitfallData,formulaSummaryData,phaseShiftBeforeAfter, tangentProfile, cosineProfile, sineProfile, sineKeyPointProfile, reciprocalGraphTree, seoData,sectionsContent , introContent, obj4Table, obj9Table, obj10Table, obj11Table, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function GraphsPage({ pageTheorems,  pitfallData,formulaSummaryData,phaseShiftBeforeAfter, tangentProfile, cosineProfile, sineProfile, sineKeyPointProfile, reciprocalGraphTree, seoData,sectionsContent , introContent, obj4Table, obj9Table, obj10Table, obj11Table, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -2473,6 +2474,8 @@ export default function GraphsPage({ pitfallData,formulaSummaryData,phaseShiftBe
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-cos-is-shifted-sin'} id="cos-is-shifted-sin" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule2,
                   <div key={'unit-cosGraph'} dangerouslySetInnerHTML={{ __html: demoUnits.cosGraph }} />,
           `The two curves are one shape read from two starting points, which is the cofunction identity in graphical form.`,
           `One period of $y = \\cos(x)$ with its five key points: the maximum at both ends, the zeros at $\\frac{\\pi}{2}$ and $\\frac{3\\pi}{2}$, and the minimum at $(\\pi, -1)$, together with its sign, its direction and its even symmetry.`,
@@ -2493,6 +2496,8 @@ export default function GraphsPage({ pitfallData,formulaSummaryData,phaseShiftBe
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-tangent-period'} id="tangent-period" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule1,
                   <div key={'unit-tanGraph'} dangerouslySetInnerHTML={{ __html: demoUnits.tanGraph }} />,
           `The asymptotes and the half period are what set tangent apart from the two bounded waves.`,
           `The principal branch of $y = \\tan(x)$ between its asymptotes at $x = \\pm\\frac{\\pi}{2}$, with the zero at the origin, the quarter points $\\left(\\pm\\frac{\\pi}{4}, \\pm 1\\right)$, and the period, range and symmetry listed with it.`,
@@ -2563,6 +2568,8 @@ export default function GraphsPage({ pitfallData,formulaSummaryData,phaseShiftBe
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-sinusoid-amplitude'} id="sinusoid-amplitude" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule3,
           <div key={'unit-amplitude'} dangerouslySetInnerHTML={{ __html: demoUnits.amplitude }} />,
           `Amplitude is a vertical measurement only; it says nothing about how often the wave repeats.`,
         ]
@@ -2573,6 +2580,8 @@ export default function GraphsPage({ pitfallData,formulaSummaryData,phaseShiftBe
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-sinusoid-period'} id="sinusoid-period" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule4,
           <div key={'unit-periodContrast'} dangerouslySetInnerHTML={{ __html: demoUnits.periodContrast }} />,
           `Period and amplitude are independent: changing one leaves the other exactly where it was.`,
         ]
@@ -2583,6 +2592,8 @@ export default function GraphsPage({ pitfallData,formulaSummaryData,phaseShiftBe
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-sinusoid-phase-shift'} id="sinusoid-phase-shift" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule5,
           <div key={'unit-phaseShift'} dangerouslySetInnerHTML={{ __html: demoUnits.phaseShift }} />,
           `Factoring $B$ out of the argument makes the shift readable without dividing.`,
           <DiagramFrame
@@ -2608,6 +2619,8 @@ export default function GraphsPage({ pitfallData,formulaSummaryData,phaseShiftBe
         link:sectionsContent.obj9.link,
         content:[
           sectionsContent.obj9.content,
+          <Theorem key={'thm-sinusoid-midline'} id="sinusoid-midline" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj9.contentAfterRule6,
           <div key={'unit-verticalShift'} dangerouslySetInnerHTML={{ __html: demoUnits.verticalShift }} />,
           `With the midline located, the maximum and minimum follow immediately as $D + |A|$ and $D - |A|$.`,
           <DiagramFrame

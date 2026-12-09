@@ -53,7 +53,14 @@ const skillsToLearn = {
   hub: { href: "/calculus/limits/methods", label: "All limit methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/calculus/limits/two-sided')
 const keyWords = [
   "two-sided limit",
   "two-sided limit definition",
@@ -370,12 +377,8 @@ The two-sided limit is the default interpretation whenever limit notation appear
   obj2: {
     title: `The Existence Condition`,
     content: `
-A two-sided limit exists if and only if both [one-sided limits](!/calculus/limits/one-sided) exist and are equal. Formally:
-
-@academic[formula_callout:Two-Sided Limit Existence Theorem
-$$\\lim_{x \\to a} f(x) = L \\iff \\lim_{x \\to a^-} f(x) = L \\;\\text{ and }\\; \\lim_{x \\to a^+} f(x) = L$$
-/calculus/formulas#two-sided_limit_existence_theorem]@
-
+A two-sided limit exists if and only if both [one-sided limits](!/calculus/limits/one-sided) exist and are equal. Formally:`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all limit formulas
 /calculus/formulas]@
 
@@ -491,7 +494,8 @@ $$\\lim_{x \\to a} f(x) = f(a)$$]@
 
 When this holds, the limit equals the function value. Polynomials, exponentials, sine, cosine, and many standard functions are continuous everywhere on their domains. For these, direct substitution yields the limit immediately.
 
-@academic[rule_plain:Rational functions are continuous wherever the denominator is nonzero.]@
+`,
+  contentAfterRule1: `
 
 At points where the denominator vanishes, continuity fails and direct substitution does not apply—[other techniques](!/calculus/limits/evaluating) are needed.
 `,
@@ -833,6 +837,7 @@ $$= \\begin{cases} 1 & h > 0 \\\\ -1 & h < 0 \\end{cases}$$`, `The one-sided lim
 
 return {
   props: {
+    pageTheorems,
     pitfallData,
       existenceScope,
     twoSidedFailTree,
@@ -858,7 +863,9 @@ return {
 
 const scopeTheme = { title: '#06357A', accent: '#2563EB', indigoSoft: '#dbeafe', warm: '#B45309' }
 
- export default function TwoSidedPage({ pitfallData,existenceScope, twoSidedFailTree, seoData, sectionsContent, introContent, obj4Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
+
+ export default function TwoSidedPage({ pageTheorems,  pitfallData,existenceScope, twoSidedFailTree, seoData, sectionsContent, introContent, obj4Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -938,6 +945,8 @@ $$\\lim_{x \\to a} f(x) = L$$]@`,
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-two-sided-iff-one-sided'} id="two-sided-iff-one-sided" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule2,
           <DiagramFrame
             key={'obj2-scope'}
             id="two-sided-existence-scope"
@@ -1019,6 +1028,8 @@ $$\\lim_{x \\to a} f(x) = L$$]@`,
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-limit-rational-function'} id="limit-rational-function" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule1,
         ]
     },
     {

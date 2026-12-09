@@ -1,7 +1,283 @@
 {
-  "generated": "2026-12-06T20:05:15.545Z",
-  "count": 85,
+  "generated": "2026-12-08T17:08:35.530Z",
+  "count": 144,
   "facts": [
+    {
+      "id": "absolute-value-nonnegative",
+      "kind": "fact",
+      "title": "Absolute values are never negative",
+      "summary": "$|x| \\geq 0$.",
+      "page": "/algebra/equations/absolute-value",
+      "url": "/algebra/equations/absolute-value#absolute-value-nonnegative",
+      "file": "pages/algebra/equations/absolute-value/index.jsx",
+      "builton": [
+        {
+          "label": "Absolute value",
+          "url": "/algebra/definitions#absolute_value"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "abs-equation-needs-nonnegative-side",
+      "kind": "fact",
+      "title": "|A| = B needs B ≥ 0",
+      "summary": "Solutions must make $B \\geq 0$.",
+      "page": "/algebra/equations/absolute-value",
+      "url": "/algebra/equations/absolute-value#abs-equation-needs-nonnegative-side",
+      "file": "pages/algebra/equations/absolute-value/index.jsx",
+      "builton": [
+        {
+          "label": "Absolute value",
+          "url": "/algebra/definitions#absolute_value"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "clearing-numeric-denominators-safe",
+      "kind": "fact",
+      "title": "Clearing number denominators is safe",
+      "summary": "Multiplying by a nonzero number keeps the solutions.",
+      "page": "/algebra/equations/linear",
+      "url": "/algebra/equations/linear#clearing-numeric-denominators-safe",
+      "file": "pages/algebra/equations/linear/index.jsx",
+      "builton": [
+        {
+          "label": "Equivalent equations",
+          "url": "/algebra/definitions#equivalent_equations"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "linear-no-or-all-solutions",
+      "kind": "fact",
+      "title": "When the variable cancels",
+      "summary": "$0 = c$: no solution ($c \\neq 0$) or every $x$ ($c = 0$).",
+      "page": "/algebra/equations/linear",
+      "url": "/algebra/equations/linear#linear-no-or-all-solutions",
+      "file": "pages/algebra/equations/linear/index.jsx",
+      "builton": [
+        {
+          "label": "Identity",
+          "url": "/algebra/definitions#identity"
+        },
+        {
+          "label": "Contradiction",
+          "url": "/algebra/definitions#contradiction"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "quadratic-roots-are-x-intercepts",
+      "kind": "fact",
+      "title": "Solutions are where the parabola meets the x-axis",
+      "summary": "Real roots = $x$-intercepts of $y = ax^2 + bx + c$.",
+      "page": "/algebra/equations/quadratic",
+      "url": "/algebra/equations/quadratic#quadratic-roots-are-x-intercepts",
+      "file": "pages/algebra/equations/quadratic/index.jsx",
+      "builton": [
+        {
+          "label": "Solution",
+          "url": "/algebra/definitions#solution"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "excluded-values-never-solutions",
+      "kind": "fact",
+      "title": "Excluded values are never solutions",
+      "summary": "Values that make a denominator $0$ are never solutions.",
+      "page": "/algebra/equations/rational",
+      "url": "/algebra/equations/rational#excluded-values-never-solutions",
+      "file": "pages/algebra/equations/rational/index.jsx",
+      "builton": [
+        {
+          "label": "Domain restriction",
+          "url": "/algebra/definitions#domain_restriction"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "binomial-difference-signs",
+      "kind": "fact",
+      "title": "(a − b)ⁿ has alternating signs",
+      "summary": "$(a - b)^n = \\sum (-1)^k\\binom{n}{k}a^{n-k}b^k$.",
+      "page": "/algebra/identities",
+      "url": "/algebra/identities#binomial-difference-signs",
+      "file": "pages/algebra/identities/index.jsx",
+      "builton": [
+        {
+          "label": "Binomial theorem",
+          "url": "/algebra/definitions#binomial_theorem"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "boundary-is-equation-solution",
+      "kind": "fact",
+      "title": "The boundary point solves the equation",
+      "summary": "Boundary of $ax + b < 0$: the root of $ax + b = 0$.",
+      "page": "/algebra/inequalities/linear",
+      "url": "/algebra/inequalities/linear#boundary-is-equation-solution",
+      "file": "pages/algebra/inequalities/linear/index.jsx",
+      "builton": [
+        {
+          "label": "Inequality",
+          "url": "/algebra/definitions#inequality"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "inequality-variable-cancels",
+      "kind": "fact",
+      "title": "When the variable cancels in an inequality",
+      "summary": "A true constant comparison: all $x$; a false one: none.",
+      "page": "/algebra/inequalities/linear",
+      "url": "/algebra/inequalities/linear#inequality-variable-cancels",
+      "file": "pages/algebra/inequalities/linear/index.jsx",
+      "builton": [
+        {
+          "label": "Inequality",
+          "url": "/algebra/definitions#inequality"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "denominator-zeros-excluded",
+      "kind": "fact",
+      "title": "Zeros of the denominator are never solutions",
+      "summary": "Where $Q(x) = 0$ the inequality has no value.",
+      "page": "/algebra/inequalities/rational",
+      "url": "/algebra/inequalities/rational#denominator-zeros-excluded",
+      "file": "pages/algebra/inequalities/rational/index.jsx",
+      "builton": [
+        {
+          "label": "Domain restriction",
+          "url": "/algebra/definitions#domain_restriction"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "fraction-zero-numerator",
+      "kind": "fact",
+      "title": "A fraction is zero only where its numerator is",
+      "summary": "$\\frac{P}{Q} = 0 \\iff P = 0$ and $Q \\neq 0$.",
+      "page": "/algebra/inequalities/rational",
+      "url": "/algebra/inequalities/rational#fraction-zero-numerator",
+      "file": "pages/algebra/inequalities/rational/index.jsx",
+      "builton": [
+        {
+          "label": "Rational expression",
+          "url": "/algebra/definitions#rational_expression"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "ln-bigger-than-log",
+      "kind": "fact",
+      "title": "ln x is bigger than log x for x > 1",
+      "summary": "$\\ln x > \\log x$ for $x > 1$.",
+      "page": "/algebra/logarithms/common-natural",
+      "url": "/algebra/logarithms/common-natural#ln-bigger-than-log",
+      "file": "pages/algebra/logarithms/common-natural/index.jsx",
+      "builton": [
+        {
+          "label": "Natural logarithm",
+          "url": "/algebra/definitions#natural_logarithm"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "log-no-horizontal-asymptote",
+      "kind": "fact",
+      "title": "A logarithm has no horizontal asymptote",
+      "summary": "$\\log_a x$ is unbounded as $x \\to \\infty$.",
+      "page": "/algebra/logarithms/graphs",
+      "url": "/algebra/logarithms/graphs#log-no-horizontal-asymptote",
+      "file": "pages/algebra/logarithms/graphs/index.jsx",
+      "builton": [
+        {
+          "label": "Logarithmic function",
+          "url": "/algebra/definitions#logarithmic_function"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "log-asymptote-shifts",
+      "kind": "fact",
+      "title": "The asymptote moves with horizontal shifts",
+      "summary": "$\\log_a(x - h)$ has asymptote $x = h$.",
+      "page": "/algebra/logarithms/graphs",
+      "url": "/algebra/logarithms/graphs#log-asymptote-shifts",
+      "file": "pages/algebra/logarithms/graphs/index.jsx",
+      "builton": [
+        {
+          "label": "Logarithmic function",
+          "url": "/algebra/definitions#logarithmic_function"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "times-a-adds-one",
+      "kind": "fact",
+      "title": "Multiplying the input by the base adds 1",
+      "summary": "$\\log_a(ax) = \\log_a x + 1$.",
+      "page": "/algebra/logarithms/graphs",
+      "url": "/algebra/logarithms/graphs#times-a-adds-one",
+      "file": "pages/algebra/logarithms/graphs/index.jsx",
+      "builton": [
+        {
+          "label": "Logarithmic function",
+          "url": "/algebra/definitions#logarithmic_function"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "log-arguments-positive",
+      "kind": "fact",
+      "title": "Every logarithm's argument must be positive",
+      "summary": "Each argument must be $> 0$.",
+      "page": "/algebra/logarithms/inequalities",
+      "url": "/algebra/logarithms/inequalities#log-arguments-positive",
+      "file": "pages/algebra/logarithms/inequalities/index.jsx",
+      "builton": [
+        {
+          "label": "Logarithm",
+          "url": "/algebra/definitions#logarithm"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
     {
       "id": "gcf-takes-lowest-power",
       "kind": "fact",
@@ -58,6 +334,350 @@
       "nolist": false
     },
     {
+      "id": "unit-fraction-exponent-is-root",
+      "kind": "fact",
+      "title": "An exponent 1/n is an n-th root",
+      "summary": "$a^{1/n} = \\sqrt[n]{a}$.",
+      "page": "/algebra/powers/exponent-rules",
+      "url": "/algebra/powers/exponent-rules#unit-fraction-exponent-is-root",
+      "file": "pages/algebra/powers/exponent-rules/index.jsx",
+      "builton": [
+        {
+          "label": "Rational exponent",
+          "url": "/algebra/definitions#rational_exponent"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "zero-base-negative-exponent",
+      "kind": "fact",
+      "title": "Zero has no negative powers",
+      "summary": "$0^{-n}$ is undefined.",
+      "page": "/algebra/powers",
+      "url": "/algebra/powers#zero-base-negative-exponent",
+      "file": "pages/algebra/powers/index.jsx",
+      "builton": [
+        {
+          "label": "Negative exponent",
+          "url": "/algebra/definitions#negative_exponent"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "even-denominator-needs-nonnegative-base",
+      "kind": "fact",
+      "title": "Even roots need a nonnegative base",
+      "summary": "$a^{m/n}$ with even $n$ needs $a \\geq 0$.",
+      "page": "/algebra/powers",
+      "url": "/algebra/powers#even-denominator-needs-nonnegative-base",
+      "file": "pages/algebra/powers/index.jsx",
+      "builton": [
+        {
+          "label": "Rational exponent",
+          "url": "/algebra/definitions#rational_exponent"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "e-is-its-own-derivative",
+      "kind": "fact",
+      "title": "eˣ is its own derivative",
+      "summary": "$\\frac{d}{dx}e^x = e^x$.",
+      "page": "/algebra/powers",
+      "url": "/algebra/powers#e-is-its-own-derivative",
+      "file": "pages/algebra/powers/index.jsx",
+      "builton": [
+        {
+          "label": "Exponential function",
+          "url": "/algebra/definitions#exponential_function"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "positive-base-positive-power",
+      "kind": "fact",
+      "title": "A positive base gives a positive power",
+      "summary": "$a > 0$ ⟹ $a^n > 0$.",
+      "page": "/algebra/powers/natural-exponents",
+      "url": "/algebra/powers/natural-exponents#positive-base-positive-power",
+      "file": "pages/algebra/powers/natural-exponents/index.jsx",
+      "builton": [
+        {
+          "label": "Power",
+          "url": "/algebra/definitions#power"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "first-power-is-base",
+      "kind": "fact",
+      "title": "The first power is the base itself",
+      "summary": "$a^1 = a$.",
+      "page": "/algebra/powers/natural-exponents",
+      "url": "/algebra/powers/natural-exponents#first-power-is-base",
+      "file": "pages/algebra/powers/natural-exponents/index.jsx",
+      "builton": [
+        {
+          "label": "Exponent",
+          "url": "/algebra/definitions#exponent"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rational-exponent-domain",
+      "kind": "fact",
+      "title": "The domain of a rational power",
+      "summary": "Lowest-terms denominator even ⟹ $a \\geq 0$.",
+      "page": "/algebra/powers/rational-exponents",
+      "url": "/algebra/powers/rational-exponents#rational-exponent-domain",
+      "file": "pages/algebra/powers/rational-exponents/index.jsx",
+      "builton": [
+        {
+          "label": "Rational exponent",
+          "url": "/algebra/definitions#rational_exponent"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "zero-to-positive-power",
+      "kind": "fact",
+      "title": "Zero to a positive power is zero",
+      "summary": "$0^n = 0$ for $n > 0$.",
+      "page": "/algebra/powers/zero-powers",
+      "url": "/algebra/powers/zero-powers#zero-to-positive-power",
+      "file": "pages/algebra/powers/zero-powers/index.jsx",
+      "builton": [
+        {
+          "label": "Power",
+          "url": "/algebra/definitions#power"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "cube-root-preserves-sign",
+      "kind": "fact",
+      "title": "The cube root keeps the sign",
+      "summary": "$\\sqrt[3]{x}$ has the sign of $x$.",
+      "page": "/algebra/roots/functions",
+      "url": "/algebra/roots/functions#cube-root-preserves-sign",
+      "file": "pages/algebra/roots/functions/index.jsx",
+      "builton": [
+        {
+          "label": "Cube root",
+          "url": "/algebra/definitions#cube_root"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "even-root-nonnegative-radicand-alg",
+      "kind": "fact",
+      "title": "Even roots need a nonnegative radicand",
+      "summary": "$\\sqrt[n]{a}$, $n$ even, needs $a \\geq 0$.",
+      "page": "/algebra/roots",
+      "url": "/algebra/roots#even-root-nonnegative-radicand-alg",
+      "file": "pages/algebra/roots/index.jsx",
+      "builton": [
+        {
+          "label": "Radical",
+          "url": "/algebra/definitions#radical"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "only-like-radicals-add",
+      "kind": "fact",
+      "title": "Only like radicals combine",
+      "summary": "$\\sqrt{2} + \\sqrt{3}$ does not simplify.",
+      "page": "/algebra/roots",
+      "url": "/algebra/roots#only-like-radicals-add",
+      "file": "pages/algebra/roots/index.jsx",
+      "builton": [
+        {
+          "label": "Like radicals",
+          "url": "/algebra/definitions#like_radicals"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "only-like-radicals-add-ops",
+      "kind": "fact",
+      "title": "Only like radicals can be added",
+      "summary": "Same index and radicand needed.",
+      "page": "/algebra/roots/operations",
+      "url": "/algebra/roots/operations#only-like-radicals-add-ops",
+      "file": "pages/algebra/roots/operations/index.jsx",
+      "builton": [
+        {
+          "label": "Like radicals",
+          "url": "/algebra/definitions#like_radicals"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "even-index-nonnegative-radicand",
+      "kind": "fact",
+      "title": "Even-index radicals need nonnegative radicands",
+      "summary": "Even index ⟹ radicand $\\geq 0$.",
+      "page": "/algebra/roots/properties",
+      "url": "/algebra/roots/properties#even-index-nonnegative-radicand",
+      "file": "pages/algebra/roots/properties/index.jsx",
+      "builton": [
+        {
+          "label": "Radical",
+          "url": "/algebra/definitions#radical"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rational-exponent-same-domain-as-radical",
+      "kind": "fact",
+      "title": "Rational exponents and radicals have the same domain",
+      "summary": "$a^{1/n}$ and $\\sqrt[n]{a}$: same domain.",
+      "page": "/algebra/roots/properties",
+      "url": "/algebra/roots/properties#rational-exponent-same-domain-as-radical",
+      "file": "pages/algebra/roots/properties/index.jsx",
+      "builton": [
+        {
+          "label": "Rational exponent",
+          "url": "/algebra/definitions#rational_exponent"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "rational-exponent-domain-roots",
+      "kind": "fact",
+      "title": "Rational exponents inherit radical domains",
+      "summary": "Even denominator ⟹ base $\\geq 0$.",
+      "page": "/algebra/roots/rational-exponents",
+      "url": "/algebra/roots/rational-exponents#rational-exponent-domain-roots",
+      "file": "pages/algebra/roots/rational-exponents/index.jsx",
+      "builton": [
+        {
+          "label": "Rational exponent",
+          "url": "/algebra/definitions#rational_exponent"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "constant-sequence-both",
+      "kind": "fact",
+      "title": "A constant sequence is arithmetic and geometric",
+      "summary": "Constant: $d = 0$ and $r = 1$.",
+      "page": "/algebra/sequences/geometric",
+      "url": "/algebra/sequences/geometric#constant-sequence-both",
+      "file": "pages/algebra/sequences/geometric/index.jsx",
+      "builton": [
+        {
+          "label": "Arithmetic sequence",
+          "url": "/algebra/definitions#arithmetic_sequence"
+        },
+        {
+          "label": "Geometric sequence",
+          "url": "/algebra/definitions#geometric_sequence"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "harmonic-no-closed-sum",
+      "kind": "fact",
+      "title": "Harmonic sums have no closed formula",
+      "summary": "No simple formula for $\\sum \\frac{1}{b_1 + (k - 1)d}$.",
+      "page": "/algebra/sequences/harmonic",
+      "url": "/algebra/sequences/harmonic#harmonic-no-closed-sum",
+      "file": "pages/algebra/sequences/harmonic/index.jsx",
+      "builton": [
+        {
+          "label": "Harmonic sequence",
+          "url": "/algebra/definitions#harmonic_sequence"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "terms-to-zero-not-enough",
+      "kind": "fact",
+      "title": "Terms going to 0 do not make a series converge",
+      "summary": "$a_n \\to 0$ does not imply $\\sum a_n$ converges.",
+      "page": "/algebra/sequences/harmonic",
+      "url": "/algebra/sequences/harmonic#terms-to-zero-not-enough",
+      "file": "pages/algebra/sequences/harmonic/index.jsx",
+      "builton": [
+        {
+          "label": "Series",
+          "url": "/algebra/definitions#series"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "consecutive-squares-difference",
+      "kind": "fact",
+      "title": "Consecutive squares differ by an odd number",
+      "summary": "$n^2 - (n - 1)^2 = 2n - 1$.",
+      "page": "/algebra/sequences",
+      "url": "/algebra/sequences#consecutive-squares-difference",
+      "file": "pages/algebra/sequences/index.jsx",
+      "builton": [
+        {
+          "label": "Square number",
+          "url": "/algebra/definitions#square_number"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "two-only-even-prime",
+      "kind": "fact",
+      "title": "2 is the only even prime",
+      "summary": "Every even number above $2$ is composite.",
+      "page": "/algebra/sequences/prime-numbers",
+      "url": "/algebra/sequences/prime-numbers#two-only-even-prime",
+      "file": "pages/algebra/sequences/prime-numbers/index.jsx",
+      "builton": [
+        {
+          "label": "Prime number",
+          "url": "/algebra/definitions#prime_number"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
       "id": "finitely-many-factors-infinitely-many-multiples",
       "kind": "fact",
       "title": "Finitely many factors, infinitely many multiples",
@@ -94,6 +714,133 @@
         {
           "label": "Modulus",
           "url": "/arithmetic/definitions#modulus"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "linear-differential-exact",
+      "kind": "fact",
+      "title": "For a line, the differential is exact",
+      "summary": "For $mx + b$, $dy = \\Delta y$.",
+      "page": "/calculus/derivatives/differentials",
+      "url": "/calculus/derivatives/differentials#linear-differential-exact",
+      "file": "pages/calculus/derivatives/differentials/index.jsx",
+      "builton": [
+        {
+          "label": "Differential",
+          "url": "/calculus/definitions#differential"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "vertical-shift-same-derivative",
+      "kind": "fact",
+      "title": "Shifting a graph up does not change its derivative",
+      "summary": "$f$ and $f + C$ have the same derivative.",
+      "page": "/calculus/derivatives/function",
+      "url": "/calculus/derivatives/function#vertical-shift-same-derivative",
+      "file": "pages/calculus/derivatives/function/index.jsx",
+      "builton": [
+        {
+          "label": "Derivative",
+          "url": "/calculus/definitions#derivative"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "derivative-domain-inside-domain",
+      "kind": "fact",
+      "title": "The derivative lives inside the function's domain",
+      "summary": "$f'$ is defined only where $f$ is.",
+      "page": "/calculus/derivatives/function",
+      "url": "/calculus/derivatives/function#derivative-domain-inside-domain",
+      "file": "pages/calculus/derivatives/function/index.jsx",
+      "builton": [
+        {
+          "label": "Derivative",
+          "url": "/calculus/definitions#derivative"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "higher-derivative-needs-lower",
+      "kind": "fact",
+      "title": "A higher derivative needs the lower ones",
+      "summary": "$f^{(n)}(a)$ needs $f^{(n-1)}$ near $a$.",
+      "page": "/calculus/derivatives/higher-order",
+      "url": "/calculus/derivatives/higher-order#higher-derivative-needs-lower",
+      "file": "pages/calculus/derivatives/higher-order/index.jsx",
+      "builton": [
+        {
+          "label": "Higher-order derivative",
+          "url": "/calculus/definitions#higher_order_derivative"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "piecewise-derivative-conditions",
+      "kind": "fact",
+      "title": "A piecewise function needs matching pieces to have a derivative",
+      "summary": "At a break point, continuity and equal one-sided derivatives are both needed.",
+      "page": "/calculus/derivatives/special",
+      "url": "/calculus/derivatives/special#piecewise-derivative-conditions",
+      "file": "pages/calculus/derivatives/special/index.jsx",
+      "builton": [
+        {
+          "label": "Differentiability",
+          "url": "/calculus/definitions#differentiability"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "sample-points-do-not-matter",
+      "kind": "fact",
+      "title": "The sample points do not change the integral",
+      "summary": "Left, right or midpoint: same limit for an integrable $f$.",
+      "page": "/calculus/integrals/definite",
+      "url": "/calculus/integrals/definite#sample-points-do-not-matter",
+      "file": "pages/calculus/integrals/definite/index.jsx",
+      "builton": [
+        {
+          "label": "Riemann sum",
+          "url": "/calculus/definitions#riemann_sum"
+        },
+        {
+          "label": "Definite integral",
+          "url": "/calculus/definitions#definite_integral"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "constant-cancels-in-definite",
+      "kind": "fact",
+      "title": "Any antiderivative gives the same definite integral",
+      "summary": "$C$ cancels in $F(b) - F(a)$.",
+      "page": "/calculus/integrals/indefinite",
+      "url": "/calculus/integrals/indefinite#constant-cancels-in-definite",
+      "file": "pages/calculus/integrals/indefinite/index.jsx",
+      "builton": [
+        {
+          "label": "Antiderivative",
+          "url": "/calculus/definitions#antiderivative"
+        },
+        {
+          "label": "Definite integral",
+          "url": "/calculus/definitions#definite_integral"
         }
       ],
       "similar": [],
@@ -1848,6 +2595,286 @@
         {
           "label": "Vector",
           "url": "/linear-algebra/definitions#vector"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "exponential-sd-equals-mean",
+      "kind": "fact",
+      "title": "The exponential spread equals its mean",
+      "summary": "$\\sigma = E[X] = \\frac{1}{\\lambda}$.",
+      "page": "/probability/distributions/continuous/exponential",
+      "url": "/probability/distributions/continuous/exponential#exponential-sd-equals-mean",
+      "file": "pages/probability/distributions/continuous/exponential/index.jsx",
+      "builton": [
+        {
+          "label": "Exponential distribution",
+          "url": "/probability/definitions#exponential_distribution"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "uniform-length-proportional",
+      "kind": "fact",
+      "title": "Probability is proportional to length",
+      "summary": "$P(X \\in I) = \\frac{\\text{length}(I)}{b - a}$.",
+      "page": "/probability/distributions/continuous/uniform",
+      "url": "/probability/distributions/continuous/uniform#uniform-length-proportional",
+      "file": "pages/probability/distributions/continuous/uniform/index.jsx",
+      "builton": [
+        {
+          "label": "Uniform distribution",
+          "url": "/probability/definitions#uniform_distribution"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "binomial-variance-max-half",
+      "kind": "fact",
+      "title": "Binomial spread is largest at p = 1/2",
+      "summary": "$p(1 - p) \\leq \\frac{1}{4}$, equality at $p = \\frac{1}{2}$.",
+      "page": "/probability/distributions/discrete/binomial",
+      "url": "/probability/distributions/discrete/binomial#binomial-variance-max-half",
+      "file": "pages/probability/distributions/discrete/binomial/index.jsx",
+      "builton": [
+        {
+          "label": "Binomial distribution",
+          "url": "/probability/definitions#binomial_distribution"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "discrete-point-probabilities",
+      "kind": "fact",
+      "title": "Discrete values carry positive probability",
+      "summary": "$P(X = k) > 0$ is possible.",
+      "page": "/probability/distributions/discrete",
+      "url": "/probability/distributions/discrete#discrete-point-probabilities",
+      "file": "pages/probability/distributions/discrete/index.jsx",
+      "builton": [
+        {
+          "label": "PMF",
+          "url": "/probability/definitions#probability_mass_function"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "negbin-one-success-geometric",
+      "kind": "fact",
+      "title": "With one success, negative binomial is geometric",
+      "summary": "$\\operatorname{NegBin}(1, p) = \\operatorname{Geo}(p)$.",
+      "page": "/probability/distributions/discrete/negative-binomial",
+      "url": "/probability/distributions/discrete/negative-binomial#negbin-one-success-geometric",
+      "file": "pages/probability/distributions/discrete/negative-binomial/index.jsx",
+      "builton": [
+        {
+          "label": "Negative binomial distribution",
+          "url": "/probability/definitions#negative_binomial_distribution"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "discrete-uniform-every-value-mode",
+      "kind": "fact",
+      "title": "Every value is a mode",
+      "summary": "All values are equally likely, so all are modes.",
+      "page": "/probability/distributions/discrete/uniform",
+      "url": "/probability/distributions/discrete/uniform#discrete-uniform-every-value-mode",
+      "file": "pages/probability/distributions/discrete/uniform/index.jsx",
+      "builton": [
+        {
+          "label": "Mode",
+          "url": "/probability/definitions#mode"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "almost-sure-implies-in-probability",
+      "kind": "fact",
+      "title": "The strong law implies the weak law",
+      "summary": "Almost sure ⟹ in probability, not conversely.",
+      "page": "/probability/large-numbers-law",
+      "url": "/probability/large-numbers-law#almost-sure-implies-in-probability",
+      "file": "pages/probability/large-numbers-law/index.jsx",
+      "builton": [
+        {
+          "label": "Convergence",
+          "url": "/probability/definitions#convergence"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "strictly-increasing-cdf-unique-median",
+      "kind": "fact",
+      "title": "A strictly increasing CDF gives one median",
+      "summary": "$F(m) = \\frac{1}{2}$ has exactly one solution.",
+      "page": "/probability/median",
+      "url": "/probability/median#strictly-increasing-cdf-unique-median",
+      "file": "pages/probability/median/index.jsx",
+      "builton": [
+        {
+          "label": "Median",
+          "url": "/probability/definitions#median"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "distribution-not-unique-model",
+      "kind": "fact",
+      "title": "Different models can give the same distribution",
+      "summary": "One distribution, many experiments.",
+      "page": "/probability/models",
+      "url": "/probability/models#distribution-not-unique-model",
+      "file": "pages/probability/models/index.jsx",
+      "builton": [
+        {
+          "label": "Probability distribution",
+          "url": "/probability/definitions#probability_distribution"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "continuous-cdf-no-jumps",
+      "kind": "fact",
+      "title": "The CDF of a density has no jumps",
+      "summary": "$F$ is continuous when $X$ has a density.",
+      "page": "/probability/probability-function/pdf",
+      "url": "/probability/probability-function/pdf#continuous-cdf-no-jumps",
+      "file": "pages/probability/probability-function/pdf/index.jsx",
+      "builton": [
+        {
+          "label": "CDF",
+          "url": "/probability/definitions#cumulative_distribution_function"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "tan-equation-always-solvable",
+      "kind": "fact",
+      "title": "tan x = a always has solutions",
+      "summary": "$\\tan x = a$ is solvable for every real $a$.",
+      "page": "/trigonometry/equations",
+      "url": "/trigonometry/equations#tan-equation-always-solvable",
+      "file": "pages/trigonometry/equations/index.jsx",
+      "builton": [
+        {
+          "label": "Tangent",
+          "url": "/trigonometry/definitions#tangent"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "sin-nx-solutions",
+      "kind": "fact",
+      "title": "sin(nx) = a has up to 2n solutions",
+      "summary": "Up to $2n$ solutions on $[0, 2\\pi)$ for $|a| < 1$.",
+      "page": "/trigonometry/equations",
+      "url": "/trigonometry/equations#sin-nx-solutions",
+      "file": "pages/trigonometry/equations/index.jsx",
+      "builton": [
+        {
+          "label": "Period",
+          "url": "/trigonometry/definitions#period"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "everything-in-sin-cos",
+      "kind": "fact",
+      "title": "Every trigonometric expression can be written with sine and cosine",
+      "summary": "All six functions reduce to $\\sin$ and $\\cos$.",
+      "page": "/trigonometry/functions",
+      "url": "/trigonometry/functions#everything-in-sin-cos",
+      "file": "pages/trigonometry/functions/index.jsx",
+      "builton": [
+        {
+          "label": "Sine",
+          "url": "/trigonometry/definitions#sine"
+        },
+        {
+          "label": "Cosine",
+          "url": "/trigonometry/definitions#cosine"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "asymptotes-excluded",
+      "kind": "fact",
+      "title": "Asymptotes are never in the solution",
+      "summary": "Points where the function is undefined are always excluded.",
+      "page": "/trigonometry/inequalities",
+      "url": "/trigonometry/inequalities#asymptotes-excluded",
+      "file": "pages/trigonometry/inequalities/index.jsx",
+      "builton": [
+        {
+          "label": "Tangent",
+          "url": "/trigonometry/definitions#tangent"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "strict-inequality-open-intervals",
+      "kind": "fact",
+      "title": "Strict inequalities give open intervals",
+      "summary": "With $>$ or $<$, the boundary points are left out.",
+      "page": "/trigonometry/inequalities",
+      "url": "/trigonometry/inequalities#strict-inequality-open-intervals",
+      "file": "pages/trigonometry/inequalities/index.jsx",
+      "builton": [
+        {
+          "label": "Sine",
+          "url": "/trigonometry/definitions#sine"
+        }
+      ],
+      "similar": [],
+      "nolist": false
+    },
+    {
+      "id": "reciprocal-parity",
+      "kind": "fact",
+      "title": "Reciprocals keep even and odd",
+      "summary": "$\\sec$ is even; $\\csc$ and $\\cot$ are odd.",
+      "page": "/trigonometry/properties",
+      "url": "/trigonometry/properties#reciprocal-parity",
+      "file": "pages/trigonometry/properties/index.jsx",
+      "builton": [
+        {
+          "label": "Secant",
+          "url": "/trigonometry/definitions#secant"
+        },
+        {
+          "label": "Cosecant",
+          "url": "/trigonometry/definitions#cosecant"
         }
       ],
       "similar": [],

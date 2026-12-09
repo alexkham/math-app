@@ -73,7 +73,15 @@ const il_radicalIneq = {
   }
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/roots/equations')
 const keyWords = [
   "radical equations",
   "solve radical equations",
@@ -382,7 +390,8 @@ Isolation ensures that raising to a power actually eliminates the radical. The t
 
   obj4: {
     title: `Extraneous Solutions`,
-    content: `@academic[rule_plain:Squaring both sides can introduce false solutions — values that satisfy the squared equation but not the original.]@
+    content: ``,
+  contentAfterRule1: `
 
 @academic[formula_callout:Extraneous Solutions
 $$\\sqrt{x} = -3$$]@
@@ -896,6 +905,7 @@ const schemas = {
 
 return {
   props: {
+    pageTheorems,
     twoRadicalSteps,
     radicalBasicSteps,
     pitfallData,
@@ -924,7 +934,9 @@ return {
 
 const figureTheme = { title: '#06357A', parentBg: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
-export default function RootEquationsPage({ twoRadicalSteps, radicalBasicSteps, pitfallData,radicalEquationCases, seoData, sectionsContent, introContent, obj2Table, obj5Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function RootEquationsPage({ pageTheorems,  twoRadicalSteps, radicalBasicSteps, pitfallData,radicalEquationCases, seoData, sectionsContent, introContent, obj2Table, obj5Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1038,6 +1050,8 @@ $$\\sqrt[3]{2x - 1} = 3$$]@`,
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-squaring-may-add-solutions'} id="squaring-may-add-solutions" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule1,
           <div key={'unit-extraneous'} dangerouslySetInnerHTML={{ __html: demoUnits.extraneous }} />,
           `Squaring cannot tell √(x + 5) from −√(x + 5); only the check can.`,
         ]

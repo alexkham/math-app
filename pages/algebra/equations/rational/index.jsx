@@ -69,7 +69,15 @@ const rationalSolvingStages = {
   ],
 }
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/equations/rational')
 const keyWords = [
   "rational equations",
   "solving rational equations",
@@ -272,7 +280,11 @@ Rational equations arise naturally from rates, proportions, and any setting wher
     title: `Domain Restrictions`,
     content: `Before manipulating a rational equation in any way, the values that make any denominator zero must be identified and excluded from the domain.
 
-@academic[rule_plain:These excluded values are never solutions, regardless of what subsequent algebra might suggest.]@
+@academic[fact,id:excluded-values-never-solutions:Excluded values are never solutions
+If the algebra produces a value, it seems to be a solution. At an excluded value some denominator is $0$, so the original equation is undefined there and cannot be true. Even if the cleared equation gives that value, it must be rejected.
+---
+builton: Domain restriction | /algebra/definitions#domain_restriction
+summary: Values that make a denominator $0$ are never solutions.]@
 
 Consider the equation $\\frac{x}{x - 3} = \\frac{9}{x - 3} + 2$. The denominator $x - 3$ equals zero when $x = 3$, so $x = 3$ is excluded from the domain. This restriction is declared at the outset and carries through every step of the solution.
 
@@ -324,7 +336,8 @@ To solve your own rational equation with each step shown, use the [rational equa
 
   obj4: {
     title: `Extraneous Solutions`,
-    content: `@academic[rule_plain:Multiplying both sides of an equation by an expression containing the variable is not a reversible operation. When that expression equals zero for some value of $x$, the multiplication maps a false statement to a true one, potentially creating solutions that do not satisfy the original equation.]@
+    content: ``,
+  contentAfterRule1: `
 
 These are extraneous solutions.
 
@@ -447,7 +460,8 @@ The factoring step is not optional. Attempting to clear unfactored denominators 
 @academic[formula_callout:Proportions and Cross-Multiplication
 $$\\frac{A}{B} = \\frac{C}{D}$$]@
 
-@academic[rule_plain:Cross-multiplication converts this into the polynomial equation $AD = BC$, provided $B \\neq 0$ and $D \\neq 0$.]@
+`,
+  contentAfterRule2: `
 
 This is a special case of clearing denominators — the LCD is $BD$, and multiplying both sides by $BD$ produces $AD = BC$ directly.
 
@@ -754,6 +768,7 @@ $$\\frac{1}{x} + \\frac{1}{x^2} = 6$$`, `$$\\implies x + 1 = 6x^2$$`, `$$\\impli
 
    return {
   props: {
+    pageTheorems,
     clearingDenominatorsSteps,
       rationalDomainScope,
     pitfallData,
@@ -780,7 +795,9 @@ $$\\frac{1}{x} + \\frac{1}{x^2} = 6$$`, `$$\\implies x + 1 = 6x^2$$`, `$$\\impli
 
 const scopeTheme = { title: '#06357A', accent: '#2563EB', indigoSoft: '#dbeafe', warm: '#B45309' }
 
-export default function RationalEquationsPage({ clearingDenominatorsSteps,rationalDomainScope,  pitfallData,rationalSubtypeTree, 
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function RationalEquationsPage({ pageTheorems,  clearingDenominatorsSteps,rationalDomainScope,  pitfallData,rationalSubtypeTree, 
   seoData,
   sectionsContent,
   introContent,
@@ -928,6 +945,8 @@ $$\\frac{3}{x - 1} + \\frac{2}{x + 4} = 1$$]@`,
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-multiplying-by-variable-expression'} id="multiplying-by-variable-expression" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule1,
           <div key={'unit-hole'} dangerouslySetInnerHTML={{ __html: demoUnits.hole }} />,
           `An identity after clearing still inherits every restriction of the original equation.`,
         ]
@@ -956,6 +975,8 @@ $$\\frac{3}{x - 1} + \\frac{2}{x + 4} = 1$$]@`,
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-cross-multiplication'} id="cross-multiplication" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule2,
         ]
     },
     {

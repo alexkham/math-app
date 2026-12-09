@@ -1673,7 +1673,16 @@ const skillsToLearn = {
   hub: { href: "/probability/methods", label: "All probability methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/probability/median')
 
   const keyWords=[
     'median in probability',
@@ -2348,7 +2357,8 @@ $$1 - e^{-\\lambda m} = 0.5$$]@
 $$e^{-\\lambda m} = 0.5$$]@
 
 @academic[formula_callout:Median for Continuous Distributions
-$$m = \\frac{\\ln(2)}{\\lambda}$$]@`,
+$$m = \\frac{\\ln(2)}{\\lambda}$$]@
+`,
   afterProof: `@academic[pitfall,aside:true,width:35%:Setting the density equal to one half
 Solving $f(m) = 0.5$ instead of $F(m) = 0.5$: for $\\lambda = 2$, $2e^{-2m} = 0.5$ gives $m = \\frac{\\ln 4}{2} \\approx 0.693$. The CDF condition $1 - e^{-2m} = 0.5$ gives $m = \\frac{\\ln 2}{2} \\approx 0.347$.
 [Read more](!#13)]@
@@ -2399,7 +2409,11 @@ If $c < \\frac{a+b}{2}$: median $= b - \\sqrt{\\frac{(b-a)(b-c)}{2}}$
 
 ## Uniqueness
 
-@academic[rule_plain:Continuous distributions with strictly increasing CDFs have exactly one median.]@
+@academic[fact,id:strictly-increasing-cdf-unique-median:A strictly increasing CDF gives one median
+The median seems to be unique for every distribution. A continuous CDF takes the value $\\frac{1}{2}$ somewhere, and a strictly increasing one takes it only once. If the CDF is flat at height $\\frac{1}{2}$, every point of the flat part is a median.
+---
+builton: Median | /probability/definitions#median
+summary: $F(m) = \\frac{1}{2}$ has exactly one solution.]@
 
 The smoothness of the CDF eliminates the ambiguity present in discrete cases.
 
@@ -2604,12 +2618,8 @@ The median exhibits specific mathematical behaviors that distinguish it from oth
 
 ## Minimizes Absolute Deviation
 
-The median minimizes the [expected value](!/probability/expected-value) of absolute deviation:
-
-@academic[formula_callout:Properties of the Median
-$$\\text{median}(X) = \\arg\\min_m E[|X - m|]$$]@
-
-
+The median minimizes the [expected value](!/probability/expected-value) of absolute deviation:`,
+  contentAfterRule1: `
 Among all possible values $m$, the median produces the smallest average absolute distance from $X$. This contrasts with the [mean](!/probability/expected-value), which minimizes squared deviations: $E[(X - \\mu)^2]$.
 
 So the two centres answer two different questions about distance. The mean is the best single guess when errors are squared, the median the best when errors count at their plain size. In a skewed distribution the two best guesses move apart, and the long tail decides how far the mean is dragged away from the median.
@@ -3669,6 +3679,7 @@ const schemas = {
 
    return {
       props:{
+        pageTheorems,
     proofStepsData,
     formulaSummaryData,
     medianMethodDecision,
@@ -3697,7 +3708,9 @@ const schemas = {
     }
    }
 
-export default function MedianPage({ proofStepsData, formulaSummaryData,medianMethodDecision, 
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+
+export default function MedianPage({ pageTheorems,  proofStepsData, formulaSummaryData,medianMethodDecision, 
   seoData,
   sectionsContent,
   introContent,
@@ -3881,6 +3894,8 @@ export default function MedianPage({ proofStepsData, formulaSummaryData,medianMe
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-median-minimizes-absolute-error'} id="median-minimizes-absolute-error" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule1,
           <DiagramFrameV2
             key={'feature-matrix-median-properties-median-matrix'}
             id="median-properties-median-matrix"

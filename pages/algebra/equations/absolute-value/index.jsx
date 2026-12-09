@@ -94,7 +94,15 @@ const skillsToLearn = {
   hub: { href: "/algebra/equations/methods", label: "All equation methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/equations/absolute-value')
 const keyWords = [
   "absolute value equations",
   "solving absolute value equations",
@@ -489,7 +497,11 @@ $$|x| = \\begin{cases} x & \\text{if } x \\geq 0 \\\\ -x & \\text{if } x < 0 \\e
 
 The notation $-x$ in the second case does not mean "a negative number." It means "the opposite of $x$." When $x$ is already negative, $-x$ is positive.
 
-@academic[rule_plain:The absolute value function takes any input and returns a non-negative output: $|x| \\geq 0$ for every real $x$, with equality only when $x = 0$.]@
+@academic[fact,id:absolute-value-nonnegative:Absolute values are never negative
+Negative signs inside an absolute value seem able to come out. $|x|$ is the distance from $x$ to $0$, and a distance is never negative. So $|x| = -3$ has no solution.
+---
+builton: Absolute value | /algebra/definitions#absolute_value
+summary: $|x| \\geq 0$.]@
 
 Geometrically, $|x|$ is the distance from $x$ to the origin on the number line. The number $-7$ sits $7$ units from zero, so $|-7| = 7$. The number $4$ sits $4$ units from zero, so $|4| = 4$. Distance is inherently non-negative, which is why absolute value never produces a negative result.
 
@@ -597,11 +609,8 @@ To solve your own absolute value equation with each case shown, use the [absolut
 
   obj4: {
     title: `Equations with Absolute Value on Both Sides`,
-    content: `When absolute value appears on both sides — $|f(x)| = |g(x)|$ — the equation asserts that two expressions are equal in magnitude, possibly differing in sign. This decomposes into two cases:
-
-@academic[formula_callout:Equations with Absolute Value on Both Sides
-$$f(x) = g(x) \\quad \\text{or} \\quad f(x) = -g(x)$$]@
-
+    content: `When absolute value appears on both sides — $|f(x)| = |g(x)|$ — the equation asserts that two expressions are equal in magnitude, possibly differing in sign. This decomposes into two cases:`,
+  contentAfterRule1: `
 Each case is solved separately, and the results are combined.
 
 @academic[example:Example
@@ -612,8 +621,6 @@ Writing the second case of $|2x - 1| = |x + 4|$ as $2x - 1 = -x + 4$ gives $x = 
 [Read more](!#pitfall-negating-first-term)]@
 
 The second case is where the sign change enters. Its right-hand side is $-g(x)$, the opposite of the entire expression on the right, which for this equation is $-(x + 4) = -x - 4$. Both candidates are then confirmed by substitution, as above.
-
-@academic[rule_plain:An alternative approach uses the algebraic identity $|A| = |B|$ if and only if $A^2 = B^2$.]@
 
 Squaring both sides removes all absolute value bars at once, producing the equation $(2x - 1)^2 = (x + 4)^2$. Expanding and simplifying yields a polynomial equation. This method is algebraically equivalent to case-splitting: both sides are non-negative, so $A^2 = B^2$ holds exactly when $|A| = |B|$, and squaring introduces no extraneous solutions here. Checking the candidates in the original equation is still a good habit against arithmetic slips.`,
     before: ``,
@@ -657,7 +664,11 @@ For this equation, case-splitting gives two cases. From $x - 2 = 3x - 4$: $x = 1
 
 The first candidate failed because the right-hand side $3x - 4$ was negative at $x = 1$.
 
-@academic[rule_plain:An absolute value equation $|A| = B$ requires $B \\geq 0$ at the solution point.]@
+@academic[fact,id:abs-equation-needs-nonnegative-side:|A| = B needs B ≥ 0
+Solving $A = B$ and $A = -B$ seems to be all that is needed. The left side is never negative, so at a solution the right side cannot be negative either. When $B$ contains $x$, candidates with $B < 0$ are rejected.
+---
+builton: Absolute value | /algebra/definitions#absolute_value
+summary: Solutions must make $B \\geq 0$.]@
 
 This constraint is automatically enforced by careful case-splitting but easily missed when squaring.
 
@@ -679,7 +690,8 @@ The equation $|x - a| = d$ asks: which points on the number line are exactly $d$
 
 The equation $|x - a| = |x - b|$ asks: which point is equidistant from $a$ and $b$?
 
-@academic[rule_theorem_plain:On the number line, exactly one point lies at equal distance from two distinct fixed points — the midpoint $x = \\frac{a + b}{2}$.]@
+`,
+  contentAfterRule2: `
 
 The equation $|x - 1| = |x - 7|$ has the single solution $x = 4$, the midpoint of $1$ and $7$.
 
@@ -962,6 +974,7 @@ $$2x - 1 = -(x + 4) = -x - 4$$`, `$$\\implies 3x = -3 \\implies x = -1$$`, `Toge
 
 return {
   props: {
+    pageTheorems,
     absCasesSteps,
     absEquationPitfalls,
     demoUnits,
@@ -986,7 +999,9 @@ return {
 
 }
 
-export default function AbsoluteValueEquationsPage({ absCasesSteps,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function AbsoluteValueEquationsPage({ pageTheorems,  absCasesSteps,
   absEquationPitfalls,
   seoData,
   sectionsContent,
@@ -1039,9 +1054,7 @@ export default function AbsoluteValueEquationsPage({ absCasesSteps,
         statement: `An absolute value equation has the unknown inside [absolute value](!/algebra/definitions#absolute_value) bars. For a positive constant $b$: $|p| = b$ exactly when $p = b$ or $p = -b$; $|p| = 0$ exactly when $p = 0$; and $|p| = b$ with $b < 0$ has no solution.`,
         formula: [
           `When $B > 0$, the equation splits into two cases:`,
-          `@academic[formula_callout:Absolute Value Equation
-$$|p| = b \\implies p = b \\text{ or } p = -b \\quad (b > 0)$$
-/algebra/formulas#absolute_value_equation]@`,
+          <Theorem key={'thm-absolute-value-equation'} id="absolute-value-equation" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `@academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@`,
         ],
@@ -1165,6 +1178,8 @@ Splitting $|x + 3| = -2$ into $x + 3 = -2$ or $x + 3 = 2$ gives $x = -5$ or $x =
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-abs-equal-abs'} id="abs-equal-abs" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule1,
           <div key={'unit-absBothSides'} dangerouslySetInnerHTML={{ __html: demoUnits.absBothSides }} />,
           `Checking both candidates in the original equation confirms the picture.`,
         ]
@@ -1203,6 +1218,8 @@ Splitting $|x + 3| = -2$ into $x + 3 = -2$ or $x + 3 = 2$ gives $x = -5$ or $x =
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-unique-equidistant-point'} id="unique-equidistant-point" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule2,
           <DiagramFrame
             key={'feature-matrix-absolute-value-geometric-interpretation-matrix'}
             id="absolute-value-geometric-interpretation-matrix"

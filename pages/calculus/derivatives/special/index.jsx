@@ -49,7 +49,14 @@ const skillsToLearn = {
   hub: { href: "/calculus/derivatives/techniques", label: "All derivative techniques" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/calculus/derivatives/special')
 const keyWords = [
   "special derivatives",
   "inverse trigonometric derivatives",
@@ -522,15 +529,9 @@ The formulas are stated for the bare variable $x$, but in practice the argument 
   },
   obj2: {
     title: `Inverse Trigonometric Functions — Arctangent and Arccotangent`,
-    content: `
-@academic[formula_callout:Derivative of Arctangent
-$$\\frac{d}{dx}[\\arctan x] = \\frac{1}{1 + x^2}$$
-/calculus/formulas#derivative_of_arctangent]@
-
-@academic[formula_callout:Derivative of Arccotangent
-$$\\frac{d}{dx}[\\operatorname{arccot} x] = -\\frac{1}{1 + x^2}$$
-/calculus/formulas#derivative_of_arccotangent]@
-
+    content: ``,
+  contentAfterRule1: ``,
+  contentAfterRule1AfterRule2: `
 @academic[formulas_link:Browse all derivative formulas
 /calculus/formulas]@
 
@@ -548,15 +549,9 @@ This derivative appears prominently in [integration](!/calculus/integrals/specia
   },
   obj3: {
     title: `Inverse Trigonometric Functions — Arcsecant and Arccosecant`,
-    content: `
-@academic[formula_callout:Derivative of Arcsecant
-$$\\frac{d}{dx}[\\operatorname{arcsec} x] = \\frac{1}{|x| \\sqrt{x^2 - 1}}$$
-/calculus/formulas#derivative_of_arcsecant]@
-
-@academic[formula_callout:Derivative of Arccosecant
-$$\\frac{d}{dx}[\\operatorname{arccsc} x] = -\\frac{1}{|x| \\sqrt{x^2 - 1}}$$
-/calculus/formulas#derivative_of_arccosecant]@
-
+    content: ``,
+  contentAfterRule3: ``,
+  contentAfterRule3AfterRule4: `
 @academic[formulas_link:Browse all derivative formulas
 /calculus/formulas]@
 
@@ -600,32 +595,13 @@ The hyperbolic functions are defined through exponentials:
 @academic[formula_callout:Hyperbolic Functions
 $$\\sinh x = \\frac{e^x - e^{-x}}{2} \\qquad \\cosh x = \\frac{e^x + e^{-x}}{2} \\qquad \\tanh x = \\frac{\\sinh x}{\\cosh x}$$]@
 
-Their derivatives parallel the trigonometric pattern:
-
-@academic[formula_callout:Derivative of Hyperbolic Sine
-$$\\frac{d}{dx}[\\sinh x] = \\cosh x$$
-/calculus/formulas#derivative_of_hyperbolic_sine]@
-
-@academic[formula_callout:Derivative of Hyperbolic Cosine
-$$\\frac{d}{dx}[\\cosh x] = \\sinh x$$
-/calculus/formulas#derivative_of_hyperbolic_cosine]@
-
-@academic[formula_callout:Derivative of Hyperbolic Tangent
-$$\\frac{d}{dx}[\\tanh x] = \\operatorname{sech}^2 x$$
-/calculus/formulas#derivative_of_hyperbolic_tangent]@
-
-@academic[formula_callout:Derivative of Hyperbolic Cotangent
-$$\\frac{d}{dx}[\\coth x] = -\\operatorname{csch}^2 x$$
-/calculus/formulas#derivative_of_hyperbolic_cotangent]@
-
-@academic[formula_callout:Derivative of Hyperbolic Secant
-$$\\frac{d}{dx}[\\operatorname{sech} x] = -\\operatorname{sech} x \\tanh x$$
-/calculus/formulas#derivative_of_hyperbolic_secant]@
-
-@academic[formula_callout:Derivative of Hyperbolic Cosecant
-$$\\frac{d}{dx}[\\operatorname{csch} x] = -\\operatorname{csch} x \\coth x$$
-/calculus/formulas#derivative_of_hyperbolic_cosecant]@
-
+Their derivatives parallel the trigonometric pattern:`,
+  contentAfterRule5: ``,
+  contentAfterRule5AfterRule6: ``,
+  contentAfterRule5AfterRule6AfterRule7: ``,
+  contentAfterRule5AfterRule6AfterRule7AfterRule8: ``,
+  contentAfterRule5AfterRule6AfterRule7AfterRule8AfterRule9: ``,
+  contentAfterRule5AfterRule6AfterRule7AfterRule8AfterRule9AfterRule10: `
 @academic[formulas_link:Browse all derivative formulas
 /calculus/formulas]@
 
@@ -644,20 +620,10 @@ Each derivative is verified directly by differentiating the exponential definiti
   obj6: {
     title: `Inverse Hyperbolic Functions`,
     content: `
-The inverse hyperbolic functions have derivatives that resemble the inverse trigonometric ones with sign changes under the radical:
-
-@academic[formula_callout:Derivative of Inverse Hyperbolic Sine
-$$\\frac{d}{dx}[\\operatorname{arcsinh} x] = \\frac{1}{\\sqrt{x^2 + 1}}$$
-/calculus/formulas#derivative_of_inverse_hyperbolic_sine]@
-
-@academic[formula_callout:Derivative of Inverse Hyperbolic Cosine
-$$\\frac{d}{dx}[\\operatorname{arccosh} x] = \\frac{1}{\\sqrt{x^2 - 1}}$$
-/calculus/formulas#derivative_of_inverse_hyperbolic_cosine]@
-
-@academic[formula_callout:Derivative of Inverse Hyperbolic Tangent
-$$\\frac{d}{dx}[\\operatorname{arctanh} x] = \\frac{1}{1 - x^2}$$
-/calculus/formulas#derivative_of_inverse_hyperbolic_tangent]@
-
+The inverse hyperbolic functions have derivatives that resemble the inverse trigonometric ones with sign changes under the radical:`,
+  contentAfterRule11: ``,
+  contentAfterRule11AfterRule12: ``,
+  contentAfterRule11AfterRule12AfterRule13: `
 @academic[formulas_link:Browse all derivative formulas
 /calculus/formulas]@
 
@@ -679,7 +645,11 @@ A piecewise function uses different formulas on different intervals. On each int
 
 The challenge lies at the boundaries.
 
-@academic[rule_plain:At a point $x = c$ where the formula changes, the derivative exists only if three conditions hold: the function is continuous at $c$ (the pieces connect), the left-hand derivative exists, and the right-hand derivative exists and equals the left-hand derivative.]@
+@academic[fact,id:piecewise-derivative-conditions:A piecewise function needs matching pieces to have a derivative
+Differentiating each piece separately seems to give the derivative everywhere. A derivative at $c$ forces continuity at $c$, and it is the common value of the two one-sided derivatives. So the pieces must meet, and their slopes at $c$ must agree.
+---
+builton: Differentiability | /calculus/definitions#differentiability
+summary: At a break point, continuity and equal one-sided derivatives are both needed.]@
 
 @academic[example:Example
 Consider $f(x) = x^2$ for $x \\leq 1$ and $f(x) = 2x - 1$ for $x > 1$. Continuity at $x = 1$: $f(1) = 1$ from the left, $2(1) - 1 = 1$ from the right—they match. Left derivative at $1$: $\\frac{d}{dx}[x^2]\\big|_{x=1} = 2$. Right derivative at $1$: $\\frac{d}{dx}[2x - 1]\\big|_{x=1} = 2$. Both derivatives match, so $f'(1) = 2$.]@
@@ -1058,6 +1028,7 @@ const schemas = {
 
   return {
   props:{
+    pageTheorems,
     proofStepsData2,
     proofStepsData,
     formulaSummaryData,
@@ -1083,7 +1054,9 @@ const schemas = {
 }
    }
 
-export default function PageTemplate({ proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,specialDerivativesOutline, 
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
+
+export default function PageTemplate({ pageTheorems,  proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,specialDerivativesOutline, 
   seoData,
   sectionsContent,
   introContent,
@@ -1132,12 +1105,9 @@ export default function PageTemplate({ proofStepsData2, proofStepsData, formulaS
         statement: `The **derivative of arcsine** is $\\frac{d}{dx}[\\arcsin x] = \\frac{1}{\\sqrt{1 - x^2}}$ for $|x| < 1$; arccosine has the same derivative with the opposite sign.`,
         formula: [
           `The derivatives of $\\arcsin x$ and $\\arccos x$ are:`,
-          `@academic[formula_callout:Derivative of Arcsine
-$$\\frac{d}{dx}[\\arcsin x] = \\frac{1}{\\sqrt{1 - x^2}}$$
-/calculus/formulas#derivative_of_arcsine]@`,
-          `@academic[formula_callout:Derivative of Arccosine
-$$\\frac{d}{dx}[\\arccos x] = -\\frac{1}{\\sqrt{1 - x^2}}$$
-/calculus/formulas#derivative_of_arccosine]@`,
+          <Theorem key={'thm-derivative-arcsin'} id="derivative-arcsin" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-inverse-function-derivative'} id="inverse-function-derivative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-derivative-arccos'} id="derivative-arccos" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `@academic[formulas_link:Browse all derivative formulas
 /calculus/formulas]@`,
         ],
@@ -1185,6 +1155,10 @@ Writing $\\frac{1}{\\sqrt{1 - 4x^2}}$ for the derivative of $\\arcsin(2x)$ leave
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-derivative-arctan'} id="derivative-arctan" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
+          <Theorem key={'thm-derivative-arccot'} id="derivative-arccot" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1AfterRule2,
           <DiagramFrame
             key={'proof-steps-arctangent-derivative-proof'}
             id="arctangent-derivative-proof"
@@ -1207,6 +1181,10 @@ Writing $\\frac{1}{\\sqrt{1 - 4x^2}}$ for the derivative of $\\arcsin(2x)$ leave
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-derivative-arcsec'} id="derivative-arcsec" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule3,
+          <Theorem key={'thm-derivative-arccsc'} id="derivative-arccsc" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule3AfterRule4,
           <DiagramFrame
             key={'proof-steps-arcsecant-derivative-proof'}
             id="arcsecant-derivative-proof"
@@ -1245,6 +1223,18 @@ Writing $\\frac{1}{\\sqrt{1 - 4x^2}}$ for the derivative of $\\arcsin(2x)$ leave
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-derivative-sinh'} id="derivative-sinh" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule5,
+          <Theorem key={'thm-derivative-cosh'} id="derivative-cosh" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule5AfterRule6,
+          <Theorem key={'thm-derivative-tanh'} id="derivative-tanh" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule5AfterRule6AfterRule7,
+          <Theorem key={'thm-derivative-coth'} id="derivative-coth" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule5AfterRule6AfterRule7AfterRule8,
+          <Theorem key={'thm-derivative-sech'} id="derivative-sech" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule5AfterRule6AfterRule7AfterRule8AfterRule9,
+          <Theorem key={'thm-derivative-csch'} id="derivative-csch" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule5AfterRule6AfterRule7AfterRule8AfterRule9AfterRule10,
         ]
     },
     {
@@ -1253,6 +1243,12 @@ Writing $\\frac{1}{\\sqrt{1 - 4x^2}}$ for the derivative of $\\arcsin(2x)$ leave
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-derivative-arcsinh'} id="derivative-arcsinh" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule11,
+          <Theorem key={'thm-derivative-arccosh'} id="derivative-arccosh" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule11AfterRule12,
+          <Theorem key={'thm-derivative-arctanh'} id="derivative-arctanh" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule11AfterRule12AfterRule13,
         ]
     },
     {

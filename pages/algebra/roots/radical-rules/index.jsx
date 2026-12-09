@@ -49,7 +49,15 @@ const skillsToLearn = {
   hub: { href: "/algebra/methods", label: "All algebra methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/roots/radical-rules')
 const keyWords = [
   'radical rules',
   'product rule radicals',
@@ -522,8 +530,6 @@ $$(ab)^{1/n} = a^{1/n} \\cdot b^{1/n}$$]@
 
 This is the power of a product rule from [powers](!/algebra/powers), applied to fractional exponents.
 
-@academic[rule_plain:For even indices, both $a$ and $b$ must be non-negative when working in real numbers.]@
-
 Attempting to compute $\\sqrt{-2} \\cdot \\sqrt{-8}$ as $\\sqrt{16} = 4$ produces an error. Negative radicands under even roots require complex number treatment.
 
 @academic[pitfall,aside:true,width:35%:Distributing a radical over addition
@@ -540,12 +546,8 @@ Splitting works because the radicand is written as a product first. In $\\sqrt{1
 
   obj2: {
     title: `Quotient Rule`,
-    content: `The radical of a quotient equals the quotient of the radicals.
-
-@academic[formula_callout:Quotient Rule (Radicals)
-$$\\sqrt[n]{\\frac{a}{b}} = \\frac{\\sqrt[n]{a}}{\\sqrt[n]{b}}$$
-/algebra/formulas#quotient_rule_radicals]@
-
+    content: `The radical of a quotient equals the quotient of the radicals.`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
@@ -568,7 +570,7 @@ This is the power of a quotient rule from [powers](!/algebra/powers), extended t
 
 The quotient rule is essential for rationalizing denominators in [simplifying radicals](!/algebra/roots/simplifying). When a radical appears in a denominator, this rule helps restructure the expression.
 
-@academic[rule_plain:For even indices, $a \\geq 0$ and $b > 0$ are required. The denominator must also be nonzero regardless of index.]@`,
+`,
     before: ``,
     after: ``,
     link: '',
@@ -576,12 +578,8 @@ The quotient rule is essential for rationalizing denominators in [simplifying ra
 
   obj3: {
     title: `Power Rule`,
-    content: `When a power sits under a radical, the exponent and index interact:
-
-@academic[formula_callout:Power Rule (Radicals)
-$$\\sqrt[n]{a^m} = a^{m/n}$$
-/algebra/formulas#power_rule_radicals]@
-
+    content: `When a power sits under a radical, the exponent and index interact:`,
+  contentAfterRule3: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
@@ -623,12 +621,8 @@ For even indices with variables, absolute values may be needed. The [properties 
 
   obj4: {
     title: `Radical of a Radical`,
-    content: `When one radical contains another, the indices multiply:
-
-@academic[formula_callout:Nested Radicals
-$$\\sqrt[m]{\\sqrt[n]{a}} = \\sqrt[mn]{a}$$
-/algebra/formulas#nested_radicals]@
-
+    content: `When one radical contains another, the indices multiply:`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
@@ -1107,6 +1101,7 @@ $$= \\sqrt{36 \\cdot 2} = \\sqrt{36} \\cdot \\sqrt{2} = 6\\sqrt{2}$$`, `Starting
 
    return {
   props: {
+    pageTheorems,
     formulaSummaryData,
     pitfallData,
     radicalRuleIndexProperties,
@@ -1131,7 +1126,9 @@ $$= \\sqrt{36 \\cdot 2} = \\sqrt{36} \\cdot \\sqrt{2} = 6\\sqrt{2}$$`, `Starting
 }
    }
 
-export default function RadicalRulesPage({ formulaSummaryData, pitfallData,radicalRuleIndexProperties, radicalRuleTree, seoData, sectionsContent, introContent, obj5Table, obj6Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function RadicalRulesPage({ pageTheorems,  formulaSummaryData, pitfallData,radicalRuleIndexProperties, radicalRuleTree, seoData, sectionsContent, introContent, obj5Table, obj6Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1174,9 +1171,7 @@ $$\\sqrt{3} \\cdot \\sqrt{12} = \\sqrt{36} = 6$$]@`,
         statement: `The **product rule** for radicals: under a shared index, $\\sqrt[n]{ab} = \\sqrt[n]{a} \\cdot \\sqrt[n]{b}$.`,
         formula: [
           `The radical of a product equals the product of the radicals, provided both radicals share the same index.`,
-          `@academic[formula_callout:Product Rule (Radicals)
-$$\\sqrt[n]{ab} = \\sqrt[n]{a} \\cdot \\sqrt[n]{b}$$
-/algebra/formulas#product_rule_radicals]@`,
+          <Theorem key={'thm-radical-product-rule'} id="radical-product-rule" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `@academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@`,
         ],
@@ -1199,7 +1194,7 @@ $$(ab)^{1/n} = a^{1/n} \\cdot b^{1/n}$$]@`,
         id: 'caveat',
         lead: `Even roots need non-negative radicands, and the rule covers products — never sums.`,
         content: [
-          `@academic[rule_plain:For even indices, both $a$ and $b$ must be non-negative when working in real numbers.]@`,
+          `For even indices, both $a$ and $b$ must be non-negative when working in real numbers.`,
           `Attempting to compute $\\sqrt{-2} \\cdot \\sqrt{-8}$ as $\\sqrt{16} = 4$ produces an error. Negative radicands under even roots require complex number treatment.`,
           `@academic[pitfall,aside:true,width:35%:Distributing a radical over addition
 Splitting $\\sqrt{36 + 64}$ like a product gives $\\sqrt{36} + \\sqrt{64} = 14$. The rule covers products only; the sum is added first: $\\sqrt{100} = 10$.
@@ -1236,6 +1231,8 @@ Splitting $\\sqrt{36 + 64}$ like a product gives $\\sqrt{36} + \\sqrt{64} = 14$.
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-radical-quotient-rule'} id="radical-quotient-rule" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
         ]
     },
     {
@@ -1244,6 +1241,8 @@ Splitting $\\sqrt{36 + 64}$ like a product gives $\\sqrt{36} + \\sqrt{64} = 14$.
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-rational-exponent-two-forms'} id="rational-exponent-two-forms" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule3,
           `@academic[punchline:Under a radical the exponent goes on top and the index below, and the root may be taken before or after the power.]@`,
         ]
     },
@@ -1253,6 +1252,8 @@ Splitting $\\sqrt{36 + 64}$ like a product gives $\\sqrt{36} + \\sqrt{64} = 14$.
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-nested-radicals'} id="nested-radicals" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule2,
         ]
     },
     {

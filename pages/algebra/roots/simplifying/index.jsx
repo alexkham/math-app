@@ -70,7 +70,15 @@ const simplestFormCriteria = {
   ] }],
 }
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/roots/simplifying')
 const keyWords = [
   "simplify radicals",
   "simplifying square roots",
@@ -459,11 +467,8 @@ The multiplier goes into both the numerator and the denominator, so the value of
     title: `Rationalizing Binomial Denominators`,
     content: `When the denominator is a sum or difference involving a square root, multiply by the conjugate.
 
-The conjugate of $a + \\sqrt{b}$ is $a - \\sqrt{b}$. Their product eliminates the radical:
-
-@academic[formula_callout:Rationalizing Binomial Denominators
-$$(a + \\sqrt{b})(a - \\sqrt{b}) = a^2 - b$$]@
-
+The conjugate of $a + \\sqrt{b}$ is $a - \\sqrt{b}$. Their product eliminates the radical:`,
+  contentAfterRule1: `
 This is the difference of squares pattern.
 
 @academic[formula_callout:Rationalizing Binomial Denominators
@@ -887,6 +892,7 @@ $$= \\sqrt{25x^4} \\cdot \\sqrt{2x} = 5x^2\\sqrt{2x}$$`],
 
 return {
   props: {
+    pageTheorems,
     combinedSimplifySteps,
     pitfallData,
     simplifyProcedure,
@@ -915,7 +921,9 @@ return {
    }
 
 // export default function SimplifyingPage({seoData,sectionsContent , introContent}) {
-export default function SimplifyingPage({ combinedSimplifySteps, pitfallData, simplifyProcedure,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function SimplifyingPage({ pageTheorems,  combinedSimplifySteps, pitfallData, simplifyProcedure,
   seoData,
   sectionsContent,
   introContent,
@@ -1093,6 +1101,8 @@ $$\\frac{5}{\\sqrt{3}} \\quad \\text{is not simplified — radical in denominato
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-radical-conjugate-product'} id="radical-conjugate-product" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule1,
           <div key={'unit-conjugateArea'} dangerouslySetInnerHTML={{ __html: demoUnits.conjugateArea }} />,
           `Multiplying by a + √b instead would add a cross term 2a√b and keep the radical.`,
           <DiagramFrame

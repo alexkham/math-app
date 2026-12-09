@@ -47,7 +47,15 @@ const skillsToLearn = {
   hub: { href: "/algebra/methods", label: "All algebra methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/powers/negative-exponents')
 const keyWords = [
   "negative exponents",
   "negative exponent rule",
@@ -281,11 +289,8 @@ Neither definition is a choice. Both are forced by the requirement that the quot
 
 obj2: {
   title: `The Zero Exponent`,
-  content: `For any nonzero $a$:
-
-@academic[formula_callout:The Zero Exponent
-$$a^0 = 1$$]@
-
+  content: `For any nonzero $a$:`,
+  contentAfterRule1: `
 The quotient rule provides one proof: $a^0 = a^{n-n} = \\frac{a^n}{a^n} = 1$. But the same conclusion emerges from a purely numerical pattern. The powers of $3$ descend by a factor of $3$ at each step: $3^3 = 27$, $3^2 = 9$, $3^1 = 3$. Continuing the pattern — dividing by $3$ each time — gives $3^0 = 1$. The same sequence works for any nonzero base: $5^0 = 1$, $(-7)^0 = 1$, $(0.01)^0 = 1$.
 
 The restriction $a \\neq 0$ is essential. The expression $0^0$ sits at the intersection of two conflicting patterns. Following $a^0 = 1$ suggests $0^0 = 1$. Following $0^n = 0$ suggests $0^0 = 0$. Since both patterns have equal claim and produce different answers, $0^0$ is left undefined — or, in certain contexts, assigned a value by convention depending on the application, most commonly $1$ in combinatorics and series.
@@ -366,12 +371,8 @@ obj4: {
   title: `Double Negatives and Reciprocals`,
   content: `The reciprocal interpretation extends cleanly to fractions and nested negatives.
 
-A negative exponent on a fraction inverts it:
-
-@academic[formula_callout:Negative Exponent Flip
-$$\\left(\\frac{a}{b}\\right)^{-n} = \\left(\\frac{b}{a}\\right)^n$$
-/algebra/formulas#negative_exponent_flip]@
-
+A negative exponent on a fraction inverts it:`,
+  contentAfterRule3: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
@@ -379,7 +380,8 @@ The expression $\\left(\\frac{2}{5}\\right)^{-3} = \\left(\\frac{5}{2}\\right)^3
 
 The case $n = 1$ gives the simplest form of the reciprocal: $a^{-1} = \\frac{1}{a}$. This notation appears throughout algebra and beyond — $a^{-1}$ is the standard way to write the multiplicative inverse of $a$.
 
-@academic[rule_corollary_plain:A negative exponent in the denominator moves the expression to the numerator. The fraction $\\frac{1}{a^{-n}}$ equals $a^n$, since taking the reciprocal of a reciprocal returns the original.]@
+`,
+  contentAfterRule2: `
 
 Similarly, $\\frac{a^{-2}}{b^{-3}} = \\frac{b^3}{a^2}$ — each negative exponent crosses the fraction bar and becomes positive.
 
@@ -405,7 +407,7 @@ Power of a power: $(a^{-2})^3$ should equal $a^{(-2)(3)} = a^{-6}$. Computing di
 
 This is the central point. Negative exponents were not defined by intuition or analogy — they were defined as the unique values that make the algebraic machinery work.
 
-@academic[rule_theorem_plain:Every law that held for [natural exponents](!/algebra/powers/natural-exponents) continues to hold for all integers, because the definition was engineered to guarantee exactly that.]@`,
+`,
   before: ``,
   after: ``,
   link: '',
@@ -705,6 +707,7 @@ $$= 4 \\cdot \\frac{1}{a^6} = \\frac{4}{a^6}$$`],
 
 return {
   props: {
+    pageTheorems,
     formulaSummaryData,
     pitfallData,
     conceptIntroFigures: {
@@ -731,7 +734,9 @@ return {
 
 // export default function NegativeExponentsPage({seoData,sectionsContent , introContent}) {
 
-export default function NegativeExponentsPage({ formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj1Table, obj5Table, summaryTable, faqQuestions, schemas, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function NegativeExponentsPage({ pageTheorems,  formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj1Table, obj5Table, summaryTable, faqQuestions, schemas, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -836,6 +841,8 @@ Reading the minus in $2^{-3}$ as a sign gives $-8$ or $-\\frac{1}{8}$. The minus
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-zero-exponent'} id="zero-exponent" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
         ]
     },
     {
@@ -876,6 +883,10 @@ Reading the minus in $2^{-3}$ as a sign gives $-8$ or $-\\frac{1}{8}$. The minus
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-negative-exponent-flip'} id="negative-exponent-flip" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule3,
+          <Theorem key={'thm-negative-exponent-in-denominator'} id="negative-exponent-in-denominator" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule2,
         ]
     },
 
@@ -886,6 +897,7 @@ Reading the minus in $2^{-3}$ as a sign gives $-8$ or $-\\frac{1}{8}$. The minus
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-laws-hold-for-integer-exponents'} id="laws-hold-for-integer-exponents" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrame
             key={'feature-matrix-negative-exponents-verifying-laws-still-matrix'}
             id="negative-exponents-verifying-laws-still-matrix"

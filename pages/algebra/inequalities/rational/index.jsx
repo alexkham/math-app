@@ -144,7 +144,15 @@ const il_rationalExamples = {
   }
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/inequalities/rational')
 const keyWords = [
   "rational inequalities",
   "solving rational inequalities",
@@ -399,8 +407,6 @@ Rational inequalities ask where a rational expression is positive, negative, or 
 
 The expression $\\frac{P(x)}{Q(x)}$ is a quotient of two [polynomials](!/algebra/polynomials).
 
-@academic[rule_plain:Its sign at any point where it is defined equals the sign of the product $P(x) \\cdot Q(x)$, because a fraction is positive when numerator and denominator share the same sign, and negative when they differ.]@
-
 This observation is what makes the sign chart — originally a tool for products — applicable to quotients as well.`,
     before: ``,
     after: ``,
@@ -415,7 +421,11 @@ Numerator zeros are values where $P(x) = 0$. At these points the rational expres
 
 Denominator zeros are values where $Q(x) = 0$.
 
-@academic[rule_plain:At these points the expression is undefined — division by zero has no value. These are never part of the solution set, regardless of the inequality symbol.]@
+@academic[fact,id:denominator-zeros-excluded:Zeros of the denominator are never solutions
+With $\\geq$, every boundary point seems to be included. Where the denominator is $0$ the fraction is undefined, so it is neither positive nor negative. These points are boundaries on the sign chart but are always left out, even with $\\geq$ or $\\leq$.
+---
+builton: Domain restriction | /algebra/definitions#domain_restriction
+summary: Where $Q(x) = 0$ the inequality has no value.]@
 
 Even for $\\frac{P(x)}{Q(x)} \\leq 0$, a denominator zero is excluded because the expression does not exist there.
 
@@ -553,7 +563,11 @@ To solve your own rational inequality with each step shown, use the [rational in
     title: `Connection to Rational Equations`,
     content: `[Rational equations](!/algebra/equations/rational) and rational inequalities begin with the same kind of expression — a quotient $\\frac{P(x)}{Q(x)}$ — but ask different questions, and therefore require different tools.
 
-@academic[rule_plain:A rational equation $\\frac{P(x)}{Q(x)} = 0$ asks where the expression equals zero. The answer depends only on the numerator: $P(x) = 0$ (with denominator zeros excluded).]@
+@academic[fact,id:fraction-zero-numerator:A fraction is zero only where its numerator is
+The denominator seems to matter as much as the numerator. A quotient is $0$ exactly when the top is $0$ and the bottom is not. The denominator only removes points; it never creates zeros.
+---
+builton: Rational expression | /algebra/definitions#rational_expression
+summary: $\\frac{P}{Q} = 0 \\iff P = 0$ and $Q \\neq 0$.]@
 
 The denominator determines the domain restrictions, but once those are enforced, only the numerator matters. Clearing the denominator by multiplying both sides is safe for equations because the target value is zero, and zero times anything is zero.
 
@@ -842,6 +856,7 @@ const schemas = {
 
 return {
   props: {
+    pageTheorems,
     standardFormSteps,
     pitfallData,
     demoUnits,
@@ -865,7 +880,9 @@ return {
   }
 }}
 
-export default function RationalInequalitiesPage({ standardFormSteps, pitfallData,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function RationalInequalitiesPage({ pageTheorems,  standardFormSteps, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -912,7 +929,7 @@ export default function RationalInequalitiesPage({ standardFormSteps, pitfallDat
           `A fraction's sign comes from both parts. A negative over a negative is positive, so wherever $x - 2$ and $x + 1$ are both negative, the fraction is positive even though the top is not. Recording the sign of each part on each piece of the line shows it in advance.`,
           ciTable('signsTable'),
           `The expression $\\frac{P(x)}{Q(x)}$ is a quotient of two [polynomials](!/algebra/polynomials).`,
-          `@academic[rule_plain:Its sign at any point where it is defined equals the sign of the product $P(x) \\cdot Q(x)$, because a fraction is positive when numerator and denominator share the same sign, and negative when they differ.]@`,
+          `Its sign at any point where it is defined equals the sign of the product $P(x) \\cdot Q(x)$, because a fraction is positive when numerator and denominator share the same sign, and negative when they differ.`,
           `This observation is what makes the sign chart — originally a tool for products — applicable to quotients as well.`,
         ],
       },
@@ -963,6 +980,7 @@ $$\\frac{x - 2}{x + 1} > 0$$]@`,
         link:sectionsContent.obj1.link,
         content:[
           <ConceptIntro key={'obj1-intro'} data={conceptIntro} />,
+          <Theorem key={'thm-rational-sign-as-product'} id="rational-sign-as-product" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
 

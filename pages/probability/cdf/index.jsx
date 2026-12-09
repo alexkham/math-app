@@ -735,7 +735,16 @@ const skillsToLearn = {
   hub: { href: "/probability/methods", label: "All probability methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/probability/cdf')
 
   const keyWords = [
     'cumulative distribution function',
@@ -1161,20 +1170,8 @@ The cumulative distribution function obeys several fundamental properties that f
   As $x \\to -\\infty$, $F_X(x) \\to 0$.  
   As $x \\to +\\infty$, $F_X(x) \\to 1$.
 
-Stated formally:
-
-@academic[formula_callout:CDF Limits at Infinity
-$$\\lim_{x \\to -\\infty} F_X(x) = 0, \\qquad \\lim_{x \\to +\\infty} F_X(x) = 1$$
-/probability/formulas#cdf_limits_at_infinity]@
-
-@academic[formula_callout:CDF Monotonicity
-$$x_1 \\leq x_2 \\implies F_X(x_1) \\leq F_X(x_2)$$
-/probability/formulas#cdf_monotonicity]@
-
-@academic[formula_callout:CDF Right-continuity
-$$\\lim_{y \\to x^+} F_X(y) = F_X(x)$$
-/probability/formulas#cdf_right-continuity]@
-
+Stated formally:`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -1197,12 +1194,8 @@ For a discrete random variable, probability is concentrated at specific values. 
 
 In this case, the CDF is a step function. Each jump corresponds to a value the random variable can take, and the size of the jump equals the probability assigned to that value.
 
-Formally, the CDF adds up the probabilities of all values up to $x$:
-
-@academic[formula_callout:CDF from PMF
-$$F_X(x) = \\sum_{k \\leq x} p_X(k)$$
-/probability/formulas#cdf_from_pmf]@
-
+Formally, the CDF adds up the probabilities of all values up to $x$:`,
+  contentAfterRule4: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -1225,20 +1218,13 @@ For a continuous random variable, probability is spread smoothly over intervals 
 
 In this setting, the CDF describes how probability accumulates as the value grows along the real line. The slope of this accumulation is captured by the probability density function, which indicates how rapidly probability is building at each point.
 
-In symbols, the CDF accumulates the density, and the density is the slope of the CDF:
-
-@academic[formula_callout:CDF from PDF
-$$F_X(x) = \\int_{-\\infty}^{x} f_X(t)\\,dt$$
-/probability/formulas#cdf_from_pdf]@
-
-@academic[formula_callout:PDF as CDF Derivative
-$$f_X(x) = \\frac{d}{dx} F_X(x)$$
-/probability/formulas#pdf_as_cdf_derivative]@
-
+In symbols, the CDF accumulates the density, and the density is the slope of the CDF:`,
+  contentAfterRule5: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
-@academic[rule_corollary_plain:A key consequence is that a continuous random variable assigns zero probability to any single exact value.]@
+`,
+  contentAfterRule5AfterRule6: `
 
 @academic[pitfall,aside:true,width:35%:Reading the density as a probability
 For $X$ uniform on $[0, \\frac{1}{2}]$ the density is $f_X(x) = 2$, and taking $f_X(\\frac{1}{4}) = 2$ as $P(X \\le \\frac{1}{4})$ gives a probability above $1$. The CDF gives it: $F_X(\\frac{1}{4}) = 2 \\cdot \\frac{1}{4} = \\frac{1}{2}$.
@@ -1271,12 +1257,8 @@ This is one reason the CDF is more general than the PMF or PDF. Even when neithe
       content:`
 One of the main advantages of the cumulative distribution function is that it allows probabilities to be computed directly from differences of values.
 
-For any two numbers $a < b$, the probability that the random variable lies between them is obtained by subtracting accumulated probabilities:
-
-@academic[formula_callout:Probability of Interval via CDF
-$$P(a < X \\le b) = F_X(b) - F_X(a)$$
-/probability/formulas#probability_of_interval_via_cdf]@
-
+For any two numbers $a < b$, the probability that the random variable lies between them is obtained by subtracting accumulated probabilities:`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -1288,12 +1270,8 @@ For a fair die, writing $P(2 \\le X \\le 4) = F_X(4) - F_X(2) = \\frac{4}{6} - \
 
 For a discrete variable, the interval in the formula has to match the interval in the question exactly. The left side is open at $a$ and closed at $b$, and the difference on the right reproduces precisely that: the mass sitting at $b$ is counted, the mass sitting at $a$ is not. Questions are phrased with every combination of $<$ and $\\le$, so each one is matched to this shape before any value of $F_X$ is read.
 
-For a continuous random variable the same probability is the area under the density:
-
-@academic[formula_callout:Probability of Interval Continuous
-$$P(a \\leq X \\leq b) = \\int_{a}^{b} f_X(x)\\,dx$$
-/probability/formulas#probability_of_interval_continuous]@
-
+For a continuous random variable the same probability is the area under the density:`,
+  contentAfterRule2AfterRule7: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -1363,7 +1341,8 @@ Finally, it is easy to forget that every valid CDF must satisfy basic properties
     matters:{
       title:`Why the CDF Matters`,
       content:`
-@academic[rule_theorem_plain:The cumulative distribution function fully characterizes the distribution of a [random variable](!/probability/random-variables). Knowing the CDF is enough to recover all probability statements about the variable.]@
+`,
+  contentAfterRule3: `
 
 It provides a single framework that works for [discrete](!/probability/distributions/discrete), [continuous](!/probability/distributions/continuous), and mixed distributions. This makes it a central object in probability theory and a natural bridge between different types of models.
 
@@ -1544,6 +1523,7 @@ $$= \\frac{4}{6} - \\frac{1}{6} = \\frac{1}{2}$$`],
   }
   return {
     props: {
+      pageTheorems,
     gsFigures,
     formulaSummaryData,
     pitfallData,
@@ -1568,7 +1548,9 @@ $$= \\frac{4}{6} - \\frac{1}{6} = \\frac{1}{2}$$`],
   }
 }
 
-export default function PageTemplate({ gsFigures, formulaSummaryData, pitfallData,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+
+export default function PageTemplate({ pageTheorems,  gsFigures, formulaSummaryData, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -1708,6 +1690,8 @@ export default function PageTemplate({ gsFigures, formulaSummaryData, pitfallDat
         link:'',
         content:[
             sectionsContent.properties.content,
+            <Theorem key={'thm-cdf-properties'} id="cdf-properties" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+            sectionsContent.properties.contentAfterRule1,
             <DiagramFrame
               key={'feature-matrix-cdf-key-properties-cdf-matrix'}
               id="cdf-key-properties-cdf-matrix"
@@ -1726,6 +1710,8 @@ export default function PageTemplate({ gsFigures, formulaSummaryData, pitfallDat
         link:'',
         content:[
             sectionsContent.discrete.content,
+            <Theorem key={'thm-cdf-from-pmf'} id="cdf-from-pmf" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+            sectionsContent.discrete.contentAfterRule4,
                   <div key={'unit-u_discrete_0'} dangerouslySetInnerHTML={{ __html: demoUnits.u_discrete_0 }} />,
           `Continuous variables give a very different picture.`,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to find the CDF from a PMF](!/probability/random-variables/methods/pmf-to-cdf) →@`,
@@ -1737,6 +1723,10 @@ export default function PageTemplate({ gsFigures, formulaSummaryData, pitfallDat
         link:'',
         content:[
             sectionsContent.continuous.content,
+            <Theorem key={'thm-cdf-pdf-relation'} id="cdf-pdf-relation" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+            sectionsContent.continuous.contentAfterRule5,
+            <Theorem key={'thm-continuous-point-probability-zero'} id="continuous-point-probability-zero" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+            sectionsContent.continuous.contentAfterRule5AfterRule6,
                   <div key={'unit-u_continuous_1'} dangerouslySetInnerHTML={{ __html: demoUnits.u_continuous_1 }} />,
           `Mixed distributions combine both behaviours.`,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to find the CDF from a PDF](!/probability/random-variables/methods/pdf-to-cdf) →@`,
@@ -1758,6 +1748,10 @@ export default function PageTemplate({ gsFigures, formulaSummaryData, pitfallDat
         link:'',
         content:[
             sectionsContent.using.content,
+            <Theorem key={'thm-cdf-interval'} id="cdf-interval" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+            sectionsContent.using.contentAfterRule2,
+            <Theorem key={'thm-pdf-interval-probability'} id="pdf-interval-probability" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+            sectionsContent.using.contentAfterRule2AfterRule7,
                   <div key={'unit-u_using_2'} dangerouslySetInnerHTML={{ __html: demoUnits.u_using_2 }} />,
           `The comparison with the PMF and PDF makes this role precise.`,
         ]
@@ -1840,6 +1834,8 @@ export default function PageTemplate({ gsFigures, formulaSummaryData, pitfallDat
         link:'',
         content:[
             sectionsContent.matters.content,
+            <Theorem key={'thm-cdf-determines-distribution'} id="cdf-determines-distribution" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+            sectionsContent.matters.contentAfterRule3,
         ]
     },
     {

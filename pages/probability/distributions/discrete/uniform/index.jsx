@@ -922,7 +922,16 @@ const skillsToLearn = {
   hub: { href: "/probability/distributions/methods", label: "All distribution methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/probability/distributions/discrete/uniform')
 
   const keyWords = [
     'discrete uniform distribution',
@@ -1209,12 +1218,8 @@ $$E[X] = \\sum_{x} x \\cdot P(X = x)$$
 
 For the **discrete uniform distribution**, we apply this general formula to the specific probability mass function of this distribution.
 
-### Formula
-
-@academic[formula_callout:Discrete Uniform Mean
-$$E[X] = \\frac{a + b}{2}$$
-/probability/formulas#discrete_uniform_mean]@
-
+### Formula`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -1237,7 +1242,8 @@ $$\\sum_{x=a}^{b} x = \\frac{(b - a + 1)(a + b)}{2}$$]@
 Substituting back:
 
 @academic[formula_callout:Expected Value (Mean)
-$$E[X] = \\frac{1}{b - a + 1} \\cdot \\frac{(b - a + 1)(a + b)}{2} = \\frac{a + b}{2}$$]@`,
+$$E[X] = \\frac{1}{b - a + 1} \\cdot \\frac{(b - a + 1)(a + b)}{2} = \\frac{a + b}{2}$$]@
+`,
   afterProof: `The result $E[X] = \\frac{a + b}{2}$ captures the symmetry of the uniform distribution: the expected value is simply the midpoint between the minimum and maximum values. Since all outcomes are equally likely, the average naturally falls at the center of the range.
 
 ### Example
@@ -1274,12 +1280,8 @@ $$\\mathrm{Var}(X) = \\mathbb{E}[X^2] - \\mu^2$$]@
 
 For the **discrete uniform distribution**, we apply this formula to derive the variance.
 
-### Formula
-
-@academic[formula_callout:Discrete Uniform Variance
-$$\\mathrm{Var}(X) = \\frac{(b - a + 1)^2 - 1}{12}$$
-/probability/formulas#discrete_uniform_variance]@
-
+### Formula`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -1303,7 +1305,8 @@ Using the formula for sum of squares: $\\sum_{x=a}^{b} x^2 = \\frac{(b - a + 1)(
 After algebraic manipulation:
 
 @academic[formula_callout:Variance and Standard Deviation
-$$\\mathrm{Var}(X) = \\mathbb{E}[X^2] - \\mu^2 = \\frac{(b - a + 1)^2 - 1}{12}$$]@`,
+$$\\mathrm{Var}(X) = \\mathbb{E}[X^2] - \\mu^2 = \\frac{(b - a + 1)^2 - 1}{12}$$]@
+`,
   afterProof: `The result shows that variance depends on the range width $(b - a + 1)$ squared. A wider range of equally likely values produces higher variance. The formula is symmetric and increases quadratically with the spread between $a$ and $b$.
 
 ### Standard Deviation
@@ -1340,7 +1343,11 @@ The [mode](!/probability/mode) is the value of $k$ with the highest probabilityâ
 
 For the discrete uniform distribution, all values have equal probability, so:
 
-@academic[rule_plain:**Every value in the range** $\\{a, a+1, a+2, \\ldots, b\\}$ **is a mode**]@
+@academic[fact,id:discrete-uniform-every-value-mode:Every value is a mode
+Every distribution seems to have one most likely value. The mode is the most likely value. When all values have the same probability $\\frac{1}{n}$, there is no single peak, and each of them is a mode.
+---
+builton: Mode | /probability/definitions#mode
+summary: All values are equally likely, so all are modes.]@
 
 The distribution is multimodal with $b - a + 1$ modes.
 
@@ -1848,6 +1855,7 @@ $$= \\frac{35}{12} \\approx 2.917$$`],
 
    return {
       props:{
+        pageTheorems,
     proofStepsData2,
     proofStepsData,
     formulaSummaryData,
@@ -1872,7 +1880,9 @@ $$= \\frac{35}{12} \\approx 2.917$$`],
     }
    }
 
-export default function DiscreteUniformDistributionPage({ proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+
+export default function DiscreteUniformDistributionPage({ pageTheorems,  proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -2047,6 +2057,8 @@ export default function DiscreteUniformDistributionPage({ proofStepsData2, proof
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-discrete-uniform-mean'} id="discrete-uniform-mean" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule1,
           <DiagramFrame
             key={'proof-steps-discrete-uniform-mean-steps'}
             id="discrete-uniform-mean-steps"
@@ -2067,6 +2079,8 @@ export default function DiscreteUniformDistributionPage({ proofStepsData2, proof
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-discrete-uniform-variance'} id="discrete-uniform-variance" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule2,
           <DiagramFrame
             key={'proof-steps-discrete-uniform-variance-steps'}
             id="discrete-uniform-variance-steps"

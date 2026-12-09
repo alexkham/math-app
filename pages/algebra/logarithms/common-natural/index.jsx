@@ -52,7 +52,15 @@ const skillsToLearn = {
   hub: { href: "/algebra/methods", label: "All algebra methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/logarithms/common-natural')
 const keyWords = [
   "common logarithm",
   "natural logarithm",
@@ -286,7 +294,8 @@ Historically, common logarithms enabled calculation before electronic computers.
 
 The number $e$ is not chosen arbitrarily. It emerges from the study of continuous growth: if a quantity grows at a rate proportional to its current size, $e$ appears in the formula describing that growth. Compound interest computed with infinitely many compounding periods, radioactive decay, population dynamics — all involve $e$ naturally.
 
-@academic[rule_theorem_plain:In calculus, $e$ has a unique property: the derivative of $e^x$ is $e^x$ itself. No other base produces this self-replicating behavior under differentiation. The natural logarithm inherits a corresponding property: the derivative of $\\ln(x)$ is $1/x$, the simplest possible form.]@
+`,
+  contentAfterRule2: `
 
 The values $\\ln(1) = 0$ and $\\ln(e) = 1$ follow from the general [properties](!/algebra/logarithms/properties). Additional reference points: $\\ln(2) \\approx 0.693$, $\\ln(10) \\approx 2.303$. These approximations appear frequently in applications.`,
     before: ``,
@@ -355,12 +364,8 @@ Either way, the answer is a fraction with one logarithm above the bar and anothe
   },
   obj6: {
     title: `Converting Between Bases`,
-    content: `The change of base formula from [logarithm rules](!/algebra/logarithms/rules) enables conversion between common and natural logarithms:
-
-@academic[formula_callout:Change of Base Formula
-$$\\log_a(x) = \\frac{\\log_b(x)}{\\log_b(a)}$$
-/algebra/formulas#change_of_base_formula]@
-
+    content: `The change of base formula from [logarithm rules](!/algebra/logarithms/rules) enables conversion between common and natural logarithms:`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
@@ -402,7 +407,11 @@ Both pass through $(1, 0)$ — all logarithms satisfy $\\log_a(1) = 0$. The comm
 
 Since $e < 10$, the natural logarithm reaches $1$ at a smaller input value. This makes $\\ln(x)$ grow faster initially and appear steeper for small $x$.
 
-@academic[rule_plain:For any positive $x > 1$, $\\ln(x) > \\log(x)$ because the natural logarithm uses a smaller base.]@
+@academic[fact,id:ln-bigger-than-log:ln x is bigger than log x for x > 1
+$\\ln$ and $\\log$ look like two names for one kind of function. $\\ln x = \\log x \\cdot \\ln 10 \\approx 2.303\\log x$ by change of base, and $\\log x > 0$ for $x > 1$. A smaller base needs a bigger exponent to reach the same number.
+---
+builton: Natural logarithm | /algebra/definitions#natural_logarithm
+summary: $\\ln x > \\log x$ for $x > 1$.]@
 
 @academic[pitfall,aside:true,width:35%:Dividing by ln 10 instead of multiplying
 Converting $\\log(100) = 2$ to natural log as $\\frac{2}{2.303} \\approx 0.868$ makes $\\ln(100)$ smaller than $\\log(100)$. The factor multiplies: $\\ln(100) \\approx 2 \\cdot 2.303 \\approx 4.605$.
@@ -631,6 +640,7 @@ $$= \\frac{\\ln(10)}{\\ln(2)} \\approx \\frac{2.303}{0.693} \\approx 3.322$$`],
 
 return {
   props: {
+    pageTheorems,
       commonVsNaturalWhen, logVsLnBridge,
     pitfallData,
     sectionsContent,
@@ -656,7 +666,9 @@ return {
 // export default function PageTemplate({seoData,sectionsContent , introContent}) {
 const compareTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' }
 
-export default function PageTemplate({commonVsNaturalWhen, logVsLnBridge,  pitfallData,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function PageTemplate({ pageTheorems, commonVsNaturalWhen, logVsLnBridge,  pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -777,6 +789,8 @@ export default function PageTemplate({commonVsNaturalWhen, logVsLnBridge,  pitfa
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-derivative-exp'} id="derivative-exp" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule2,
         ]
     },
     {
@@ -837,6 +851,8 @@ export default function PageTemplate({commonVsNaturalWhen, logVsLnBridge,  pitfa
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-change-of-base'} id="change-of-base" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule1,
         ]
     },
     {

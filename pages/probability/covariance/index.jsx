@@ -951,7 +951,16 @@ const skillsToLearn = {
   hub: { href: "/probability/methods", label: "All probability methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/probability/covariance')
 
   const keyWords = [
     "covariance",
@@ -1262,8 +1271,8 @@ variables deviate from their averages.
     obj4:{
       title:`Covariance and Independence`,
       content:`
-@academic[rule_theorem_plain:If two [random variables](!/probability/random-variables) are independent, their joint behavior separates into two
-unrelated components. As a result, their covariance evaluates to zero.]@
+`,
+  contentAfterRule1: `
 
 The converse does not hold. A covariance value of zero does not rule out dependence.
 Two variables may exhibit structured relationships that covariance does not capture.
@@ -1376,12 +1385,8 @@ Correlation rescales covariance by the two standard deviations, and its value al
 
 @academic[formula_callout:Correlation Coefficient Definition
 $$\\rho_{XY} = \\frac{\\operatorname{Cov}(X, Y)}{\\sigma_X\\,\\sigma_Y}$$
-/probability/formulas#correlation_coefficient_definition]@
-
-@academic[formula_callout:Correlation Bounds
-$$-1 \\leq \\rho_{XY} \\leq 1$$
-/probability/formulas#correlation_bounds]@
-
+/probability/formulas#correlation_coefficient_definition]@`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -1642,6 +1647,7 @@ $$\\rho_{XY} = \\frac{3}{2 \\cdot 3} = 0.5$$`],
 
   return {
     props: {
+      pageTheorems,
     formulaSummaryData,
     pitfallData,
       sectionsContent,
@@ -1668,7 +1674,9 @@ const siteTheme = {
   panelSoft: '#eff6ff', panelSofter: '#f8fafc',
 }
 
-export default function CovariancePage({ formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, covarianceSignCases, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+
+export default function CovariancePage({ pageTheorems,  formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, covarianceSignCases, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1717,9 +1725,11 @@ of two [random variables](!/probability/random-variables).`,
           `Formally, covariance is the average product of the two deviations from the means:`,
           `@academic[formula_callout:Covariance Definition
 $$\\operatorname{Cov}(X, Y) = E\\!\\left[(X - \\mu_X)(Y - \\mu_Y)\\right]$$
-/probability/formulas#covariance_definition]@`,
+/probability/formulas#covariance_definition]@
+`,
           `@academic[formulas_link:Browse all probability formulas
-/probability/formulas]@`,
+/probability/formulas]@
+`,
         ],
         footer: `So for the four equally likely students, $\\operatorname{Cov}(X, Y) = 13.75$ hour-points.`,
       },
@@ -1795,6 +1805,8 @@ $$\\operatorname{Cov}(X, Y) = E\\!\\left[(X - \\mu_X)(Y - \\mu_Y)\\right]$$
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-independent-zero-covariance'} id="independent-zero-covariance" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule1,
           <div key={'unit-zeroCov'} dangerouslySetInnerHTML={{ __html: demoUnits.zeroCov }} />,
           `So independence implies zero covariance, but zero covariance does not imply independence.`,
         ]
@@ -1840,17 +1852,14 @@ $$\\operatorname{Cov}(X, Y) = E\\!\\left[(X - \\mu_X)(Y - \\mu_Y)\\right]$$
           `
 Three identities describe how covariance is computed and how it behaves:
 
-@academic[formula_callout:Covariance Computational Formula
-$$\\operatorname{Cov}(X, Y) = E[XY] - E[X]\\,E[Y]$$
-/probability/formulas#covariance_computational_formula]@
+`,
+          <Theorem key={'thm-covariance-computational'} id="covariance-computational" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+`
 
-@academic[formula_callout:Covariance Self-Identity
-$$\\operatorname{Cov}(X, X) = \\operatorname{Var}(X)$$
-/probability/formulas#covariance_self-identity]@
+`,
+          <Theorem key={'thm-covariance-bilinear'} id="covariance-bilinear" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+`
 
-@academic[formula_callout:Covariance Bilinearity
-$$\\operatorname{Cov}(aX + b,\\; cY + d) = ac\\,\\operatorname{Cov}(X, Y)$$
-/probability/formulas#covariance_bilinearity]@
 
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
@@ -1871,6 +1880,8 @@ The two terms are built from different information: one keeps track of which val
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-correlation-bounds'} id="correlation-bounds" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule2,
         ]
     },
     {

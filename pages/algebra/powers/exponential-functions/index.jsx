@@ -59,7 +59,15 @@ const skillsToLearn = {
   hub: { href: "/algebra/methods", label: "All algebra methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/powers/exponential-functions')
 
   const keyWords = [
   "exponential function",
@@ -400,7 +408,8 @@ When $a > 1$, the function grows. For large negative values of $x$, $a^x$ is clo
 
 When $0 < a < 1$, the function decays. The curve is a mirror image — high on the left, passing through $(0, 1)$, and falling toward zero on the right. Each step to the right multiplies by a fraction, shrinking the output.
 
-@academic[rule_corollary_plain:The point $(0, 1)$ lies on every exponential graph, regardless of the base. This is a direct consequence of the [zero exponent rule](!/algebra/powers/zero-powers): $a^0 = 1$ for any positive $a$.]@
+`,
+  contentAfterRule1: `
 
 The larger the base (when $a > 1$), the steeper the growth. The function $10^x$ rises far more aggressively than $2^x$. The closer the base is to $1$ from either side, the flatter the curve — $1.01^x$ grows, but barely.
 
@@ -776,6 +785,7 @@ $$2^{-3} = 2 \\cdot (-3) = -6$$`],
 
 return {
   props:{
+    pageTheorems,
     pitfallData,
     sectionsContent,
     introContent,
@@ -799,7 +809,9 @@ return {
    }
 
 // export default function ExponentialFunctionsPage({seoData,sectionsContent , introContent}) {
-export default function ExponentialFunctionsPage({ pitfallData,seoData, sectionsContent, introContent, obj2Table, obj3Table, obj4Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function ExponentialFunctionsPage({ pageTheorems,  pitfallData,seoData, sectionsContent, introContent, obj2Table, obj3Table, obj4Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -919,6 +931,8 @@ export default function ExponentialFunctionsPage({ pitfallData,seoData, sections
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-exponential-passes-0-1'} id="exponential-passes-0-1" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
           <DiagramFrame
             key={'feature-matrix-exponential-functions-basic-shape-matrix'}
             id="exponential-functions-basic-shape-matrix"

@@ -1183,7 +1183,16 @@ const skillsToLearn = {
   hub: { href: "/probability/distributions/methods", label: "All distribution methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/probability/distributions/continuous/normal')
 
   const keyWords = [
     'normal distribution',
@@ -1505,12 +1514,8 @@ $$E[X] = \\int_{-\\infty}^{\\infty} x \\cdot f(x) \\, dx$$
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
-### Formula
-
-@academic[formula_callout:Normal Mean
-$$E[X] = \\mu$$
-/probability/formulas#normal_mean]@
-
+### Formula`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -1573,12 +1578,8 @@ $$\\mathrm{Var}(X) = \\mathbb{E}[X^2] - \\mu^2$$]@
 
 For the **normal distribution**, this calculation yields a direct relationship with the distribution parameter.
 
-### Formula
-
-@academic[formula_callout:Normal Variance
-$$\\mathrm{Var}(X) = \\sigma^2$$
-/probability/formulas#normal_variance]@
-
+### Formula`,
+  contentAfterRule3: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -1831,8 +1832,8 @@ The normal distribution appears throughout nature and human activity whenever ma
 
 ### Why It Appears
 
-@academic[rule_theorem:Central Limit Theorem
-The [Central Limit Theorem](!/probability/central-limit-theorem) explains why the normal distribution is ubiquitous: when many independent random effects add together, their sum tends toward normal regardless of the individual distributions.]@
+`,
+  contentAfterRule1: `
 
 This makes it the natural model for aggregate phenomena.
 
@@ -1875,12 +1876,8 @@ $$f(z) = \\frac{1}{\\sqrt{2\\pi}} e^{-\\frac{z^2}{2}}$$
 
 The factor $\\frac{1}{\\sqrt{2\\pi}}$ in front has a single job: it is the reciprocal of the area under the bare curve $e^{-z^2/2}$, so that the total comes out as exactly 1. That area cannot be found the usual way, because $e^{-z^2/2}$ has no antiderivative made of ordinary functions. The value of the constant, $\\pi$ included, has to be reached by another route.
 
-Any normal random variable $X \\sim N(\\mu, \\sigma^2)$ can be standardized:
-
-@academic[formula_callout:Normal Standardization
-$$Z = \\frac{X - \\mu}{\\sigma} \\sim N(0, 1)$$
-/probability/formulas#normal_standardization]@
-
+Any normal random variable $X \\sim N(\\mu, \\sigma^2)$ can be standardized:`,
+  contentAfterRule4: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -1985,9 +1982,6 @@ The tails are "thin"—extreme values are increasingly rare. This is lighter tha
 **Standardization:**
 Every normal variable converts to the standard normal by subtracting its mean and dividing by its standard deviation:
 
-@academic[formula_callout:Normal Standardization
-$$Z = \\frac{X - \\mu}{\\sigma} \\sim N(0, 1)$$
-/probability/formulas#normal_standardization]@
 
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
@@ -1995,9 +1989,6 @@ $$Z = \\frac{X - \\mu}{\\sigma} \\sim N(0, 1)$$
 **Closure Under Linear Transformation:**
 If $X \\sim N(\\mu, \\sigma^2)$, then for constants $a$ and $b$:
 
-@academic[formula_callout:Normal Linear Transform
-$$aX + b \\sim N(a\\mu + b, a^2\\sigma^2)$$
-/probability/formulas#normal_linear_transform]@
 
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
@@ -2009,12 +2000,8 @@ For $X \\sim N(20, 2^2)$ in degrees Celsius and $Y = 1.8X + 32$, multiplying the
 Adding $b$ slides the bell along the axis without changing its width. Multiplying by $a$ stretches every distance from the mean by the factor $|a|$, as when temperatures in degrees Celsius are converted to degrees Fahrenheit with $a = 1.8$ and $b = 32$.
 
 **Closure Under Addition:**
-If $X_1 \\sim N(\\mu_1, \\sigma_1^2)$ and $X_2 \\sim N(\\mu_2, \\sigma_2^2)$ are independent:
-
-@academic[formula_callout:Sum of Independent Normals
-$$X_1 + X_2 \\sim N(\\mu_1 + \\mu_2, \\sigma_1^2 + \\sigma_2^2)$$
-/probability/formulas#sum_of_independent_normals]@
-
+If $X_1 \\sim N(\\mu_1, \\sigma_1^2)$ and $X_2 \\sim N(\\mu_2, \\sigma_2^2)$ are independent:`,
+  contentAfterRule5: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -2070,11 +2057,8 @@ The normal distribution is where many other distributions end up, and where seve
 
 ### Binomial and Poisson: counts that turn normal
 
-A [binomial](!/probability/distributions/discrete/binomial) count with many trials and a [Poisson](!/probability/distributions/discrete/poisson) count with a large rate both take the bell shape. Each is a sum of many small independent pieces, so the [central limit theorem](!/probability/central-limit-theorem) applies, and the matching normal has the same mean and variance as the count:
-
-@academic[formula_callout:Related Distributions
-$$\\operatorname{Bin}(n, p) \\approx N(np,\\ np(1-p)), \\qquad \\operatorname{Pois}(\\lambda) \\approx N(\\lambda,\\ \\lambda)$$]@
-
+A [binomial](!/probability/distributions/discrete/binomial) count with many trials and a [Poisson](!/probability/distributions/discrete/poisson) count with a large rate both take the bell shape. Each is a sum of many small independent pieces, so the [central limit theorem](!/probability/central-limit-theorem) applies, and the matching normal has the same mean and variance as the count:`,
+  contentAfterRule6: `
 The binomial fit is good when $np$ and $n(1-p)$ are both at least $10$, the Poisson fit when $\\lambda$ is about $20$ or more. For $100$ fair coin flips the count of heads is close to $N(50, 25)$, so about $95\\%$ of the time it lands between $40$ and $60$.
 
 ### Chi-squared: squares of standard normals
@@ -2485,6 +2469,7 @@ $$= 12.96$$`, `So $\\sigma_Y = 3.6$ and $Y \\sim N(68, 3.6^2)$.`],
 
    return {
       props:{
+        pageTheorems,
     specialCasesData,
     proofStepsData2,
     proofStepsData,
@@ -2509,7 +2494,9 @@ $$= 12.96$$`, `So $\\sigma_Y = 3.6$ and $Y \\sim N(68, 3.6^2)$.`],
     }
    }
 
-export default function NormalDistributionPage({ specialCasesData, proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+
+export default function NormalDistributionPage({ pageTheorems,  specialCasesData, proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -2678,6 +2665,8 @@ export default function NormalDistributionPage({ specialCasesData, proofStepsDat
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-normal-mean'} id="normal-mean" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule2,
           <DiagramFrame
             key={'proof-steps-normal-mean-steps'}
             id="normal-mean-steps"
@@ -2698,6 +2687,8 @@ export default function NormalDistributionPage({ specialCasesData, proofStepsDat
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-normal-variance'} id="normal-variance" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule3,
           <DiagramFrame
             key={'proof-steps-normal-variance-steps'}
             id="normal-variance-steps"
@@ -2737,6 +2728,8 @@ export default function NormalDistributionPage({ specialCasesData, proofStepsDat
         link:sectionsContent.obj12.link,
         content:[
           sectionsContent.obj12.content,
+          <Theorem key={'thm-central-limit-theorem'} id="central-limit-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj12.contentAfterRule1,
           <DiagramFrame
             key={'four-sides-normal-common-applications'}
             id="normal-common-applications"
@@ -2766,6 +2759,8 @@ export default function NormalDistributionPage({ specialCasesData, proofStepsDat
         link:sectionsContent.obj14.link,
         content:[
           sectionsContent.obj14.content,
+          <Theorem key={'thm-normal-standardization'} id="normal-standardization" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj14.contentAfterRule4,
           <DiagramFrame
             key={'special-cases-normal-parameter-special-cases'}
             id="normal-parameter-special-cases"
@@ -2786,6 +2781,8 @@ export default function NormalDistributionPage({ specialCasesData, proofStepsDat
         link:sectionsContent.obj15.link,
         content:[
           sectionsContent.obj15.content,
+          <Theorem key={'thm-sum-of-independent-normals'} id="sum-of-independent-normals" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj15.contentAfterRule5,
         ]
     },
     {
@@ -2794,6 +2791,8 @@ export default function NormalDistributionPage({ specialCasesData, proofStepsDat
         link:sectionsContent.obj16.link,
         content:[
           sectionsContent.obj16.content,
+          <Theorem key={'thm-normal-approximation-binomial'} id="normal-approximation-binomial" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj16.contentAfterRule6,
           <DiagramFrame
             key={'concept-map-normal-related-distributions'}
             id="normal-related-distributions"

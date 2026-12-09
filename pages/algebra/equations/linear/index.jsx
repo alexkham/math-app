@@ -75,7 +75,15 @@ const skillsToLearn = {
   hub: { href: "/algebra/equations/methods", label: "All equation methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/equations/linear')
 const keyWords = [
   "linear equations",
   "solving linear equations",
@@ -315,7 +323,7 @@ Not every linear equation arrives in standard form. The equation $3x - 7 = 2x + 
 
 The solution is immediate from standard form. Subtracting $b$ and dividing by $a$ gives $x = -\\frac{b}{a}$.
 
-@academic[rule_theorem_plain:This single value is the only solution, and it always exists when $a \\neq 0$. Linear equations never produce two solutions, infinitely many solutions, or no solutions — as long as the coefficient of $x$ is genuinely nonzero.]@`,
+`,
     before: ``,
     after: ``,
     link: '',
@@ -325,13 +333,10 @@ The solution is immediate from standard form. Subtracting $b$ and dividing by $a
     title: `Properties of Equality`,
     content: `Solving a linear equation means transforming it into an equivalent equation where the variable stands alone. Two properties of equality make this possible, and they are the only tools required.
 
-@academic[rule:Addition property
-The addition property states that adding or subtracting the same quantity on both sides of an equation produces an equivalent equation.]@
+`,
+  contentAfterRule1: `
 
 If $x + 5 = 12$, then subtracting $5$ from both sides gives $x = 7$. The solution set has not changed — it has only become visible. This property works because equality is preserved when identical operations are applied symmetrically.
-
-@academic[rule:Multiplication property
-The multiplication property states that multiplying or dividing both sides by any nonzero constant also produces an equivalent equation.]@
 
 If $3x = 21$, then dividing both sides by $3$ gives $x = 7$. The restriction to nonzero multipliers is critical: multiplying both sides by zero collapses every equation to $0 = 0$, destroying all information about the original solution.
 
@@ -432,7 +437,11 @@ The multiplication by $12$ is valid because $12$ is a nonzero constant — it do
 
 A crucial distinction separates these equations from [rational equations](!/algebra/equations/rational).
 
-@academic[rule_plain:When the denominators are numerical constants (like $3$, $4$, $12$), clearing them is safe and changes nothing about the solution set. When the variable itself appears in a denominator, the equation is no longer linear — it is rational, and clearing that denominator introduces domain restrictions and the possibility of extraneous solutions.]@`,
+@academic[fact,id:clearing-numeric-denominators-safe:Clearing number denominators is safe
+Clearing fractions in rational equations can add false solutions, so it might seem risky here too. Multiplying both sides by the common denominator, a nonzero number, gives an equivalent equation. Only denominators containing the variable can create extraneous solutions.
+---
+builton: Equivalent equations | /algebra/definitions#equivalent_equations
+summary: Multiplying by a nonzero number keeps the solutions.]@`,
     before: ``,
     after: ``,
     link: '',
@@ -476,7 +485,12 @@ A contradiction arises when simplification eliminates the variable and leaves a 
 @academic[example:Example
 The equation $3(x + 1) = 3x + 8$ distributes to $3x + 3 = 3x + 8$. Subtracting $3x$ from both sides gives $3 = 8$, which is false for every value of $x$. No real number satisfies the equation, and the solution set is empty.]@
 
-@academic[rule_plain:Both situations are recognizable during solving: the variable terms cancel completely, and the remaining constant equation decides between identity and contradiction. If the constants match, every value works. If they clash, nothing does.]@
+@academic[fact,id:linear-no-or-all-solutions:When the variable cancels
+Every linear-looking equation seems to have exactly one solution. If the $x$-terms cancel, what remains is a statement without $x$. A false one such as $0 = 5$ means no solution; a true one such as $0 = 0$ means every real number is a solution.
+---
+builton: Identity | /algebra/definitions#identity
+builton: Contradiction | /algebra/definitions#contradiction
+summary: $0 = c$: no solution ($c \\neq 0$) or every $x$ ($c = 0$).]@
 
 @academic[pitfall,aside:true,width:35%:Taking an identity for no solution
 Reading $6 = 6$ as no solution, because $x$ has cancelled, discards every answer. $2(x + 3) = 2x + 6$ holds for every $x$, for example $x = 1$ gives $8 = 8$. The solution set is $\\mathbb{R}$.
@@ -746,6 +760,7 @@ const schemas = {
 
   return {
   props: {
+    pageTheorems,
     multiStepSteps,
     parenthesesSteps,
     pitfallData,
@@ -771,7 +786,9 @@ const schemas = {
    }
 
 
-export default function LinearEquationsPage({ multiStepSteps, parenthesesSteps, pitfallData,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function LinearEquationsPage({ pageTheorems,  multiStepSteps, parenthesesSteps, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -829,7 +846,7 @@ $$ax + b = 0$$]@`,
         lead: `Every linear equation has exactly one solution, x = −b/a — the point where a straight line crosses the axis.`,
         content: [
           `The solution is immediate from standard form. Subtracting $b$ and dividing by $a$ gives $x = -\\frac{b}{a}$.`,
-          `@academic[rule_theorem_plain:This single value is the only solution, and it always exists when $a \\neq 0$. Linear equations never produce two solutions, infinitely many solutions, or no solutions — as long as the coefficient of $x$ is genuinely nonzero.]@`,
+          `This single value is the only solution, and it always exists when $a \\neq 0$. Linear equations never produce two solutions, infinitely many solutions, or no solutions — as long as the coefficient of $x$ is genuinely nonzero.`,
           <div key={'unit-standard'} dangerouslySetInnerHTML={{ __html: demoUnits.standard }} />,
           `Solving is the algebra that locates this crossing without drawing it.`,
         ],
@@ -863,6 +880,7 @@ $$ax + b = 0$$]@`,
         link:sectionsContent.obj1.link,
         content:[
           <ConceptIntro key={'obj1-intro'} data={conceptIntro} />,
+          <Theorem key={'thm-linear-unique-solution'} id="linear-unique-solution" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {
@@ -871,6 +889,8 @@ $$ax + b = 0$$]@`,
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-equivalent-equation-operations'} id="equivalent-equation-operations" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
           <DiagramFrame
             key={'feature-matrix-linear-properties-equality-matrix'}
             id="linear-properties-equality-matrix"

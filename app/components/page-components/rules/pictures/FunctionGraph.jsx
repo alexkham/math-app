@@ -11,7 +11,12 @@
 //
 // More curve options (all optional):
 //   den: [b₀, b₁, …]     the curve is coeffs / den (a rational function); the line breaks at the poles
-//   fn: 'sqrt' | 'cbrt' | 'exp2' | 'log2' | 'abs' | 'floor' | 'ceil'   a named function, used in place of coeffs
+//   fn: 'sqrt' | 'cbrt' | 'exp2' | 'log2' | 'abs' | 'floor' | 'ceil' | 'sin' | 'cos' | 'tan' | 'sec' | 'csc' | 'cot' | 'exp' | 'ln' | 'sin_inv' (sin(1/x))
+//       | 'asin' | 'acos' | 'atan' | 'acot' | 'asec' | 'acsc' | 'sinh' | 'cosh' | 'tanh' | 'coth' | 'sech' | 'csch' | 'asinh' | 'acosh' | 'atanh'
+//       | 'recip' (1/x) | 'rsqrt' (1/√x) | 'bump' (e^(−1/x²), 0 at 0) | 'asinsin' (arcsin(sin x))
+//                        a named function, used in place of coeffs. With fn, the curve is (mul(x) · fn(inner(x)) + add(x)) / div(x),
+//                        where inner, mul, add, div are optional coefficient lists (defaults: x, 1, 0, 1).
+//                        Example: sin x / x is { fn: 'sin', div: [0, 1] }; x ln x is { fn: 'ln', mul: [0, 1] }.
 //   domain: [a, b]       draw only for a ≤ x ≤ b
 //   inverse: true        draw the mirror image across y = x: the points (f(t), t), for t in `domain` (or the y window)
 //   dashed: true
@@ -31,9 +36,44 @@ const NAMED = {
   abs: (x) => Math.abs(x),
   floor: (x) => Math.floor(x),
   ceil: (x) => Math.ceil(x),
+  sin: (x) => Math.sin(x),
+  cos: (x) => Math.cos(x),
+  tan: (x) => (Math.abs(Math.cos(x)) < 1e-6 ? NaN : Math.tan(x)),
+  exp: (x) => Math.exp(x),
+  ln: (x) => (x > 0 ? Math.log(x) : NaN),
+  sin_inv: (x) => (x === 0 ? NaN : Math.sin(1 / x)),
+  sec: (x) => (Math.abs(Math.cos(x)) < 1e-6 ? NaN : 1 / Math.cos(x)),
+  csc: (x) => (Math.abs(Math.sin(x)) < 1e-6 ? NaN : 1 / Math.sin(x)),
+  cot: (x) => (Math.abs(Math.sin(x)) < 1e-6 ? NaN : Math.cos(x) / Math.sin(x)),
+  asin: (x) => (Math.abs(x) <= 1 ? Math.asin(x) : NaN),
+  acos: (x) => (Math.abs(x) <= 1 ? Math.acos(x) : NaN),
+  atan: (x) => Math.atan(x),
+  acot: (x) => Math.PI / 2 - Math.atan(x),
+  asec: (x) => (Math.abs(x) >= 1 ? Math.acos(1 / x) : NaN),
+  acsc: (x) => (Math.abs(x) >= 1 ? Math.asin(1 / x) : NaN),
+  sinh: (x) => Math.sinh(x),
+  cosh: (x) => Math.cosh(x),
+  tanh: (x) => Math.tanh(x),
+  coth: (x) => (x === 0 ? NaN : 1 / Math.tanh(x)),
+  sech: (x) => 1 / Math.cosh(x),
+  csch: (x) => (x === 0 ? NaN : 1 / Math.sinh(x)),
+  asinh: (x) => Math.asinh(x),
+  acosh: (x) => (x >= 1 ? Math.acosh(x) : NaN),
+  atanh: (x) => (Math.abs(x) < 1 ? Math.atanh(x) : NaN),
+  recip: (x) => (x === 0 ? NaN : 1 / x),
+  rsqrt: (x) => (x > 0 ? 1 / Math.sqrt(x) : NaN),
+  bump: (x) => (x === 0 ? 0 : Math.exp(-1 / (x * x))),
+  asinsin: (x) => Math.asin(Math.sin(x)),
 };
 const valueOf = (c, x) => {
-  if (c.fn && NAMED[c.fn]) return NAMED[c.fn](x);
+  if (c.fn && NAMED[c.fn]) {
+    const u = c.inner ? evalPoly(c.inner, x) : x;
+    let v = NAMED[c.fn](u);
+    if (c.mul) v *= evalPoly(c.mul, x);
+    if (c.add) v += evalPoly(c.add, x);
+    if (c.div) { const q = evalPoly(c.div, x); v = Math.abs(q) < 1e-12 ? NaN : v / q; }
+    return v;
+  }
   const p = evalPoly(c.coeffs, x);
   if (!c.den) return p;
   const q = evalPoly(c.den, x);

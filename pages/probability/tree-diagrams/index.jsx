@@ -784,7 +784,16 @@ const skillsToLearn = {
   hub: { href: "/probability/methods", label: "All probability methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/probability/tree-diagrams')
 
   const keyWords = [
     "tree diagrams probability",
@@ -1173,8 +1182,8 @@ Tree diagrams provide a direct visual interpretation of the Law of Total Probabi
 
 Each first-level branch of a tree represents a distinct case that cannot occur together with the others. These branches form a partition of all possible outcomes at that stage of the process.
 
-@academic[rule:Law of Total Probability
-When a later event can occur through several different branches, its overall probability is obtained by accounting for **all paths** that lead to it. Each path contributes according to the probability values along that path, and the total probability is obtained by combining these contributions.]@
+`,
+  contentAfterRule1: `
 
 In this way, the law of total probability is not an abstract rule added afterward.
 It is read directly from the structure of the tree: split the process into disjoint cases, follow the branches, and combine their contributions — the multiply-along-a-path, add-across-paths reading that [total probability notation](!/probability/total-probability#notation) writes as marks.
@@ -1414,6 +1423,7 @@ $$= \\frac{3}{10} + \\frac{3}{10} = \\frac{3}{5}$$`],
 
   return {
     props: {
+      pageTheorems,
     pitfallData,
     demoUnits,
     conceptIntroFigures,
@@ -1435,7 +1445,9 @@ $$= \\frac{3}{10} + \\frac{3}{10} = \\frac{3}{5}$$`],
   }
 }
 
-export default function TreeDiagramsPage({ pitfallData,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+
+export default function TreeDiagramsPage({ pageTheorems,  pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -1567,6 +1579,8 @@ The tree does not define randomness on its own — it **organizes** an already d
         link:sectionsContent.obj15.link,
         content:[
           sectionsContent.obj15.content,
+          <Theorem key={'thm-total-probability'} id="total-probability" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj15.contentAfterRule1,
                   <div key={'unit-u_15_1'} dangerouslySetInnerHTML={{ __html: demoUnits.u_15_1 }} />,
           `Computing with paths is the subject of the next section.`,
         ]

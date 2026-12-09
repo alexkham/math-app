@@ -113,7 +113,15 @@ const il_expCompound = {
   }
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/powers/exponential-inequalities')
 const keyWords = [
   "exponential inequalities",
   "solve exponential inequality",
@@ -331,10 +339,6 @@ const keyWords = [
   title: `Key Principle: Base Determines Direction`,
   content: `The behavior of an exponential inequality depends entirely on whether the base is greater than $1$ or between $0$ and $1$. This is the central idea on this page, and every solving method flows from it.
 
-@academic[rule_plain:When $a > 1$, the function $a^x$ is increasing — larger exponents produce larger values. So the inequality $a^x > a^y$ holds exactly when $x > y$. The direction of the inequality is preserved.
-
-When $0 < a < 1$, the function $a^x$ is decreasing — larger exponents produce smaller values. So the inequality $a^x > a^y$ holds exactly when $x < y$. The direction of the inequality flips.]@
-
 The base $a = 1$ is excluded because $1^x = 1$ for all $x$ — no inequality between distinct powers is possible.
 
 This directional rule sits alongside the familiar "multiply or divide by a negative flips the inequality" from linear inequalities, which still applies once the exponents are compared. At the step that drops the exponentials, it is not the sign of a multiplier but the size of the base that governs whether the inequality reverses.`,
@@ -393,7 +397,8 @@ The algebraic manipulation happens before the directional rule is applied. Simpl
 
 obj4: {
   title: `Domain and Sign Considerations`,
-  content: `@academic[rule_plain:Exponential expressions with positive bases carry a property that constrains the solution space: $a^x > 0$ for every real $x$ when $a > 0$.]@
+  content: ``,
+  contentAfterRule1: `
 
 No real exponent can make a positive base produce zero or a negative result. The equation $2^x = 0$ has no solution. The inequality $3^x < 0$ has no solution. This fact is not just a technicality — it eliminates entire branches of potential answers.
 
@@ -732,6 +737,7 @@ const schemas = {
 
 return {
   props:{
+    pageTheorems,
     expInequalitySteps,
     pitfallData,
     sectionsContent,
@@ -755,7 +761,9 @@ return {
    }
 
 // export default function InequalitiesPage({seoData,sectionsContent , introContent}) {
-export default function InequalitiesPage({ expInequalitySteps, pitfallData,seoData, sectionsContent, introContent, obj1Table, obj3Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function InequalitiesPage({ pageTheorems,  expInequalitySteps, pitfallData,seoData, sectionsContent, introContent, obj1Table, obj3Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -793,9 +801,9 @@ export default function InequalitiesPage({ expInequalitySteps, pitfallData,seoDa
         kind: 'definition',
         statement: `An [exponential inequality](!/algebra/definitions#exponential_inequality) has the unknown in an exponent and compares with $<$, $\\leq$, $>$ or $\\geq$. With a common base: for $a > 1$, $a^x > a^y$ exactly when $x > y$; for $0 < a < 1$, $a^x > a^y$ exactly when $x < y$.`,
         formula: [
-          `@academic[rule_plain:When $a > 1$, the function $a^x$ is increasing — larger exponents produce larger values. So the inequality $a^x > a^y$ holds exactly when $x > y$. The direction of the inequality is preserved.
+          `When $a > 1$, the function $a^x$ is increasing — larger exponents produce larger values. So the inequality $a^x > a^y$ holds exactly when $x > y$. The direction of the inequality is preserved.
 
-When $0 < a < 1$, the function $a^x$ is decreasing — larger exponents produce smaller values. So the inequality $a^x > a^y$ holds exactly when $x < y$. The direction of the inequality flips.]@`,
+When $0 < a < 1$, the function $a^x$ is decreasing — larger exponents produce smaller values. So the inequality $a^x > a^y$ holds exactly when $x < y$. The direction of the inequality flips.`,
         ],
         footer: `So $\\left(\\frac{1}{2}\\right)^x > \\frac{1}{8}$ has the solution $x < 3$, while $2^x > 8$ has $x > 3$.`,
       },
@@ -849,6 +857,7 @@ When $0 < a < 1$, the function $a^x$ is decreasing — larger exponents produce 
         link:sectionsContent.obj1.link,
         content:[
           <ConceptIntro key={'obj1-intro'} data={conceptIntro} />,
+          <Theorem key={'thm-exponential-monotonic'} id="exponential-monotonic" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {
@@ -897,6 +906,8 @@ When $0 < a < 1$, the function $a^x$ is decreasing — larger exponents produce 
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-exponential-positive'} id="exponential-positive" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule1,
           <div key={'unit-expSign'} dangerouslySetInnerHTML={{ __html: demoUnits.expSign }} />,
           `Checking the sign first can finish an exponential inequality before any algebra.`,
         ]

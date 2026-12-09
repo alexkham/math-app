@@ -1164,7 +1164,11 @@ The distribution records the resulting probabilities.
     obj5:{
       title:`One Distribution, Many Models`,
       content:`
-@academic[rule_plain:A probability distribution does not uniquely identify how randomness was produced.]@
+@academic[fact,id:distribution-not-unique-model:Different models can give the same distribution
+A distribution seems to describe one specific experiment. A fair coin and an even/odd die roll both give a variable that is $0$ or $1$ with probability $\\frac{1}{2}$ each. The distribution records only the probabilities of the values, not the experiment behind them.
+---
+builton: Probability distribution | /probability/definitions#probability_distribution
+summary: One distribution, many experiments.]@
 
 The same distribution may arise from:
 • different outcome spaces

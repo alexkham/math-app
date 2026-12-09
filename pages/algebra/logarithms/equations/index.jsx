@@ -60,7 +60,15 @@ const skillsToLearn = {
   hub: { href: "/algebra/methods", label: "All algebra methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/logarithms/equations')
 const keyWords = [
   "logarithmic equations",
   "solve log equations",
@@ -283,8 +291,8 @@ To solve your own logarithmic equation with each step shown, use the [logarithmi
   },
   obj2: {
     title: `Logarithms on Both Sides`,
-    content: `@academic[rule:One-to-one property
-When the same logarithm base appears on both sides, apply the one-to-one property: if $\\log_a(M) = \\log_a(N)$, then $M = N$.]@
+    content: ``,
+  contentAfterRule1: `
 
 @academic[example:Example
 Solve $\\log_4(3x + 2) = \\log_4(x + 10)$.
@@ -826,6 +834,7 @@ $$\\approx \\frac{0.845}{0.477} \\approx 1.771$$`],
 
 return {
   props: {
+    pageTheorems,
     combineLogsSteps,
     viaLogsSteps,
       logDomainScope,
@@ -854,7 +863,9 @@ return {
 // export default function EquationsPage({seoData,sectionsContent , introContent}) {
 const scopeTheme = { title: '#06357A', accent: '#2563EB', indigoSoft: '#dbeafe', warm: '#B45309' }
 
-export default function EquationsPage({ combineLogsSteps, viaLogsSteps,logDomainScope,  pitfallData,logEquationDecision, 
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function EquationsPage({ pageTheorems,  combineLogsSteps, viaLogsSteps,logDomainScope,  pitfallData,logEquationDecision, 
   seoData,
   sectionsContent,
   introContent,
@@ -972,6 +983,8 @@ $$x = 13$$]@`,
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-logarithm-one-to-one'} id="logarithm-one-to-one" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
         ]
     },
     {

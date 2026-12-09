@@ -63,7 +63,14 @@ const skillsToLearn = {
   hub: { href: "/calculus/derivatives/techniques", label: "All derivative techniques" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/calculus/derivatives/rules')
 const keyWords = [
   "derivative rules",
   "differentiation rules",
@@ -520,12 +527,8 @@ const sectionsContent = {
   obj1: {
     title: `Constant Rule`,
     content: `
-If $f(x) = c$ for some constant $c$, then
-
-@academic[formula_callout:Constant Rule (Derivatives)
-$$\\frac{d}{dx}[c] = 0$$
-/calculus/formulas#constant_rule_derivatives]@
-
+If $f(x) = c$ for some constant $c$, then`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all derivative formulas
 /calculus/formulas]@
 
@@ -570,12 +573,8 @@ Negative and fractional exponents follow the same two steps as positive ones: th
   obj3: {
     title: `Constant Multiple Rule`,
     content: `
-If $c$ is a constant and $f$ is differentiable, then
-
-@academic[formula_callout:Constant Multiple Rule (Derivatives)
-$$\\frac{d}{dx}[c \\cdot f(x)] = c \\cdot f'(x)$$
-/calculus/formulas#constant_multiple_rule_derivatives]@
-
+If $c$ is a constant and $f$ is differentiable, then`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all derivative formulas
 /calculus/formulas]@
 
@@ -590,12 +589,8 @@ This rule is a special case of the product rule (one factor being constant), but
   obj4: {
     title: `Sum and Difference Rules`,
     content: `
-If $f$ and $g$ are both differentiable, then
-
-@academic[formula_callout:Sum and Difference Rule (Derivatives)
-$$\\frac{d}{dx}[f(x) \\pm g(x)] = f'(x) \\pm g'(x)$$
-/calculus/formulas#sum_and_difference_rule_derivatives]@
-
+If $f$ and $g$ are both differentiable, then`,
+  contentAfterRule3: `
 @academic[formulas_link:Browse all derivative formulas
 /calculus/formulas]@
 
@@ -610,12 +605,8 @@ The rule extends to any finite number of terms: the derivative of $f_1 + f_2 + \
   obj5: {
     title: `Product Rule`,
     content: `
-If $f$ and $g$ are both differentiable, then
-
-@academic[formula_callout:Product Rule (Derivatives)
-$$\\frac{d}{dx}[f(x) \\cdot g(x)] = f'(x) \\cdot g(x) + f(x) \\cdot g'(x)$$
-/calculus/formulas#product_rule_derivatives]@
-
+If $f$ and $g$ are both differentiable, then`,
+  contentAfterRule4: `
 @academic[formulas_link:Browse all derivative formulas
 /calculus/formulas]@
 
@@ -635,12 +626,8 @@ For three factors: $(fgh)' = f'gh + fg'h + fgh'$. The pattern generalizes—each
   obj6: {
     title: `Quotient Rule`,
     content: `
-If $f$ and $g$ are differentiable and $g(x) \\neq 0$, then
-
-@academic[formula_callout:Quotient Rule (Derivatives)
-$$\\frac{d}{dx}\\left[\\frac{f(x)}{g(x)}\\right] = \\frac{f'(x) \\cdot g(x) - f(x) \\cdot g'(x)}{[g(x)]^2}$$
-/calculus/formulas#quotient_rule_derivatives]@
-
+If $f$ and $g$ are differentiable and $g(x) \\neq 0$, then`,
+  contentAfterRule5: `
 @academic[formulas_link:Browse all derivative formulas
 /calculus/formulas]@
 
@@ -659,18 +646,13 @@ The quotient rule can be derived from the product rule by writing $f/g = f \\cdo
     content: `
 If $g$ is differentiable at $x$ and $f$ is differentiable at $g(x)$, then the composite function $f \\circ g$ is differentiable at $x$ and
 
-@academic[formula_callout:Chain Rule
-$$\\frac{d}{dx}[f(g(x))] = f'(g(x)) \\cdot g'(x)$$]@
-
+`,
+  contentBeforeLeibniz: `
 Differentiate the outer function evaluated at the inner function, then multiply by the derivative of the inner function. In Leibniz notation, with $y = f(u)$ and $u = g(x)$:
 
 @academic[formula_callout:Chain Rule
-$$\\frac{dy}{dx} = \\frac{dy}{du} \\cdot \\frac{du}{dx}$$]@
-
-@academic[formula_callout:Chain Rule
-$$\\frac{d}{dx}[f(g(x))] = f'(g(x)) \\cdot g'(x) \\qquad \\frac{dy}{dx} = \\frac{dy}{du} \\cdot \\frac{du}{dx}$$
-/calculus/formulas#chain_rule]@
-
+$$\\frac{dy}{dx} = \\frac{dy}{du} \\cdot \\frac{du}{dx}$$]@`,
+  contentAfterRule6: `
 @academic[formulas_link:Browse all derivative formulas
 /calculus/formulas]@
 
@@ -693,12 +675,8 @@ This is the most powerful of the basic rules. Without it, [composite functions](
   obj8: {
     title: `Mean Value Theorem`,
     content: `
-If $f$ is continuous on $[a, b]$ and differentiable on $(a, b)$, then there exists at least one point $c \\in (a, b)$ such that
-
-@academic[formula_callout:Mean Value Theorem
-$$f'(c) = \\frac{f(b) - f(a)}{b - a} \\qquad \\text{for some } c \\in (a, b)$$
-/calculus/formulas#mean_value_theorem]@
-
+If $f$ is continuous on $[a, b]$ and differentiable on $(a, b)$, then there exists at least one point $c \\in (a, b)$ such that`,
+  contentAfterRule8: `
 @academic[formulas_link:Browse all derivative formulas
 /calculus/formulas]@
 
@@ -718,12 +696,8 @@ The hypotheses are essential. Continuity on the closed interval $[a, b]$ ensures
     content: `
 Rolle's Theorem is the special case of the Mean Value Theorem where $f(a) = f(b)$.
 
-If $f$ is continuous on $[a, b]$, differentiable on $(a, b)$, and $f(a) = f(b)$, then there exists at least one point $c \\in (a, b)$ with $f'(c) = 0$.
-
-@academic[formula_callout:Rolle&apos;s Theorem
-$$\\text{If } f(a) = f(b), \\text{ then } f'(c) = 0 \\text{ for some } c \\in (a, b)$$
-/calculus/formulas#rolles_theorem]@
-
+If $f$ is continuous on $[a, b]$, differentiable on $(a, b)$, and $f(a) = f(b)$, then there exists at least one point $c \\in (a, b)$ with $f'(c) = 0$.`,
+  contentAfterRule7: `
 @academic[formulas_link:Browse all derivative formulas
 /calculus/formulas]@
 
@@ -744,12 +718,8 @@ Each hypothesis has a job in this argument. Equal endpoint values make the secan
   obj10: {
     title: `L'Hôpital's Rule`,
     content: `
-If $\\lim_{x \\to a} \\frac{f(x)}{g(x)}$ produces the indeterminate form $\\frac{0}{0}$ or $\\frac{\\infty}{\\infty}$, and if $\\lim_{x \\to a} \\frac{f'(x)}{g'(x)}$ exists (or equals $\\pm\\infty$), then
-
-@academic[formula_callout:L&apos;Hôpital&apos;s Rule
-$$\\lim_{x \\to a} \\frac{f(x)}{g(x)} = \\lim_{x \\to a} \\frac{f'(x)}{g'(x)} \\quad \\text{for indeterminate forms } \\tfrac{0}{0} \\text{ or } \\tfrac{\\infty}{\\infty}$$
-/calculus/formulas#lhôpitals_rule]@
-
+If $\\lim_{x \\to a} \\frac{f(x)}{g(x)}$ produces the indeterminate form $\\frac{0}{0}$ or $\\frac{\\infty}{\\infty}$, and if $\\lim_{x \\to a} \\frac{f'(x)}{g'(x)}$ exists (or equals $\\pm\\infty$), then`,
+  contentAfterRule9: `
 @academic[formulas_link:Browse all derivative formulas
 /calculus/formulas]@
 
@@ -1127,6 +1097,7 @@ const schemas = {
 
   return {
   props:{
+    pageTheorems,
     formulaSummaryData,
     pitfallData,
       mvtChain, rolleCard,
@@ -1152,7 +1123,9 @@ const schemas = {
 
 const theoremTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' }
 
-export default function RulesPage({ formulaSummaryData, pitfallData,mvtChain, rolleCard, derivRuleOutline, 
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
+
+export default function RulesPage({ pageTheorems,  formulaSummaryData, pitfallData,mvtChain, rolleCard, derivRuleOutline, 
   seoData,
   sectionsContent,
   introContent,
@@ -1198,9 +1171,7 @@ export default function RulesPage({ formulaSummaryData, pitfallData,mvtChain, ro
         statement: `The **power rule**: for any real exponent $n$, the derivative of $x^n$ is $n x^{n-1}$.`,
         formula: [
           `For any real exponent $n$:`,
-          `@academic[formula_callout:Power Rule (Derivatives)
-$$\\frac{d}{dx}[x^n] = n x^{n-1}$$
-/calculus/formulas#power_rule_derivatives]@`,
+          <Theorem key={'thm-power-rule'} id="power-rule" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `@academic[formulas_link:Browse all derivative formulas
 /calculus/formulas]@`,
         ],
@@ -1237,6 +1208,8 @@ Lowering $-2$ to $-1$ gives $\\frac{d}{dx}[x^{-2}] = -2x^{-1}$, which is $-1$ at
         link:sectionsContent.obj1.link,
         content:[
           sectionsContent.obj1.content,
+          <Theorem key={'thm-constant-rule'} id="constant-rule" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj1.contentAfterRule1,
         ]
     },
     {
@@ -1253,6 +1226,8 @@ Lowering $-2$ to $-1$ gives $\\frac{d}{dx}[x^{-2}] = -2x^{-1}$, which is $-1$ at
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-constant-multiple-rule'} id="constant-multiple-rule" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule2,
         ]
     },
     {
@@ -1261,6 +1236,8 @@ Lowering $-2$ to $-1$ gives $\\frac{d}{dx}[x^{-2}] = -2x^{-1}$, which is $-1$ at
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-sum-difference-rule'} id="sum-difference-rule" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule3,
         ]
     },
     {
@@ -1269,6 +1246,8 @@ Lowering $-2$ to $-1$ gives $\\frac{d}{dx}[x^{-2}] = -2x^{-1}$, which is $-1$ at
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-product-rule'} id="product-rule" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule4,
                   <div key={'unit-productRect'} dangerouslySetInnerHTML={{ __html: demoUnits.productRect }} />,
           `That is why the product rule has two terms and not f′g′: the corner is the only place both factors change.`,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to differentiate products and quotients of composites](!/calculus/derivatives/techniques/products-quotients-of-composites) →@`,
@@ -1280,6 +1259,8 @@ Lowering $-2$ to $-1$ gives $\\frac{d}{dx}[x^{-2}] = -2x^{-1}$, which is $-1$ at
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-quotient-rule'} id="quotient-rule" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule5,
         ]
     },
     {
@@ -1288,6 +1269,9 @@ Lowering $-2$ to $-1$ gives $\\frac{d}{dx}[x^{-2}] = -2x^{-1}$, which is $-1$ at
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-chain-rule'} id="chain-rule" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentBeforeLeibniz,
+          sectionsContent.obj7.contentAfterRule6,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to differentiate composite functions](!/calculus/derivatives/techniques/composite-functions) →@`,
         ]
     },
@@ -1297,6 +1281,9 @@ Lowering $-2$ to $-1$ gives $\\frac{d}{dx}[x^{-2}] = -2x^{-1}$, which is $-1$ at
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-mean-value-theorem'} id="mean-value-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          <Theorem key={'thm-cauchy-mean-value-theorem'} id="cauchy-mean-value-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule8,
                   <div key={'unit-mvt'} dangerouslySetInnerHTML={{ __html: demoUnits.mvt }} />,
           `Somewhere the instantaneous rate equals the average rate: that is the whole theorem, and Rolle&#8217;s is its level special case.`,
           <DiagramFrame
@@ -1317,6 +1304,8 @@ Lowering $-2$ to $-1$ gives $\\frac{d}{dx}[x^{-2}] = -2x^{-1}$, which is $-1$ at
         link:sectionsContent.obj9.link,
         content:[
           sectionsContent.obj9.content,
+          <Theorem key={'thm-rolle-theorem'} id="rolle-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj9.contentAfterRule7,
           <div key={'unit-rolleSine'} dangerouslySetInnerHTML={{ __html: demoUnits.rolleSine }} />,
           `Between two roots of f there is always a root of f′: here between 0 and π lies π/2.`,
           <DiagramFrame
@@ -1337,6 +1326,8 @@ Lowering $-2$ to $-1$ gives $\\frac{d}{dx}[x^{-2}] = -2x^{-1}$, which is $-1$ at
         link:sectionsContent.obj10.link,
         content:[
           sectionsContent.obj10.content,
+          <Theorem key={'thm-lhopital-rule'} id="lhopital-rule" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj10.contentAfterRule9,
           <div key={'unit-lhopital'} dangerouslySetInnerHTML={{ __html: demoUnits.lhopital }} />,
           `L’Hôpital’s rule compares slopes: lim f/g = lim f′/g′ = 2 cos 0 / 1 = 2.`,
           <DiagramFrame

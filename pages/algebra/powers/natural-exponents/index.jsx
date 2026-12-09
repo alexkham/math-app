@@ -51,7 +51,15 @@ const skillsToLearn = {
   hub: { href: "/algebra/methods", label: "All algebra methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/powers/natural-exponents')
 const keyWords = [
   "natural exponents",
   "positive integer exponents",
@@ -295,8 +303,6 @@ Concrete examples anchor the definition. $2^4 = 2 \\cdot 2 \\cdot 2 \\cdot 2 = 1
 
 The last digit of a power depends only on the last digit of the base, because only the last digits of two factors decide the last digit of their product. Running through the exponents $1, 2, 3, \\ldots$, the last digits of the powers of $2$ go $2, 4, 8, 6, 2, 4, 8, 6, \\ldots$, those of $3$ go $3, 9, 7, 1, 3, 9, 7, 1, \\ldots$, and those of $9$ alternate between $9$ and $1$. Powers of $5$ end in $5$ every time, and powers of $6$ end in $6$.
 
-@academic[rule_corollary_plain:Two special cases follow immediately. When $n = 1$, there is only one copy of the base: $a^1 = a$ for any $a$. When the base is $1$, repeated multiplication changes nothing: $1^n = 1$ for any $n$.]@
-
 A note on convention: whether the natural numbers include $0$ varies by source. In this section, natural exponents start at $n = 1$. The case $a^0$ arises naturally from the quotient rule and is addressed on the [zero powers](!/algebra/powers/zero-powers) page; the [negative exponents](!/algebra/powers/negative-exponents) page continues the extension below $n = 0$.`,
   before: ``,
   after: ``,
@@ -352,7 +358,11 @@ A note on convention: whether the natural numbers include $0$ varies by source. 
   title: `Sign Behavior`,
   content: `The sign of $a^n$ depends on the sign of the base and on whether the exponent is even or odd.
 
-@academic[rule_plain:A positive base always produces a positive result, regardless of the exponent.]@
+@academic[fact,id:positive-base-positive-power:A positive base gives a positive power
+Large exponents can make numbers tiny, so a power might seem able to drop below zero. A product of positive numbers is positive, and $a^n$ is a product of $n$ positive factors.
+---
+builton: Power | /algebra/definitions#power
+summary: $a > 0$ ⟹ $a^n > 0$.]@
 
 $3^2 = 9$, $3^5 = 243$, $3^{100}$ is positive — no power of a positive number can be negative.
 
@@ -378,12 +388,8 @@ Parentheses determine what counts as the base. The expression $(-3)^2$ squares t
   title: `The Product Rule`,
   content: `Multiplying two powers of the same base amounts to counting the total number of factors. The expression $2^3 \\cdot 2^4$ writes out as $(2 \\cdot 2 \\cdot 2)(2 \\cdot 2 \\cdot 2 \\cdot 2)$, which is $7$ copies of $2$ multiplied together: $2^7$.
 
-The pattern generalizes to any base:
-
-@academic[formula_callout:Product Rule (Exponents)
-$$a^m \\cdot a^n = a^{m+n}$$
-/algebra/formulas#product_rule_exponents]@
-
+The pattern generalizes to any base:`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
@@ -411,11 +417,8 @@ The bases must match for the rule to apply. The product $2^3 \\cdot 3^4$ cannot 
   title: `The Quotient Rule`,
   content: `Dividing two powers of the same base cancels common factors. The expression $\\frac{2^5}{2^3}$ writes out as $\\frac{2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2}{2 \\cdot 2 \\cdot 2}$. Three copies of $2$ cancel between numerator and denominator, leaving $2 \\cdot 2 = 2^2$.
 
-The general rule subtracts exponents:
-
-@academic[formula_callout:The Quotient Rule
-$$\\frac{a^m}{a^n} = a^{m-n} \\qquad (m > n,\\; a \\neq 0)$$]@
-
+The general rule subtracts exponents:`,
+  contentAfterRule2: `
 @academic[pitfall,aside:true,width:35%:Dividing the exponents
 Simplifying $\\frac{2^6}{2^2}$ to $2^{6 \\div 2} = 2^3 = 8$ divides the counts. Two of the six factors cancel, leaving four: $2^4 = 16$.
 [Read more](!#pitfall-dividing-the-exponents)]@
@@ -439,12 +442,8 @@ For natural exponents, the rule requires $m > n$ to keep the result within the n
   title: `Power of a Power`,
   content: `Raising a power to another power multiplies the exponents. The expression $(2^3)^2$ means $2^3 \\cdot 2^3$, which by the product rule equals $2^{3+3} = 2^6$.
 
-The general rule follows the same logic:
-
-@academic[formula_callout:Power of a Power
-$$(a^m)^n = a^{m \\cdot n}$$
-/algebra/formulas#power_of_a_power]@
-
+The general rule follows the same logic:`,
+  contentAfterRule3: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
@@ -475,12 +474,8 @@ Care is needed with notation. The expression $a^{m^n}$ is not the same as $(a^m)
   title: `Power of a Product`,
   content: `An exponent applied to a product distributes to each factor individually. The expression $(2 \\cdot 3)^4$ can be expanded as $(2 \\cdot 3)(2 \\cdot 3)(2 \\cdot 3)(2 \\cdot 3)$. Rearranging the factors groups all the $2$s and all the $3$s together: $(2 \\cdot 2 \\cdot 2 \\cdot 2)(3 \\cdot 3 \\cdot 3 \\cdot 3) = 2^4 \\cdot 3^4$.
 
-The general rule:
-
-@academic[formula_callout:Power of a Product
-$$(ab)^n = a^n \\cdot b^n$$
-/algebra/formulas#power_of_a_product]@
-
+The general rule:`,
+  contentAfterRule4: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
@@ -511,11 +506,8 @@ Read from right to left, the rule also combines powers: $a^n \\cdot b^n = (ab)^n
   title: `Power of a Quotient`,
   content: `An exponent applied to a quotient distributes to numerator and denominator separately. The expression $\\left(\\frac{2}{3}\\right)^4$ expands as $\\frac{2}{3} \\cdot \\frac{2}{3} \\cdot \\frac{2}{3} \\cdot \\frac{2}{3} = \\frac{2^4}{3^4} = \\frac{16}{81}$.
 
-The general rule:
-
-@academic[formula_callout:Power of a Quotient
-$$\\left(\\frac{a}{b}\\right)^n = \\frac{a^n}{b^n} \\qquad (b \\neq 0)$$]@
-
+The general rule:`,
+  contentAfterRule5: `
 The logic mirrors the power of a product rule. Multiplying $n$ copies of $\\frac{a}{b}$ means multiplying $n$ copies of $a$ in the numerator and $n$ copies of $b$ in the denominator. The restriction $b \\neq 0$ is inherited from the requirement that the original fraction be defined.
 
 Combined with the other rules, the power of a quotient enables simplification of complex fractional expressions. The expression $\\left(\\frac{x^2}{y^3}\\right)^4 = \\frac{x^8}{y^{12}}$, applying both the power of a quotient and the power of a power rule in a single step.`,
@@ -848,6 +840,7 @@ $$= 2^4 \\cdot (x^3)^4 = 16x^{12}$$`],
 
 return {
   props:{
+    pageTheorems,
     formulaSummaryData,
     pitfallData,
     demoUnits,
@@ -871,7 +864,9 @@ return {
    }
 
 // export default function NaturalExponentsPage({seoData,sectionsContent , introContent}) {
-export default function NaturalExponentsPage({ formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj2Table, obj8Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function NaturalExponentsPage({ pageTheorems,  formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj2Table, obj8Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -929,7 +924,11 @@ $$a^n = \\underbrace{a \\cdot a \\cdot a \\cdots a}_{n \\text{ times}}$$]@`,
         lead: `What the name buys: rules that work on the count instead of on long products.`,
         content: [
           `The five laws below are bookkeeping for these lists of factors.`,
-          `@academic[rule_corollary_plain:Two special cases follow immediately. When $n = 1$, there is only one copy of the base: $a^1 = a$ for any $a$. When the base is $1$, repeated multiplication changes nothing: $1^n = 1$ for any $n$.]@`,
+          `@academic[fact,id:first-power-is-base:The first power is the base itself
+An exponent always seems to change the number. $a^n$ is a product of $n$ factors $a$. With $n = 1$ there is a single factor and nothing to multiply, so $a^1 = a$.
+---
+builton: Exponent | /algebra/definitions#exponent
+summary: $a^1 = a$.]@`,
           `A note on convention: whether the natural numbers include $0$ varies by source. In this section, natural exponents start at $n = 1$. The case $a^0$ arises naturally from the quotient rule and is addressed on the [zero powers](!/algebra/powers/zero-powers) page; the [negative exponents](!/algebra/powers/negative-exponents) page continues the extension below $n = 0$.`,
           `The first thing the notation makes easy to see is the sign: a negative base gives alternating signs, as the section on [sign behavior](!/algebra/powers/natural-exponents#2) shows.`,
         ],
@@ -1006,6 +1005,8 @@ $$a^n = \\underbrace{a \\cdot a \\cdot a \\cdots a}_{n \\text{ times}}$$]@`,
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-product-rule-exponents'} id="product-rule-exponents" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule1,
           <div key={'unit-tenPowers'} dangerouslySetInnerHTML={{ __html: demoUnits.tenPowers }} />,
           `Any base works the same way: its factors are counted, not multiplied out.`,
         ]
@@ -1016,6 +1017,8 @@ $$a^n = \\underbrace{a \\cdot a \\cdot a \\cdots a}_{n \\text{ times}}$$]@`,
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-quotient-rule-exponents'} id="quotient-rule-exponents" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule2,
         ]
     },
     {
@@ -1024,6 +1027,8 @@ $$a^n = \\underbrace{a \\cdot a \\cdot a \\cdots a}_{n \\text{ times}}$$]@`,
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-power-of-a-power'} id="power-of-a-power" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule3,
         ]
     },
     {
@@ -1032,6 +1037,8 @@ $$a^n = \\underbrace{a \\cdot a \\cdot a \\cdots a}_{n \\text{ times}}$$]@`,
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-power-of-a-product'} id="power-of-a-product" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule4,
           `@academic[punchline:An exponent passes through a product to each factor, because factors can be regrouped; it never passes through a sum.]@`,
         ]
     },
@@ -1041,6 +1048,8 @@ $$a^n = \\underbrace{a \\cdot a \\cdot a \\cdots a}_{n \\text{ times}}$$]@`,
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-power-of-a-quotient'} id="power-of-a-quotient" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule5,
         ]
     },
 

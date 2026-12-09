@@ -791,7 +791,16 @@ const skillsToLearn = {
   hub: { href: "/probability/methods", label: "All probability methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/probability/central-limit-theorem')
 
   const keyWords = [
     "central limit theorem",
@@ -1136,8 +1145,8 @@ Only [independence](!/probability/independence), identical distribution, and fin
 The Central Limit Theorem is not concerned with individual outcomes or single measurements.
 Instead, it describes the behavior of the **distribution of averages** formed from many observations.
 
-@academic[rule_theorem:Central Limit Theorem
-Even when the original [random variable](!/probability/random-variables) has a skewed, irregular, or discrete distribution, the distribution of the sample mean becomes approximately normal once the sample size is sufficiently large.]@
+`,
+  contentAfterRule1: `
 
 As the number of observations increases, this distribution moves closer to the familiar bell-shaped curve.
 
@@ -1542,6 +1551,7 @@ $$P(\\bar X_{25} > 106) \\approx 0.023$$`],
 
   return {
     props: {
+      pageTheorems,
     pitfallData,
     demoUnits,
     conceptIntroFigures,
@@ -1564,7 +1574,9 @@ $$P(\\bar X_{25} > 106) \\approx 0.023$$`],
   }
 }
 
-export default function PageTemplate({ pitfallData,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+
+export default function PageTemplate({ pageTheorems,  pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -1663,6 +1675,8 @@ Let $\\bar X_n$ denote their sample mean.`,
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-central-limit-theorem'} id="central-limit-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
         ]
     },
     {

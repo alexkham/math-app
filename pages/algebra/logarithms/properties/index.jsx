@@ -66,7 +66,15 @@ const skillsToLearn = {
   hub: { href: "/algebra/methods", label: "All algebra methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/logarithms/properties')
 const keyWords = [
   "properties of logarithms",
   "logarithm domain",
@@ -218,7 +226,7 @@ obj0: {
 },
   obj1: {
     title: `Domain`,
-    content: `@academic[rule_theorem_plain:The domain of $f(x) = \\log_a(x)$ is the set of all positive real numbers: $(0, \\infty)$.]@
+    content: `
 
 This restriction follows from the definition. The equation $\\log_a(x) = y$ means $a^y = x$. Since $a > 0$ and $a^y > 0$ for all real $y$, the output of any exponential with positive base is strictly positive. No real exponent produces zero or a negative number.
 
@@ -239,7 +247,7 @@ Near that edge the argument is a small positive number and the logarithm is defi
   },
   obj2: {
     title: `Range`,
-    content: `@academic[rule_theorem_plain:The range of $f(x) = \\log_a(x)$ is all real numbers: $(-\\infty, \\infty)$.]@
+    content: `
 
 As $x$ increases from just above zero toward infinity, $\\log_a(x)$ takes every real value exactly once. For a base $a > 1$: near zero, the logarithm plunges toward $-\\infty$; at $x = 1$, it equals zero; as $x$ grows large, it increases without bound, though slowly. For $0 < a < 1$ the picture is reflected: it falls from $+\\infty$ to $-\\infty$.
 
@@ -262,7 +270,8 @@ When $0 < a < 1$, the function $f(x) = \\log_a(x)$ is strictly decreasing. If $x
 
 This property is critical for solving [inequalities](!/algebra/logarithms/inequalities).
 
-@academic[rule_corollary_plain:Taking logarithms preserves inequality direction when $a > 1$ and reverses it when $0 < a < 1$.]@
+`,
+  contentAfterRule1: `
 
 @academic[pitfall,aside:true,width:35%:Assuming every logarithm increases
 Concluding from $2 < 4$ that $\\log_{1/2}(2) < \\log_{1/2}(4)$ treats base $\\frac{1}{2}$ like base $2$. In fact $\\log_{1/2}(2) = -1$ and $\\log_{1/2}(4) = -2$, so $\\log_{1/2}(2) > \\log_{1/2}(4)$.
@@ -277,8 +286,8 @@ The bases met most often, $2$, $10$ and $e$, all lie above $1$. Bases such as $\
   },
   obj4: {
     title: `One-to-One Property`,
-    content: `@academic[rule_theorem:One-to-one property
-Logarithmic functions are one-to-one (injective): distinct inputs always produce distinct outputs.]@
+    content: ``,
+  contentAfterRule2: `
 
 Algebraically: if $\\log_a(x) = \\log_a(y)$, then $x = y$.
 
@@ -304,7 +313,8 @@ The [logarithmic equation solver](!/algebra/calculators/equations/logarithmic) u
   },
   obj5: {
     title: `Continuity`,
-    content: `@academic[rule_theorem_plain:The function $f(x) = \\log_a(x)$ is continuous on its entire domain $(0, \\infty)$.]@
+    content: ``,
+  contentAfterRule3: `
 
 There are no jumps, breaks, or holes in the graph for any $x > 0$. The function transitions smoothly from one value to the next. Small changes in input produce small changes in output.
 
@@ -315,7 +325,8 @@ At the boundary $x = 0$, continuity fails — the function is not defined there.
   },
   obj6: {
     title: `Asymptotic Behavior`,
-    content: `@academic[rule_theorem_plain:The line $x = 0$ (the $y$-axis) is a vertical asymptote for every logarithmic function.]@
+    content: ``,
+  contentAfterRule4: `
 
 As $x \\to 0^+$ (approaching zero from the right):
 @academic[formula_callout:Asymptotic Behavior
@@ -340,13 +351,10 @@ Growth toward infinity is slow. For $a > 1$, the logarithm increases without bou
     title: `Inverse Relationship with Exponential Functions`,
     content: `The functions $f(x) = \\log_a(x)$ and $g(x) = a^x$ are inverses of each other.
 
-Composition in either order returns the input:
-@academic[formula_callout:Inverse Relationship with Exponential Functions
-$$f(g(x)) = \\log_a(a^x) = x \\quad \\text{for all real } x$$]@
-@academic[formula_callout:Inverse Relationship with Exponential Functions
-$$g(f(x)) = a^{\\log_a(x)} = x \\quad \\text{for all } x > 0$$]@
-
-@academic[rule_theorem_plain:Graphically, the curves $y = \\log_a(x)$ and $y = a^x$ are reflections of each other across the line $y = x$. Points $(p, q)$ on one curve correspond to points $(q, p)$ on the other.]@
+Composition in either order returns the input:`,
+  contentAfterRule5: `
+`,
+  contentAfterRule5AfterRule6: `
 
 Domain and range exchange:
 - $a^x$ has domain $(-\\infty, \\infty)$ and range $(0, \\infty)$
@@ -641,6 +649,7 @@ $$\\text{so } \\log_{1/2}(2) > \\log_{1/2}(4)$$`],
 
 return {
   props: {
+    pageTheorems,
       oneToOneLogCard,
     pitfallData,
     logPropertyCards,
@@ -669,7 +678,9 @@ const figureTheme = { title: '#06357A', parentBg: '#06357A', accent: '#2563EB', 
 
 const theoremTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' }
 
-export default function PropertiesPage({oneToOneLogCard,  pitfallData,logPropertyCards, logMonotonicityCases, 
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function PropertiesPage({ pageTheorems, oneToOneLogCard,  pitfallData,logPropertyCards, logMonotonicityCases, 
   seoData,
   sectionsContent,
   introContent,
@@ -718,7 +729,7 @@ export default function PropertiesPage({oneToOneLogCard,  pitfallData,logPropert
         kind: 'definition',
         statement: `The **domain** of $\\log_a(x)$ is the set of positive real numbers, $(0, \\infty)$: the [logarithm](!/algebra/definitions#logarithm) is defined exactly where $x > 0$.`,
         formula: [
-          `@academic[rule_theorem_plain:The domain of $f(x) = \\log_a(x)$ is the set of all positive real numbers: $(0, \\infty)$.]@`,
+          `The domain of $f(x) = \\log_a(x)$ is the set of all positive real numbers: $(0, \\infty)$.`,
         ],
         footer: `So $\\log_2(8) = 3$ and $\\log_2(\\frac{1}{2}) = -1$, while $\\log_2(0)$ and $\\log_2(-4)$ are undefined.`,
       },
@@ -764,6 +775,7 @@ Writing the domain of $\\log_2(x - 3)$ as $x \\geq 3$ lets in $x = 3$, where the
         link:sectionsContent.obj1.link,
         content:[
           <ConceptIntro key={'obj1-intro'} data={conceptIntro} />,
+          <Theorem key={'thm-logarithm-domain-range'} id="logarithm-domain-range" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {
@@ -780,6 +792,8 @@ Writing the domain of $\\log_2(x - 3)$ as $x \\geq 3$ lets in $x = 3$, where the
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-logarithm-monotonic'} id="logarithm-monotonic" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule1,
           <DiagramFrame
             key={'obj3-diagram'}
             id="logarithm-monotonicity-base-cases"
@@ -796,6 +810,8 @@ Writing the domain of $\\log_2(x - 3)$ as $x \\geq 3$ lets in $x = 3$, where the
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-logarithm-one-to-one'} id="logarithm-one-to-one" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule2,
           <div key={'unit-oneToOne'} dangerouslySetInnerHTML={{ __html: demoUnits.oneToOne }} />,
           `Equating arguments is always valid for log_a; what needs care is the equation that follows when the argument, as a function of x, is not one-to-one.`,
           <DiagramFrame
@@ -816,6 +832,8 @@ Writing the domain of $\\log_2(x - 3)$ as $x \\geq 3$ lets in $x = 3$, where the
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-logarithm-continuous'} id="logarithm-continuous" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule3,
         ]
     },
     {
@@ -824,6 +842,8 @@ Writing the domain of $\\log_2(x - 3)$ as $x \\geq 3$ lets in $x = 3$, where the
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-logarithm-vertical-asymptote'} id="logarithm-vertical-asymptote" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule4,
           <DiagramFrame
             key={'four-sides-logarithm-asymptotic-behavior'}
             id="logarithm-asymptotic-behavior"
@@ -841,6 +861,10 @@ Writing the domain of $\\log_2(x - 3)$ as $x \\geq 3$ lets in $x = 3$, where the
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-logarithm-exponential-inverse'} id="logarithm-exponential-inverse" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule5,
+          <Theorem key={'thm-inverse-graph-reflection'} id="inverse-graph-reflection" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule5AfterRule6,
           <DiagramFrame
             key={'feature-matrix-properties-inverse-relationship-exponential-functions-matrix'}
             id="properties-inverse-relationship-exponential-functions-matrix"

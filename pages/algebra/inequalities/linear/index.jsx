@@ -90,7 +90,15 @@ const il_boundaryForms = {
   }
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/inequalities/linear')
 
  const keyWords = [
   "linear inequalities",
@@ -423,13 +431,10 @@ Not every linear inequality arrives in standard form. The inequality $3x - 7 > 2
     title: `Solving with the Properties of Inequality`,
     content: `Two properties govern the manipulation of linear inequalities, directly paralleling the properties used for [equations](!/algebra/equations).
 
-@academic[rule:Addition property
-The addition property states that adding or subtracting the same quantity on both sides preserves the direction of the inequality.]@
+`,
+  contentAfterRule1: `
 
 If $x - 5 > 3$, then adding $5$ to both sides gives $x > 8$. The direction $>$ is unchanged.
-
-@academic[rule:Multiplication property
-The multiplication property has two cases. Multiplying or dividing by a positive number preserves the direction: from $3x \\leq 21$, dividing by $3$ gives $x \\leq 7$. Multiplying or dividing by a negative number reverses the direction: from $-2x \\leq 8$, dividing by $-2$ gives $x \\geq -4$. The inequality flips from $\\leq$ to $\\geq$.]@
 
 @academic[pitfall,aside:true,width:35%:Flipping the sign for a negative number
 Solving $3x > -12$ as $x < -4$ flips the sign because $-12$ is negative. Only the sign of the divisor matters, and $3$ is positive, so $x > -4$.
@@ -474,7 +479,11 @@ For $x > 4$: place an open dot at $4$ (excluded because the inequality is strict
 
 For $x \\leq 9$: place a solid dot at $9$ (included because the inequality is non-strict) and shade to the left. The interval is $(-\\infty, 9]$.
 
-@academic[rule_plain:The boundary point is always the solution of the corresponding equation.]@
+@academic[fact,id:boundary-is-equation-solution:The boundary point solves the equation
+Inequalities look like a separate topic from equations. $ax + b$ changes sign only where it is $0$, so the solution set of the inequality ends exactly at the root of the equation. Whether it is included depends on $<$ or $\\leq$.
+---
+builton: Inequality | /algebra/definitions#inequality
+summary: Boundary of $ax + b < 0$: the root of $ax + b = 0$.]@
 
 @academic[pitfall,aside:true,width:35%:Using an open dot for a non-strict sign
 Drawing $x \\leq 9$ with an open dot, or writing $(-\\infty, 9)$, leaves out $x = 9$, where both sides equal $29$ and $29 \\leq 29$ holds. The answer is $(-\\infty, 9]$.
@@ -549,7 +558,11 @@ If the variable appeared in a denominator, the inequality would no longer be lin
 
   obj7: {
     title: `Special Cases`,
-    content: `@academic[rule_corollary_plain:When the variable terms cancel during simplification, the inequality reduces to a comparison between two constants. The result is either universally true or universally false.]@
+    content: `@academic[fact,id:inequality-variable-cancels:When the variable cancels in an inequality
+A linear inequality seems to always give a ray like $x < c$. If the $x$-terms cancel, what is left, like $0 < 5$ or $3 < -1$, does not depend on $x$. A true statement means every real number is a solution; a false one means none is.
+---
+builton: Inequality | /algebra/definitions#inequality
+summary: A true constant comparison: all $x$; a false one: none.]@
 
 An always-true inequality arises when the remaining statement is valid.
 
@@ -845,6 +858,7 @@ const schemas = {
 
    return {
   props: {
+    pageTheorems,
     pitfallData,
     literalInequalityCases,
     sectionsContent,
@@ -871,7 +885,9 @@ const schemas = {
 
    const figureTheme = { title: '#06357A', parentBg: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
-export default function LinearInequalitiesPage({ pitfallData,literalInequalityCases, 
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function LinearInequalitiesPage({ pageTheorems,  pitfallData,literalInequalityCases, 
   seoData,
   sectionsContent,
   introContent,
@@ -1004,6 +1020,8 @@ $$ax + b < 0$$]@`,
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-inequality-operations'} id="inequality-operations" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
           <DiagramFrame
             key={'feature-matrix-linear-solving-properties-inequality-matrix'}
             id="linear-solving-properties-inequality-matrix"

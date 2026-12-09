@@ -72,7 +72,14 @@ const skillsToLearn = {
   hub: { href: "/calculus/integrals/techniques", label: "All integration techniques" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/calculus/integrals/evaluating')
 
   const keyWords = [
   "evaluating integrals",
@@ -395,18 +402,10 @@ The boundaries between the pieces are the only places where the integral has to 
     content: `
 Symmetric integrands over symmetric intervals simplify dramatically.
 
-**Even functions** satisfy $f(-x) = f(x)$:
-
-@academic[formula_callout:Even Function Symmetry
-$$\\int_{-a}^{a} f(x)\\, dx = 2 \\int_0^a f(x)\\, dx \\quad \\text{when } f(-x) = f(x)$$
-/calculus/formulas#even_function_symmetry]@
-
-**Odd functions** satisfy $f(-x) = -f(x)$:
-
-@academic[formula_callout:Odd Function Symmetry
-$$\\int_{-a}^{a} f(x)\\, dx = 0 \\quad \\text{when } f(-x) = -f(x)$$
-/calculus/formulas#odd_function_symmetry]@
-
+**Even functions** satisfy $f(-x) = f(x)$:`,
+  contentAfterRule1: `
+**Odd functions** satisfy $f(-x) = -f(x)$:`,
+  contentAfterRule1AfterRule2: `
 @academic[formulas_link:Browse all integral formulas
 /calculus/formulas]@
 
@@ -804,6 +803,7 @@ const schemas = {
 
   return {
   props: {
+    pageTheorems,
     formulaSummaryData,
     pitfallData,
     integralLadderDecision,
@@ -829,7 +829,9 @@ const schemas = {
 }
    }
 
-export default function PageTemplate({ formulaSummaryData, pitfallData,integralLadderDecision, seoData, sectionsContent, introContent, obj6Table, obj7Table, summaryTable, faqQuestions, schemas, demoUnits, splitFractionSteps, completeSquareIntegral, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
+
+export default function PageTemplate({ pageTheorems,  formulaSummaryData, pitfallData,integralLadderDecision, seoData, sectionsContent, introContent, obj6Table, obj7Table, summaryTable, faqQuestions, schemas, demoUnits, splitFractionSteps, completeSquareIntegral, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -977,6 +979,10 @@ Integrating $x^3 + 1$ and $x$ on their own gives $\\frac{x^4/4 + x}{x^2/2} = \\f
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-even-function-integral'} id="even-function-integral" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule1,
+          <Theorem key={'thm-odd-function-integral'} id="odd-function-integral" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule1AfterRule2,
           <div key={'unit-oddCancel'} dangerouslySetInnerHTML={{ __html: demoUnits.oddCancel }} />,
           `The shortcut needs a symmetric interval: over [−3, 2] the halves no longer match.`,
           `@academic[punchline:Check symmetry before integrating: on $[-a, a]$ odd parts cancel to zero and even parts need only half the interval.]@`,

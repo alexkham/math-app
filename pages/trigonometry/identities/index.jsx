@@ -1576,7 +1576,15 @@ const skillsToLearn = {
   hub: { href: "/trigonometry/identities/methods", label: "All identity methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/trigonometry/identities')
 
   // Not rendered on this page — surfaced on the /trigonometry hub via
   // buildSectionData extraction (first `name:` / `hubDescription:` match wins).
@@ -2883,6 +2891,7 @@ const faqQuestions = {
 
     return{
         props:{
+          pageTheorems,
     pitfallData,
     trigIdentityOutline,
 
@@ -2900,7 +2909,9 @@ const faqQuestions = {
     }
 }
 
-export default function TrigoIdentitiesPage({ pitfallData,trigIdentityOutline, trigIdentitiesData ,config ,sectionsContent,introContent, summaryTable, demoUnits, faqQuestions, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function TrigoIdentitiesPage({ pageTheorems,  pitfallData,trigIdentityOutline, trigIdentitiesData ,config ,sectionsContent,introContent, summaryTable, demoUnits, faqQuestions, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -3022,6 +3033,7 @@ export default function TrigoIdentitiesPage({ pitfallData,trigIdentityOutline, t
          includedFields={ ["law", "formula", "explanation"]} />
          </div> ,
           sectionsContent.pythagorean.after,
+          <Theorem key={'thm-pythagorean-identity'} id="pythagorean-identity" data={pageTheorems} components={THEOREM_COMPONENTS} />,
                   <div key={'unit-pythagoreanProof'} dangerouslySetInnerHTML={{ __html: demoUnits.pythagoreanProof }} />,
             `Dividing that equation by cos²θ or sin²θ gives the other two Pythagorean identities in the table.`,
             sectionsContent.pitfallBoxes.pythagorean,
@@ -3064,6 +3076,7 @@ export default function TrigoIdentitiesPage({ pitfallData,trigIdentityOutline, t
          includedFields={ ["law", "formula", "explanation"]} />
          </div> ,
          sectionsContent.even_odd.after,
+         <Theorem key={'thm-trig-even-odd'} id="trig-even-odd" data={pageTheorems} components={THEOREM_COMPONENTS} />,
                   <div key={'unit-cosineEven'} dangerouslySetInnerHTML={{ __html: demoUnits.cosineEven }} />,
             `Secant follows cosine and is even; tangent, cotangent and cosecant follow sine and are odd.`,
             sectionsContent.pitfallBoxes.even_odd,
@@ -3085,6 +3098,7 @@ export default function TrigoIdentitiesPage({ pitfallData,trigIdentityOutline, t
          includedFields={ ["law", "formula", "explanation"]} />
          </div> ,
          sectionsContent.co_function.after,
+         <Theorem key={'thm-cofunction-identities'} id="cofunction-identities" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         <div key={'unit-coFunction'} dangerouslySetInnerHTML={{ __html: demoUnits.coFunction }} />,
         `The same swap pairs tangent with cotangent and secant with cosecant, with no new reasoning needed.`,
 
@@ -3107,6 +3121,7 @@ export default function TrigoIdentitiesPage({ pitfallData,trigIdentityOutline, t
          includedFields={ ["law", "formula", "explanation"]} />
          </div> ,
          sectionsContent.periodicity.after,
+         <Theorem key={'thm-sin-cos-period'} id="sin-cos-period" data={pageTheorems} components={THEOREM_COMPONENTS} />,
          <div key={'unit-periodicity'} dangerouslySetInnerHTML={{ __html: demoUnits.periodicity }} />,
          `However far an angle wanders, periodicity brings its values home — which is why no trigonometric computation ever truly needs an angle outside a single cycle.`,
 
@@ -3146,6 +3161,7 @@ export default function TrigoIdentitiesPage({ pitfallData,trigIdentityOutline, t
          includedFields={ ["law", "formula", "explanation"]} />
          </div> ,
          sectionsContent.sum.after,
+         <Theorem key={'thm-addition-formulas'} id="addition-formulas" data={pageTheorems} components={THEOREM_COMPONENTS} />,
          sectionsContent.pitfallBoxes.sum,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to find exact values with the sum and difference formulas](!/trigonometry/identities/methods/exact-values-sum-difference) →@`,
         
@@ -3165,6 +3181,7 @@ export default function TrigoIdentitiesPage({ pitfallData,trigIdentityOutline, t
          includedFields={ ["law", "formula", "explanation"]} />
          </div> ,
          sectionsContent.difference.after,
+         <Theorem key={'thm-subtraction-formulas'} id="subtraction-formulas" data={pageTheorems} components={THEOREM_COMPONENTS} />,
          sectionsContent.pitfallBoxes.difference,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to find exact values with the sum and difference formulas](!/trigonometry/identities/methods/exact-values-sum-difference) →@`,
         
@@ -3186,6 +3203,7 @@ export default function TrigoIdentitiesPage({ pitfallData,trigIdentityOutline, t
          includedFields={ ["law", "formula", "explanation"]} />
          </div> ,
          sectionsContent.half.after,
+         <Theorem key={'thm-half-angle-formulas'} id="half-angle-formulas" data={pageTheorems} components={THEOREM_COMPONENTS} />,
          <div key={'unit-half'} dangerouslySetInnerHTML={{ __html: demoUnits.half }} />,
          `With halves as with doubles, the lesson is the same: every fractional angle is reachable from whole ones — at the price of a square root and a careful sign check.`,
          sectionsContent.pitfallBoxes.half,
@@ -3209,6 +3227,7 @@ export default function TrigoIdentitiesPage({ pitfallData,trigIdentityOutline, t
          </div> ,
 
           sectionsContent.double.after,
+          <Theorem key={'thm-double-angle-formulas'} id="double-angle-formulas" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <div key={'unit-double'} dangerouslySetInnerHTML={{ __html: demoUnits.double }} />,
           `Compact as they look, these doubled forms are the hinge between single-angle values and the power-reducing, half-angle, and integration techniques that follow.`,
           sectionsContent.pitfallBoxes.double,
@@ -3236,6 +3255,7 @@ export default function TrigoIdentitiesPage({ pitfallData,trigIdentityOutline, t
          includedFields={ ["law", "formula", "explanation"]} />
          </div> ,
          sectionsContent.triple.after,
+         <Theorem key={'thm-triple-angle-formulas'} id="triple-angle-formulas" data={pageTheorems} components={THEOREM_COMPONENTS} />,
                   <div key={'unit-tripleSine'} dangerouslySetInnerHTML={{ __html: demoUnits.tripleSine }} />,
          `The cosine version runs the same way and ends at cos 3θ = 4 cos³θ − 3 cos θ.`,
 
@@ -3256,6 +3276,7 @@ export default function TrigoIdentitiesPage({ pitfallData,trigIdentityOutline, t
          includedFields={ ["law", "formula", "explanation"]} />
          </div> ,
          sectionsContent.power_reducing.after,
+         <Theorem key={'thm-power-reducing-formulas'} id="power-reducing-formulas" data={pageTheorems} components={THEOREM_COMPONENTS} />,
          `@academic[punchline:Squaring trades a power for a doubled angle: $\\sin^2\\theta$ and $\\cos^2\\theta$ are waves in $2\\theta$ around the level one half.]@`,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to reduce powers of sine and cosine](!/trigonometry/identities/methods/power-reduction) →@`,
        
@@ -3277,6 +3298,7 @@ export default function TrigoIdentitiesPage({ pitfallData,trigIdentityOutline, t
          includedFields={ ["law", "formula", "explanation"]} />
          </div> ,
          sectionsContent.product_sum.after,
+         <Theorem key={'thm-product-to-sum'} id="product-to-sum" data={pageTheorems} components={THEOREM_COMPONENTS} />,
          `@academic[punchline:A product of two waves is always a sum of two waves, at the sum and the difference of the angles.]@`,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to rewrite a product of sines and cosines as a sum](!/trigonometry/identities/methods/product-to-sum) →@`,
 
@@ -3300,6 +3322,7 @@ export default function TrigoIdentitiesPage({ pitfallData,trigIdentityOutline, t
          includedFields={ ["law", "formula", "explanation"]} />
          </div> ,
          sectionsContent.sum_product.after,
+         <Theorem key={'thm-sum-to-product'} id="sum-to-product" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to rewrite a sum of sines or cosines as a product](!/trigonometry/identities/methods/sum-to-product) →@`,
 
         

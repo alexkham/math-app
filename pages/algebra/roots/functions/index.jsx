@@ -65,7 +65,15 @@ const radicalGraphingStages = {
   ],
 }
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/roots/functions')
 const keyWords = [
   "radical functions",
   "square root function",
@@ -370,7 +378,11 @@ $$(-8, -2), \\quad (-1, -1), \\quad (0, 0), \\quad (1, 1), \\quad (8, 2)$$]@
 
 The graph passes through the origin and extends in both directions.
 
-@academic[rule_plain:Negative inputs yield negative outputs; positive inputs yield positive outputs. The function preserves sign, consistent with [properties](!/algebra/roots/properties) of odd-index radicals.]@
+@academic[fact,id:cube-root-preserves-sign:The cube root keeps the sign
+Square roots are never negative, so cube roots might seem the same. $(-y)^3 = -y^3$, so the cube root of a negative number is the negative of the cube root of its absolute value: $\\sqrt[3]{-8} = -2$.
+---
+builton: Cube root | /algebra/definitions#cube_root
+summary: $\\sqrt[3]{x}$ has the sign of $x$.]@
 
 The cube root function is also one-to-one, with the cubing function as its inverse.
 
@@ -440,7 +452,7 @@ Higher odd indices produce flatter curves. The fifth root is flatter than the cu
 
 The index acts on inputs above $1$ and below $1$ in opposite ways. Above $1$, a higher index gives a smaller output: $\\sqrt{16} = 4$, $\\sqrt[4]{16} = 2$, $\\sqrt[8]{16} \\approx 1.41$. Between $0$ and $1$, a higher index gives a larger output: $\\sqrt{0.0625} = 0.25$, $\\sqrt[4]{0.0625} = 0.5$, $\\sqrt[8]{0.0625} \\approx 0.71$. At $x = 1$ itself every root equals $1$, so all these curves pass through the point $(1, 1)$.
 
-@academic[rule_theorem_plain:All $n$th root functions are one-to-one and serve as inverses to the corresponding power functions, with domain restrictions for even indices.]@`,
+`,
     before: ``,
     after: ``,
     link: '',
@@ -548,7 +560,8 @@ $$f(g(x)) = \\sqrt[3]{x^3} = x \\quad \\text{for all real } x$$]@
 @academic[formula_callout:Inverse Relationship with Power Functions
 $$g(f(x)) = (\\sqrt[3]{x})^3 = x \\quad \\text{for all real } x$$]@
 
-@academic[rule_theorem_plain:Graphically, inverse functions reflect across the line $y = x$.]@
+`,
+  contentAfterRule2: `
 
 The parabola $y = x^2$ and the square root curve are mirror images across this diagonal.
 
@@ -1016,6 +1029,7 @@ const schemas = {
   }
 return {
   props: {
+    pageTheorems,
     gsFigures,
     radicalInverseSteps,
     pitfallData,
@@ -1043,7 +1057,9 @@ return {
    }
 
 // export default function FunctionsPage({seoData,sectionsContent , introContent}) {
-export default function FunctionsPage({ gsFigures, radicalInverseSteps, pitfallData,radicalStrategyProfile, cbrtProfile, sqrtProfile, seoData, sectionsContent, introContent, obj7Table, obj10Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function FunctionsPage({ pageTheorems,  gsFigures, radicalInverseSteps, pitfallData,radicalStrategyProfile, cbrtProfile, sqrtProfile, seoData, sectionsContent, introContent, obj7Table, obj10Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1178,6 +1194,7 @@ $$(0, 0), \\quad (1, 1), \\quad (4, 2), \\quad (9, 3), \\quad (16, 4)$$]@`,
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-root-inverse-of-power'} id="root-inverse-of-power" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <div key={'unit-evenIndex'} dangerouslySetInnerHTML={{ __html: demoUnits.evenIndex }} />,
           `Between 0 and 1 the order flips: there the fourth root is the higher curve.`,
           `@academic[punchline:Whether the index is even or odd decides the domain and the shape; how large it is only decides how flat the curve runs.]@`,
@@ -1217,6 +1234,8 @@ $$(0, 0), \\quad (1, 1), \\quad (4, 2), \\quad (9, 3), \\quad (16, 4)$$]@`,
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-inverse-graph-reflection'} id="inverse-graph-reflection" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule2,
           <GraphSteps key={'gs-rootAsMirror'} steps={gsFigures.rootAsMirror} caption={"The square root as the mirror image of half a parabola."} calculatorHref="/functions/calculators/graphing-calculator" />,
           "The square root is half a parabola lying on its side. The other half had to go, so that each $x$ keeps a single value.", /* gs-remark: the closing words after the small graph */
         ]

@@ -136,7 +136,15 @@ const il_logCompound = {
   }
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/logarithms/inequalities')
 const keyWords = [
   "logarithmic inequalities",
   "solve log inequalities",
@@ -284,7 +292,7 @@ obj0: {
 },
   obj1: {
     title: `Base Greater Than One: Direction Preserved`,
-    content: `@academic[rule_theorem_plain:When $a > 1$, the function $f(x) = \\log_a(x)$ is strictly increasing.]@
+    content: `
 
 Larger inputs produce larger outputs, so inequality direction is preserved when converting between logarithmic and exponential forms.
 
@@ -317,7 +325,7 @@ To solve your own logarithmic inequality with each step shown, use the [logarith
   },
   obj2: {
     title: `Base Between Zero and One: Direction Reversed`,
-    content: `@academic[rule_theorem_plain:When $0 < a < 1$, the function $f(x) = \\log_a(x)$ is strictly decreasing.]@
+    content: `
 
 Larger inputs produce smaller outputs, so inequality direction reverses.
 
@@ -396,7 +404,11 @@ Each logarithm in the original inequality carries its own argument, and each arg
   },
   obj4: {
     title: `Domain Considerations`,
-    content: `@academic[rule_plain:Every logarithmic argument must be positive.]@
+    content: `@academic[fact,id:log-arguments-positive:Every logarithm's argument must be positive
+Solving the inequality seems to be enough, without checking the arguments. The logarithm of $0$ or a negative number is undefined, so every argument in an inequality restricts $x$. The solution is the part of the inequality's answer that satisfies all these restrictions.
+---
+builton: Logarithm | /algebra/definitions#logarithm
+summary: Each argument must be $> 0$.]@
 
 This constraint intersects with the algebraic solution, often restricting the answer.
 
@@ -723,6 +735,7 @@ const schemas = {
 
 return {
   props: {
+    pageTheorems,
     pitfallData,
     faqQuestions,
     sectionsContent,
@@ -746,7 +759,9 @@ return {
 // export default function InequalitiesPage({seoData,sectionsContent , introContent}) {
 
 
-export default function InequalitiesPage({ pitfallData,
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function InequalitiesPage({ pageTheorems,  pitfallData,
   faqQuestions,
   seoData,
   sectionsContent,
@@ -787,7 +802,7 @@ export default function InequalitiesPage({ pitfallData,
         lead: `The failure was predictable: converting forgot that a logarithm only accepts positive inputs.`,
         content: [
           `Two separate facts are at work. The direction of the sign survives because $\\log_2$ is increasing, the way a higher reading on a thermometer always means a warmer day. But the conversion says nothing about the domain, and that has to be added back by hand.`,
-          `@academic[rule_theorem_plain:When $a > 1$, the function $f(x) = \\log_a(x)$ is strictly increasing.]@`,
+          `When $a > 1$, the function $f(x) = \\log_a(x)$ is strictly increasing.`,
           `Larger inputs produce larger outputs, so inequality direction is preserved when converting between logarithmic and exponential forms.`,
         ],
       },
@@ -851,6 +866,7 @@ With domain: $0 < x \\leq 25$.]@`,
         link:sectionsContent.obj1.link,
         content:[
           <ConceptIntro key={'obj1-intro'} data={conceptIntro} />,
+          <Theorem key={'thm-logarithm-monotonic'} id="logarithm-monotonic" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]
     },
     {

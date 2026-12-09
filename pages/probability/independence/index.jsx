@@ -689,7 +689,16 @@ const skillsToLearn = {
   hub: { href: "/probability/methods", label: "All probability methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/probability/independence')
 
   const keyWords = [
     'independent events',
@@ -1317,6 +1326,7 @@ The rest of the page develops what independence means, how it is expressed forma
 
   return {
     props: {
+      pageTheorems,
     demoUnits,
     conceptIntroFigures,
       sectionsContent,
@@ -1337,7 +1347,9 @@ The rest of the page develops what independence means, how it is expressed forma
   }
 }
 
-export default function IndependencePage({
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+
+export default function IndependencePage({ pageTheorems, 
   seoData,
   sectionsContent,
   introContent,
@@ -1462,6 +1474,8 @@ export default function IndependencePage({
         link:'',
         content:[
             sectionsContent.formula.content,
+            <Theorem key={'thm-independence-conditional-form'} id="independence-conditional-form" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+            <Theorem key={'thm-independence-complements'} id="independence-complements" data={pageTheorems} components={THEOREM_COMPONENTS} />,
                   <div key={'unit-independentSquare'} dangerouslySetInnerHTML={{ __html: demoUnits.independentSquare }} />,
             `Change either column's height and the blue area stops being P(A) · P(B).`,
             `@academic[punchline:Independence is a numerical test: two events are independent exactly when the chance of both equals the product of their chances.]@`,

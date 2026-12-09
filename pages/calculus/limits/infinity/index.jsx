@@ -108,7 +108,14 @@ const skillsToLearn = {
   hub: { href: "/calculus/limits/methods", label: "All limit methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/calculus/limits/infinity')
 const keyWords = [
   "limits at infinity",
   "infinite limits",
@@ -490,21 +497,13 @@ Different function types grow at fundamentally different rates as $x \\to \\inft
 @academic[formula_callout:Growth Rates — The Hierarchy
 $$\\text{logarithmic} \\ll \\text{polynomial} \\ll \\text{exponential}$$]@
 
-Any exponential eventually overtakes any polynomial:
-
-@academic[formula_callout:Exponential Beats Polynomial
-$$\\lim_{x \\to \\infty} \\frac{x^n}{e^x} = 0 \\quad \\text{for any } n$$
-/calculus/formulas#exponential_beats_polynomial]@
-
+Any exponential eventually overtakes any polynomial:`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all limit formulas
 /calculus/formulas]@
 
-Any polynomial eventually overtakes any logarithm:
-
-@academic[formula_callout:Polynomial Beats Logarithm
-$$\\lim_{x \\to \\infty} \\frac{\\ln x}{x^n} = 0 \\quad \\text{for any } n > 0$$
-/calculus/formulas#polynomial_beats_logarithm]@
-
+Any polynomial eventually overtakes any logarithm:`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all limit formulas
 /calculus/formulas]@
 
@@ -660,12 +659,8 @@ Both sides agree, so we write $\\lim_{x \\to 2} f(x) = +\\infty$.
   obj11: {
     title: `Limits of Exponentials at Infinity`,
     content: `
-The exponential function $e^x$ exhibits contrasting behavior in opposite directions:
-
-@academic[formula_callout:Exponential End Behavior
-$$\\lim_{x \\to \\infty} e^x = \\infty, \\qquad \\lim_{x \\to -\\infty} e^x = 0$$
-/calculus/formulas#exponential_end_behavior]@
-
+The exponential function $e^x$ exhibits contrasting behavior in opposite directions:`,
+  contentAfterRule3: `
 @academic[formulas_link:Browse all limit formulas
 /calculus/formulas]@
 
@@ -698,12 +693,8 @@ The logarithm grows without bound, but slowly—slower than any positive power o
 @academic[formula_callout:Limits of Logarithms Toward Zero and Infinity
 $$\\lim_{x \\to 0^+} \\ln x = -\\infty$$]@
 
-As $x$ approaches zero from the right, $\\ln x$ plunges to $-\\infty$. The line $x = 0$ is a vertical asymptote for $\\ln x$.
-
-@academic[formula_callout:Logarithm End Behavior
-$$\\lim_{x \\to \\infty} \\ln x = \\infty, \\qquad \\lim_{x \\to 0^+} \\ln x = -\\infty$$
-/calculus/formulas#logarithm_end_behavior]@
-
+As $x$ approaches zero from the right, $\\ln x$ plunges to $-\\infty$. The line $x = 0$ is a vertical asymptote for $\\ln x$.`,
+  contentAfterRule4: `
 @academic[formulas_link:Browse all limit formulas
 /calculus/formulas]@
 
@@ -1066,6 +1057,7 @@ const schemas = {
   }
 return {
   props: {
+    pageTheorems,
     gsFigures,
     formulaSummaryData,
     pitfallData,
@@ -1097,7 +1089,9 @@ const hierarchyTheme = { title: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
 const compareTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' }
 
-export default function InfinityPage({ gsFigures, formulaSummaryData, pitfallData,twoInfinityLimits, horizontalAsymptoteProfile, growthRateLevels, seoData, sectionsContent, introContent, obj5Table, obj10Table, obj12Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
+
+export default function InfinityPage({ pageTheorems,  gsFigures, formulaSummaryData, pitfallData,twoInfinityLimits, horizontalAsymptoteProfile, growthRateLevels, seoData, sectionsContent, introContent, obj5Table, obj10Table, obj12Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1250,6 +1244,10 @@ $$\\lim_{x \\to a} f(x) = \\infty \\qquad \\lim_{x \\to a} f(x) = -\\infty$$]@`,
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-power-over-exp-limit'} id="power-over-exp-limit" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule2,
+          <Theorem key={'thm-log-over-power-limit'} id="log-over-power-limit" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule1,
           <div key={'unit-growthRace'} dangerouslySetInnerHTML={{ __html: demoUnits.growthRace }} />,
           `For x¹⁰ the crossing with eˣ comes only near x ≈ 35.8, but it does come.`,
           <DiagramFrame
@@ -1352,6 +1350,8 @@ $$\\lim_{x \\to a} f(x) = \\infty \\qquad \\lim_{x \\to a} f(x) = -\\infty$$]@`,
         link:sectionsContent.obj11.link,
         content:[
           sectionsContent.obj11.content,
+          <Theorem key={'thm-exp-end-behavior'} id="exp-end-behavior" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj11.contentAfterRule3,
           <DiagramFrame
             key={'four-sides-exponentials-at-infinity-grid'}
             id="exponentials-at-infinity-grid"
@@ -1369,6 +1369,8 @@ $$\\lim_{x \\to a} f(x) = \\infty \\qquad \\lim_{x \\to a} f(x) = -\\infty$$]@`,
         link:sectionsContent.obj12.link,
         content:[
           sectionsContent.obj12.content,
+          <Theorem key={'thm-log-end-behavior'} id="log-end-behavior" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj12.contentAfterRule4,
           <DiagramFrame
             key={'feature-matrix-infinity-limits-logarithms-toward-zero-matrix'}
             id="infinity-limits-logarithms-toward-zero-matrix"

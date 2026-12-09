@@ -2013,7 +2013,14 @@ const skillsToLearn = {
   hub: { href: "/calculus/limits/methods", label: "All limit methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/calculus/limits/one-sided')
 const keyWords = [
   "one-sided limits",
   "left-hand limit",
@@ -2418,12 +2425,8 @@ The right-hand limit asks: as $x$ decreases toward $a$, what value does $f(x)$ a
   obj3: {
     title: `The Connection to Two-Sided Limits`,
     content: `
-The [two-sided limit](!/calculus/limits/two-sided) exists if and only if both one-sided limits exist and are equal:
-
-@academic[formula_callout:The Connection to Two-Sided Limits
-$$\\lim_{x \\to a} f(x) = L \\quad \\Longleftrightarrow \\quad \\lim_{x \\to a^-} f(x) = L \\;\\text{ and }\\; \\lim_{x \\to a^+} f(x) = L$$]@
-
-
+The [two-sided limit](!/calculus/limits/two-sided) exists if and only if both one-sided limits exist and are equal:`,
+  contentAfterRule1: `
 One-sided limits decompose the two-sided limit into its directional components. Checking whether a two-sided limit exists often begins with computing the one-sided limits separately.
 
 If the one-sided limits exist but differ, the two-sided limit does not exist. If either one-sided limit fails to exist (due to oscillation or unbounded behavior), the two-sided limit also fails.
@@ -2971,6 +2974,7 @@ $$\\lim_{x \\to 0^-} x = 0 \\neq 1 = f(0)$$`, `So $f$ is not continuous from the
   }
 return {
   props: {
+    pageTheorems,
     gsFigures,
     formulaSummaryData,
     pitfallData,
@@ -2994,7 +2998,9 @@ return {
    }
 
 
-export default function OneSidedPage({ gsFigures, formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj3Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
+
+export default function OneSidedPage({ pageTheorems,  gsFigures, formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj3Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -3081,6 +3087,8 @@ $$\\lim_{x \\to a^-} f(x)$$]@`,
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-two-sided-iff-one-sided'} id="two-sided-iff-one-sided" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule1,
           <DiagramFrame
             key={'feature-matrix-one-sided-connection-two-sided-matrix'}
             id="one-sided-connection-two-sided-matrix"

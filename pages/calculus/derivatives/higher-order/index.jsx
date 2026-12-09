@@ -1275,7 +1275,14 @@ const skillsToLearn = {
   hub: { href: "/calculus/derivatives/techniques", label: "All derivative techniques" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/calculus/derivatives/higher-order')
 // Concept introduction (section 1) — template I, naming. Running instance:
 // x³ throughout — the derivative tool's cubic state, position t³, the curve
 // y = x³, and the chain x³ → 3x² → 6x → 6 → 0. Old obj1 text is kept in
@@ -1795,8 +1802,6 @@ $$f''(x) = \\frac{d}{dx}[f'(x)]$$]@
 
 The third derivative is the derivative of $f''$, and so on. The $n$th derivative is obtained by differentiating $f$ a total of $n$ times.
 
-@academic[rule_corollary_plain:Each order depends on the one below it: $f^{(n)}$ exists at a point only if $f^{(n-1)}$ exists in a neighbourhood of it and is [differentiable](!/calculus/derivatives/differentiability) there.]@
-
 The chain fails quickly for functions with corners, and the order at which it fails is what the [smoothness classes](!/calculus/derivatives/higher-order#9) below measure.
 `,
     before: ``,
@@ -1907,7 +1912,8 @@ Beyond the third derivative, the terms snap ($s^{(4)}$), crackle ($s^{(5)}$), an
   obj4: {
     title: `Patterns in Repeated Differentiation — Polynomials`,
     content: `
-@academic[rule_corollary_plain:Polynomials terminate under repeated differentiation. Each differentiation reduces the degree by one, so a polynomial of degree $n$ reaches a constant after $n$ differentiations and becomes zero after $n + 1$.]@
+`,
+  contentAfterRule8: `
 
 For $f(x) = x^5$:
 
@@ -1925,20 +1931,12 @@ For a general polynomial $p(x) = a_n x^n + \\cdots + a_1 x + a_0$, the $n$th der
   obj5: {
     title: `Patterns in Repeated Differentiation — Exponentials`,
     content: `
-The natural exponential $e^x$ is unchanged by differentiation:
-
-@academic[formula_callout:nth Derivative of Natural Exponential
-$$\\frac{d^n}{dx^n}[e^x] = e^x$$
-/calculus/formulas#nth_derivative_of_natural_exponential]@
-
+The natural exponential $e^x$ is unchanged by differentiation:`,
+  contentAfterRule1: `
 Every derivative of $e^x$ is $e^x$. The only functions with this property are the constant multiples $Ce^x$ (including the trivial $f(x) = 0$).
 
-For the general exponential $e^{ax}$, the chain rule introduces a factor of $a$ at each step:
-
-@academic[formula_callout:nth Derivative of Scaled Exponential
-$$\\frac{d^n}{dx^n}[e^{ax}] = a^n e^{ax}$$
-/calculus/formulas#nth_derivative_of_scaled_exponential]@
-
+For the general exponential $e^{ax}$, the chain rule introduces a factor of $a$ at each step:`,
+  contentAfterRule1AfterRule2: `
 @academic[formulas_link:Browse all derivative formulas
 /calculus/formulas]@
 
@@ -1967,16 +1965,9 @@ The $n$th derivative of $\\sin x$ depends on $n \\mod 4$:
 @academic[formula_callout:Patterns in Repeated Differentiation — Sine and Cosine
 $$\\frac{d^n}{dx^n}[\\sin x] = \\begin{cases} \\sin x & n \\equiv 0 \\pmod{4} \\\\ \\cos x & n \\equiv 1 \\pmod{4} \\\\ -\\sin x & n \\equiv 2 \\pmod{4} \\\\ -\\cos x & n \\equiv 3 \\pmod{4} \\end{cases}$$]@
 
-A compact formula captures all four cases: $\\frac{d^n}{dx^n}[\\sin x] = \\sin\\left(x + \\frac{n\\pi}{2}\\right)$. The same holds for cosine: $\\frac{d^n}{dx^n}[\\cos x] = \\cos\\left(x + \\frac{n\\pi}{2}\\right)$.
-
-@academic[formula_callout:nth Derivative of Sine
-$$\\frac{d^n}{dx^n}[\\sin x] = \\sin\\!\\left(x + \\frac{n\\pi}{2}\\right)$$
-/calculus/formulas#nth_derivative_of_sine]@
-
-@academic[formula_callout:nth Derivative of Cosine
-$$\\frac{d^n}{dx^n}[\\cos x] = \\cos\\!\\left(x + \\frac{n\\pi}{2}\\right)$$
-/calculus/formulas#nth_derivative_of_cosine]@
-
+A compact formula captures all four cases: $\\frac{d^n}{dx^n}[\\sin x] = \\sin\\left(x + \\frac{n\\pi}{2}\\right)$. The same holds for cosine: $\\frac{d^n}{dx^n}[\\cos x] = \\cos\\left(x + \\frac{n\\pi}{2}\\right)$.`,
+  contentAfterRule3: ``,
+  contentAfterRule3AfterRule4: `
 @academic[formulas_link:Browse all derivative formulas
 /calculus/formulas]@
 
@@ -1997,26 +1988,14 @@ This four-fold periodicity distinguishes [trigonometric derivatives](!/calculus/
     content: `
 Several standard functions have known closed-form $n$th derivatives.
 
-For $f(x) = \\frac{1}{x}$: rewriting as $x^{-1}$ and applying the power rule repeatedly gives
-
-@academic[formula_callout:nth Derivative of Reciprocal
-$$\\frac{d^n}{dx^n}\\!\\left[\\frac{1}{x}\\right] = \\frac{(-1)^n\\, n!}{x^{n+1}}$$
-/calculus/formulas#nth_derivative_of_reciprocal]@
-
+For $f(x) = \\frac{1}{x}$: rewriting as $x^{-1}$ and applying the power rule repeatedly gives`,
+  contentAfterRule5: `
 Each differentiation multiplies by one more negative integer, producing the factorial and the alternating sign.
 
-For $f(x) = \\ln x$: since $f'(x) = x^{-1}$, the higher derivatives follow the pattern above shifted by one:
-
-@academic[formula_callout:nth Derivative of Natural Logarithm
-$$\\frac{d^n}{dx^n}[\\ln x] = \\frac{(-1)^{n-1}\\, (n-1)!}{x^n}$$
-/calculus/formulas#nth_derivative_of_natural_logarithm]@
-
-For $f(x) = x^m$ where $m$ is a positive integer and $n \\leq m$:
-
-@academic[formula_callout:nth Derivative of Power
-$$\\frac{d^n}{dx^n}[x^m] = \\frac{m!}{(m-n)!}\\, x^{m-n} \\quad (n \\leq m)$$
-/calculus/formulas#nth_derivative_of_power]@
-
+For $f(x) = \\ln x$: since $f'(x) = x^{-1}$, the higher derivatives follow the pattern above shifted by one:`,
+  contentAfterRule5AfterRule6: `
+For $f(x) = x^m$ where $m$ is a positive integer and $n \\leq m$:`,
+  contentAfterRule5AfterRule6AfterRule7: `
 @academic[formulas_link:Browse all derivative formulas
 /calculus/formulas]@
 
@@ -2071,7 +2050,8 @@ Polynomials, $e^x$, $\\sin x$, $\\cos x$, and their compositions are all $C^\\in
 
 There exist functions that are $C^\\infty$ but not analytic—their Taylor series either diverges or converges to something other than the function itself. The standard example is $f(x) = e^{-1/x^2}$ for $x \\neq 0$ and $f(0) = 0$: every derivative at $x = 0$ is zero, so the Taylor series is identically zero, yet the function is not zero away from the origin.
 
-@academic[rule_theorem_plain:Smooth does not automatically mean representable by a power series.]@
+`,
+  contentAfterRule9: `
 
 The table below lays out the main tiers — C⁰, the general C&#8319;, C&#8734;, and the strictly stronger analytic class — alongside what each requires and characteristic examples.
 `,
@@ -2419,6 +2399,7 @@ const schemas = {
   }
   return {
   props: {
+    pageTheorems,
     gsFigures,
     formulaSummaryData,
     pitfallData,
@@ -2447,7 +2428,9 @@ const schemas = {
 // export default function PageTemplate({seoData,sectionsContent , introContent}) {
 const hierarchyTheme = { title: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
-export default function PageTemplate({ gsFigures, formulaSummaryData, pitfallData,smoothnessLevels, 
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
+
+export default function PageTemplate({ pageTheorems,  gsFigures, formulaSummaryData, pitfallData,smoothnessLevels, 
   seoData,
   sectionsContent,
   introContent,
@@ -2513,7 +2496,11 @@ $$f''(x) = \\frac{d}{dx}[f'(x)]$$]@`,
           `Once "second derivative" is a thing with a name and a symbol, one result serves motion, curves and series at once.`,
           ciTable('usesTable'),
           `The chain also has a limit of its own.`,
-          `@academic[rule_corollary_plain:Each order depends on the one below it: $f^{(n)}$ exists at a point only if $f^{(n-1)}$ exists in a neighbourhood of it and is [differentiable](!/calculus/derivatives/differentiability) there.]@`,
+          `@academic[fact,id:higher-derivative-needs-lower:A higher derivative needs the lower ones
+It might seem that $f''(a)$ only needs $f'(a)$. $f^{(n)}(a)$ is the derivative of $f^{(n-1)}$ at $a$, and a derivative at $a$ uses values near $a$. So $f^{(n-1)}$ must exist on a whole neighbourhood of $a$, not only at $a$.
+---
+builton: Higher-order derivative | /calculus/definitions#higher_order_derivative
+summary: $f^{(n)}(a)$ needs $f^{(n-1)}$ near $a$.]@`,
           `The chain fails quickly for functions with corners, and the order at which it fails is what the [smoothness classes](!/calculus/derivatives/higher-order#9) below measure.`,
         ],
       },
@@ -2602,6 +2589,8 @@ $$f''(x) = \\frac{d}{dx}[f'(x)]$$]@`,
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-polynomial-derivatives-terminate'} id="polynomial-derivatives-terminate" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule8,
         ]
     },
     {
@@ -2610,6 +2599,10 @@ $$f''(x) = \\frac{d}{dx}[f'(x)]$$]@`,
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-nth-derivative-exp'} id="nth-derivative-exp" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule1,
+          <Theorem key={'thm-nth-derivative-exp-ax'} id="nth-derivative-exp-ax" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule1AfterRule2,
         ]
     },
     {
@@ -2618,6 +2611,10 @@ $$f''(x) = \\frac{d}{dx}[f'(x)]$$]@`,
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-nth-derivative-sin'} id="nth-derivative-sin" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule3,
+          <Theorem key={'thm-nth-derivative-cos'} id="nth-derivative-cos" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule3AfterRule4,
           <div key={'unit-sineShift'} dangerouslySetInnerHTML={{ __html: demoUnits.sineShift }} />,
           `For sin(ax) the shift is the same; only the height is multiplied by a at each step.`,
         ]
@@ -2628,6 +2625,12 @@ $$f''(x) = \\frac{d}{dx}[f'(x)]$$]@`,
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-nth-derivative-reciprocal'} id="nth-derivative-reciprocal" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule5,
+          <Theorem key={'thm-nth-derivative-ln'} id="nth-derivative-ln" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule5AfterRule6,
+          <Theorem key={'thm-nth-derivative-power'} id="nth-derivative-power" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule5AfterRule6AfterRule7,
         ]
     },
     {
@@ -2647,6 +2650,8 @@ $$f''(x) = \\frac{d}{dx}[f'(x)]$$]@`,
         link:sectionsContent.obj9.link,
         content:[
           sectionsContent.obj9.content,
+          <Theorem key={'thm-smooth-not-analytic'} id="smooth-not-analytic" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj9.contentAfterRule9,
           <div key={'unit-xAbsX'} dangerouslySetInnerHTML={{ __html: demoUnits.xAbsX }} />,
           `Joining x² and −x² matches values and first derivatives at 0, but not second derivatives, 2 and −2.`,
           <DiagramFrame

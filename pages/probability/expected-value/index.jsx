@@ -834,7 +834,16 @@ const skillsToLearn = {
   hub: { href: "/probability/methods", label: "All probability methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/probability/expected-value')
 
   const keyWords = [
   'expected value',
@@ -1173,12 +1182,8 @@ To compute an expected value from your own values and probabilities, use the [ex
 Sometimes we are not interested in the expected value of $X$ itself, but in the expected value of some function of $X$. This happens in many situations: when computing variance, when working with powers of $X$, when modeling profits or losses, or any time we transform the random variable into something new. The idea is exactly the same as before: we weight the values of $g(X)$ by the probability function of $X$.
 
 **Discrete Case**  
-For discrete variables, we take all possible values of $X$, apply the function $g$ to each one, multiply by the probability $p(x)$, and add the results. The formula is $E[g(X)] = Σ g(x) · p(x)$.
-
-@academic[formula_callout:LOTUS Discrete
-$$E[g(X)] = \\sum_{x} g(x)\\,p_X(x)$$
-/probability/formulas#lotus_discrete]@
-
+For discrete variables, we take all possible values of $X$, apply the function $g$ to each one, multiply by the probability $p(x)$, and add the results. The formula is $E[g(X)] = Σ g(x) · p(x)$.`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -1187,9 +1192,6 @@ This gives the long-run average of the transformed quantity $g(X)$.
 **Continuous Case**  
 For continuous variables, we do the same but with an integral instead of a sum. We multiply $g(x)$ by the density $f(x)$ and integrate across all possible values. The formula is $E[g(X)] = ∫ g(x) f(x) dx$.
 
-@academic[formula_callout:LOTUS Continuous
-$$E[g(X)] = \\int_{-\\infty}^{\\infty} g(x)\\,f_X(x)\\,dx$$
-/probability/formulas#lotus_continuous]@
 
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
@@ -1206,16 +1208,9 @@ Choosing $g(X) = e^{tX}$ gives the moment generating function, and $g(X) = X^k$ 
 
 @academic[formula_callout:MGF Definition
 $$M_X(t) = E\\!\\left[e^{tX}\\right]$$
-/probability/formulas#mgf_definition]@
-
-@academic[formula_callout:MGF Moments
-$$M_X^{(k)}(0) = E[X^k]$$
-/probability/formulas#mgf_moments]@
-
-@academic[formula_callout:MGF of Sum (Independent)
-$$M_{X + Y}(t) = M_X(t) \\cdot M_Y(t)$$
-/probability/formulas#mgf_of_sum_independent]@
-
+/probability/formulas#mgf_definition]@`,
+  contentAfterRule2AfterRule3: ``,
+  contentAfterRule2AfterRule3AfterRule4: `
 @academic[formula_callout:kth Moment
 $$E[X^k]$$
 /probability/formulas#kth_moment]@
@@ -1255,12 +1250,8 @@ If we multiply a random variable by a constant or shift it by adding a constant,
 This shows how expectation responds to changes of units, rescaling, or adding fixed adjustments.
 
 **Expected value of a constant**  
-A constant has no randomness, so its expected value is the constant itself:
-
-@academic[formula_callout:Expected Value of Constant
-$$E[c] = c$$
-/probability/formulas#expected_value_of_constant]@
-
+A constant has no randomness, so its expected value is the constant itself:`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -1268,12 +1259,8 @@ $$E[c] = c$$
 For independent variables, expectation interacts cleanly with multiplication: $E(XY) = E(X)E(Y)$. This is not true in general when X and Y are dependent, but it is an important special case that appears often in probability and statistics.
 
 **Law of Iterated Expectation**  
-Averaging the conditional expectation over $Y$ recovers the overall expectation:
-
-@academic[formula_callout:Law of Iterated Expectation
-$$E\\!\\left[E[X \\mid Y]\\right] = E[X]$$
-/probability/formulas#law_of_iterated_expectation]@
-
+Averaging the conditional expectation over $Y$ recovers the overall expectation:`,
+  contentAfterRule1AfterRule5: `
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
 
@@ -1297,9 +1284,6 @@ A key fact about expected value is that it adds up cleanly when random variables
 
 More generally, for constants $a$ and $b$:
 
-@academic[formula_callout:Linearity of Expectation
-$$E[aX + bY] = a\\,E[X] + b\\,E[Y]$$
-/probability/formulas#linearity_of_expectation]@
 
 @academic[formulas_link:Browse all probability formulas
 /probability/formulas]@
@@ -1845,6 +1829,7 @@ $$= \\frac{91}{6} \\approx 15.17$$`],
 
    return {
       props:{
+        pageTheorems,
     formulaSummaryData,
     pitfallData,
     faqQuestions,
@@ -1874,7 +1859,9 @@ $$= \\frac{91}{6} \\approx 15.17$$`],
 
 const figureTheme = { title: '#06357A', parentBg: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
-export default function ExpectedValuePage({ formulaSummaryData, pitfallData,expectationProperties, expectedValueCases, 
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+
+export default function ExpectedValuePage({ pageTheorems,  formulaSummaryData, pitfallData,expectationProperties, expectedValueCases, 
   seoData,
   sectionsContent,
   introContent,
@@ -2072,6 +2059,10 @@ value reflects the balance point of that curve.`,
         link:'',
         content:[
             sectionsContent.properties.content,
+            <Theorem key={'thm-linearity-of-expectation'} id="linearity-of-expectation" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+            sectionsContent.properties.contentAfterRule1,
+            <Theorem key={'thm-iterated-expectation'} id="iterated-expectation" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+            sectionsContent.properties.contentAfterRule1AfterRule5,
             <DiagramFrame
               key={'feature-matrix-expected-value-properties-expected-value-matrix'}
               id="expected-value-properties-expected-value-matrix"
@@ -2099,6 +2090,12 @@ value reflects the balance point of that curve.`,
         link:'',
         content:[
             sectionsContent.function.content,
+            <Theorem key={'thm-lotus'} id="lotus" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+            sectionsContent.function.contentAfterRule2,
+            <Theorem key={'thm-mgf-moments'} id="mgf-moments" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+            sectionsContent.function.contentAfterRule2AfterRule3,
+            <Theorem key={'thm-mgf-sum-independent'} id="mgf-sum-independent" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+            sectionsContent.function.contentAfterRule2AfterRule3AfterRule4,
         ]
     },
    

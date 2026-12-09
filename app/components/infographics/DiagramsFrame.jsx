@@ -884,6 +884,7 @@
 
 
 import React from 'react';
+import diagramManifest from '@/public/diagrams/manifest.json';
 
 /* ============================================================================
  * DiagramFrame
@@ -933,6 +934,10 @@ const DEFAULT_THEME = 'navy';
 
 /* Where the generator writes its output. Filenames are `${id}.${ext}`. */
 const DIAGRAM_DIR = '/diagrams';
+
+// Formats that really exist in /public/diagrams, per diagram id (written by the
+// diagram generator). A download button is shown only for a generated file.
+const GENERATED = new Map(diagramManifest.map(function (d) { return [d.id, d.formats || []]; }));
 
 const FORMAT_META = {
   png: { label: 'PNG', hint: 'Raster \u00B7 2\u00D7' },
@@ -1106,8 +1111,9 @@ export default function DiagramFrame(props) {
   const rootStyle = maxWidth ? { maxWidth: maxWidth } : undefined;
 
   const requested = props.formats || DEFAULT_FORMATS;
+  const available = GENERATED.get(id) || [];
   const formats = FORMAT_ORDER.filter(function (ext) {
-    return requested.indexOf(ext) !== -1 && FORMAT_META[ext];
+    return requested.indexOf(ext) !== -1 && FORMAT_META[ext] && available.indexOf(ext) !== -1;
   });
 
   const anchorUrl = SITE_ORIGIN + (source || '') + '#' + id;
@@ -1122,7 +1128,7 @@ export default function DiagramFrame(props) {
 
   const rail = (
     <div className="dfr-rail">
-      <div className="dfr-rail-h">Download</div>
+      {formats.length > 0 ? <div className="dfr-rail-h">Download</div> : null}
 
       {formats.map(function (ext, i) {
         const meta = FORMAT_META[ext];

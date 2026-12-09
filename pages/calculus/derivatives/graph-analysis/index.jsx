@@ -146,7 +146,14 @@ const skillsToLearn = {
   hub: { href: "/calculus/derivatives/techniques", label: "All derivative techniques" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/calculus/derivatives/graph-analysis')
 const keyWords = [
   "graph analysis derivatives",
   "first derivative test",
@@ -710,12 +717,8 @@ $$y - f(a) = -\\frac{1}{f'(a)}(x - a)$$
     content: `
 The sign of $f'$ on an interval determines the direction of $f$ on that interval.
 
-If $f'(x) > 0$ for all $x$ in an open interval $(a, b)$, then $f$ is strictly increasing on $(a, b)$: larger inputs produce larger outputs. If $f'(x) < 0$ on $(a, b)$, then $f$ is strictly decreasing: larger inputs produce smaller outputs.
-
-@academic[formula_callout:Sign of First Derivative
-$$f'(x) > 0 \\implies f \\text{ increasing}, \\quad f'(x) < 0 \\implies f \\text{ decreasing}$$
-/calculus/formulas#sign_of_first_derivative]@
-
+If $f'(x) > 0$ for all $x$ in an open interval $(a, b)$, then $f$ is strictly increasing on $(a, b)$: larger inputs produce larger outputs. If $f'(x) < 0$ on $(a, b)$, then $f$ is strictly decreasing: larger inputs produce smaller outputs.`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all derivative formulas
 /calculus/formulas]@
 
@@ -748,9 +751,6 @@ $$f'(c) = 0 \\quad \\text{or} \\quad f'(c) \\text{ undefined}$$
 
 Critical points are the only candidates for local extrema.
 
-@academic[rule_theorem:Fermat's Theorem
-If $f$ has a local maximum or minimum at $c$, then $c$ must be a critical point.]@
-
 This is Fermat's theorem: a local extremum at an interior point requires the derivative to vanish or fail to exist.
 
 @academic[pitfall,aside:true,width:35%:Skipping points where the derivative is undefined
@@ -770,13 +770,8 @@ Finding critical points is the first step in any extremum or optimization proble
     content: `
 The first derivative test classifies a critical point $c$ by examining how $f'$ changes sign around it.
 
-If $f'$ changes from positive to negative at $c$—the function rises then falls—then $f$ has a local maximum at $c$. If $f'$ changes from negative to positive—the function falls then rises—then $f$ has a local minimum at $c$. If $f'$ does not change sign—positive on both sides or negative on both sides—then $c$ is neither a maximum nor a minimum.
-
-@academic[formula_callout:First Derivative Test
-$$f'(x) \\text{ changes } + \\to - \\text{ at } c \\implies c \\text{ is a local max}$$
-$$f'(x) \\text{ changes } - \\to + \\text{ at } c \\implies c \\text{ is a local min}$$
-/calculus/formulas#first_derivative_test]@
-
+If $f'$ changes from positive to negative at $c$—the function rises then falls—then $f$ has a local maximum at $c$. If $f'$ changes from negative to positive—the function falls then rises—then $f$ has a local minimum at $c$. If $f'$ does not change sign—positive on both sides or negative on both sides—then $c$ is neither a maximum nor a minimum.`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all derivative formulas
 /calculus/formulas]@
 
@@ -794,13 +789,8 @@ The test needs one sign of $f'$ on a whole interval just left of $c$ and one sig
     content: `
 When $f'(c) = 0$ and $f''(c)$ exists, the second derivative test provides a quicker classification.
 
-If $f''(c) > 0$, the graph is concave up at $c$, and the horizontal tangent sits at the bottom of a cup: $f$ has a local minimum at $c$. If $f''(c) < 0$, the graph is concave down, and the horizontal tangent sits at the top of a cap: $f$ has a local maximum at $c$.
-
-@academic[formula_callout:Second Derivative Test
-$$f'(c) = 0, \\; f''(c) > 0 \\implies c \\text{ is a local min}$$
-$$f'(c) = 0, \\; f''(c) < 0 \\implies c \\text{ is a local max}$$
-/calculus/formulas#second_derivative_test]@
-
+If $f''(c) > 0$, the graph is concave up at $c$, and the horizontal tangent sits at the bottom of a cup: $f$ has a local minimum at $c$. If $f''(c) < 0$, the graph is concave down, and the horizontal tangent sits at the top of a cap: $f$ has a local maximum at $c$.`,
+  contentAfterRule3: `
 @academic[formulas_link:Browse all derivative formulas
 /calculus/formulas]@
 
@@ -823,12 +813,8 @@ Concavity describes how the slope of $f$ changes, not whether the function rises
 
 If $f''(x) > 0$ on an interval, the derivative $f'$ is increasing there: the slope gets steeper (or less negative). The graph bends upward—concave up. Visually, the curve lies above its tangent lines.
 
-If $f''(x) < 0$ on an interval, the derivative $f'$ is decreasing: the slope gets less steep (or more negative). The graph bends downward—concave down. The curve lies below its tangent lines.
-
-@academic[formula_callout:Concavity from Second Derivative
-$$f''(x) > 0 \\implies f \\text{ concave up}, \\quad f''(x) < 0 \\implies f \\text{ concave down}$$
-/calculus/formulas#concavity_from_second_derivative]@
-
+If $f''(x) < 0$ on an interval, the derivative $f'$ is decreasing: the slope gets less steep (or more negative). The graph bends downward—concave down. The curve lies below its tangent lines.`,
+  contentAfterRule4: `
 @academic[formulas_link:Browse all derivative formulas
 /calculus/formulas]@
 
@@ -841,12 +827,8 @@ A function can be increasing and concave down simultaneously—rising but decele
   obj8: {
     title: `Inflection Points`,
     content: `
-An inflection point is a point where the concavity of $f$ changes—from concave up to concave down, or the reverse.
-
-@academic[formula_callout:Inflection Point Condition
-$$f''(c) = 0 \\text{ or undefined}, \\text{ and } f''(x) \\text{ changes sign at } c$$
-/calculus/formulas#inflection_point_condition]@
-
+An inflection point is a point where the concavity of $f$ changes—from concave up to concave down, or the reverse.`,
+  contentAfterRule5: `
 @academic[formulas_link:Browse all derivative formulas
 /calculus/formulas]@
 
@@ -881,12 +863,8 @@ Combining these elements produces a qualitative sketch without plotting individu
     content: `
 Optimization finds the absolute maximum or minimum value of a function, often on a specified interval or subject to constraints.
 
-On a closed interval $[a, b]$, the Extreme Value Theorem guarantees that a continuous function attains both an absolute maximum and an absolute minimum. The candidates are the critical points inside $(a, b)$ and the endpoints $a$ and $b$. Evaluate $f$ at each candidate; the largest value is the absolute maximum, the smallest is the absolute minimum.
-
-@academic[formula_callout:Extreme Value Theorem
-$$f \\text{ continuous on } [a, b] \\implies f \\text{ attains a max and min on } [a, b]$$
-/calculus/formulas#extreme_value_theorem]@
-
+On a closed interval $[a, b]$, the Extreme Value Theorem guarantees that a continuous function attains both an absolute maximum and an absolute minimum. The candidates are the critical points inside $(a, b)$ and the endpoints $a$ and $b$. Evaluate $f$ at each candidate; the largest value is the absolute maximum, the smallest is the absolute minimum.`,
+  contentAfterRule6: `
 @academic[formulas_link:Browse all derivative formulas
 /calculus/formulas]@
 
@@ -1341,6 +1319,7 @@ const schemas = {
   }
   return {
   props: {
+    pageTheorems,
     gsFigures,
     curveSketchStages,
     proofStepsData,
@@ -1370,7 +1349,9 @@ const schemas = {
    }
 const theoremTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' }
 
-export default function PageTemplate({ gsFigures, curveSketchStages, proofStepsData, formulaSummaryData, pitfallData,fermatConverse, cubicDirectionProfile, 
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
+
+export default function PageTemplate({ pageTheorems,  gsFigures, curveSketchStages, proofStepsData, formulaSummaryData, pitfallData,fermatConverse, cubicDirectionProfile, 
   seoData,
   sectionsContent,
   introContent,
@@ -1410,8 +1391,7 @@ export default function PageTemplate({ gsFigures, curveSketchStages, proofStepsD
         lead: `Peaks and valleys can only occur where the slope is zero, or where there is no slope at all.`,
         content: [
           `Critical points are the only candidates for local extrema.`,
-          `@academic[rule_theorem:Fermat's Theorem
-If $f$ has a local maximum or minimum at $c$, then $c$ must be a critical point.]@`,
+          `If $f$ has a local maximum or minimum at $c$, then $c$ must be a critical point.`,
           `This is Fermat's theorem: a local extremum at an interior point requires the derivative to vanish or fail to exist.`,
         ],
       },
@@ -1507,6 +1487,8 @@ Solving only $f'(x) = 0$ for $f(x) = x^{2/3}$ finds nothing, since $f'(x) = \\fr
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-increasing-decreasing-test'} id="increasing-decreasing-test" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule1,
           <DiagramFrameV2
             key={'proof-steps-increasing-function-test-proof'}
             id="increasing-function-test-proof"
@@ -1538,6 +1520,7 @@ Solving only $f'(x) = 0$ for $f(x) = x^{2/3}$ finds nothing, since $f'(x) = \\fr
         link:sectionsContent.obj4.link,
         content:[
           <ConceptIntro key={'obj4-intro'} data={conceptIntro} />,
+          <Theorem key={'thm-fermat-theorem'} id="fermat-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           <DiagramFrameV2
             key={'obj4-theorem'}
             id="fermat-theorem-converse"
@@ -1557,6 +1540,8 @@ Solving only $f'(x) = 0$ for $f(x) = x^{2/3}$ finds nothing, since $f'(x) = \\fr
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-first-derivative-test'} id="first-derivative-test" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule2,
           <div key={'unit-noSignChange'} dangerouslySetInnerHTML={{ __html: demoUnits.noSignChange }} />,
           `Compare section 4’s x³ − 3x: there f′ crosses zero at ±1 and the test finds a maximum and a minimum.`,
           <DiagramFrameV2
@@ -1576,6 +1561,8 @@ Solving only $f'(x) = 0$ for $f(x) = x^{2/3}$ finds nothing, since $f'(x) = \\fr
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-second-derivative-test'} id="second-derivative-test" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule3,
           <DiagramFrameV2
             key={'case-graph-derivative-tests-verdict-grid'}
             id="derivative-tests-verdict-grid"
@@ -1597,6 +1584,8 @@ Solving only $f'(x) = 0$ for $f(x) = x^{2/3}$ finds nothing, since $f'(x) = \\fr
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-concavity-test'} id="concavity-test" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule4,
           <DiagramFrameV2
             key={'feature-matrix-graph-analysis-concavity-matrix'}
             id="graph-analysis-concavity-matrix"
@@ -1617,6 +1606,8 @@ Solving only $f'(x) = 0$ for $f(x) = x^{2/3}$ finds nothing, since $f'(x) = \\fr
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-inflection-point-condition'} id="inflection-point-condition" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule5,
                   <div key={'unit-inflection'} dangerouslySetInnerHTML={{ __html: demoUnits.inflection }} />,
           `Inflection points are to the second derivative what critical points are to the first.`,
         ]
@@ -1641,6 +1632,8 @@ Solving only $f'(x) = 0$ for $f(x) = x^{2/3}$ finds nothing, since $f'(x) = \\fr
         link:sectionsContent.obj10.link,
         content:[
           sectionsContent.obj10.content,
+          <Theorem key={'thm-extreme-value-theorem'} id="extreme-value-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj10.contentAfterRule6,
           <DiagramFrame
             key={'procedure-optimization-stages'}
             id="optimization-five-steps"

@@ -52,7 +52,15 @@ const skillsToLearn = {
   hub: { href: "/algebra/methods", label: "All algebra methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/roots/properties')
 const keyWords = [
   "properties of radicals",
   "even index radicals",
@@ -536,7 +544,11 @@ const sectionsContent = {
 
   obj1: {
     title: `Even Index Radicals`,
-    content: `@academic[rule_plain:Square roots, fourth roots, sixth roots — any radical with an even index — require non-negative radicands in the real number system.]@
+    content: `@academic[fact,id:even-index-nonnegative-radicand:Even-index radicals need nonnegative radicands
+The index looks like a detail that should not change which numbers are allowed. A square, fourth power or sixth power of a real number is $\\geq 0$, so a negative radicand has no real even root.
+---
+builton: Radical | /algebra/definitions#radical
+summary: Even index ⟹ radicand $\\geq 0$.]@
 
 @academic[formula_callout:Even Index Radicals
 $$\\sqrt{16} = 4, \\quad \\sqrt[4]{81} = 3, \\quad \\sqrt[6]{64} = 2$$]@
@@ -600,7 +612,8 @@ This restriction affects the domain of [radical functions](!/algebra/roots/funct
 
   obj2: {
     title: `Odd Index Radicals`,
-    content: `@academic[rule_plain:Cube roots, fifth roots, seventh roots — any radical with an odd index — accept all real numbers as radicands.]@
+    content: ``,
+  contentAfterRule1: `
 
 @academic[formula_callout:Odd Index Radicals
 $$\\sqrt[3]{27} = 3, \\quad \\sqrt[3]{-27} = -3, \\quad \\sqrt[5]{-32} = -2$$]@
@@ -672,12 +685,8 @@ When $x = -5$: $\\sqrt{(-5)^2} = \\sqrt{25} = 5 = |-5|$. Also correct.
 
 If the identity were $\\sqrt{x^2} = x$, then $\\sqrt{(-5)^2}$ would equal $-5$. But square roots are non-negative by the principal root convention. The result must be 5, not $-5$.
 
-The general form:
-
-@academic[formula_callout:Even Root Identity
-$$\\sqrt[n]{a^n} = |a| \\quad (n \\text{ even})$$
-/algebra/formulas#even_root_identity]@
-
+The general form:`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
@@ -702,9 +711,6 @@ The identity also runs backwards: wherever an absolute value appears, it can be 
     title: `The Identity for Odd Roots`,
     content: `Odd-index radicals behave more simply:
 
-@academic[formula_callout:Odd Root Identity
-$$\\sqrt[n]{a^n} = a \\quad (n \\text{ odd})$$
-/algebra/formulas#odd_root_identity]@
 
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
@@ -834,7 +840,11 @@ $$\\sqrt[n]{a} = a^{1/n}$$
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
-@academic[rule_corollary_plain:The domain restrictions are identical. For even $n$, the expression $a^{1/n}$ requires $a \\geq 0$. For odd $n$, any real $a$ is permitted.]@
+@academic[fact,id:rational-exponent-same-domain-as-radical:Rational exponents and radicals have the same domain
+Exponent notation looks more general than radical notation. $a^{1/n}$ is defined as $\\sqrt[n]{a}$, so it is defined for exactly the same $a$: all reals for odd $n$, $a \\geq 0$ for even $n$.
+---
+builton: Rational exponent | /algebra/definitions#rational_exponent
+summary: $a^{1/n}$ and $\\sqrt[n]{a}$: same domain.]@
 
 The absolute value identity becomes:
 
@@ -1131,6 +1141,7 @@ $$= x \\quad \\text{for all real } x$$`],
 
 return {
   props: {
+    pageTheorems,
     pitfallData,
     principalRootCases,
     sectionsContent,
@@ -1156,7 +1167,9 @@ return {
 // export default function PropertiesPage({seoData,sectionsContent , introContent}) {
 const figureTheme = { title: '#06357A', parentBg: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
-export default function PropertiesPage({ pitfallData,principalRootCases, seoData, sectionsContent, introContent, obj6Table, obj7Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function PropertiesPage({ pageTheorems,  pitfallData,principalRootCases, seoData, sectionsContent, introContent, obj6Table, obj7Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1289,6 +1302,8 @@ Writing $\\sqrt{16} = \\pm 4$ mixes the radical with the solutions of $x^2 = 16$
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-odd-root-unique'} id="odd-root-unique" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
           <div key={'unit-oddPower'} dangerouslySetInnerHTML={{ __html: demoUnits.oddPower }} />,
           `Compare section 1: a parabola never meets a level below 0, a cubic meets every level once.`,
         ]
@@ -1307,6 +1322,8 @@ Writing $\\sqrt{16} = \\pm 4$ mixes the radical with the solutions of $x^2 = 16$
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-root-of-power-identity'} id="root-of-power-identity" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule2,
           <div key={'unit-absIdentity'} dangerouslySetInnerHTML={{ __html: demoUnits.absIdentity }} />,
           `For ∛(x³) there is no fold: the graph is the whole line y = x.`,
           `@academic[punchline:An even root of an even power returns the size of the number, not the number itself: $\\sqrt{x^2} = |x|$.]@`,

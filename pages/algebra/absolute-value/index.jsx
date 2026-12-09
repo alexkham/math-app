@@ -74,7 +74,15 @@ const skillsToLearn = {
   hub: { href: "/algebra/methods", label: "All algebra methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/absolute-value')
 
  const keyWords = [
   "absolute value",
@@ -238,7 +246,8 @@ obj4: {
   title: `Properties of Absolute Value`,
   content: `For all real numbers $a$ and $b$, the bars obey the rules below.
 
-@academic[rule_plain:Absolute value passes through multiplication and division: $|ab| = |a|\\,|b|$ and $\\left|\\frac{a}{b}\\right| = \\frac{|a|}{|b|}$ for $b \\neq 0$. It does not pass through addition or subtraction.]@
+`,
+  contentAfterRule1: `
 
 The product rule holds because the size of a product is the product of the sizes, and the sign is decided separately. For sums there is no such rule: $|3 + (-5)| = 2$, while $|3| + |-5| = 8$. The best that can be said about a sum is the triangle inequality.`,
   before: ``,
@@ -248,11 +257,8 @@ The product rule holds because the size of a product is the product of the sizes
 
 obj5: {
   title: `Square Roots and Squares`,
-  content: `The square root symbol always means the principal root, the non-negative one. So $\\sqrt{x^2}$ is the non-negative number whose square is $x^2$, and that number is $|x|$, not $x$.
-
-@academic[formula_callout:Square Roots and Squares
-$$\\sqrt{x^2} = |x|$$]@
-
+  content: `The square root symbol always means the principal root, the non-negative one. So $\\sqrt{x^2}$ is the non-negative number whose square is $x^2$, and that number is $|x|$, not $x$.`,
+  contentAfterRule4: `
 @academic[pitfall,aside:true,width:35%:Writing √(x²) = x
 For $x = -4$ this gives $\\sqrt{(-4)^2} = -4$, a negative square root. In fact $\\sqrt{16} = 4 = |-4|$.
 [Read more](!#pitfall-writing-root-of-x-squared-x)]@
@@ -270,14 +276,11 @@ Squaring goes the other way and removes bars: $|x|^2 = x^2$, because squaring di
 
 obj6: {
   title: `The Triangle Inequality`,
-  content: `The absolute value of a sum is at most the sum of the absolute values.
-
-@academic[formula_callout:The Triangle Inequality
-$$|a + b| \\leq |a| + |b|$$]@
-
+  content: `The absolute value of a sum is at most the sum of the absolute values.`,
+  contentAfterRule2: `
 When $a$ and $b$ have the same sign, nothing cancels and the two sides are equal: $|2 + 5| = 7 = |2| + |5|$. When the signs differ, part of one number cancels part of the other, and the left side is smaller: $|2 + (-5)| = 3$, while $|2| + |-5| = 7$.
 
-@academic[rule_plain:$|a + b| = |a| + |b|$ exactly when $ab \\geq 0$, that is, when $a$ and $b$ do not have opposite signs.]@`,
+`,
   afterCases: `On the number line: start at $0$, take a step of $a$, then a step of $b$. The walk covers $|a| + |b|$ in total, but if the second step turns back, the end point $a + b$ is closer to the start than that.
 
 Replacing $b$ by $b - a$ and rearranging gives the reverse form, $\\big||a| - |b|\\big| \\leq |a - b|$: two numbers are at least as far apart as their distances from zero differ.
@@ -666,6 +669,7 @@ const schemas = {
   }
 return {
   props:{
+    pageTheorems,
     gsFigures,
     specialCasesData,
     formulaSummaryData,
@@ -690,7 +694,9 @@ return {
    }
 
 
-export default function AbsoluteValuePage({ gsFigures, specialCasesData, formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, propertiesTable, formsTable, summaryTable, faqQuestions, schemas, figures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function AbsoluteValuePage({ pageTheorems,  gsFigures, specialCasesData, formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, propertiesTable, formsTable, summaryTable, faqQuestions, schemas, figures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -737,6 +743,8 @@ export default function AbsoluteValuePage({ gsFigures, specialCasesData, formula
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-absolute-value-multiplicative'} id="absolute-value-multiplicative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule1,
           <DiagramFrame
             key={'property-sheet-absolute-value-properties'}
             id="absolute-value-properties"
@@ -755,6 +763,8 @@ export default function AbsoluteValuePage({ gsFigures, specialCasesData, formula
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-root-of-power-identity'} id="root-of-power-identity" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule4,
           <GraphTry key={'gs-rootOfSquare'} picture={gsFigures.rootOfSquare} caption={"The graph of $\\sqrt{x^2}$ is the V of $|x|$, not the line $y = x$. Press $\\sqrt[3]{x^3}$ to see an odd root give the straight line back."} calculatorHref="/functions/calculators/graphing-calculator" />,
           "Squaring forgets the sign, and the square root cannot bring it back. What comes out is the size of $x$, which is exactly $|x|$.", /* gs-remark: the closing words after the small graph */
         ]
@@ -765,6 +775,8 @@ export default function AbsoluteValuePage({ gsFigures, specialCasesData, formula
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-triangle-inequality-real'} id="triangle-inequality-real" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule2,
           <DiagramFrame
             key={'special-cases-absolute-value-triangle-inequality-edge-cases'}
             id="absolute-value-triangle-inequality-edge-cases"

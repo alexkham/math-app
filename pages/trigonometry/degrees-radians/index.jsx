@@ -1364,7 +1364,15 @@ const skillsToLearn = {
   hub: { href: "/trigonometry/methods", label: "All trigonometry methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/trigonometry/degrees-radians')
 
   const keyWords=[
     'degrees and radians',
@@ -2151,12 +2159,8 @@ These values all follow a pattern: they are multiples of $\\frac{\\pi}{6}$ and $
   },
   obj4: {
     title: `Arc Length`,
-    content: `When an angle $\\theta$ (in radians) is subtended at the center of a circle with radius $r$, the length of the intercepted arc is:
-
-@academic[formula_callout:Arc Length
-$$s = r\\theta$$
-/trigonometry/formulas#arc_length]@
-
+    content: `When an angle $\\theta$ (in radians) is subtended at the center of a circle with radius $r$, the length of the intercepted arc is:`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all trigonometry formulas
 /trigonometry/formulas]@
 
@@ -2180,12 +2184,8 @@ Arc length problems typically involve three quantities — $s$, $r$, and $\\thet
   },
   obj5: {
     title: `Sector Area`,
-    content: `A sector is the region enclosed by two radii and the arc between them — a "pie slice" of the circle. Its area is a fraction of the full circle's area, proportional to the central angle:
-
-@academic[formula_callout:Sector Area
-$$A = \\frac{1}{2}r^2\\theta$$
-/trigonometry/formulas#sector_area]@
-
+    content: `A sector is the region enclosed by two radii and the arc between them — a "pie slice" of the circle. Its area is a fraction of the full circle's area, proportional to the central angle:`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all trigonometry formulas
 /trigonometry/formulas]@
 
@@ -2227,7 +2227,8 @@ There is no restriction on the size of an angle. A rotation of $450°$ passes th
 
 Every angle has infinitely many coterminal partners. The angle $50°$ is coterminal with $410°$, $770°$, $-310°$, $-670°$, and so on. In radian terms, $\\frac{\\pi}{3}$ is coterminal with $\\frac{\\pi}{3} + 2\\pi = \\frac{7\\pi}{3}$, with $\\frac{\\pi}{3} - 2\\pi = -\\frac{5\\pi}{3}$, and with any expression of the form $\\frac{\\pi}{3} + 2\\pi n$.
 
-@academic[rule_corollary_plain:Coterminal angles produce identical trigonometric values.]@
+`,
+  contentAfterRule3: `
 
 
 Since the terminal side determines the intersection point with the [unit circle](!/trigonometry/unit-circle), and the coordinates of that point define sine and cosine, all coterminal angles yield the same sine, cosine, tangent, and so on. This is the geometric source of periodicity: $\\sin(\\theta + 2\\pi) = \\sin(\\theta)$ because adding $2\\pi$ brings the terminal side back to where it started.
@@ -2244,30 +2245,13 @@ For example, $\\theta = 850°$: dividing $850$ by $360$ gives quotient 2 with re
     title: `Complementary and Supplementary Angles`,
     content: `Two angles are complementary if they sum to $90°$ (or $\\frac{\\pi}{2}$ radians). Two angles are supplementary if they sum to $180°$ (or $\\pi$ radians). These relationships appear constantly in trigonometry, geometry, and the analysis of triangles.
 
-@academic[rule_corollary_plain:In a right triangle, the two acute angles are always complementary — they must sum to $90°$ because the three angles of any triangle sum to $180°$ and one angle is already $90°$.]@
+`,
+  contentAfterRule4: `
 
 This geometric fact is the origin of the cofunction relationships in [right triangle trigonometry](!/trigonometry/right-triangle): $\\sin(\\theta) = \\cos(90° - \\theta)$, $\\tan(\\theta) = \\cot(90° - \\theta)$, and $\\sec(\\theta) = \\csc(90° - \\theta)$. The complement of an angle swaps each trigonometric function with its cofunction — a pattern formalized in the cofunction [identities](!/trigonometry/identities).
 
-Supplementary angles arise naturally in the context of the [unit circle](!/trigonometry/unit-circle). The angles $\\theta$ and $\\pi - \\theta$ are supplementary, and their reference angles are equal. This produces three companion identities — supplementary angles have equal sines, opposite cosines, and opposite tangents:
-
-@academic[formula_callout:Sine Supplement Identity
-$$\\sin(\\pi - \\theta) = \\sin\\theta$$
-/trigonometry/formulas#sine_supplement_identity]@
-
-@academic[formulas_link:Browse all trigonometry formulas
-/trigonometry/formulas]@
-
-@academic[formula_callout:Cosine Supplement Identity
-$$\\cos(\\pi - \\theta) = -\\cos\\theta$$
-/trigonometry/formulas#cosine_supplement_identity]@
-
-@academic[formulas_link:Browse all trigonometry formulas
-/trigonometry/formulas]@
-
-@academic[formula_callout:Tangent Supplement Identity
-$$\\tan(\\pi - \\theta) = -\\tan\\theta$$
-/trigonometry/formulas#tangent_supplement_identity]@
-
+Supplementary angles arise naturally in the context of the [unit circle](!/trigonometry/unit-circle). The angles $\\theta$ and $\\pi - \\theta$ are supplementary, and their reference angles are equal. This produces three companion identities — supplementary angles have equal sines, opposite cosines, and opposite tangents:`,
+  contentAfterRule4AfterRule5: `
 @academic[formulas_link:Browse all trigonometry formulas
 /trigonometry/formulas]@
 
@@ -2530,6 +2514,7 @@ The distinction matters far beyond notation. [Arc length](!/trigonometry/degrees
 
    return {
       props:{
+        pageTheorems,
     formulaSummaryData,
     pitfallData,
     anglePairTree,
@@ -2554,7 +2539,9 @@ The distinction matters far beyond notation. [Arc length](!/trigonometry/degrees
     }
    }
 
-export default function DegreesRadiansPage({ formulaSummaryData, pitfallData,anglePairTree, seoData,sectionsContent , introContent, obj3Table, obj8Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function DegreesRadiansPage({ pageTheorems,  formulaSummaryData, pitfallData,anglePairTree, seoData,sectionsContent , introContent, obj3Table, obj8Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -2698,6 +2685,8 @@ $$\\theta = \\frac{s}{r}$$]@`,
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-arc-length'} id="arc-length" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule1,
           <div key={'unit-arcLength'} dangerouslySetInnerHTML={{ __html: demoUnits.arcLength }} />,
           `Any one of $s$, $r$ and $\\theta$ follows from the other two by the same relation.`,
         ]
@@ -2708,6 +2697,8 @@ $$\\theta = \\frac{s}{r}$$]@`,
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-sector-area'} id="sector-area" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule2,
           <div key={'unit-sectorArea'} dangerouslySetInnerHTML={{ __html: demoUnits.sectorArea }} />,
           `Substituting $s = r\\theta$ turns the same formula into $A = \\frac{1}{2}rs$, the triangle-area analogue.`,
         ]
@@ -2728,6 +2719,8 @@ $$\\theta = \\frac{s}{r}$$]@`,
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-coterminal-same-values'} id="coterminal-same-values" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule3,
           <div key={'unit-coterminal'} dangerouslySetInnerHTML={{ __html: demoUnits.coterminal }} />,
           `Infinitely many names, one position: reducing an angle to its home cycle is the first simplification in nearly every trigonometric computation.`,
         ]
@@ -2740,6 +2733,10 @@ $$\\theta = \\frac{s}{r}$$]@`,
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-acute-angles-complementary'} id="acute-angles-complementary" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule4,
+          <Theorem key={'thm-supplement-identities'} id="supplement-identities" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule4AfterRule5,
           <DiagramFrame
             key={'feature-matrix-degrees-radians-complementary-supplementary-angles-matrix'}
             id="degrees-radians-complementary-supplementary-angles-matrix"

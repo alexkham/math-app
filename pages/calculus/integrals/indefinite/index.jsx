@@ -89,7 +89,14 @@ const skillsToLearn = {
   hub: { href: "/calculus/integrals/techniques", label: "All integration techniques" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/calculus/integrals/indefinite')
 const keyWords = [
   "indefinite integral",
   "antiderivative",
@@ -400,7 +407,8 @@ The antiderivative reverses differentiation. Given $f(x) = 2x$, the function $F(
 
 But $F(x) = x^2 + 5$ is also an antiderivative—its derivative is likewise $2x$. So is $x^2 - 17$, or $x^2 + \\pi$. Any function of the form $x^2 + C$ differentiates to $2x$.
 
-@academic[rule_plain:Antiderivatives are not unique. They form a family of functions, all differing by constants.]@
+`,
+  contentAfterRule1: `
 `,
     before: ``,
     after: ``,
@@ -474,17 +482,10 @@ One condition can also fix $C$ for a whole family of integrands at once. For $f(
     content: `
 Several antiderivatives appear constantly and should be memorized.
 
-**Power rule** (for $n \\neq -1$):
-
-@academic[formula_callout:Basic Antiderivative Formulas
-$$\\int x^n\\, dx = \\frac{x^{n+1}}{n+1} + C$$]@
-
-**Reciprocal:**
-
-@academic[formula_callout:Reciprocal Antiderivative
-$$\\int \\frac{1}{x}\\, dx = \\ln|x| + C$$
-/calculus/formulas#reciprocal_antiderivative]@
-
+**Power rule** (for $n \\neq -1$):`,
+  contentAfterRule4: `
+**Reciprocal:**`,
+  contentAfterRule4AfterRule5: `
 @academic[formulas_link:Browse all integral formulas
 /calculus/formulas]@
 
@@ -494,12 +495,8 @@ Writing $\\frac{1}{x}$ as $x^{-1}$ and applying the power rule gives $\\frac{x^{
 
 The reciprocal formula fills the one gap in the power rule. Its antiderivative is a logarithm, not a power of $x$, and the absolute value lets one formula serve both sides of $0$: for $x > 0$, $(\\ln x)' = \\frac{1}{x}$, and for $x < 0$, $(\\ln(-x))' = \\frac{-1}{-x} = \\frac{1}{x}$. At $x = 0$ itself neither $\\frac{1}{x}$ nor $\\ln|x|$ is defined.
 
-**Exponential:**
-
-@academic[formula_callout:Exponential Antiderivative
-$$\\int e^x\\, dx = e^x + C$$
-/calculus/formulas#exponential_antiderivative]@
-
+**Exponential:**`,
+  contentAfterRule4AfterRule5AfterRule6: `
 @academic[formulas_link:Browse all integral formulas
 /calculus/formulas]@
 
@@ -525,17 +522,10 @@ The [special integrals](!/calculus/integrals/special) page provides a more compl
     content: `
 Indefinite integrals obey the same [linearity rules](!/calculus/integrals/rules) as definite integrals.
 
-**Sum rule:**
-
-@academic[formula_callout:Linearity of Indefinite Integrals
-$$\\int [f(x) + g(x)]\\, dx = \\int f(x)\\, dx + \\int g(x)\\, dx$$]@
-
-**Constant multiple rule:**
-
-@academic[formula_callout:Constant Multiple Rule (Integrals)
-$$\\int c \\cdot f(x)\\, dx = c \\int f(x)\\, dx$$
-/calculus/formulas#constant_multiple_rule_integrals]@
-
+**Sum rule:**`,
+  contentAfterRule2: `
+**Constant multiple rule:**`,
+  contentAfterRule2AfterRule3: `
 @academic[formulas_link:Browse all integral formulas
 /calculus/formulas]@
 
@@ -561,12 +551,8 @@ Integration has a built-in check: differentiate your answer.
 
 If $\\int f(x)\\, dx = F(x) + C$, then $F'(x)$ must equal $f(x)$. If it doesn't, an error occurred.
 
-For example, suppose you compute:
-
-@academic[formula_callout:Antiderivative of Secant Squared
-$$\\int \\sec^2 x\\, dx = \\tan x + C$$
-/calculus/formulas#antiderivative_of_secant_squared]@
-
+For example, suppose you compute:`,
+  contentAfterRule7: `
 @academic[formulas_link:Browse all integral formulas
 /calculus/formulas]@
 
@@ -598,7 +584,12 @@ The definite integral uses an antiderivative to compute accumulated quantity:
 @academic[formula_callout:Connection to Definite Integrals
 $$\\int_a^b f(x)\\, dx = F(b) - F(a)$$]@
 
-@academic[rule_corollary_plain:The constant $C$ cancels when evaluating $F(b) - F(a)$, so any antiderivative works.]@
+@academic[fact,id:constant-cancels-in-definite:Any antiderivative gives the same definite integral
+Every antiderivative carries an unknown $+C$, so the answer might seem uncertain. Two antiderivatives differ by a constant $C$, and $\\big(F(b) + C\\big) - \\big(F(a) + C\\big) = F(b) - F(a)$. So the choice of $C$ never matters for a definite integral.
+---
+builton: Antiderivative | /calculus/definitions#antiderivative
+builton: Definite integral | /calculus/definitions#definite_integral
+summary: $C$ cancels in $F(b) - F(a)$.]@
 
 This connection, detailed on the [rules](!/calculus/integrals/rules) page, is why mastering indefinite integration enables computation of definite integrals.
 `,
@@ -878,6 +869,7 @@ const schemas = {
 
   return {
   props: {
+    pageTheorems,
     formulaSummaryData,
     pitfallData,
     demoUnits,
@@ -899,7 +891,9 @@ const schemas = {
 }
    }
 
-export default function PageTemplate({ formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj4Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
+
+export default function PageTemplate({ pageTheorems,  formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj4Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -977,6 +971,8 @@ $$\\int f(x)\\, dx = F(x) + C \\quad \\text{where } F'(x) = f(x)$$
         link:sectionsContent.obj1.link,
         content:[
           sectionsContent.obj1.content,
+          <Theorem key={'thm-antiderivatives-differ-by-constant'} id="antiderivatives-differ-by-constant" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj1.contentAfterRule1,
                   <div key={'unit-anti'} dangerouslySetInnerHTML={{ __html: demoUnits.anti }} />,
           `Every antiderivative of f is one of these accumulation curves, shifted.`,
         ]
@@ -1019,6 +1015,12 @@ $$\\int f(x)\\, dx = F(x) + C \\quad \\text{where } F'(x) = f(x)$$
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-power-rule-integral'} id="power-rule-integral" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule4,
+          <Theorem key={'thm-reciprocal-antiderivative'} id="reciprocal-antiderivative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule4AfterRule5,
+          <Theorem key={'thm-exp-antiderivative'} id="exp-antiderivative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule4AfterRule5AfterRule6,
           <DiagramFrame
             key={'formula-sheet-basic-antiderivatives'}
             id="basic-antiderivatives"
@@ -1036,6 +1038,10 @@ $$\\int f(x)\\, dx = F(x) + C \\quad \\text{where } F'(x) = f(x)$$
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-integral-sum-difference'} id="integral-sum-difference" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule2,
+          <Theorem key={'thm-integral-constant-multiple'} id="integral-constant-multiple" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule2AfterRule3,
         ]
     },
     {
@@ -1044,6 +1050,8 @@ $$\\int f(x)\\, dx = F(x) + C \\quad \\text{where } F'(x) = f(x)$$
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-sec2-antiderivative'} id="sec2-antiderivative" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule7,
         ]
     },
     {

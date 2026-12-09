@@ -1242,7 +1242,15 @@ const skillsToLearn = {
   hub: { href: "/trigonometry/methods", label: "All trigonometry methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/trigonometry/properties')
 
   const keyWords=[
     'trigonometric properties',
@@ -1888,12 +1896,8 @@ The practical consequence for [graphs](!/trigonometry/graphs): every trigonometr
     title: `Even and Odd Symmetry`,
     content: `A function is even if $f(-\\theta) = f(\\theta)$ for all $\\theta$ in its domain — its graph is symmetric about the $y$-axis. A function is odd if $f(-\\theta) = -f(\\theta)$ — its graph is symmetric about the origin.
 
-Among the six trigonometric functions, only two are even — cosine and secant:
-
-@academic[formula_callout:Cosine Even Identity
-$$\\cos(-\\theta) = \\cos\\theta$$
-/trigonometry/formulas#cosine_even_identity]@
-
+Among the six trigonometric functions, only two are even — cosine and secant:`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all trigonometry formulas
 /trigonometry/formulas]@
 
@@ -1901,16 +1905,6 @@ Secant inherits cosine&apos;s even symmetry: $\\sec(-\\theta) = \\sec(\\theta)$.
 
 The remaining four are odd:
 
-@academic[formula_callout:Sine Odd Identity
-$$\\sin(-\\theta) = -\\sin\\theta$$
-/trigonometry/formulas#sine_odd_identity]@
-
-@academic[formulas_link:Browse all trigonometry formulas
-/trigonometry/formulas]@
-
-@academic[formula_callout:Tangent Odd Identity
-$$\\tan(-\\theta) = -\\tan\\theta$$
-/trigonometry/formulas#tangent_odd_identity]@
 
 @academic[formulas_link:Browse all trigonometry formulas
 /trigonometry/formulas]@
@@ -1919,7 +1913,12 @@ Cosecant and cotangent inherit the odd symmetry of sine and tangent: $\\csc(-\\t
 
 The geometric explanation is clean. On the [unit circle](!/trigonometry/unit-circle), the angle $-\\theta$ corresponds to reflecting $\\theta$ across the $x$-axis. This reflection negates the $y$-coordinate but preserves the $x$-coordinate. Since cosine is the $x$-coordinate, it is unchanged — even. Since sine is the $y$-coordinate, it is negated — odd. Tangent, being $\\frac{y}{x}$, is the ratio of an odd quantity to an even one, which is odd.
 
-@academic[rule_plain:The reciprocal functions inherit the parity of their parent functions: the reciprocal of an even function is even, and the reciprocal of an odd function is odd.]@
+@academic[fact,id:reciprocal-parity:Reciprocals keep even and odd
+Taking a reciprocal changes a function completely, so its symmetry might change too. If $f(-x) = f(x)$ then $\\frac{1}{f(-x)} = \\frac{1}{f(x)}$; if $f(-x) = -f(x)$ then $\\frac{1}{f(-x)} = -\\frac{1}{f(x)}$. So $\\sec = \\frac{1}{\\cos}$ is even, and $\\csc = \\frac{1}{\\sin}$ and $\\cot = \\frac{1}{\\tan}$ are odd.
+---
+builton: Secant | /trigonometry/definitions#secant
+builton: Cosecant | /trigonometry/definitions#cosecant
+summary: $\\sec$ is even; $\\csc$ and $\\cot$ are odd.]@
 
 @academic[pitfall,aside:true,width:35%:Pulling the minus sign out of cosine
 Treating cosine like sine gives $\\cos\\left(-\\frac{\\pi}{3}\\right) = -\\frac{1}{2}$. Cosine is even, so $\\cos\\left(-\\frac{\\pi}{3}\\right) = \\cos\\frac{\\pi}{3} = \\frac{1}{2}$.
@@ -1934,12 +1933,8 @@ On the [graphs](!/trigonometry/graphs), even symmetry (cosine, secant) produces 
   },
   obj3: {
     title: `Boundedness`,
-    content: `A function is bounded if its output never exceeds some fixed value in absolute terms. Among the six trigonometric functions, only sine and cosine are bounded:
-
-@academic[formula_callout:Boundedness
-$$-1 \\leq \\sin(\\theta) \\leq 1, \\quad -1 \\leq \\cos(\\theta) \\leq 1$$]@
-
-
+    content: `A function is bounded if its output never exceeds some fixed value in absolute terms. Among the six trigonometric functions, only sine and cosine are bounded:`,
+  contentAfterRule2: `
 This follows directly from the [unit circle](!/trigonometry/unit-circle). The coordinates of any point on a circle of radius 1 satisfy $x^2 + y^2 = 1$, which forces $|x| \\leq 1$ and $|y| \\leq 1$. No amount of rotation will ever produce a sine or cosine value outside $[-1, 1]$. The bounds are achieved: $\\sin\\theta = 1$ at $\\theta = \\frac{\\pi}{2}$ and $\\sin\\theta = -1$ at $\\theta = \\frac{3\\pi}{2}$, with analogous extremes for cosine.
 
 Cosecant and secant are bounded away from zero but unbounded overall:
@@ -1973,11 +1968,8 @@ Recognizing these range constraints before attempting to solve prevents wasted e
     title: `Zeros`,
     content: `The zeros of a trigonometric function — the values of $\\theta$ where the function equals zero — are determined by the [unit circle](!/trigonometry/unit-circle) coordinates and the algebraic definitions.
 
-**Sine** equals zero when the $y$-coordinate on the unit circle is zero — when the terminal side lies on the $x$-axis:
-
-@academic[formula_callout:Zeros
-$$\\sin(\\theta) = 0 \\quad \\text{at} \\quad \\theta = n\\pi \\quad (n \\in \\mathbb{Z})$$]@
-
+**Sine** equals zero when the $y$-coordinate on the unit circle is zero — when the terminal side lies on the $x$-axis:`,
+  contentAfterRule3: `
 That is: $\\ldots, -2\\pi, -\\pi, 0, \\pi, 2\\pi, \\ldots$
 
 **Cosine** equals zero when the $x$-coordinate is zero — when the terminal side lies on the $y$-axis:
@@ -2006,7 +1998,8 @@ The zeros of sine and cosine are evenly spaced at intervals of $\\pi$ — a dire
   },
   obj5: {
     title: `Continuity and Discontinuities`,
-    content: `@academic[rule_theorem_plain:Sine and cosine are continuous on the entire real line — their graphs are unbroken curves with no jumps, gaps, or asymptotes.]@
+    content: ``,
+  contentAfterRule4: `
 
 This follows from the geometry: as an angle increases smoothly, the point on the [unit circle](!/trigonometry/unit-circle) moves smoothly, and the coordinates change continuously. There is no angle at which the $x$- or $y$-coordinate suddenly jumps.
 
@@ -2348,6 +2341,7 @@ These properties govern every computation downstream. Periodicity is the reason 
 
    return {
       props:{
+        pageTheorems,
     formulaSummaryData,
     pitfallData,
     parityTree,
@@ -2371,7 +2365,9 @@ These properties govern every computation downstream. Periodicity is the reason 
     }
    }
 
-export default function PropertiesPage({ formulaSummaryData, pitfallData,parityTree, 
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function PropertiesPage({ pageTheorems,  formulaSummaryData, pitfallData,parityTree, 
   seoData,
   sectionsContent,
   introContent,
@@ -2413,14 +2409,9 @@ export default function PropertiesPage({ formulaSummaryData, pitfallData,parityT
         lead: `Nothing in that repetition was chosen; the circle forced it.`,
         content: [
           `This is a geometric fact: after a full rotation of $2\\pi$ radians around the [unit circle](!/trigonometry/unit-circle), the point $(\\cos\\theta, \\sin\\theta)$ returns to its starting position. The coordinates — and therefore the function values — are unchanged. Adding any integer multiple of $2\\pi$ has no effect: $\\sin(\\theta + 2n\\pi) = \\sin(\\theta)$ for all integers $n$.`,
-          `@academic[formula_callout:Sine Periodicity
-$$\\sin(\\theta + 2\\pi) = \\sin\\theta$$
-/trigonometry/formulas#sine_periodicity]@`,
+          <Theorem key={'thm-sin-cos-period'} id="sin-cos-period" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `@academic[formulas_link:Browse all trigonometry formulas
 /trigonometry/formulas]@`,
-          `@academic[formula_callout:Cosine Periodicity
-$$\\cos(\\theta + 2\\pi) = \\cos\\theta$$
-/trigonometry/formulas#cosine_periodicity]@`,
           `@academic[formulas_link:Browse all trigonometry formulas
 /trigonometry/formulas]@`,
           `Cosecant and secant inherit the periods of their reciprocals. Since $\\csc\\theta = \\frac{1}{\\sin\\theta}$ and sine has period $2\\pi$, cosecant also has period $2\\pi$. The same applies to secant via cosine.`,
@@ -2437,9 +2428,7 @@ $$\\cos(\\theta + 2\\pi) = \\cos\\theta$$
         lead: `Periodicity is a property of a function; the period is a number attached to it.`,
         content: [
           `A function either is periodic or is not, and when it is, its fundamental period is one positive number. Tangent and cotangent have the shorter period $\\pi$:`,
-          `@academic[formula_callout:Tangent Periodicity
-$$\\tan(\\theta + \\pi) = \\tan\\theta$$
-/trigonometry/formulas#tangent_periodicity]@`,
+          <Theorem key={'thm-tangent-period'} id="tangent-period" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `@academic[formulas_link:Browse all trigonometry formulas
 /trigonometry/formulas]@`,
           `Cotangent shares this period: $\\cot(\\theta + \\pi) = \\cot(\\theta)$.`,
@@ -2490,6 +2479,8 @@ Writing the solutions of $\\tan x = 1$ as $x = \\frac{\\pi}{4} + 2n\\pi$ misses 
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-trig-even-odd'} id="trig-even-odd" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
                   <div key={'unit-evenOdd'} dangerouslySetInnerHTML={{ __html: demoUnits.evenOdd }} />,
           `The parity of the other four functions follows by taking reciprocals and quotients of these two.`,
           <DiagramFrame
@@ -2508,6 +2499,8 @@ Writing the solutions of $\\tan x = 1$ as $x = \\frac{\\pi}{4} + 2n\\pi$ misses 
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-sin-cos-bounded'} id="sin-cos-bounded" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule2,
           <div key={'unit-boundedness'} dangerouslySetInnerHTML={{ __html: demoUnits.boundedness }} />,
           `Checking the range before solving rules out these impossible equations immediately.`,
           <DiagramFrame
@@ -2527,6 +2520,8 @@ Writing the solutions of $\\tan x = 1$ as $x = \\frac{\\pi}{4} + 2n\\pi$ misses 
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-sin-cos-zeros'} id="sin-cos-zeros" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule3,
                   <div key={'unit-zeros'} dangerouslySetInnerHTML={{ __html: demoUnits.zeros }} />,
           `The zeros of the remaining four functions are then either these same angles or none at all.`,
         ]
@@ -2537,6 +2532,8 @@ Writing the solutions of $\\tan x = 1$ as $x = \\frac{\\pi}{4} + 2n\\pi$ misses 
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-sin-cos-continuous'} id="sin-cos-continuous" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule4,
                   <div key={'unit-asymptotes'} dangerouslySetInnerHTML={{ __html: demoUnits.asymptotes }} />,
           `Continuity is therefore a property of the two coordinates, and discontinuity a property of dividing by them.`,
         ]

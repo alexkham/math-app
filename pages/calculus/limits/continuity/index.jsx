@@ -61,7 +61,14 @@ const skillsToLearn = {
   hub: { href: "/calculus/limits/methods", label: "All limit methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/calculus/limits/continuity')
 const keyWords = [
   "continuity calculus",
   "continuous function definition",
@@ -733,12 +740,8 @@ For these functions, [evaluating limits](!/calculus/limits/evaluating) reduces t
   obj10: {
     title: `Combinations of Continuous Functions`,
     content: `
-Continuity is preserved under standard operations. If $f$ and $g$ are continuous at $a$, then so are:
-
-@academic[formula_callout:Continuity Preserved Under Operations
-$$f, g \\text{ continuous at } a \\implies f \\pm g, \\; cf, \\; f \\cdot g, \\; f/g \\;(g(a) \\neq 0), \\; f \\circ g \\;(f \\text{ continuous at } g(a)) \\text{ continuous at } a$$
-/calculus/formulas#continuity_preserved_under_operations]@
-
+Continuity is preserved under standard operations. If $f$ and $g$ are continuous at $a$, then so are:`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all limit formulas
 /calculus/formulas]@
 
@@ -753,12 +756,8 @@ These [limit rules](!/calculus/limits/rules) carry over directly to continuity, 
   obj11: {
     title: `The Intermediate Value Theorem (IVT)`,
     content: `
-If $f$ is continuous on $[a, b]$ and $k$ is any value between $f(a)$ and $f(b)$, then $f(c) = k$ for some $c$ in $(a, b)$.
-
-@academic[formula_callout:Intermediate Value Theorem
-$$f \\text{ continuous on } [a,b], \\; k \\text{ between } f(a) \\text{ and } f(b) \\implies \\exists\\, c \\in (a,b) \\text{ with } f(c) = k$$
-/calculus/formulas#intermediate_value_theorem]@
-
+If $f$ is continuous on $[a, b]$ and $k$ is any value between $f(a)$ and $f(b)$, then $f(c) = k$ for some $c$ in $(a, b)$.`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all limit formulas
 /calculus/formulas]@
 
@@ -1113,6 +1112,7 @@ const schemas = {
 
 return {
   props: {
+    pageTheorems,
     pitfallData,
       ivtConverse,
     demoUnits,
@@ -1145,7 +1145,9 @@ const siteTheme = {
 
 const theoremTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' }
 
-export default function ContinuityPage({ pitfallData,ivtConverse, seoData, sectionsContent, introContent, discontinuityTypes, obj8Table, obj9Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
+
+export default function ContinuityPage({ pageTheorems,  pitfallData,ivtConverse, seoData, sectionsContent, introContent, discontinuityTypes, obj8Table, obj9Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1362,6 +1364,8 @@ export default function ContinuityPage({ pitfallData,ivtConverse, seoData, secti
         link:sectionsContent.obj10.link,
         content:[
           sectionsContent.obj10.content,
+          <Theorem key={'thm-continuity-operations'} id="continuity-operations" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj10.contentAfterRule1,
         ]
     },
     {
@@ -1370,6 +1374,8 @@ export default function ContinuityPage({ pitfallData,ivtConverse, seoData, secti
         link:sectionsContent.obj11.link,
         content:[
           sectionsContent.obj11.content,
+          <Theorem key={'thm-intermediate-value-theorem'} id="intermediate-value-theorem" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj11.contentAfterRule2,
           <div key={'unit-ivtLevel'} dangerouslySetInnerHTML={{ __html: demoUnits.ivtLevel }} />,
           `Without continuity the guarantee fails: a jump can skip a level entirely.`,
           `

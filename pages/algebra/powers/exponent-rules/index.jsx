@@ -52,7 +52,15 @@ const skillsToLearn = {
   hub: { href: "/algebra/methods", label: "All algebra methods" },
 };
 
+import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
+import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
+import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+
 export async function getStaticProps(){
+  const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
+  const { pageTheorems } = await getPageRuleData('/algebra/powers/exponent-rules')
 const keyWords = [
   "exponent rules",
   "laws of exponents",
@@ -581,12 +589,8 @@ This identity holds for all real exponents $m$ and $n$, subject to the domain re
 
   obj2: {
     title: `Quotient Rule`,
-    content: `Dividing two powers that share the same base subtracts the exponents:
-
-@academic[formula_callout:Quotient Rule
-$$\\frac{a^m}{a^n} = a^{m-n}$$
-/algebra/formulas#quotient_rule_exponents]@
-
+    content: `Dividing two powers that share the same base subtracts the exponents:`,
+  contentAfterRule1: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
@@ -608,12 +612,8 @@ The subtraction always runs in the same order: the exponent of the numerator min
 
   obj3: {
     title: `Power of a Power`,
-    content: `Raising a power to another power multiplies the exponents:
-
-@academic[formula_callout:Power of a Power
-$$(a^m)^n = a^{mn}$$
-/algebra/formulas#power_of_a_power]@
-
+    content: `Raising a power to another power multiplies the exponents:`,
+  contentAfterRule2: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
@@ -638,18 +638,12 @@ The gap between the two readings widens quickly as more exponents are stacked. W
 
   obj4: {
     title: `Power of a Product`,
-    content: `An exponent applied to a product distributes to each factor:
-
-@academic[formula_callout:Power of a Product
-$$(ab)^n = a^n \\cdot b^n$$
-/algebra/formulas#power_of_a_product]@
-
+    content: `An exponent applied to a product distributes to each factor:`,
+  contentAfterRule3: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
 The expression $(3x)^4 = 3^4 \\cdot x^4 = 81x^4$.
-
-@academic[rule_corollary_plain:The rule extends to any number of factors: $(abc)^n = a^n b^n c^n$.]@
 
 @academic[pitfall,aside:true,width:35%:Raising only the variable
 Writing $(2x)^3$ as $2x^3$ leaves the $2$ unraised: at $x = 1$ it gives $2$, but $(2 \\cdot 1)^3 = 8$. Every factor takes the exponent: $(2x)^3 = 8x^3$.
@@ -667,12 +661,8 @@ A critical warning: this rule applies to products only. It does not extend to su
 
   obj5: {
     title: `Power of a Quotient`,
-    content: `An exponent applied to a quotient distributes to numerator and denominator:
-
-@academic[formula_callout:Power of a Quotient
-$$\\left(\\frac{a}{b}\\right)^n = \\frac{a^n}{b^n}$$
-/algebra/formulas#power_of_a_quotient]@
-
+    content: `An exponent applied to a quotient distributes to numerator and denominator:`,
+  contentAfterRule4: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
@@ -697,7 +687,8 @@ $$a^{-n} = \\frac{1}{a^n}$$
 
 The rule requires $a \\neq 0$. The expression $4^{-2} = \\frac{1}{16}$, and $x^{-1} = \\frac{1}{x}$.
 
-@academic[rule_corollary_plain:The rule works in both directions. A negative exponent in the denominator moves the term to the numerator: $\\frac{1}{a^{-n}} = a^n$.]@
+`,
+  contentAfterRule6: `
 
 @academic[pitfall,aside:true,width:35%:Reading a negative exponent as a negative number
 Writing $5^{-2}$ as $-25$ treats the minus sign as the sign of the value. The exponent asks for a reciprocal: $5^{-2} = \\frac{1}{25}$, which is positive.
@@ -707,12 +698,8 @@ An expression like $\\frac{x^{-3}}{y^{-2}}$ rewrites as $\\frac{y^2}{x^3}$ â€” e
 
 Numbers make the pattern easy to follow. $2^{-1} = \\frac{1}{2}$, $2^{-2} = \\frac{1}{4}$ and $2^{-3} = \\frac{1}{8}$: each step down in the exponent divides by the base once more, so the values shrink toward $0$ as the exponent decreases.
 
-Applied to an entire fraction, the negative exponent flips it:
-
-@academic[formula_callout:Negative Exponent Flip
-$$\\left(\\frac{a}{b}\\right)^{-n} = \\left(\\frac{b}{a}\\right)^n$$
-/algebra/formulas#negative_exponent_flip]@
-
+Applied to an entire fraction, the negative exponent flips it:`,
+  contentAfterRule6AfterRule7: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
@@ -724,12 +711,8 @@ The full development of this rule, including why the definition is forced by the
 
   obj7: {
     title: `Zero Exponent Rule`,
-    content: `Any nonzero base raised to the power of zero equals $1$:
-
-@academic[formula_callout:Zero Exponent
-$$a^0 = 1$$
-/algebra/formulas#zero_exponent]@
-
+    content: `Any nonzero base raised to the power of zero equals $1$:`,
+  contentAfterRule5: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
 
@@ -747,14 +730,15 @@ The case $a = 0$ is excluded. The expression $0^0$ is not covered by this rule â
 
   obj8: {
     title: `Rational Exponent Rule`,
-    content: `A fractional exponent connects powers to roots:
-
-@academic[formula_callout:Rational Exponent Rule
-$$a^{m/n} = \\sqrt[n]{a^m} = \\left(\\sqrt[n]{a}\\right)^m$$]@
-
+    content: `A fractional exponent connects powers to roots:`,
+  contentAfterRule8: `
 Both forms are equivalent. The expression $8^{2/3} = (\\sqrt[3]{8})^2 = 2^2 = 4$, and $27^{4/3} = (\\sqrt[3]{27})^4 = 3^4 = 81$.
 
-@academic[rule_corollary_plain:The special case $m = 1$ gives the pure root: $a^{1/n} = \\sqrt[n]{a}$.]@
+@academic[fact,id:unit-fraction-exponent-is-root:An exponent 1/n is an n-th root
+A fractional exponent seems to have nothing to do with roots. Raising $a^{1/n}$ to the $n$-th power gives $a^{n/n} = a$, so $a^{1/n}$ is a number whose $n$-th power is $a$: an $n$-th root of $a$.
+---
+builton: Rational exponent | /algebra/definitions#rational_exponent
+summary: $a^{1/n} = \\sqrt[n]{a}$.]@
 
 @academic[pitfall,aside:true,width:35%:Multiplying by the exponent
 Writing $9^{1/2}$ as $9 \\cdot \\frac{1}{2}$ gives $4.5$. The exponent $\\frac{1}{2}$ asks for a square root: $9^{1/2} = \\sqrt{9} = 3$.
@@ -1108,6 +1092,7 @@ $$= \\sqrt{9} = 3$$`],
 
   return {
   props: {
+    pageTheorems,
     specialCasesData,
     formulaSummaryData,
     pitfallData,
@@ -1136,7 +1121,9 @@ $$= \\sqrt{9} = 3$$`],
 // export default function RulesPage({seoData,sectionsContent , introContent}) {
 const figureTheme = { title: '#06357A', parentBg: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
-export default function RulesPage({ specialCasesData, formulaSummaryData, pitfallData,exponentLawCards, expQuotientCases, seoData, sectionsContent, introContent, obj9Table, obj10Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+
+export default function RulesPage({ pageTheorems,  specialCasesData, formulaSummaryData, pitfallData,exponentLawCards, expQuotientCases, seoData, sectionsContent, introContent, obj9Table, obj10Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1174,9 +1161,7 @@ export default function RulesPage({ specialCasesData, formulaSummaryData, pitfal
         statement: `The **product rule** for exponents: powers of the same base multiply by adding their exponents, $a^m \\cdot a^n = a^{m+n}$.`,
         formula: [
           `Multiplying two powers that share the same base adds the exponents:`,
-          `@academic[formula_callout:Product Rule
-$$a^m \\cdot a^n = a^{m+n}$$
-/algebra/formulas#product_rule_exponents]@`,
+          <Theorem key={'thm-product-rule-exponents'} id="product-rule-exponents" data={pageTheorems} components={THEOREM_COMPONENTS} />,
           `@academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@`,
           `The base stays fixed. Only the exponents combine. The expression $x^3 \\cdot x^5 = x^8$, and $2^{-1} \\cdot 2^{4} = 2^3 = 8$.`,
@@ -1232,6 +1217,8 @@ Writing $2^3 \\cdot 2^2$ as $2^6$ gives $64$. The product is $8 \\cdot 4 = 32 = 
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <Theorem key={'thm-quotient-rule-exponents'} id="quotient-rule-exponents" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj2.contentAfterRule1,
           <DiagramFrame
             key={'obj2-diagram'}
             id="exponent-quotient-rule-cases"
@@ -1248,6 +1235,8 @@ Writing $2^3 \\cdot 2^2$ as $2^6$ gives $64$. The product is $8 \\cdot 4 = 32 = 
         link:sectionsContent.obj3.link,
         content:[
           sectionsContent.obj3.content,
+          <Theorem key={'thm-power-of-a-power'} id="power-of-a-power" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj3.contentAfterRule2,
         ]
     },
     {
@@ -1256,6 +1245,8 @@ Writing $2^3 \\cdot 2^2$ as $2^6$ gives $64$. The product is $8 \\cdot 4 = 32 = 
         link:sectionsContent.obj4.link,
         content:[
           sectionsContent.obj4.content,
+          <Theorem key={'thm-power-of-a-product'} id="power-of-a-product" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj4.contentAfterRule3,
         ]
     },
     {
@@ -1264,6 +1255,8 @@ Writing $2^3 \\cdot 2^2$ as $2^6$ gives $64$. The product is $8 \\cdot 4 = 32 = 
         link:sectionsContent.obj5.link,
         content:[
           sectionsContent.obj5.content,
+          <Theorem key={'thm-power-of-a-quotient'} id="power-of-a-quotient" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj5.contentAfterRule4,
         ]
     },
     {
@@ -1272,6 +1265,10 @@ Writing $2^3 \\cdot 2^2$ as $2^6$ gives $64$. The product is $8 \\cdot 4 = 32 = 
         link:sectionsContent.obj6.link,
         content:[
           sectionsContent.obj6.content,
+          <Theorem key={'thm-negative-exponent-in-denominator'} id="negative-exponent-in-denominator" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule6,
+          <Theorem key={'thm-negative-exponent-flip'} id="negative-exponent-flip" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj6.contentAfterRule6AfterRule7,
         ]
     },
     {
@@ -1280,6 +1277,8 @@ Writing $2^3 \\cdot 2^2$ as $2^6$ gives $64$. The product is $8 \\cdot 4 = 32 = 
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <Theorem key={'thm-zero-exponent'} id="zero-exponent" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj7.contentAfterRule5,
         ]
     },
     {
@@ -1288,6 +1287,8 @@ Writing $2^3 \\cdot 2^2$ as $2^6$ gives $64$. The product is $8 \\cdot 4 = 32 = 
         link:sectionsContent.obj8.link,
         content:[
           sectionsContent.obj8.content,
+          <Theorem key={'thm-rational-exponent-two-forms'} id="rational-exponent-two-forms" data={pageTheorems} components={THEOREM_COMPONENTS} />,
+          sectionsContent.obj8.contentAfterRule8,
           <DiagramFrame
             key={'special-cases-rational-exponent-rule-special-cases'}
             id="rational-exponent-rule-special-cases"
