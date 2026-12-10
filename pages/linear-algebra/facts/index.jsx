@@ -22,7 +22,7 @@ const SITE = 'https://www.learnmathclass.com'
 const FACT_COMPONENTS = {}
 
 // Pilot: keep out of the index until the hub has enough facts.
-const HUB_INDEXED = false
+const HUB_INDEXED = true
 
 export async function getStaticProps() {
   const { default: data } = await import('@/app/api/db/facts/linear-algebra.facts')

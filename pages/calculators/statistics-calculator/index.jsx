@@ -114,8 +114,8 @@ const genericSections = [
     <meta property="og:title" content="Free Statistics Calculator | Learn Math Class" />
     <meta property="og:description" content="Boost your math skills with our comprehensive online statistics calculator. Free, easy-to-use, and perfect for students and teachers." />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://learnmathclass.com/calculators/statistics-calculator" />
-    <link rel="canonical" href="https://learnmathclass.com/calculators/statistics-calculator" />
+    <meta property="og:url" content="https://www.learnmathclass.com/calculators/statistics-calculator" />
+    <link rel="canonical" href="https://www.learnmathclass.com/calculators/statistics-calculator" />
     <meta property="og:site_name" content="Learn Math Class" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Statistics Calculator | Free Online Math Tool | Learn Math Class" />

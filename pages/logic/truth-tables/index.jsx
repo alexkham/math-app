@@ -72,10 +72,10 @@ const TruthTablesPage = ({ operatorDescriptions,menuItems }) => {
         <meta name="keywords" content="truth table, logic calculator, Boolean algebra, propositional logic, logical operators, AND, OR, NOT, XOR, NAND, NOR" />
         <meta name="author" content="LearnMathClass" />
         <meta name="robots" content="index, follow" />
-        <link rel="canonical" href="https://learnmathclass.com/logic/truth-tables" />
+        <link rel="canonical" href="https://www.learnmathclass.com/logic/truth-tables" />
         
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://learnmathclass.com/logic/truth-tables" />
+        <meta property="og:url" content="https://www.learnmathclass.com/logic/truth-tables" />
         <meta property="og:title" content="Dynamic Truth Table Generator | Logic Calculator" />
         <meta property="og:description" content="Generate dynamic truth tables for logical expressions. Learn about logical operators and Boolean algebra with our interactive tool." />
         <meta property="og:image" content="https://learnmathclass.com/images/truth-table-generator.jpg" />

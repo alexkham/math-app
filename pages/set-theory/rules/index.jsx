@@ -57,7 +57,7 @@ const SITE = 'https://www.learnmathclass.com'
 const RULE_COMPONENTS = { VennRegions, AreaScaling, AssociativeRoutes, CancelFactor, ColumnCombination, DiagonalScaling, DistributiveRoutes, EchelonRows, ElementaryFactors, IdentitySides, InverseRoutes, InverseTwice, PivotFreeColumns, PlaneVectors, PowerGrouping, ProductLine, ProductRoutes, RankByPivots, ReducesToIdentity, RowEquivalence, RowOperationRoutes, ScalarTransposeRoutes, SumRoutes, SumShape, TransposeTwice, ZeroLineSingular, MatrixSteps, ConditionMap, MatrixShapes, FunctionGraph }
 
 // Pilot: keep out of the index until the hub has enough rules.
-const HUB_INDEXED = false
+const HUB_INDEXED = true
 
 const KIND_LABEL = { axiom: 'Axiom', theorem: 'Theorem', lemma: 'Lemma', corollary: 'Corollary', claim: 'Claim', rule: 'Rule' }
 
