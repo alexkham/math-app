@@ -2,6 +2,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { execFileSync } from 'child_process';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -26,6 +27,48 @@ function hasNoindexMeta(htmlPath) {
   );
 }
 
+// The homepage is the one page that lives in app/ (app/page.js), not in pages/.
+const HOME_FILES = ['app/page.js', 'app/page.jsx', 'app/page.tsx', 'app/page.ts'];
+
+// Last commit date of every file under pages/, read from git in one pass.
+// File times on disk are not usable for this: git does not keep them, so after
+// a pull every file it wrote carries the time of the pull, and hundreds of
+// pages end up with the same lastmod. The commit date is the real change date.
+let gitDates = null;
+function loadGitDates() {
+  if (gitDates) return gitDates;
+  gitDates = new Map();
+  try {
+    const out = execFileSync(
+      'git',
+      ['-c', 'core.quotepath=off', 'log', '--format=%x00%cI', '--name-only', '--', 'pages', ...HOME_FILES],
+      { cwd: __dirname, encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] }
+    );
+    let date = null;
+    for (const line of out.split('\n')) {
+      if (line.startsWith('\0')) {
+        date = line.slice(1).trim();
+        continue;
+      }
+      const file = line.trim();
+      // git log runs newest first, so the first date seen for a file is its latest.
+      if (file && date && !gitDates.has(file)) gitDates.set(file, date);
+    }
+  } catch {
+    // git is not available here: every page falls back to its file time below.
+  }
+  return gitDates;
+}
+
+// Commit date of a source file, or its file time when git does not know it
+// (a new file that is not committed yet, or no git on this machine).
+function fileDate(file) {
+  const rel = path.relative(__dirname, file).split(path.sep).join('/');
+  const committed = loadGitDates().get(rel);
+  if (committed) return committed;
+  return fs.statSync(file).mtime.toISOString();
+}
+
 function getSourceFileDate(route) {
   const pagesDir = path.join(__dirname, 'pages');
   const appDir = path.join(__dirname, 'app');
@@ -45,15 +88,25 @@ function getSourceFileDate(route) {
     path.join(appDir, `${cleanRoute}/page.jsx`),
     path.join(appDir, `${cleanRoute}/page.tsx`),
     path.join(appDir, `${cleanRoute}/page.ts`),
+    ...(route === '' ? HOME_FILES.map(f => path.join(__dirname, f)) : []),
   ];
 
   for (const candidate of candidates) {
     try {
-      const stats = fs.statSync(candidate);
-      return stats.mtime.toISOString();
+      return fileDate(candidate);
     } catch {
       // File not found, try next candidate
     }
+  }
+
+  // A page built from a dynamic route (pages/x/[slug].jsx → /x/abc) has no
+  // source file of its own name: use the dynamic file in its folder.
+  try {
+    const parent = path.join(pagesDir, path.dirname(cleanRoute));
+    const dynamic = fs.readdirSync(parent).find(f => /^\[.+\]\.(jsx?|tsx?)$/.test(f));
+    if (dynamic) return fileDate(path.join(parent, dynamic));
+  } catch {
+    // No such folder, fall through
   }
 
   // Fallback: use the built HTML file date
