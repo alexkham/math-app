@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-08T17:10:25.036Z",
-  "count": 1020,
+  "generated": "2026-12-11T23:04:26.133Z",
+  "count": 1017,
   "rules": [
     {
       "id": "absolute-value-multiplicative",
@@ -19886,45 +19886,6 @@
           "url": "/set-theory/rules#union-distributes-over-intersection"
         }
       ],
-      "nolist": false
-    },
-    {
-      "id": "rule-addition-property",
-      "kind": "rule",
-      "source": "block",
-      "title": "Addition property",
-      "summary": "The addition property states that adding or subtracting the same quantity on both sides preserves the direction of the inequality.",
-      "page": "/test10",
-      "url": "/test10#rule-addition-property",
-      "file": "pages/test10/index.jsx",
-      "builton": [],
-      "similar": [],
-      "nolist": false
-    },
-    {
-      "id": "rule-intermediate-value-theorem",
-      "kind": "theorem",
-      "source": "block",
-      "title": "Intermediate Value Theorem",
-      "summary": "If $f$ is continuous on $[a, b]$ and $N$ lies between $f(a)$ and $f(b)$, then $f(c) = N$ for some $c$ in $(a, b)$.",
-      "page": "/test10",
-      "url": "/test10#rule-intermediate-value-theorem",
-      "file": "pages/test10/index.jsx",
-      "builton": [],
-      "similar": [],
-      "nolist": false
-    },
-    {
-      "id": "rule-non-negativity",
-      "kind": "axiom",
-      "source": "block",
-      "title": "Non-negativity",
-      "summary": "For every event $A$, $P(A) \\geq 0$.",
-      "page": "/test10",
-      "url": "/test10#rule-non-negativity",
-      "file": "pages/test10/index.jsx",
-      "builton": [],
-      "similar": [],
       "nolist": false
     },
     {
