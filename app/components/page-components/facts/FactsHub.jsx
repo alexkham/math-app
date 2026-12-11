@@ -1,22 +1,22 @@
 'use client';
 // FactsHub.jsx
-// Body of a subject facts hub (e.g. /linear-algebra/facts). One list, one look:
+// Body of a section facts page (e.g. /linear-algebra/facts). One list, one look:
 // facts written in the data file and facts placed on lesson pages are the same items.
-//   data        the subject facts file: { groups, categories, bridges, facts }
-//   components  components a fact may show: { Name: Component } (fact.visual.component)
+//   data        the section facts file: { groups, categories, bridges, facts }
+//   components  components a fact may show: { Name: Component }
+//               (fact.picture.component, fact.visual.component)
 //
-// Groups and categories: listed ones keep their label, blurb and order. Any group or
-// category a fact uses but the file does not list is added with a label made from its id.
-// A fact's group is fact.group, or the group of its category.
-// Filter chips narrow the cards by bridge tag. Every card is in the HTML;
-// filtering only hides cards on the client.
+// Layout: a filter bar (search, topic chips with counts, random fact) and all cards
+// in two columns. Every card is in the HTML; search and chips only hide cards.
+// Topics are the groups of the data file. A group a fact uses but the file does not
+// list gets a label made from its id. A fact's group is the group of its category.
+// /<section>/facts#<fact id> opens that fact: filters are cleared, the card is marked.
 
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { FACT_COLORS } from '@/app/utils/factBlocks.mjs';
 import FactCard from './FactCard';
 
 const C = FACT_COLORS;
-const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX'];
 
 const humanise = (slug) => {
   const w = String(slug || '').replace(/-lessons$/, '').replace(/-/g, ' ');
@@ -24,20 +24,20 @@ const humanise = (slug) => {
 };
 
 const chipStyle = (on) => ({
-  fontSize: '12.5px',
-  padding: '3px 11px',
-  borderRadius: '14px',
+  fontSize: '14px',
+  fontFamily: 'Arial, sans-serif',
+  padding: '5px 13px',
+  borderRadius: '999px',
   cursor: 'pointer',
-  border: `1px solid ${C.main}`,
+  border: `1px solid ${on ? C.main : C.soft}`,
   background: on ? C.main : '#ffffff',
   color: on ? '#ffffff' : C.title,
-  fontWeight: on ? 600 : 500,
 });
 
 // Listed groups/categories first, then the ones only facts mention, in fact order.
 const buildStructure = (data) => {
   const groups = [...(data.groups || [])];
-  const categories = [...(data.categories || [])];
+  const categories = (data.categories || []).map((c) => ({ ...c }));
   const groupIds = new Set(groups.map((g) => g.id));
   const catById = Object.fromEntries(categories.map((c) => [c.id, c]));
 
@@ -54,11 +54,11 @@ const buildStructure = (data) => {
     }
   });
 
-  // A derived category is a lesson page: 'matrix/types' → 'Types'; the group's own page → 'General'.
+  // A derived category is a lesson page: 'matrix/types' → 'Types'; the group's own page → no label.
   categories.forEach((c) => {
     if (!c.derived) return;
     const segs = String(c.id).split('/');
-    c.label = segs.length > 1 ? humanise(segs[segs.length - 1]) : 'General';
+    c.label = segs.length > 1 ? humanise(segs[segs.length - 1]) : null;
   });
 
   // Order inside each group: the group's own page first, then pages A–Z.
@@ -72,22 +72,39 @@ const buildStructure = (data) => {
     return String(a.id).localeCompare(String(b.id));
   });
 
-  // A group with a single category needs no sub-heading.
-  categories.forEach((c) => {
-    const siblings = categories.filter((o) => o.group === c.group && data.facts.some((f) => f.category === o.id));
-    if (siblings.length === 1) c.label = null;
+  // Facts in page order: group by group, lesson page by lesson page.
+  const groupById = Object.fromEntries(groups.map((g) => [g.id, g]));
+  const items = [];
+  categories.forEach((cat) => {
+    const group = groupById[cat.group] || { id: cat.group, label: humanise(cat.group) };
+    data.facts.forEach((f) => {
+      if (f.category !== cat.id) return;
+      const sub = cat.label && cat.label !== group.label ? cat.label : null;
+      items.push({ fact: f, topic: { id: group.id, label: group.label, sub } });
+    });
   });
 
-  return { groups, categories };
+  const counts = {};
+  items.forEach((it) => { counts[it.topic.id] = (counts[it.topic.id] || 0) + 1; });
+  const topics = groups.filter((g) => counts[g.id]).map((g) => ({ id: g.id, label: g.label, count: counts[g.id] }));
+
+  return { items, topics };
 };
 
-const FactsHub = ({ data, components = {} }) => {
-  const [bridge, setBridge] = useState('all');
-  const { groups, categories } = buildStructure(data);
-  const factById = Object.fromEntries(data.facts.map((f) => [f.id, f]));
-  const bridgesMap = data.bridges || {};
+const plain = (s) => String(s || '').replace(/[$\\{}]/g, ' ').toLowerCase();
 
-  // similar: a fact id on this hub → { label, url: '#id' }; { label, url } stays as is.
+const FactsHub = ({ data, components = {} }) => {
+  const [topic, setTopic] = useState('all');
+  const [bridge, setBridge] = useState('all');
+  const [query, setQuery] = useState('');
+  const [hit, setHit] = useState('');
+
+  const { items, topics } = useMemo(() => buildStructure(data), [data]);
+  const factById = useMemo(() => Object.fromEntries(data.facts.map((f) => [f.id, f])), [data]);
+  const bridgesMap = data.bridges || {};
+  const usedBridges = Object.keys(bridgesMap).filter((b) => data.facts.some((f) => (f.bridges || []).includes(b)));
+
+  // similar: a fact id on this page → { label, url: '#id' }; { label, url } stays as is.
   const withLinks = (f) => ({
     ...f,
     similar: (f.similar || [])
@@ -99,52 +116,132 @@ const FactsHub = ({ data, components = {} }) => {
       .filter(Boolean),
   });
 
-  const visible = (f) => bridge === 'all' || (f.bridges || []).includes(bridge);
-  const usedBridges = Object.keys(bridgesMap).filter((b) => data.facts.some((f) => (f.bridges || []).includes(b)));
-  const factsIn = (cat) => data.facts.filter((f) => f.category === cat.id);
+  const searchText = useMemo(
+    () => Object.fromEntries(items.map(({ fact: f, topic: t }) => [f.id, plain([f.name, f.surprise, f.explanation, f.example, t.label, t.sub].join(' '))])),
+    [items],
+  );
+
+  const q = query.trim().toLowerCase();
+  const visible = ({ fact: f, topic: t }) =>
+    (topic === 'all' || t.id === topic) &&
+    (bridge === 'all' || (f.bridges || []).includes(bridge)) &&
+    (!q || searchText[f.id].includes(q));
+  const shownCount = items.filter(visible).length;
+
+  const openFact = (id) => {
+    if (!factById[id]) return;
+    setTopic('all');
+    setBridge('all');
+    setQuery('');
+    setHit(id);
+    if (typeof window !== 'undefined') window.history.replaceState(null, '', `#${id}`);
+  };
+
+  const pickTopic = (id) => {
+    setTopic(id);
+    setHit('');
+  };
+
+  // Scroll to the opened fact after the filters are cleared.
+  useEffect(() => {
+    if (!hit) return;
+    const el = document.getElementById(hit);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [hit]);
+
+  // /<section>/facts#<id> opens that fact.
+  useEffect(() => {
+    const fromHash = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      if (id && factById[id]) openFact(id);
+    };
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+    return () => window.removeEventListener('hashchange', fromHash);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [factById]);
+
+  const randomFact = () => {
+    const pool = data.facts.filter((f) => f.id !== hit);
+    if (pool.length) openFact(pool[Math.floor(Math.random() * pool.length)].id);
+  };
 
   return (
     <div>
-      <p style={{ margin: '0 0 12px', color: '#4b5563', fontSize: '14px' }}>{data.facts.length} facts</p>
+      <style>{`
+        .facts-hub-grid { column-count: 2; column-gap: 22px; }
+        .facts-hub-item { break-inside: avoid; }
+        @media (max-width: 900px) { .facts-hub-grid { column-count: 1; } }
+        .facts-hub-search:focus { outline: 2px solid ${C.main}; outline-offset: 1px; }
+      `}</style>
 
-      {usedBridges.length > 0 && (
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', margin: '0 0 22px' }}>
-          <button type="button" style={chipStyle(bridge === 'all')} onClick={() => setBridge('all')}>All</button>
-          {usedBridges.map((b) => (
-            <button key={b} type="button" style={chipStyle(bridge === b)} onClick={() => setBridge(b)}>
-              {bridgesMap[b]}
-            </button>
-          ))}
+      <div style={{ position: 'sticky', top: '64px', zIndex: 5, background: '#ffffff', borderBottom: `1px solid ${C.soft}`, padding: '12px 0 10px', marginBottom: '22px' }}>
+        <div style={{ display: 'flex', gap: '14px', alignItems: 'center', flexWrap: 'wrap' }}>
+          <input
+            className="facts-hub-search"
+            type="search"
+            value={query}
+            onChange={(e) => { setQuery(e.target.value); setHit(''); }}
+            placeholder="Search facts"
+            aria-label="Search facts"
+            style={{ flex: '0 1 300px', fontSize: '15px', padding: '9px 12px', border: `1px solid ${C.main}`, borderRadius: '6px', color: C.title }}
+          />
+          <span style={{ fontSize: '14px', fontFamily: 'Arial, sans-serif', color: '#4b5563' }}>
+            {shownCount === items.length ? `${items.length} facts` : `${shownCount} of ${items.length} facts`}
+          </span>
+          <button
+            type="button"
+            onClick={randomFact}
+            style={{ marginLeft: 'auto', fontSize: '14px', fontWeight: 700, fontFamily: 'Arial, sans-serif', color: C.link, background: C.bg, border: `1px solid ${C.soft}`, borderRadius: '6px', padding: '8px 14px', cursor: 'pointer' }}
+          >
+            Show a random fact
+          </button>
         </div>
-      )}
 
-      {groups.map((group, gi) => {
-        const cats = categories.filter((c) => c.group === group.id && factsIn(c).length > 0);
-        if (!cats.length) return null;
-        const groupShown = cats.some((c) => factsIn(c).some(visible));
-        return (
-          <section key={group.id} id={group.id} style={{ marginBottom: '34px', scrollMarginTop: '110px', display: groupShown ? 'block' : 'none' }}>
-            <h2 style={{ fontSize: '24px', margin: '0 0 4px', color: C.title }}>
-              <span style={{ color: C.main, marginRight: '10px' }}>{ROMAN[gi] || gi + 1}.</span>{group.label}
-            </h2>
-            {cats.map((cat) => {
-              const items = factsIn(cat);
-              const shown = items.filter(visible);
-              return (
-                <div key={cat.id} id={cat.id} style={{ margin: '14px 0 24px', scrollMarginTop: '110px', display: shown.length ? 'block' : 'none' }}>
-                  {cat.label && <h3 style={{ fontSize: '19px', margin: '0 0 2px', color: C.title }}>{cat.label}</h3>}
-                  {cat.blurb && <p style={{ margin: '0 0 4px', color: '#4b5563', fontSize: '15px' }}>{cat.blurb}</p>}
-                  {items.map((f) => (
-                    <div key={f.id} style={{ display: visible(f) ? 'block' : 'none' }}>
-                      <FactCard fact={withLinks(f)} bridgeLabels={bridgesMap} components={components} />
-                    </div>
-                  ))}
-                </div>
-              );
-            })}
-          </section>
-        );
-      })}
+        {topics.length > 1 && (
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '10px' }}>
+            <button type="button" style={chipStyle(topic === 'all')} onClick={() => pickTopic('all')}>
+              All <span style={{ fontSize: '12.5px', opacity: 0.75, marginLeft: '4px' }}>{items.length}</span>
+            </button>
+            {topics.map((t) => (
+              <button key={t.id} type="button" style={chipStyle(topic === t.id)} onClick={() => pickTopic(t.id)}>
+                {t.label} <span style={{ fontSize: '12.5px', opacity: 0.75, marginLeft: '4px' }}>{t.count}</span>
+              </button>
+            ))}
+          </div>
+        )}
+
+        {usedBridges.length > 0 && (
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '8px' }}>
+            <button type="button" style={chipStyle(bridge === 'all')} onClick={() => setBridge('all')}>All links</button>
+            {usedBridges.map((b) => (
+              <button key={b} type="button" style={chipStyle(bridge === b)} onClick={() => setBridge(b)}>
+                {bridgesMap[b]}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="facts-hub-grid">
+        {items.map((it) => (
+          <div key={it.fact.id} className="facts-hub-item" style={{ display: visible(it) ? 'block' : 'none' }}>
+            <FactCard
+              fact={withLinks(it.fact)}
+              bridgeLabels={bridgesMap}
+              components={components}
+              topic={it.topic}
+              onTopic={topics.length > 1 ? pickTopic : null}
+              onJump={openFact}
+              hit={hit === it.fact.id}
+            />
+          </div>
+        ))}
+      </div>
+
+      {shownCount === 0 && (
+        <p style={{ fontSize: '17px', color: '#6b7280', padding: '30px 0' }}>No fact matches. Clear the search or pick another topic.</p>
+      )}
     </div>
   );
 };

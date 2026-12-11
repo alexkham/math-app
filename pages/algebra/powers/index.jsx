@@ -743,8 +743,13 @@ import FunctionGraph from '@/app/components/page-components/rules/pictures/Funct
 import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
 import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import { withFactsSection } from '@/app/components/page-components/facts/FactsList'
 
 export async function getStaticProps(){
+  // Facts on this page (shown from 3 facts up).
+  const { getPageFacts } = await import('@/app/utils/getPageFacts.mjs')
+  const pageFacts = getPageFacts('/algebra/powers')
+
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageTheorems } = await getPageRuleData('/algebra/powers')
 const keyWords = [
@@ -1112,12 +1117,6 @@ This equivalence bridges exponents and [roots](!/algebra/roots).
 @academic[example:Example
 Computing $8^{2/3}$: the denominator 3 means cube root, the numerator 2 means square. So $8^{2/3} = (\\sqrt[3]{8})^2 = 2^2 = 4$.]@
 
-@academic[fact,id:even-denominator-needs-nonnegative-base:Even roots need a nonnegative base
-Fractional exponents look like ordinary numbers, so any base seems allowed. $a^{1/n}$ with even $n$ is a square root, fourth root, …, and an even power of a real number is never negative. So $(-4)^{1/2}$ has no real value, while $(-8)^{1/3} = -2$ is fine.
----
-builton: Rational exponent | /algebra/definitions#rational_exponent
-summary: $a^{m/n}$ with even $n$ needs $a \\geq 0$.]@
-
 Rational exponents provide a single framework for roots and powers. The [rational exponents](!/algebra/powers/rational-exponents) page develops the notation, the domain restrictions, and the connection to radical form.`,
     before: ``,
     after: ``,
@@ -1205,11 +1204,7 @@ The [exponential inequality solver](!/algebra/calculators/inequalities/exponenti
 
 For $a > 1$, the function grows — each unit increase in $x$ multiplies the output by $a$. For $0 < a < 1$, the function decays.
 
-@academic[fact,id:e-is-its-own-derivative:eˣ is its own derivative
-$e \\approx 2.718$ looks like an arbitrary choice of base. Among all bases, $e$ is the one for which the graph of $a^x$ crosses the $y$-axis with slope $1$. Since $a^{x+h} - a^x = a^x(a^h - 1)$, every slope of $e^x$ is then $e^x$ times that slope $1$.
----
-builton: Exponential function | /algebra/definitions#exponential_function
-summary: $\\frac{d}{dx}e^x = e^x$.]@
+The base $e \\approx 2.718$ is singled out by one property: among all bases, $e^x$ is the function whose slope at every point equals its value.
 
 
 Exponential functions are the counterpart of [polynomial functions](!/algebra/polynomials). In a polynomial, the base varies and the exponent is fixed ($x^3$). In an exponential function, the base is fixed and the exponent varies ($3^x$). The behaviors are fundamentally different.
@@ -1478,6 +1473,7 @@ $$= x^{3+4} = x^7$$`, `Multiplying the exponents belongs to a power raised to a 
 
    return {
   props: {
+    pageFacts,
     pageTheorems,
     specialCasesData,
     formulaSummaryData,
@@ -1508,7 +1504,7 @@ $$= x^{3+4} = x^7$$`, `Multiplying the exponents belongs to a power raised to a 
 
 const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
 
-export default function PowersAndExponentsPage({ pageTheorems,  specialCasesData, formulaSummaryData, pitfallData,faqQuestions, exponentTypeCases,seoData, sectionsContent, introContent, obj10Table, obj11Table, summaryTable, schemas, demoUnits, conceptIntroFigures}) {
+export default function PowersAndExponentsPage({ pageFacts, pageTheorems,  specialCasesData, formulaSummaryData, pitfallData,faqQuestions, exponentTypeCases,seoData, sectionsContent, introContent, obj10Table, obj11Table, summaryTable, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1860,6 +1856,8 @@ Reading $4^3$ as $4 \\cdot 3 = 12$ treats the exponent as a factor. The exponent
     
 ]
 
+  const pageSections = withFactsSection(genericSections, pageFacts)
+
   return (
    <>
 <Head>
@@ -1913,7 +1911,7 @@ Reading $4^3$ as $4 \\cdot 3 = 12$ treats the exponent as a factor. The exponent
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Powers</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={pageSections}
     showSecondaryNav={true}
          secondaryNavMode="siblings"  // or "children"
          secondaryNavTitle="More in this Section"
@@ -1939,7 +1937,7 @@ Reading $4^3$ as $4 \\cdot 3 = 12$ treats the exponent as a factor. The exponent
            variant="light"
          />
    <br/>
-   <Sections sections={genericSections.slice(1)}/>
+   <Sections sections={pageSections.slice(1)}/>
    <br/>
    <br/>
    <br/>

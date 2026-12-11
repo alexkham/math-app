@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-08T17:08:35.530Z",
-  "count": 144,
+  "generated": "2026-12-11T03:51:11.077Z",
+  "count": 122,
   "facts": [
     {
       "id": "absolute-value-nonnegative",
@@ -368,74 +368,6 @@
       "nolist": false
     },
     {
-      "id": "even-denominator-needs-nonnegative-base",
-      "kind": "fact",
-      "title": "Even roots need a nonnegative base",
-      "summary": "$a^{m/n}$ with even $n$ needs $a \\geq 0$.",
-      "page": "/algebra/powers",
-      "url": "/algebra/powers#even-denominator-needs-nonnegative-base",
-      "file": "pages/algebra/powers/index.jsx",
-      "builton": [
-        {
-          "label": "Rational exponent",
-          "url": "/algebra/definitions#rational_exponent"
-        }
-      ],
-      "similar": [],
-      "nolist": false
-    },
-    {
-      "id": "e-is-its-own-derivative",
-      "kind": "fact",
-      "title": "eˣ is its own derivative",
-      "summary": "$\\frac{d}{dx}e^x = e^x$.",
-      "page": "/algebra/powers",
-      "url": "/algebra/powers#e-is-its-own-derivative",
-      "file": "pages/algebra/powers/index.jsx",
-      "builton": [
-        {
-          "label": "Exponential function",
-          "url": "/algebra/definitions#exponential_function"
-        }
-      ],
-      "similar": [],
-      "nolist": false
-    },
-    {
-      "id": "positive-base-positive-power",
-      "kind": "fact",
-      "title": "A positive base gives a positive power",
-      "summary": "$a > 0$ ⟹ $a^n > 0$.",
-      "page": "/algebra/powers/natural-exponents",
-      "url": "/algebra/powers/natural-exponents#positive-base-positive-power",
-      "file": "pages/algebra/powers/natural-exponents/index.jsx",
-      "builton": [
-        {
-          "label": "Power",
-          "url": "/algebra/definitions#power"
-        }
-      ],
-      "similar": [],
-      "nolist": false
-    },
-    {
-      "id": "first-power-is-base",
-      "kind": "fact",
-      "title": "The first power is the base itself",
-      "summary": "$a^1 = a$.",
-      "page": "/algebra/powers/natural-exponents",
-      "url": "/algebra/powers/natural-exponents#first-power-is-base",
-      "file": "pages/algebra/powers/natural-exponents/index.jsx",
-      "builton": [
-        {
-          "label": "Exponent",
-          "url": "/algebra/definitions#exponent"
-        }
-      ],
-      "similar": [],
-      "nolist": false
-    },
-    {
       "id": "rational-exponent-domain",
       "kind": "fact",
       "title": "The domain of a rational power",
@@ -447,23 +379,6 @@
         {
           "label": "Rational exponent",
           "url": "/algebra/definitions#rational_exponent"
-        }
-      ],
-      "similar": [],
-      "nolist": false
-    },
-    {
-      "id": "zero-to-positive-power",
-      "kind": "fact",
-      "title": "Zero to a positive power is zero",
-      "summary": "$0^n = 0$ for $n > 0$.",
-      "page": "/algebra/powers/zero-powers",
-      "url": "/algebra/powers/zero-powers#zero-to-positive-power",
-      "file": "pages/algebra/powers/zero-powers/index.jsx",
-      "builton": [
-        {
-          "label": "Power",
-          "url": "/algebra/definitions#power"
         }
       ],
       "similar": [],
@@ -521,74 +436,6 @@
       "nolist": false
     },
     {
-      "id": "only-like-radicals-add-ops",
-      "kind": "fact",
-      "title": "Only like radicals can be added",
-      "summary": "Same index and radicand needed.",
-      "page": "/algebra/roots/operations",
-      "url": "/algebra/roots/operations#only-like-radicals-add-ops",
-      "file": "pages/algebra/roots/operations/index.jsx",
-      "builton": [
-        {
-          "label": "Like radicals",
-          "url": "/algebra/definitions#like_radicals"
-        }
-      ],
-      "similar": [],
-      "nolist": false
-    },
-    {
-      "id": "even-index-nonnegative-radicand",
-      "kind": "fact",
-      "title": "Even-index radicals need nonnegative radicands",
-      "summary": "Even index ⟹ radicand $\\geq 0$.",
-      "page": "/algebra/roots/properties",
-      "url": "/algebra/roots/properties#even-index-nonnegative-radicand",
-      "file": "pages/algebra/roots/properties/index.jsx",
-      "builton": [
-        {
-          "label": "Radical",
-          "url": "/algebra/definitions#radical"
-        }
-      ],
-      "similar": [],
-      "nolist": false
-    },
-    {
-      "id": "rational-exponent-same-domain-as-radical",
-      "kind": "fact",
-      "title": "Rational exponents and radicals have the same domain",
-      "summary": "$a^{1/n}$ and $\\sqrt[n]{a}$: same domain.",
-      "page": "/algebra/roots/properties",
-      "url": "/algebra/roots/properties#rational-exponent-same-domain-as-radical",
-      "file": "pages/algebra/roots/properties/index.jsx",
-      "builton": [
-        {
-          "label": "Rational exponent",
-          "url": "/algebra/definitions#rational_exponent"
-        }
-      ],
-      "similar": [],
-      "nolist": false
-    },
-    {
-      "id": "rational-exponent-domain-roots",
-      "kind": "fact",
-      "title": "Rational exponents inherit radical domains",
-      "summary": "Even denominator ⟹ base $\\geq 0$.",
-      "page": "/algebra/roots/rational-exponents",
-      "url": "/algebra/roots/rational-exponents#rational-exponent-domain-roots",
-      "file": "pages/algebra/roots/rational-exponents/index.jsx",
-      "builton": [
-        {
-          "label": "Rational exponent",
-          "url": "/algebra/definitions#rational_exponent"
-        }
-      ],
-      "similar": [],
-      "nolist": false
-    },
-    {
       "id": "constant-sequence-both",
       "kind": "fact",
       "title": "A constant sequence is arithmetic and geometric",
@@ -604,40 +451,6 @@
         {
           "label": "Geometric sequence",
           "url": "/algebra/definitions#geometric_sequence"
-        }
-      ],
-      "similar": [],
-      "nolist": false
-    },
-    {
-      "id": "harmonic-no-closed-sum",
-      "kind": "fact",
-      "title": "Harmonic sums have no closed formula",
-      "summary": "No simple formula for $\\sum \\frac{1}{b_1 + (k - 1)d}$.",
-      "page": "/algebra/sequences/harmonic",
-      "url": "/algebra/sequences/harmonic#harmonic-no-closed-sum",
-      "file": "pages/algebra/sequences/harmonic/index.jsx",
-      "builton": [
-        {
-          "label": "Harmonic sequence",
-          "url": "/algebra/definitions#harmonic_sequence"
-        }
-      ],
-      "similar": [],
-      "nolist": false
-    },
-    {
-      "id": "terms-to-zero-not-enough",
-      "kind": "fact",
-      "title": "Terms going to 0 do not make a series converge",
-      "summary": "$a_n \\to 0$ does not imply $\\sum a_n$ converges.",
-      "page": "/algebra/sequences/harmonic",
-      "url": "/algebra/sequences/harmonic#terms-to-zero-not-enough",
-      "file": "pages/algebra/sequences/harmonic/index.jsx",
-      "builton": [
-        {
-          "label": "Series",
-          "url": "/algebra/definitions#series"
         }
       ],
       "similar": [],
@@ -1213,65 +1026,6 @@
       "nolist": false
     },
     {
-      "id": "cholesky-no-pivoting",
-      "kind": "fact",
-      "title": "Cholesky never needs a row swap",
-      "summary": "Cholesky runs without pivoting on every positive definite matrix.",
-      "page": "/linear-algebra/decompositions",
-      "url": "/linear-algebra/decompositions#cholesky-no-pivoting",
-      "file": "pages/linear-algebra/decompositions/index.jsx",
-      "builton": [
-        {
-          "label": "Cholesky factorization",
-          "url": "/linear-algebra/definitions#cholesky_factorization"
-        },
-        {
-          "label": "Positive definite matrix",
-          "url": "/linear-algebra/definitions#positive_definite_matrix"
-        }
-      ],
-      "similar": [],
-      "nolist": false
-    },
-    {
-      "id": "normal-equations-square-kappa",
-      "kind": "fact",
-      "title": "The normal equations square the condition number",
-      "summary": "$\\kappa(A^TA) = \\kappa(A)^2$.",
-      "page": "/linear-algebra/decompositions/qr",
-      "url": "/linear-algebra/decompositions/qr#normal-equations-square-kappa",
-      "file": "pages/linear-algebra/decompositions/qr/index.jsx",
-      "builton": [
-        {
-          "label": "Condition number",
-          "url": "/linear-algebra/definitions#condition_number"
-        },
-        {
-          "label": "Least-squares solution",
-          "url": "/linear-algebra/definitions#least_squares_solution"
-        }
-      ],
-      "similar": [],
-      "nolist": false
-    },
-    {
-      "id": "vandermonde-distinct-nodes",
-      "kind": "fact",
-      "title": "A Vandermonde determinant is zero exactly when two nodes are equal",
-      "summary": "The Vandermonde determinant is nonzero precisely when all nodes are distinct.",
-      "page": "/linear-algebra/determinants/applications",
-      "url": "/linear-algebra/determinants/applications#vandermonde-distinct-nodes",
-      "file": "pages/linear-algebra/determinants/applications/index.jsx",
-      "builton": [
-        {
-          "label": "Determinant",
-          "url": "/linear-algebra/definitions#determinant"
-        }
-      ],
-      "similar": [],
-      "nolist": false
-    },
-    {
       "id": "cramer-rational",
       "kind": "fact",
       "title": "Each solution component is a rational function of the data",
@@ -1406,27 +1160,6 @@
         {
           "label": "The determinant of a triangular matrix",
           "url": "/linear-algebra/determinants/properties#det-triangular"
-        }
-      ],
-      "similar": [],
-      "nolist": false
-    },
-    {
-      "id": "dominant-eigenvalue-growth",
-      "kind": "fact",
-      "title": "The largest eigenvalue decides the long-term growth",
-      "summary": "The eigenvalue with the largest absolute value sets the long-term growth rate.",
-      "page": "/linear-algebra/eigen/diagonalization",
-      "url": "/linear-algebra/eigen/diagonalization#dominant-eigenvalue-growth",
-      "file": "pages/linear-algebra/eigen/diagonalization/index.jsx",
-      "builton": [
-        {
-          "label": "Dominant eigenvalue",
-          "url": "/linear-algebra/definitions#dominant_eigenvalue"
-        },
-        {
-          "label": "Eigenvalue",
-          "url": "/linear-algebra/definitions#eigenvalue"
         }
       ],
       "similar": [],
@@ -2091,32 +1824,6 @@
       "nolist": false
     },
     {
-      "id": "skew-eigenvalues-imaginary",
-      "kind": "fact",
-      "title": "The eigenvalues of a real skew-symmetric matrix are zero or purely imaginary",
-      "summary": "The only real number that can be an eigenvalue of a real skew-symmetric matrix is $0$.",
-      "page": "/linear-algebra/matrix/types",
-      "url": "/linear-algebra/matrix/types#skew-eigenvalues-imaginary",
-      "file": "pages/linear-algebra/matrix/types/index.jsx",
-      "builton": [
-        {
-          "label": "Skew-symmetric matrix",
-          "url": "/linear-algebra/definitions#skew_symmetric_matrix"
-        },
-        {
-          "label": "Eigenvalue",
-          "url": "/linear-algebra/definitions#eigenvalue"
-        }
-      ],
-      "similar": [
-        {
-          "label": "A skew-symmetric matrix has zeros on its diagonal",
-          "url": "#skew-zero-diagonal"
-        }
-      ],
-      "nolist": false
-    },
-    {
       "id": "orthogonal-preserves-length",
       "kind": "fact",
       "title": "An orthogonal matrix never changes the length of a vector",
@@ -2345,73 +2052,6 @@
       "nolist": false
     },
     {
-      "id": "rotations-add-angles",
-      "kind": "fact",
-      "title": "Rotations compose by adding angles",
-      "summary": "$R_\\alpha R_\\beta = R_{\\alpha + \\beta}$.",
-      "page": "/linear-algebra/transformations/geometric",
-      "url": "/linear-algebra/transformations/geometric#rotations-add-angles",
-      "file": "pages/linear-algebra/transformations/geometric/index.jsx",
-      "builton": [
-        {
-          "label": "Rotation",
-          "url": "/linear-algebra/definitions#rotation"
-        }
-      ],
-      "similar": [],
-      "nolist": false
-    },
-    {
-      "id": "rotation-3d-orthogonal-det-one",
-      "kind": "fact",
-      "title": "Every rotation of space is orthogonal with determinant 1",
-      "summary": "Every $3 \\times 3$ rotation matrix $R$ has $R^TR = I$ and $\\det R = 1$.",
-      "page": "/linear-algebra/transformations/geometric",
-      "url": "/linear-algebra/transformations/geometric#rotation-3d-orthogonal-det-one",
-      "file": "pages/linear-algebra/transformations/geometric/index.jsx",
-      "builton": [
-        {
-          "label": "Rotation",
-          "url": "/linear-algebra/definitions#rotation"
-        },
-        {
-          "label": "Orthogonal matrix",
-          "url": "/linear-algebra/definitions#orthogonal_matrix"
-        },
-        {
-          "label": "Determinant",
-          "url": "/linear-algebra/definitions#determinant"
-        }
-      ],
-      "similar": [],
-      "nolist": false
-    },
-    {
-      "id": "reflection-matrix-properties",
-      "kind": "fact",
-      "title": "Every reflection has the same three properties",
-      "summary": "A reflection matrix $H$ has $\\det H = -1$, $H^TH = I$ and $H^2 = I$.",
-      "page": "/linear-algebra/transformations/geometric",
-      "url": "/linear-algebra/transformations/geometric#reflection-matrix-properties",
-      "file": "pages/linear-algebra/transformations/geometric/index.jsx",
-      "builton": [
-        {
-          "label": "Reflection",
-          "url": "/linear-algebra/definitions#reflection"
-        },
-        {
-          "label": "Orthogonal matrix",
-          "url": "/linear-algebra/definitions#orthogonal_matrix"
-        },
-        {
-          "label": "Determinant",
-          "url": "/linear-algebra/definitions#determinant"
-        }
-      ],
-      "similar": [],
-      "nolist": false
-    },
-    {
       "id": "affine-map-linear-only-without-shift",
       "kind": "fact",
       "title": "An affine map is linear only without its shift",
@@ -2444,27 +2084,6 @@
         {
           "label": "Subspace",
           "url": "/linear-algebra/definitions#subspace"
-        }
-      ],
-      "similar": [],
-      "nolist": false
-    },
-    {
-      "id": "homogeneous-and-shifted-solution-sets",
-      "kind": "fact",
-      "title": "A zero right-hand side decides whether the solutions form a subspace",
-      "summary": "The solutions of $A\\mathbf{x} = \\mathbf{0}$ form a subspace; those of $A\\mathbf{x} = \\mathbf{b}$ with $\\mathbf{b} \\neq \\mathbf{0}$ do not.",
-      "page": "/linear-algebra/vector-spaces",
-      "url": "/linear-algebra/vector-spaces#homogeneous-and-shifted-solution-sets",
-      "file": "pages/linear-algebra/vector-spaces/index.jsx",
-      "builton": [
-        {
-          "label": "Subspace",
-          "url": "/linear-algebra/definitions#subspace"
-        },
-        {
-          "label": "Homogeneous system",
-          "url": "/linear-algebra/definitions#homogeneous_system"
         }
       ],
       "similar": [],
@@ -2703,23 +2322,6 @@
       "nolist": false
     },
     {
-      "id": "almost-sure-implies-in-probability",
-      "kind": "fact",
-      "title": "The strong law implies the weak law",
-      "summary": "Almost sure ⟹ in probability, not conversely.",
-      "page": "/probability/large-numbers-law",
-      "url": "/probability/large-numbers-law#almost-sure-implies-in-probability",
-      "file": "pages/probability/large-numbers-law/index.jsx",
-      "builton": [
-        {
-          "label": "Convergence",
-          "url": "/probability/definitions#convergence"
-        }
-      ],
-      "similar": [],
-      "nolist": false
-    },
-    {
       "id": "strictly-increasing-cdf-unique-median",
       "kind": "fact",
       "title": "A strictly increasing CDF gives one median",
@@ -2837,23 +2439,6 @@
         {
           "label": "Tangent",
           "url": "/trigonometry/definitions#tangent"
-        }
-      ],
-      "similar": [],
-      "nolist": false
-    },
-    {
-      "id": "strict-inequality-open-intervals",
-      "kind": "fact",
-      "title": "Strict inequalities give open intervals",
-      "summary": "With $>$ or $<$, the boundary points are left out.",
-      "page": "/trigonometry/inequalities",
-      "url": "/trigonometry/inequalities#strict-inequality-open-intervals",
-      "file": "pages/trigonometry/inequalities/index.jsx",
-      "builton": [
-        {
-          "label": "Sine",
-          "url": "/trigonometry/definitions#sine"
         }
       ],
       "similar": [],

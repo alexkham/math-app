@@ -2029,15 +2029,15 @@ $$\\begin{pmatrix} \\boxed{2} & 3 & -1 & 4 & 7 \\\\ 0 & \\boxed{1} & 5 & 0 & 2 \
         id: 'kind',
         lead: `Row echelon form is a shape, and one matrix can be brought into many different shapes of this kind.`,
         content: [
-          `@academic[fact,id:echelon-forms-same-pivots:Every echelon form of a matrix has its pivots in the same columns
+          `REF is not unique. Different sequences of row operations applied to the same matrix can produce different echelon forms — the pivots may have different values, and the non-pivot entries above the pivots may differ.
+
+@academic[fact,id:echelon-forms-same-pivots:Every echelon form of a matrix has its pivots in the same columns
 A matrix has many echelon forms, so each of them could seem free to put its pivots somewhere else. Every one of them is reduced further to the same reduced form without moving a pivot, and the reduced form is unique. So the pivot columns belong to the matrix, not to the way it was reduced.
 ---
 builton: Pivot | /linear-algebra/definitions#pivot
 builton: Pivot column | /linear-algebra/definitions#pivot_column
 builton: The reduced row echelon form | /linear-algebra/linear-systems/echelon-form#rref-exists-unique
-summary: The pivot positions are the same in all echelon forms of a matrix.
-===
-REF is not unique. Different sequences of row operations applied to the same matrix can produce different echelon forms — the pivots may have different values, and the non-pivot entries above the pivots may differ.]@`,
+summary: The pivot positions are the same in all echelon forms of a matrix.]@`,
           <div key={'unit-ref'} dangerouslySetInnerHTML={{ __html: demoUnits.ref }} />,
           `This is as far as plain Gaussian elimination goes; everything below this section is about what the extra reduction buys.`,
         ],

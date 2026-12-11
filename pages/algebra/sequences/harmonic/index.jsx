@@ -272,12 +272,6 @@ A harmonic sequence is neither arithmetic nor [geometric](!/algebra/sequences/ge
 
 The terms approach zero as $n \\to \\infty$, since the denominators grow without bound. However, the rate of decrease slows — the gap between $\\frac{1}{n}$ and $\\frac{1}{n+1}$ is $\\frac{1}{n(n+1)}$, which itself shrinks as $n$ increases.
 
-@academic[fact,id:harmonic-no-closed-sum:Harmonic sums have no closed formula
-Every common sequence seems to have a sum formula. Arithmetic and geometric sums collapse by pairing or by multiplying by $r$. Sums of reciprocals do not collapse this way; $1 + \\frac{1}{2} + \\cdots + \\frac{1}{n}$ is only approximated, by about $\\ln n + 0.577$.
----
-builton: Harmonic sequence | /algebra/definitions#harmonic_sequence
-summary: No simple formula for $\\sum \\frac{1}{b_1 + (k - 1)d}$.]@
-
 The sum $\\sum_{k=1}^{n} \\frac{1}{k}$ cannot be written as a simple formula in $n$. This absence is not a gap in technique — it is a fundamental property. The partial sums, known as harmonic numbers $H_n$, grow roughly as $\\ln n$ but involve no elementary closed form.
 
 
@@ -305,13 +299,7 @@ The first group contains $1$ term summing to at least $\\frac{1}{2}$. The next g
     afterProof: `
 The harmonic series grows slowly — its partial sums approximate $\\ln n + \\gamma$, where $\\gamma \\approx 0.5772$ is the Euler–Mascheroni constant. To reach a partial sum exceeding $10$, you need over $12{,}000$ terms. But slowly is not the same as bounded: the sum eventually surpasses any finite threshold.
 
-This stands in contrast to the [geometric series](!/algebra/sequences/geometric#6) $\\sum \\frac{1}{2^n}$, which converges to $1$. Both series have terms approaching zero, but geometric terms shrink fast enough (by a constant factor) to keep the total finite. Harmonic terms shrink too slowly.
-
-@academic[fact,id:terms-to-zero-not-enough:Terms going to 0 do not make a series converge
-Adding smaller and smaller numbers seems bound to give a finite total. The harmonic series has terms $\\frac{1}{n} \\to 0$, yet its sum is infinite. Terms tending to $0$ is required for convergence, but it is not enough.
----
-builton: Series | /algebra/definitions#series
-summary: $a_n \\to 0$ does not imply $\\sum a_n$ converges.]@`,
+This stands in contrast to the [geometric series](!/algebra/sequences/geometric#6) $\\sum \\frac{1}{2^n}$, which converges to $1$. Both series have terms approaching zero, but geometric terms shrink fast enough (by a constant factor) to keep the total finite. Harmonic terms shrink too slowly.`,
     before: ``,
     after: ``,
     link: '',

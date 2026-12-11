@@ -78,6 +78,50 @@ export default function App({ Component, pageProps }) {
         `}
       </Script>
 
+      {/* Slow-tap report (INP). Sends a GA4 event `slow_tap` for a tap, click or key
+          press that takes 200 ms or more to show its result: at most 3 per page load.
+          It records how long it took, what was tapped and how long after page load,
+          so the cause of a poor mobile INP can be found. Measures only; changes nothing
+          on the page. Remove this block once the cause is fixed. */}
+      <Script id="inp-report" strategy="afterInteractive">
+        {`
+          (function () {
+            try {
+              var types = window.PerformanceObserver && PerformanceObserver.supportedEntryTypes;
+              if (!types || types.indexOf('event') === -1) return;
+              var sent = 0, seen = {};
+              function describe(el) {
+                if (!el || !el.tagName) return '(gone)';
+                var out = el.tagName.toLowerCase();
+                if (el.id) out += '#' + el.id;
+                var cls = typeof el.className === 'string' ? el.className.trim().split(/\\s+/).slice(0, 2).join('.') : '';
+                if (cls) out += '.' + cls;
+                var box = el.closest ? el.closest('[id]') : null;
+                if (box && box !== el) out = '#' + box.id + ' ' + out;
+                return out.slice(0, 100);
+              }
+              new PerformanceObserver(function (list) {
+                list.getEntries().forEach(function (e) {
+                  if (!e.interactionId || e.duration < 200 || seen[e.interactionId] || sent >= 3) return;
+                  seen[e.interactionId] = 1;
+                  sent += 1;
+                  if (typeof gtag !== 'function') return;
+                  gtag('event', 'slow_tap', {
+                    inp_ms: Math.round(e.duration),
+                    inp_event: e.name,
+                    inp_target: describe(e.target),
+                    inp_since_load_s: Math.round(e.startTime / 1000),
+                    inp_input_delay_ms: Math.round(e.processingStart - e.startTime),
+                    inp_processing_ms: Math.round(e.processingEnd - e.processingStart),
+                    inp_presentation_ms: Math.round(e.startTime + e.duration - e.processingEnd)
+                  });
+                });
+              }).observe({ type: 'event', buffered: true, durationThreshold: 200 });
+            } catch (err) {}
+          })();
+        `}
+      </Script>
+
       {/* Navigation */}
       <MyNavbar3 themeName="dark"/>
       {/* <MyNavbar3 themeName="dark" /> */}

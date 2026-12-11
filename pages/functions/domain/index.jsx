@@ -941,6 +941,7 @@ import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import IntervalLine from '@/app/components/infographics/IntervalLine/IntervalLine'
 import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
+import { withFactsSection } from '@/app/components/page-components/facts/FactsList'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Domain Rules at a Glance"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Function type","features":[{"id":"c1","name":"Restriction rule","type":"text"},{"id":"c2","name":"Example","type":"text"},{"id":"c3","name":"Resulting domain","type":"text"}],"items":[{"id":"r1","name":"Polynomial","values":{"c1":"none","c2":"f(x) = 2x + 5","c3":"(−∞, ∞)"}},{"id":"r2","name":"Rational","values":{"c1":"denominator ≠ 0","c2":"f(x) = 1 ⁄ (x − 2)","c3":"(−∞, 2) ∪ (2, ∞)"}},{"id":"r3","name":"Even radical","values":{"c1":"radicand ≥ 0","c2":"f(x) = √(x − 5)","c3":"[5, ∞)"}},{"id":"r4","name":"Odd radical","values":{"c1":"none","c2":"f(x) = ∛(x − 5)","c3":"(−∞, ∞)"}},{"id":"r5","name":"Logarithmic","values":{"c1":"argument > 0","c2":"f(x) = ln(x − 4)","c3":"(4, ∞)"}},{"id":"r6","name":"Trigonometric (tan, cot, sec, csc)","values":{"c1":"underlying sin or cos ≠ 0","c2":"tan(x)","c3":"x ≠ π⁄2 + nπ"}},{"id":"r7","name":"Combined","values":{"c1":"intersect every individual restriction","c2":"f(x) = √x ⁄ (x − 3)","c3":"[0, 3) ∪ (3, ∞)"}},{"id":"r8","name":"Contextual / modeled","values":{"c1":"constrained by physical meaning of the variable","c2":"h(t) = −16t² + 64t (projectile)","c3":"[0, 4]"}}]};
@@ -991,6 +992,10 @@ const il_logDomainSigns = {
 };
 
 export async function getStaticProps(){
+  // Facts on this page (shown from 3 facts up).
+  const { getPageFacts } = await import('@/app/utils/getPageFacts.mjs')
+  const pageFacts = getPageFacts('/functions/domain')
+
 
   const keyWords=[
     'domain of a function',
@@ -1340,9 +1345,9 @@ The implied domain is the natural domain assumed when no domain is explicitly st
 A formula like $\\frac{x + 3}{x - 2}$ seems to accept any number. But division by $0$ has no answer: no number $q$ satisfies $0 \\cdot q = 5$, and every $q$ satisfies $0 \\cdot q = 0$. So the inputs that make the denominator zero are left out of the domain.
 ---
 builton: Domain | /functions/definitions#domain
-summary: Inputs that make a denominator zero are excluded.
-===
-To find the domain of a rational function, set the denominator equal to zero and solve. The solutions are the excluded values; everything else is in the domain.]@
+summary: Inputs that make a denominator zero are excluded.]@
+
+To find the domain of a rational function, set the denominator equal to zero and solve. The solutions are the excluded values; everything else is in the domain.
 
 For $f(x) = \\dfrac{x + 3}{x - 2}$, set $x - 2 = 0$ to find $x = 2$. The domain is all real numbers except $2$:
 
@@ -1378,10 +1383,9 @@ Square roots and cube roots look like the same kind of operation. But an even po
 builton: Domain | /functions/definitions#domain
 summary: Under an even root the radicand must be $\\geq 0$.
 ===
-Negative numbers have no real even roots. For $f(x) = \\sqrt{x - 5}$, the radicand $x - 5$ must satisfy $x - 5 \\geq 0$, giving $x \\geq 5$. The domain is $[5, \\infty)$.]@
+Negative numbers have no real even roots. For $f(x) = \\sqrt{x - 5}$, the radicand $x - 5$ must satisfy $x - 5 \\geq 0$, giving $x \\geq 5$. The domain is $[5, \\infty)$.
 
-
-Odd roots (cube root, fifth root) accept any real number. The cube root of $-8$ is $-2$, a perfectly valid real number. For $g(x) = \\sqrt[3]{x - 5}$, no restriction applies. The domain is $(-\\infty, \\infty)$.
+Odd roots (cube root, fifth root) accept any real number. The cube root of $-8$ is $-2$, a perfectly valid real number. For $g(x) = \\sqrt[3]{x - 5}$, no restriction applies. The domain is $(-\\infty, \\infty)$.]@
 
 Fractional exponents follow the same rule, because $x^{\\frac{1}{n}}$ is another way to write $\\sqrt[n]{x}$. With the fraction in lowest terms, an odd denominator, as in $x^{\\frac{2}{3}}$, lets negative inputs through, while an even one, as in $x^{\\frac{3}{4}}$, shuts them out. When the exponent itself changes with the input, the denominator has to be checked again for every single $x$.
 
@@ -1415,9 +1419,9 @@ For $f(x) = \\sqrt{\\sqrt{x} - 1}$, both layers impose conditions. The inner rad
 The logarithm seems to accept any number, like most functions. But $\\log_b x$ is the exponent $y$ with $b^y = x$, and a power of a positive base is always positive. No exponent gives $0$ or a negative number.
 ---
 builton: Domain | /functions/definitions#domain
-summary: The argument of a logarithm must be $> 0$.
-===
-The logarithm of zero is undefined, and the logarithm of a negative number has no real value.]@
+summary: The argument of a logarithm must be $> 0$.]@
+
+The logarithm of zero is undefined, and the logarithm of a negative number has no real value.
 
 For $f(x) = \\log(x)$ or $f(x) = \\ln(x)$, the domain is $(0, \\infty)$ — all positive real numbers.
 
@@ -1845,6 +1849,7 @@ const faqQuestions = {
 
    return {
       props:{
+    pageFacts,
     combinedDomainSteps,
     rationalDomainSteps,
     pitfallData,
@@ -1870,7 +1875,7 @@ const faqQuestions = {
     }
    }
 
-export default function DomainPage({ combinedDomainSteps, rationalDomainSteps, pitfallData,domainKindsComparison, 
+export default function DomainPage({ pageFacts, combinedDomainSteps, rationalDomainSteps, pitfallData,domainKindsComparison, 
   seoData,
   sectionsContent,
   introContent,
@@ -2260,6 +2265,8 @@ export default function DomainPage({ combinedDomainSteps, rationalDomainSteps, p
     },
 ]
 
+  const pageSections = withFactsSection(genericSections, pageFacts)
+
   return (
    <>
    <Head>
@@ -2308,7 +2315,7 @@ export default function DomainPage({ combinedDomainSteps, rationalDomainSteps, p
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Domain of a Function</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={pageSections}
     showSecondaryNav={true}
          secondaryNavMode="siblings"  // or "children"
          secondaryNavTitle="More in this Section"
@@ -2335,7 +2342,7 @@ export default function DomainPage({ combinedDomainSteps, rationalDomainSteps, p
      variant="light"
    />
    <br/>
-   <Sections sections={genericSections.slice(1)}/>
+   <Sections sections={pageSections.slice(1)}/>
    <br/>
    <br/>
    <br/>

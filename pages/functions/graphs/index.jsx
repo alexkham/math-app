@@ -1517,14 +1517,14 @@ Graphs also answer qualitative questions directly. Is $f(3)$ positive or negativ
     title: `Intercepts`,
     content: `Intercepts are points where the graph crosses the coordinate axes. They anchor the graph to recognizable positions.
 
-The $y$-intercept is the point where the graph crosses the vertical axis. At this point, $x = 0$. To find it algebraically, evaluate $f(0)$. The $y$-intercept is $(0, f(0))$.
-
 @academic[fact,id:at-most-one-y-intercept:At most one y-intercept
 A curve can cross the $x$-axis many times, so one might expect the same for the $y$-axis. But every point of the $y$-axis has $x = 0$, and a function gives at most one output for the input $0$. So the graph meets the $y$-axis at most once.
 ---
 builton: Function | /functions/definitions#function
 summary: $x = 0$ gives at most one output, so at most one $y$-intercept.
 ===
+The $y$-intercept is the point where the graph crosses the vertical axis. At this point, $x = 0$. To find it algebraically, evaluate $f(0)$. The $y$-intercept is $(0, f(0))$.
+
 If $0$ is not in the domain, the function has no $y$-intercept.]@
 
 The $x$-intercepts are points where the graph crosses the horizontal axis. At these points, $y = 0$. To find them algebraically, solve $f(x) = 0$. Each solution $x = c$ gives an $x$-intercept $(c, 0)$.

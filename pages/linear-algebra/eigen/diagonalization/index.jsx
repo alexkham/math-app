@@ -3307,12 +3307,7 @@ In matrix form, finding the constants is a single linear system. Collecting them
 @academic[formula_callout:Recurrence Relations
 $$\\mathbf{x}_n = PD^nP^{-1}\\mathbf{x}_0 = c_1 \\lambda_1^n \\mathbf{v}_1 + c_2 \\lambda_2^n \\mathbf{v}_2 + \\cdots + c_n \\lambda_n^n \\mathbf{v}_n$$]@
 
-@academic[fact,id:dominant-eigenvalue-growth:The largest eigenvalue decides the long-term growth
-Every eigenvalue takes part in the powers of a matrix, so all of them seem to matter in the long run. The term of $\\lambda_i$ grows like $|\\lambda_i|^n$. As $n \\to \\infty$, the term $c_i \\lambda_i^n \\mathbf{v}_i$ with the largest $|\\lambda_i|$ [dominates all others](https://linearalgebranotes.com/eigen/power-method#rule-convergence).
----
-builton: Dominant eigenvalue | /linear-algebra/definitions#dominant_eigenvalue
-builton: Eigenvalue | /linear-algebra/definitions#eigenvalue
-summary: The eigenvalue with the largest absolute value sets the long-term growth rate.]@
+The term of $\\lambda_i$ grows like $|\\lambda_i|^n$. As $n \\to \\infty$, the term $c_i \\lambda_i^n \\mathbf{v}_i$ with the largest $|\\lambda_i|$ [dominates all others](https://linearalgebranotes.com/eigen/power-method#rule-convergence).
 
 
 

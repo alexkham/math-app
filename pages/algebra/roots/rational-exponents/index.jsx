@@ -717,11 +717,7 @@ To evaluate a root numerically in either form, use the [root calculator](!/calcu
 
   obj5: {
     title: `Domain Restrictions`,
-    content: `@academic[fact,id:rational-exponent-domain-roots:Rational exponents inherit radical domains
-Fractional exponents look like they work for any base. $a^{m/n}$ means $\\sqrt[n]{a^m}$ (lowest terms), so an even $n$ needs a nonnegative radicand, exactly as for the radical.
----
-builton: Rational exponent | /algebra/definitions#rational_exponent
-summary: Even denominator ⟹ base $\\geq 0$.]@
+    content: `$a^{m/n}$ means $\\sqrt[n]{a^m}$, so an even $n$ needs a nonnegative base, exactly as for the radical.
 
 @academic[formula_callout:Domain Restrictions
 $$(-4)^{1/2} \\quad \\text{is not real}$$]@

@@ -2430,15 +2430,15 @@ for an $n \\times n$ matrix. A common error is to write $\\det(kA) = k \\det(A)$
 
 Factoring works in reverse as well: if every entry in some row shares a common factor, that factor can be pulled out in front of the determinant. For instance, if row $2$ of a $3 \\times 3$ matrix is $(6, 12, 18)$, then $6$ can be extracted to give a row of $(1, 2, 3)$ and a factor of $6$ multiplying the determinant. This often simplifies hand computations before beginning a cofactor or elimination approach.
 
+A row of all zeros makes the determinant zero, since scaling that row by $0$ gives $\\det(A) = 0 \\cdot \\det(A') = 0$ regardless of what $A'$ looks like.
+
 @academic[fact,id:zero-row-det:A matrix with a zero row has determinant $0$
 The other rows can hold any numbers. A second way to see it: expand the determinant along the zero row, and every term has the factor $0$.
 ---
 builton: Determinant | /linear-algebra/definitions#determinant
 builton: Cofactor expansion | /linear-algebra/definitions#cofactor_expansion
 similar: A matrix with two equal rows is never invertible | #equal-rows-singular
-summary: Every term of the cofactor expansion along the zero row has the factor $0$.
-===
-A row of all zeros makes the determinant zero, since scaling that row by $0$ gives $\\det(A) = 0 \\cdot \\det(A') = 0$ regardless of what $A'$ looks like.]@`,
+summary: Every term of the cofactor expansion along the zero row has the factor $0$.]@`,
     before: ``,
     after: ``,
     link: ``,

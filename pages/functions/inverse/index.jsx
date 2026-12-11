@@ -2347,11 +2347,11 @@ builton: One-to-one function | /functions/definitions#one_to_one_function
 builton: Inverse function | /functions/definitions#inverse_function
 summary: On a smaller domain, a function can become one-to-one and invertible.
 ===
-The function $f(x) = x^2$ is not one-to-one on $(-\\infty, \\infty)$. But restricted to $[0, \\infty)$, it is one-to-one — the right half of the parabola passes the horizontal line test.]@
+The function $f(x) = x^2$ is not one-to-one on $(-\\infty, \\infty)$. But restricted to $[0, \\infty)$, it is one-to-one — the right half of the parabola passes the horizontal line test.
 
 The inverse is $f^{-1}(x) = \\sqrt{x}$, defined for $x \\geq 0$.
 
-Alternatively, restricting to $(-\\infty, 0]$ also makes $f(x) = x^2$ one-to-one. The inverse would be $f^{-1}(x) = -\\sqrt{x}$, the negative square root.
+Alternatively, restricting to $(-\\infty, 0]$ also makes $f(x) = x^2$ one-to-one. The inverse would be $f^{-1}(x) = -\\sqrt{x}$, the negative square root.]@
 
 @academic[pitfall,aside:true,width:35%:Taking the positive root on the left branch
 Writing $f^{-1}(x) = \\sqrt{x}$ for $f(x) = x^2$ on $(-\\infty, 0]$ gives $f^{-1}(4) = 2$, an input outside that domain. The input that $f$ sends to $4$ is $-2$, so $f^{-1}(x) = -\\sqrt{x}$.

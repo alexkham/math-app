@@ -3861,14 +3861,14 @@ The formula $\\mathbf{x} = A^{-1}\\mathbf{b}$ is most valuable as a theoretical 
   },
   obj8: {
     title: `Inverses of Special Matrix Types`,
-    content: `@academic[fact,id:identity-self-inverse:$I$ is its own inverse
+    content: `Several matrix types have inverses with guaranteed structure, and some are trivially cheap to compute. The cheapest case of all is the identity, whose inverse needs no computation.
+
+@academic[fact,id:identity-self-inverse:$I$ is its own inverse
 Inverses usually take work to find. For the identity there is nothing to do: $I \\cdot I = I$ is exactly the condition $AB = BA = I$ with $A = B = I$. It plays the role of the number $1$, and $1^{-1} = 1$.
 ---
 builton: Identity matrix | /linear-algebra/definitions#identity_matrix
 builton: Inverse matrix | /linear-algebra/definitions#inverse_matrix
-similar: Only a square matrix can have an inverse | #inverse-square-only
-===
-Several matrix types have inverses with guaranteed structure, and some are trivially cheap to compute. The cheapest case of all is the identity, whose inverse needs no computation.]@
+similar: Only a square matrix can have an inverse | #inverse-square-only]@
 
 A [diagonal](!/linear-algebra/matrix/types) matrix $D = \\text{diag}(d_1, \\dots, d_n)$ is invertible if and only if every diagonal entry is nonzero, and its inverse simply reciprocates each entry:
 

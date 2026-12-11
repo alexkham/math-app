@@ -280,14 +280,7 @@ The QR algorithm for eigenvalues — an iterative scheme that repeatedly factors
 
 Cholesky exploits symmetry to achieve half the cost of LU: $\\frac{1}{3}n^3$ versus $\\frac{2}{3}n^3$. Only the lower triangle of $A$ is read, and only $L$ is computed — the upper factor $L^T$ is just the transpose.
 
-@academic[fact,id:cholesky-no-pivoting:Cholesky never needs a row swap
-Gaussian elimination may need row swaps to avoid a zero pivot. Cholesky never does: positive definiteness keeps every value under the square root strictly positive, so no zero pivot appears.
----
-builton: Cholesky factorization | /linear-algebra/definitions#cholesky_factorization
-builton: Positive definite matrix | /linear-algebra/definitions#positive_definite_matrix
-summary: Cholesky runs without pivoting on every positive definite matrix.
-===
-If the algorithm breaks down (a non-positive value under the square root), the matrix is not positive definite — the decomposition [doubles as a definiteness test](https://calculatematrix.com/matrix-calculators/cholesky-decomposition#algorithm).]@
+If the algorithm breaks down (a non-positive value under the square root), the matrix is not positive definite — the decomposition [doubles as a definiteness test](https://calculatematrix.com/matrix-calculators/cholesky-decomposition#algorithm).
 
 @academic[pitfall,aside:true,width:35%:Applying Cholesky to any symmetric matrix
 Starting Cholesky on the symmetric $A = \\begin{pmatrix} 1 & 2 \\\\ 2 & 1 \\end{pmatrix}$ gives $l_{11} = 1$, $l_{21} = 2$, then $l_{22}^2 = 1 - 4 = -3$, with no real square root. The eigenvalues of $A$ are $3$ and $-1$, so it is not positive definite and has no Cholesky factor.

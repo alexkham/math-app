@@ -358,12 +358,6 @@ A note on convention: whether the natural numbers include $0$ varies by source. 
   title: `Sign Behavior`,
   content: `The sign of $a^n$ depends on the sign of the base and on whether the exponent is even or odd.
 
-@academic[fact,id:positive-base-positive-power:A positive base gives a positive power
-Large exponents can make numbers tiny, so a power might seem able to drop below zero. A product of positive numbers is positive, and $a^n$ is a product of $n$ positive factors.
----
-builton: Power | /algebra/definitions#power
-summary: $a > 0$ ⟹ $a^n > 0$.]@
-
 $3^2 = 9$, $3^5 = 243$, $3^{100}$ is positive — no power of a positive number can be negative.
 
 A negative base alternates. When $n$ is even, the negative signs pair off and cancel: $(-2)^4 = (-2)(-2)(-2)(-2) = 16$. When $n$ is odd, one negative sign remains unpaired: $(-2)^5 = (-2)(-2)(-2)(-2)(-2) = -32$. The rule is clean — even exponent yields positive, odd exponent yields negative.
@@ -924,11 +918,7 @@ $$a^n = \\underbrace{a \\cdot a \\cdot a \\cdots a}_{n \\text{ times}}$$]@`,
         lead: `What the name buys: rules that work on the count instead of on long products.`,
         content: [
           `The five laws below are bookkeeping for these lists of factors.`,
-          `@academic[fact,id:first-power-is-base:The first power is the base itself
-An exponent always seems to change the number. $a^n$ is a product of $n$ factors $a$. With $n = 1$ there is a single factor and nothing to multiply, so $a^1 = a$.
----
-builton: Exponent | /algebra/definitions#exponent
-summary: $a^1 = a$.]@`,
+          `With $n = 1$ there is a single factor and nothing to multiply, so $a^1 = a$.`,
           `A note on convention: whether the natural numbers include $0$ varies by source. In this section, natural exponents start at $n = 1$. The case $a^0$ arises naturally from the quotient rule and is addressed on the [zero powers](!/algebra/powers/zero-powers) page; the [negative exponents](!/algebra/powers/negative-exponents) page continues the extension below $n = 0$.`,
           `The first thing the notation makes easy to see is the sign: a negative base gives alternating signs, as the section on [sign behavior](!/algebra/powers/natural-exponents#2) shows.`,
         ],

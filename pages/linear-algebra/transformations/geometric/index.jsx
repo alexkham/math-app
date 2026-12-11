@@ -1906,6 +1906,7 @@ import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
 import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 import AreaScaling from '@/app/components/page-components/rules/pictures/AreaScaling'
+import { withFactsSection } from '@/app/components/page-components/facts/FactsList'
 
 // FeatureMatrix 2026-11-14: replaces the table obj10Table ("Determinant as Geometric Signature"); converted from the table's own cells.
 const fm_obj10Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"det(A)","features":[{"id":"c1","name":"Effect on area / volume","type":"text"},{"id":"c2","name":"Effect on orientation","type":"text"},{"id":"c3","name":"Typical transformations","type":"text"}],"items":[{"id":"r1","name":"|det(A)| > 1","values":{"c1":"expands by factor |det(A)|","c2":"preserves if det > 0, reverses if det < 0","c3":"uniform scaling with |c| > 1"}},{"id":"r2","name":"0 < |det(A)| < 1","values":{"c1":"shrinks by factor |det(A)|","c2":"preserves if det > 0, reverses if det < 0","c3":"uniform scaling with 0 < |c| < 1"}},{"id":"r3","name":"det(A) = +1","values":{"c1":"preserves area / volume","c2":"preserves orientation","c3":"rotation, shear"}},{"id":"r4","name":"det(A) = −1","values":{"c1":"preserves area / volume","c2":"reverses orientation (handedness flip)","c3":"reflection, improper rotation"}},{"id":"r5","name":"det(A) = 0","values":{"c1":"collapses at least one dimension (image is a proper subspace)","c2":"undefined / degenerate","c3":"projection onto a proper subspace, any singular matrix"}}]};
@@ -1929,6 +1930,10 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  // Facts on this page (shown from 3 facts up).
+  const { getPageFacts } = await import('@/app/utils/getPageFacts.mjs')
+  const pageFacts = getPageFacts('/linear-algebra/transformations/geometric')
+
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageTheorems } = await getPageRuleData('/linear-algebra/transformations/geometric')
 const keyWords = [
@@ -2455,13 +2460,7 @@ The first column $R_\\theta \\mathbf{e}_1 = (\\cos\\theta, \\sin\\theta)$ is the
 
 The determinant is $\\cos^2\\theta + \\sin^2\\theta = 1$ for every $\\theta$: [rotations preserve areas and orientation](https://linearalgebranotes.com/maps/rotation-matrix#rule-det). The matrix is [orthogonal](!/linear-algebra/matrix/types): $R_\\theta^T R_\\theta = I$, so lengths and angles are preserved. The inverse is $R_\\theta^{-1} = R_{-\\theta} = R_\\theta^T$ — rotating backward by the same angle.
 
-@academic[fact,id:rotations-add-angles:Rotations compose by adding angles
-Multiplying two rotation matrices means multiplying sines and cosines, which looks messy. The product is simply another rotation: $R_\\alpha R_\\beta = R_{\\alpha + \\beta}$.
----
-builton: Rotation | /linear-algebra/definitions#rotation
-summary: $R_\\alpha R_\\beta = R_{\\alpha + \\beta}$.
-===
-[This follows from the trigonometric addition formulas](https://linearalgebranotes.com/maps/rotation-matrix#rule-addition) and corresponds to the fact that rotating by $\\beta$ then by $\\alpha$ is the same as rotating by $\\alpha + \\beta$.]@
+Rotations compose by adding angles: $R_\\alpha R_\\beta = R_{\\alpha + \\beta}$. [This follows from the trigonometric addition formulas](https://linearalgebranotes.com/maps/rotation-matrix#rule-addition) and corresponds to the fact that rotating by $\\beta$ then by $\\alpha$ is the same as rotating by $\\alpha + \\beta$.
 
 [Common cases](https://calculatematrix.com/matrix-calculators/rotation-matrix#exact-values): $R_{90°} = \\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}$, $R_{180°} = \\begin{pmatrix} -1 & 0 \\\\ 0 & -1 \\end{pmatrix}$, $R_{45°} = \\frac{1}{\\sqrt{2}}\\begin{pmatrix} 1 & -1 \\\\ 1 & 1 \\end{pmatrix}$.`,
     before: ``,
@@ -2489,13 +2488,7 @@ Rotations about the $x$-axis and $y$-axis have the same $2 \\times 2$ rotation b
 @academic[formula_callout:Rotations in R³
 $$R_x(\\theta) = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & \\cos\\theta & -\\sin\\theta \\\\ 0 & \\sin\\theta & \\cos\\theta \\end{pmatrix}, \\quad R_y(\\theta) = \\begin{pmatrix} \\cos\\theta & 0 & \\sin\\theta \\\\ 0 & 1 & 0 \\\\ -\\sin\\theta & 0 & \\cos\\theta \\end{pmatrix}$$]@
 
-@academic[fact,id:rotation-3d-orthogonal-det-one:Every rotation of space is orthogonal with determinant 1
-Rotations about different axes have different matrices. All of them share two properties: $R^TR = I$, so lengths and angles are kept, and $\\det R = +1$, so orientation is kept.
----
-builton: Rotation | /linear-algebra/definitions#rotation
-builton: Orthogonal matrix | /linear-algebra/definitions#orthogonal_matrix
-builton: Determinant | /linear-algebra/definitions#determinant
-summary: Every $3 \\times 3$ rotation matrix $R$ has $R^TR = I$ and $\\det R = 1$.]@
+Every rotation matrix of space satisfies $R^TR = I$ and $\\det R = +1$, so lengths, angles and orientation are kept.
 
 @academic[pitfall,aside:true,width:35%:Misplacing the sign for the y-axis
 Copying the top-right $-\\sin\\theta$ of $R_x$ and $R_z$ into $R_y$ gives $R_y(-\\theta)$: at $\\theta = 90°$ it sends $(0, 0, 1)$ to $(-1, 0, 0)$. In the correct $R_y(\\theta)$ the $-\\sin\\theta$ sits bottom left, and $R_y(90°)$ sends $(0, 0, 1)$ to $(1, 0, 0)$.
@@ -2529,15 +2522,7 @@ $$H_\\alpha = \\begin{pmatrix} \\cos 2\\alpha & \\sin 2\\alpha \\\\ \\sin 2\\alp
 @academic[formulas_link:Browse all linear algebra formulas
 /linear-algebra/formulas]@
 
-@academic[fact,id:reflection-matrix-properties:Every reflection has the same three properties
-Reflections across different lines have different matrices, but they behave alike. The determinant is $-1$, so orientation is reversed and areas are kept. The matrix is orthogonal, so lengths and angles are kept. And $H^2 = I$: reflecting twice gives every vector back.
----
-builton: Reflection | /linear-algebra/definitions#reflection
-builton: Orthogonal matrix | /linear-algebra/definitions#orthogonal_matrix
-builton: Determinant | /linear-algebra/definitions#determinant
-summary: A reflection matrix $H$ has $\\det H = -1$, $H^TH = I$ and $H^2 = I$.
-===
-The [eigenvalues](!/linear-algebra/eigen) are $+1$ (vectors on the mirror line) and $-1$ (vectors perpendicular to it).]@`,
+Every reflection matrix $H$ has $\\det H = -1$, is orthogonal, and satisfies $H^2 = I$: reflecting twice gives every vector back. The [eigenvalues](!/linear-algebra/eigen) are $+1$ (vectors on the mirror line) and $-1$ (vectors perpendicular to it).`,
     before: ``,
     after: ``,
     link: ``,
@@ -2930,6 +2915,7 @@ $$= \\begin{pmatrix} 0 & -1 \\\\ -1 & 0 \\end{pmatrix}$$`, `The rotation takes $
 
 return {
   props:{
+    pageFacts,
     pageTheorems,
     pitfallData,
     demoUnits,
@@ -2957,7 +2943,7 @@ return {
 
 const THEOREM_COMPONENTS = { MatrixSteps, AreaScaling }
 
-export default function GeometricTransformationsPage({ pageTheorems, pitfallData,seoData, sectionsContent, introContent, obj4Table, reflectionCases, obj10Table, transformationSignatures, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+export default function GeometricTransformationsPage({ pageFacts, pageTheorems, pitfallData,seoData, sectionsContent, introContent, obj4Table, reflectionCases, obj10Table, transformationSignatures, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -3236,6 +3222,8 @@ Treating $\\det = \\pm 1$ as proof of a rigid motion fails for $\\begin{pmatrix}
     },
 ]
 
+  const pageSections = withFactsSection(genericSections, pageFacts)
+
   return (
    <>
 
@@ -3291,7 +3279,7 @@ Treating $\\det = \\pm 1$ as proof of a rigid motion fails for $\\begin{pmatrix}
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Geometric Transformations</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={pageSections}
     showSecondaryNav={true}
          secondaryNavMode="siblings"  // or "children"
          secondaryNavTitle="More in this Section"
@@ -3310,7 +3298,7 @@ Treating $\\det = \\pm 1$ as proof of a rigid motion fails for $\\begin{pmatrix}
         />
    <br/>
    <br/>
-   <Sections sections={genericSections}/>
+   <Sections sections={pageSections}/>
    <br/>
    <br/>
    <br/>

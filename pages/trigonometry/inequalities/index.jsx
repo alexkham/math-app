@@ -1845,11 +1845,7 @@ export default function InequalitiesPage({ graphicalMethodSteps, transformedIneq
         lead: `The intervals repeat with the period, and their endpoints depend on whether the inequality is strict.`,
         content: [
           `On a restricted interval like $[0, 2\\pi)$, the solution is a finite union of intervals. In general solution form, the pattern repeats: each interval shifts by $2\\pi$ (for sine, cosine, cosecant, secant) or $\\pi$ (for tangent, cotangent) to produce the complete solution set.`,
-          `@academic[fact,id:strict-inequality-open-intervals:Strict inequalities give open intervals
-The boundary points are found by solving an equation, so they look like solutions. At a boundary point the two sides are equal, so a strict inequality fails there, while it holds just inside. The solution intervals are open at those points.
----
-builton: Sine | /trigonometry/definitions#sine
-summary: With $>$ or $<$, the boundary points are left out.]@`,
+          `With a strict inequality the boundary points are left out: the two sides are equal there, so the solution intervals are open at those points.`,
           `At vertical asymptotes, the interval is always open, since the function is undefined. Open and closed endpoints are exactly what the brackets and parentheses of [interval notation](!/math-symbols/functions) record.`,
           <div key={'unit-solutionsAsIntervals'} dangerouslySetInnerHTML={{ __html: demoUnits.solutionsAsIntervals }} />,
           `Whether each endpoint belongs to the answer is then decided by whether the inequality is strict.`,

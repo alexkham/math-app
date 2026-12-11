@@ -1169,11 +1169,7 @@ This says: for almost every sequence of observations, the sample mean actually c
 **Key Difference**  
 The weak law guarantees that large deviations become unlikely. The strong law guarantees that convergence actually happens for the sequence you observe.
 
-@academic[fact,id:almost-sure-implies-in-probability:The strong law implies the weak law
-The weak and strong laws sound like the same statement. If $\\bar X_n \\to \\mu$ for almost every outcome, then the chance of being more than $\\varepsilon$ away at time $n$ must go to $0$. The reverse fails: a variable can be rarely but repeatedly far away at ever later times.
----
-builton: Convergence | /probability/definitions#convergence
-summary: Almost sure ⟹ in probability, not conversely.]@
+The strong law implies the weak law, and the reverse fails.
 
 In practice, both versions lead to the same intuition: **averages stabilize at the true mean**. The distinction matters primarily in theoretical contexts and when analyzing sequences with [dependence](!/probability/independence) or unusual tail behavior.
 

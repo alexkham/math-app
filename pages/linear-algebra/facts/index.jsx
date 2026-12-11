@@ -94,9 +94,9 @@ export default function LinearAlgebraFactsPage({ data, seoData, schemas }) {
       <OperaSidebar side="right" sidebarWidth="45px" panelWidth="200px" iconColor="white" panelBackgroundColor="#f2f2f2" />
       <Breadcrumb />
       <br />
-      <div style={{ maxWidth: '900px', margin: '0 auto', padding: '0 20px 80px', color: '#1f2937' }}>
+      <div style={{ maxWidth: '1180px', margin: '0 auto', padding: '0 20px 80px', color: '#1f2937' }}>
         <h1 style={{ fontSize: '32px', lineHeight: 1.2, margin: '0 0 10px' }}>Linear Algebra Facts</h1>
-        <p style={{ fontSize: '16.5px', lineHeight: 1.6, margin: '0 0 18px' }}>{processContent(intro)}</p>
+        <p style={{ fontSize: '16.5px', lineHeight: 1.6, margin: '0 0 18px', maxWidth: '820px' }}>{processContent(intro)}</p>
         <FactsHub data={data} components={FACT_COMPONENTS} />
       </div>
     </>

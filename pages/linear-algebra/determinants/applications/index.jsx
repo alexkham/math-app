@@ -1839,13 +1839,7 @@ The product formula: $(x_2 - x_1)(x_3 - x_1)(x_3 - x_2) = (2 - 1)(4 - 1)(4 - 2) 
 
 ## Why It Matters
 
-@academic[fact,id:vandermonde-distinct-nodes:A Vandermonde determinant is zero exactly when two nodes are equal
-A determinant made of powers looks hard to predict. It equals the product of all the differences $x_j - x_i$ with $i < j$, and a product is zero exactly when one of its factors is zero. So the determinant vanishes when two nodes coincide, and only then.
----
-builton: Determinant | /linear-algebra/definitions#determinant
-summary: The Vandermonde determinant is nonzero precisely when all nodes are distinct.
-===
-Distinct nodes guarantee that a polynomial of degree at most $n - 1$ is uniquely determined by its values at $n$ distinct points — the theoretical foundation of [polynomial interpolation](https://calculatematrix.com/linear-systems/polynomial-interpolation#about). It also appears in the theory of symmetric polynomials and in the derivation of various discrete orthogonality relations.]@
+Distinct nodes guarantee that a polynomial of degree at most $n - 1$ is uniquely determined by its values at $n$ distinct points — the theoretical foundation of [polynomial interpolation](https://calculatematrix.com/linear-systems/polynomial-interpolation#about). It also appears in the theory of symmetric polynomials and in the derivation of various discrete orthogonality relations.
 
 Exchanging two nodes exchanges two rows of $V$, so the determinant changes sign. Its square does not change at all: $\\det(V)^2$ stays the same under every reordering of the nodes, which makes it a symmetric polynomial in them. When the nodes are the roots of a polynomial, any symmetric polynomial in the roots can be rewritten in terms of the coefficients, without solving for the roots.
 

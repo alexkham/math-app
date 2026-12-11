@@ -869,11 +869,6 @@ export default function OperationsPage({ pageTheorems,  pitfallData,radicalOpera
         lead: `Radicals combine only when their radical parts match exactly, just as like terms do.`,
         content: [
           `The concept parallels like terms in algebra. Just as $3x$ and $7x$ can combine but $3x$ and $7y$ cannot, radicals combine only when their radical parts match exactly.`,
-          `@academic[fact,id:only-like-radicals-add-ops:Only like radicals can be added
-Radicals multiply freely, so addition seems like it should be just as easy. Adding $2\\sqrt[3]{5} + 4\\sqrt[3]{5} = 6\\sqrt[3]{5}$ is collecting like terms. With different radicands or indices there is no common term to collect.
----
-builton: Like radicals | /algebra/definitions#like_radicals
-summary: Same index and radicand needed.]@`,
         ],
       },
       {

@@ -1306,13 +1306,6 @@ Checking a candidate set means testing each rule. Most failures happen at closur
 
 In $\\mathbb{R}^3$ the subspaces are exactly four kinds of sets: the origin alone, lines through the origin, planes through the origin, and $\\mathbb{R}^3$ itself. A plane that misses the origin, such as $z = 1$, fails the first test.
 
-@academic[fact,id:homogeneous-and-shifted-solution-sets:A zero right-hand side decides whether the solutions form a subspace
-Two systems with the same matrix can have solution sets of different kinds. For $A\\mathbf{x} = \\mathbf{0}$ the solutions are closed under sums and multiples, so they form a subspace. For $A\\mathbf{x} = \\mathbf{b}$ with $\\mathbf{b} \\neq \\mathbf{0}$, the sum of two solutions solves $A\\mathbf{x} = 2\\mathbf{b}$ instead, so the solutions never form one.
----
-builton: Subspace | /linear-algebra/definitions#subspace
-builton: Homogeneous system | /linear-algebra/definitions#homogeneous_system
-summary: The solutions of $A\\mathbf{x} = \\mathbf{0}$ form a subspace; those of $A\\mathbf{x} = \\mathbf{b}$ with $\\mathbf{b} \\neq \\mathbf{0}$ do not.]@
-
 @academic[pitfall,aside:true,width:35%:Testing scaling only with positive scalars
 The quarter-plane of vectors $(x, y)$ with $x \\geq 0$ and $y \\geq 0$ contains $\\mathbf{0}$, is closed under addition, and keeps every positive multiple. But $(-1)(1, 2) = (-1, -2)$ leaves it, so it is not a subspace.
 [Read more](!#pitfall-testing-scaling-only-with-positive-scalars)]@

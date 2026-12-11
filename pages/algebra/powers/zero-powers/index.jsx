@@ -365,11 +365,7 @@ obj0: {
 
     obj1: {
   title: `Zero as a Base — Positive Exponents`,
-  content: `@academic[fact,id:zero-to-positive-power:Zero to a positive power is zero
-Since $a^0 = 1$ for every other base, zero might seem special in every power. $0^n$ is a product of $n$ zeros, and a product with a factor $0$ is $0$.
----
-builton: Power | /algebra/definitions#power
-summary: $0^n = 0$ for $n > 0$.]@
+  content: `For a positive whole exponent $n$, $0^n$ is a product of $n$ factors that are all $0$.
 
 No amount of repetition changes the outcome:
 

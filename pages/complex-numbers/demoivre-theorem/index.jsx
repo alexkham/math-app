@@ -1583,11 +1583,11 @@ builton: Roots of unity | /complex-numbers/definitions#roots_of_unity
 builton: Modulus | /complex-numbers/definitions#modulus
 summary: Every $n$-th root of unity has modulus $1$.
 ===
-Their arguments are multiples of $\\frac{360°}{n}$, dividing the circle into $n$ equal arcs.]@
+Their arguments are multiples of $\\frac{360°}{n}$, dividing the circle into $n$ equal arcs.
 
 The root $z_0 = \\text{cis}(0°) = 1$ always appears. Every integer power of $1$ equals $1$, making $1$ an $n$-th root of unity for every $n$.
 
-The fourth roots of unity illustrate the pattern: $z_0 = 1$, $z_1 = i$, $z_2 = -1$, $z_3 = -i$. These four points mark the cardinal directions on the unit circle, forming a square. Each satisfies $z^4 = 1$.
+The fourth roots of unity illustrate the pattern: $z_0 = 1$, $z_1 = i$, $z_2 = -1$, $z_3 = -i$. These four points mark the cardinal directions on the unit circle, forming a square. Each satisfies $z^4 = 1$.]@
 
 The sixth roots of unity are $1$, $\\text{cis}(60°)$, $\\text{cis}(120°)$, $-1$, $\\text{cis}(240°)$, $\\text{cis}(300°)$. In algebraic form: $1$, $\\frac{1}{2} + \\frac{\\sqrt{3}}{2}i$, $-\\frac{1}{2} + \\frac{\\sqrt{3}}{2}i$, $-1$, $-\\frac{1}{2} - \\frac{\\sqrt{3}}{2}i$, $\\frac{1}{2} - \\frac{\\sqrt{3}}{2}i$. They form a regular hexagon on the unit circle.
 

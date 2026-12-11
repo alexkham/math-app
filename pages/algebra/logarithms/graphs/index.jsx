@@ -43,8 +43,13 @@ import FunctionGraph from '@/app/components/page-components/rules/pictures/Funct
 import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
 import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import { withFactsSection } from '@/app/components/page-components/facts/FactsList'
 
 export async function getStaticProps(){
+  // Facts on this page (shown from 3 facts up).
+  const { getPageFacts } = await import('@/app/utils/getPageFacts.mjs')
+  const pageFacts = getPageFacts('/algebra/logarithms/graphs')
+
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageTheorems } = await getPageRuleData('/algebra/logarithms/graphs')
 const keyWords = [
@@ -759,6 +764,7 @@ const schemas = {
   }
 return {
   props: {
+    pageFacts,
     pageTheorems,
     gsFigures,
     logFromGraphSteps,
@@ -789,7 +795,7 @@ return {
 
 const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
 
-export default function GraphsPage({ pageTheorems,  gsFigures, logFromGraphSteps, pitfallData,shiftedLogProfile, 
+export default function GraphsPage({ pageFacts, pageTheorems,  gsFigures, logFromGraphSteps, pitfallData,shiftedLogProfile, 
   seoData,
   sectionsContent,
   introContent,
@@ -1083,6 +1089,8 @@ summary: $\\log_a(ax) = \\log_a x + 1$.]@`,
 
 ]
 
+  const pageSections = withFactsSection(genericSections, pageFacts)
+
   return (
    <>
 
@@ -1139,7 +1147,7 @@ summary: $\\log_a(ax) = \\log_a x + 1$.]@`,
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Logarithmic Graphs</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={pageSections}
     showSecondaryNav={true}
          secondaryNavMode="siblings"  // or "children"
          secondaryNavTitle="More in this Section"
@@ -1166,7 +1174,7 @@ summary: $\\log_a(ax) = \\log_a x + 1$.]@`,
         variant="light"
       />
    <br/>
-   <Sections sections={genericSections.slice(1)}/>
+   <Sections sections={pageSections.slice(1)}/>
    <br/>
    <br/>
    <br/>

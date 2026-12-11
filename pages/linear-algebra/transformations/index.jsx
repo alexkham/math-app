@@ -1095,9 +1095,9 @@ The squaring function $T(x) = x^2$ from $\\mathbb{R}$ to $\\mathbb{R}$ fails add
 An affine map $T(\\mathbf{v}) = A\\mathbf{v} + \\mathbf{b}$ sends lines to lines, so it looks linear. It is linear only when $\\mathbf{b} = \\mathbf{0}$: otherwise $T(\\mathbf{0}) = \\mathbf{b} \\neq \\mathbf{0}$.
 ---
 builton: Linear transformation | /linear-algebra/definitions#linear_transformation
-summary: $A\\mathbf{v} + \\mathbf{b}$ is linear only when $\\mathbf{b} = \\mathbf{0}$.
-===
-The matrix part preserves linearity; the constant shift breaks it. Affine maps are important in geometry and optimization, but they are not linear transformations in the sense used here.]@
+summary: $A\\mathbf{v} + \\mathbf{b}$ is linear only when $\\mathbf{b} = \\mathbf{0}$.]@
+
+The matrix part preserves linearity; the constant shift breaks it. Affine maps are important in geometry and optimization, but they are not linear transformations in the sense used here.
 
 
 

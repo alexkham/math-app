@@ -2301,9 +2301,9 @@ $$\\{\\mathbf{v}_1, \\ldots, \\mathbf{v}_k\\} \\text{ is independent} \\iff \\bi
 Independence is a property of sets, and the smallest sets already show it. For one vector $\\mathbf{v} \\neq \\mathbf{0}$, the equation $c\\mathbf{v} = \\mathbf{0}$ forces $c = 0$, so $\\{\\mathbf{v}\\}$ is independent.
 ---
 builton: Linear independence | /linear-algebra/definitions#linear_independence
-summary: $\\{\\mathbf{v}\\}$ is independent exactly when $\\mathbf{v} \\neq \\mathbf{0}$.
-===
-The zero vector, by contrast, is always dependent: $1 \\cdot \\mathbf{0} = \\mathbf{0}$ is a nontrivial relation. Any set containing the zero vector is therefore dependent.]@`,
+summary: $\\{\\mathbf{v}\\}$ is independent exactly when $\\mathbf{v} \\neq \\mathbf{0}$.]@
+
+The zero vector, by contrast, is always dependent: $1 \\cdot \\mathbf{0} = \\mathbf{0}$ is a nontrivial relation. Any set containing the zero vector is therefore dependent.`,
         ],
       },
       {

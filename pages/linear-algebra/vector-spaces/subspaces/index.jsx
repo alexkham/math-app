@@ -1479,9 +1479,9 @@ One might expect every solution set to be a subspace, since the solution sets of
 ---
 builton: Subspace | /linear-algebra/definitions#subspace
 builton: Homogeneous system | /linear-algebra/definitions#homogeneous_system
-summary: The solution set of $A\\mathbf{x} = \\mathbf{b}$ is a subspace only when $\\mathbf{b} = \\mathbf{0}$.
-===
-In that case, the solution set is the null space of $A$, which passes the subspace test as shown above.]@
+summary: The solution set of $A\\mathbf{x} = \\mathbf{b}$ is a subspace only when $\\mathbf{b} = \\mathbf{0}$.]@
+
+When $\\mathbf{b} = \\mathbf{0}$, the solution set is the null space of $A$, which passes the subspace test as shown above.
 
 When $\\mathbf{b} \\neq \\mathbf{0}$, the solution set is not a subspace. It does not contain $\\mathbf{0}$ (since $A\\mathbf{0} = \\mathbf{0} \\neq \\mathbf{b}$), and it is not closed under addition or scalar multiplication in general. However, the solution set has a clean geometric description in terms of subspaces.
 

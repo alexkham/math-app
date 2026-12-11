@@ -1307,9 +1307,9 @@ builton: Diagonal matrix | /linear-algebra/definitions#diagonal_matrix
 builton: Skew-symmetric matrix | /linear-algebra/definitions#skew_symmetric_matrix
 similar: A diagonal matrix is both upper and lower triangular | #diagonal-both-triangular
 ===
-The identity is simultaneously diagonal, symmetric, orthogonal, upper triangular, and lower triangular. Belonging to several types at once is common for matrices with many zeros, and the zero matrix is the extreme case.]@
-
 Its determinant is $1$, its inverse is itself, every eigenvalue is $1$, its trace equals $n$, and $I^k = I$ for every non-negative integer $k$. The subscript $n$ is dropped when the size is clear from context, but the size never stops mattering.
+
+The identity is simultaneously diagonal, symmetric, orthogonal, upper triangular, and lower triangular. Belonging to several types at once is common for matrices with many zeros, and the zero matrix is the extreme case.]@
 
 @academic[fact,id:many-zero-matrices:There is a zero matrix for every size
 There is only one number $0$, but $0_{2 \\times 3}$ and $0_{3 \\times 3}$ are different matrices: they cannot even be added. The same holds for the identity: $I_2$ and $I_3$ are different matrices.
@@ -1485,15 +1485,15 @@ summary: $A^T = A$ needs both sides to have the same size, and $A^T$ of an $m \\
 
 The matrix is determined by its entries on and above the diagonal — everything below is a mirror image.
 
+Symmetric matrices arise constantly in practice. Covariance matrices, Hessians in optimization, adjacency matrices of undirected graphs, and distance matrices are all symmetric.
+
 @academic[fact,id:ata-symmetric:$A^T A$ and $AA^T$ are always symmetric
 A symmetric matrix must be square, and $A$ may have any shape, so a symmetric result looks unlikely. The transpose of a product reverses the order: $(A^T A)^T = A^T (A^T)^T = A^T A$. The same computation works for $AA^T$.
 ---
 builton: Symmetric matrix | /linear-algebra/definitions#symmetric_matrix
 builton: Transpose | /linear-algebra/definitions#transpose
 similar: A symmetric matrix must be square | #symmetric-square-only
-summary: For a matrix $A$ of any shape, $A^T A$ and $AA^T$ equal their own transposes.
-===
-Symmetric matrices arise constantly in practice. Covariance matrices, Hessians in optimization, adjacency matrices of undirected graphs, and distance matrices are all symmetric.]@
+summary: For a matrix $A$ of any shape, $A^T A$ and $AA^T$ equal their own transposes.]@
 
 The spectral properties of real symmetric matrices are exceptionally clean. Every eigenvalue is real — no complex eigenvalues can appear. Eigenvectors corresponding to distinct eigenvalues are automatically orthogonal. And [the spectral theorem guarantees](https://linearalgebranotes.com/eigen/spectral-theorem#definition) that every real symmetric matrix can be diagonalized by an orthogonal matrix: $A = Q D Q^T$ where $Q$ is orthogonal and $D$ is diagonal. This is a much stronger conclusion than ordinary diagonalizability, which requires only an invertible change-of-basis matrix.
 
@@ -1533,13 +1533,7 @@ similar: A symmetric matrix must be square | #symmetric-square-only
 ===
 Uniqueness rests on the fact beside this text. If $A = S_1 + K_1 = S_2 + K_2$ with $S_1, S_2$ symmetric and $K_1, K_2$ skew-symmetric, then $S_1 - S_2 = K_2 - K_1$ is both symmetric and skew-symmetric, so it is the zero matrix and the two splittings agree.]@
 
-@academic[fact,id:skew-eigenvalues-imaginary:The eigenvalues of a real skew-symmetric matrix are zero or purely imaginary
-A matrix of real numbers seems bound to have real eigenvalues. For a real vector $\\mathbf{x}$, though, $\\mathbf{x}^T A\\mathbf{x} = 0$ whenever $A^T = -A$, so $A\\mathbf{x} = \\lambda\\mathbf{x}$ with a real $\\lambda$ gives $\\lambda\\,\\mathbf{x}^T\\mathbf{x} = 0$ and $\\lambda = 0$. The other eigenvalues are purely imaginary and come in conjugate pairs $\\pm bi$.
----
-builton: Skew-symmetric matrix | /linear-algebra/definitions#skew_symmetric_matrix
-builton: Eigenvalue | /linear-algebra/definitions#eigenvalue
-similar: A skew-symmetric matrix has zeros on its diagonal | #skew-zero-diagonal
-summary: The only real number that can be an eigenvalue of a real skew-symmetric matrix is $0$.]@
+The eigenvalues of a real skew-symmetric matrix are zero or purely imaginary, and the nonzero ones come in conjugate pairs $\\pm bi$.
 
 
 For matrices of odd order, the determinant is always zero: $\\det(A) = \\det(A^T) = \\det(-A) = (-1)^n \\det(A)$, and when $n$ is odd, this forces $\\det(A) = 0$. For even order, the determinant can be nonzero.`,

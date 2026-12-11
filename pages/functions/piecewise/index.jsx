@@ -1420,9 +1420,7 @@ One might read the range off the formulas of the pieces alone. But each piece is
 ---
 builton: Piecewise function | /functions/definitions#piecewise_function
 builton: Range | /functions/definitions#range
-summary: The range is the union of the ranges of the pieces.
-===
-Each piece contributes outputs from its portion of the domain. The combined range collects all these outputs.]@
+summary: The range is the union of the ranges of the pieces.]@
 
 @academic[example:Example
 For $f(x) = \\begin{cases} 2 & \\text{if } x < 0 \\\\ x + 1 & \\text{if } x \\geq 0 \\end{cases}$:

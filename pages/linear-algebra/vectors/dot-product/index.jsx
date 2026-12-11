@@ -1832,14 +1832,14 @@ For $\\mathbf{a} = (4, 1)$ and $\\mathbf{b} = (1, 3)$, using $17$ and $10$ in th
 
 This formula is defined only when both vectors are nonzero, since division by zero is undefined. The angle $\\theta$ lies in the interval $[0, \\pi]$, covering all possibilities from vectors pointing in the same direction ($\\theta = 0$) to vectors pointing in exactly opposite directions ($\\theta = \\pi$).
 
+The right-hand side is the dot product of the two normalized vectors $\\hat{\\mathbf{a}} \\cdot \\hat{\\mathbf{b}}$. Normalization strips away the magnitudes, leaving only the directional relationship.
+
 @academic[fact,id:cosine-ignores-lengths:The angle between two vectors does not depend on their lengths
 The dot product grows when the vectors get longer, so the angle formula seems to depend on length. It does not. Replacing $\\mathbf{a}$ by $2\\mathbf{a}$ doubles $\\mathbf{a} \\cdot \\mathbf{b}$ and doubles $\\|\\mathbf{a}\\|$, and the quotient $\\dfrac{\\mathbf{a} \\cdot \\mathbf{b}}{\\|\\mathbf{a}\\| \\|\\mathbf{b}\\|}$ stays the same.
 ---
 builton: Dot product | /linear-algebra/definitions#dot_product
 builton: Magnitude | /linear-algebra/definitions#magnitude
-summary: Stretching a vector by a positive factor does not change its angle with another vector.
-===
-The right-hand side is the dot product of the two normalized vectors $\\hat{\\mathbf{a}} \\cdot \\hat{\\mathbf{b}}$. Normalization strips away the magnitudes, leaving only the directional relationship.]@
+summary: Stretching a vector by a positive factor does not change its angle with another vector.]@
 
 
 In $\\mathbb{R}^2$ and $\\mathbb{R}^3$, this formula can be verified against the angle measured with a protractor. In higher dimensions, where geometric angles cannot be visualized, the formula serves as [the definition of the angle between two vectors](https://linearalgebranotes.com/vectors/angle-between-vectors#definition) — extending a geometric concept into spaces where geometry alone cannot reach.

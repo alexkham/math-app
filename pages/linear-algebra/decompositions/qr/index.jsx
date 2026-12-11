@@ -2232,14 +2232,7 @@ The right-hand side $Q^T\\mathbf{b}$ is computed by $n$ [dot products](!/linear-
 
 The critical advantage over the normal equations is numerical.
 
-@academic[fact,id:normal-equations-square-kappa:The normal equations square the condition number
-The normal equations $A^TA\\hat{\\mathbf{x}} = A^T\\mathbf{b}$ look like the natural way to solve least squares. Forming $A^TA$ costs accuracy: it squares the condition number, $\\kappa(A^TA) = \\kappa(A)^2$.
----
-builton: Condition number | /linear-algebra/definitions#condition_number
-builton: Least-squares solution | /linear-algebra/definitions#least_squares_solution
-summary: $\\kappa(A^TA) = \\kappa(A)^2$.
-===
-If $A$ has condition number $10^6$, the normal equations work with condition number $10^{12}$, losing $12$ digits of accuracy in double precision. [QR avoids this squaring](https://linearalgebranotes.com/matrices/condition-number#rule-normal-equations) and works with the original condition number $10^6$.]@
+If $A$ has condition number $10^6$, the normal equations work with condition number $10^{12}$, losing $12$ digits of accuracy in double precision. [QR avoids this squaring](https://linearalgebranotes.com/matrices/condition-number#rule-normal-equations) and works with the original condition number $10^6$.
 
 @academic[punchline:Least squares through QR needs one triangular solve and keeps the accuracy that forming $A^TA$ throws away.]@`,
     before: ``,

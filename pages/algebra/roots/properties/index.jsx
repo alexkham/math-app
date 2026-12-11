@@ -544,13 +544,7 @@ const sectionsContent = {
 
   obj1: {
     title: `Even Index Radicals`,
-    content: `@academic[fact,id:even-index-nonnegative-radicand:Even-index radicals need nonnegative radicands
-The index looks like a detail that should not change which numbers are allowed. A square, fourth power or sixth power of a real number is $\\geq 0$, so a negative radicand has no real even root.
----
-builton: Radical | /algebra/definitions#radical
-summary: Even index ⟹ radicand $\\geq 0$.]@
-
-@academic[formula_callout:Even Index Radicals
+    content: `@academic[formula_callout:Even Index Radicals
 $$\\sqrt{16} = 4, \\quad \\sqrt[4]{81} = 3, \\quad \\sqrt[6]{64} = 2$$]@
 
 No real number, when raised to an even power, produces a negative result. Positive numbers raised to even powers give positives. Negative numbers raised to even powers also give positives. Zero raised to any positive power gives zero.
@@ -839,12 +833,6 @@ $$\\sqrt[n]{a} = a^{1/n}$$
 
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
-
-@academic[fact,id:rational-exponent-same-domain-as-radical:Rational exponents and radicals have the same domain
-Exponent notation looks more general than radical notation. $a^{1/n}$ is defined as $\\sqrt[n]{a}$, so it is defined for exactly the same $a$: all reals for odd $n$, $a \\geq 0$ for even $n$.
----
-builton: Rational exponent | /algebra/definitions#rational_exponent
-summary: $a^{1/n}$ and $\\sqrt[n]{a}$: same domain.]@
 
 The absolute value identity becomes:
 
