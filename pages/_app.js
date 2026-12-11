@@ -42,6 +42,7 @@
 
 
 import Script from "next/script";
+import Router from "next/router";
 
 import ScrollUpButton from "@/app/components/scroll-up-button/ScrollUpButton";
 import ScrollToBottom from "@/app/components/scroll-up-button/ScrollToBottom";
@@ -56,6 +57,23 @@ import PathGuide from "@/app/components/learning-paths/PathGuide";
 import PathSectionMarkers from "@/app/components/learning-paths/PathSectionMarkers";
 import PathUpNextCard from "@/app/components/learning-paths/PathUpNextCard";
 import FloatingLauncher from "@/app/components/learning-paths/FloatingLauncher";
+
+// Link prefetch: next/link downloads the code and data of every linked page as soon
+// as the link is visible. On a lesson page that is about 90 extra requests the
+// visitor never asked for, which is heavy on a phone. This keeps only the prefetch
+// that fires when a link is touched or hovered (Next marks it `priority`), so the
+// next page still starts loading just before the click. Delete this block to get
+// the default behaviour back.
+if (typeof window !== "undefined") {
+  Router.ready(() => {
+    const router = Router.router;
+    if (!router || router.__viewportPrefetchOff) return;
+    const original = router.prefetch.bind(router);
+    router.prefetch = (url, as, options) =>
+      options && options.priority ? original(url, as, options) : Promise.resolve();
+    router.__viewportPrefetchOff = true;
+  });
+}
 
 export default function App({ Component, pageProps }) {
   return (

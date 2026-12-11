@@ -175,21 +175,44 @@ export const extractFacts = (text) => {
   return found;
 };
 
-// `<Fact id="…" title="…" summary="…">` React elements written in page source.
-// Only string-literal props are read. A <Fact.Details> child marks the fact interactive.
+// `<Fact id="…" title="…" summary="…">` and `<FactWidget id="…" title="…" …>` React
+// elements written in page source. Only string-literal props are read.
+// A <Fact.Details> child marks a <Fact> interactive. For a <FactWidget>, `why` is the
+// body, `surprise` is read too, `details` marks it as having details and `media`
+// (or `video`) marks it interactive.
 export const extractJsxFacts = (text) => {
   const found = [];
   if (typeof text !== 'string' || text.indexOf('<Fact') === -1) return found;
-  const re = /<Fact(?=[\s>])([\s\S]*?)(<\/Fact>|\/>)/g;
+  const re = /<Fact(Widget)?(?=[\s>])([\s\S]*?)(<\/Fact(?:Widget)?>|\/>)/g;
   let m;
   while ((m = re.exec(text))) {
-    const chunk = m[1];
+    const isWidget = Boolean(m[1]);
+    const chunk = m[2];
     const prop = (name) => {
       const p = chunk.match(new RegExp(`\\b${name}=(?:"([^"]*)"|'([^']*)'|\\{\`([^\`]*)\`\\})`));
       return p ? (p[1] ?? p[2] ?? p[3]) : '';
     };
     const title = prop('title');
     if (!title) continue;
+    if (isWidget) {
+      const why = prop('why');
+      const hasMedia = /\b(?:media|video)=/.test(chunk);
+      found.push({
+        kind: 'fact_widget',
+        id: prop('id') || factSlug(title),
+        title,
+        body: why,
+        surprise: prop('surprise'),
+        details: '',
+        summary: prop('summary') || firstSentence(why || prop('surprise')),
+        builton: [],
+        similar: [],
+        hasDetails: /\bdetails=/.test(chunk),
+        interactive: hasMedia,
+        nolist: /\bnolist(?:=\{true\})?[\s>]/.test(chunk),
+      });
+      continue;
+    }
     found.push({
       kind: 'fact_jsx',
       id: prop('id') || factSlug(title),
