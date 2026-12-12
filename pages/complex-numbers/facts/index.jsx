@@ -21,7 +21,9 @@ const FACT_COMPONENTS = {}
 const HUB_INDEXED = false
 
 export async function getStaticProps() {
-  const { default: data } = await import('@/app/api/db/facts/complex-numbers.facts')
+  const { default: factsData } = await import('@/app/api/db/facts/complex-numbers.facts')
+  const { attachFactVideos } = await import('@/app/utils/getVideos.mjs')
+  const data = attachFactVideos(factsData)
 
   const url = data.hubPath
 

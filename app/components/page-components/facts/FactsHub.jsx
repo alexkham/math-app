@@ -3,6 +3,8 @@
 // Body of a section facts page (e.g. /linear-algebra/facts). One list, one look:
 // facts written in the data file and facts placed on lesson pages are the same items.
 //   data        the section facts file: { groups, categories, bridges, facts }
+//   videoOnCards  how a fact's video shows on its card: 'button' (default) or 'thumbnail'.
+//                 A fact can override it with videoDisplay.
 //   components  components a fact may show: { Name: Component }
 //               (fact.picture.component, fact.visual.component)
 //
@@ -93,7 +95,7 @@ const buildStructure = (data) => {
 
 const plain = (s) => String(s || '').replace(/[$\\{}]/g, ' ').toLowerCase();
 
-const FactsHub = ({ data, components = {} }) => {
+const FactsHub = ({ data, components = {}, videoOnCards = 'button' }) => {
   const [topic, setTopic] = useState('all');
   const [bridge, setBridge] = useState('all');
   const [query, setQuery] = useState('');
@@ -171,11 +173,15 @@ const FactsHub = ({ data, components = {} }) => {
       <style>{`
         .facts-hub-grid { column-count: 2; column-gap: 22px; }
         .facts-hub-item { break-inside: avoid; }
-        @media (max-width: 900px) { .facts-hub-grid { column-count: 1; } }
+        .facts-hub-bar { position: sticky; top: 64px; }
+        @media (max-width: 900px) {
+          .facts-hub-grid { column-count: 1; }
+          .facts-hub-bar { position: static; }
+        }
         .facts-hub-search:focus { outline: 2px solid ${C.main}; outline-offset: 1px; }
       `}</style>
 
-      <div style={{ position: 'sticky', top: '64px', zIndex: 5, background: '#ffffff', borderBottom: `1px solid ${C.soft}`, padding: '12px 0 10px', marginBottom: '22px' }}>
+      <div className="facts-hub-bar" style={{ zIndex: 5, background: '#ffffff', borderBottom: `1px solid ${C.soft}`, padding: '12px 0 10px', marginBottom: '22px' }}>
         <div style={{ display: 'flex', gap: '14px', alignItems: 'center', flexWrap: 'wrap' }}>
           <input
             className="facts-hub-search"
@@ -234,6 +240,7 @@ const FactsHub = ({ data, components = {} }) => {
               onTopic={topics.length > 1 ? pickTopic : null}
               onJump={openFact}
               hit={hit === it.fact.id}
+              videoDisplay={videoOnCards}
             />
           </div>
         ))}

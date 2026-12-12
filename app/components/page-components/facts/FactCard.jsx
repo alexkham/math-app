@@ -6,6 +6,9 @@
 //   example                                 worked example, folded
 //   details, visual {component, props}, detailsLabel   longer explanation, folded
 //                                           (visual may be a list of components)
+//   media                                   a video, attached on the server from `video: '<key>'`
+//                                           (app/utils/getVideos.mjs); videoDisplay 'thumbnail' | 'button'
+//                                           overrides the page setting for this fact
 //   tabs [{ title, content }]               optional tab row; content is a string,
 //                                           { component, props, caption }, or a list of those.
 //                                           A fact without `tabs` shows no tab row.
@@ -13,11 +16,16 @@
 // `components` maps component names to components (picture.component, visual.component).
 // `bridgeLabels` maps bridge ids to chip text.
 // `topic` { id, label, sub } is the label on the card; onTopic(id) filters by it.
+// `videoDisplay` is the page setting for videos on cards: 'button' (default) or 'thumbnail'.
 // onJump(id) opens another fact of the same page; `hit` marks the card as the opened one.
 
 import React, { useState } from 'react';
+import dynamic from 'next/dynamic';
 import { processContent } from '@/app/utils/contentProcessor';
 import { FACT_COLORS } from '@/app/utils/factBlocks.mjs';
+
+// Loaded only when a card has a video.
+const FactCardVideo = dynamic(() => import('./FactCardVideo'));
 
 const C = FACT_COLORS;
 const AMBER = { text: '#854F0B', line: '#FAC775', bg: '#fffdf8', mark: '#BA7517' };
@@ -126,10 +134,10 @@ const splitSurprise = (surprise, explanation) => {
   return { surprise: s, explanation: e };
 };
 
-const FactCard = ({ fact, bridgeLabels = {}, components = {}, topic = null, onTopic = null, onJump = null, hit = false }) => {
+const FactCard = ({ fact, bridgeLabels = {}, components = {}, topic = null, onTopic = null, onJump = null, hit = false, videoDisplay = 'button' }) => {
   const {
     id, name, bridges = [], details = '', visual = null, detailsLabel = 'Explanation',
-    picture = null, example = '', tabs = [], builtOn = [], rules = [], similar = [], lesson = null,
+    picture = null, example = '', tabs = [], media = null, builtOn = [], rules = [], similar = [], lesson = null,
   } = fact;
   const { surprise, explanation } = splitSurprise(fact.surprise, fact.explanation);
   const [copied, setCopied] = useState(false);
@@ -203,6 +211,7 @@ const FactCard = ({ fact, bridgeLabels = {}, components = {}, topic = null, onTo
             <div style={{ fontSize: '16px', marginBottom: '14px' }}>{processContent(explanation)}</div>
           </>
         )}
+        {media && <FactCardVideo media={media} display={fact.videoDisplay || videoDisplay} />}
         {pictures.map((pic, i) => {
           const Picture = components[pic.component];
           return (

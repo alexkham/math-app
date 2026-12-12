@@ -185,9 +185,10 @@
    Side effect of the rule: inside such a section, an element with `position: fixed`
    is placed relative to the section, not the screen. So sections are left out when
    they hold a widget whose tooltip is `position: fixed`: the Hierarchy diagram
-   (.hy-root), and any widget marked with the attribute data-fixed-overlay.
+   (.hy-root, written :global() because it is not a class of this module), and any
+   widget marked with the attribute data-fixed-overlay.
    A new widget of that kind needs that attribute on its root element. */
-.section:not(:has(.hy-root, [data-fixed-overlay])) {
+.section:not(:has(:global(.hy-root), [data-fixed-overlay])) {
   content-visibility: auto;
   contain-intrinsic-size: auto 2500px;
 }

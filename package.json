@@ -16,6 +16,7 @@
     "diagrams:verify": "node build-diagrams.mjs --verify",
     "check-links": "node check-sister-links.mjs",
     "check-paths": "node check-learning-paths.mjs",
+    "video-thumbs": "node scripts/video-thumbs.mjs",
     "facts-index": "node build-facts-index.mjs",
     "facts-check": "node build-facts-index.mjs --check",
     "facts-sync": "node scripts/facts-from-pages.mjs",

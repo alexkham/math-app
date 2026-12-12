@@ -26,6 +26,7 @@ import { formatTime, isPlayable, posterUrls, resolveMedia, toSeconds } from '../
 import { currentIndex, useMediaController, useMediaTime } from '../shared/mediaController';
 import { has, rich, resolveLinks, Links } from '../shared/parts';
 import { MEDIA_WIDGET_CSS } from './mediaWidgetStyles';
+import StylesOnce from '../shared/StylesOnce';
 
 /* ───────────── text with timestamps ───────────── */
 
@@ -478,7 +479,7 @@ const MediaWidget = ({
   tabs = [],
   links = null,
   labels = {},
-  embed = true,
+  embed = false,
   expandable = true,
   autoScroll = true,
   defaultOpen = false,
@@ -578,7 +579,7 @@ const MediaWidget = ({
 
   return (
     <section id={anchor} data-media-widget={layout} className="mw-root" onClick={onClick}>
-      <style dangerouslySetInnerHTML={{ __html: SHARED_WIDGET_CSS + MEDIA_WIDGET_CSS }} />
+      <StylesOnce id="lw-media-widget" css={SHARED_WIDGET_CSS + MEDIA_WIDGET_CSS} />
       <SeekContext.Provider value={seek}>
         <Layout w={w} ui={ui} />
       </SeekContext.Provider>

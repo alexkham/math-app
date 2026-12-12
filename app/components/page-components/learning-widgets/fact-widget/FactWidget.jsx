@@ -52,6 +52,7 @@ import { MediaView, MediaModal, IconBulb } from '../shared/Media';
 import { mediaActionLabel, resolveMedia } from '../shared/mediaUtils';
 import { has, rich, resolveLinks, Links } from '../shared/parts';
 import { FACT_WIDGET_CSS } from './factWidgetStyles';
+import StylesOnce from '../shared/StylesOnce';
 
 // The media button is red only for a video (YouTube or a video file).
 // For an image, a page or a component it takes the site blue.
@@ -489,7 +490,7 @@ const FactWidget = ({
   links = null,
   builtOn = [],
   similar = [],
-  embed = true,
+  embed = false,
   expandable = true,
   defaultOpen = false,
   railTitle = 'Something to notice',
@@ -528,7 +529,7 @@ const FactWidget = ({
 
   return (
     <section id={anchor} data-fact={anchor} data-fact-layout={layout} className="fw-root">
-      <style dangerouslySetInnerHTML={{ __html: SHARED_WIDGET_CSS + FACT_WIDGET_CSS }} />
+      <StylesOnce id="lw-fact-widget" css={SHARED_WIDGET_CSS + FACT_WIDGET_CSS} />
       <Layout f={f} media={m} links={resolvedLinks} onExpand={m && expandable ? openModal : null} />
       {m && expandable && (
         <MediaModal
