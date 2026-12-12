@@ -1281,6 +1281,11 @@ The graph also suggests a way to multiply without multiplying. Suppose a table l
     }}
   />
 
+  {/* TRIAL (2026-12-12): let the browser skip the layout of lesson sections that are off
+      screen. This page has about 20,000 elements; with this rule a full re-layout dropped
+      from 191 ms to 41 ms in a desktop measurement. Only this page has it. To end the
+      trial, delete this comment and the <style> below. */}
+  <style>{`.lmc-path-page section[id]{content-visibility:auto;contain-intrinsic-size:auto 2500px;}`}</style>
 </Head>
    {/* <GenericNavbar/> */}
    <br/>
