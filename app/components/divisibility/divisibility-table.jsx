@@ -951,7 +951,7 @@ const DivisibilityTable = ({ explanations = null }) => {
   };
 
   return (
-    <div ref={rootRef} style={styles.container}>
+    <div ref={rootRef} data-fixed-overlay="" style={styles.container}>
       <div style={styles.inner}>
         {/* Header */}
         <header style={styles.header}>

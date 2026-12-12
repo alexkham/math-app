@@ -178,3 +178,16 @@
     max-width: none; /* phones and small tablets: use the full width */
   }
 }
+
+/* Off-screen sections are not laid out or painted until they come near the screen.
+   Long lessons hold about 20,000 elements (mostly formulas); with this rule a full
+   re-layout of such a page dropped from about 190 ms to under 20 ms.
+   Side effect of the rule: inside such a section, an element with `position: fixed`
+   is placed relative to the section, not the screen. So sections are left out when
+   they hold a widget whose tooltip is `position: fixed`: the Hierarchy diagram
+   (.hy-root), and any widget marked with the attribute data-fixed-overlay.
+   A new widget of that kind needs that attribute on its root element. */
+.section:not(:has(.hy-root, [data-fixed-overlay])) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 2500px;
+}

@@ -326,7 +326,7 @@ export default function ModPieWheel({ explanations = null }) {
   const sliceAngle = 360 / divisor;
 
   return (
-    <div
+    <div data-fixed-overlay=""
       style={{
         background: PALETTE.bg,
         color: PALETTE.text,
