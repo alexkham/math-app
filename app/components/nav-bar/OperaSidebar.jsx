@@ -275,6 +275,27 @@ export default function OperaSidebar({
       )}
       <div className={`${styles.sidebar} ${mobileOpen ? styles.sidebarMobileVisible : ''}`} style={sidebarStyle}>
         {sidebarItems.map((item) => (
+          // An item with `href` is a link (opens in a new tab when `external`); the others open a panel.
+          // `separatorBefore` draws a thin line above the item.
+          item.href ? (
+            <React.Fragment key={item.id}>
+              {item.separatorBefore && (
+                <div aria-hidden="true" style={{ width: '60%', margin: '4px auto 10px', borderTop: '1px solid rgba(255, 255, 255, 0.25)' }} />
+              )}
+              <a
+                href={item.href}
+                className={styles.sidebarItem}
+                aria-label={item.tooltip}
+                style={{ display: 'block', color: 'inherit', textDecoration: 'none' }}
+                {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              >
+                <div className={styles.iconWrapper}>
+                  {renderIcon(item.icon)}
+                </div>
+                <span className={styles.tooltip} style={tooltipStyle}>{item.tooltip}</span>
+              </a>
+            </React.Fragment>
+          ) : (
           <div
             key={item.id}
             className={styles.sidebarItem}
@@ -285,6 +306,7 @@ export default function OperaSidebar({
             </div>
             <span className={styles.tooltip} style={tooltipStyle}>{item.tooltip}</span>
           </div>
+          )
         ))}
       </div>
       {activeItem && (

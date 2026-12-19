@@ -1,3 +1,5 @@
+import { YOUTUBE_CHANNEL_URL, YOUTUBE_CHANNEL_LABEL } from '@/app/utils/siteLinks';
+
 const CustomSvgIcon = () => (
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rotate-ccw"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
   );
@@ -31,6 +33,14 @@ const CustomConvert=()=>(
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left-right"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
 )
 
+
+// Red YouTube mark. It keeps its own colors (the sidebar passes a white `color`).
+const YouTubeIcon = ({ className, size = 24 }) => (
+  <svg className={className} xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+    <rect x="1.5" y="5" width="21" height="14" rx="4" fill="#e62117" />
+    <path d="M10 9.2v5.6l4.8-2.8z" fill="#ffffff" />
+  </svg>
+)
 
      export const mainSidebarMenu = [
   { id: 1, icon: CustomVisual, tooltip: 'Visual Tools', 
@@ -104,5 +114,5 @@ const CustomConvert=()=>(
         { text: 'Truth Tables Generator', url: '/logic/truth-tables' },
         { text: 'Venn Diagrams Generator', url: '/set-theory/visual-tools/venn-generator' },
     ] },
-   
+  { id: 'youtube', icon: YouTubeIcon, tooltip: YOUTUBE_CHANNEL_LABEL, href: YOUTUBE_CHANNEL_URL, external: true, separatorBefore: true },
 ];

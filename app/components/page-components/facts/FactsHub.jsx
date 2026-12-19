@@ -17,6 +17,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { FACT_COLORS } from '@/app/utils/factBlocks.mjs';
 import FactCard from './FactCard';
+import { YOUTUBE_CHANNEL_URL } from '@/app/utils/siteLinks';
 
 const C = FACT_COLORS;
 
@@ -168,8 +169,20 @@ const FactsHub = ({ data, components = {}, videoOnCards = 'button' }) => {
     if (pool.length) openFact(pool[Math.floor(Math.random() * pool.length)].id);
   };
 
+  // The channel line shows only when at least one fact on this page has a video.
+  const hasVideos = data.facts.some((f) => f.media);
+
   return (
     <div>
+      {hasVideos && (
+        <p style={{ display: 'flex', alignItems: 'center', gap: '9px', flexWrap: 'wrap', margin: '0 0 14px', fontSize: '14px', fontFamily: 'Arial, sans-serif', color: '#374151' }}>
+          <span aria-hidden="true" style={{ flex: 'none', width: '24px', height: '17px', borderRadius: '5px', background: '#e62117', display: 'grid', placeItems: 'center' }}>
+            <span style={{ width: 0, height: 0, borderLeft: '7px solid #ffffff', borderTop: '4.5px solid transparent', borderBottom: '4.5px solid transparent', marginLeft: '2px' }} />
+          </span>
+          Some facts have a short video.
+          <a href={YOUTUBE_CHANNEL_URL} target="_blank" rel="noopener noreferrer" style={{ color: C.link, fontWeight: 700, textDecoration: 'none' }}>See all videos on YouTube &rarr;</a>
+        </p>
+      )}
       <style>{`
         .facts-hub-grid { column-count: 2; column-gap: 22px; }
         .facts-hub-item { break-inside: avoid; }

@@ -7,6 +7,9 @@ import { mainMenuStructure } from '../../nav-bar3/mainMenu';
 import { useMediaQuery } from '@/app/hooks/useMediaQuery';
 import { mediaQuery } from '@/app/lib/breakpoints';
 
+// The site's YouTube channel (app/utils/siteLinks.js), linked from the brand block.
+import { YOUTUBE_CHANNEL_URL } from '@/app/utils/siteLinks';
+
 function Footer({ themeName = 'darkGray' }) {
   const theme = footerThemes[themeName] || footerThemes.darkGray;
   const isMobile = useMediaQuery(mediaQuery.tabletDown);
@@ -93,6 +96,38 @@ function Footer({ themeName = 'darkGray' }) {
           }}>
             Your comprehensive online resource for mathematics education. Interactive calculators, visual tools, and detailed explanations for algebra, calculus, probability, and more.
           </p>
+          <a
+            href={YOUTUBE_CHANNEL_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '10px',
+              marginTop: '18px',
+              padding: '7px 14px 7px 7px',
+              borderRadius: '999px',
+              border: `1px solid ${theme.borderColor}`,
+              color: theme.brandTitle,
+              textDecoration: 'none',
+              fontFamily: 'Arial, sans-serif',
+              fontSize: '13px',
+              fontWeight: 700,
+              lineHeight: 1.3,
+              whiteSpace: 'nowrap',
+              transition: 'border-color 0.2s ease',
+            }}
+            onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#e62117'; }}
+            onMouseLeave={(e) => { e.currentTarget.style.borderColor = theme.borderColor; }}
+          >
+            <span aria-hidden="true" style={{ flex: 'none', width: '30px', height: '21px', borderRadius: '7px', background: '#e62117', display: 'grid', placeItems: 'center' }}>
+              <span style={{ width: 0, height: 0, borderLeft: '9px solid #ffffff', borderTop: '6px solid transparent', borderBottom: '6px solid transparent', marginLeft: '2px' }} />
+            </span>
+            <span>
+              Watch us on YouTube
+              <span style={{ display: 'block', fontWeight: 400, fontSize: '11.5px', color: theme.copyrightColor }}>Math videos and lessons</span>
+            </span>
+          </a>
         </div>
 
         {/* Link Columns !!!*/}

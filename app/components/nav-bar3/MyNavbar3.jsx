@@ -4,6 +4,32 @@ import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import navThemes from './navThemes';
 import { mainMenuStructure } from './mainMenu';
+import { YOUTUBE_CHANNEL_URL, YOUTUBE_CHANNEL_LABEL } from '@/app/utils/siteLinks';
+
+// mainMenu.js is generated from the sitemap, so the YouTube channel is added here:
+// a last column "YouTube" in the Resources megamenu.
+const YouTubeMark = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+    <rect x="1.5" y="5" width="21" height="14" rx="4" fill="#e62117" />
+    <path d="M10 9.2v5.6l4.8-2.8z" fill="#ffffff" />
+  </svg>
+);
+const withChannelLink = (menu) => menu.map((item) => (
+  item.id === 'resources' && Array.isArray(item.columns) && !item.columns.some((c) => c.id === 'youtube')
+    ? {
+      ...item,
+      columns: [
+        ...item.columns,
+        {
+          id: 'youtube',
+          title: 'YouTube',
+          icon: <YouTubeMark />,
+          items: [{ label: YOUTUBE_CHANNEL_LABEL, href: YOUTUBE_CHANNEL_URL, external: true, icon: <YouTubeMark /> }],
+        },
+      ],
+    }
+    : item
+));
 import NavSearchTrigger from '../site-search/NavSearchTrigger';
 import { useMediaQuery } from '@/app/hooks/useMediaQuery';
 import { mediaQuery } from '@/app/lib/breakpoints';
@@ -344,6 +370,7 @@ function MyNavbar3({
                 ) : (
                   <Link
                     href={item.href}
+                    {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                     style={{
                       color: theme.itemText,
                       textDecoration: 'none',
@@ -643,7 +670,7 @@ function MyNavbar3({
           gap: '4px',
           height: '60px',
         }}>
-          {menuStructure.map(renderMenuItem)}
+          {withChannelLink(menuStructure).map(renderMenuItem)}
           <li 
             onClick={handleGoBack} 
             style={{
