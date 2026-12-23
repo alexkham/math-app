@@ -908,7 +908,7 @@ The right panel lists the four written steps with the current step highlighted a
       'step-1': `One area, two future descriptions: the outer label $(a+b)^2$ is the identity's left side, and the proof only ever rearranges. [Learn more about the starting square](!#reading-the-starting-square) · [The identity at a glance](!#identity-at-a-glance)`,
       'step-2': `The split is pure bookkeeping — no area moves — but it hands every future piece its dimensions. [Learn more about the side split](!#splitting-each-side-into-a-and-b) · [The identity at a glance](!#identity-at-a-glance)`,
       'step-3': `Four outlined cells, and FOIL appears as geometry: each cell is one product of $(a+b)(a+b)$. [Learn more about the grid cuts](!#drawing-the-grid-cuts) · [The identity at a glance](!#identity-at-a-glance)`,
-      'step-4': `The two amber $ab$ twins are the $2$ in $2ab$ — cover them and you are looking at the classic wrong answer $a^2 + b^2$. [Learn more about the four pieces](!#colouring-the-four-pieces-in-sequence) · [The identity at a glance](!#identity-at-a-glance)`,
+      'step-4': `[Learn more about the four pieces](!#colouring-the-four-pieces-in-sequence) · [The identity at a glance](!#identity-at-a-glance)`,
     },
     'square-of-difference': {
       'step-1': `The target $(a-b)^2$ is smaller than what is on screen — this proof covers and corrects instead of cutting. [Learn more about the starting square](!#reading-the-starting-square) · [The identity at a glance](!#identity-at-a-glance)`,
