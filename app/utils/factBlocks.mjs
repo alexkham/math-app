@@ -196,6 +196,9 @@ export const extractJsxFacts = (text) => {
     if (!title) continue;
     if (isWidget) {
       const why = prop('why');
+      // A widget with its own label ('Remark', 'Note', …) is not a fact: keep it out of the lists.
+      const label = prop('label');
+      const notFact = /\blabel=/.test(chunk) && label.trim().toLowerCase() !== 'fact';
       const hasMedia = /\b(?:media|video)=/.test(chunk);
       found.push({
         kind: 'fact_widget',
@@ -209,7 +212,7 @@ export const extractJsxFacts = (text) => {
         similar: [],
         hasDetails: /\bdetails=/.test(chunk),
         interactive: hasMedia,
-        nolist: /\bnolist(?:=\{true\})?[\s>]/.test(chunk),
+        nolist: notFact || /\bnolist(?:=\{true\})?[\s>]/.test(chunk),
       });
       continue;
     }
@@ -228,6 +231,42 @@ export const extractJsxFacts = (text) => {
     });
   }
   return found;
+};
+
+// Ids of facts placed from the data file, in source order: `<FactWidget id="…" />` elements
+// (an id and no title) and `@fact[id]@` markers in lesson text.
+export const extractFactWidgetIds = (text) => {
+  if (typeof text !== 'string') return [];
+  const found = [];
+  // <FactWidget id="…" /> elements without a title
+  const re = /<FactWidget(?=[\s>])([\s\S]*?)(<\/FactWidget>|\/>)/g;
+  let m;
+  while ((m = re.exec(text))) {
+    const chunk = m[1];
+    if (/\btitle=/.test(chunk)) continue;
+    const p = chunk.match(/\bid=(?:"([^"]*)"|'([^']*)')/);
+    if (p && (p[1] || p[2])) found.push({ at: m.index, id: p[1] || p[2] });
+  }
+  // @fact[id …]@ markers inside lesson text (placeFacts.jsx)
+  const mk = /@fact\[([a-z0-9-]+)/g;
+  while ((m = mk.exec(text))) found.push({ at: m.index, id: m[1] });
+  return found.sort((x, y) => x.at - y.at).map((f) => f.id);
+};
+
+// The card and the widget show the surprise line above "Why it is true". Facts that came
+// from page blocks start their explanation with that same sentence: cut it once.
+export const splitSurprise = (surprise, explanation) => {
+  const s = (surprise || '').trim();
+  const e = (explanation || '').trim();
+  if (!s || !e) return { surprise: s, explanation: e };
+  if (e.startsWith(s)) {
+    const rest = e.slice(s.length).trim();
+    if (/[.!?]$/.test(s) && rest) return { surprise: s, explanation: rest };
+    return { surprise: '', explanation: e };
+  }
+  const stem = s.replace(/[.!?]+$/, '');
+  if (stem && e.startsWith(stem)) return { surprise: '', explanation: e };
+  return { surprise: s, explanation: e };
 };
 
 // Walks anything a page passes to <Sections>: strings, arrays, plain objects,

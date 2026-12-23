@@ -74,7 +74,7 @@ const trigonometryFacts = {
       category: "properties",
       bridges: [],
       surprise: "Taking a reciprocal changes a function completely, so its symmetry might change too.",
-      explanation: "Taking a reciprocal changes a function completely, so its symmetry might change too. If $f(-x) = f(x)$ then $\\frac{1}{f(-x)} = \\frac{1}{f(x)}$; if $f(-x) = -f(x)$ then $\\frac{1}{f(-x)} = -\\frac{1}{f(x)}$. So $\\sec = \\frac{1}{\\cos}$ is even, and $\\csc = \\frac{1}{\\sin}$ and $\\cot = \\frac{1}{\\tan}$ are odd.",
+      explanation: "Taking a reciprocal changes a function completely, so its symmetry might change too. If $f(-x) = f(x)$ then $\\frac{1}{f(-x)} = \\frac{1}{f(x)}$; if $f(-x) = -f(x)$ then $\\frac{1}{f(-x)} = -\\frac{1}{f(x)}$. So $\\sec = \\frac{1}{\\cos}$ is even and $\\csc = \\frac{1}{\\sin}$ is odd. $\\cot = \\frac{\\cos}{\\sin}$ is odd too, as an even function divided by an odd one.",
       summary: "$\\sec$ is even; $\\csc$ and $\\cot$ are odd.",
       builtOn: [{"label":"Secant","url":"/trigonometry/definitions#secant"},{"label":"Cosecant","url":"/trigonometry/definitions#cosecant"}],
       similar: [],

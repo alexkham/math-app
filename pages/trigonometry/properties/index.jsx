@@ -1914,7 +1914,7 @@ Cosecant and cotangent inherit the odd symmetry of sine and tangent: $\\csc(-\\t
 The geometric explanation is clean. On the [unit circle](!/trigonometry/unit-circle), the angle $-\\theta$ corresponds to reflecting $\\theta$ across the $x$-axis. This reflection negates the $y$-coordinate but preserves the $x$-coordinate. Since cosine is the $x$-coordinate, it is unchanged — even. Since sine is the $y$-coordinate, it is negated — odd. Tangent, being $\\frac{y}{x}$, is the ratio of an odd quantity to an even one, which is odd.
 
 @academic[fact,id:reciprocal-parity:Reciprocals keep even and odd
-Taking a reciprocal changes a function completely, so its symmetry might change too. If $f(-x) = f(x)$ then $\\frac{1}{f(-x)} = \\frac{1}{f(x)}$; if $f(-x) = -f(x)$ then $\\frac{1}{f(-x)} = -\\frac{1}{f(x)}$. So $\\sec = \\frac{1}{\\cos}$ is even, and $\\csc = \\frac{1}{\\sin}$ and $\\cot = \\frac{1}{\\tan}$ are odd.
+Taking a reciprocal changes a function completely, so its symmetry might change too. If $f(-x) = f(x)$ then $\\frac{1}{f(-x)} = \\frac{1}{f(x)}$; if $f(-x) = -f(x)$ then $\\frac{1}{f(-x)} = -\\frac{1}{f(x)}$. So $\\sec = \\frac{1}{\\cos}$ is even and $\\csc = \\frac{1}{\\sin}$ is odd. $\\cot = \\frac{\\cos}{\\sin}$ is odd too, as an even function divided by an odd one.
 ---
 builton: Secant | /trigonometry/definitions#secant
 builton: Cosecant | /trigonometry/definitions#cosecant

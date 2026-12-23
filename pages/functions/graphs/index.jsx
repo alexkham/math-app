@@ -988,7 +988,7 @@ import FunctionAnalysis from '@/app/components/infographics/FunctionAnalysis/Fun
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 
 // FeatureMatrix 2026-11-14: replaces the table obj6Table ("Intercepts"); converted from the table's own cells.
-const fm_obj6Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Intercept","features":[{"id":"c1","name":"Algebraic method","type":"text"},{"id":"c2","name":"On the graph","type":"text"},{"id":"c3","name":"How many possible","type":"text"}],"items":[{"id":"r1","name":"y-intercept (0, f(0))","values":{"c1":"evaluate f(0)","c2":"point where the curve crosses the y-axis","c3":"at most 1 (none if 0 ∉ domain)"}},{"id":"r2","name":"x-intercepts (c, 0)","values":{"c1":"solve f(x) = 0","c2":"point(s) where the curve crosses the x-axis","c3":"0, 1, or many"}}]};
+const fm_obj6Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Aspect","features":[{"id":"c1","name":"y-intercept","type":"text"},{"id":"c2","name":"x-intercepts","type":"text"}],"items":[{"id":"r1","name":"Where it is","values":{"c1":"on the y-axis (the vertical axis)","c2":"on the x-axis (the horizontal axis)"}},{"id":"r2","name":"Which coordinate is 0","values":{"c1":"x = 0","c2":"y = 0"}},{"id":"r3","name":"Form of the point","values":{"c1":"(0, f(0))","c2":"(c, 0) with f(c) = 0"}},{"id":"r4","name":"Question it answers","values":{"c1":"What is the output at the input 0?","c2":"At which inputs is the output 0?"}},{"id":"r5","name":"How to find it","values":{"c1":"evaluate f(0)","c2":"solve f(x) = 0"}},{"id":"r6","name":"For f(x) = x² − 2x − 3","values":{"c1":"(0, −3)","c2":"(−1, 0) and (3, 0)"}},{"id":"r7","name":"How many","values":{"c1":"at most 1","c2":"0, 1 or many"}},{"id":"r8","name":"When there is none","values":{"c1":"0 is not in the domain","c2":"f(x) = 0 has no real solution"}},{"id":"r9","name":"Other names","values":{"c1":"initial value, vertical intercept","c2":"zeros, roots, horizontal intercepts"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 
@@ -1072,8 +1072,11 @@ import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
 import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
 import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
 import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import { withFactWidgets } from '@/app/components/page-components/learning-widgets/fact-widget/placeFacts'
 
 export async function getStaticProps(){
+  const { getPageFactData } = await import('@/app/utils/getPageFacts.mjs')
+  const { pageFactData } = await getPageFactData('/functions/graphs')
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageTheorems } = await getPageRuleData('/functions/graphs')
 
@@ -1515,19 +1518,24 @@ Graphs also answer qualitative questions directly. Is $f(3)$ positive or negativ
 
   obj6: {
     title: `Intercepts`,
-    content: `Intercepts are points where the graph crosses the coordinate axes. They anchor the graph to recognizable positions.
+    intro: `An intercept is a point where the graph meets one of the coordinate axes. There are two axes, so there are two types of intercept.
 
-@academic[fact,id:at-most-one-y-intercept:At most one y-intercept
-A curve can cross the $x$-axis many times, so one might expect the same for the $y$-axis. But every point of the $y$-axis has $x = 0$, and a function gives at most one output for the input $0$. So the graph meets the $y$-axis at most once.
----
-builton: Function | /functions/definitions#function
-summary: $x = 0$ gives at most one output, so at most one $y$-intercept.
-===
-The $y$-intercept is the point where the graph crosses the vertical axis. At this point, $x = 0$. To find it algebraically, evaluate $f(0)$. The $y$-intercept is $(0, f(0))$.
+**The $y$-intercept** is where the graph meets the vertical axis, so it is also called the vertical intercept. Every point of that axis has $x = 0$, so the $y$-intercept is the point $(0, f(0))$: the output of the function at the input $0$. It is found by evaluating $f(0)$.
+
+**The $x$-intercepts** are where the graph meets the horizontal axis, so they are also called the horizontal intercepts. Every point of that axis has $y = 0$, so the $x$-intercepts are the points $(c, 0)$ with $f(c) = 0$: the inputs at which the output is $0$. They are found by solving the equation $f(x) = 0$.
+
+The picture shows both types on the graph of $f(x) = x^2 - 2x - 3$: the $y$-intercept $(0, -3)$ and the two $x$-intercepts $(-1, 0)$ and $(3, 0)$.`,
+    meaning: `The two types answer two different questions. The $y$-intercept answers: what does the function give when the input is $0$? In applications this is the starting value, also called the initial value. The $x$-intercepts answer: at which inputs does the function give $0$? These inputs are also called the zeros, or roots, of the function.
+
+The two types also differ in number. This parabola has one $y$-intercept and two $x$-intercepts. Another graph can have no $x$-intercept, one, or many, but it never has more than one $y$-intercept. An intercept can also be missing: there is no $y$-intercept when $0$ is not in the domain, and no $x$-intercept when $f(x) = 0$ has no real solution.
+
+The table compares the two types aspect by aspect.`,
+    content: `@fact[at-most-one-y-intercept
+To find the $y$-intercept, evaluate $f(0)$. For $f(x) = x^2 - 2x - 3$ this gives $f(0) = -3$, so the $y$-intercept is $(0, -3)$. There is one value to compute, and so one point to find.
 
 If $0$ is not in the domain, the function has no $y$-intercept.]@
 
-The $x$-intercepts are points where the graph crosses the horizontal axis. At these points, $y = 0$. To find them algebraically, solve $f(x) = 0$. Each solution $x = c$ gives an $x$-intercept $(c, 0)$.
+To find the $x$-intercepts, solve $f(x) = 0$. Each solution $x = c$ gives an $x$-intercept $(c, 0)$. For $f(x) = x^2 - 2x - 3$ the equation is $(x + 1)(x - 3) = 0$, so the $x$-intercepts are $(-1, 0)$ and $(3, 0)$.
 
 A function can have zero, one, or many $x$-intercepts. The parabola $f(x) = x^2 + 1$ has none — it never touches the $x$-axis. The parabola $f(x) = x^2$ has exactly one, at the origin. The sine function has infinitely many, at every integer multiple of $\\pi$.
 
@@ -1535,7 +1543,7 @@ A function can have zero, one, or many $x$-intercepts. The parabola $f(x) = x^2 
 Finding the $x$-intercept of $f(x) = 2x - 6$ by putting $x = 0$ gives $-6$, which belongs to the $y$-intercept $(0, -6)$. For the $x$-intercept the output is set to zero: $2x - 6 = 0$, so the point is $(3, 0)$.
 [Read more](!#pitfall-setting-the-wrong-variable-to-zero)]@
 
-The $x$-intercepts are the zeros of the function, and finding them is equivalent to solving the equation $f(x) = 0$. This connection makes intercepts central to both graphing and equation-solving. The [Roots of a Function Calculator](!/functions/calculators/roots-of-a-function) finds the $x$-intercepts of any function on an interval and marks them on the graph. The table below sets the two intercept types side by side with their algebraic methods, graphical meaning, and count.
+The $x$-intercepts are the zeros of the function, and finding them is equivalent to solving the equation $f(x) = 0$. This connection makes intercepts central to both graphing and equation-solving. The [Roots of a Function Calculator](!/functions/calculators/roots-of-a-function) finds the $x$-intercepts of any function on an interval and marks them on the graph.
 
 For the intercepts of your own function, worked out step by step, use the [intercepts calculator](https://functionsexplorer.com/calculators/intercepts) on Functions Explorer.`,
     before: ``,
@@ -1927,6 +1935,7 @@ const faqQuestions = {
 
    return {
       props:{
+        pageFactData,
         pageTheorems,
     pitfallData,
     quadraticSketchProfile,
@@ -1956,7 +1965,9 @@ const faqQuestions = {
 
 const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
 
-export default function GraphsPage({ pageTheorems,  pitfallData,quadraticSketchProfile, curveOutline, 
+const FACT_COMPONENTS = { FunctionGraph }
+
+export default function GraphsPage({ pageFactData, pageTheorems,  pitfallData,quadraticSketchProfile, curveOutline, 
   seoData,
   sectionsContent,
   introContent,
@@ -2136,16 +2147,42 @@ export default function GraphsPage({ pageTheorems,  pitfallData,quadraticSketchP
         title:sectionsContent.obj6.title,
         link:sectionsContent.obj6.link,
         content:[
-          sectionsContent.obj6.content,
+          sectionsContent.obj6.intro,
+          <div key={'obj6-intercepts-picture'} style={{ margin: '14px 0 26px' }}>
+            <FunctionGraph
+              curves={[{ coeffs: [-3, -2, 1], color: 'blue' }]}
+              x={[-5, 7]}
+              y={[-5, 6]}
+              axisLabels={['x', 'y']}
+              ticks
+              points={[
+                { at: [-1, 0], label: '(−1, 0)', color: 'green' },
+                { at: [3, 0], label: '(3, 0)', color: 'green', below: true },
+                { at: [0, -3], label: '(0, −3)', color: 'amber', below: true },
+              ]}
+              callouts={[
+                { at: [-1, 0], from: [-3, 2.8], text: 'x-intercept', color: 'green' },
+                { at: [3, 0], from: [5, 2.8], text: 'x-intercept', color: 'green' },
+                { at: [0, -3], from: [-2.7, -3.9], text: 'y-intercept', color: 'amber' },
+              ]}
+              legend={[
+                { kind: 'line', color: 'blue', label: 'f(x) = x² − 2x − 3' },
+                { kind: 'dot', color: 'green', label: 'x-intercepts: the output is 0' },
+                { kind: 'dot', color: 'amber', label: 'y-intercept: the input is 0' },
+              ]}
+            />
+          </div>,
+          sectionsContent.obj6.meaning,
           <DiagramFrame
             key={'feature-matrix-graphs-intercepts-matrix'}
             id="graphs-intercepts-matrix"
-            title="Intercepts"
+            title="The two types of intercept, compared"
             source="/functions/graphs"
             related={false}
           >
             <FeatureMatrix data={fm_obj6Table} />
           </DiagramFrame>,
+          sectionsContent.obj6.content,
           `@academic[punchline:Each intercept sets one coordinate to zero: the input for the $y$-intercept, the output for the $x$-intercepts.]@`,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to find the intercepts of a function](!/functions/methods/find-intercepts) →@`,
         ]
@@ -2281,6 +2318,8 @@ export default function GraphsPage({ pageTheorems,  pitfallData,quadraticSketchP
     },
 ]
 
+  const factSections = withFactWidgets(genericSections, pageFactData, FACT_COMPONENTS)
+
   return (
    <>
    <Head>
@@ -2329,7 +2368,7 @@ export default function GraphsPage({ pageTheorems,  pitfallData,quadraticSketchP
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Graphs of Functions</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={factSections}
     showSecondaryNav={true}
          secondaryNavMode="siblings"  // or "children"
          secondaryNavTitle="More in this Section"
@@ -2356,7 +2395,7 @@ export default function GraphsPage({ pageTheorems,  pitfallData,quadraticSketchP
      variant="light"
    />
    <br/>
-   <Sections sections={genericSections.slice(1)}/>
+   <Sections sections={factSections.slice(1)}/>
    <br/>
    <br/>
    <br/>

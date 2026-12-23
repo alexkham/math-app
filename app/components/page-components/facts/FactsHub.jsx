@@ -18,6 +18,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { FACT_COLORS } from '@/app/utils/factBlocks.mjs';
 import FactCard from './FactCard';
 import { YOUTUBE_CHANNEL_URL } from '@/app/utils/siteLinks';
+import { settleOn } from '@/app/components/page-components/learning-widgets/shared/useAnchorSettle';
 
 const C = FACT_COLORS;
 
@@ -148,8 +149,10 @@ const FactsHub = ({ data, components = {}, videoOnCards = 'button' }) => {
   // Scroll to the opened fact after the filters are cleared.
   useEffect(() => {
     if (!hit) return;
-    const el = document.getElementById(hit);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // Re-align while pictures and math above the card settle; stops when the reader scrolls.
+    const bar = document.querySelector('.facts-hub-bar');
+    const sticky = bar && window.getComputedStyle(bar).position === 'sticky';
+    return settleOn(hit, 80 + (sticky ? bar.getBoundingClientRect().height : 0));
   }, [hit]);
 
   // /<section>/facts#<id> opens that fact.

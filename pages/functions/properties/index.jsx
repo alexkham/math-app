@@ -1693,8 +1693,12 @@ import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
 import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
 import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
 import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import { withFactWidgets } from '@/app/components/page-components/learning-widgets/fact-widget/placeFacts'
+import FactWidget from '@/app/components/page-components/learning-widgets/fact-widget/FactWidget'
 
 export async function getStaticProps(){
+  const { getPageFactData } = await import('@/app/utils/getPageFacts.mjs')
+  const { pageFactData } = await getPageFactData('/functions/properties')
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageTheorems } = await getPageRuleData('/functions/properties')
 
@@ -3295,6 +3299,7 @@ const faqQuestions = {
   }
    return {
       props:{
+        pageFactData,
         pageTheorems,
     gsFigures,
     formulaSummaryData,
@@ -3329,7 +3334,9 @@ const theoremTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold:
 
 const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
 
-export default function PropertiesPage({ pageTheorems,  gsFigures, formulaSummaryData, pitfallData,evtCard, localExtremaProfile, functionPropertiesOutline, 
+const FACT_COMPONENTS = { FunctionGraph }
+
+export default function PropertiesPage({ pageFactData, pageTheorems,  gsFigures, formulaSummaryData, pitfallData,evtCard, localExtremaProfile, functionPropertiesOutline, 
   seoData,
   sectionsContent,
   introContent,
@@ -3421,12 +3428,7 @@ $$f(-x) = -f(x) \\quad \\text{for all } x \\in \\text{Dom}(f)$$
         id: 'caveat',
         lead: `The domain must be symmetric, and odd powers alone do not make a function odd.`,
         content: [
-          `@academic[fact,id:even-odd-symmetric-domain:Even and odd functions need a symmetric domain
-Whether a function is even or odd seems to depend only on its formula. But the tests compare $f(-x)$ with $f(x)$, so $f(-x)$ must exist whenever $f(x)$ does. $x^2$ on $[0, 5]$ is neither even nor odd, because $-1$ is not in its domain.
----
-builton: Even function | /functions/definitions#even_function
-builton: Odd function | /functions/definitions#odd_function
-summary: If $x$ is in the domain, $-x$ must be too.]@`,
+          <FactWidget key="fact-even-odd-symmetric-domain" id="even-odd-symmetric-domain" data={pageFactData} components={FACT_COMPONENTS} layout="expanded" />,
           `@academic[pitfall,aside:true,width:35%:Judging by the exponents alone
 Calling $f(x) = x^3 + 1$ odd because its power is odd fails the test: $f(-x) = -x^3 + 1$, while $-f(x) = -x^3 - 1$. The constant does not change sign, so $f$ is neither even nor odd.
 [Read more](!#pitfall-judging-by-the-exponents-alone)]@`,
@@ -3803,6 +3805,8 @@ Calling $f(x) = x^3 + 1$ odd because its power is odd fails the test: $f(-x) = -
     },
 ]
 
+  const factSections = withFactWidgets(genericSections, pageFactData, FACT_COMPONENTS)
+
   return (
    <>
    <Head>
@@ -3851,7 +3855,7 @@ Calling $f(x) = x^3 + 1$ odd because its power is odd fails the test: $f(-x) = -
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Properties of Functions</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={factSections}
     showSecondaryNav={true}
          secondaryNavMode="siblings"  // or "children"
          secondaryNavTitle="More in this Section"
@@ -3878,7 +3882,7 @@ Calling $f(x) = x^3 + 1$ odd because its power is odd fails the test: $f(-x) = -
      variant="light"
    />
    <br/>
-   <Sections sections={genericSections.slice(1)}/>
+   <Sections sections={factSections.slice(1)}/>
    <br/>
    <br/>
    <br/>

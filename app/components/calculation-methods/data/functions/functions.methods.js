@@ -1337,7 +1337,7 @@ const functionsMethods = {
         ],
         visual: {
           caption:
-            'Every point on the $y$-axis has $x = 0$, and every point on the $x$-axis has $y = 0$. So an intercept question always fixes one coordinate at zero and asks for the other. Fixing $x = 0$ gives a single evaluation, so there is at most one $y$-intercept. Fixing $y = 0$ gives an equation, which can have no solution, one, or many, so a graph can cross the $x$-axis any number of times.',
+            'Every point on the $y$-axis has $x = 0$, and every point on the $x$-axis has $y = 0$. So an intercept question always fixes one coordinate at zero and asks for the other. Fixing $x = 0$ gives a single evaluation, so there is [at most one $y$-intercept](!/functions/graphs#at-most-one-y-intercept). Fixing $y = 0$ gives an equation, which can have no solution, one, or many, so a graph can cross the $x$-axis any number of times.',
         },
         pitfalls: [
           {
@@ -1361,6 +1361,9 @@ const functionsMethods = {
           { label: 'Intercepts (lesson)', url: ruleUrl('lesson.fn.graphs.6') },
           { label: 'Zeros and roots (lesson)', url: ruleUrl('lesson.fn.properties.16') },
           { label: 'Quadratics by factoring (lesson)', url: ruleUrl('lesson.equations.quadratic.factoring') },
+        ],
+        facts: [
+          { label: 'At most one y-intercept', url: '/functions/graphs#at-most-one-y-intercept' },
         ],
       },
     },

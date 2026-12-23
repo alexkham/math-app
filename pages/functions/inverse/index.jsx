@@ -1471,8 +1471,11 @@ import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
 import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
 import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
 import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import { withFactWidgets } from '@/app/components/page-components/learning-widgets/fact-widget/placeFacts'
 
 export async function getStaticProps(){
+  const { getPageFactData } = await import('@/app/utils/getPageFacts.mjs')
+  const { pageFactData } = await getPageFactData('/functions/inverse')
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageTheorems } = await getPageRuleData('/functions/inverse')
 
@@ -2340,13 +2343,7 @@ Strictly monotonic functions — those that only increase or only decrease, with
 
   obj9: {
     title: `Restricting Domain to Create Inverse`,
-    content: `@academic[fact,id:restrict-domain-for-inverse:Restricting the domain gives an inverse
-$x^2$ has no inverse on $\\mathbb{R}$, yet $\\sqrt{x}$ is called its inverse. Both are right. On all of $\\mathbb{R}$, $x^2$ sends both $3$ and $-3$ to $9$. On $[0, \\infty)$ no two inputs share an output, and there the inverse is $\\sqrt{x}$.
----
-builton: One-to-one function | /functions/definitions#one_to_one_function
-builton: Inverse function | /functions/definitions#inverse_function
-summary: On a smaller domain, a function can become one-to-one and invertible.
-===
+    content: `@fact[restrict-domain-for-inverse
 The function $f(x) = x^2$ is not one-to-one on $(-\\infty, \\infty)$. But restricted to $[0, \\infty)$, it is one-to-one — the right half of the parabola passes the horizontal line test.
 
 The inverse is $f^{-1}(x) = \\sqrt{x}$, defined for $x \\geq 0$.
@@ -2842,6 +2839,7 @@ const faqQuestions = {
   }
    return {
       props:{
+        pageFactData,
         pageTheorems,
     gsFigures,
     findInverseSteps,
@@ -2877,7 +2875,9 @@ const scopeTheme = { title: '#06357A', accent: '#2563EB', indigoSoft: '#dbeafe',
 
 const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
 
-export default function InversePage({ pageTheorems,  gsFigures, findInverseSteps, proofStepsData, formulaSummaryData, pitfallData,oneToOneScope, inversePairOutline, 
+const FACT_COMPONENTS = { FunctionGraph }
+
+export default function InversePage({ pageFactData, pageTheorems,  gsFigures, findInverseSteps, proofStepsData, formulaSummaryData, pitfallData,oneToOneScope, inversePairOutline, 
   seoData,
   sectionsContent,
   introContent,
@@ -3278,6 +3278,8 @@ $$f(a) = b \\iff f^{-1}(b) = a$$
     },
 ]
 
+  const factSections = withFactWidgets(genericSections, pageFactData, FACT_COMPONENTS)
+
   return (
    <>
    <Head>
@@ -3326,7 +3328,7 @@ $$f(a) = b \\iff f^{-1}(b) = a$$
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Inverse Functions</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={factSections}
     showSecondaryNav={true}
          secondaryNavMode="siblings"  // or "children"
          secondaryNavTitle="More in this Section"
@@ -3353,7 +3355,7 @@ $$f(a) = b \\iff f^{-1}(b) = a$$
      variant="light"
    />
    <br/>
-   <Sections sections={genericSections.slice(1)}/>
+   <Sections sections={factSections.slice(1)}/>
    <br/>
    <br/>
    <br/>

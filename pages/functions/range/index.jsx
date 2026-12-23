@@ -928,8 +928,11 @@ import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
 import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
 import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
 import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import { withFactWidgets } from '@/app/components/page-components/learning-widgets/fact-widget/placeFacts'
 
 export async function getStaticProps(){
+  const { getPageFactData } = await import('@/app/utils/getPageFacts.mjs')
+  const { pageFactData } = await getPageFactData('/functions/range')
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageTheorems } = await getPageRuleData('/functions/range')
 
@@ -1257,12 +1260,7 @@ Range answers the question: what values can this function actually produce? It i
     title: `Range vs Codomain`,
     content: `The codomain is the set where outputs are declared to live. The range is the set of outputs actually produced.
 
-@academic[fact,id:range-subset-of-codomain:The range lies in the codomain
-The codomain and the range sound like two names for the set of outputs. The codomain is the set the outputs are declared to lie in; the range is the set of outputs actually produced. Every output lies in the declared set, but some declared values may never be produced: $x^2$ never gives $-1$.
----
-builton: Range | /functions/definitions#range
-summary: Range $\\subseteq$ codomain; they need not be equal.
-===
+@fact[range-subset-of-codomain
 If a function $f: \\mathbb{R} \\to \\mathbb{R}$ is defined by $f(x) = x^2$, the codomain is all real numbers — that is where outputs are said to land. But the range is only $[0, \\infty)$, because negative numbers never actually appear as outputs.]@
 
 In elementary algebra, the codomain is usually taken to be all real numbers by default, and the focus falls on the range. The distinction becomes important in abstract mathematics, where functions are defined precisely as mappings from domain to codomain.
@@ -1805,6 +1803,7 @@ const faqQuestions = {
 
    return {
       props:{
+        pageFactData,
         pageTheorems,
     rangeAlgebraicSteps,
     pitfallData,
@@ -1834,7 +1833,9 @@ const faqQuestions = {
 
 const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
 
-export default function RangePage({ pageTheorems,  rangeAlgebraicSteps, pitfallData,rangeCodomainComparison, rangeMethodDecision, rangeByTypeOutline, 
+const FACT_COMPONENTS = { FunctionGraph }
+
+export default function RangePage({ pageFactData, pageTheorems,  rangeAlgebraicSteps, pitfallData,rangeCodomainComparison, rangeMethodDecision, rangeByTypeOutline, 
   seoData,
   sectionsContent,
   introContent,
@@ -2158,6 +2159,8 @@ export default function RangePage({ pageTheorems,  rangeAlgebraicSteps, pitfallD
     },
 ]
 
+  const factSections = withFactWidgets(genericSections, pageFactData, FACT_COMPONENTS)
+
   return (
    <>
    <Head>
@@ -2206,7 +2209,7 @@ export default function RangePage({ pageTheorems,  rangeAlgebraicSteps, pitfallD
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Range of a Function</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={factSections}
     showSecondaryNav={true}
          secondaryNavMode="siblings"  // or "children"
          secondaryNavTitle="More in this Section"
@@ -2233,7 +2236,7 @@ export default function RangePage({ pageTheorems,  rangeAlgebraicSteps, pitfallD
      variant="light"
    />
    <br/>
-   <Sections sections={genericSections.slice(1)}/>
+   <Sections sections={factSections.slice(1)}/>
    <br/>
    <br/>
    <br/>

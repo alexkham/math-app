@@ -295,7 +295,7 @@ const algebraFacts = {
       category: "powers/rational-exponents",
       bridges: [],
       surprise: "$x^{2/6}$ and $x^{1/3}$ look like they could have different domains.",
-      explanation: "$x^{2/6}$ and $x^{1/3}$ look like they could have different domains. Write $\\frac{m}{n}$ in lowest terms. An odd $n$ is an odd root, defined for every real base; an even $n$ is an even root, defined only for $a \\geq 0$. Lowest terms matter: $\\frac{2}{6} = \\frac{1}{3}$ allows negative bases.",
+      explanation: "$x^{2/6}$ and $x^{1/3}$ look like they could have different domains. Write $\\frac{m}{n}$ in lowest terms. An odd $n$ is an odd root, defined for every real base (except $0$ when the exponent is negative); an even $n$ is an even root, defined only for $a \\geq 0$. Lowest terms matter: $\\frac{2}{6} = \\frac{1}{3}$ allows negative bases.",
       summary: "Lowest-terms denominator even ⟹ $a \\geq 0$.",
       builtOn: [{"label":"Rational exponent","url":"/algebra/definitions#rational_exponent"}],
       similar: [],

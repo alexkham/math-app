@@ -23,6 +23,10 @@
 // Other props:
 //   hlines: [{ y, label, color }], vlines: [{ x, label, color }]   dashed guide lines across the window
 //   points: [{ at, label, color, open, below }]                     open: true draws a hollow dot
+//   callouts: [{ at: [x, y], from: [x, y], text, color }]            a label at `from` with an arrow to the point `at`
+//   legend: [{ color, label, kind: 'dot' | 'line', dashed }]         a visual legend under the picture
+//   axisLabels: ['x', 'y']                                           names at the ends of the axes, with arrowheads
+//   ticks: true                                                      a small mark at every whole number on both axes
 
 import React, { useId } from 'react';
 import { MATRIX_COLORS, PICTURE_INK as INK, PICTURE_MUTED as MUTED } from './patterns/MatrixGrid';
@@ -81,7 +85,7 @@ const valueOf = (c, x) => {
 };
 const plain = (c) => !c.den && !c.fn && !c.inverse && !c.domain;
 
-const FunctionGraph = ({ curves = [], x = [-3, 3], y = [-3, 3], points = [], hlines = [], vlines = [], caption }) => {
+const FunctionGraph = ({ curves = [], x = [-3, 3], y = [-3, 3], points = [], hlines = [], vlines = [], callouts = [], legend = [], axisLabels = null, ticks = false, caption }) => {
   const uid = useId().replace(/:/g, '');
   const [x0, x1] = x;
   const [y0, y1] = y;
@@ -143,6 +147,24 @@ const FunctionGraph = ({ curves = [], x = [-3, 3], y = [-3, 3], points = [], hli
         <g fontFamily="inherit" fontSize="13" fill={MUTED}>
           {y0 <= 0 && y1 >= 0 && <line x1={0} y1={Y(0)} x2={W} y2={Y(0)} stroke={MUTED} strokeWidth=".8" opacity=".7" />}
           {x0 <= 0 && x1 >= 0 && <line x1={X(0)} y1={0} x2={X(0)} y2={H} stroke={MUTED} strokeWidth=".8" opacity=".7" />}
+          {axisLabels && y0 <= 0 && y1 >= 0 && (
+            <g>
+              <path d={`M${W} ${Y(0)} L${W - 9} ${Y(0) - 4} L${W - 9} ${Y(0) + 4} Z`} fill={MUTED} />
+              <text x={W - 4} y={Y(0) + 18} textAnchor="end" fill={INK} fontStyle="italic" fontWeight="600" fontSize="15">{axisLabels[0]}</text>
+            </g>
+          )}
+          {axisLabels && x0 <= 0 && x1 >= 0 && (
+            <g>
+              <path d={`M${X(0)} 0 L${X(0) - 4} 9 L${X(0) + 4} 9 Z`} fill={MUTED} />
+              <text x={X(0) - 9} y={14} textAnchor="end" fill={INK} fontStyle="italic" fontWeight="600" fontSize="15">{axisLabels[1]}</text>
+            </g>
+          )}
+          {ticks && y0 <= 0 && y1 >= 0 && Array.from({ length: Math.floor(x1) - Math.ceil(x0) + 1 }, (_, i) => Math.ceil(x0) + i)
+            .filter((v) => v !== 0 && v > x0 && v < x1)
+            .map((v) => <line key={`tx${v}`} x1={X(v)} y1={Y(0) - 3} x2={X(v)} y2={Y(0) + 3} stroke={MUTED} strokeWidth="1" />)}
+          {ticks && x0 <= 0 && x1 >= 0 && Array.from({ length: Math.floor(y1) - Math.ceil(y0) + 1 }, (_, i) => Math.ceil(y0) + i)
+            .filter((v) => v !== 0 && v > y0 && v < y1)
+            .map((v) => <line key={`ty${v}`} x1={X(0) - 3} y1={Y(v)} x2={X(0) + 3} y2={Y(v)} stroke={MUTED} strokeWidth="1" />)}
           {hlines.map((l, i) => (
             <g key={`h${i}`}>
               <line x1={0} y1={Math.round(Y(l.y) * 10) / 10} x2={W} y2={Math.round(Y(l.y) * 10) / 10} stroke={l.color ? stroke(l.color) : MUTED} strokeWidth="1.4" strokeDasharray="5 4" />
@@ -178,8 +200,39 @@ const FunctionGraph = ({ curves = [], x = [-3, 3], y = [-3, 3], points = [], hli
                 stroke="#fff" strokeWidth="4" strokeLinejoin="round" paintOrder="stroke">{p.label}</text>}
             </g>
           ))}
+          {callouts.map((c, i) => {
+            const ax = X(c.at[0]); const ay = Y(c.at[1]);
+            const fx = X(c.from[0]); const fy = Y(c.from[1]);
+            const len = Math.hypot(ax - fx, ay - fy) || 1;
+            const ux = (ax - fx) / len; const uy = (ay - fy) / len;
+            const ex = ax - ux * 8; const ey = ay - uy * 8;          // stop short of the dot
+            const sx = fx + ux * 6; const sy = fy + uy * 6;
+            const col = stroke(c.color || 'gray');
+            return (
+              <g key={`co${i}`}>
+                <line x1={sx} y1={sy} x2={ex} y2={ey} stroke={col} strokeWidth="1.4" />
+                <path d={`M${ex} ${ey} L${ex - ux * 8 - uy * 4} ${ey - uy * 8 + ux * 4} L${ex - ux * 8 + uy * 4} ${ey - uy * 8 - ux * 4} Z`} fill={col} />
+                <text x={fx} y={fy + (fy > ay ? 14 : -4)} textAnchor="middle" fill={col} fontWeight="700"
+                  stroke="#fff" strokeWidth="4" strokeLinejoin="round" paintOrder="stroke">{c.text}</text>
+              </g>
+            );
+          })}
         </g>
       </svg>
+      {legend.length > 0 && (
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '6px 22px', marginTop: 10, fontSize: 14, color: INK, fontFamily: 'Arial, sans-serif' }}>
+          {legend.map((l, i) => (
+            <span key={`lg${i}`} style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+              <svg width="26" height="12" viewBox="0 0 26 12" aria-hidden="true">
+                {l.kind === 'line'
+                  ? <line x1="1" y1="6" x2="25" y2="6" stroke={stroke(l.color || 'blue')} strokeWidth="2.4" strokeDasharray={l.dashed ? '5 3' : undefined} />
+                  : <circle cx="13" cy="6" r="5" fill={stroke(l.color || 'green')} />}
+              </svg>
+              {l.label}
+            </span>
+          ))}
+        </div>
+      )}
       {caption && (
         <figcaption style={{ fontSize: 14, color: MUTED, marginTop: 8, textAlign: 'center', lineHeight: 1.5 }}>{caption}</figcaption>
       )}

@@ -1300,7 +1300,7 @@ It is the multiplicative identity, leaving any compatible matrix unchanged:
 As a [linear transformation](!/linear-algebra/transformations), $I$ is the map that sends every vector to itself.
 
 @academic[fact,id:zero-all-types:The zero matrix is diagonal, symmetric, skew-symmetric and triangular
-Each of these types only asks for some entries to be $0$ or to match other entries. When every entry is $0$, every such condition holds.
+These types are defined for square matrices, so take a square zero matrix. Each of them only asks for some entries to be $0$ or to match other entries. When every entry is $0$, every such condition holds.
 ---
 builton: Zero matrix | /linear-algebra/definitions#zero_matrix
 builton: Diagonal matrix | /linear-algebra/definitions#diagonal_matrix

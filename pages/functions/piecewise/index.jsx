@@ -1002,6 +1002,8 @@ const hubMeta = {
 const fm_obj7Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Function and boundary","features":[{"id":"c1","name":"Left limit (x → c⁻)","type":"text"},{"id":"c2","name":"Right limit (x → c⁺)","type":"text"},{"id":"c3","name":"f(c)","type":"text"},{"id":"c4","name":"Continuous at c?","type":"verdict"}],"items":[{"id":"r1","name":"x² (x ≤ 2), 4x − 4 (x > 2); at c = 2","values":{"c1":"4","c2":"4","c3":"4","c4":"yes"}},{"id":"r2","name":"x + 1 (x < 3), 2x − 3 (x ≥ 3); at c = 3","values":{"c1":"4","c2":"3","c3":"3","c4":"no"}}]};
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
+import { withFactWidgets } from '@/app/components/page-components/learning-widgets/fact-widget/placeFacts'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
 
 // FeatureMatrix 2026-11-14: replaces the table summaryTable ("Workflow Summary"); converted from the table's own cells.
 const fm_summaryTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Task","features":[{"id":"c1","name":"What to do","type":"text"},{"id":"c2","name":"Watch out for","type":"text"}],"items":[{"id":"r1","name":"Evaluate at a specific input","values":{"c1":"identify which condition the input satisfies; apply that formula only","c2":"boundary points — the inequality symbols decide which piece owns the boundary"}},{"id":"r2","name":"Graph the function","values":{"c1":"graph each piece on its interval and combine","c2":"use solid dots for included endpoints, open dots for excluded"}},{"id":"r3","name":"Find the domain","values":{"c1":"take the union of the intervals stated by the conditions","c2":"also check each formula's natural restrictions (denominators, square roots, logs)"}},{"id":"r4","name":"Find the range","values":{"c1":"find the outputs of each piece on its interval, then take the union","c2":"gaps in the range can appear if no piece covers some y-values"}},{"id":"r5","name":"Check continuity at a boundary c","values":{"c1":"compute left limit, right limit, and f(c)","c2":"all three must agree — any mismatch is a discontinuity"}}]};
@@ -1034,6 +1036,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageFactData } = await import('@/app/utils/getPageFacts.mjs')
+  const { pageFactData } = await getPageFactData('/functions/piecewise')
 
   const keyWords=[
     'piecewise functions',
@@ -1415,12 +1419,7 @@ The domain is determined by both the stated conditions and the natural restricti
 
   obj6: {
     title: `Range of Piecewise Functions`,
-    content: `@academic[fact,id:piecewise-range-is-union:The range of a piecewise function
-One might read the range off the formulas of the pieces alone. But each piece is used only on its own interval. It contributes its values on that interval, and the range of the whole function collects these sets.
----
-builton: Piecewise function | /functions/definitions#piecewise_function
-builton: Range | /functions/definitions#range
-summary: The range is the union of the ranges of the pieces.]@
+    content: `@fact[piecewise-range-is-union]@
 
 @academic[example:Example
 For $f(x) = \\begin{cases} 2 & \\text{if } x < 0 \\\\ x + 1 & \\text{if } x \\geq 0 \\end{cases}$:
@@ -1947,6 +1946,7 @@ const faqQuestions = {
 
    return {
       props:{
+        pageFactData,
     writePiecewiseSteps,
     graphPiecewiseSteps,
     pitfallData,
@@ -1973,7 +1973,9 @@ const faqQuestions = {
     }
    }
 
-export default function PiecewisePage({ writePiecewiseSteps, graphPiecewiseSteps, pitfallData,
+const FACT_COMPONENTS = { FunctionGraph }
+
+export default function PiecewisePage({ pageFactData, writePiecewiseSteps, graphPiecewiseSteps, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -2311,6 +2313,8 @@ $$f(x) = \\begin{cases} x + 1 & \\text{if } x < 0 \\\\ x^2 & \\text{if } x \\geq
     },
 ]
 
+  const factSections = withFactWidgets(genericSections, pageFactData, FACT_COMPONENTS)
+
   return (
    <>
    <Head>
@@ -2363,7 +2367,7 @@ $$f(x) = \\begin{cases} x + 1 & \\text{if } x < 0 \\\\ x^2 & \\text{if } x \\geq
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Piecewise Functions</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={factSections}
     showSecondaryNav={true}
          secondaryNavMode="siblings"  // or "children"
          secondaryNavTitle="More in this Section"
@@ -2390,7 +2394,7 @@ $$f(x) = \\begin{cases} x + 1 & \\text{if } x < 0 \\\\ x^2 & \\text{if } x \\geq
      variant="light"
    />
    <br/>
-   <Sections sections={genericSections.slice(1)}/>
+   <Sections sections={factSections.slice(1)}/>
    <br/>
    <br/>
    <br/>

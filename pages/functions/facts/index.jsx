@@ -7,6 +7,7 @@ import '@/pages/pages.css'
 import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb'
 import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import FactsHub from '@/app/components/page-components/facts/FactsHub'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
 import { processContent } from '@/app/utils/contentProcessor'
 
 const hubMeta = {
@@ -16,7 +17,7 @@ const hubMeta = {
 
 const SITE = 'https://www.learnmathclass.com'
 
-const FACT_COMPONENTS = {}
+const FACT_COMPONENTS = { FunctionGraph }
 
 const HUB_INDEXED = false
 
@@ -92,7 +93,7 @@ export default function FunctionsFactsPage({ data, seoData, schemas }) {
       <OperaSidebar side="right" sidebarWidth="45px" panelWidth="200px" iconColor="white" panelBackgroundColor="#f2f2f2" />
       <Breadcrumb />
       <br />
-      <div style={{ maxWidth: '1180px', margin: '0 auto', padding: '0 20px 80px', color: '#1f2937' }}>
+      <div style={{ maxWidth: '1180px', margin: '0 auto', padding: '0 65px 80px 20px', color: '#1f2937' }}>
         <h1 style={{ fontSize: '32px', lineHeight: 1.2, margin: '0 0 10px' }}>Functions Facts</h1>
         <p style={{ fontSize: '16.5px', lineHeight: 1.6, margin: '0 0 18px', maxWidth: '820px' }}>{processContent(intro)}</p>
         <FactsHub data={data} components={FACT_COMPONENTS} />

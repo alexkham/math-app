@@ -1267,8 +1267,11 @@ import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
 import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
 import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
 import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import { withFactWidgets } from '@/app/components/page-components/learning-widgets/fact-widget/placeFacts'
 
 export async function getStaticProps(){
+  const { getPageFactData } = await import('@/app/utils/getPageFacts.mjs')
+  const { pageFactData } = await getPageFactData('/functions/arithmetic')
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageTheorems } = await getPageRuleData('/functions/arithmetic')
 
@@ -2059,12 +2062,7 @@ Removing $x = -3$ as well, because $f(-3) = 0$, throws away a valid input: $\\fr
 
 The three intervals cover every real number except the two zeros of the denominator. At those two inputs the numerator is not zero, since $f(2) = 5$ and $f(-2) = 1$, so the graph of $f/g$ has vertical asymptotes at $x = 2$ and $x = -2$ rather than holes. At every other input both outputs exist and the denominator is nonzero, so the quotient has a value there.
 
-@academic[fact,id:quotient-keeps-domain-exclusions:Simplifying a quotient keeps its exclusions
-After cancelling, $\\frac{x^2 - 1}{x - 1}$ and $x + 1$ look like the same function. They agree at every input except $x = 1$, where the quotient is not defined: its domain was fixed before the simplification. The graph of the quotient is the line $y = x + 1$ with a hole at $(1, 2)$.
----
-builton: Domain | /functions/definitions#domain
-summary: Cancelling a factor does not bring back the excluded inputs.
-===
+@fact[quotient-keeps-domain-exclusions
 The quotient $\\dfrac{x^2 - 1}{x - 1} = x + 1$ simplifies, but the domain still excludes $x = 1$. The [graph](!/functions/graphs) has a hole at $(1, 2)$.]@
 
 The table below collects the domain rule for each of the four operations, making the quotient's extra restriction visible at a glance.`,
@@ -2484,6 +2482,7 @@ const faqQuestions = {
   }
    return {
       props:{
+        pageFactData,
         pageTheorems,
     gsFigures,
     formulaSummaryData,
@@ -2516,7 +2515,9 @@ const compareTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold:
 
 const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
 
-export default function ArithmeticPage({ pageTheorems,  gsFigures, formulaSummaryData, pitfallData,arithmeticVsComposition, functionArithTree, quotientReduceSteps,
+const FACT_COMPONENTS = { FunctionGraph }
+
+export default function ArithmeticPage({ pageFactData, pageTheorems,  gsFigures, formulaSummaryData, pitfallData,arithmeticVsComposition, functionArithTree, quotientReduceSteps,
   seoData,
   sectionsContent,
   introContent,
@@ -2900,6 +2901,8 @@ export default function ArithmeticPage({ pageTheorems,  gsFigures, formulaSummar
     },
 ]
 
+  const factSections = withFactWidgets(genericSections, pageFactData, FACT_COMPONENTS)
+
   return (
    <>
    <Head>
@@ -2954,7 +2957,7 @@ export default function ArithmeticPage({ pageTheorems,  gsFigures, formulaSummar
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Function Arithmetic</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={factSections}
     showSecondaryNav={true}
          secondaryNavMode="siblings"  // or "children"
          secondaryNavTitle="More in this Section"
@@ -2981,7 +2984,7 @@ export default function ArithmeticPage({ pageTheorems,  gsFigures, formulaSummar
      variant="light"
    />
    <br/>
-   <Sections sections={genericSections.slice(1)}/>
+   <Sections sections={factSections.slice(1)}/>
    <br/>
    <br/>
    <br/>

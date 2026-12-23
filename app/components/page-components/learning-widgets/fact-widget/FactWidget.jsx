@@ -16,12 +16,21 @@
 //   />
 //
 // Props (all optional except title)
+//   layout 'aside': a side remark — `lead` (the lesson text) on the left, the fact on the right
 //   layout       'tabs' (A) | 'side' (B) | 'rail' (C) | 'compact' (D) | 'expanded' (E). Default 'tabs'.
 //   id           anchor id; default factSlug(title)
 //   title        the claim (string with $math$, or element)
 //   surprise     the line under the claim
 //   tags         chip labels
-//   badge        show the FACT badge (default true)
+//   label        the badge text: what this block is (default 'Fact'). Any text: 'Remark', 'Note', 'Did you know'…
+//                '' hides the badge, like badge={false}
+//   icon         the icon in the badge: true (default) the bulb, false none, or any element
+//   badge        show the badge (default true)
+//
+// Data mode: <FactWidget id="…" data={pageFactData} components={{ … }} />
+//   The content comes from the facts data file through getPageFactData (app/utils/getPageFacts.mjs).
+//   Props written on the element (layout, label, lead, …) override the record.
+//   `components` maps names to components for pictures the record names.
 //   lead         text that leads to the fact
 //   example      a worked example; its own step in 'rail', after the lead elsewhere
 //   bridge       a short line between the lead and the fact ('tabs')
@@ -53,6 +62,7 @@ import { mediaActionLabel, resolveMedia } from '../shared/mediaUtils';
 import { has, rich, resolveLinks, Links } from '../shared/parts';
 import { FACT_WIDGET_CSS } from './factWidgetStyles';
 import StylesOnce from '../shared/StylesOnce';
+import { useAnchorSettle } from '../shared/useAnchorSettle';
 
 // The media button is red only for a video (YouTube or a video file).
 // For an image, a page or a component it takes the site blue.
@@ -66,11 +76,16 @@ const cleanLinkList = (list) => (Array.isArray(list) ? list : [])
 
 /* ───────────── shared parts ───────────── */
 
-const FactTags = ({ tags, badge }) => {
+const FactTags = ({ tags, badge, icon = null }) => {
   if (!badge && !tags.length) return null;
   return (
     <div className="fw-tags">
-      {badge && <span className="fw-badge">FACT</span>}
+      {badge && (
+        <span className="fw-badge">
+          {icon && <span className="fw-badge-ic" aria-hidden="true">{icon}</span>}
+          {badge}
+        </span>
+      )}
       {tags.map((t) => <span key={t} className="fw-chip">{rich(t)}</span>)}
     </div>
   );
@@ -180,7 +195,7 @@ const TabsLayout = ({ f, media, links, onExpand }) => {
 
       <div className={`fw-a-fact fw-block ${media && !isTall ? 'is-wide' : ''} ${hasLead ? '' : 'is-first'}`}>
         <div className="fw-a-text">
-          <FactTags tags={f.tags} badge={f.badge} />
+          <FactTags tags={f.tags} badge={f.badge} icon={f.icon} />
           <FactClaim f={f} />
         </div>
         {media && (
@@ -215,6 +230,46 @@ const TabsLayout = ({ f, media, links, onExpand }) => {
   );
 };
 
+/* ───────────── F: aside — a side remark on the right of lesson text ───────────── */
+
+// `lead` is the lesson text the remark belongs to: it sits on the left, the fact on the right,
+// both in one light gray block. Without `lead` the card stands alone at full width.
+const AsideLayout = ({ f, media, links, onExpand }) => {
+  const inner = { ...f, details: [...(has(f.example) ? [{ label: 'Example', content: f.example }] : []), ...f.details] };
+  const hasWhy = has(inner.why) || inner.details.length > 0;
+  // The media stays folded, so the remark keeps the height of a remark.
+  const [showMedia, setShowMedia] = useState(false);
+  return (
+    <div className={`fw-r ${has(f.lead) ? '' : 'no-text'}`}>
+      {has(f.lead) && <div className="fw-r-text">{rich(f.lead)}</div>}
+      <aside className="fw-r-card">
+        <FactTags tags={f.tags} badge={f.badge} icon={f.icon} />
+        <FactClaim f={f} />
+        {hasWhy && (
+          <div className="fw-r-why">
+            <FactWhy f={inner} mode="collapsible" showWhyLabel={false} />
+          </div>
+        )}
+        {media && (
+          <div className="fw-r-media">
+            <button
+              type="button"
+              className={`fw-de-btn ${isVideoMedia(media) ? 'is-watch' : 'is-media'}`}
+              aria-expanded={showMedia}
+              onClick={() => setShowMedia((v) => !v)}
+            >
+              <i />{showMedia ? 'Hide' : (media.duration ? `${f.mediaLabel} · ${media.duration}` : f.mediaLabel)}
+            </button>
+            {showMedia && <div style={{ marginTop: '10px' }}><MediaView media={media} onExpand={onExpand} autoPlay={isVideoMedia(media)} /></div>}
+          </div>
+        )}
+        {links.length > 0 && <div className="fw-r-links"><Links links={links} variant="pills" /></div>}
+        <FactFooter f={f} />
+      </aside>
+    </div>
+  );
+};
+
 /* ───────────── B: side column ───────────── */
 
 const SideLayout = ({ f, media, links, onExpand }) => {
@@ -227,7 +282,7 @@ const SideLayout = ({ f, media, links, onExpand }) => {
       <div className="fw-b-main">
         <LeadBlock f={f} className="fw-b-lead" />
         <div className="fw-block">
-          <FactTags tags={f.tags} badge={f.badge} />
+          <FactTags tags={f.tags} badge={f.badge} icon={f.icon} />
           <FactClaim f={f} />
         </div>
         {media && !isTall && (
@@ -294,7 +349,7 @@ const RailLayout = ({ f, media, links, onExpand }) => {
         <div className="fw-c-fact fw-block">
           <div className="fw-c-factrow">
             <div>
-              <FactTags tags={f.tags} badge={f.badge} />
+              <FactTags tags={f.tags} badge={f.badge} icon={f.icon} />
               <FactClaim f={f} />
             </div>
             {media && (
@@ -356,7 +411,7 @@ const CompactLayout = ({ f, media, links, onExpand }) => {
         <div className="fw-de-bar">
           <span className="fw-de-bulb"><IconBulb /></span>
           <h3 className="fw-de-claim">
-            <span className="fw-de-kick">Fact</span>
+            {f.badge && <span className="fw-de-kick">{f.badge}</span>}
             {rich(f.title)}
           </h3>
           {hasDrawer && (
@@ -406,7 +461,7 @@ const CompactLayout = ({ f, media, links, onExpand }) => {
 const ExpandedLayout = ({ f, media, links, onExpand }) => {
   const isTall = media && media.shape === 'tall';
   const hasBody = has(f.surprise) || has(f.why) || f.details.length > 0;
-  const kicker = ['Fact', ...f.tags].join(' · ');
+  const kicker = [f.badge, ...f.tags].filter(Boolean).join(' · ');
 
   return (
     <>
@@ -468,15 +523,18 @@ const LAYOUTS = {
   rail: RailLayout,
   compact: CompactLayout,
   expanded: ExpandedLayout,
+  aside: AsideLayout,
 };
 
-const FactWidget = ({
+const FactWidgetView = ({
   layout = 'tabs',
   id,
   title,
   surprise = null,
   tags = [],
   badge = true,
+  label = 'Fact',
+  icon = true,
   lead = null,
   example = null,
   bridge = null,
@@ -504,13 +562,16 @@ const FactWidget = ({
   const resolvedLinks = useMemo(() => resolveLinks(links || {}, m), [links, m]);
 
   const anchor = id || factSlug(typeof title === 'string' ? title : '');
+  // A link to this fact (#id) lands on it, also when the page above is still loading.
+  useAnchorSettle(anchor);
   const Layout = LAYOUTS[layout] || TabsLayout;
 
   const f = {
     title,
     surprise,
     tags: (Array.isArray(tags) ? tags : []).filter(has),
-    badge,
+    badge: badge && has(label) ? label : '',
+    icon: icon === true ? <IconBulb /> : (icon || null),
     lead,
     example,
     bridge,
@@ -537,12 +598,45 @@ const FactWidget = ({
           onClose={closeModal}
           media={m}
           title={rich(title)}
+          kicker={has(label) ? label : ''}
           links={linksNode}
           embed={embed}
         />
       )}
     </section>
   );
+};
+
+// { component: 'Name', props, caption } in a record → the element, through the `components` map.
+const isRef = (x) => Boolean(x) && typeof x === 'object' && !React.isValidElement(x) && typeof x.component === 'string';
+const toElement = (ref, components) => {
+  const Comp = components[ref.component];
+  return Comp ? <Comp {...(ref.props || {})} /> : null;
+};
+
+const Missing = ({ id }) => (process.env.NODE_ENV === 'production' ? null : (
+  <div style={{ margin: '20px 0', padding: '8px 12px', border: '1px dashed #b91c1c', borderRadius: 8, color: '#b91c1c', fontSize: 13 }}>
+    FactWidget &quot;{id}&quot;: no data. Check the id in the facts data file and pass data={'{pageFactData}'}.
+  </div>
+));
+
+// With `data`, the record of `id` supplies the props; props on the element win.
+const FactWidget = ({ data = null, components = {}, ...own }) => {
+  if (!data || !own.id) return <FactWidgetView {...own} />;
+  const record = data[own.id];
+  if (!record || record.missing) return <Missing id={own.id} />;
+
+  const props = { ...record, ...own };
+  if (isRef(props.media)) {
+    const el = toElement(props.media, components);
+    props.media = el ? { content: el, caption: props.media.caption, title: props.media.title } : null;
+  }
+  if (Array.isArray(props.details)) {
+    props.details = props.details
+      .map((d) => (isRef(d.content) ? { ...d, content: toElement(d.content, components) } : d))
+      .filter((d) => d.content);
+  }
+  return <FactWidgetView {...props} />;
 };
 
 export default FactWidget;

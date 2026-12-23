@@ -1545,6 +1545,9 @@ import FormulaSheet from '@/app/components/infographics/FormulaSheet/FormulaShee
 import LessonLinks from '@/app/components/graph-studio/pages/LessonLinks.jsx'
 import { GraphSliders } from '@/app/components/graph-studio/lesson'
 import { scenePicture } from '@/app/components/graph-studio/lesson-build'
+import { withFactWidgets } from '@/app/components/page-components/learning-widgets/fact-widget/placeFacts'
+import FactWidget from '@/app/components/page-components/learning-widgets/fact-widget/FactWidget'
+import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
 
 // FeatureMatrix 2026-11-14: replaces the table obj12Table ("Effect on Domain and Range"); converted from the table's own cells.
 const fm_obj12Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Transformation","features":[{"id":"c1","name":"Effect on domain","type":"text"},{"id":"c2","name":"Effect on range","type":"text"}],"items":[{"id":"r1","name":"Vertical shift + k","values":{"c1":"unchanged","c2":"[a, b] → [a + k, b + k]"}},{"id":"r2","name":"Horizontal shift − h","values":{"c1":"[a, b] → [a + h, b + h]","c2":"unchanged"}},{"id":"r3","name":"Vertical scale by a","values":{"c1":"unchanged","c2":"[m, M] → [am, aM] (or [aM, am] if a < 0)"}},{"id":"r4","name":"Horizontal scale by b","values":{"c1":"[p, q] → [p⁄b, q⁄b] (or reversed if b < 0)","c2":"unchanged"}},{"id":"r5","name":"Vertical reflection","values":{"c1":"unchanged","c2":"[a, b] → [−b, −a]"}},{"id":"r6","name":"Horizontal reflection","values":{"c1":"[a, b] → [−b, −a]","c2":"unchanged"}}]};
@@ -1571,6 +1574,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getPageFactData } = await import('@/app/utils/getPageFacts.mjs')
+  const { pageFactData } = await getPageFactData('/functions/transformations')
 
   const keyWords=[
     'function transformations',
@@ -3011,6 +3016,7 @@ const faqQuestions = {
   }
    return {
       props:{
+        pageFactData,
     gsFigures,
     transformOrderSteps,
     fromTransformedGraphSteps,
@@ -3037,7 +3043,9 @@ const faqQuestions = {
     }
    }
 
-export default function TransformationsPage({ gsFigures, transformOrderSteps, fromTransformedGraphSteps, formulaSummaryData, pitfallData,
+const FACT_COMPONENTS = { FunctionGraph }
+
+export default function TransformationsPage({ pageFactData, gsFigures, transformOrderSteps, fromTransformedGraphSteps, formulaSummaryData, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -3080,11 +3088,7 @@ export default function TransformationsPage({ gsFigures, transformOrderSteps, fr
         content: [
           `For $x^2 + 3$, each output is the old output plus $3$, so every point rises by $3$. For $(x - 3)^2$, the new function at $x$ does what the old one did at $x - 3$, so each old value turns up $3$ units further right. A change outside the function acts on outputs; a change inside acts on inputs.`,
           `These transformations arise from modifying the function's equation.`,
-          `@academic[fact,id:outside-vertical-inside-horizontal:Outside changes are vertical, inside changes are horizontal
-Adding $3$ seems to move a graph the same way wherever the $3$ is written. But $f(x) + 3$ changes the outputs, so the graph moves up, while $f(x + 3)$ changes which input is used, so the graph moves sideways, to the left.
----
-builton: Transformation | /functions/definitions#transformation
-summary: Operations on $f(x)$ move the graph vertically; operations on $x$ move it horizontally.]@`,
+          <FactWidget key="fact-outside-vertical-inside-horizontal" id="outside-vertical-inside-horizontal" data={pageFactData} components={FACT_COMPONENTS} layout="expanded" />,
         ],
       },
       {
@@ -3397,6 +3401,8 @@ $$g(x) = a \\cdot f(b(x - h)) + k$$
     },
 ]
 
+  const factSections = withFactWidgets(genericSections, pageFactData, FACT_COMPONENTS)
+
   return (
    <>
    <Head>
@@ -3445,7 +3451,7 @@ $$g(x) = a \\cdot f(b(x - h)) + k$$
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Transformations</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={factSections}
     showSecondaryNav={true}
          secondaryNavMode="siblings"  // or "children"
          secondaryNavTitle="More in this Section"
@@ -3472,7 +3478,7 @@ $$g(x) = a \\cdot f(b(x - h)) + k$$
      variant="light"
    />
    <br/>
-   <Sections sections={genericSections.slice(1)}/>
+   <Sections sections={factSections.slice(1)}/>
    <br/>
    <br/>
    <br/>

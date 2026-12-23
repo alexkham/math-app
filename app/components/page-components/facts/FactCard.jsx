@@ -137,14 +137,14 @@ const splitSurprise = (surprise, explanation) => {
 const FactCard = ({ fact, bridgeLabels = {}, components = {}, topic = null, onTopic = null, onJump = null, hit = false, videoDisplay = 'button' }) => {
   const {
     id, name, bridges = [], details = '', visual = null, detailsLabel = 'Explanation',
-    picture = null, example = '', tabs = [], media = null, builtOn = [], rules = [], similar = [], lesson = null,
+    picture = null, example = '', tabs = [], media = null, builtOn = [], rules = [], methods = [], similar = [], lesson = null,
   } = fact;
   const { surprise, explanation } = splitSurprise(fact.surprise, fact.explanation);
   const [copied, setCopied] = useState(false);
   const visuals = asList(visual).filter((v) => v && components[v.component]);
   const pictures = asList(picture).filter((v) => v && components[v.component]);
   const hasDetails = Boolean(details) || visuals.length > 0;
-  const hasLinks = builtOn.length > 0 || rules.length > 0 || similar.length > 0 || Boolean(lesson);
+  const hasLinks = builtOn.length > 0 || rules.length > 0 || methods.length > 0 || similar.length > 0 || Boolean(lesson);
 
   const copyLink = () => {
     const url = `${window.location.origin}${window.location.pathname}#${id}`;
@@ -260,6 +260,7 @@ const FactCard = ({ fact, bridgeLabels = {}, components = {}, topic = null, onTo
           )}
           <LinkRow label="Related definitions" items={builtOn} />
           <LinkRow label="Related rules" items={rules} />
+          <LinkRow label="Related methods" items={methods} />
           <LinkRow label="Similar" items={similar} onJump={onJump} />
         </div>
       )}

@@ -29,7 +29,7 @@ function InfoBox(props) {
 const inlineLink = { color: CLEAN.accent, textDecoration: 'none', borderBottom: `1px dotted ${CLEAN.tintBorder}` };
 
 export default function MethodTOC(props) {
-  const { sections = [], builtOn = [], back, stickyTop = 90 } = props;
+  const { sections = [], builtOn = [], facts = [], back, stickyTop = 90 } = props;
   const [activeId, setActiveId] = useState(sections[0]?.id);
 
   useEffect(() => {
@@ -85,6 +85,19 @@ export default function MethodTOC(props) {
       {builtOn.length > 0 && (
         <InfoBox title="Built on">
           {builtOn.map((link, index) => (
+            <React.Fragment key={link.url}>
+              {index > 0 && ' · '}
+              <a href={link.url} style={inlineLink}>
+                {link.label}
+              </a>
+            </React.Fragment>
+          ))}
+        </InfoBox>
+      )}
+
+      {facts.length > 0 && (
+        <InfoBox title="Related facts">
+          {facts.map((link, index) => (
             <React.Fragment key={link.url}>
               {index > 0 && ' · '}
               <a href={link.url} style={inlineLink}>

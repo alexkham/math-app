@@ -16,7 +16,18 @@ export const FACT_WIDGET_CSS = `
 
 /* ── shared parts ── */
 .fw-tags { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
-.fw-badge { font-size: 11px; font-weight: 800; letter-spacing: .08em; color: #fff; background: ${C.main}; border-radius: 5px; padding: 1px 8px; }
+.fw-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: ${C.main}; border-radius: 5px; padding: 2px 8px; }
+.fw-badge-ic { display: inline-flex; }
+.fw-badge-ic svg { width: 12px; height: 12px; }
+.fw-r { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 40%); gap: 22px; align-items: start; background: #f3f4f6; border-radius: 12px; padding: 18px 20px; }
+.fw-r.no-text { display: block; background: none; padding: 0; }
+.fw-r-text > *:first-child { margin-top: 0; }
+.fw-r-card { background: ${C.bg}; border: 1px solid ${C.soft}; border-left: 4px solid ${C.main}; border-radius: 10px; padding: 14px 16px; font-size: .95rem; }
+.fw-r-card .fw-claim { font-size: 1.05rem; }
+.fw-r-why { margin-top: 10px; }
+.fw-r-media { margin-top: 12px; }
+.fw-r-links { margin-top: 12px; }
+@media (max-width: 760px) { .fw-r { grid-template-columns: minmax(0, 1fr); } }
 .fw-chip { font-size: 11.5px; font-weight: 600; color: ${C.title}; background: ${C.soft}; border-radius: 999px; padding: 2px 10px; }
 .fw-claim { margin: 0 0 6px; font-size: 1.15rem; line-height: 1.35; font-weight: 700; color: ${C.title}; }
 .fw-surprise { margin: 0; font-style: italic; color: #6b7280; font-size: .95rem; }

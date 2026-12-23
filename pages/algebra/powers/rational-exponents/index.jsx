@@ -367,7 +367,7 @@ Writing $(-16)^{1/4} = -2$ fails the check: $(-2)^4 = 16$, not $-16$. No real nu
 Odd roots carry no such restriction. The expression $(-8)^{1/3} = \\sqrt[3]{-8} = -2$, because $(-2)^3 = -8$. Odd roots of negative numbers are negative, and the computation proceeds without difficulty.
 
 @academic[fact,id:rational-exponent-domain:The domain of a rational power
-$x^{2/6}$ and $x^{1/3}$ look like they could have different domains. Write $\\frac{m}{n}$ in lowest terms. An odd $n$ is an odd root, defined for every real base; an even $n$ is an even root, defined only for $a \\geq 0$. Lowest terms matter: $\\frac{2}{6} = \\frac{1}{3}$ allows negative bases.
+$x^{2/6}$ and $x^{1/3}$ look like they could have different domains. Write $\\frac{m}{n}$ in lowest terms. An odd $n$ is an odd root, defined for every real base (except $0$ when the exponent is negative); an even $n$ is an even root, defined only for $a \\geq 0$. Lowest terms matter: $\\frac{2}{6} = \\frac{1}{3}$ allows negative bases.
 ---
 builton: Rational exponent | /algebra/definitions#rational_exponent
 summary: Lowest-terms denominator even ⟹ $a \\geq 0$.]@

@@ -2216,7 +2216,7 @@ The solution is $x_1 = -23/(-15) = 23/15$, $x_2 = 1/(-15) = -1/15$, $x_3 = -26/(
           `## Theoretical Significance
 
 @academic[fact,id:cramer-rational:Each solution component is a rational function of the data
-Solving a system looks like a process, not a formula. By Cramer's rule each $x_k$ is one determinant divided by another, and a determinant is built from the entries by additions and multiplications alone. So the solution is reached with the four operations of arithmetic: no roots and no limits can appear.
+Solving a system looks like a process, not a formula. For a square system with $\\det A \\neq 0$, Cramer's rule gives each $x_k$ as one determinant divided by another, and a determinant is built from the entries by additions and multiplications alone. So the solution is reached with the four operations of arithmetic: no roots and no limits can appear.
 ---
 builton: Cramer's rule | /linear-algebra/definitions#cramers_rule
 builton: Determinant | /linear-algebra/definitions#determinant

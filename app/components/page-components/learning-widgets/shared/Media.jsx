@@ -12,6 +12,10 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { processContent } from '@/app/utils/contentProcessor';
+
+// A caption is text with math, like the other text of the widgets.
+const caption = (c) => (typeof c === 'string' ? processContent(c) : c);
 import {
   EMBED_WIDTHS, canEmbed, copyText, embedCode, isFullscreen, isPlayable, loadYouTubeApi, mediaNoun,
   mediaTag, parseTime, posterUrls, shareUrl, toggleFullscreen, youtubeSrc,
@@ -339,7 +343,7 @@ export const MediaView = ({
           </span>
         )}
       </div>
-      {showCaption && media.caption && <figcaption className="fw-media-caption">{media.caption}</figcaption>}
+      {showCaption && media.caption && <figcaption className="fw-media-caption">{caption(media.caption)}</figcaption>}
     </figure>
   );
 };
@@ -513,7 +517,7 @@ export const MediaModal = ({
     <>
       <div className="fw-vm-kick">{kicker}</div>
       {title && <h3 className="fw-vm-claim">{title}</h3>}
-      {media.caption && <p style={{ margin: 0, fontSize: '14px', color: '#94a3b8' }}>{media.caption}</p>}
+      {media.caption && <p style={{ margin: 0, fontSize: '14px', color: '#94a3b8' }}>{caption(media.caption)}</p>}
       {links}
     </>
   ) : null;

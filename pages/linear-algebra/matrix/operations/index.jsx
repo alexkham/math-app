@@ -3951,7 +3951,7 @@ similar: $AB$ and $BA$ can both exist and have different sizes | #ab-ba-sizes
 The rule is checked separately for each order. With $A$ of size $3 \\times 2$ and $B$ of size $2 \\times 6$, the product $AB$ exists, but $BA$ would have to pair the $6$ columns of $B$ with the $3$ rows of $A$, so it does not.]@
 
 @academic[fact,id:ab-ba-sizes:$AB$ and $BA$ can both exist and have different sizes
-Both orders exist only when $A$ is $m \\times n$ and $B$ is $n \\times m$. Even then $AB$ is $m \\times m$ and $BA$ is $n \\times n$: for $A$ of size $3 \\times 2$ and $B$ of size $2 \\times 3$, one product is $3 \\times 3$ and the other $2 \\times 2$. They cannot be equal, so the question of commuting does not even come up.
+Both orders exist only when $A$ is $m \\times n$ and $B$ is $n \\times m$. Even then $AB$ is $m \\times m$ and $BA$ is $n \\times n$: for $A$ of size $3 \\times 2$ and $B$ of size $2 \\times 3$, one product is $3 \\times 3$ and the other $2 \\times 2$. When $m \\neq n$ they cannot be equal, so the question of commuting does not even come up.
 ---
 builton: Conformability | /linear-algebra/definitions#conformability
 similar: $AB \\neq BA$ in general, even for square matrices of the same size | /linear-algebra/matrix/operations#ab-ne-ba

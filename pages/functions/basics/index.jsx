@@ -943,8 +943,11 @@ import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
 import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
 import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
 import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import { withFactWidgets } from '@/app/components/page-components/learning-widgets/fact-widget/placeFacts'
 
 export async function getStaticProps(){
+  const { getPageFactData } = await import('@/app/utils/getPageFacts.mjs')
+  const { pageFactData } = await getPageFactData('/functions/basics')
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageTheorems } = await getPageRuleData('/functions/basics')
 
@@ -1422,11 +1425,7 @@ The zeros of a function are the input values where the output equals zero — th
 
 The $y$-intercept is the output when the input is zero, namely $f(0)$. On a graph, this is the point where the curve crosses the vertical axis.
 
-@academic[fact,id:function-may-lack-y-intercept:A function may have no y-intercept
-Every graph seems to cross the vertical axis somewhere. But the $y$-intercept is the point $(0, f(0))$, and it exists only when $0$ is in the domain. $f(x) = 1/x$ and $f(x) = \\sqrt{x - 1}$ have none.
----
-builton: Domain | /functions/definitions#domain
-summary: No $y$-intercept when $0$ is not in the domain.]@
+@fact[function-may-lack-y-intercept]@
 
 @academic[pitfall,aside:true,width:35%:Confusing zeros with the y-intercept
 Answering "find the zeros of $f(x) = x^2 - 5x + 6$" with $f(0) = 6$ finds the $y$-intercept instead. The zeros solve $f(x) = 0$: $(x - 2)(x - 3) = 0$, so $x = 2$ and $x = 3$.
@@ -1768,6 +1767,7 @@ const faqQuestions = {
   }
    return {
       props:{
+        pageFactData,
         pageTheorems,
     gsFigures,
     pitfallData,
@@ -1798,7 +1798,9 @@ const faqQuestions = {
 
 const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
 
-export default function FunctionsBasicsPage({ pageTheorems,  gsFigures, pitfallData,functionTopicsOutline, representationTree, 
+const FACT_COMPONENTS = { FunctionGraph }
+
+export default function FunctionsBasicsPage({ pageFactData, pageTheorems,  gsFigures, pitfallData,functionTopicsOutline, representationTree, 
   seoData,
   sectionsContent,
   introContent,
@@ -2093,6 +2095,8 @@ export default function FunctionsBasicsPage({ pageTheorems,  gsFigures, pitfallD
     },
 ]
 
+  const factSections = withFactWidgets(genericSections, pageFactData, FACT_COMPONENTS)
+
   return (
    <>
    <Head>
@@ -2147,7 +2151,7 @@ export default function FunctionsBasicsPage({ pageTheorems,  gsFigures, pitfallD
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Functions Basics: Definition, Notation, and Representations</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={factSections}
     showSecondaryNav={true}
          secondaryNavMode="siblings"  // or "children"
          secondaryNavTitle="More in this Section"
@@ -2174,7 +2178,7 @@ export default function FunctionsBasicsPage({ pageTheorems,  gsFigures, pitfallD
      variant="light"
    />
    <br/>
-   <Sections sections={genericSections.slice(1)}/>
+   <Sections sections={factSections.slice(1)}/>
    <br/>
    <br/>
    <br/>

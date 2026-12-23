@@ -64,6 +64,7 @@ export default function MethodPage(props) {
         <MethodTOC
           sections={tocSections.map((section) => ({ id: section.id, title: section.title }))}
           builtOn={page.builtOn || []}
+          facts={page.facts || []}
           back={{ label: `All ${hub.hubLabel || 'methods'}`, url: hub.hubPath }}
         />
       </div>

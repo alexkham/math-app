@@ -1695,8 +1695,11 @@ import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
 import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
 import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
 import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
+import { withFactWidgets } from '@/app/components/page-components/learning-widgets/fact-widget/placeFacts'
 
 export async function getStaticProps(){
+  const { getPageFactData } = await import('@/app/utils/getPageFacts.mjs')
+  const { pageFactData } = await getPageFactData('/functions/families')
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageTheorems } = await getPageRuleData('/functions/families')
 
@@ -2704,10 +2707,7 @@ Transformations shift the starting point. For $f(x) = \\sqrt{x - h} + k$, the gr
 
 Unlike the square root, the cube root accepts negative inputs.
 
-@academic[fact,id:every-real-has-cube-root:Every real number has a cube root
-Negative numbers have no real square roots, so cube roots seem to have the same problem. But a cube keeps the sign: $(-2)^3 = -8$. The function $y^3$ is increasing and takes every real value, so each real number is the cube of exactly one real number.
----
-summary: $\\sqrt[3]{x}$ is defined for every real $x$.]@
+@fact[every-real-has-cube-root]@
 
 [Domain](!/functions/domain): all real numbers $(-\\infty, \\infty)$.
 
@@ -2807,10 +2807,7 @@ Both functions move a non-integer input to a neighboring integer: the floor to t
 
 Both functions have jump discontinuities at every integer.
 
-@academic[fact,id:floor-ceiling-one-sided-continuity:Floor and ceiling are continuous from one side
-A function with a jump at every integer seems broken on both sides of it. But $\\lfloor x \\rfloor$ equals $n$ already at $x = n$ and stays $n$ just to the right, so the floor is continuous from the right. The ceiling equals $n$ at $x = n$ and just to the left, so it is continuous from the left.
----
-summary: Floor: continuous from the right; ceiling: from the left.]@
+@fact[floor-ceiling-one-sided-continuity]@
 
 Applications include rounding, pricing tiers (postage by weight), and converting continuous quantities to discrete categories. Any situation where values snap to fixed levels suggests a step function model.`,
     before: ``,
@@ -3336,6 +3333,7 @@ const faqQuestions = {
   }
    return {
       props:{
+        pageFactData,
         pageTheorems,
     gsFigures,
     formulaSummaryData,
@@ -3370,7 +3368,9 @@ const hierarchyTheme = { title: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
 const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps }
 
-export default function FamiliesPage({ pageTheorems,  gsFigures, formulaSummaryData, pitfallData,familyOutline, familyGrowthLevels, rationalAsymptoteCases, 
+const FACT_COMPONENTS = { FunctionGraph }
+
+export default function FamiliesPage({ pageFactData, pageTheorems,  gsFigures, formulaSummaryData, pitfallData,familyOutline, familyGrowthLevels, rationalAsymptoteCases, 
   seoData,
   sectionsContent,
   introContent,
@@ -3767,6 +3767,8 @@ export default function FamiliesPage({ pageTheorems,  gsFigures, formulaSummaryD
     },
 ]
 
+  const factSections = withFactWidgets(genericSections, pageFactData, FACT_COMPONENTS)
+
   return (
    <>
    <Head>
@@ -3815,7 +3817,7 @@ export default function FamiliesPage({ pageTheorems,  gsFigures, formulaSummaryD
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Function Families</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={factSections}
     showSecondaryNav={true}
          secondaryNavMode="siblings"  // or "children"
          secondaryNavTitle="More in this Section"
@@ -3842,7 +3844,7 @@ export default function FamiliesPage({ pageTheorems,  gsFigures, formulaSummaryD
      variant="light"
    />
    <br/>
-   <Sections sections={genericSections.slice(1)}/>
+   <Sections sections={factSections.slice(1)}/>
    <br/>
    <br/>
    <br/>
