@@ -13,6 +13,9 @@ import SquareOfSum from '@/app/components/algebra/identities/SquareOfSum'
 import SquareOfDifference from '@/app/components/algebra/identities/SquareOfDifference'
 import SquareOfTrinomial from '@/app/components/algebra/identities/SquareOfTrinomial'
 import DifferenceOfSquares from '@/app/components/algebra/identities/DifferenceOfSquares'
+import CubeOfSum from '@/app/components/algebra/identities/CubeOfSum'
+import ProductOfBinomials from '@/app/components/algebra/identities/ProductOfBinomials'
+import SquareOfMultinomial from '@/app/components/algebra/identities/SquareOfMultinomial'
 import demoUnitFrame from '@/app/components/demo-unit/demoUnitFrame'
 import identityDiagrams from '@/app/components/algebra/identities/identityDiagrams'
 import RelatedTools from '@/app/components/related-tools/RelatedTools'
@@ -28,6 +31,9 @@ export async function getStaticPaths() {
     { params: { view: 'square-of-difference' } },
     { params: { view: 'square-of-trinomial' } },
     { params: { view: 'difference-of-squares' } },
+    { params: { view: 'cube-of-sum' } },
+    { params: { view: 'product-of-binomials' } },
+    { params: { view: 'square-of-multinomial' } },
   ]
 
   return { paths, fallback: false }
@@ -199,7 +205,13 @@ The right panel shows the four written steps. Each step is greyed out until reac
 
         obj8: {
           title: `Related Concepts and Tools`,
-          content: `**Algebraic Identities** — Hub for all four identity visualizers including this one.
+          content: `**Algebraic Identities** — Hub for all seven identity visualizers including this one.
+
+[Square of a Multinomial](!/algebra/visual-tools/identities/square-of-multinomial) — Visual proof of $(a+b+c+d)^2$ for any number of terms, drawn for 2 to 10: an n × n grid of squares and twin pairs.
+
+[Product of Two Binomials](!/algebra/visual-tools/identities/product-of-binomials) — Visual proof of $(a+b)(c+d) = ac + ad + bc + bd$: a rectangle cut into four pieces.
+
+[Cube of a Sum](!/algebra/visual-tools/identities/cube-of-sum) — Visual proof of $(a+b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$: a cube cut into eight blocks.
 
 [Square of a Difference](!/algebra/visual-tools/identities/square-of-difference) — Visual proof of $(a-b)^2 = a^2 - 2ab + b^2$. Same identity family with a sign flip.
 
@@ -384,7 +396,13 @@ The right panel shows the four written steps with the current step highlighted a
 
         obj8: {
           title: `Related Concepts and Tools`,
-          content: `**Algebraic Identities** — Hub for all four identity visualizers.
+          content: `**Algebraic Identities** — Hub for all seven identity visualizers.
+
+[Square of a Multinomial](!/algebra/visual-tools/identities/square-of-multinomial) — Visual proof of $(a+b+c+d)^2$ for any number of terms, drawn for 2 to 10: an n × n grid of squares and twin pairs.
+
+[Product of Two Binomials](!/algebra/visual-tools/identities/product-of-binomials) — Visual proof of $(a+b)(c+d) = ac + ad + bc + bd$: a rectangle cut into four pieces.
+
+[Cube of a Sum](!/algebra/visual-tools/identities/cube-of-sum) — Visual proof of $(a+b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$: a cube cut into eight blocks.
 
 [Square of a Sum](!/algebra/visual-tools/identities/square-of-sum) — Companion proof of $(a+b)^2 = a^2 + 2ab + b^2$. Same form, opposite sign on the middle term.
 
@@ -571,7 +589,13 @@ The right panel lists the four written steps with the current step highlighted.`
 
         obj8: {
           title: `Related Concepts and Tools`,
-          content: `**Algebraic Identities** — Hub for all four identity visualizers.
+          content: `**Algebraic Identities** — Hub for all seven identity visualizers.
+
+[Square of a Multinomial](!/algebra/visual-tools/identities/square-of-multinomial) — Visual proof of $(a+b+c+d)^2$ for any number of terms, drawn for 2 to 10: an n × n grid of squares and twin pairs.
+
+[Product of Two Binomials](!/algebra/visual-tools/identities/product-of-binomials) — Visual proof of $(a+b)(c+d) = ac + ad + bc + bd$: a rectangle cut into four pieces.
+
+[Cube of a Sum](!/algebra/visual-tools/identities/cube-of-sum) — Visual proof of $(a+b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$: a cube cut into eight blocks.
 
 [Square of a Sum](!/algebra/visual-tools/identities/square-of-sum) — The 2×2 case of the same dissection logic. Recommended starting point if the trinomial proof feels dense.
 
@@ -758,7 +782,13 @@ The right panel lists the four written steps with the current step highlighted a
 
         obj8: {
           title: `Related Concepts and Tools`,
-          content: `**Algebraic Identities** — Hub for all four identity visualizers.
+          content: `**Algebraic Identities** — Hub for all seven identity visualizers.
+
+[Square of a Multinomial](!/algebra/visual-tools/identities/square-of-multinomial) — Visual proof of $(a+b+c+d)^2$ for any number of terms, drawn for 2 to 10: an n × n grid of squares and twin pairs.
+
+[Product of Two Binomials](!/algebra/visual-tools/identities/product-of-binomials) — Visual proof of $(a+b)(c+d) = ac + ad + bc + bd$: a rectangle cut into four pieces.
+
+[Cube of a Sum](!/algebra/visual-tools/identities/cube-of-sum) — Visual proof of $(a+b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$: a cube cut into eight blocks.
 
 [Square of a Sum](!/algebra/visual-tools/identities/square-of-sum) — Visual proof of $(a+b)^2 = a^2 + 2ab + b^2$. Companion identity in the same family.
 
@@ -771,6 +801,630 @@ The right panel lists the four written steps with the current step highlighted a
 **Polynomials** — Polynomial structure and operations.
 
 [Powers Table](!/algebra/visual-tools/powers-table) — Reference table of integer [powers](!/algebra/powers), useful for spotting [perfect squares](!/algebra/roots/simplifying) like $144 = 12^2$ or $625 = 25^2$ that make difference-of-squares factoring possible.`,
+          before: ``,
+          after: ``,
+          link: '',
+        },
+      }
+    },
+
+    'cube-of-sum': {
+      hubDescription: "An animated visual proof of (a + b)³ = a³ + 3a²b + 3ab² + b³. A cube of edge a + b is cut by three planes into eight blocks: one cube a³, three slabs a²b, three bars ab² and one cube b³, so you can see where both coefficients 3 come from. Change a and b to watch the blocks resize while the identity holds.",
+      component: 'CubeOfSum',
+      title: "Cube of a Sum (a+b)³ - Visual Proof | Learn Math Class",
+      description: "Interactive 3D visual proof of (a+b)³ = a³ + 3a²b + 3ab² + b³. A cube is cut into eight blocks and sorted by shape.",
+      name: "Cube of a Sum Visualization",
+      url: "/algebra/visual-tools/identities/cube-of-sum",
+      category: "Algebraic Identities",
+      subCategory: "",
+      svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><polygon points="32.9,23.4 55.7,29.2 41.4,38.4 18.6,32.6" fill="#e6effa" stroke="#2c5d99" stroke-width="1" stroke-linejoin="round"/><polygon points="55.7,53.7 41.4,63 41.4,38.4 55.7,29.2" fill="#cfdff3" stroke="#2c5d99" stroke-width="1" stroke-linejoin="round"/><polygon points="18.6,57.2 41.4,63 41.4,38.4 18.6,32.6" fill="#b4cbe9" stroke="#2c5d99" stroke-width="1" stroke-linejoin="round"/><polygon points="32.9,7 55.7,12.8 41.4,22.1 18.6,16.3" fill="#fef3df" stroke="#d4881a" stroke-width="1" stroke-linejoin="round"/><polygon points="55.7,29.2 41.4,38.4 41.4,22.1 55.7,12.8" fill="#fbe2b9" stroke="#d4881a" stroke-width="1" stroke-linejoin="round"/><polygon points="18.6,32.6 41.4,38.4 41.4,22.1 18.6,16.3" fill="#f5cf92" stroke="#d4881a" stroke-width="1" stroke-linejoin="round"/><polygon points="18.6,32.6 41.4,38.4 31.9,44.6 9.2,38.8" fill="#fef3df" stroke="#d4881a" stroke-width="1" stroke-linejoin="round"/><polygon points="41.4,63 31.9,69.1 31.9,44.6 41.4,38.4" fill="#fbe2b9" stroke="#d4881a" stroke-width="1" stroke-linejoin="round"/><polygon points="9.2,63.3 31.9,69.1 31.9,44.6 9.2,38.8" fill="#f5cf92" stroke="#d4881a" stroke-width="1" stroke-linejoin="round"/><polygon points="18.6,16.3 41.4,22.1 31.9,28.2 9.2,22.4" fill="#e4f3ea" stroke="#2e8b6a" stroke-width="1" stroke-linejoin="round"/><polygon points="41.4,38.4 31.9,44.6 31.9,28.2 41.4,22.1" fill="#c9e6d6" stroke="#2e8b6a" stroke-width="1" stroke-linejoin="round"/><polygon points="9.2,38.8 31.9,44.6 31.9,28.2 9.2,22.4" fill="#a9d5bd" stroke="#2e8b6a" stroke-width="1" stroke-linejoin="round"/><polygon points="55.7,29.2 70.8,33 56.6,42.3 41.4,38.4" fill="#fef3df" stroke="#d4881a" stroke-width="1" stroke-linejoin="round"/><polygon points="70.8,57.6 56.6,66.8 56.6,42.3 70.8,33" fill="#fbe2b9" stroke="#d4881a" stroke-width="1" stroke-linejoin="round"/><polygon points="41.4,63 56.6,66.8 56.6,42.3 41.4,38.4" fill="#f5cf92" stroke="#d4881a" stroke-width="1" stroke-linejoin="round"/><polygon points="55.7,12.8 70.8,16.7 56.6,25.9 41.4,22.1" fill="#e4f3ea" stroke="#2e8b6a" stroke-width="1" stroke-linejoin="round"/><polygon points="70.8,33 56.6,42.3 56.6,25.9 70.8,16.7" fill="#c9e6d6" stroke="#2e8b6a" stroke-width="1" stroke-linejoin="round"/><polygon points="41.4,38.4 56.6,42.3 56.6,25.9 41.4,22.1" fill="#a9d5bd" stroke="#2e8b6a" stroke-width="1" stroke-linejoin="round"/><polygon points="41.4,38.4 56.6,42.3 47.1,48.5 31.9,44.6" fill="#e4f3ea" stroke="#2e8b6a" stroke-width="1" stroke-linejoin="round"/><polygon points="56.6,66.8 47.1,73 47.1,48.5 56.6,42.3" fill="#c9e6d6" stroke="#2e8b6a" stroke-width="1" stroke-linejoin="round"/><polygon points="31.9,69.1 47.1,73 47.1,48.5 31.9,44.6" fill="#a9d5bd" stroke="#2e8b6a" stroke-width="1" stroke-linejoin="round"/><polygon points="41.4,22.1 56.6,25.9 47.1,32.1 31.9,28.2" fill="#fbe9f1" stroke="#992c5d" stroke-width="1" stroke-linejoin="round"/><polygon points="56.6,42.3 47.1,48.5 47.1,32.1 56.6,25.9" fill="#f3d0e0" stroke="#992c5d" stroke-width="1" stroke-linejoin="round"/><polygon points="31.9,44.6 47.1,48.5 47.1,32.1 31.9,28.2" fill="#e9b3cb" stroke="#992c5d" stroke-width="1" stroke-linejoin="round"/></svg>`,
+      h1: "Cube of a Sum  (a+b)³",
+      introTitle: `Visualizing (a+b)³ as Eight Blocks of a Cube`,
+      introContent: `This visualizer turns the identity $(a+b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$ into a geometric proof you can step through. A cube of edge $a+b$ is built, each edge is split into $a$ and $b$, three cuts divide the cube into eight blocks, and the blocks colour in and move apart so you can count them by shape. The three $a^2b$ slabs and the three $ab^2$ bars are visibly identical pieces — the source of the two coefficients $3$ that are usually memorized without ever being seen.`,
+      keywords: [
+        "(a+b)^3",
+        "cube of a sum",
+        "cube of sum proof",
+        "(a+b)^3 = a^3 + 3a^2b + 3ab^2 + b^3",
+        "binomial cube",
+        "geometric proof of (a+b)^3",
+        "visual proof cube of binomial",
+        "expand (a+b)^3",
+        "(a+b) cubed",
+        "a plus b whole cube",
+        "cube of binomial",
+        "binomial expansion",
+        "3D algebra visualization",
+        "algebraic identity proof",
+        "interactive algebra"
+      ],
+      faqQuestions: {
+        obj1: {
+          question: "What is the cube of a sum identity?",
+          answer: "The cube of a sum identity states that (a+b)^3 = a^3 + 3a^2b + 3ab^2 + b^3. Cubing a sum produces four kinds of term: the cube of each part, three copies of a^2b and three copies of ab^2. The identity holds for any real numbers a and b."
+        },
+        obj2: {
+          question: "Why are the middle coefficients of (a+b)^3 equal to 3?",
+          answer: "When a cube of edge a+b is cut along each of its three directions, eight blocks appear. Three of them are slabs with dimensions a by a by b, and three are bars with dimensions a by b by b. Each shape appears three times because its odd edge can point along the width, the depth or the height. The coefficients 3 count those identical blocks."
+        },
+        obj3: {
+          question: "How is (a+b)^3 different from a^3 + b^3?",
+          answer: "Cubing a sum is not the same as summing cubes. (a+b)^3 includes the extra terms 3a^2b + 3ab^2 that a^3 + b^3 lacks. For example, (3+2)^3 = 125 while 3^3 + 2^3 = 35; the missing 3a^2b + 3ab^2 = 54 + 36 = 90 accounts for the difference."
+        },
+        obj4: {
+          question: "How do I use the cube of a sum identity to expand expressions?",
+          answer: "Identify the two terms being cubed, then apply the pattern: first term cubed, plus three times the first squared times the second, plus three times the first times the second squared, plus second term cubed. For example, (x+2)^3 = x^3 + 3(x^2)(2) + 3(x)(2^2) + 2^3 = x^3 + 6x^2 + 12x + 8."
+        },
+        obj5: {
+          question: "What controls does the visualizer offer?",
+          answer: "Play runs the full proof animation. Step Forward and Step Back move through the four steps one at a time. Reset returns to the beginning. The Speed selector ranges from 0.5x to 2x. Two sliders set the lengths a and b, and four buttons highlight the blocks of one shape after the final step."
+        }
+      },
+      sectionsContent: {
+        obj1: {
+          title: `The (a+b)³ Identity at a Glance`,
+          content: `The cube of a sum [identity](!/algebra/identities) expands the third [power](!/algebra/powers) of a [binomial](!/algebra/polynomials#2):
+
+$$(a+b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$$
+
+Cubing a sum produces four kinds of term: the cube of each part, and two mixed terms that each appear three times. The coefficients $1, 3, 3, 1$ form a row of Pascal's triangle, and the [binomial theorem](!/combinatorics/binomial-theorem) extends the same pattern to every power.
+
+The geometric proof replaces area with volume. A [square of side $a+b$](!/algebra/visual-tools/identities/square-of-sum) splits into four rectangles; a cube of edge $a+b$ splits into eight blocks. Counting the blocks by shape gives the identity, and both coefficients $3$ show up as three identical pieces.`,
+          before: ``,
+          after: `The proof unfolds in four frozen frames below: [reading the starting cube](!#reading-the-starting-cube), [splitting each edge into a and b](!#splitting-each-edge-into-a-and-b), [making the three cuts](!#making-the-three-cuts), and [sorting the eight blocks](!#sorting-the-eight-blocks).`,
+          link: '',
+        },
+
+        obj2: {
+          title: `Reading the Starting Cube`,
+          content: `Step 1 of the animation shows the object whose volume we want to understand: a cube with edge length $a+b$. The label $(a+b)^3$ sits above the cube, and dimension marks along three edges — width, depth and height — each read "$a+b$". All three are the same length because the figure is a cube, and that is the only fact the proof uses.
+
+The cube's volume is $(a+b) \\times (a+b) \\times (a+b) = (a+b)^3$. That is one expression for the volume. The proof's whole task is to find a second expression for the same volume, broken into blocks, and conclude that the two expressions must be equal.
+
+Three faces of the cube are visible: the top and the two front faces. Nothing has been cut, marked, or moved yet.`,
+          before: ``,
+          after: `The frozen frame shows the visualizer's starting numbers: the cube is drawn with $a = 3$ and $b = 2$, so its edge is $5$ and its volume is $125$. The two sliders under the visualizer change $a$ and $b$, and every block resizes to match. The picture is one example, but nothing in the argument uses the numbers, so the conclusion holds for every $a$ and $b$.
+
+From here the proof is three moves long: [split the edges](!#splitting-each-edge-into-a-and-b), cut, and count the blocks.`,
+          link: '',
+        },
+
+        obj3: {
+          title: `Splitting Each Edge into a and b`,
+          content: `Step 2 marks a split point on each of the three labelled edges. An amber tick divides each edge into a segment of length $a$ followed by a segment of length $b$, and the label "$a+b$" is replaced by the two labels "$a$" and "$b$".
+
+In the drawing, the $a$ segment always lies toward the back and the bottom, and the $b$ segment toward the front and the top. That choice decides where the blocks will sit later: the large cube $a^3$ ends up in the back bottom corner and the small cube $b^3$ in the front top corner.
+
+This step is purely organisational. No volume has been added, removed, or moved. A square needs marks in two directions; a cube needs them in three. That third direction is the reason this expansion has four kinds of term where the square of a sum has three.`,
+          before: ``,
+          after: `Each direction now offers two choices, $a$ or $b$. Every block of the dissection will be named by one choice per direction, so there are $2 \\times 2 \\times 2 = 8$ blocks to come — before any cut is drawn, the frozen frame already fixes how many there will be.
+
+The three amber ticks are the only new geometry. Everything in [the next step](!#making-the-three-cuts) is determined by them.`,
+          link: '',
+        },
+
+        obj4: {
+          title: `Making the Three Cuts`,
+          content: `Step 3 extends each mark into a cut. Two lines grow across each visible face, six lines in all. They are the traces of three flat cuts, one for each direction, each passing through the whole cube parallel to a pair of faces.
+
+The three cuts divide the cube into $2 \\times 2 \\times 2 = 8$ blocks. The blocks are not yet coloured. Total volume is unchanged: the eight blocks together still make up the original $(a+b)^3$ cube.
+
+Every block takes either $a$ or $b$ from each direction, so its dimensions can be read off the edge labels:
+
+• One block takes $a$ three times: $a \\times a \\times a$.
+
+• Three blocks take $a$ twice and $b$ once: $a \\times a \\times b$. There are three because the $b$ edge can lie along the width, the depth, or the height.
+
+• Three blocks take $a$ once and $b$ twice: $a \\times b \\times b$.
+
+• One block takes $b$ three times: $b \\times b \\times b$.`,
+          before: ``,
+          after: `The uncoloured frame is the three-dimensional form of a multiplication grid. Each block is one of the eight products you get by multiplying out $(a+b)(a+b)(a+b)$ without collecting like terms. Seven of the eight blocks reach the three visible faces in the frozen frame. The eighth, $a^3$, sits in the back bottom corner behind them and appears in [the final step](!#sorting-the-eight-blocks).`,
+          link: '',
+        },
+
+        obj5: {
+          title: `Sorting the Eight Blocks`,
+          content: `Step 4 colours the blocks by shape, one shape at a time, and then moves them apart:
+
+• The cube in the back bottom corner fills blue and is labelled $a^3$. All three of its edges are $a$.
+
+• Three slabs fill amber and are labelled $a^2b$. Each has two edges $a$ and one edge $b$, so its volume is $a \\times a \\times b$. One lies on top of $a^3$ and the other two stand against its front faces.
+
+• Three bars fill green and are labelled $ab^2$. Each has one edge $a$ and two edges $b$. They run along the three edges of $a^3$ that meet at its front top corner.
+
+• The small cube in the front top corner fills pink and is labelled $b^3$.
+
+Once the colours are in, the top layer lifts and gaps open between the blocks, so each of the eight is seen whole. The view pulls back a little to keep everything in frame.
+
+Adding the eight volumes: $a^3 + a^2b + a^2b + a^2b + ab^2 + ab^2 + ab^2 + b^3 = a^3 + 3a^2b + 3ab^2 + b^3$. The same cube that has volume $(a+b)^3$ also has this volume. The identity follows because no volume was added or removed.`,
+          before: ``,
+          after: `In the frozen frame the top layer holds one slab, two bars and $b^3$; the bottom layer holds $a^3$, two slabs and one bar. Count by colour: $1 + 3 + 3 + 1 = 8$. With the starting numbers $a = 3$, $b = 2$ the volumes are $27 + 54 + 36 + 8 = 125 = 5^3$.
+
+After this step, the four buttons under the sliders highlight one shape each and fade the others, which makes the three slabs or the three bars easy to pick out.`,
+          link: '',
+        },
+
+        obj6: {
+          title: `Why the Coefficients Are 3`,
+          content: `The most common error in expanding $(a+b)^3$ is writing $a^3 + b^3$ and dropping the six mixed blocks. With $a = 3$ and $b = 2$ the true volume is $125$, while $a^3 + b^3 = 35$. The missing $90$ is exactly the three slabs ($54$) plus the three bars ($36$).
+
+Each coefficient counts positions. A slab $a^2b$ has one $b$ edge, and that edge can point in any of three directions, so there are three slabs. A bar $ab^2$ has one $a$ edge, and the same count applies. In general, the number of blocks with exactly $k$ edges equal to $b$ is the [binomial coefficient](!/combinatorics/binomial-coefficient) $\\binom{3}{k}$, which gives $1, 3, 3, 1$.
+
+The same result comes from algebra. Multiply the [square of a sum](!/algebra/visual-tools/identities/square-of-sum) by one more factor:
+
+$$(a+b)^3 = (a+b)(a^2 + 2ab + b^2) = a^3 + 2a^2b + ab^2 + a^2b + 2ab^2 + b^3$$
+
+Collecting like terms gives $a^3 + 3a^2b + 3ab^2 + b^3$. The geometry matches this step too. The bottom layer of the cube, of height $a$, is the square-of-a-sum picture made into blocks: $a^3$, two slabs $a^2b$ and one bar $ab^2$. The top layer, of height $b$, is the same picture again: one slab $a^2b$, two bars $ab^2$ and $b^3$.`,
+          before: ``,
+          after: ``,
+          link: '',
+        },
+
+        obj7: {
+          title: `Using the Controls`,
+          content: `Seven controls drive the visualizer:
+
+• **Play** runs the full proof end-to-end. Each step animates, then briefly pauses before the next begins. When the final step finishes the playback stops automatically.
+
+• **Pause** halts whatever animation is currently in progress without losing position.
+
+• **Step Forward** and **Step Back** advance or reverse one step at a time. The buttons keep their place and size, so you can click through all four steps without moving the mouse.
+
+• **Reset** returns to step 1 and replays the intro fade-in.
+
+• **Speed** controls animation speed across all transitions, from 0.5× (slow, good for first viewing) to 2× (fast, good for review).
+
+• The **a** and **b** sliders set the two lengths from 1 to 5. The blocks, the block volumes and the numeric line under the buttons update at once, at any step.
+
+• The four **block buttons** show the volume of each kind of block: $a^3$, $3a^2b$, $3ab^2$ and $b^3$. After step 4, clicking one highlights its blocks and fades the rest; clicking it again shows all eight.
+
+The right panel shows the four written steps. Each step is added when the animation reaches it, and the current one is highlighted.`,
+          before: ``,
+          after: ``,
+          link: '',
+        },
+
+        obj8: {
+          title: `Related Concepts and Tools`,
+          content: `**Algebraic Identities** — Hub for all seven identity visualizers including this one.
+
+[Square of a Multinomial](!/algebra/visual-tools/identities/square-of-multinomial) — Visual proof of $(a+b+c+d)^2$ for any number of terms, drawn for 2 to 10: an n × n grid of squares and twin pairs.
+
+[Product of Two Binomials](!/algebra/visual-tools/identities/product-of-binomials) — Visual proof of $(a+b)(c+d) = ac + ad + bc + bd$: a rectangle cut into four pieces.
+
+[Square of a Sum](!/algebra/visual-tools/identities/square-of-sum) — Visual proof of $(a+b)^2 = a^2 + 2ab + b^2$. The two-dimensional version of this proof, and the best one to see first.
+
+[Square of a Difference](!/algebra/visual-tools/identities/square-of-difference) — Visual proof of $(a-b)^2 = a^2 - 2ab + b^2$.
+
+[Square of a Trinomial](!/algebra/visual-tools/identities/square-of-trinomial) — Extension to three terms: $(a+b+c)^2$ as a 3×3 grid.
+
+[Difference of Squares](!/algebra/visual-tools/identities/difference-of-squares) — Factors $a^2 - b^2$ into $(a+b)(a-b)$ via slice and rearrange.
+
+[Powers Table](!/algebra/visual-tools/powers-table) — Reference table of integer [powers](!/algebra/powers), useful for checking $(a+b)^3$ at specific values.
+
+[Binomial Theorem](!/combinatorics/binomial-theorem) — The general expansion of $(a+b)^n$, of which this identity is the case $n = 3$.
+
+**Polynomials** — Theory of polynomial expansion and [factoring](!/algebra/polynomials/factoring), where the cube of a sum is one of the standard special products.`,
+          before: ``,
+          after: ``,
+          link: '',
+        },
+      }
+    },
+
+    'product-of-binomials': {
+      hubDescription: "An animated visual proof of (a + b)(c + d) = ac + ad + bc + bd. A rectangle with sides a + b and c + d is cut into four smaller rectangles, one for each product, so you can see why every term of the first bracket multiplies every term of the second. Change a, b, c and d to watch the pieces resize while the identity holds.",
+      component: 'ProductOfBinomials',
+      title: "Product of Two Binomials (a+b)(c+d) - Visual Proof | Learn Math Class",
+      description: "Interactive visual proof of (a+b)(c+d) = ac + ad + bc + bd. A rectangle is cut into four pieces, one for each product. FOIL shown as area.",
+      name: "Product of Two Binomials Visualization",
+      url: "/algebra/visual-tools/identities/product-of-binomials",
+      category: "Algebraic Identities",
+      subCategory: "",
+      svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="15.7" width="38.6" height="30.9" fill="#dde9f7" stroke="#2c5d99" stroke-width="1.2"/><rect x="8" y="48.8" width="38.6" height="15.4" fill="#fdecd0" stroke="#d4881a" stroke-width="1.2"/><rect x="48.8" y="15.7" width="23.2" height="30.9" fill="#dcefe4" stroke="#2e8b6a" stroke-width="1.2"/><rect x="48.8" y="48.8" width="23.2" height="15.4" fill="#f7dde9" stroke="#992c5d" stroke-width="1.2"/><text x="27.3" y="34" font-family="Georgia,serif" font-size="9" fill="#143a66" text-anchor="middle" font-style="italic">ac</text><text x="27.3" y="59.4" font-family="Georgia,serif" font-size="9" fill="#7a4a08" text-anchor="middle" font-style="italic">ad</text><text x="60.4" y="34" font-family="Georgia,serif" font-size="9" fill="#14503a" text-anchor="middle" font-style="italic">bc</text><text x="60.4" y="59.4" font-family="Georgia,serif" font-size="9" fill="#66143a" text-anchor="middle" font-style="italic">bd</text></svg>`,
+      h1: "Product of Two Binomials  (a+b)(c+d)",
+      introTitle: `Visualizing (a+b)(c+d) as Four Pieces of a Rectangle`,
+      introContent: `This visualizer turns the identity $(a+b)(c+d) = ac + ad + bc + bd$ into a geometric proof you can step through. A rectangle with sides $a+b$ and $c+d$ is built, each side is split in two, two cuts divide the rectangle into four pieces, and the pieces colour in one at a time and move apart. Each piece is one product of the expansion, so the rule "multiply every term by every term" becomes something you can see and count.`,
+      keywords: [
+        "(a+b)(c+d)",
+        "product of two binomials",
+        "multiplying binomials",
+        "(a+b)(c+d) = ac + ad + bc + bd",
+        "FOIL method visual",
+        "FOIL area model",
+        "area model multiplication",
+        "geometric proof of FOIL",
+        "expand (a+b)(c+d)",
+        "binomial multiplication",
+        "distributive property area model",
+        "double distribution",
+        "visual algebra",
+        "algebraic identity proof",
+        "interactive algebra"
+      ],
+      faqQuestions: {
+        obj1: {
+          question: "What is the product of two binomials?",
+          answer: "The product of two binomials is (a+b)(c+d) = ac + ad + bc + bd. Each term of the first binomial multiplies each term of the second, which gives four products. The identity holds for any real numbers a, b, c and d."
+        },
+        obj2: {
+          question: "Why does (a+b)(c+d) have four terms?",
+          answer: "A rectangle with sides a+b and c+d can be cut by one vertical and one horizontal line into four smaller rectangles. Their areas are ac, ad, bc and bd. The four pieces fill the whole rectangle without overlap, so the total area (a+b)(c+d) equals the sum of the four products."
+        },
+        obj3: {
+          question: "How does this relate to the FOIL method?",
+          answer: "FOIL names the four products in order: First (ac), Outer (ad), Inner (bc) and Last (bd). Each one is the area of one piece of the rectangle. The visualizer colours the pieces in the same order, so FOIL can be read directly off the picture."
+        },
+        obj4: {
+          question: "How is (a+b)(c+d) related to the square of a sum?",
+          answer: "The square of a sum is the special case c = a and d = b. The rectangle becomes a square, the pieces ad and bc become two equal ab rectangles, and the four terms collect into a^2 + 2ab + b^2."
+        },
+        obj5: {
+          question: "What controls does the visualizer offer?",
+          answer: "Play runs the full proof animation. Step Forward and Step Back move through the four steps one at a time. Reset returns to the beginning. The Speed selector ranges from 0.5x to 2x. Four sliders set the lengths a, b, c and d, and four buttons highlight one piece each after the final step."
+        }
+      },
+      sectionsContent: {
+        obj1: {
+          title: `The (a+b)(c+d) Identity at a Glance`,
+          content: `The product of two [binomials](!/algebra/polynomials#2) is the most basic [identity](!/algebra/identities) of polynomial multiplication:
+
+$$(a+b)(c+d) = ac + ad + bc + bd$$
+
+Each term of the first bracket multiplies each term of the second, so two terms times two terms gives four products. Nothing collects, because the four products are all different. This is the rule taught as the [FOIL method](!/algebra/polynomials/operations#5), and it is the [distributive property](!/arithmetic/properties#5) applied twice.
+
+The geometric proof uses the area of a rectangle. One side has length $a+b$ and the other $c+d$, so the area is the product. Cutting the rectangle along the splits gives four pieces, and each piece is one of the four products.`,
+          before: ``,
+          after: `The proof unfolds in four frozen frames below: [reading the starting rectangle](!#reading-the-starting-rectangle), [splitting the two sides](!#splitting-the-two-sides), [drawing the two cuts](!#drawing-the-two-cuts), and [colouring the four pieces](!#colouring-the-four-pieces).`,
+          link: '',
+        },
+
+        obj2: {
+          title: `Reading the Starting Rectangle`,
+          content: `Step 1 of the animation shows the object whose area we want to understand: a rectangle. The label $(a+b)(c+d)$ sits inside it, the dimension mark above the top side reads "$a+b$", and the mark beside the left side reads "$c+d$".
+
+The area of a rectangle is width times height, so this area is $(a+b)(c+d)$. That is one expression for the area. The proof's whole task is to find a second expression for the same area, broken into pieces, and conclude that the two expressions must be equal.
+
+Unlike the [square of a sum](!/algebra/visual-tools/identities/square-of-sum), the two sides here are different lengths and are split in different ways. Nothing has been cut, marked, or rearranged yet.`,
+          before: ``,
+          after: `The frozen frame shows the visualizer's starting numbers: $a = 5$, $b = 3$, $c = 4$ and $d = 2$, so the rectangle is $8$ wide, $6$ tall and has area $48$. The four sliders under the visualizer change the lengths, and the rectangle is redrawn to scale. The picture is one example, but nothing in the argument uses the numbers, so the conclusion holds for all positive lengths.
+
+From here the proof is three moves long: [split the sides](!#splitting-the-two-sides), cut, and add up the pieces.`,
+          link: '',
+        },
+
+        obj3: {
+          title: `Splitting the Two Sides`,
+          content: `Step 2 marks a split point on each labelled side. An amber tick divides the top side into a segment of length $a$ followed by a segment of length $b$. A second tick divides the left side into $c$ on top and $d$ below. New labels "$a$", "$b$", "$c$" and "$d$" appear next to the sides, and the labels "$a+b$" and "$c+d$" slide outward to make room.
+
+This step is purely organisational. No area has been added, removed, or moved — the rectangle is identical to step 1. What has changed is how we describe its boundary: each side is now seen as two segments of known length.
+
+The two splits are independent. The top is cut at $a$ and the left at $c$, and neither choice affects the other. That independence is why every length on the top will meet every length on the left.`,
+          before: ``,
+          after: `Both descriptions of each side stay on screen in the frozen frame: one segment or two. The left-hand side of the identity lives in the outer labels, and the right-hand side will be built from the inner ones.
+
+The two amber ticks are the only new geometry. Everything in [the next step](!#drawing-the-two-cuts) is determined by them.`,
+          link: '',
+        },
+
+        obj4: {
+          title: `Drawing the Two Cuts`,
+          content: `Step 3 extends the splits across the rectangle. A vertical line drops from the top tick, and a horizontal line runs from the left tick. The two cuts cross inside the rectangle and divide it into four smaller rectangles arranged as a 2×2 grid.
+
+The four pieces are not yet coloured. Total area is unchanged: together they still make up the original rectangle of area $(a+b)(c+d)$.
+
+Each piece takes its width from the top side and its height from the left side:
+
+• Top left: width $a$, height $c$.
+
+• Bottom left: width $a$, height $d$.
+
+• Top right: width $b$, height $c$.
+
+• Bottom right: width $b$, height $d$.`,
+          before: ``,
+          after: `The uncoloured frame is a multiplication grid. The columns are the terms of the first bracket, the rows are the terms of the second, and each cell is one product. The [Polynomial Multiplication Visualizer](!/algebra/visual-tools/polynomial-multiplication) uses the same grid for polynomials of any length.
+
+The colours arrive in [the final step](!#colouring-the-four-pieces), but the identity is already decided here.`,
+          link: '',
+        },
+
+        obj5: {
+          title: `Colouring the Four Pieces`,
+          content: `Step 4 fills the four pieces with colour and labels, one at a time, so each term of the right-hand side enters the picture separately:
+
+• The top-left piece fills blue and is labelled $ac$. Its sides are $a$ and $c$, so its area is $a \\times c$.
+
+• The bottom-left piece fills amber and is labelled $ad$.
+
+• The top-right piece fills green and is labelled $bc$.
+
+• The bottom-right piece fills pink and is labelled $bd$.
+
+Once all four are coloured, the pieces move a little apart so each one is seen as a separate rectangle, and the outer labels fade.
+
+Adding the four areas gives $ac + ad + bc + bd$. The same rectangle that has area $(a+b)(c+d)$ also has this area. The identity follows because no area was added or removed.`,
+          before: ``,
+          after: `With the starting numbers the four areas are $20 + 10 + 12 + 6 = 48 = 8 \\times 6$. The buttons under the sliders show these four areas for the current lengths.
+
+After this step, each button highlights its piece and fades the other three, which makes it easy to match a term of the expansion to its place in the rectangle.`,
+          link: '',
+        },
+
+        obj6: {
+          title: `How This Connects to FOIL`,
+          content: `FOIL is a way to remember the four products of $(a+b)(c+d)$ in order:
+
+• **First**: the first terms of each bracket, $a \\cdot c$. This is the top-left piece.
+
+• **Outer**: the outer terms, $a \\cdot d$. This is the bottom-left piece.
+
+• **Inner**: the inner terms, $b \\cdot c$. This is the top-right piece.
+
+• **Last**: the last terms of each bracket, $b \\cdot d$. This is the bottom-right piece.
+
+The visualizer colours the pieces in exactly this order. The picture also shows what FOIL hides: the order does not matter, and no product can be skipped, because every piece is part of the rectangle.
+
+The same result comes from distributing twice:
+
+$$(a+b)(c+d) = a(c+d) + b(c+d) = ac + ad + bc + bd$$
+
+In the picture, $a(c+d)$ is the whole left column and $b(c+d)$ is the whole right column.
+
+Two familiar identities are special cases. Setting $c = a$ and $d = b$ turns the rectangle into a square and gives the square of a sum, $a^2 + 2ab + b^2$, because $ad$ and $bc$ become two equal pieces. Setting both first terms to $x$ gives $(x+a)(x+b) = x^2 + (a+b)x + ab$, where the two middle pieces collect into one term.`,
+          before: ``,
+          after: ``,
+          link: '',
+        },
+
+        obj7: {
+          title: `Using the Controls`,
+          content: `Seven controls drive the visualizer:
+
+• **Play** runs the full proof end-to-end. Each step animates, then briefly pauses before the next begins. When the final step finishes the playback stops automatically.
+
+• **Pause** halts whatever animation is currently in progress without losing position.
+
+• **Step Forward** and **Step Back** advance or reverse one step at a time. The buttons keep their place and size, so you can click through all four steps without moving the mouse.
+
+• **Reset** returns to step 1 and replays the intro fade-in.
+
+• **Speed** controls animation speed across all transitions, from 0.5× (slow, good for first viewing) to 2× (fast, good for review).
+
+• The **a**, **b**, **c** and **d** sliders set the four lengths from 1 to 6. The rectangle, the piece areas and the numeric line under the buttons update at once, at any step.
+
+• The four **piece buttons** show the area of each piece: $ac$, $ad$, $bc$ and $bd$. After step 4, clicking one highlights its piece and fades the rest; clicking it again shows all four.
+
+The right panel shows the four written steps. Each step is added when the animation reaches it, and the current one is highlighted.`,
+          before: ``,
+          after: ``,
+          link: '',
+        },
+
+        obj8: {
+          title: `Related Concepts and Tools`,
+          content: `**Algebraic Identities** — Hub for all seven identity visualizers including this one.
+
+[Square of a Multinomial](!/algebra/visual-tools/identities/square-of-multinomial) — Visual proof of $(a+b+c+d)^2$ for any number of terms, drawn for 2 to 10: an n × n grid of squares and twin pairs.
+
+[Square of a Sum](!/algebra/visual-tools/identities/square-of-sum) — Visual proof of $(a+b)^2 = a^2 + 2ab + b^2$. The special case of this identity where both brackets are the same.
+
+[Square of a Difference](!/algebra/visual-tools/identities/square-of-difference) — Visual proof of $(a-b)^2 = a^2 - 2ab + b^2$.
+
+[Square of a Trinomial](!/algebra/visual-tools/identities/square-of-trinomial) — Three terms times three terms: $(a+b+c)^2$ as a 3×3 grid.
+
+[Difference of Squares](!/algebra/visual-tools/identities/difference-of-squares) — Factors $a^2 - b^2$ into $(a+b)(a-b)$ via slice and rearrange.
+
+[Cube of a Sum](!/algebra/visual-tools/identities/cube-of-sum) — Visual proof of $(a+b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$: a cube cut into eight blocks.
+
+[Polynomial Multiplication Visualizer](!/algebra/visual-tools/polynomial-multiplication) — The same grid method for two polynomials of any length, with like terms collected.
+
+[Powers Table](!/algebra/visual-tools/powers-table) — Reference table of integer [powers](!/algebra/powers).
+
+**Polynomials** — Theory of polynomial expansion and [factoring](!/algebra/polynomials/factoring), which reverses this identity.`,
+          before: ``,
+          after: ``,
+          link: '',
+        },
+      }
+    },
+
+    'square-of-multinomial': {
+      hubDescription: "An animated visual proof of the square of a sum with any number of terms, such as (a + b + c + d)². A square is cut into an n × n grid: the cells on the diagonal are the squares a², b², c², … and every other cell has an equal twin across the diagonal, which gives the doubled products 2ab, 2ac, … Change the number of terms from 2 to 10 and fold the grid to lay each cell on its twin.",
+      component: 'SquareOfMultinomial',
+      title: "Square of a Multinomial (a+b+c+d)², Any Number of Terms | Learn Math Class",
+      description: "Interactive visual proof of (a+b+c+d)² for any number of terms. An n × n grid shows the squares on the diagonal and each doubled product as a pair of twin cells.",
+      name: "Square of a Multinomial Visualization",
+      url: "/algebra/visual-tools/identities/square-of-multinomial",
+      category: "Algebraic Identities",
+      subCategory: "",
+      svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="22.9" height="22.9" fill="#dde9f7" stroke="#2c5d99" stroke-width="1"/><rect x="30.9" y="30.9" width="13.7" height="13.7" fill="#dde9f7" stroke="#2c5d99" stroke-width="1"/><rect x="44.6" y="44.6" width="18.3" height="18.3" fill="#dde9f7" stroke="#2c5d99" stroke-width="1"/><rect x="62.9" y="62.9" width="9.1" height="9.1" fill="#dde9f7" stroke="#2c5d99" stroke-width="1"/><rect x="8" y="30.9" width="22.9" height="13.7" fill="#fdecd0" stroke="#d4881a" stroke-width="1"/><rect x="8" y="44.6" width="22.9" height="18.3" fill="#dcefe4" stroke="#2e8b6a" stroke-width="1"/><rect x="8" y="62.9" width="22.9" height="9.1" fill="#f7dde9" stroke="#992c5d" stroke-width="1"/><rect x="30.9" y="44.6" width="13.7" height="18.3" fill="#e6e1f7" stroke="#5b4bb0" stroke-width="1"/><rect x="30.9" y="62.9" width="13.7" height="9.1" fill="#fbe3da" stroke="#c2552d" stroke-width="1"/><rect x="44.6" y="62.9" width="18.3" height="9.1" fill="#e9f2d5" stroke="#5f8f1f" stroke-width="1"/><rect x="30.9" y="8" width="13.7" height="22.9" fill="#fdecd0" stroke="#d4881a" stroke-width="1"/><rect x="44.6" y="8" width="18.3" height="22.9" fill="#dcefe4" stroke="#2e8b6a" stroke-width="1"/><rect x="62.9" y="8" width="9.1" height="22.9" fill="#f7dde9" stroke="#992c5d" stroke-width="1"/><rect x="44.6" y="30.9" width="18.3" height="13.7" fill="#e6e1f7" stroke="#5b4bb0" stroke-width="1"/><rect x="62.9" y="30.9" width="9.1" height="13.7" fill="#fbe3da" stroke="#c2552d" stroke-width="1"/><rect x="62.9" y="44.6" width="9.1" height="18.3" fill="#e9f2d5" stroke="#5f8f1f" stroke-width="1"/></svg>`,
+      h1: "Square of a Multinomial  (a+b+c+d)²  (any number of terms)",
+      subtitle: "Shown with 4 terms, but the rule holds for any number of terms. Choose any number from 2 to 10 above the picture.",
+      introTitle: `Visualizing the Square of Any Sum as an n × n Grid`,
+      introContent: `This visualizer proves the rule for squaring a sum with any number of terms. It opens on four terms, $(a+b+c+d)^2$, but four is only an example: the number of terms can be anything. The panel above the picture sets any number of terms from 2 to 10: buttons for 2 to 6, and a number field for 2 to 10. A square is built, both sides are split into the same segments, the cuts make a grid, and the cells colour in: first the squares on the diagonal, then each pair of equal cells on opposite sides of it. The result is the same for every number of terms: the sum of the squares, plus twice every product of two different terms.`,
+      keywords: [
+        "(a+b+c+d)^2",
+        "square of a multinomial",
+        "square of a polynomial",
+        "square of a sum of n terms",
+        "(a+b+c+d)^2 formula",
+        "(a+b+c+d)^2 expansion",
+        "square of four terms",
+        "square of any sum",
+        "multinomial square visual proof",
+        "geometric proof square of sum",
+        "sum of squares plus twice products",
+        "expand (a+b+c+d)^2",
+        "visual algebra",
+        "algebraic identity proof",
+        "interactive algebra"
+      ],
+      faqQuestions: {
+        obj1: {
+          question: "What is the formula for the square of a sum of several terms?",
+          answer: "The square of a sum equals the sum of the squares of all terms plus twice the product of every pair of different terms. For four terms, (a+b+c+d)^2 = a^2 + b^2 + c^2 + d^2 + 2ab + 2ac + 2ad + 2bc + 2bd + 2cd. The same rule holds for any number of terms."
+        },
+        obj2: {
+          question: "Why is every product of two different terms doubled?",
+          answer: "When a square is cut into a grid, the cell in row a and column b has the same area as the cell in row b and column a. The two cells sit on opposite sides of the diagonal. Each product therefore appears exactly twice, which gives the coefficient 2."
+        },
+        obj3: {
+          question: "How many terms does the expansion have?",
+          answer: "A sum of n terms squared gives n squares and n(n-1)/2 doubled products. For 2 terms that is 2 squares and 1 product, for 3 terms 3 squares and 3 products, for 4 terms 4 squares and 6 products, for 6 terms 6 squares and 15 products, and for 10 terms 10 squares and 45 products. The grid always has n times n cells."
+        },
+        obj4: {
+          question: "How does this relate to (a+b)^2 and (a+b+c)^2?",
+          answer: "They are the cases of two and three terms. With two terms the grid is 2 by 2 and gives a^2 + 2ab + b^2. With three terms it is 3 by 3 and gives a^2 + b^2 + c^2 + 2ab + 2ac + 2bc. Each new term adds an L-shaped border to the grid: one new square and two equal strips."
+        },
+        obj5: {
+          question: "What controls does the visualizer offer?",
+          answer: "Play runs the full proof animation. Step Forward and Step Back move through the four steps one at a time. Reset returns to the beginning. The Speed selector ranges from 0.5x to 2x. The number of terms can be set from 2 to 10, with buttons for 2 to 6 and a number field for 2 to 10, and another button folds the grid along its diagonal after the final step."
+        }
+      },
+      sectionsContent: {
+        obj1: {
+          title: `The Square of Any Sum at a Glance`,
+          content: `Squaring a sum of several terms follows one rule, whatever the number of terms — two, four, ten or a hundred: add the square of every term, then add twice the product of every pair of different terms. For four terms the [identity](!/algebra/identities) reads:
+
+$$(a+b+c+d)^2 = a^2 + b^2 + c^2 + d^2 + 2ab + 2ac + 2ad + 2bc + 2bd + 2cd$$
+
+A sum of several terms is called a multinomial, so this is the square of a multinomial. The [square of a sum](!/algebra/visual-tools/identities/square-of-sum) $(a+b)^2$ and the [square of a trinomial](!/algebra/visual-tools/identities/square-of-trinomial) $(a+b+c)^2$ are its first two cases.
+
+The geometric proof uses one picture for all cases. A square whose side is the whole sum is cut into a grid. The cells on the diagonal are the squares, and all the other cells come in equal pairs.`,
+          before: ``,
+          after: `The proof unfolds in four frozen frames below: [reading the starting square](!#reading-the-starting-square), [splitting each side into n segments](!#splitting-each-side-into-n-segments), [building the n by n grid](!#building-the-n-by-n-grid), and [colouring squares and twin pairs](!#colouring-squares-and-twin-pairs).`,
+          link: '',
+        },
+
+        obj2: {
+          title: `Reading the Starting Square`,
+          content: `Step 1 of the animation shows a square whose side is a sum of terms. With the starting setting of four terms, the label inside reads $(a+b+c+d)^2$ and the dimension mark above the square reads "$a+b+c+d$". The left side has the same length, because the figure is a square.
+
+The area of the square is side times side, so it is $(a+b+c+d)^2$. That is one expression for the area. The proof's whole task is to find a second expression for the same area, broken into cells, and conclude that the two expressions must be equal.
+
+Nothing has been cut, marked, or rearranged yet.`,
+          before: ``,
+          after: `The frozen frame is drawn with the lengths $a = 5$, $b = 3$, $c = 4$ and $d = 2$, so the side is $14$ and the area is $196$. The lengths are fixed; the buttons and the number field above the picture change how many terms there are, from 2 to 10. Four terms is just the starting example. Nothing in the argument uses the numbers, so the conclusion holds for all positive lengths.
+
+From here the proof is three moves long: [split the sides](!#splitting-each-side-into-n-segments), cut, and colour.`,
+          link: '',
+        },
+
+        obj3: {
+          title: `Splitting Each Side into n Segments`,
+          content: `Step 2 marks the split points on the top side and the left side. Amber ticks divide each side into one segment per term, and a label names each segment. The combined label slides outward to make room.
+
+The key detail is that both sides are split in the same order. The top reads $a, b, c, d$ from left to right, and the left side reads $a, b, c, d$ from top to bottom. That is what will place the squares on the diagonal and make the other cells come in pairs.
+
+This step is purely organisational. No area has been added, removed, or moved.`,
+          before: ``,
+          after: `With $n$ terms there are $n - 1$ ticks on each side. The frozen frame shows three on the top and three on the left.
+
+The ticks are the only new geometry. Everything in [the next step](!#building-the-n-by-n-grid) is determined by them.`,
+          link: '',
+        },
+
+        obj4: {
+          title: `Building the n by n Grid`,
+          content: `Step 3 extends every mark into a cut. Vertical lines drop from the top ticks and horizontal lines run from the left ticks. With four terms, three cuts each way divide the square into $4 \\times 4 = 16$ cells.
+
+The cells are not yet coloured. Total area is unchanged: together they still make up the original square.
+
+Each cell takes its width from one term on the top and its height from one term on the left. The cell in the column of $b$ and the row of $c$ has width $b$ and height $c$, so its area is $bc$. In general there is one cell for every ordered choice of two terms, which is why a sum of $n$ terms gives $n \\times n$ cells.`,
+          before: ``,
+          after: `The uncoloured frame is a multiplication table of the sum with itself. The [Polynomial Multiplication Visualizer](!/algebra/visual-tools/polynomial-multiplication) uses the same kind of grid for two different polynomials; here both factors are the same, and that is what creates the symmetry used in [the final step](!#colouring-squares-and-twin-pairs).`,
+          link: '',
+        },
+
+        obj5: {
+          title: `Colouring Squares and Twin Pairs`,
+          content: `Step 4 colours the cells in two stages.
+
+First, the cells on the diagonal fill blue. Each of them has the same term for its width and its height, so they are the squares $a^2$, $b^2$, $c^2$ and $d^2$. There is one for each term.
+
+Then the remaining cells colour in two at a time. The cell in column $b$, row $a$ and the cell in column $a$, row $b$ fill together in the same colour and are both labelled $ab$. They are twins: one is $b$ wide and $a$ tall, the other $a$ wide and $b$ tall, so their areas are equal. The same happens for $ac$, $ad$, $bc$, $bd$ and $cd$, each pair in its own colour.
+
+When everything is coloured, a dashed line marks the diagonal. Every twin pair has one cell above it and one below it.
+
+Adding all the cells gives the squares once and every product twice:
+
+$$a^2 + b^2 + c^2 + d^2 + 2ab + 2ac + 2ad + 2bc + 2bd + 2cd$$`,
+          before: ``,
+          after: `With the starting lengths the squares add up to $25 + 9 + 16 + 4 = 54$ and the six products to $15 + 20 + 10 + 12 + 6 + 8 = 71$, so the total is $54 + 2 \\times 71 = 196 = 14^2$.
+
+After this step, the **Fold the pairs** button flips the cells above the diagonal onto their twins below it. Each pair then lies in one place, and its label changes to $2ab$, $2ac$ and so on.`,
+          link: '',
+        },
+
+        obj6: {
+          title: `Why It Works for Any Number of Terms`,
+          content: `Nothing in the argument depends on having four terms. Three facts hold for every $n$:
+
+• Both sides are split in the same order, so the cell in row $i$ and column $i$ is always a square. That gives $n$ squares.
+
+• The cell in row $i$, column $j$ and the cell in row $j$, column $i$ always have the same two side lengths. So every product of two different terms appears exactly twice.
+
+• The number of pairs is the number of ways to choose two different terms out of $n$, which is $\\frac{n(n-1)}{2}$. See [combinations](!/combinatorics/combinations) for this count.
+
+So a sum of $n$ terms squared has $n$ squares and $\\frac{n(n-1)}{2}$ doubled products, and $n + 2 \\cdot \\frac{n(n-1)}{2} = n^2$ accounts for every cell of the grid.
+
+Adding one term with the buttons or the number field shows the same thing step by step. The grid grows by an L-shaped border, which the visualizer outlines for a moment. The border holds one new square and two equal strips. For the fourth term $d$, the strips each have area $d(a+b+c)$, so the border adds $d^2 + 2d(a+b+c)$:
+
+$$(a+b+c+d)^2 = (a+b+c)^2 + 2d(a+b+c) + d^2$$
+
+This is the [square of a sum](!/algebra/visual-tools/identities/square-of-sum) with $a+b+c$ in the place of the first term. Each new term repeats that step, which is why the rule never changes.`,
+          before: ``,
+          after: ``,
+          link: '',
+        },
+
+        obj7: {
+          title: `Using the Controls`,
+          content: `Seven controls drive the visualizer:
+
+• **Play** runs the full proof end-to-end. Each step animates, then briefly pauses before the next begins. When the final step finishes the playback stops automatically.
+
+• **Pause** halts whatever animation is currently in progress without losing position.
+
+• **Step Forward** and **Step Back** advance or reverse one step at a time. The buttons keep their place and size, so you can click through all four steps without moving the mouse.
+
+• **Reset** returns to step 1 and replays the intro fade-in.
+
+• **Speed** controls animation speed across all transitions, from 0.5× (slow, good for first viewing) to 2× (fast, good for review).
+
+• The **Number of terms** panel sits above the picture and works at any step. It sets any number of terms from 2 to 10. Five buttons choose 2, 3, 4, 5 or 6 terms in one click, and the number field next to them accepts any whole number from 2 to 10. With 10 terms the grid has 100 cells: 10 squares and 45 pairs. The rule is the same for every number of terms. The picture stops at 10 so the cells stay readable, and pointing at a cell shows its two sides. When a term is added, the new L-shaped border is outlined for a moment.
+
+• **Fold the pairs** is available after step 4. It flips the cells above the diagonal onto their twins; pressing it again unfolds them.
+
+Under the controls, one line shows the expansion for the current number of terms; past 6 terms it is shortened with an ellipsis. The line below it counts the squares and pairs and checks the result with the drawn lengths.
+
+The right panel shows the four written steps. Each step is added when the animation reaches it, and the current one is highlighted.`,
+          before: ``,
+          after: ``,
+          link: '',
+        },
+
+        obj8: {
+          title: `Related Concepts and Tools`,
+          content: `**Algebraic Identities** — Hub for all seven identity visualizers including this one.
+
+[Square of a Sum](!/algebra/visual-tools/identities/square-of-sum) — Visual proof of $(a+b)^2 = a^2 + 2ab + b^2$. The case of two terms.
+
+[Square of a Trinomial](!/algebra/visual-tools/identities/square-of-trinomial) — The case of three terms, with a view that moves the nine pieces apart.
+
+[Square of a Difference](!/algebra/visual-tools/identities/square-of-difference) — Visual proof of $(a-b)^2 = a^2 - 2ab + b^2$.
+
+[Difference of Squares](!/algebra/visual-tools/identities/difference-of-squares) — Factors $a^2 - b^2$ into $(a+b)(a-b)$ via slice and rearrange.
+
+[Cube of a Sum](!/algebra/visual-tools/identities/cube-of-sum) — Visual proof of $(a+b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$: a cube cut into eight blocks.
+
+[Product of Two Binomials](!/algebra/visual-tools/identities/product-of-binomials) — Visual proof of $(a+b)(c+d) = ac + ad + bc + bd$: a rectangle cut into four pieces.
+
+[Polynomial Multiplication Visualizer](!/algebra/visual-tools/polynomial-multiplication) — The grid method for two different polynomials of any length.
+
+[Powers Table](!/algebra/visual-tools/powers-table) — Reference table of integer [powers](!/algebra/powers).`,
           before: ``,
           after: ``,
           link: '',
@@ -876,6 +1530,9 @@ The right panel lists the four written steps with the current step highlighted a
     'square-of-difference': 'diff',
     'square-of-trinomial': 'tri',
     'difference-of-squares': 'dos',
+    'cube-of-sum': 'cub',
+    'product-of-binomials': 'pob',
+    'square-of-multinomial': 'mul',
   };
   const UNIT_TEXTS = {
     'square-of-sum': [
@@ -902,6 +1559,24 @@ The right panel lists the four written steps with the current step highlighted a
       ['Step 3: the L-shape, frozen', 'The corner gone &#8212; background showing through &#8212; and the dashed line splitting the L into (a&#8722;b)&#183;b and a&#183;(a&#8722;b).'],
       ['Step 4: the rectangle, frozen settled', 'The strip rotated and docked: one dark outline, sides reading a + b and a &#8722; b &#8212; the factorisation as edge lengths.'],
     ],
+    'cube-of-sum': [
+      ['Step 1: the (a+b) cube, frozen', 'One cube, one label, three equal edges &#8212; the left-hand side of the identity, drawn at a = 3, b = 2.'],
+      ['Step 2: the edge split, frozen', 'An amber tick divides each of the three edges into a then b. Two choices in each of three directions.'],
+      ['Step 3: the three cuts, frozen', 'Six lines on three faces: the traces of three cuts that make 2 &#215; 2 &#215; 2 = 8 uncoloured blocks.'],
+      ['Step 4: the eight blocks, frozen fully separated', 'Blue a&#179;, three amber a&#178;b slabs, three green ab&#178; bars and pink b&#179; &#8212; count them: 1 + 3 + 3 + 1.'],
+    ],
+    'product-of-binomials': [
+      ['Step 1: the rectangle, frozen', 'One rectangle with sides a + b and c + d &#8212; the left-hand side of the identity, drawn at a = 5, b = 3, c = 4, d = 2.'],
+      ['Step 2: the two splits, frozen', 'One amber tick on the top side, one on the left. The a + b and c + d labels have moved outward to make room.'],
+      ['Step 3: the two cuts, frozen', 'A vertical and a horizontal cut make four outlined rectangles &#8212; a multiplication grid, uncoloured.'],
+      ['Step 4: the four pieces, frozen apart', 'Blue ac, amber ad, green bc and pink bd &#8212; four different products, one piece each.'],
+    ],
+    'square-of-multinomial': [
+      ['Step 1: the square, frozen', 'One square whose side is a + b + c + d &#8212; the left-hand side of the identity, drawn at a = 5, b = 3, c = 4, d = 2.'],
+      ['Step 2: the side splits, frozen', 'Three amber ticks on the top and three on the left, in the same order. The combined label has moved outward.'],
+      ['Step 3: the 4 &#215; 4 grid, frozen', 'Three cuts each way make sixteen uncoloured cells &#8212; one for every ordered choice of two terms.'],
+      ['Step 4: squares and twin pairs, frozen', 'Four blue squares on the dashed diagonal, and six pairs of twins, each pair in its own colour.'],
+    ],
   };
   const EXPLANATIONS = {
     'square-of-sum': {
@@ -927,6 +1602,24 @@ The right panel lists the four written steps with the current step highlighted a
       'step-2': `Subtraction as geometry: the corner is a literal hole about to be punched, its edges already labelled $b$ and $a-b$. [Learn more about the removal mark](!#marking-the-b-squared-removal) · [The identity at a glance](!#identity-at-a-glance)`,
       'step-3': `The L-shape splits into two pieces sharing the factor $(a-b)$ — the algebraic hint that they can dock into one rectangle. [Learn more about the L-shape](!#splitting-the-l-shape-into-two-rectangles) · [The identity at a glance](!#identity-at-a-glance)`,
       'step-4': `The settled rectangle has sides $a+b$ and $a-b$: the factorisation is now a measurement, not a formula. [Learn more about lift, rotate, and place](!#lift-rotate-and-place) · [The identity at a glance](!#identity-at-a-glance)`,
+    },
+    'cube-of-sum': {
+      'step-1': `One volume, two future descriptions: the label $(a+b)^3$ is the identity's left side, and the proof only ever cuts and moves. [Learn more about the starting cube](!#reading-the-starting-cube) · [The identity at a glance](!#identity-at-a-glance)`,
+      'step-2': `Three edges, each split into $a$ and $b$: two choices in each of three directions, so $2 \\times 2 \\times 2 = 8$ blocks are coming. [Learn more about the edge split](!#splitting-each-edge-into-a-and-b) · [The identity at a glance](!#identity-at-a-glance)`,
+      'step-3': `Eight uncoloured blocks: each one is a product of the expansion $(a+b)(a+b)(a+b)$. [Learn more about the three cuts](!#making-the-three-cuts) · [The identity at a glance](!#identity-at-a-glance)`,
+      'step-4': `Use the four block buttons to highlight one shape at a time. [Learn more about the eight blocks](!#sorting-the-eight-blocks) · [Why the coefficients are 3](!#why-the-coefficients-are-3)`,
+    },
+    'product-of-binomials': {
+      'step-1': `One area, two future descriptions: the label $(a+b)(c+d)$ is the identity's left side, and the proof only ever cuts. [Learn more about the starting rectangle](!#reading-the-starting-rectangle) · [The identity at a glance](!#identity-at-a-glance)`,
+      'step-2': `The two sides are split independently, so every length on top will meet every length on the left. [Learn more about the splits](!#splitting-the-two-sides) · [The identity at a glance](!#identity-at-a-glance)`,
+      'step-3': `Four outlined cells: a multiplication grid with one cell for each product. [Learn more about the two cuts](!#drawing-the-two-cuts) · [The identity at a glance](!#identity-at-a-glance)`,
+      'step-4': `The pieces colour in FOIL order: first, outer, inner, last. [Learn more about the four pieces](!#colouring-the-four-pieces) · [How this connects to FOIL](!#how-this-connects-to-foil)`,
+    },
+    'square-of-multinomial': {
+      'step-1': `One area, two future descriptions: the label is the identity's left side, and the proof only ever cuts. [Learn more about the starting square](!#reading-the-starting-square) · [The identity at a glance](!#identity-at-a-glance)`,
+      'step-2': `Both sides are split in the same order. That is what will put the squares on the diagonal. [Learn more about the splits](!#splitting-each-side-into-n-segments) · [The identity at a glance](!#identity-at-a-glance)`,
+      'step-3': `A sum of $n$ terms gives $n \\times n$ cells, one for every ordered choice of two terms. [Learn more about the grid](!#building-the-n-by-n-grid) · [The identity at a glance](!#identity-at-a-glance)`,
+      'step-4': `Press **Fold the pairs** to lay each cell on its twin, or use the number panel to add a term. [Learn more about the twin pairs](!#colouring-squares-and-twin-pairs) · [Why it works for any number of terms](!#why-it-works-for-any-number-of-terms)`,
     },
   };
   const prefix = DIAGRAM_PREFIX[params.view];
@@ -978,6 +1671,33 @@ The right panel lists the four written steps with the current step highlighted a
       'Step 3 removes $b^2$; the L-shape left splits into $(a-b) \\cdot b$ and $a(a-b)$. [Learn more about the L-shape](!#splitting-the-l-shape-into-two-rectangles)',
       'Step 4 lifts the top strip, rotates it 90° and docks it: one rectangle $(a+b) \\times (a-b)$. [Learn more about lift, rotate, and place](!#lift-rotate-and-place)',
       'The note under the **Steps** panel explains the current step and links to its section. [Learn more about the identity at a glance](!#identity-at-a-glance)',
+    ],
+    'cube-of-sum': [
+      '**Forward ▶▶** animates the proof one step ahead and **◀◀ Back** one step back; the **Steps** panel on the right adds a card for each step reached. [Learn more about the controls](!#using-the-controls)',
+      '**▶ Play** runs the proof through to Step 4, **⏸ Pause** stops it in place, **↺ Reset** returns to Step 1, and **Speed** sets 0.5× to 2×. [Learn more about the controls](!#using-the-controls)',
+      'Step 1 draws one cube of edge $a + b$: volume $(a+b)^3$. [Learn more about the starting cube](!#reading-the-starting-cube)',
+      'Step 2 marks each of three edges as $a$ then $b$; no volume moves. [Learn more about the edge split](!#splitting-each-edge-into-a-and-b)',
+      'Step 3 cuts through each mark: eight uncoloured blocks. [Learn more about the three cuts](!#making-the-three-cuts)',
+      'Step 4 colours and separates the blocks $a^3$, three $a^2b$, three $ab^2$ and $b^3$: $(a+b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$. [Learn more about the eight blocks](!#sorting-the-eight-blocks)',
+      'The **a** and **b** sliders resize the blocks, and after Step 4 the four block buttons highlight one shape each. [Learn more about the controls](!#using-the-controls)',
+    ],
+    'product-of-binomials': [
+      '**Forward ▶▶** animates the proof one step ahead and **◀◀ Back** one step back; the **Steps** panel on the right adds a card for each step reached. [Learn more about the controls](!#using-the-controls)',
+      '**▶ Play** runs the proof through to Step 4, **⏸ Pause** stops it in place, **↺ Reset** returns to Step 1, and **Speed** sets 0.5× to 2×. [Learn more about the controls](!#using-the-controls)',
+      'Step 1 draws one rectangle with sides $a + b$ and $c + d$: area $(a+b)(c+d)$. [Learn more about the starting rectangle](!#reading-the-starting-rectangle)',
+      'Step 2 marks the top side as $a$ then $b$ and the left side as $c$ then $d$; no area moves. [Learn more about the splits](!#splitting-the-two-sides)',
+      'Step 3 drops a cut from each mark: four outlined rectangles. [Learn more about the two cuts](!#drawing-the-two-cuts)',
+      'Step 4 colours the pieces $ac$, $ad$, $bc$ and $bd$ and moves them apart: $(a+b)(c+d) = ac + ad + bc + bd$. [Learn more about the four pieces](!#colouring-the-four-pieces)',
+      'The **a**, **b**, **c**, **d** sliders resize the rectangle, and after Step 4 the four piece buttons highlight one piece each. [Learn more about the controls](!#using-the-controls)',
+    ],
+    'square-of-multinomial': [
+      '**Forward ▶▶** animates the proof one step ahead and **◀◀ Back** one step back; the **Steps** panel on the right adds a card for each step reached. [Learn more about the controls](!#using-the-controls)',
+      '**▶ Play** runs the proof through to Step 4, **⏸ Pause** stops it in place, **↺ Reset** returns to Step 1, and **Speed** sets 0.5× to 2×. [Learn more about the controls](!#using-the-controls)',
+      'The **Number of terms** panel above the picture sets the number of terms from 2 to 10 at any step: buttons for 2 to 6, a number field for 2 to 10. 4 is only the starting example. [Learn more about the controls](!#using-the-controls)',
+      'Step 1 draws one square whose side is the whole sum; step 2 marks both sides into the same segments. [Learn more about the splits](!#splitting-each-side-into-n-segments)',
+      'Step 3 cuts through every mark: an $n \\times n$ grid of uncoloured cells. [Learn more about the grid](!#building-the-n-by-n-grid)',
+      'Step 4 colours the squares on the diagonal, then each pair of twin cells together: squares once, every product twice. [Learn more about the twin pairs](!#colouring-squares-and-twin-pairs)',
+      'After Step 4, **Fold the pairs** flips the cells above the diagonal onto their twins. [Learn more about why it works for any number of terms](!#why-it-works-for-any-number-of-terms)',
     ],
   };
   const DEMOS = {
@@ -1864,6 +2584,217 @@ The right panel lists the four written steps with the current step highlighted a
           }
         ]
       }
+    },
+    "cube-of-sum": {
+      "reading-the-starting-cube": {
+        "title": "Stepping through the proof",
+        "script": [
+          { "say": "TAP Forward ▶▶\nStep 2: each edge marked a, then b.\nNo volume moves." },
+          { "click": { "button": "Forward ▶▶", "exact": true } },
+          { "until": "aside ol > li:nth-child(2):last-child" },
+          { "wait": 2400 },
+          { "say": "TAP Forward ▶▶\nStep 3: a cut through each mark.\nEight blocks, not yet coloured." },
+          { "click": { "button": "Forward ▶▶", "exact": true } },
+          { "until": "aside ol > li:nth-child(3):last-child" },
+          { "wait": 2600 },
+          { "say": "TAP Forward ▶▶\nStep 4: the blocks colour in and move apart.\n(a+b)³ = a³ + 3a²b + 3ab² + b³." },
+          { "click": { "button": "Forward ▶▶", "exact": true } },
+          { "until": "aside ol > li:nth-child(4):last-child", "ms": 12000 },
+          { "wait": 3400 },
+          { "say": "TAP ◀◀ Back\nBack to Step 3.\nBlocks together again, colour gone." },
+          { "click": { "button": "◀◀ Back", "exact": true } },
+          { "until": "aside ol > li:nth-child(3):last-child", "ms": 12000 },
+          { "wait": 3200 }
+        ]
+      },
+      "using-the-controls": {
+        "title": "Play, speed and reset",
+        "script": [
+          { "say": "SELECT Speed 2×, TAP ▶ Play\nWhole proof at double speed.\nStops on Step 4." },
+          { "set": "select", "value": "0.5" },
+          { "wait": 400 },
+          { "click": { "button": "▶ Play", "exact": true } },
+          { "until": "aside ol > li:nth-child(4):last-child", "ms": 20000 },
+          { "wait": 2200 },
+          { "say": "TAP ↺ Reset\nBack to Step 1. Intro replays." },
+          { "click": { "button": "↺ Reset", "exact": true } },
+          { "until": "aside ol > li:nth-child(1):last-child" },
+          { "wait": 2400 },
+          { "say": "TAP Forward ▶▶\nOne step at 2×: Step 2, each edge marked a, then b." },
+          { "click": { "button": "Forward ▶▶", "exact": true } },
+          { "until": "aside ol > li:nth-child(2):last-child" },
+          { "wait": 2200 },
+          { "say": "SELECT Speed 1×, TAP ▶ Play\nRuns on from Step 2 at normal speed.\nStops on Step 4." },
+          { "set": "select", "value": "1" },
+          { "wait": 400 },
+          { "click": { "button": "▶ Play", "exact": true } },
+          { "until": "aside ol > li:nth-child(4):last-child", "ms": 20000 },
+          { "wait": 2400 }
+        ]
+      },
+      "sorting-the-eight-blocks": {
+        "title": "Step 4 and back",
+        "script": [
+          { "say": "SELECT Speed 2×, TAP ▶ Play\nStep 4: eight blocks, coloured by shape.\n(a+b)³ = a³ + 3a²b + 3ab² + b³." },
+          { "set": "select", "value": "0.5" },
+          { "wait": 400 },
+          { "click": { "button": "▶ Play", "exact": true } },
+          { "until": "aside ol > li:nth-child(4):last-child", "ms": 20000 },
+          { "wait": 2600 },
+          { "say": "TAP ◀◀ Back\nBack to Step 3.\nBlocks together again, colour gone." },
+          { "click": { "button": "◀◀ Back", "exact": true } },
+          { "until": "aside ol > li:nth-child(3):last-child", "ms": 12000 },
+          { "wait": 2600 },
+          { "say": "TAP Forward ▶▶\nStep 4 again: a³, three a²b, three ab², b³.\nThree slabs and three bars: the two 3s." },
+          { "click": { "button": "Forward ▶▶", "exact": true } },
+          { "until": "aside ol > li:nth-child(4):last-child", "ms": 12000 },
+          { "wait": 3000 },
+          { "say": "TAP ↺ Reset\nBack to Step 1: the starting cube." },
+          { "click": { "button": "↺ Reset", "exact": true } },
+          { "until": "aside ol > li:nth-child(1):last-child" },
+          { "wait": 2400 }
+        ]
+      }
+    },
+    "product-of-binomials": {
+      "reading-the-starting-rectangle": {
+        "title": "Stepping through the proof",
+        "script": [
+          { "say": "TAP Forward ▶▶\nStep 2: top marked a, then b. Left marked c, then d.\nNo area moves." },
+          { "click": { "button": "Forward ▶▶", "exact": true } },
+          { "until": "aside ol > li:nth-child(2):last-child" },
+          { "wait": 2400 },
+          { "say": "TAP Forward ▶▶\nStep 3: a cut from each mark.\nFour rectangles, not yet coloured." },
+          { "click": { "button": "Forward ▶▶", "exact": true } },
+          { "until": "aside ol > li:nth-child(3):last-child" },
+          { "wait": 2600 },
+          { "say": "TAP Forward ▶▶\nStep 4: ac, ad, bc, bd colour in and move apart.\n(a+b)(c+d) = ac + ad + bc + bd." },
+          { "click": { "button": "Forward ▶▶", "exact": true } },
+          { "until": "aside ol > li:nth-child(4):last-child", "ms": 12000 },
+          { "wait": 3200 },
+          { "say": "TAP ◀◀ Back\nBack to Step 3.\nColour gone: four outlined rectangles." },
+          { "click": { "button": "◀◀ Back", "exact": true } },
+          { "until": "aside ol > li:nth-child(3):last-child", "ms": 12000 },
+          { "wait": 3200 }
+        ]
+      },
+      "using-the-controls": {
+        "title": "Play, speed and reset",
+        "script": [
+          { "say": "SELECT Speed 2×, TAP ▶ Play\nWhole proof at double speed.\nStops on Step 4." },
+          { "set": "select", "value": "0.5" },
+          { "wait": 400 },
+          { "click": { "button": "▶ Play", "exact": true } },
+          { "until": "aside ol > li:nth-child(4):last-child", "ms": 20000 },
+          { "wait": 2200 },
+          { "say": "TAP ↺ Reset\nBack to Step 1. Intro replays." },
+          { "click": { "button": "↺ Reset", "exact": true } },
+          { "until": "aside ol > li:nth-child(1):last-child" },
+          { "wait": 2400 },
+          { "say": "TAP Forward ▶▶\nOne step at 2×: Step 2, both sides marked." },
+          { "click": { "button": "Forward ▶▶", "exact": true } },
+          { "until": "aside ol > li:nth-child(2):last-child" },
+          { "wait": 2200 },
+          { "say": "SELECT Speed 1×, TAP ▶ Play\nRuns on from Step 2 at normal speed.\nStops on Step 4." },
+          { "set": "select", "value": "1" },
+          { "wait": 400 },
+          { "click": { "button": "▶ Play", "exact": true } },
+          { "until": "aside ol > li:nth-child(4):last-child", "ms": 20000 },
+          { "wait": 2400 }
+        ]
+      },
+      "colouring-the-four-pieces": {
+        "title": "Step 4 and back",
+        "script": [
+          { "say": "SELECT Speed 2×, TAP ▶ Play\nStep 4: four pieces, one for each product.\n(a+b)(c+d) = ac + ad + bc + bd." },
+          { "set": "select", "value": "0.5" },
+          { "wait": 400 },
+          { "click": { "button": "▶ Play", "exact": true } },
+          { "until": "aside ol > li:nth-child(4):last-child", "ms": 20000 },
+          { "wait": 2600 },
+          { "say": "TAP ◀◀ Back\nBack to Step 3.\nColour gone: four outlined rectangles." },
+          { "click": { "button": "◀◀ Back", "exact": true } },
+          { "until": "aside ol > li:nth-child(3):last-child", "ms": 12000 },
+          { "wait": 2600 },
+          { "say": "TAP Forward ▶▶\nStep 4 again: ac, then ad, then bc, then bd.\nFirst, outer, inner, last." },
+          { "click": { "button": "Forward ▶▶", "exact": true } },
+          { "until": "aside ol > li:nth-child(4):last-child", "ms": 12000 },
+          { "wait": 3000 },
+          { "say": "TAP ↺ Reset\nBack to Step 1: the starting rectangle." },
+          { "click": { "button": "↺ Reset", "exact": true } },
+          { "until": "aside ol > li:nth-child(1):last-child" },
+          { "wait": 2400 }
+        ]
+      }
+    },
+    "square-of-multinomial": {
+      "reading-the-starting-square": {
+        "title": "Stepping through the proof",
+        "script": [
+          { "say": "TAP Forward ▶▶\nStep 2: both sides marked a, b, c, d.\nNo area moves." },
+          { "click": { "button": "Forward ▶▶", "exact": true } },
+          { "until": "aside ol > li:nth-child(2):last-child" },
+          { "wait": 2400 },
+          { "say": "TAP Forward ▶▶\nStep 3: a cut through every mark.\nSixteen cells, not yet coloured." },
+          { "click": { "button": "Forward ▶▶", "exact": true } },
+          { "until": "aside ol > li:nth-child(3):last-child" },
+          { "wait": 2600 },
+          { "say": "TAP Forward ▶▶\nStep 4: squares on the diagonal, then the twin pairs.\nSquares once, every product twice." },
+          { "click": { "button": "Forward ▶▶", "exact": true } },
+          { "until": "aside ol > li:nth-child(4):last-child", "ms": 14000 },
+          { "wait": 3200 },
+          { "say": "TAP ◀◀ Back\nBack to Step 3.\nColour gone: sixteen outlined cells." },
+          { "click": { "button": "◀◀ Back", "exact": true } },
+          { "until": "aside ol > li:nth-child(3):last-child", "ms": 14000 },
+          { "wait": 3200 }
+        ]
+      },
+      "using-the-controls": {
+        "title": "Play, speed and reset",
+        "script": [
+          { "say": "SELECT Speed 2×, TAP ▶ Play\nWhole proof at double speed.\nStops on Step 4." },
+          { "set": "select", "value": "0.5" },
+          { "wait": 400 },
+          { "click": { "button": "▶ Play", "exact": true } },
+          { "until": "aside ol > li:nth-child(4):last-child", "ms": 20000 },
+          { "wait": 2200 },
+          { "say": "TAP ↺ Reset\nBack to Step 1. Intro replays." },
+          { "click": { "button": "↺ Reset", "exact": true } },
+          { "until": "aside ol > li:nth-child(1):last-child" },
+          { "wait": 2400 },
+          { "say": "TAP Forward ▶▶\nOne step at 2×: Step 2, both sides marked." },
+          { "click": { "button": "Forward ▶▶", "exact": true } },
+          { "until": "aside ol > li:nth-child(2):last-child" },
+          { "wait": 2200 },
+          { "say": "SELECT Speed 1×, TAP ▶ Play\nRuns on from Step 2 at normal speed.\nStops on Step 4." },
+          { "set": "select", "value": "1" },
+          { "wait": 400 },
+          { "click": { "button": "▶ Play", "exact": true } },
+          { "until": "aside ol > li:nth-child(4):last-child", "ms": 20000 },
+          { "wait": 2400 }
+        ]
+      },
+      "colouring-squares-and-twin-pairs": {
+        "title": "Step 4 and the fold",
+        "script": [
+          { "say": "SELECT Speed 2×, TAP ▶ Play\nStep 4: four squares, six pairs of twins." },
+          { "set": "select", "value": "0.5" },
+          { "wait": 400 },
+          { "click": { "button": "▶ Play", "exact": true } },
+          { "until": "aside ol > li:nth-child(4):last-child", "ms": 20000 },
+          { "wait": 2400 },
+          { "say": "TAP Fold the pairs\nEach cell above the diagonal lands on its twin.\nLabels become 2ab, 2ac, …" },
+          { "click": { "button": "Fold the pairs", "exact": true } },
+          { "wait": 3200 },
+          { "say": "TAP Unfold the pairs\nThe cells flip back: sixteen cells again." },
+          { "click": { "button": "Unfold the pairs", "exact": true } },
+          { "wait": 2800 },
+          { "say": "TAP ↺ Reset\nBack to Step 1: the starting square." },
+          { "click": { "button": "↺ Reset", "exact": true } },
+          { "until": "aside ol > li:nth-child(1):last-child" },
+          { "wait": 2400 }
+        ]
+      }
     }
   };
   const instructions = INSTRUCTIONS[params.view];
@@ -1891,7 +2822,8 @@ The right panel lists the four written steps with the current step highlighted a
       },
       currentView: params.view,
       componentName: currentConfig.component,
-      h1Title: currentConfig.h1
+      h1Title: currentConfig.h1,
+      h1Subtitle: currentConfig.subtitle || null
     }
   }
 }
@@ -1926,6 +2858,30 @@ function getFeatureList(view) {
       "Adjustable animation speed",
       "Step navigation controls",
       "Visual rearrangement to (a+b)(a-b)"
+    ],
+    'cube-of-sum': [
+      "Animated 3D dissection of (a+b)³ into eight blocks",
+      "Interactive step-by-step proof",
+      "Adjustable animation speed",
+      "Step navigation controls",
+      "Sliders for a and b",
+      "Highlight blocks by shape"
+    ],
+    'product-of-binomials': [
+      "Animated area dissection of (a+b)(c+d) into four pieces",
+      "Interactive step-by-step proof",
+      "Adjustable animation speed",
+      "Step navigation controls",
+      "Sliders for a, b, c and d",
+      "Highlight each piece"
+    ],
+    'square-of-multinomial': [
+      "Animated grid dissection of the square of a sum of 2 to 10 terms",
+      "Interactive step-by-step proof",
+      "Adjustable animation speed",
+      "Step navigation controls",
+      "Buttons and a number field for the number of terms, 2 to 10",
+      "Fold the grid along its diagonal"
     ]
   }
   return features[view] || []
@@ -1941,13 +2897,14 @@ export default function AlgebraicIdentityViewPage({
   currentView,
   componentName,
   h1Title,
+  h1Subtitle,
   stateUnits,
   explanations,
   instructions,
   demos
 }) {
 
-  const TOOLS = { SquareOfSum, SquareOfDifference, SquareOfTrinomial, DifferenceOfSquares }
+  const TOOLS = { SquareOfSum, SquareOfDifference, SquareOfTrinomial, DifferenceOfSquares, CubeOfSum, ProductOfBinomials, SquareOfMultinomial }
   const Tool = TOOLS[componentName]
   const demo = (id) => (
     <ToolDemoPlayer
@@ -1982,6 +2939,18 @@ export default function AlgebraicIdentityViewPage({
     'difference-of-squares': ['identity-at-a-glance', 'reading-the-starting-square',
       'marking-the-b-squared-removal', 'splitting-the-l-shape-into-two-rectangles',
       'lift-rotate-and-place', 'why-this-identity-is-so-useful',
+      'using-the-controls', 'related-concepts-and-tools'],
+    'cube-of-sum': ['identity-at-a-glance', 'reading-the-starting-cube',
+      'splitting-each-edge-into-a-and-b', 'making-the-three-cuts',
+      'sorting-the-eight-blocks', 'why-the-coefficients-are-3',
+      'using-the-controls', 'related-concepts-and-tools'],
+    'product-of-binomials': ['identity-at-a-glance', 'reading-the-starting-rectangle',
+      'splitting-the-two-sides', 'drawing-the-two-cuts',
+      'colouring-the-four-pieces', 'how-this-connects-to-foil',
+      'using-the-controls', 'related-concepts-and-tools'],
+    'square-of-multinomial': ['identity-at-a-glance', 'reading-the-starting-square',
+      'splitting-each-side-into-n-segments', 'building-the-n-by-n-grid',
+      'colouring-squares-and-twin-pairs', 'why-it-works-for-any-number-of-terms',
       'using-the-controls', 'related-concepts-and-tools'],
   }
   const slugs = VIEW_SLUGS[currentView] || []
@@ -2066,6 +3035,11 @@ export default function AlgebraicIdentityViewPage({
       <br />
       <br />
       <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>{h1Title}</h1>
+      {h1Subtitle && (
+        <p style={{textAlign:'center', maxWidth:'760px', margin:'0 auto 14px', padding:'0 16px', fontSize:'17px', lineHeight:1.5, color:'#3a4a5e'}}>
+          {h1Subtitle}
+        </p>
+      )}
       <div style={{width:'80%', margin:'auto'}}>
         <ExplanationDetails title='How to use' instructions={instructions} accent='#4F46E5' />
       </div>
@@ -2098,6 +3072,24 @@ export default function AlgebraicIdentityViewPage({
         {componentName === 'DifferenceOfSquares' && (
           <div style={{ zoom: 0.9 }}>
             <DifferenceOfSquares explanations={explanations} />
+          </div>
+        )}
+
+        {componentName === 'CubeOfSum' && (
+          <div style={{ zoom: 0.9 }}>
+            <CubeOfSum explanations={explanations} />
+          </div>
+        )}
+
+        {componentName === 'ProductOfBinomials' && (
+          <div style={{ zoom: 0.9 }}>
+            <ProductOfBinomials explanations={explanations} />
+          </div>
+        )}
+
+        {componentName === 'SquareOfMultinomial' && (
+          <div style={{ zoom: 0.9 }}>
+            <SquareOfMultinomial explanations={explanations} />
           </div>
         )}
       </SiblingsNav>

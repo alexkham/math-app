@@ -256,14 +256,14 @@ function Footer({ themeName = 'darkGray' }) {
       </div>
 
       {/* Bottom Copyright */}
-      <div style={{
+      <div suppressHydrationWarning style={{
         borderTop: `1px solid ${theme.borderColor}`,
         paddingTop: '20px',
         textAlign: 'center',
         color: theme.copyrightColor,
         fontSize: '13px',
       }}>
-        © 2025 Learn Math Class. All rights reserved.
+        © {new Date().getFullYear()} Learn Math Class. All rights reserved.
       </div>
     </footer>
   );

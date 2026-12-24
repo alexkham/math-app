@@ -6,14 +6,20 @@ import SectionTableOfContents from '@/app/components/page-components/section/Sec
 import '../../../../pages/pages.css'
 import Head from 'next/head'
 import Link from 'next/link'
+import fs from 'fs'
+import path from 'path'
+import identityDiagrams from '@/app/components/algebra/identities/identityDiagrams'
 
 // Surfaced on the section hub via buildSectionData extraction.
 const hubMeta = {
-  hubDescription: "Four animated visual proofs of the basic algebraic identities: (a + b)², (a − b)², (a + b + c)² and a² − b². Each one cuts a square into pieces and rearranges them, so you can see where every term of the identity comes from.",
+  hubDescription: "Seven animated visual proofs of the basic algebraic identities: (a + b)², (a − b)², (a + b + c)², a² − b², (a + b)³, (a + b)(c + d) and (a + b + c + d)². Each one cuts a square or a cube into pieces and rearranges them, so you can see where every term of the identity comes from.",
 }
 
 
 export async function getStaticProps(){
+
+  const pageFile = path.join(process.cwd(), 'pages/algebra/visual-tools/identities/index.jsx')
+  const dateModified = fs.statSync(pageFile).mtime.toISOString()
 
   const keyWords = [
     "algebraic identities",
@@ -23,10 +29,16 @@ export async function getStaticProps(){
     "square of difference visualization",
     "square of trinomial visualization",
     "difference of squares visualization",
+    "cube of sum visualization",
+    "product of two binomials visualization",
+    "FOIL area model",
+    "square of a multinomial visualization",
+    "(a+b+c+d)^2 proof",
     "(a+b)^2 proof",
     "(a-b)^2 proof",
     "(a+b+c)^2 proof",
     "a^2 - b^2 proof",
+    "(a+b)^3 proof",
     "interactive algebra tools",
     "visual mathematics",
     "algebra geometric dissection",
@@ -37,9 +49,9 @@ export async function getStaticProps(){
 
     obj1: {
       title: `What These Visualizers Do`,
-      content: `Each visualizer in this collection turns one algebraic identity into an animated geometric proof. A square is built, marked, cut, and rearranged step by step. At the end, the same area is described two ways — and that double description is the identity.
+      content: `Each visualizer in this collection turns one algebraic identity into an animated geometric proof. A square is built, marked, cut, and rearranged step by step. At the end, the same area is described two ways — and that double description is the identity. The cube of a sum works the same way one dimension up: a cube takes the place of the square, and volume takes the place of area.
 
-Every tool follows the same four-step rhythm: a **starting square** that represents the identity's left-hand side, a **labelling step** that splits sides into named segments, a **dissection or rearrangement** that physically reorganises the area, and a **summing step** that adds up the pieces to produce the right-hand side. Across the four identities the specifics differ — what gets cut, what overlaps, what rotates — but the underlying argument is always the same: total area is preserved, only its arrangement changes.
+Every tool follows the same four-step rhythm: a **starting square** that represents the identity's left-hand side, a **labelling step** that splits sides into named segments, a **dissection or rearrangement** that physically reorganises the area, and a **summing step** that adds up the pieces to produce the right-hand side. Across the seven identities the specifics differ — what gets cut, what overlaps, what rotates — but the underlying argument is always the same: total area is preserved, only its arrangement changes.
 
 The animation is paired with a written step panel that updates as you move forward. By the time you reach the final step, the equation has been built piece by piece, and you can read it directly off the diagram instead of recalling it from memory.`,
       before: ``,
@@ -85,13 +97,19 @@ This is why the visualizers reward repeated viewing. The first pass at default s
       title: `Pick a Visualizer`,
       content: `Each visualizer has its own dedicated page with a deeper write-up of how the proof works, what the controls do, and why the geometry matches the algebra. Use the brief descriptions below to pick a starting point.
 
-<span id="sum"></span>**Square of a Sum** — $(a+b)^2 = a^2 + 2ab + b^2$. The cleanest entry point: a square is sliced by a 2×2 grid into four rectangles, and the four areas are read off. Best place to start if you have not seen this style of proof before. **Open Square of a Sum visualizer**.
+<span id="sum"></span>**Square of a Sum** — $(a+b)^2 = a^2 + 2ab + b^2$. The cleanest entry point: a square is sliced by a 2×2 grid into four rectangles, and the four areas are read off. Best place to start if you have not seen this style of proof before. **[Open Square of a Sum visualizer](!/algebra/visual-tools/identities/square-of-sum)**.
 
-<span id="difference"></span>**Square of a Difference** — $(a-b)^2 = a^2 - 2ab + b^2$. Two strips cover the square but overlap on a small corner; the discard step explains why the middle term is negative and the last term is positive. Best for understanding sign behaviour. **Open Square of a Difference visualizer**.
+<span id="difference"></span>**Square of a Difference** — $(a-b)^2 = a^2 - 2ab + b^2$. Two strips cover the square but overlap on a small corner; the discard step explains why the middle term is negative and the last term is positive. Best for understanding sign behaviour. **[Open Square of a Difference visualizer](!/algebra/visual-tools/identities/square-of-difference)**.
 
-<span id="trinomial"></span>**Square of a Trinomial** — $(a+b+c)^2 = a^2 + b^2 + c^2 + 2ab + 2ac + 2bc$. Extends the binomial-square argument to three terms with a 3×3 grid. The final explosion view separates the nine pieces. Best after you are comfortable with the binomial case. **Open Square of a Trinomial visualizer**.
+<span id="trinomial"></span>**Square of a Trinomial** — $(a+b+c)^2 = a^2 + b^2 + c^2 + 2ab + 2ac + 2bc$. Extends the binomial-square argument to three terms with a 3×3 grid. The final explosion view separates the nine pieces. Best after you are comfortable with the binomial case. **[Open Square of a Trinomial visualizer](!/algebra/visual-tools/identities/square-of-trinomial)**.
 
-<span id="diff-of-squares"></span>**Difference of Squares** — $a^2 - b^2 = (a+b)(a-b)$. A small square is removed from a larger one; the resulting L-shape is sliced and rotated into a rectangle whose sides are exactly the two factors. Best for understanding factoring geometrically. **Open Difference of Squares visualizer**.`,
+<span id="diff-of-squares"></span>**Difference of Squares** — $a^2 - b^2 = (a+b)(a-b)$. A small square is removed from a larger one; the resulting L-shape is sliced and rotated into a rectangle whose sides are exactly the two factors. Best for understanding factoring geometrically. **[Open Difference of Squares visualizer](!/algebra/visual-tools/identities/difference-of-squares)**.
+
+<span id="cube"></span>**Cube of a Sum** — $(a+b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$. The same argument in three dimensions: a cube is cut into eight blocks, which are coloured by shape and moved apart. Sliders change $a$ and $b$. Best after Square of a Sum, to see where the two coefficients 3 come from. **[Open Cube of a Sum visualizer](!/algebra/visual-tools/identities/cube-of-sum)**.
+
+<span id="product"></span>**Product of Two Binomials** — $(a+b)(c+d) = ac + ad + bc + bd$. A rectangle with two different sides is cut into four pieces, one for each product. Four sliders change the lengths. Best for seeing why FOIL works, and a good second step after Square of a Sum. **[Open Product of Two Binomials visualizer](!/algebra/visual-tools/identities/product-of-binomials)**.
+
+<span id="multinomial"></span>**Square of a Multinomial** — $(a+b+c+d)^2$ and beyond. The number of terms can be anything; the tool draws any number from 2 to 10. The grid shows the squares on the diagonal and every doubled product as a pair of twin cells. A fold button lays each cell on its twin. Best after Square of a Trinomial, to see that the rule is the same for any number of terms. **[Open Square of a Multinomial visualizer](!/algebra/visual-tools/identities/square-of-multinomial)**.`,
       before: ``,
       after: ``,
       link: '',
@@ -123,10 +141,26 @@ This is why the visualizers reward repeated viewing. The first pass at default s
 
   }
 
+  // Card thumbnails. Same SVGs as the `svg` field of each view in [view].jsx.
+  const cardSvgs = {
+    'square-of-sum': `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="44" height="44" fill="#85B7EB" stroke="#0C447C" stroke-width="1.2"/><rect x="52" y="8" width="20" height="44" fill="#FAC775" stroke="#854F0B" stroke-width="1.2"/><rect x="8" y="52" width="44" height="20" fill="#FAC775" stroke="#854F0B" stroke-width="1.2"/><rect x="52" y="52" width="20" height="20" fill="#F4C0D1" stroke="#72243E" stroke-width="1.2"/><text x="30" y="34" font-family="Georgia,serif" font-size="13" fill="#042C53" text-anchor="middle" font-style="italic">a²</text><text x="62" y="33" font-family="Georgia,serif" font-size="9" fill="#412402" text-anchor="middle" font-style="italic">ab</text><text x="30" y="66" font-family="Georgia,serif" font-size="9" fill="#412402" text-anchor="middle" font-style="italic">ab</text><text x="62" y="65" font-family="Georgia,serif" font-size="9" fill="#4B1528" text-anchor="middle" font-style="italic">b²</text></svg>`,
+    'square-of-difference': `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="64" height="64" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.2"/><rect x="8" y="8" width="64" height="20" fill="#FAC775" fill-opacity="0.75" stroke="#854F0B" stroke-width="1"/><rect x="52" y="8" width="20" height="64" fill="#FAC775" fill-opacity="0.75" stroke="#854F0B" stroke-width="1"/><rect x="52" y="8" width="20" height="20" fill="#ED93B1" stroke="#72243E" stroke-width="1.2"/><text x="62" y="22" font-family="Georgia,serif" font-size="9" fill="#4B1528" text-anchor="middle" font-style="italic" font-weight="bold">b²</text><text x="30" y="55" font-family="Georgia,serif" font-size="11" fill="#042C53" text-anchor="middle" font-style="italic">(a−b)²</text></svg>`,
+    'square-of-trinomial': `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="22" height="22" fill="#85B7EB" stroke="#0C447C" stroke-width="1"/><rect x="30" y="8" width="18" height="22" fill="#FAC775" stroke="#854F0B" stroke-width="1"/><rect x="48" y="8" width="24" height="22" fill="#F0997B" stroke="#712B13" stroke-width="1"/><rect x="8" y="30" width="22" height="18" fill="#FAC775" stroke="#854F0B" stroke-width="1"/><rect x="30" y="30" width="18" height="18" fill="#97C459" stroke="#27500A" stroke-width="1"/><rect x="48" y="30" width="24" height="18" fill="#AFA9EC" stroke="#3C3489" stroke-width="1"/><rect x="8" y="48" width="22" height="24" fill="#F0997B" stroke="#712B13" stroke-width="1"/><rect x="30" y="48" width="18" height="24" fill="#AFA9EC" stroke="#3C3489" stroke-width="1"/><rect x="48" y="48" width="24" height="24" fill="#F4C0D1" stroke="#72243E" stroke-width="1"/><text x="19" y="22" font-family="Georgia,serif" font-size="8" fill="#042C53" text-anchor="middle" font-style="italic">a²</text><text x="39" y="42" font-family="Georgia,serif" font-size="8" fill="#173404" text-anchor="middle" font-style="italic">b²</text><text x="60" y="64" font-family="Georgia,serif" font-size="8" fill="#4B1528" text-anchor="middle" font-style="italic">c²</text></svg>`,
+    'difference-of-squares': `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><path d="M 8 8 L 72 8 L 72 28 L 52 28 L 52 72 L 8 72 Z" fill="#85B7EB" stroke="#0C447C" stroke-width="1.2"/><rect x="52" y="8" width="20" height="20" fill="none" stroke="#993556" stroke-width="1.2" stroke-dasharray="3,2"/><line x1="52" y1="8" x2="72" y2="28" stroke="#993556" stroke-width="1" opacity="0.6"/><line x1="72" y1="8" x2="52" y2="28" stroke="#993556" stroke-width="1" opacity="0.6"/><text x="30" y="48" font-family="Georgia,serif" font-size="11" fill="#042C53" text-anchor="middle" font-style="italic">a²−b²</text><text x="62" y="22" font-family="Georgia,serif" font-size="8" fill="#4B1528" text-anchor="middle" font-style="italic">b²</text></svg>`,
+    'cube-of-sum': `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><polygon points="32.9,23.4 55.7,29.2 41.4,38.4 18.6,32.6" fill="#e6effa" stroke="#2c5d99" stroke-width="1" stroke-linejoin="round"/><polygon points="55.7,53.7 41.4,63 41.4,38.4 55.7,29.2" fill="#cfdff3" stroke="#2c5d99" stroke-width="1" stroke-linejoin="round"/><polygon points="18.6,57.2 41.4,63 41.4,38.4 18.6,32.6" fill="#b4cbe9" stroke="#2c5d99" stroke-width="1" stroke-linejoin="round"/><polygon points="32.9,7 55.7,12.8 41.4,22.1 18.6,16.3" fill="#fef3df" stroke="#d4881a" stroke-width="1" stroke-linejoin="round"/><polygon points="55.7,29.2 41.4,38.4 41.4,22.1 55.7,12.8" fill="#fbe2b9" stroke="#d4881a" stroke-width="1" stroke-linejoin="round"/><polygon points="18.6,32.6 41.4,38.4 41.4,22.1 18.6,16.3" fill="#f5cf92" stroke="#d4881a" stroke-width="1" stroke-linejoin="round"/><polygon points="18.6,32.6 41.4,38.4 31.9,44.6 9.2,38.8" fill="#fef3df" stroke="#d4881a" stroke-width="1" stroke-linejoin="round"/><polygon points="41.4,63 31.9,69.1 31.9,44.6 41.4,38.4" fill="#fbe2b9" stroke="#d4881a" stroke-width="1" stroke-linejoin="round"/><polygon points="9.2,63.3 31.9,69.1 31.9,44.6 9.2,38.8" fill="#f5cf92" stroke="#d4881a" stroke-width="1" stroke-linejoin="round"/><polygon points="18.6,16.3 41.4,22.1 31.9,28.2 9.2,22.4" fill="#e4f3ea" stroke="#2e8b6a" stroke-width="1" stroke-linejoin="round"/><polygon points="41.4,38.4 31.9,44.6 31.9,28.2 41.4,22.1" fill="#c9e6d6" stroke="#2e8b6a" stroke-width="1" stroke-linejoin="round"/><polygon points="9.2,38.8 31.9,44.6 31.9,28.2 9.2,22.4" fill="#a9d5bd" stroke="#2e8b6a" stroke-width="1" stroke-linejoin="round"/><polygon points="55.7,29.2 70.8,33 56.6,42.3 41.4,38.4" fill="#fef3df" stroke="#d4881a" stroke-width="1" stroke-linejoin="round"/><polygon points="70.8,57.6 56.6,66.8 56.6,42.3 70.8,33" fill="#fbe2b9" stroke="#d4881a" stroke-width="1" stroke-linejoin="round"/><polygon points="41.4,63 56.6,66.8 56.6,42.3 41.4,38.4" fill="#f5cf92" stroke="#d4881a" stroke-width="1" stroke-linejoin="round"/><polygon points="55.7,12.8 70.8,16.7 56.6,25.9 41.4,22.1" fill="#e4f3ea" stroke="#2e8b6a" stroke-width="1" stroke-linejoin="round"/><polygon points="70.8,33 56.6,42.3 56.6,25.9 70.8,16.7" fill="#c9e6d6" stroke="#2e8b6a" stroke-width="1" stroke-linejoin="round"/><polygon points="41.4,38.4 56.6,42.3 56.6,25.9 41.4,22.1" fill="#a9d5bd" stroke="#2e8b6a" stroke-width="1" stroke-linejoin="round"/><polygon points="41.4,38.4 56.6,42.3 47.1,48.5 31.9,44.6" fill="#e4f3ea" stroke="#2e8b6a" stroke-width="1" stroke-linejoin="round"/><polygon points="56.6,66.8 47.1,73 47.1,48.5 56.6,42.3" fill="#c9e6d6" stroke="#2e8b6a" stroke-width="1" stroke-linejoin="round"/><polygon points="31.9,69.1 47.1,73 47.1,48.5 31.9,44.6" fill="#a9d5bd" stroke="#2e8b6a" stroke-width="1" stroke-linejoin="round"/><polygon points="41.4,22.1 56.6,25.9 47.1,32.1 31.9,28.2" fill="#fbe9f1" stroke="#992c5d" stroke-width="1" stroke-linejoin="round"/><polygon points="56.6,42.3 47.1,48.5 47.1,32.1 56.6,25.9" fill="#f3d0e0" stroke="#992c5d" stroke-width="1" stroke-linejoin="round"/><polygon points="31.9,44.6 47.1,48.5 47.1,32.1 31.9,28.2" fill="#e9b3cb" stroke="#992c5d" stroke-width="1" stroke-linejoin="round"/></svg>`,
+    'product-of-binomials': `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="15.7" width="38.6" height="30.9" fill="#dde9f7" stroke="#2c5d99" stroke-width="1.2"/><rect x="8" y="48.8" width="38.6" height="15.4" fill="#fdecd0" stroke="#d4881a" stroke-width="1.2"/><rect x="48.8" y="15.7" width="23.2" height="30.9" fill="#dcefe4" stroke="#2e8b6a" stroke-width="1.2"/><rect x="48.8" y="48.8" width="23.2" height="15.4" fill="#f7dde9" stroke="#992c5d" stroke-width="1.2"/><text x="27.3" y="34" font-family="Georgia,serif" font-size="9" fill="#143a66" text-anchor="middle" font-style="italic">ac</text><text x="27.3" y="59.4" font-family="Georgia,serif" font-size="9" fill="#7a4a08" text-anchor="middle" font-style="italic">ad</text><text x="60.4" y="34" font-family="Georgia,serif" font-size="9" fill="#14503a" text-anchor="middle" font-style="italic">bc</text><text x="60.4" y="59.4" font-family="Georgia,serif" font-size="9" fill="#66143a" text-anchor="middle" font-style="italic">bd</text></svg>`,
+    'square-of-multinomial': `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="22.9" height="22.9" fill="#dde9f7" stroke="#2c5d99" stroke-width="1"/><rect x="30.9" y="30.9" width="13.7" height="13.7" fill="#dde9f7" stroke="#2c5d99" stroke-width="1"/><rect x="44.6" y="44.6" width="18.3" height="18.3" fill="#dde9f7" stroke="#2c5d99" stroke-width="1"/><rect x="62.9" y="62.9" width="9.1" height="9.1" fill="#dde9f7" stroke="#2c5d99" stroke-width="1"/><rect x="8" y="30.9" width="22.9" height="13.7" fill="#fdecd0" stroke="#d4881a" stroke-width="1"/><rect x="8" y="44.6" width="22.9" height="18.3" fill="#dcefe4" stroke="#2e8b6a" stroke-width="1"/><rect x="8" y="62.9" width="22.9" height="9.1" fill="#f7dde9" stroke="#992c5d" stroke-width="1"/><rect x="30.9" y="44.6" width="13.7" height="18.3" fill="#e6e1f7" stroke="#5b4bb0" stroke-width="1"/><rect x="30.9" y="62.9" width="13.7" height="9.1" fill="#fbe3da" stroke="#c2552d" stroke-width="1"/><rect x="44.6" y="62.9" width="18.3" height="9.1" fill="#e9f2d5" stroke="#5f8f1f" stroke-width="1"/><rect x="30.9" y="8" width="13.7" height="22.9" fill="#fdecd0" stroke="#d4881a" stroke-width="1"/><rect x="44.6" y="8" width="18.3" height="22.9" fill="#dcefe4" stroke="#2e8b6a" stroke-width="1"/><rect x="62.9" y="8" width="9.1" height="22.9" fill="#f7dde9" stroke="#992c5d" stroke-width="1"/><rect x="44.6" y="30.9" width="18.3" height="13.7" fill="#e6e1f7" stroke="#5b4bb0" stroke-width="1"/><rect x="62.9" y="30.9" width="9.1" height="13.7" fill="#fbe3da" stroke="#c2552d" stroke-width="1"/><rect x="62.9" y="44.6" width="9.1" height="18.3" fill="#e9f2d5" stroke="#5f8f1f" stroke-width="1"/></svg>`,
+  }
+
+  // Frozen step frames from the four visualizers, shown inside the content sections.
+  // Only the frames used on this page are passed as props.
+  const diagramKeys = ['sum-1', 'sum-2', 'sum-3', 'sum-4', 'diff-3', 'tri-3', 'dos-3', 'dos-4', 'cub-4', 'pob-4', 'mul-4']
+  const diagrams = Object.fromEntries(diagramKeys.map(key => [key, identityDiagrams[key]]))
+
   const faqQuestions = {
     obj1: {
       question: "What is an algebraic identity?",
-      answer: "An algebraic identity is an equation that holds true for every value of its variables. For example, (a+b)^2 = a^2 + 2ab + b^2 is true for any numbers a and b. Identities differ from regular equations because they describe a permanent algebraic relationship rather than a problem to solve for a specific value."
+      answer: "An algebraic identity is an equation that holds true for every value of its variables. For example, (a+b)² = a² + 2ab + b² is true for any numbers a and b. Identities differ from regular equations because they describe a permanent algebraic relationship rather than a problem to solve for a specific value."
     },
     obj2: {
       question: "Why prove algebraic identities geometrically?",
@@ -134,7 +168,7 @@ This is why the visualizers reward repeated viewing. The first pass at default s
     },
     obj3: {
       question: "Which identity visualizer should I use?",
-      answer: "Use Square of a Sum for (a+b)^2 expansions and to see the source of the 2ab middle term. Use Square of a Difference for (a-b)^2 and to understand why the middle term is negative. Use Square of a Trinomial for (a+b+c)^2 to extend binomial intuition to three terms. Use Difference of Squares for factoring a^2 - b^2 into (a+b)(a-b)."
+      answer: "Use Square of a Sum for (a+b)² expansions and to see the source of the 2ab middle term. Use Square of a Difference for (a-b)² and to understand why the middle term is negative. Use Square of a Trinomial for (a+b+c)² to extend binomial intuition to three terms. Use Difference of Squares for factoring a² - b² into (a+b)(a-b). Use Cube of a Sum for (a+b)³ and to see why a²b and ab² each appear three times. Use Product of Two Binomials for (a+b)(c+d) and to see FOIL as four pieces of a rectangle. Use Square of a Multinomial for (a+b+c+d)² and for the square of any sum; it draws 2 to 10 terms."
     },
     obj4: {
       question: "Are these geometric proofs rigorous?",
@@ -167,8 +201,7 @@ This is why the visualizers reward repeated viewing. The first pass at default s
         "@type": "Organization",
         "name": "Learn Math Class"
       },
-      "datePublished": "2024-01-15",
-      "dateModified": new Date().toISOString(),
+      "dateModified": dateModified,
       "hasPart": [
         {
           "@type": "WebPage",
@@ -193,6 +226,24 @@ This is why the visualizers reward repeated viewing. The first pass at default s
           "name": "Difference of Squares a² - b²",
           "url": "https://www.learnmathclass.com/algebra/visual-tools/identities/difference-of-squares",
           "description": "Interactive visual proof of a² - b² = (a+b)(a-b) by slice and rearrange."
+        },
+        {
+          "@type": "WebPage",
+          "name": "Cube of a Sum (a+b)³",
+          "url": "https://www.learnmathclass.com/algebra/visual-tools/identities/cube-of-sum",
+          "description": "Interactive 3D visual proof of (a+b)³ = a³ + 3a²b + 3ab² + b³ by cutting a cube into eight blocks."
+        },
+        {
+          "@type": "WebPage",
+          "name": "Product of Two Binomials (a+b)(c+d)",
+          "url": "https://www.learnmathclass.com/algebra/visual-tools/identities/product-of-binomials",
+          "description": "Interactive visual proof of (a+b)(c+d) = ac + ad + bc + bd by cutting a rectangle into four pieces."
+        },
+        {
+          "@type": "WebPage",
+          "name": "Square of a Multinomial (a+b+c+d)²",
+          "url": "https://www.learnmathclass.com/algebra/visual-tools/identities/square-of-multinomial",
+          "description": "Interactive visual proof of the square of a sum of any number of terms, drawn for 2 to 10, with an n × n grid."
         }
       ]
     },
@@ -243,6 +294,39 @@ This is why the visualizers reward repeated viewing. The first pass at default s
             "url": "https://www.learnmathclass.com/algebra/visual-tools/identities/difference-of-squares",
             "applicationCategory": "EducationalApplication",
             "description": "Interactive visual proof of a² - b² = (a+b)(a-b)"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Cube of a Sum Visualization",
+            "url": "https://www.learnmathclass.com/algebra/visual-tools/identities/cube-of-sum",
+            "applicationCategory": "EducationalApplication",
+            "description": "Interactive 3D visual proof of (a+b)³ = a³ + 3a²b + 3ab² + b³"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Product of Two Binomials Visualization",
+            "url": "https://www.learnmathclass.com/algebra/visual-tools/identities/product-of-binomials",
+            "applicationCategory": "EducationalApplication",
+            "description": "Interactive visual proof of (a+b)(c+d) = ac + ad + bc + bd"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Square of a Multinomial Visualization",
+            "url": "https://www.learnmathclass.com/algebra/visual-tools/identities/square-of-multinomial",
+            "applicationCategory": "EducationalApplication",
+            "description": "Interactive visual proof of (a+b+c+d)² for any number of terms, drawn for 2 to 10"
           }
         }
       ]
@@ -296,33 +380,97 @@ This is why the visualizers reward repeated viewing. The first pass at default s
   return {
     props: {
       sectionsContent,
+      cardSvgs,
+      diagrams,
       faqQuestions,
       schemas,
       seoData: {
         title: "Algebraic Identities - Interactive Visual Proofs | Learn Math Class",
-        description: "Explore fundamental algebraic identities through interactive geometric dissection. Visual proofs for (a+b)², (a-b)², (a+b+c)², and a²-b².",
+        description: "Explore fundamental algebraic identities through interactive geometric dissection. Visual proofs for (a+b)², (a-b)², (a+b+c)², a²-b², (a+b)³, (a+b)(c+d) and (a+b+c+d)².",
         keywords: keyWords.join(", "),
         url: "/algebra/visual-tools/identities",
+        image: "/images/og-algebraic-identities.png",
+        imageAlt: "Four geometric dissections proving (a+b)², (a−b)², (a+b+c)² and a²−b²",
         name: "Algebraic Identities Visualizations"
       },
     }
   }
 }
 
-export default function AlgebraicIdentitiesLanding({seoData, sectionsContent, faqQuestions, schemas}) {
+export default function AlgebraicIdentitiesLanding({seoData, sectionsContent, cardSvgs, diagrams, faqQuestions, schemas}) {
+
+  const base = '/algebra/visual-tools/identities'
+
+  // One row of diagrams with captions. A diagram with an href links to its visualizer.
+  const renderFigures = (key, items, minWidth, maxWidth) => (
+    <div
+      key={key}
+      style={{
+        display: 'grid',
+        gridTemplateColumns: `repeat(auto-fit, minmax(${minWidth}, 1fr))`,
+        gap: '16px',
+        maxWidth: maxWidth,
+        margin: '24px auto',
+      }}
+    >
+      {items.map((item) => (
+        <figure key={item.frame} style={{margin: 0}}>
+          {item.href ? (
+            <Link href={item.href} aria-label={item.alt} style={{display: 'block'}}>
+              <span style={{display: 'block'}} dangerouslySetInnerHTML={{ __html: diagrams[item.frame] }} />
+            </Link>
+          ) : (
+            <div role='img' aria-label={item.alt} dangerouslySetInnerHTML={{ __html: diagrams[item.frame] }} />
+          )}
+          <figcaption
+            style={{
+              textAlign: 'center',
+              fontSize: '14px',
+              color: '#3a4a5e',
+              fontFamily: 'system-ui, -apple-system, sans-serif',
+              lineHeight: 1.4,
+            }}
+          >
+            {item.caption}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  )
+
+  // Section texts split into paragraphs so diagrams can sit between them.
+  const whatParts = sectionsContent.obj1.content.split('\n\n')
+  const learnParts = sectionsContent.obj2.content.split('\n\n')
+  const pickParts = sectionsContent.obj4.content.split('\n\n')
+
+  const fourStepFigures = renderFigures('four-steps', [
+    { frame: 'sum-1', caption: '1. Starting square', alt: 'A square of side a + b labelled (a+b)²' },
+    { frame: 'sum-2', caption: '2. Label the sides', alt: 'The sides of the square split into segments a and b' },
+    { frame: 'sum-3', caption: '3. Cut', alt: 'The square cut by one vertical and one horizontal line' },
+    { frame: 'sum-4', caption: '4. Sum the pieces', alt: 'Four pieces labelled a², ab, ab and b²' },
+  ], '200px', '1000px')
+
+  const rearrangeFigures = renderFigures('rearrange', [
+    { frame: 'dos-3', caption: 'Before: an L-shape of area a² − b²', alt: 'A square of side a with a b² corner removed, split into two rectangles' },
+    { frame: 'dos-4', caption: 'After: the same area as a rectangle with sides a + b and a − b', alt: 'The two rectangles joined into one rectangle with sides a + b and a − b' },
+  ], '260px', '860px')
+
+  const pickFigure = (frame, slug, name) => renderFigures(`pick-${slug}`, [
+    { frame, href: `${base}/${slug}`, caption: `${name}: open the visualizer`, alt: `Open ${name} visualizer` },
+  ], '260px', '480px')
 
   const genericSections = [
     {
       id: '1',
       title: sectionsContent.obj1.title,
       link: '',
-      content: sectionsContent.obj1.content
+      content: [whatParts[0], whatParts[1], fourStepFigures, whatParts[2]]
     },
     {
       id: '2',
       title: sectionsContent.obj2.title,
       link: '',
-      content: sectionsContent.obj2.content
+      content: [learnParts.slice(0, 3).join('\n\n'), rearrangeFigures, learnParts[3]]
     },
     {
       id: '3',
@@ -334,13 +482,37 @@ export default function AlgebraicIdentitiesLanding({seoData, sectionsContent, fa
       id: '4',
       title: sectionsContent.obj4.title,
       link: '',
-      content: sectionsContent.obj4.content
+      content: [
+        pickParts[0],
+        pickParts[1],
+        pickFigure('sum-4', 'square-of-sum', 'Square of a Sum'),
+        pickParts[2],
+        pickFigure('diff-3', 'square-of-difference', 'Square of a Difference'),
+        pickParts[3],
+        pickFigure('tri-3', 'square-of-trinomial', 'Square of a Trinomial'),
+        pickParts[4],
+        pickFigure('dos-4', 'difference-of-squares', 'Difference of Squares'),
+        pickParts[5],
+        pickFigure('cub-4', 'cube-of-sum', 'Cube of a Sum'),
+        pickParts[6],
+        pickFigure('pob-4', 'product-of-binomials', 'Product of Two Binomials'),
+        pickParts[7],
+        pickFigure('mul-4', 'square-of-multinomial', 'Square of a Multinomial'),
+      ]
     },
     {
       id: '5',
       title: sectionsContent.obj5.title,
       link: '',
       content: sectionsContent.obj5.content
+    },
+    {
+      id: '6',
+      title: 'Frequently Asked Questions',
+      link: '',
+      content: Object.keys(faqQuestions)
+        .map(key => `**${faqQuestions[key].question}**\n\n${faqQuestions[key].answer}`)
+        .join('\n\n')
     }
   ]
 
@@ -349,7 +521,8 @@ export default function AlgebraicIdentitiesLanding({seoData, sectionsContent, fa
       formula: '(a + b)²',
       label: 'Square of a Sum',
       expansion: 'a² + 2ab + b²',
-      blurb: 'Watch a square split into a 2×2 grid of four rectangles. The two identical ab pieces sit at opposite corners — the source of the doubled middle term. The cleanest entry point if you have not seen this style of proof before.',
+      blurb: 'A square of side a + b splits into four pieces: a², b² and two ab rectangles.',
+      slug: 'square-of-sum',
       viewHref: '/algebra/visual-tools/identities/square-of-sum',
       readMoreHref: '#sum'
     },
@@ -357,7 +530,8 @@ export default function AlgebraicIdentitiesLanding({seoData, sectionsContent, fa
       formula: '(a − b)²',
       label: 'Square of a Difference',
       expansion: 'a² − 2ab + b²',
-      blurb: 'Two ab strips cover an a-square but overlap on a small b² corner. The discard step makes the negative middle term unmistakable — the minus sign is geometry, not a rule to memorise.',
+      blurb: 'Remove two ab strips from a square of side a. They overlap on a b² corner, so b² is added back.',
+      slug: 'square-of-difference',
       viewHref: '/algebra/visual-tools/identities/square-of-difference',
       readMoreHref: '#difference'
     },
@@ -365,7 +539,8 @@ export default function AlgebraicIdentitiesLanding({seoData, sectionsContent, fa
       formula: '(a + b + c)²',
       label: 'Square of a Trinomial',
       expansion: 'a² + b² + c² + 2ab + 2ac + 2bc',
-      blurb: 'The binomial-square argument extended to three terms. A 3×3 grid produces nine pieces — three squared terms on the diagonal and three pairs of cross-products that explode outward in the final view.',
+      blurb: 'A 3×3 grid gives nine pieces: three squares on the diagonal and three pairs of equal rectangles.',
+      slug: 'square-of-trinomial',
       viewHref: '/algebra/visual-tools/identities/square-of-trinomial',
       readMoreHref: '#trinomial'
     },
@@ -373,9 +548,37 @@ export default function AlgebraicIdentitiesLanding({seoData, sectionsContent, fa
       formula: 'a² − b²',
       label: 'Difference of Squares',
       expansion: '(a + b)(a − b)',
-      blurb: 'A small square is cut from a larger one. The L-shape that remains slices into two rectangles, and one rotates 90° to fit beside the other — forming a rectangle whose sides are the two factors. Geometric factoring at its clearest.',
+      blurb: 'Cut a b-square from an a-square, then slice and rotate the L-shape into a rectangle with sides a + b and a − b.',
+      slug: 'difference-of-squares',
       viewHref: '/algebra/visual-tools/identities/difference-of-squares',
       readMoreHref: '#diff-of-squares'
+    },
+    {
+      formula: '(a + b)³',
+      label: 'Cube of a Sum',
+      expansion: 'a³ + 3a²b + 3ab² + b³',
+      blurb: 'A cube of edge a + b is cut into eight blocks: a³, b³, three a²b slabs and three ab² bars.',
+      slug: 'cube-of-sum',
+      viewHref: '/algebra/visual-tools/identities/cube-of-sum',
+      readMoreHref: '#cube'
+    },
+    {
+      formula: '(a + b)(c + d)',
+      label: 'Product of Two Binomials',
+      expansion: 'ac + ad + bc + bd',
+      blurb: 'A rectangle with sides a + b and c + d is cut into four pieces, one for each product. FOIL shown as area.',
+      slug: 'product-of-binomials',
+      viewHref: '/algebra/visual-tools/identities/product-of-binomials',
+      readMoreHref: '#product'
+    },
+    {
+      formula: '(a + b + c + d)²',
+      label: 'Square of a Multinomial (any number of terms)',
+      expansion: 'a² + b² + c² + d² + 2ab + 2ac + …',
+      blurb: 'Shown with four terms, but it works for any number. An n × n grid: squares on the diagonal, and every doubled product as a pair of twin cells.',
+      slug: 'square-of-multinomial',
+      viewHref: '/algebra/visual-tools/identities/square-of-multinomial',
+      readMoreHref: '#multinomial'
     }
   ]
 
@@ -397,7 +600,13 @@ export default function AlgebraicIdentitiesLanding({seoData, sectionsContent, fa
       backgroundColor: '#ffffff',
       boxShadow: '0 1px 3px rgba(20, 58, 102, 0.06), 0 4px 12px rgba(20, 58, 102, 0.04)',
       transition: 'transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease',
-      fontFamily: 'Georgia, &apos;Times New Roman&apos;, serif',
+      fontFamily: "Georgia, 'Times New Roman', serif",
+    },
+    thumb: {
+      display: 'block',
+      width: '130px',
+      margin: '0 auto 20px',
+      lineHeight: 0,
     },
     label: {
       fontSize: '13px',
@@ -413,7 +622,7 @@ export default function AlgebraicIdentitiesLanding({seoData, sectionsContent, fa
       fontWeight: 500,
       fontStyle: 'italic',
       color: '#143a66',
-      fontFamily: 'Georgia, &apos;Times New Roman&apos;, serif',
+      fontFamily: "Georgia, 'Times New Roman', serif",
       marginBottom: '6px',
       lineHeight: 1.1,
     },
@@ -421,7 +630,7 @@ export default function AlgebraicIdentitiesLanding({seoData, sectionsContent, fa
       fontSize: '17px',
       fontStyle: 'italic',
       color: '#2c5d99',
-      fontFamily: 'Georgia, &apos;Times New Roman&apos;, serif',
+      fontFamily: "Georgia, 'Times New Roman', serif",
       marginBottom: '18px',
       paddingBottom: '16px',
       borderBottom: '1px solid #ecf1f7',
@@ -432,7 +641,7 @@ export default function AlgebraicIdentitiesLanding({seoData, sectionsContent, fa
       lineHeight: 1.55,
       marginBottom: '22px',
       flex: '1 1 auto',
-      fontFamily: 'Georgia, &apos;Times New Roman&apos;, serif',
+      fontFamily: "Georgia, 'Times New Roman', serif",
     },
     actions: {
       display: 'flex',
@@ -482,10 +691,16 @@ export default function AlgebraicIdentitiesLanding({seoData, sectionsContent, fa
         <meta property="og:url" content={`https://www.learnmathclass.com${seoData.url}`} />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="Learn Math Class" />
+        <meta property="og:image" content={`https://www.learnmathclass.com${seoData.image}`} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={seoData.imageAlt} />
 
-        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={seoData.title} />
         <meta name="twitter:description" content={seoData.description} />
+        <meta name="twitter:image" content={`https://www.learnmathclass.com${seoData.image}`} />
+        <meta name="twitter:image:alt" content={seoData.imageAlt} />
 
         <meta name="robots" content="index, follow" />
 
@@ -517,10 +732,7 @@ export default function AlgebraicIdentitiesLanding({seoData, sectionsContent, fa
           }}
         />
       </Head>
-      <br/>
-      <br/>
-      <br/>
-      <br/>
+      <div style={{height:'80px'}} aria-hidden='true' />
       <OperaSidebar
         side='right'
         sidebarWidth='45px'
@@ -529,15 +741,23 @@ export default function AlgebraicIdentitiesLanding({seoData, sectionsContent, fa
         panelBackgroundColor='#f2f2f2'
       />
       <Breadcrumb/>
-      <br/>
-      <br/>
+      <div style={{height:'40px'}} aria-hidden='true' />
       <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Algebraic Identities</h1>
-      <br/>
-      <br/>
+      <div style={{height:'40px'}} aria-hidden='true' />
 
       <div style={cardStyles.container}>
         {cards.map((c) => (
           <div key={c.viewHref} style={cardStyles.card}>
+            <Link
+              href={c.viewHref}
+              style={cardStyles.thumb}
+              aria-label={`Open ${c.label} visualizer`}
+            >
+              <span
+                style={{display:'block'}}
+                dangerouslySetInnerHTML={{ __html: cardSvgs[c.slug] }}
+              />
+            </Link>
             <div style={cardStyles.label}>{c.label}</div>
             <div style={cardStyles.formula}>{c.formula}</div>
             <div style={cardStyles.expansion}>= {c.expansion}</div>
@@ -546,24 +766,19 @@ export default function AlgebraicIdentitiesLanding({seoData, sectionsContent, fa
               <Link href={c.viewHref} style={cardStyles.primaryAction}>
                 Open visualizer →
               </Link>
-              <Link href={c.readMoreHref} style={cardStyles.secondaryAction}>
+              <a href={c.readMoreHref} style={cardStyles.secondaryAction}>
                 Read more ↓
-              </Link>
+              </a>
             </div>
           </div>
         ))}
       </div>
 
-      <br/>
-      <br/>
+      <div style={{height:'40px'}} aria-hidden='true' />
       <SectionTableOfContents sections={genericSections}/>
-      <br/>
-      <br/>
-      <br/>
+      <div style={{height:'60px'}} aria-hidden='true' />
       <Sections sections={genericSections}/>
-      <br/>
-      <br/>
-      <br/>
+      <div style={{height:'60px'}} aria-hidden='true' />
     </>
   )
 }

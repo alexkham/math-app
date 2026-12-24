@@ -741,6 +741,8 @@ After the grid fills, the **like-term collection** step groups cells whose expon
 
 [Binomial Coefficient Visualizer](!/algebra/visual-tools/binomial-coefficient) — the coefficients of $(a + b)^n$, counted as paths in Pascal's triangle.
 
+[Product of Two Binomials](!/algebra/visual-tools/identities/product-of-binomials) — the smallest case of the grid, $(a+b)(c+d)$, proved as the area of a rectangle cut into four pieces.
+
 [Powers Table](!/algebra/visual-tools/powers-table) — multiplying powers of the same base adds the exponents, the rule every grid cell uses.
 
 [Equation Visual Explorer](!/algebra/visual-tools/equation) — set the expanded polynomial equal to a number and find where it holds.`,

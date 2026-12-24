@@ -18860,6 +18860,14 @@
           "method": "added-sentence",
           "status": "linked",
           "added": "2026-09-26"
+        },
+        {
+          "key": "algebra-identities-product-of-binomials",
+          "fromSection": "related-concepts",
+          "surface": "Product of Two Binomials",
+          "method": "manual",
+          "status": "linked",
+          "added": "2026-12-24"
         }
       ]
     },
@@ -19647,7 +19655,7 @@
     },
     "algebra-identities": {
       "slug": "identities",
-      "name": "Algebraic Identities Visualizers (4 views)",
+      "name": "Algebraic Identities Visualizers (7 views)",
       "section": "algebra",
       "pagePath": "pages/algebra/visual-tools/identities/[view].jsx",
       "relatedTerms": [
@@ -19746,7 +19754,19 @@
         "dos-1",
         "dos-2",
         "dos-3",
-        "dos-4"
+        "dos-4",
+        "cub-1",
+        "cub-2",
+        "cub-3",
+        "cub-4",
+        "pob-1",
+        "pob-2",
+        "pob-3",
+        "pob-4",
+        "mul-1",
+        "mul-2",
+        "mul-3",
+        "mul-4"
       ],
       "line1": {
         "done": true,
@@ -19761,7 +19781,10 @@
         "algebra-identities-square-of-sum",
         "algebra-identities-square-of-difference",
         "algebra-identities-square-of-trinomial",
-        "algebra-identities-difference-of-squares"
+        "algebra-identities-difference-of-squares",
+        "algebra-identities-cube-of-sum",
+        "algebra-identities-product-of-binomials",
+        "algebra-identities-square-of-multinomial"
       ]
     },
     "algebra-identities-square-of-sum": {
@@ -19781,7 +19804,19 @@
         "sum-1",
         "sum-2",
         "sum-3",
-        "sum-4"
+        "sum-4",
+        "cub-1",
+        "cub-2",
+        "cub-3",
+        "cub-4",
+        "pob-1",
+        "pob-2",
+        "pob-3",
+        "pob-4",
+        "mul-1",
+        "mul-2",
+        "mul-3",
+        "mul-4"
       ],
       "relatedTerms": [
         {
@@ -20102,6 +20137,30 @@
           "method": "scan",
           "status": "linked",
           "added": "2026-09-26"
+        },
+        {
+          "key": "algebra-identities-cube-of-sum",
+          "fromSection": "related-concepts-and-tools",
+          "surface": "Cube of a Sum",
+          "method": "manual",
+          "status": "linked",
+          "added": "2026-12-24"
+        },
+        {
+          "key": "algebra-identities-product-of-binomials",
+          "fromSection": "related-concepts-and-tools",
+          "surface": "Product of Two Binomials",
+          "method": "manual",
+          "status": "linked",
+          "added": "2026-12-24"
+        },
+        {
+          "key": "algebra-identities-square-of-multinomial",
+          "fromSection": "related-concepts-and-tools",
+          "surface": "Square of a Multinomial",
+          "method": "manual",
+          "status": "linked",
+          "added": "2026-12-24"
         }
       ]
     },
@@ -20134,7 +20193,19 @@
         "dos-1",
         "dos-2",
         "dos-3",
-        "dos-4"
+        "dos-4",
+        "cub-1",
+        "cub-2",
+        "cub-3",
+        "cub-4",
+        "pob-1",
+        "pob-2",
+        "pob-3",
+        "pob-4",
+        "mul-1",
+        "mul-2",
+        "mul-3",
+        "mul-4"
       ],
       "relatedTerms": [
         {
@@ -20398,6 +20469,30 @@
           "method": "scan",
           "status": "linked",
           "added": "2026-09-26"
+        },
+        {
+          "key": "algebra-identities-cube-of-sum",
+          "fromSection": "related-concepts-and-tools",
+          "surface": "Cube of a Sum",
+          "method": "manual",
+          "status": "linked",
+          "added": "2026-12-24"
+        },
+        {
+          "key": "algebra-identities-product-of-binomials",
+          "fromSection": "related-concepts-and-tools",
+          "surface": "Product of Two Binomials",
+          "method": "manual",
+          "status": "linked",
+          "added": "2026-12-24"
+        },
+        {
+          "key": "algebra-identities-square-of-multinomial",
+          "fromSection": "related-concepts-and-tools",
+          "surface": "Square of a Multinomial",
+          "method": "manual",
+          "status": "linked",
+          "added": "2026-12-24"
         }
       ]
     },
@@ -20430,7 +20525,19 @@
         "dos-1",
         "dos-2",
         "dos-3",
-        "dos-4"
+        "dos-4",
+        "cub-1",
+        "cub-2",
+        "cub-3",
+        "cub-4",
+        "pob-1",
+        "pob-2",
+        "pob-3",
+        "pob-4",
+        "mul-1",
+        "mul-2",
+        "mul-3",
+        "mul-4"
       ],
       "relatedTerms": [
         {
@@ -20754,6 +20861,30 @@
           "method": "scan",
           "status": "linked",
           "added": "2026-09-26"
+        },
+        {
+          "key": "algebra-identities-cube-of-sum",
+          "fromSection": "related-concepts-and-tools",
+          "surface": "Cube of a Sum",
+          "method": "manual",
+          "status": "linked",
+          "added": "2026-12-24"
+        },
+        {
+          "key": "algebra-identities-product-of-binomials",
+          "fromSection": "related-concepts-and-tools",
+          "surface": "Product of Two Binomials",
+          "method": "manual",
+          "status": "linked",
+          "added": "2026-12-24"
+        },
+        {
+          "key": "algebra-identities-square-of-multinomial",
+          "fromSection": "related-concepts-and-tools",
+          "surface": "Square of a Multinomial",
+          "method": "manual",
+          "status": "linked",
+          "added": "2026-12-24"
         }
       ]
     },
@@ -20786,7 +20917,19 @@
         "dos-1",
         "dos-2",
         "dos-3",
-        "dos-4"
+        "dos-4",
+        "cub-1",
+        "cub-2",
+        "cub-3",
+        "cub-4",
+        "pob-1",
+        "pob-2",
+        "pob-3",
+        "pob-4",
+        "mul-1",
+        "mul-2",
+        "mul-3",
+        "mul-4"
       ],
       "relatedTerms": [
         {
@@ -21186,6 +21329,319 @@
           "method": "scan",
           "status": "linked",
           "added": "2026-09-26"
+        },
+        {
+          "key": "algebra-identities-cube-of-sum",
+          "fromSection": "related-concepts-and-tools",
+          "surface": "Cube of a Sum",
+          "method": "manual",
+          "status": "linked",
+          "added": "2026-12-24"
+        },
+        {
+          "key": "algebra-identities-product-of-binomials",
+          "fromSection": "related-concepts-and-tools",
+          "surface": "Product of Two Binomials",
+          "method": "manual",
+          "status": "linked",
+          "added": "2026-12-24"
+        },
+        {
+          "key": "algebra-identities-square-of-multinomial",
+          "fromSection": "related-concepts-and-tools",
+          "surface": "Square of a Multinomial",
+          "method": "manual",
+          "status": "linked",
+          "added": "2026-12-24"
+        }
+      ]
+    },
+    "algebra-identities-cube-of-sum": {
+      "slug": "identities/cube-of-sum",
+      "line1": {
+        "howToMesh": "2026-12-24: how-to block added with the view, 7 instructions each ending in an anchor link to an existing usage section.",
+        "demos": "3 ToolDemoPlayer v3 demos in reading-the-starting-cube, sorting-the-eight-blocks, using-the-controls (instructions and demos keyed by view in identities/[view].jsx); every step waits with the player's until entry on the Steps panel card count. Not yet run headless."
+      },
+      "name": "Cube of a Sum Visualization",
+      "section": "algebra",
+      "pagePath": "pages/algebra/visual-tools/identities/[view].jsx",
+      "view": "cube-of-sum",
+      "parent": "algebra-identities",
+      "component": null,
+      "diagramsModule": "app/components/algebra/identities/identityDiagrams.js",
+      "diagramStates": [
+        "sum-1",
+        "sum-2",
+        "sum-3",
+        "sum-4",
+        "cub-1",
+        "cub-2",
+        "cub-3",
+        "cub-4",
+        "pob-1",
+        "pob-2",
+        "pob-3",
+        "pob-4",
+        "mul-1",
+        "mul-2",
+        "mul-3",
+        "mul-4"
+      ],
+      "relatedTerms": [],
+      "relatedTools": [
+        {
+          "key": "algebra-identities-square-of-sum",
+          "fromSection": "related-concepts-and-tools",
+          "surface": "Square of a Sum",
+          "method": "manual",
+          "status": "linked",
+          "added": "2026-12-24"
+        },
+        {
+          "key": "algebra-identities-square-of-difference",
+          "fromSection": "related-concepts-and-tools",
+          "surface": "Square of a Difference",
+          "method": "manual",
+          "status": "linked",
+          "added": "2026-12-24"
+        },
+        {
+          "key": "algebra-identities-square-of-trinomial",
+          "fromSection": "related-concepts-and-tools",
+          "surface": "Square of a Trinomial",
+          "method": "manual",
+          "status": "linked",
+          "added": "2026-12-24"
+        },
+        {
+          "key": "algebra-identities-difference-of-squares",
+          "fromSection": "related-concepts-and-tools",
+          "surface": "Difference of Squares",
+          "method": "manual",
+          "status": "linked",
+          "added": "2026-12-24"
+        },
+        {
+          "key": "algebra-powers-table",
+          "fromSection": "related-concepts-and-tools",
+          "surface": "Powers Table",
+          "method": "manual",
+          "status": "linked",
+          "added": "2026-12-24"
+        },
+        {
+          "key": "algebra-identities-product-of-binomials",
+          "fromSection": "related-concepts-and-tools",
+          "surface": "Product of Two Binomials",
+          "method": "manual",
+          "status": "linked",
+          "added": "2026-12-24"
+        },
+        {
+          "key": "algebra-identities-square-of-multinomial",
+          "fromSection": "related-concepts-and-tools",
+          "surface": "Square of a Multinomial",
+          "method": "manual",
+          "status": "linked",
+          "added": "2026-12-24"
+        }
+      ]
+    },
+    "algebra-identities-product-of-binomials": {
+      "slug": "identities/product-of-binomials",
+      "line1": {
+        "howToMesh": "2026-12-24: how-to block added with the view, 7 instructions each ending in an anchor link to an existing usage section.",
+        "demos": "3 ToolDemoPlayer v3 demos in reading-the-starting-rectangle, colouring-the-four-pieces, using-the-controls (instructions and demos keyed by view in identities/[view].jsx); every step waits with the player's until entry on the Steps panel card count. Not yet run headless."
+      },
+      "name": "Product of Two Binomials Visualization",
+      "section": "algebra",
+      "pagePath": "pages/algebra/visual-tools/identities/[view].jsx",
+      "view": "product-of-binomials",
+      "parent": "algebra-identities",
+      "component": null,
+      "diagramsModule": "app/components/algebra/identities/identityDiagrams.js",
+      "diagramStates": [
+        "sum-1",
+        "sum-2",
+        "sum-3",
+        "sum-4",
+        "cub-1",
+        "cub-2",
+        "cub-3",
+        "cub-4",
+        "pob-1",
+        "pob-2",
+        "pob-3",
+        "pob-4",
+        "mul-1",
+        "mul-2",
+        "mul-3",
+        "mul-4"
+      ],
+      "relatedTerms": [],
+      "relatedTools": [
+        {
+          "key": "algebra-identities-square-of-sum",
+          "fromSection": "related-concepts-and-tools",
+          "surface": "Square of a Sum",
+          "method": "manual",
+          "status": "linked",
+          "added": "2026-12-24"
+        },
+        {
+          "key": "algebra-identities-square-of-difference",
+          "fromSection": "related-concepts-and-tools",
+          "surface": "Square of a Difference",
+          "method": "manual",
+          "status": "linked",
+          "added": "2026-12-24"
+        },
+        {
+          "key": "algebra-identities-square-of-trinomial",
+          "fromSection": "related-concepts-and-tools",
+          "surface": "Square of a Trinomial",
+          "method": "manual",
+          "status": "linked",
+          "added": "2026-12-24"
+        },
+        {
+          "key": "algebra-identities-difference-of-squares",
+          "fromSection": "related-concepts-and-tools",
+          "surface": "Difference of Squares",
+          "method": "manual",
+          "status": "linked",
+          "added": "2026-12-24"
+        },
+        {
+          "key": "algebra-identities-cube-of-sum",
+          "fromSection": "related-concepts-and-tools",
+          "surface": "Cube of a Sum",
+          "method": "manual",
+          "status": "linked",
+          "added": "2026-12-24"
+        },
+        {
+          "key": "algebra-polynomial-multiplication",
+          "fromSection": "related-concepts-and-tools",
+          "surface": "Polynomial Multiplication Visualizer",
+          "method": "manual",
+          "status": "linked",
+          "added": "2026-12-24"
+        },
+        {
+          "key": "algebra-powers-table",
+          "fromSection": "related-concepts-and-tools",
+          "surface": "Powers Table",
+          "method": "manual",
+          "status": "linked",
+          "added": "2026-12-24"
+        },
+        {
+          "key": "algebra-identities-square-of-multinomial",
+          "fromSection": "related-concepts-and-tools",
+          "surface": "Square of a Multinomial",
+          "method": "manual",
+          "status": "linked",
+          "added": "2026-12-24"
+        }
+      ]
+    },
+    "algebra-identities-square-of-multinomial": {
+      "slug": "identities/square-of-multinomial",
+      "line1": {
+        "howToMesh": "2026-12-24: how-to block added with the view, 7 instructions each ending in an anchor link to an existing usage section.",
+        "demos": "3 ToolDemoPlayer v3 demos in reading-the-starting-square, colouring-squares-and-twin-pairs, using-the-controls (instructions and demos keyed by view in identities/[view].jsx); step changes wait with the player's until entry on the Steps panel card count, the fold demo uses fixed waits. Not yet run headless."
+      },
+      "name": "Square of a Multinomial Visualization",
+      "section": "algebra",
+      "pagePath": "pages/algebra/visual-tools/identities/[view].jsx",
+      "view": "square-of-multinomial",
+      "parent": "algebra-identities",
+      "component": null,
+      "diagramsModule": "app/components/algebra/identities/identityDiagrams.js",
+      "diagramStates": [
+        "sum-1",
+        "sum-2",
+        "sum-3",
+        "sum-4",
+        "cub-1",
+        "cub-2",
+        "cub-3",
+        "cub-4",
+        "pob-1",
+        "pob-2",
+        "pob-3",
+        "pob-4",
+        "mul-1",
+        "mul-2",
+        "mul-3",
+        "mul-4"
+      ],
+      "relatedTerms": [],
+      "relatedTools": [
+        {
+          "key": "algebra-identities-square-of-sum",
+          "fromSection": "related-concepts-and-tools",
+          "surface": "Square of a Sum",
+          "method": "manual",
+          "status": "linked",
+          "added": "2026-12-24"
+        },
+        {
+          "key": "algebra-identities-square-of-difference",
+          "fromSection": "related-concepts-and-tools",
+          "surface": "Square of a Difference",
+          "method": "manual",
+          "status": "linked",
+          "added": "2026-12-24"
+        },
+        {
+          "key": "algebra-identities-square-of-trinomial",
+          "fromSection": "related-concepts-and-tools",
+          "surface": "Square of a Trinomial",
+          "method": "manual",
+          "status": "linked",
+          "added": "2026-12-24"
+        },
+        {
+          "key": "algebra-identities-difference-of-squares",
+          "fromSection": "related-concepts-and-tools",
+          "surface": "Difference of Squares",
+          "method": "manual",
+          "status": "linked",
+          "added": "2026-12-24"
+        },
+        {
+          "key": "algebra-identities-cube-of-sum",
+          "fromSection": "related-concepts-and-tools",
+          "surface": "Cube of a Sum",
+          "method": "manual",
+          "status": "linked",
+          "added": "2026-12-24"
+        },
+        {
+          "key": "algebra-identities-product-of-binomials",
+          "fromSection": "related-concepts-and-tools",
+          "surface": "Product of Two Binomials",
+          "method": "manual",
+          "status": "linked",
+          "added": "2026-12-24"
+        },
+        {
+          "key": "algebra-polynomial-multiplication",
+          "fromSection": "related-concepts-and-tools",
+          "surface": "Polynomial Multiplication Visualizer",
+          "method": "manual",
+          "status": "linked",
+          "added": "2026-12-24"
+        },
+        {
+          "key": "algebra-powers-table",
+          "fromSection": "related-concepts-and-tools",
+          "surface": "Powers Table",
+          "method": "manual",
+          "status": "linked",
+          "added": "2026-12-24"
         }
       ]
     },
