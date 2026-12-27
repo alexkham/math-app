@@ -1234,7 +1234,7 @@ The right panel shows the four written steps. Each step is added when the animat
       hubDescription: "An animated visual proof of the square of a sum with any number of terms, such as (a + b + c + d)². A square is cut into an n × n grid: the cells on the diagonal are the squares a², b², c², … and every other cell has an equal twin across the diagonal, which gives the doubled products 2ab, 2ac, … Change the number of terms from 2 to 10 and fold the grid to lay each cell on its twin.",
       component: 'SquareOfMultinomial',
       title: "Square of a Multinomial (a+b+c+d)², Any Number of Terms | Learn Math Class",
-      description: "Interactive visual proof of (a+b+c+d)² for any number of terms. An n × n grid shows the squares on the diagonal and each doubled product as a pair of twin cells.",
+      description: "Interactive visual proof of (a+b+c+d)² for any number of terms: an n × n grid with the squares on the diagonal and each doubled product as twin cells.",
       name: "Square of a Multinomial Visualization",
       url: "/algebra/visual-tools/identities/square-of-multinomial",
       category: "Algebraic Identities",

@@ -150128,6 +150128,402 @@
           "added": "2026-11-11"
         }
       ]
+    },
+    "fractions-visualizer": {
+      "slug": "fractions-visualizer",
+      "name": "Fraction Visualizer",
+      "section": "arithmetic",
+      "pagePath": "pages/visual-tools/fractions-visualizer/index.jsx",
+      "relatedTerms": [
+        {
+          "term": "fraction",
+          "entity": "fraction",
+          "sections": [
+            "how-to-use-the-fraction-visualizer",
+            "related-concepts-and-tools"
+          ],
+          "status": "linked",
+          "definitionTarget": {
+            "path": "/arithmetic/definitions",
+            "section": "fraction"
+          },
+          "links": [
+            {
+              "fromSection": "how-to-use-the-fraction-visualizer",
+              "surface": "fraction",
+              "target": {
+                "path": "/arithmetic/fractions",
+                "section": "1"
+              },
+              "method": "added-sentence",
+              "added": "2026-12-27"
+            }
+          ]
+        },
+        {
+          "term": "numerator and denominator",
+          "entity": "numerator",
+          "sections": [
+            "entering-a-fraction"
+          ],
+          "status": "linked",
+          "definitionTarget": {
+            "path": "/arithmetic/definitions",
+            "section": "numerator"
+          },
+          "links": [
+            {
+              "fromSection": "entering-a-fraction",
+              "surface": "numerator and denominator",
+              "target": {
+                "path": "/arithmetic/fractions",
+                "section": "2"
+              },
+              "method": "added-sentence",
+              "added": "2026-12-27"
+            }
+          ]
+        },
+        {
+          "term": "unit fraction",
+          "entity": "unit_fraction",
+          "sections": [
+            "unit-fractions"
+          ],
+          "status": "linked",
+          "links": [
+            {
+              "fromSection": "unit-fractions",
+              "surface": "unit fraction",
+              "target": {
+                "path": "/arithmetic/fractions",
+                "section": "5"
+              },
+              "method": "added-sentence",
+              "added": "2026-12-27"
+            }
+          ]
+        },
+        {
+          "term": "improper fraction",
+          "entity": "improper_fraction",
+          "sections": [
+            "improper-fractions-and-mixed-numbers"
+          ],
+          "status": "linked",
+          "definitionTarget": {
+            "path": "/arithmetic/definitions",
+            "section": "improper_fraction"
+          },
+          "links": [
+            {
+              "fromSection": "improper-fractions-and-mixed-numbers",
+              "surface": "improper fraction",
+              "target": {
+                "path": "/arithmetic/fractions",
+                "section": "4"
+              },
+              "method": "added-sentence",
+              "added": "2026-12-27"
+            }
+          ]
+        },
+        {
+          "term": "mixed number",
+          "entity": "mixed_number",
+          "sections": [
+            "improper-fractions-and-mixed-numbers"
+          ],
+          "status": "linked",
+          "definitionTarget": {
+            "path": "/arithmetic/definitions",
+            "section": "mixed_number"
+          },
+          "links": [
+            {
+              "fromSection": "improper-fractions-and-mixed-numbers",
+              "surface": "mixed number",
+              "target": {
+                "path": "/arithmetic/fractions/mixed-numbers",
+                "section": "1"
+              },
+              "method": "added-sentence",
+              "added": "2026-12-27"
+            }
+          ]
+        },
+        {
+          "term": "converting improper fractions to mixed numbers",
+          "entity": null,
+          "sections": [
+            "improper-fractions-and-mixed-numbers"
+          ],
+          "status": "linked",
+          "links": [
+            {
+              "fromSection": "improper-fractions-and-mixed-numbers",
+              "surface": "converting improper fractions to mixed numbers",
+              "target": {
+                "path": "/arithmetic/fractions/mixed-numbers",
+                "section": "3"
+              },
+              "method": "added-sentence",
+              "added": "2026-12-27"
+            }
+          ]
+        },
+        {
+          "term": "equivalent fractions",
+          "entity": "equivalent_fractions",
+          "sections": [
+            "equivalent-fractions-and-simplest-form"
+          ],
+          "status": "linked",
+          "definitionTarget": {
+            "path": "/arithmetic/definitions",
+            "section": "equivalent_fractions"
+          },
+          "links": [
+            {
+              "fromSection": "equivalent-fractions-and-simplest-form",
+              "surface": "equivalent fractions",
+              "target": {
+                "path": "/arithmetic/fractions/equivalent",
+                "section": "1"
+              },
+              "method": "added-sentence",
+              "added": "2026-12-27"
+            }
+          ]
+        },
+        {
+          "term": "simplest form",
+          "entity": null,
+          "sections": [
+            "equivalent-fractions-and-simplest-form"
+          ],
+          "status": "linked",
+          "links": [
+            {
+              "fromSection": "equivalent-fractions-and-simplest-form",
+              "surface": "simplest form",
+              "target": {
+                "path": "/arithmetic/fractions/equivalent",
+                "section": "4"
+              },
+              "method": "added-sentence",
+              "added": "2026-12-27"
+            }
+          ]
+        },
+        {
+          "term": "simplifying fractions",
+          "entity": null,
+          "sections": [
+            "equivalent-fractions-and-simplest-form"
+          ],
+          "status": "linked",
+          "links": [
+            {
+              "fromSection": "equivalent-fractions-and-simplest-form",
+              "surface": "simplifying fractions",
+              "target": {
+                "path": "/arithmetic/fractions/equivalent",
+                "section": "3"
+              },
+              "method": "added-sentence",
+              "added": "2026-12-27"
+            }
+          ]
+        },
+        {
+          "term": "greatest common divisor",
+          "entity": "greatest_common_divisor",
+          "sections": [
+            "reading-the-results-table"
+          ],
+          "status": "linked",
+          "definitionTarget": {
+            "path": "/arithmetic/definitions",
+            "section": "greatest_common_divisor"
+          },
+          "links": [
+            {
+              "fromSection": "reading-the-results-table",
+              "surface": "greatest common divisor",
+              "target": {
+                "path": "/arithmetic/divisibility/gcd",
+                "section": "1"
+              },
+              "method": "added-sentence",
+              "added": "2026-12-27"
+            }
+          ]
+        },
+        {
+          "term": "visualizing fractions",
+          "entity": null,
+          "sections": [
+            "reading-the-fraction-circle"
+          ],
+          "status": "linked",
+          "links": [
+            {
+              "fromSection": "reading-the-fraction-circle",
+              "surface": "visualizing fractions",
+              "target": {
+                "path": "/arithmetic/fractions",
+                "section": "7"
+              },
+              "method": "added-sentence",
+              "added": "2026-12-27"
+            }
+          ]
+        },
+        {
+          "term": "benchmark fractions",
+          "entity": null,
+          "sections": [
+            "large-denominators"
+          ],
+          "status": "linked",
+          "links": [
+            {
+              "fromSection": "large-denominators",
+              "surface": "benchmark fractions",
+              "target": {
+                "path": "/arithmetic/fractions/comparing",
+                "section": "5"
+              },
+              "method": "added-sentence",
+              "added": "2026-12-27"
+            }
+          ]
+        },
+        {
+          "term": "comparing fractions",
+          "entity": null,
+          "sections": [
+            "comparing-fractions"
+          ],
+          "status": "linked",
+          "links": [
+            {
+              "fromSection": "comparing-fractions",
+              "surface": "comparing fractions",
+              "target": {
+                "path": "/arithmetic/fractions/comparing",
+                "section": "3"
+              },
+              "method": "added-sentence",
+              "added": "2026-12-27"
+            }
+          ]
+        },
+        {
+          "term": "multiplying a fraction by a whole number",
+          "entity": null,
+          "sections": [
+            "fractions-equal-to-whole-numbers"
+          ],
+          "status": "linked",
+          "links": [
+            {
+              "fromSection": "fractions-equal-to-whole-numbers",
+              "surface": "multiplying a fraction by a whole number",
+              "target": {
+                "path": "/arithmetic/fractions/multiplying",
+                "section": "2"
+              },
+              "method": "added-sentence",
+              "added": "2026-12-27"
+            }
+          ]
+        },
+        {
+          "term": "common denominators",
+          "entity": null,
+          "sections": [
+            "common-mistakes"
+          ],
+          "status": "linked",
+          "links": [
+            {
+              "fromSection": "common-mistakes",
+              "surface": "why common denominators are required",
+              "target": {
+                "path": "/arithmetic/fractions/adding-subtracting",
+                "section": "2"
+              },
+              "method": "added-sentence",
+              "added": "2026-12-27"
+            }
+          ]
+        },
+        {
+          "term": "fraction calculator",
+          "entity": null,
+          "sections": [
+            "fraction-to-decimal-and-percentage",
+            "related-concepts-and-tools"
+          ],
+          "status": "linked",
+          "links": [
+            {
+              "fromSection": "fraction-to-decimal-and-percentage",
+              "surface": "fraction calculator",
+              "target": {
+                "path": "/calculators/fraction-calculator",
+                "section": "decimal-to-fraction"
+              },
+              "method": "added-sentence",
+              "added": "2026-12-27"
+            }
+          ]
+        }
+      ],
+      "diagramsModule": "app/components/fractions/fractionCircleDiagrams.js",
+      "diagramStates": [
+        "proper",
+        "unit",
+        "notSimplest",
+        "improper",
+        "whole",
+        "zero",
+        "large",
+        "compareA",
+        "compareB",
+        "half"
+      ],
+      "line1": {
+        "done": true,
+        "completedAt": "2026-12-27",
+        "states": 7,
+        "sections": 18,
+        "anchors": 46,
+        "orphans": 0,
+        "notes": "Top-level route kept (/visual-tools/fractions-visualizer, Search Console traffic). Panel rewritten in FractionCircle.jsx: SSR, computed from the fraction, fed by explanations.states (proper, unit, notSimplest, improper, whole, zero, large; primary + extras) and explanations.labels (fact rows link to their sections). The tool reduces before drawing, so 6/8 is drawn as 3/4; units say so. compareA/compareB/half are unit-only diagrams (comparing section, lesson units).",
+        "howToMesh": "7 how-to instructions, each ending in an anchor link to a usage section.",
+        "demos": "3 ToolDemoPlayer v3 demos of 5 steps in how-to-use-the-fraction-visualizer, equivalent-fractions-and-simplest-form, improper-fractions-and-mixed-numbers; inputs typed via set (input#numerator, input#denominator); tool does not write the URL. Headless step check not run (browser pane hidden); demos 1 and 2 seen playing in the pane."
+      },
+      "relatedTools": [
+        {
+          "key": "euclidean-algorithm",
+          "fromSection": "related-concepts-and-tools",
+          "surface": "Euclidean Algorithm Visualizer",
+          "method": "added-sentence",
+          "status": "linked",
+          "added": "2026-12-27"
+        },
+        {
+          "key": "divisibility-tiles",
+          "fromSection": "related-concepts-and-tools",
+          "surface": "Divisibility Tiles Interactive Visualizer",
+          "method": "added-sentence",
+          "status": "linked",
+          "added": "2026-12-27"
+        }
+      ]
     }
   },
   "$stubTemplate": {

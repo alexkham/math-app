@@ -844,7 +844,7 @@ const arithmeticMethods = {
           'Dividing the numerator and the denominator by the same number gives an equal fraction. Divide both by their GCD and no common factor is left: the fraction is in simplest form.',
         recognize:
           'Wording such as "reduce", "lowest terms", "simplest form", or the last step of any fraction calculation. Typical inputs: $\\frac{18}{24}$, $\\frac{150}{225}$, $\\frac{925}{1961}$. Test: if the top and bottom are both even, both have digit sums divisible by $3$, or both end in $0$ or $5$, the fraction can still be reduced.',
-        recognizeNote: `Equivalent fractions and simplest form are explained in ${link('lesson.ar.fractions.equivalent.3', 'simplifying fractions')} in the equivalent fractions lesson.`,
+        recognizeNote: `Equivalent fractions and simplest form are explained in ${link('lesson.ar.fractions.equivalent.3', 'simplifying fractions')} in the equivalent fractions lesson. To see that $\\frac{2}{4}$ and $\\frac{1}{2}$ are the same amount, use the [fraction visualizer](!/visual-tools/fractions-visualizer).`,
         methods: [
           {
             name: 'Divide by the GCD',

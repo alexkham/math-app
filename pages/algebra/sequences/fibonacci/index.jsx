@@ -39,10 +39,13 @@ import FunctionGraph from '@/app/components/page-components/rules/pictures/Funct
 import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
 import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import { withFactWidgets } from '@/app/components/page-components/learning-widgets/fact-widget/placeFacts'
 
 export async function getStaticProps(){
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageTheorems } = await getPageRuleData('/algebra/sequences/fibonacci')
+  const { getPageFactData } = await import('@/app/utils/getPageFacts.mjs')
+  const { pageFactData } = await getPageFactData('/algebra/sequences/fibonacci')
 
   const keyWords = [
   "fibonacci sequence",
@@ -304,7 +307,9 @@ To compute any Fibonacci number or list a range of terms, use the [Fibonacci seq
 
   obj2: {
     title: `The Golden Ratio`,
-    content: `The ratio of consecutive Fibonacci numbers $\\frac{F_{n+1}}{F_n}$ settles toward a fixed value as $n$ grows:
+    content: `@fact[fibonacci-ratios-approach-phi]@
+
+The ratio of consecutive Fibonacci numbers $\\frac{F_{n+1}}{F_n}$ settles toward a fixed value as $n$ grows:
 
 @academic[formula_callout:The Golden Ratio
 $$\\frac{F_2}{F_1} = 1, \\quad \\frac{F_3}{F_2} = 2, \\quad \\frac{F_4}{F_3} = 1.5, \\quad \\frac{F_5}{F_4} = 1.\\overline{6}, \\quad \\frac{F_6}{F_5} = 1.6, \\quad \\ldots$$]@
@@ -679,6 +684,7 @@ $$F_3 = \\frac{(2 + \\sqrt{5}) - (2 - \\sqrt{5})}{\\sqrt{5}} = \\frac{2\\sqrt{5}
 
    return {
   props:{
+    pageFactData,
     pageTheorems,
     formulaSummaryData,
       binetApply,
@@ -705,8 +711,9 @@ $$F_3 = \\frac{(2 + \\sqrt{5}) - (2 - \\sqrt{5})}{\\sqrt{5}} = \\frac{2\\sqrt{5}
 const theoremTheme = { title: '#06357A', navy: '#06357A', blue: '#2563EB', gold: '#B45309', goldInk: '#B45309' }
 
 const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+const FACT_COMPONENTS = {}
 
-export default function FibonacciSequencePage({ pageTheorems,  formulaSummaryData,binetApply,  pitfallData,seoData, sectionsContent, introContent, obj4Table, capstoneTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+export default function FibonacciSequencePage({ pageFactData, pageTheorems,  formulaSummaryData,binetApply,  pitfallData,seoData, sectionsContent, introContent, obj4Table, capstoneTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1040,6 +1047,8 @@ Taking the 10th entry of $0, 1, 1, 2, 3, 5, 8, 13, 21, 34, \\ldots$ as $F_{10}$ 
     
 ]
 
+  const factSections = withFactWidgets(genericSections, pageFactData, FACT_COMPONENTS)
+
   return (
    <>
  <Head>
@@ -1095,7 +1104,7 @@ Taking the 10th entry of $0, 1, 1, 2, 3, 5, 8, 13, 21, 34, \\ldots$ as $F_{10}$ 
    <h1 className='title' style={{marginTop:'0px',marginBottom:'0px'}}>Fibonacci Sequence</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={factSections}
     showSecondaryNav={true}
          secondaryNavMode="siblings"  // or "children"
          secondaryNavTitle="More in this Section"
@@ -1121,7 +1130,7 @@ Taking the 10th entry of $0, 1, 1, 2, 3, 5, 8, 13, 21, 34, \\ldots$ as $F_{10}$ 
      variant="light"
    /> */}
    <br/>
-   <Sections sections={genericSections}/>
+   <Sections sections={factSections}/>
    <br/>
    <br/>
    <br/>

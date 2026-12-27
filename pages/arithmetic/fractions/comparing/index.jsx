@@ -1499,7 +1499,7 @@ export default function ComparingPage({ comparingMethodSelector, compareCommonSt
         id: 'diagnosis',
         lead: `Counting pieces only compares amounts when the pieces are the same size — that is, when the denominators match.`,
         content: [
-          `Both fractions represent eighths. Five eighths is more than three eighths because five pieces exceed three pieces of the same size.`,
+          `Both fractions represent eighths. Five eighths is more than three eighths because five pieces exceed three pieces of the same size. Enter 3/8 and then 5/8 to [compare them in the fraction visualizer](!/visual-tools/fractions-visualizer).`,
           `The symbol $>$ reads "is greater than" and $<$ reads "is less than" — both belong to the [comparison symbols](!/math-symbols/arithmetic) of arithmetic.`,
         ],
       },

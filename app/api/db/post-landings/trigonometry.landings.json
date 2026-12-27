@@ -1,0 +1,66 @@
+{
+  "section": "trigonometry",
+  "landings": {
+    "sin-30": {
+      "page": "/trigonometry/right-triangle",
+      "anchor": "7",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2026-12-26"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "side-facing-30-is-half",
+      "video": "sin-30-short"
+    },
+    "sine-and-cosine": {
+      "page": "/trigonometry/right-triangle",
+      "anchor": "2",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2026-12-31"
+        }
+      ],
+      "widget": null,
+      "layout": null,
+      "fact": null,
+      "video": null,
+      "note": "No video on the page yet. It is made (vid-06-sine-and-cosine.mp4) but not on YouTube. Once uploaded: add it to trigonometry.videos.json and place it in section 2 with a MediaWidget."
+    },
+    "sin-45": {
+      "page": "/trigonometry/right-triangle",
+      "anchor": "6",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2027-01-11"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "sin-equals-cos-only-at-45",
+      "video": "sin-45-short"
+    },
+    "sin-60": {
+      "page": "/trigonometry/right-triangle",
+      "anchor": "7",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2027-01-23"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "sin-60-not-double-sin-30",
+      "video": "sin-60-short"
+    }
+  }
+}

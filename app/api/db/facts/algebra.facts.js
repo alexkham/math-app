@@ -379,6 +379,20 @@ const algebraFacts = {
       similar: [],
       lesson: {"url":"/algebra/sequences/prime-numbers#two-only-even-prime","label":"Sequences › Prime numbers"},
     },
+    {
+      id: "fibonacci-ratios-approach-phi",
+      name: "The ratio of consecutive Fibonacci numbers approaches $\\phi$",
+      group: "sequences",
+      category: "sequences/fibonacci",
+      bridges: [],
+      surprise: "The Fibonacci numbers are built by adding, so nothing suggests that dividing neighbours would settle on one number.",
+      explanation: "Divide $F_{n+1} = F_n + F_{n-1}$ by $F_n$: the ratio $r_n = \\frac{F_{n+1}}{F_n}$ satisfies $r_n = 1 + \\frac{1}{r_{n-1}}$. If the ratios settle on a number $x$, then $x = 1 + \\frac{1}{x}$, so $x^2 = x + 1$. The positive solution is $\\phi = \\frac{1 + \\sqrt{5}}{2} \\approx 1.618$.",
+      summary: "$\\frac{F_{n+1}}{F_n}$ gets closer to $\\phi \\approx 1.618$ at every step.",
+      builtOn: [{"label":"Fibonacci sequence","url":"/algebra/definitions#fibonacci_sequence"}],
+      similar: [],
+      lesson: {"url":"/algebra/sequences/fibonacci#fibonacci-ratios-approach-phi","label":"Sequences › Fibonacci"},
+      example: "$\\frac{8}{5} = 1.6$, $\\frac{13}{8} = 1.625$, $\\frac{21}{13} \\approx 1.615$, $\\frac{34}{21} \\approx 1.619$: below, above, below, above, each time closer to $1.618$.",
+    },
   ],
 };
 

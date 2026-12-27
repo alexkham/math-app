@@ -696,6 +696,7 @@ import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
 import NotationSection from '@/app/components/page-components/content-components/NotationSection'
 import FAQSection from '@/app/components/page-components/faq-component/FAQSection'
 import demoUnitFrame from '@/app/components/demo-unit/demoUnitFrame'
+import fractionCircleDiagrams from '@/app/components/fractions/fractionCircleDiagrams'
 import renderFractionBar from '@/app/utils/illustrations/arithmetic/fractions/fractionBar'
 import { tableHeaders } from '@/app/styles/theme'
 import TopDownTree from '@/app/components/infographics/TopDownTree/TopDownTree'
@@ -1388,6 +1389,15 @@ const schemas = {
   };
 
   const demoUnits = {
+    // Operation A (2026-12-27): the circle model, frozen in the Fraction Visualizer.
+    circleModel: demoUnitFrame({
+      svg: fractionCircleDiagrams.proper,
+      caption: 'The circle model: 3/4 in the fraction visualizer',
+      text: 'One circle is the whole. The denominator 4 cuts it into four equal wedges, numbered around the edge, and the numerator 3 shades three of them, starting at the top. The table under it gives the same amount as 0.750 and 75.00%. Enter any numerator and denominator in the',
+      href: '/visual-tools/fractions-visualizer',
+      linkText: 'fraction visualizer',
+      textAfterLink: ' to see its circle.',
+    }),
     threeFifths: demoUnitFrame({
       svg: renderFractionBar(fbThreeFifths),
       caption: 'Three fifths as parts of a bar',
@@ -1699,6 +1709,8 @@ Computing $\\frac{2}{5}$ as $5 \\div 2 = 2.5$ gives more than one whole for a pr
         link:sectionsContent.obj7.link,
         content:[
           sectionsContent.obj7.content,
+          <div key={'unit-circleModel'} dangerouslySetInnerHTML={{ __html: demoUnits.circleModel }} />,
+          `Whichever model is used, the parts must be equal: only then does counting parts measure the amount.`,
         ]
     },
     {

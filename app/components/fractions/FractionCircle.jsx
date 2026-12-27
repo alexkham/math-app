@@ -2128,7 +2128,7 @@
 // export default FractionCircleApp;
 
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { processContent } from '@/app/utils/contentProcessor';
 
 const CircleDisplay = ({ size, isFullCircle = false, numerator, denominator }) => {
@@ -2295,7 +2295,9 @@ const DataTable = ({ originalNum, originalDenom, normalizedNum, normalizedDenom 
     borderBottom: '1px solid #e5e7eb'
   };
 
+  // The wrapper scrolls sideways on narrow screens, so the table never runs off the page (2026-12-27)
   return (
+    <div style={{ width: '100%', maxWidth: '600px', overflowX: 'auto' }}>
     <table style={tableStyles}>
       <thead>
         <tr>
@@ -2314,6 +2316,7 @@ const DataTable = ({ originalNum, originalDenom, normalizedNum, normalizedDenom 
         </tr>
       </tbody>
     </table>
+    </div>
   );
 };
 
@@ -2338,7 +2341,7 @@ const FractionCircle = ({ numerator, denominator }) => {
   const size = getSize();
 
   return (
-    <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+    <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%'}}>
       <div style={{display: 'flex', flexDirection: 'row', alignItems: 'flex-end', gap: '2rem', justifyContent: 'center'}}>
         {wholeCircles > 0 && (
           <div>
@@ -2489,119 +2492,123 @@ const FractionInputForm = ({ onSubmit, initialNumerator, initialDenominator }) =
   );
 };
 
-const ExplanationPanel = ({ numerator, denominator, customContent = null }) => {
-  const [mounted, setMounted] = useState(false);
+// Explanation panel, rewritten 2026-12-27 (Line 1).
+// Renders on the server (no mount guard): the start state 3/4 is fixed, so
+// server and browser agree. Everything is computed from the fraction the tool
+// shows. The page feeds `explanations` (same pattern as the other arithmetic
+// tools): one note per state, each ending in same-page anchor links, plus
+// `labels` - markdown labels for the fact rows, so each row links to its section.
+// States (exactly one primary): zero | whole | improper | unit | proper.
+// Extra states shown after it: notSimplest (GCD > 1), large (reduced denominator > 25).
+export const fractionStateKeys = (numerator, denominator) => {
+  const g = gcdOf(numerator, denominator) || 1;
+  const rn = numerator / g, rd = denominator / g;
+  let primary;
+  if (numerator === 0) primary = 'zero';
+  else if (numerator % denominator === 0) primary = 'whole';
+  else if (numerator > denominator) primary = 'improper';
+  else if (rn === 1) primary = 'unit';
+  else primary = 'proper';
+  const keys = [primary];
+  if (numerator > 0 && g > 1) keys.push('notSimplest');
+  if (numerator > 0 && rd > 25) keys.push('large');
+  return keys;
+};
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+function gcdOf(a, b) {
+  return b === 0 ? Math.abs(a) : gcdOf(b, a % b);
+}
 
+const ExplanationPanel = ({ numerator, denominator, customContent = null, explanations = null }) => {
   const panelStyles = {
-    backgroundColor: '#f8f9fa',
     padding: '20px',
     borderRadius: '8px',
     height: 'fit-content',
-    fontSize: '18px',
-    lineHeight: '1.3',
+    lineHeight: '1.5',
     borderLeft: '4px solid #3b82f6',
-    fontFamily: 'Inter', 
-   background: '#f5f5f5',
-  padding: '20px',
-  width:'90%'
+    fontFamily: 'Inter, sans-serif',
+    background: '#f5f5f5',
+    width: '90%',
+    boxSizing: 'border-box',
   };
+  const h2Style = { fontSize: '22px', fontWeight: '700', margin: '0 0 10px 0', color: '#1e3a8a', fontFamily: 'Inter, sans-serif' };
+  const h3Style = { fontSize: '16px', fontWeight: '700', margin: '14px 0 6px 0', color: '#1e40af', fontFamily: 'Inter, sans-serif' };
+  const pStyle = { fontSize: '15px', margin: '4px 0', color: '#1f2937', fontFamily: 'Inter, sans-serif' };
+  const rowStyle = { display: 'flex', justifyContent: 'space-between', gap: '12px', fontSize: '15px', padding: '5px 0', borderBottom: '1px solid #e5e7eb', color: '#1f2937' };
+  const valStyle = { fontWeight: '700', color: '#111827', whiteSpace: 'nowrap' };
+  const noteStyle = { fontSize: '14.5px', margin: '8px 0 0 0', padding: '10px 12px', background: '#eef4ff', borderRadius: '6px', color: '#1e3a5f', lineHeight: '1.6' };
 
-  if (!mounted) {
-    return <div style={panelStyles}>Loading...</div>;
+  const n = numerator, d = denominator;
+  const g = gcdOf(n, d) || 1;
+  const rn = n / g, rd = d / g;
+  const whole = Math.floor(rn / rd), rest = rn % rd;
+  const value = n / d;
+  const keys = fractionStateKeys(n, d);
+  const notes = (explanations && explanations.states) || {};
+  const labels = (explanations && explanations.labels) || {};
+  const label = (key, fallback) => (labels[key] ? processContent(labels[key]) : fallback);
+
+  let seeing;
+  if (keys[0] === 'zero') {
+    seeing = `No circle is drawn. ${n}/${d} takes none of the ${d} parts, so its value is 0.`;
+  } else if (keys[0] === 'whole') {
+    seeing = `One shaded circle labelled "${whole} full circle${whole > 1 ? 's' : ''}". ${n}/${d} = ${whole} exactly, so no part of a circle is left over.`;
+  } else if (keys[0] === 'improper') {
+    seeing = `A shaded circle for ${whole} whole${whole > 1 ? 's' : ''}, a plus sign, and a circle cut into ${rd} equal parts with ${rest} shaded: ${n}/${d} = ${whole} and ${rest}/${rd}.`;
+  } else {
+    seeing = `The circle is cut into ${rd} equal parts and ${rn} ${rn === 1 ? 'is' : 'are'} shaded, starting at the top and going clockwise.`;
+  }
+  if (keys.includes('notSimplest')) {
+    seeing += ` You entered ${n}/${d}; the tool divides both numbers by ${g} first, so the picture shows ${rn}/${rd}, the same amount.`;
   }
 
-  if (customContent) {
-    return (
-      <div style={panelStyles}>
-        {processContent(customContent)}
-       
-      </div>
-    );
-  }
-
-  const decimal = (numerator / denominator).toFixed(3);
-  const percentage = ((numerator / denominator) * 100).toFixed(1);
-  
-  const calculateGCD = (a, b) => {
-    return b === 0 ? Math.abs(a) : calculateGCD(b, a % b);
-  };
-
-  const gcd = calculateGCD(numerator, denominator);
-  const simplifiedNum = numerator / gcd;
-  const simplifiedDenom = denominator / gcd;
-  const isImproper = numerator > denominator;
-  const wholeNumber = Math.floor(numerator / denominator);
-  const remainder = numerator % denominator;
-
-  const h1Style = { fontSize: '28px', fontWeight: '700', margin: '8px 0 4px 0', color: '#3b82f6;', fontFamily: 'Inter, sans-serif' };
-  const h2Style = { fontSize: '22px', fontWeight: '600', margin: '6px 0 3px 0', color: '#3b82f6', fontFamily: 'Inter, sans-serif' };
-  const pStyle = { fontSize: '15px', margin: '2px 0', color: '#3b82f6', fontFamily: 'Inter, sans-serif' };
-  const strongStyle = { fontWeight: '600', color: '#1f2937' };
-  const ulStyle = { margin: '2px 0', paddingLeft: '18px' };
-  const liStyle = { fontSize: '15px', margin: '1px 0', color: '#374151', fontFamily: 'Inter, sans-serif' };
+  const rows = [
+    ['simplest', 'Simplest form', `${rn}/${rd}`],
+    ['decimal', 'Decimal', `${n} ÷ ${d} ${Number(value.toFixed(3)) === value ? '=' : '≈'} ${Number(value.toFixed(3))}`],
+    ['percent', 'Percentage', `${Number((value * 100).toFixed(2)) === value * 100 ? '' : '≈ '}${Number((value * 100).toFixed(2))}%`],
+  ];
+  if (keys[0] === 'improper') rows.push(['mixed', 'Mixed number', `${whole} ${rest}/${rd}`]);
+  if (n > 0) rows.push(['equivalent', 'Equivalent fractions', `${rn * 2}/${rd * 2}, ${rn * 3}/${rd * 3}, ${rn * 4}/${rd * 4}`]);
 
   return (
     <div style={panelStyles}>
-      <h1 style={h1Style}>Understanding Your Fraction</h1>
-      
-      <h2 style={h2Style}>What You&apos;re Seeing</h2>
-      <p style={pStyle}>
-        The circle visualization shows the fraction {numerator}/{denominator}, which represents {numerator} parts out of {denominator} equal parts.
-        {isImproper && ` Since this is an improper fraction, it equals ${wholeNumber} whole circle${wholeNumber > 1 ? 's' : ''}${remainder > 0 ? ` plus ${remainder}/${denominator}` : ''}.`}
-      </p>
-
-      <h2 style={h2Style}>Fraction in Math</h2>
-      <p style={pStyle}>A fraction represents a part of a whole. In the fraction {numerator}/{denominator}:</p>
-      <ul style={ulStyle}>
-        <li style={liStyle}><span style={strongStyle}>{numerator}</span> is the numerator (parts we have)</li>
-        <li style={liStyle}><span style={strongStyle}>{denominator}</span> is the denominator (total equal parts)</li>
-      </ul>
-
-      <h2 style={h2Style}>Decimal and Percentage Forms</h2>
-      <p style={pStyle}><span style={strongStyle}>Fraction to decimal:</span> {numerator}/{denominator} = {decimal}</p>
-      <p style={pStyle}><span style={strongStyle}>As a percentage:</span> {percentage}%</p>
-
-      <h2 style={h2Style}>Equivalent Fractions</h2>
-      <p style={pStyle}>
-        {numerator !== simplifiedNum || denominator !== simplifiedDenom 
-          ? `Your fraction ${numerator}/${denominator} simplifies to ${simplifiedNum}/${simplifiedDenom} by dividing both parts by ${gcd}.`
-          : `Your fraction ${numerator}/${denominator} is already in its simplest form.`
-        }
-      </p>
-      <p style={pStyle}>Some equivalent fractions: {numerator}/{denominator}, {numerator * 2}/{denominator * 2}, {numerator * 3}/{denominator * 3}</p>
-
-      <h2 style={h2Style}>Converting Fractions to Decimals</h2>
-      <p style={pStyle}>To convert any fraction to decimal:</p>
-      <ol style={ulStyle}>
-        <li style={liStyle}>Divide the numerator by the denominator</li>
-        <li style={liStyle}>{numerator} ÷ {denominator} = {decimal}</li>
-      </ol>
-      
-      <p style={{...pStyle, marginTop: '6px'}}>
-        This visualization helps you understand how <span style={strongStyle}>fractions</span>, <span style={strongStyle}>decimals</span>, and <span style={strongStyle}>percentages</span> all represent the same mathematical concept.
-      </p>
+      {customContent && <div style={{ marginBottom: '12px' }}>{processContent(customContent)}</div>}
+      <h2 style={h2Style}>Your fraction: {n}/{d}</h2>
+      <h3 style={h3Style}>What you see</h3>
+      <p style={pStyle}>{seeing}</p>
+      <h3 style={h3Style}>The numbers</h3>
+      <div>
+        {rows.map(([key, text, val]) => (
+          <div key={key} style={rowStyle}>
+            <span>{label(key, text)}</span>
+            <span style={valStyle}>{val}</span>
+          </div>
+        ))}
+      </div>
+      {keys.filter((k) => notes[k]).length > 0 && <h3 style={h3Style}>About this case</h3>}
+      {keys.filter((k) => notes[k]).map((k) => (
+        <div key={k} style={noteStyle}>{processContent(notes[k])}</div>
+      ))}
     </div>
   );
 };
 
-const FractionCircleApp = ({ explanationContent = null }) => {
+const FractionCircleApp = ({ explanationContent = null, explanations = null }) => {
   const [fractionState, setFractionState] = useState({
     numerator: 3,
     denominator: 4,
     showVisualization: true
   });
 
-  const handleFractionSubmit = (numerator, denominator) => {
+  // useCallback keeps one function across renders. Without it the input form's useEffect
+  // (which depends on onSubmit) ran on every render: an endless update loop (2026-12-27).
+  const handleFractionSubmit = useCallback((numerator, denominator) => {
     setFractionState({
       numerator,
       denominator,
       showVisualization: true
     });
-  };
+  }, []);
 
   const containerStyles = {
     padding: '20px',
@@ -2611,14 +2618,17 @@ const FractionCircleApp = ({ explanationContent = null }) => {
     minHeight: '500px'
   };
 
+  // flexWrap: on narrow screens the explanation moves under the tool instead of running off the screen (2026-12-27)
   const mainContentStyles = {
     display: 'flex',
+    flexWrap: 'wrap',
     gap: '30px',
     alignItems: 'start'
   };
 
   const visualizationSectionStyles = {
-    flex: '1',
+    flex: '1 1 320px',
+    minWidth: 0,
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'center',
@@ -2626,7 +2636,8 @@ const FractionCircleApp = ({ explanationContent = null }) => {
   };
 
   const explanationSectionStyles = {
-    flex: '1',
+    flex: '1 1 320px',
+    minWidth: 0,
     paddingLeft: '15px',
     borderLeft: '1px solid #e0e0e0'
   };
@@ -2654,6 +2665,7 @@ const FractionCircleApp = ({ explanationContent = null }) => {
             numerator={fractionState.numerator}
             denominator={fractionState.denominator}
             customContent={explanationContent}
+            explanations={explanations}
           />
         </div>
       </div>

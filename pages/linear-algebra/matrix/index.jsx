@@ -664,6 +664,7 @@ import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import IntroSection from '@/app/components/page-components/section/IntroContentSection'
 import Sections from '@/app/components/page-components/section/Sections'
 import { withFactsSection } from '@/app/components/page-components/facts/FactsList'
+import MediaWidget from '@/app/components/page-components/learning-widgets/media-widget/MediaWidget'
 import { withRulesSection } from '@/app/components/page-components/rules/RulesList'
 import SectionTableOfContents from '@/app/components/page-components/section/SectionTableofContents'
 import '../../pages.css'
@@ -721,6 +722,8 @@ const skillsToLearn = {
 export async function getStaticProps(){
   const { getPageFacts } = await import('@/app/utils/getPageFacts.mjs')
   const pageFacts = getPageFacts('/linear-algebra/matrix')
+  const { getVideos } = await import('@/app/utils/getVideos.mjs')
+  const pageVideos = getVideos('linear-algebra', ['matrix-shapes-short'])
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageRules, pageTheorems } = await getPageRuleData('/linear-algebra/matrix')
 
@@ -1373,6 +1376,7 @@ $$\\begin{pmatrix} 2 & -5 \\\\ -1 & 3 \\end{pmatrix}$$`],
   return {
   props: {
     pageFacts,
+    pageVideos,
     pageRules,
     pageTheorems,
     inverseOverviewStrip,
@@ -1403,7 +1407,7 @@ $$\\begin{pmatrix} 2 & -5 \\\\ -1 & 3 \\end{pmatrix}$$`],
 
 const THEOREM_COMPONENTS = { MatrixSteps }
 
-   export default function MatricesPage({ pageFacts, pageRules, pageTheorems, inverseOverviewStrip, pitfallData,matrixShapesOutline, seoData, sectionsContent, introContent, obj5Table, obj6Table, obj8Table, summaryTable, schemas, demoUnits, conceptIntroFigures, faqQuestions}) {
+   export default function MatricesPage({ pageFacts, pageVideos, pageRules, pageTheorems, inverseOverviewStrip, pitfallData,matrixShapesOutline, seoData, sectionsContent, introContent, obj5Table, obj6Table, obj8Table, summaryTable, schemas, demoUnits, conceptIntroFigures, faqQuestions}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1469,6 +1473,26 @@ $$A = \\begin{pmatrix} a_{11} & a_{12} & \\cdots & a_{1n} \\\\ a_{21} & a_{22} &
     ],
   }
 
+  // Landing block for the matrix shape post (app/api/db/post-landings/linear-algebra.landings.json).
+  const matrixShapesWidget = (
+    <MediaWidget
+      key={'matrix-shapes'}
+      id="matrix-shapes"
+      layout="sections"
+      title="What the size of a matrix tells you"
+      media={pageVideos['matrix-shapes-short'] || null}
+      explanation={'The size $m \\times n$ is always read rows first. It also gives the shape its name: one row is a **row vector**, one column is a **column vector**, $m = n$ is **square**, more rows than columns is **tall**, and more columns than rows is **wide**.'}
+      sections={[
+        { style: 'idea', title: 'Why tall and wide matter', content: 'In a system $A\\mathbf{x} = \\mathbf{b}$ each row is an equation and each column is an unknown. A tall matrix has more equations than unknowns, so for most $\\mathbf{b}$ there is no exact solution. A wide matrix has more unknowns than equations, so there is never exactly one solution.' },
+        { style: 'try', content: 'A matrix has $12$ entries. How many different sizes can it have?', answer: 'Six: $1 \\times 12$, $2 \\times 6$, $3 \\times 4$, $4 \\times 3$, $6 \\times 2$ and $12 \\times 1$. Three are wide and three are tall. None is square, because $12$ is not a square number.' },
+      ]}
+      links={{ related: [
+        { url: '#9', label: 'Matrices and systems of equations', kicker: 'On this page' },
+        { url: '/linear-algebra/matrix/types', label: 'Matrix types', kicker: 'Lesson' },
+      ] }}
+    />
+  )
+
   const genericSections=[
     {
         id:'1',
@@ -1483,6 +1507,7 @@ $$A = \\begin{pmatrix} a_{11} & a_{12} & \\cdots & a_{1n} \\\\ a_{21} & a_{22} &
         title:sectionsContent.obj2.title,
         link:sectionsContent.obj2.link,
         content:[
+          matrixShapesWidget,
           sectionsContent.obj2.content,
           <div key={'unit-matrixAnatomy'} dangerouslySetInnerHTML={{ __html: demoUnits.matrixAnatomy }} />,
           `Reading a matrix as rows, as columns, or along its diagonal are three different questions asked of the same array.`,

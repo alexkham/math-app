@@ -1,0 +1,20 @@
+{
+  "section": "algebra",
+  "landings": {
+    "fibonacci-golden-ratio": {
+      "page": "/algebra/sequences/fibonacci",
+      "anchor": "2",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "photo",
+          "date": "2026-12-26"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "fibonacci-ratios-approach-phi",
+      "video": null
+    }
+  }
+}

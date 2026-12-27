@@ -1372,7 +1372,7 @@ export default function EquivalentFractionsPage({ equivalenceTestSelector, pitfa
         id: 'intuition',
         lead: `One way to compare fractions: draw them and see how much is shaded.`,
         content: [
-          `Visually, equivalent fractions cover identical areas. A rectangle split into 3 equal parts with 2 shaded looks different from one split into 6 parts with 4 shaded, but the shaded region is the same size in both cases.`,
+          `Visually, equivalent fractions cover identical areas. A rectangle split into 3 equal parts with 2 shaded looks different from one split into 6 parts with 4 shaded, but the shaded region is the same size in both cases. Enter 2/3 and then 4/6 to [see equivalent fractions in the fraction visualizer](!/visual-tools/fractions-visualizer).`,
           <div key={'unit-equivBars'} dangerouslySetInnerHTML={{ __html: demoUnits.equivBars }} />,
           `Every fraction has infinitely many such rows: 16/24, 32/48, and so on.`,
         ],

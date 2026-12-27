@@ -1,4 +1,11 @@
 {
   "section": "linear-algebra",
-  "videos": {}
+  "videos": {
+    "matrix-shapes-short": {
+      "youtube": "sufa3AHif6M",
+      "kind": "short",
+      "title": "Shapes of Matrices",
+      "duration": "1:15"
+    }
+  }
 }

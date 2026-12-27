@@ -686,6 +686,7 @@ import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
 import NotationSection from '@/app/components/page-components/content-components/NotationSection'
 import FAQSection from '@/app/components/page-components/faq-component/FAQSection'
 import demoUnitFrame from '@/app/components/demo-unit/demoUnitFrame'
+import fractionCircleDiagrams from '@/app/components/fractions/fractionCircleDiagrams'
 import renderFunctionPlotV4 from '@/app/utils/illustrations/functions/graphs/functionPlot.v4'
 import renderFractionBar from '@/app/utils/illustrations/arithmetic/fractions/fractionBar'
 import { tableHeaders } from '@/app/styles/theme'
@@ -1336,6 +1337,15 @@ const schemas = {
   };
 
   const demoUnits = {
+    // Operation A (2026-12-27): an improper fraction, frozen in the Fraction Visualizer.
+    sevenQuarters: demoUnitFrame({
+      svg: fractionCircleDiagrams.improper,
+      caption: '7/4 in the fraction visualizer',
+      text: 'Seven quarters do not fit in one circle. Four of them fill a whole circle, labelled 1 full circle, and three quarters are left on a second circle: 7/4 = 1 3/4. The table reads 1.750 and 175.00%, more than one whole. Try other improper fractions in the',
+      href: '/visual-tools/fractions-visualizer',
+      linkText: 'fraction visualizer',
+      textAfterLink: '.',
+    }),
     seventeenFifths: demoUnitFrame({
       svg: renderFractionBar(fbSeventeenFifths),
       caption: 'Seventeen fifths as a mixed number',
@@ -1569,6 +1579,8 @@ export default function MixedNumbersPage({ improperToMixedSteps, pitfallData,seo
         link:sectionsContent.obj2.link,
         content:[
           sectionsContent.obj2.content,
+          <div key={'unit-sevenQuarters'} dangerouslySetInnerHTML={{ __html: demoUnits.sevenQuarters }} />,
+          `An improper fraction is a normal number that happens to be at least one whole.`,
         ]
     },
     {

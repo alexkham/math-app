@@ -1,0 +1,20 @@
+{
+  "section": "linear-algebra",
+  "landings": {
+    "matrix-shape": {
+      "page": "/linear-algebra/matrix",
+      "anchor": "2",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2026-12-27"
+        }
+      ],
+      "widget": "MediaWidget",
+      "layout": "sections",
+      "fact": null,
+      "video": "matrix-shapes-short"
+    }
+  }
+}

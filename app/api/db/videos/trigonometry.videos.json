@@ -1,4 +1,23 @@
 {
   "section": "trigonometry",
-  "videos": {}
+  "videos": {
+    "sin-30-short": {
+      "youtube": "dnsalUaaGX8",
+      "kind": "short",
+      "title": "Why Is sin 30° = 1/2?",
+      "duration": "0:26"
+    },
+    "sin-45-short": {
+      "youtube": "ph1fQAy4FG4",
+      "kind": "short",
+      "title": "Why Is sin 45° = cos 45° = √2/2?",
+      "duration": "0:55"
+    },
+    "sin-60-short": {
+      "youtube": "zzrEogoqIWY",
+      "kind": "short",
+      "title": "Why Is sin 60° = √3/2?",
+      "duration": "0:48"
+    }
+  }
 }

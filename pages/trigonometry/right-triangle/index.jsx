@@ -2647,10 +2647,13 @@ import FunctionGraph from '@/app/components/page-components/rules/pictures/Funct
 import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
 import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import { withFactWidgets } from '@/app/components/page-components/learning-widgets/fact-widget/placeFacts'
 
 export async function getStaticProps(){
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageTheorems } = await getPageRuleData('/trigonometry/right-triangle')
+  const { getPageFactData } = await import('@/app/utils/getPageFacts.mjs')
+  const { pageFactData } = await getPageFactData('/trigonometry/right-triangle')
 
   const keyWords=[
     'right triangle trigonometry',
@@ -3491,7 +3494,7 @@ The solver patterns for the most common right-triangle problems — six scenario
   },
   obj6: {
     title: `The 45-45-90 Triangle`,
-    content: ``,
+    content: `@fact[sin-equals-cos-only-at-45]@`,
   contentAfterRule1: `
 
 This follows from the Pythagorean theorem: $a^2 + a^2 = c^2$ gives $c = a\\sqrt{2}$.
@@ -3518,7 +3521,7 @@ The reciprocal values are $\\csc(45°) = \\sqrt{2}$, $\\sec(45°) = \\sqrt{2}$, 
   },
   obj7: {
     title: `The 30-60-90 Triangle`,
-    content: ``,
+    content: `@fact[side-facing-30-is-half]@`,
   contentAfterRule2: `
 
 This triangle arises from bisecting an equilateral triangle. An equilateral triangle with side length 2 has all angles equal to $60°$. Dropping an altitude from one vertex to the opposite side bisects that side (creating a segment of length 1) and bisects the vertex angle (creating a $30°$ angle). The altitude has length $\\sqrt{2^2 - 1^2} = \\sqrt{3}$ by the Pythagorean theorem. The result is a right triangle with angles $30°$, $60°$, $90°$ and sides $1$, $\\sqrt{3}$, $2$.
@@ -3532,6 +3535,8 @@ The trigonometric values at $60°$:
 
 @academic[formula_callout:The 30-60-90 Triangle
 $$\\sin(60°) = \\frac{\\sqrt{3}}{2}, \\quad \\cos(60°) = \\frac{1}{2}, \\quad \\tan(60°) = \\sqrt{3}$$]@
+
+@fact[sin-60-not-double-sin-30]@
 
 @academic[pitfall,aside:true,width:35%:Putting √3 opposite the 30° angle
 In a 30-60-90 triangle with hypotenuse 10, giving the side opposite $30°$ as $5\\sqrt{3} \\approx 8.66$ would make $\\sin(30°) \\approx 0.87$. The side opposite $30°$ is the shortest one, $5$, and $5\\sqrt{3}$ faces the $60°$ angle.
@@ -3870,6 +3875,7 @@ Right triangle trigonometry is limited to acute angles: $\\theta$ must satisfy $
 
    return {
       props:{
+        pageFactData,
         pageTheorems,
     formulaSummaryData,
     pitfallData,
@@ -3896,8 +3902,9 @@ Right triangle trigonometry is limited to acute angles: $\\theta$ must satisfy $
    }
 
 const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+const FACT_COMPONENTS = {}
 
-export default function RightTrianglePage({ pageTheorems,  formulaSummaryData, pitfallData,
+export default function RightTrianglePage({ pageFactData, pageTheorems,  formulaSummaryData, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -4284,6 +4291,8 @@ Using the hypotenuse 5 of the 3-4-5 triangle as the side adjacent to $\\theta$ (
     },
 ]
 
+  const factSections = withFactWidgets(genericSections, pageFactData, FACT_COMPONENTS)
+
   return (
    <>
    <Head>
@@ -4338,7 +4347,7 @@ Using the hypotenuse 5 of the 3-4-5 triangle as the side adjacent to $\\theta$ (
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Right Triangle</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={factSections}
     showSecondaryNav={true}
          secondaryNavMode="siblings"  // or "children"
          secondaryNavTitle="More in this Section"
@@ -4365,7 +4374,7 @@ Using the hypotenuse 5 of the 3-4-5 triangle as the side adjacent to $\\theta$ (
      variant="light"
    />
    <br/>
-   <Sections sections={genericSections.slice(1)}/>
+   <Sections sections={factSections.slice(1)}/>
    <br/>
    <br/>
    <br/>

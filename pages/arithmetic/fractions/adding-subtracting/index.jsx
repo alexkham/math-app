@@ -1433,7 +1433,7 @@ export default function AddingSubtractingPage({ commonDenominatorSteps, formulaS
         id: 'kind',
         lead: `A common denominator is a shared unit: a piece size that both fractions can be measured in.`,
         content: [
-          `Visually, a bar divided into thirds and a bar divided into fourths have different segment sizes. Only by subdividing both bars into twelfths — a common unit — can the shaded regions be meaningfully combined.`,
+          `Visually, a bar divided into thirds and a bar divided into fourths have different segment sizes. Only by subdividing both bars into twelfths — a common unit — can the shaded regions be meaningfully combined. The [visual fractions tool](!/visual-tools/fractions-visualizer) shows the same with circles: enter 1/3, then 1/4, and compare the size of one part.`,
           `Any number that both denominators divide into works — $12$, $24$ or $36$ for thirds and fourths — and the smallest is their [least common multiple](!/arithmetic/divisibility/lcm).`,
         ],
       },
