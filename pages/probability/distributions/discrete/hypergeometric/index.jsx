@@ -1521,6 +1521,8 @@ The first rows fix the setup: the population size, the successes it holds, the s
          @span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[See More Examples of Hypergeometric Distribution](!/probability/distributions/discrete/hypergeometric#11) →@
             `,
                calculators:`            
+@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[Open the Hypergeometric Distribution Calculator and Visualizer](!/probability/visual-tools/distributions/hypergeometric) →@
+
 @span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[See All Discrete Distributions Probability Calculators ](!/probability/calculators/discrete-distributions) →@
         `,
       title:``,

@@ -151,7 +151,7 @@ export async function getStaticProps(){
   }
 
   const seoData = {
-    title: "Complex Numbers Visual Tools - Interactive Visualizers | Learn Math Class",
+    title: "Complex Plane Calculators and Visualizers | Learn Math Class",
     description: "Interactive complex number visualization tools. Explore the Argand plane, see modulus calculations, conjugates, and quadrant positions with drag-and-drop interaction.",
     keywords: keyWords.join(", "),
     url: "/complex-numbers/visual-tools",
@@ -385,7 +385,7 @@ export default function ComplexNumbersVisualToolsPage({
       <VisualToolsPage
         tools={toolsData}
         customItems={allInOneItems}
-        pageTitle="Complex Numbers Visual Tools"
+        pageTitle="Complex Plane Calculators and Visualizers"
         intro={intro}
         pageArticle={pageArticle}
         icon="ℂ"

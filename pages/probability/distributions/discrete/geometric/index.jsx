@@ -1564,6 +1564,8 @@ The first rows fix the setup: the chance of success on each trial and the trial 
          @span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[See More Examples of Geometric Distribution](!/probability/distributions/discrete/geometric#11) →@
             `,
                calculators:`            
+@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[Open the Geometric Distribution Calculator and Visualizer](!/probability/visual-tools/distributions/geometric) →@
+
 @span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[See All Discrete Distributions Probability Calculators ](!/probability/calculators/discrete-distributions) →@
         `,
       title:``,

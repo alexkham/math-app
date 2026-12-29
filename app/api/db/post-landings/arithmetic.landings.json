@@ -1,0 +1,20 @@
+{
+  "section": "arithmetic",
+  "landings": {
+    "what-is-a-fraction": {
+      "page": "/arithmetic/fractions",
+      "anchor": "1",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2026-12-30"
+        }
+      ],
+      "widget": "MediaWidget",
+      "layout": "compact",
+      "fact": null,
+      "video": "what-is-a-fraction-short"
+    }
+  }
+}

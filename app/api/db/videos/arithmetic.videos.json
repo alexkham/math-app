@@ -1,4 +1,11 @@
 {
   "section": "arithmetic",
-  "videos": {}
+  "videos": {
+    "what-is-a-fraction-short": {
+      "youtube": "Mb9RPx0e1c8",
+      "kind": "short",
+      "title": "What Is a Fraction? Numerator and Denominator Explained",
+      "duration": "0:52"
+    }
+  }
 }

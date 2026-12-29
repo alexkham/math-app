@@ -1,4 +1,11 @@
 {
   "section": "probability",
-  "videos": {}
+  "videos": {
+    "birthday-paradox-short": {
+      "youtube": "NNtXNqwNlBk",
+      "kind": "short",
+      "title": "Birthday Paradox: Why 23 People Are Enough",
+      "duration": "1:13"
+    }
+  }
 }

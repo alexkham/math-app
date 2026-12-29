@@ -1,4 +1,17 @@
 {
   "section": "algebra",
-  "videos": {}
+  "videos": {
+    "square-of-sum-short": {
+      "youtube": "_1Yq7G3ecq4",
+      "kind": "short",
+      "title": "Square of a Sum: Why (a + b)² = a² + 2ab + b²",
+      "duration": "0:55"
+    },
+    "square-of-trinomial-short": {
+      "youtube": "ip9tyTzvaW8",
+      "kind": "short",
+      "title": "Square of a Trinomial: Why (a + b + c)² = a² + b² + c² + 2ab + 2ac + 2bc",
+      "duration": "1:04"
+    }
+  }
 }

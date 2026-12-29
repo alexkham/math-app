@@ -302,7 +302,22 @@ const TabContent = ({ content, links,externalLinks }) => (
   </div>
 );
 
-const SquareRootVisualizer = ({ explanations }) => {
+// Which note of the `notes` prop fits the current number. Exported so the page
+// and the diagrams can use the same state names.
+export const squareRootStateKey = (number) => {
+  const root = Math.sqrt(number);
+  if (number === 0) return 'zero';
+  if (number === 100) return 'full';
+  if (Number.isInteger(root)) return 'perfectSquare';
+  // an exact decimal root (1.5, 0.25, 1.001 ...): up to six decimals, checked by squaring back
+  const rounded = Math.round(root * 1e6) / 1e6;
+  if (Math.abs(rounded * rounded - number) < 1e-9) return 'decimalSquare';
+  return 'betweenSquares';
+};
+
+// `notes` is optional: { zero, full, perfectSquare, decimalSquare, betweenSquares }.
+// Without it the tool renders exactly as before.
+const SquareRootVisualizer = ({ explanations, notes = null }) => {
   const [activeTab, setActiveTab] = useState('general');
   const [number, setNumber] = useState(1);
   const [inputValue, setInputValue] = useState("1");
@@ -310,6 +325,7 @@ const SquareRootVisualizer = ({ explanations }) => {
   const squareRoot = Math.sqrt(number);
   const cellSize = 40;
   const numbers = Array.from({ length: 10 }, (_, i) => i + 1);
+  const stateNote = notes ? notes[squareRootStateKey(number)] : null;
   
   const handleInputChange = (e) => {
     const value = e.target.value;
@@ -420,6 +436,10 @@ const SquareRootVisualizer = ({ explanations }) => {
             />
             <div className="sqrt-display">√{number} = {squareRoot.toFixed(3)}</div>
           </div>
+
+          {stateNote && (
+            <div className="state-note">{processContent(stateNote)}</div>
+          )}
 
           <div className="grid-container">
             <div className="axis-label zero-label">0</div>

@@ -1019,7 +1019,7 @@ a hole and a stray dot — removable.` },
       stateUnits,
       seoData: {
         title: "Piecewise Function Builder & Visualizer | Learn Math Class",
-        description: "Build piecewise functions with custom intervals and endpoints. Visualize continuity, detect jumps, gaps, and overlaps with real-time boundary analysis.",
+        description: "Make a piecewise function from ready pieces: absolute value, step, sign, hole or jump. Move the break point, lift a piece and see if it stays continuous.",
         keywords: keyWords.join(", "),
         url: "/functions/visual-tools/piecewise",
         name: "Piecewise Function Builder",
@@ -1127,6 +1127,9 @@ export default function PiecewiseFunctionBuilder({ instructions, demos,relatedTo
    <div style={{width:'80%', margin:'auto'}}>
      <ExplanationDetails title='How to use' instructions={instructions} accent='#2563EB' />
    </div>
+   <p style={{textAlign:'center',margin:'14px auto 0',fontSize:'16px',color:'#1e293b'}}>
+     Want to type your own formulas? Open the <a href="/functions/calculators/piecewise-function-calculator" style={{color:'#2563EB',fontWeight:600}}>piecewise function calculator and grapher</a>.
+   </p>
    <br/>
       <br/>
       <div style={{ width: '94%', maxWidth: 1280, margin: '0 auto 300px' }}>

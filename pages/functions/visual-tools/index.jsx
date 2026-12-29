@@ -25,7 +25,7 @@ export async function getStaticProps(){
     hubDescription: 'Interactive explorers for how functions behave: domain and range, graphs and asymptotes, symmetry and reflections, transformations, composition, inverse functions, piecewise definitions, tangent lines, and function types — each tool animated and adjustable so the algebra and the picture stay connected.',
   }
 
-  const keyWords=['','','','','']
+  const keyWords=['function visualizer','math function visualizer','function graph visualizer','interactive function tools','domain and range visualizer','function transformations visualizer','inverse function visualizer','piecewise function builder']
 
   // •
 
@@ -229,11 +229,11 @@ const toolsData = await buildToolIndexData('/functions/visual-tools')
          introContent,
          toolsData,
           seoData: {
-        title: "Title | Learn Math Class",
-        description: "Metadescription",
+        title: "Function Visualizer: Interactive Math Function Tools | Learn Math Class",
+        description: "Free math function visualizers: domain and range, graphs and asymptotes, symmetry, transformations, composition, inverse and piecewise functions. Interactive, no signup.",
         keywords: keyWords.join(", "),
         url: "/functions/visual-tools",
-         name: "name"
+         name: "Math Function Visualizers"
       },
         
        }
@@ -468,7 +468,7 @@ export default function PageTemplate({seoData,sectionsContent ,
     <VisualToolsPage
      tools={toolsData}
      customItems={allInOneItems}
-     pageTitle="Functions Visual Tools"
+     pageTitle="Math Function Visualizers"
     //  intro={intro}
      icon="🧮"
      dropdownLabel="All Tools"

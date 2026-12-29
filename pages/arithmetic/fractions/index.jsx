@@ -704,6 +704,7 @@ import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
 import TaxonomyOutline from '@/app/components/infographics/TaxonomyOutline/TaxonomyOutline'
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
+import MediaWidget from '@/app/components/page-components/learning-widgets/media-widget/MediaWidget'
 import NotationCheatSheet from '@/app/components/infographics/NotationCheatSheet/NotationCheatSheet'
 import arithmeticNotationSheet from '@/app/components/infographics/NotationCheatSheet/sheets/arithmetic'
 
@@ -737,6 +738,9 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getVideos } = await import('@/app/utils/getVideos.mjs')
+  const pageVideos = getVideos('arithmetic', ['what-is-a-fraction-short'])
+
 const keyWords = [
   "fractions",
   "what is a fraction",
@@ -1492,6 +1496,7 @@ const schemas = {
 
 return {
   props: {
+    pageVideos,
     pitfallData,
     fractionTypesOutline,
     fractionOpTree,
@@ -1516,7 +1521,7 @@ return {
    }
 
 
-export default function FractionsPage({ pitfallData,fractionTypesOutline, fractionOpTree, seoData, sectionsContent, introContent, obj3Table, obj6Table, capstoneTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+export default function FractionsPage({ pageVideos, pitfallData,fractionTypesOutline, fractionOpTree, seoData, sectionsContent, introContent, obj3Table, obj6Table, capstoneTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1580,6 +1585,26 @@ Computing $\\frac{2}{5}$ as $5 \\div 2 = 2.5$ gives more than one whole for a pr
     ],
   }
 
+  // Landing block for the "what is a fraction" post (app/api/db/post-landings/arithmetic.landings.json).
+  const whatIsFractionWidget = (
+    <MediaWidget
+      key={'what-is-a-fraction'}
+      id="what-is-a-fraction"
+      layout="compact"
+      title="What is a fraction? The one-minute video"
+      media={pageVideos['what-is-a-fraction-short'] || null}
+      labels={{ notes: 'Details' }}
+      sections={[
+        { style: 'idea', title: 'Equal means equal in size', content: 'The parts must have the same size. They do not need the same shape. Cut a long rectangle along both diagonals: you get two wide triangles and two narrow ones. They look different, but all four have the same area, so each one is $\\frac{1}{4}$ of the rectangle.' },
+        { style: 'try', content: 'A pizza is cut in half. Then one of the halves is cut in half again. You take one of the two small pieces. What fraction of the pizza do you have?', answer: '$\\frac{1}{4}$, not $\\frac{1}{3}$. There are three pieces, but they are not equal. The small piece is half of a half, and four pieces of that size make the whole pizza.' },
+      ]}
+      links={{ related: [
+        { url: '#2', label: 'What the top and bottom numbers do', kicker: 'On this page' },
+        { url: '/calculators/fraction-calculator', label: 'Fraction calculator', kicker: 'Tool' },
+      ] }}
+    />
+  )
+
   const genericSections=[
      {
         id:'0',
@@ -1594,6 +1619,7 @@ Computing $\\frac{2}{5}$ as $5 \\div 2 = 2.5$ gives more than one whole for a pr
         title:sectionsContent.obj1.title,
         link:sectionsContent.obj1.link,
         content:[
+          whatIsFractionWidget,
           <ConceptIntro key={'obj1-intro'} data={conceptIntro} />,
         ]
     },

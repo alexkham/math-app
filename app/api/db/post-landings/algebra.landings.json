@@ -15,6 +15,81 @@
       "layout": "expanded",
       "fact": "fibonacci-ratios-approach-phi",
       "video": null
+    },
+    "sum-of-odd-numbers": {
+      "page": "/algebra/sequences/square-numbers",
+      "anchor": "2",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "photo",
+          "date": "2026-12-28"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "odd-number-is-difference-of-squares",
+      "video": null
+    },
+    "square-of-sum": {
+      "page": "/algebra/identities",
+      "anchor": "1",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2026-12-29"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "compact",
+      "fact": "square-of-number-ending-in-5",
+      "video": "square-of-sum-short"
+    },
+    "square-of-trinomial": {
+      "page": "/algebra/identities",
+      "anchor": "4",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2026-12-31"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "sum-of-squares-from-sum-and-products",
+      "video": "square-of-trinomial-short"
+    },
+    "zero-exponent": {
+      "page": "/algebra/powers",
+      "anchor": "4",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "photo",
+          "date": "2026-12-31"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "empty-product-is-one",
+      "video": null
+    },
+    "halves-sum-to-one": {
+      "page": "/algebra/sequences/geometric",
+      "anchor": "6",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "photo",
+          "date": "2027-01-02"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "repeating-nines-equal-one",
+      "video": null
     }
   }
 }

@@ -744,11 +744,12 @@ import MappingDiagram from '@/app/components/page-components/rules/pictures/Mapp
 import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
 import { withFactsSection } from '@/app/components/page-components/facts/FactsList'
+import { withFactWidgets } from '@/app/components/page-components/learning-widgets/fact-widget/placeFacts'
 
 export async function getStaticProps(){
   // Facts on this page (shown from 3 facts up).
-  const { getPageFacts } = await import('@/app/utils/getPageFacts.mjs')
-  const pageFacts = getPageFacts('/algebra/powers')
+  const { getPageFactData } = await import('@/app/utils/getPageFacts.mjs')
+  const { pageFacts, pageFactData } = await getPageFactData('/algebra/powers')
 
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageTheorems } = await getPageRuleData('/algebra/powers')
@@ -1066,7 +1067,9 @@ To evaluate any power directly, including decimal and negative exponents, use th
 
   obj4: {
     title: `Zero as an Exponent`,
-    content: `Repeated multiplication offers no interpretation for multiplying a base zero times. The definition $a^0 = 1$ (for $a \\neq 0$) is not arbitrary — it is forced by consistency with the quotient rule.
+    content: `@fact[empty-product-is-one]@
+
+The definition $a^0 = 1$ (for $a \\neq 0$) is also forced by consistency with the quotient rule.
 
 If $a^m / a^m = a^{m-m}$, then $a^0$ must equal 1, because any nonzero quantity divided by itself is 1.
 
@@ -1474,6 +1477,7 @@ $$= x^{3+4} = x^7$$`, `Multiplying the exponents belongs to a power raised to a 
    return {
   props: {
     pageFacts,
+    pageFactData,
     pageTheorems,
     specialCasesData,
     formulaSummaryData,
@@ -1504,7 +1508,9 @@ $$= x^{3+4} = x^7$$`, `Multiplying the exponents belongs to a power raised to a 
 
 const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
 
-export default function PowersAndExponentsPage({ pageFacts, pageTheorems,  specialCasesData, formulaSummaryData, pitfallData,faqQuestions, exponentTypeCases,seoData, sectionsContent, introContent, obj10Table, obj11Table, summaryTable, schemas, demoUnits, conceptIntroFigures}) {
+const FACT_COMPONENTS = {}
+
+export default function PowersAndExponentsPage({ pageFacts, pageFactData, pageTheorems,  specialCasesData, formulaSummaryData, pitfallData,faqQuestions, exponentTypeCases,seoData, sectionsContent, introContent, obj10Table, obj11Table, summaryTable, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1856,7 +1862,7 @@ Reading $4^3$ as $4 \\cdot 3 = 12$ treats the exponent as a factor. The exponent
     
 ]
 
-  const pageSections = withFactsSection(genericSections, pageFacts)
+  const pageSections = withFactsSection(withFactWidgets(genericSections, pageFactData, FACT_COMPONENTS), pageFacts)
 
   return (
    <>

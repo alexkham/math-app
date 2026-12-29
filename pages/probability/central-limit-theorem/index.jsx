@@ -797,10 +797,13 @@ import MappingDiagram from '@/app/components/page-components/rules/pictures/Mapp
 import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
 import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
+import { withFactWidgets } from '@/app/components/page-components/learning-widgets/fact-widget/placeFacts'
 
 export async function getStaticProps(){
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageTheorems } = await getPageRuleData('/probability/central-limit-theorem')
+  const { getPageFactData } = await import('@/app/utils/getPageFacts.mjs')
+  const { pageFactData } = await getPageFactData('/probability/central-limit-theorem')
 
   const keyWords = [
     "central limit theorem",
@@ -1230,6 +1233,8 @@ It describes how the **distribution of the sample mean** behaves as the sample s
     obj4:{
       title:`Visual Intuition`,
       content:`
+@fact[cauchy-average-never-settles]@
+
 The Central Limit Theorem is best understood visually.  
 Rather than focusing on formulas, this section shows how distributions change as averaging takes place.
 
@@ -1240,7 +1245,7 @@ Rather than focusing on formulas, this section shows how distributions change as
   As the sample size grows, the distribution of the sample mean becomes smoother and more symmetric. Random fluctuations are reduced, and a bell-shaped form begins to emerge.
 
 * **Convergence toward a normal shape**  
-  For sufficiently large samples, the histogram of sample means closely resembles a [normal distribution](!/probability/distributions/continuous#normal), regardless of the original distribution's shape.
+  For sufficiently large samples, the histogram of sample means closely resembles a [normal distribution](!/probability/distributions/continuous#normal), whatever the shape of the original distribution, as long as its variance is finite.
 
 * **Different starting distributions, same outcome**  
   Whether the original data are uniform, skewed, or discrete, the averaging process drives the sample mean toward the same normal pattern.
@@ -1552,6 +1557,7 @@ $$P(\\bar X_{25} > 106) \\approx 0.023$$`],
   return {
     props: {
       pageTheorems,
+      pageFactData,
     pitfallData,
     demoUnits,
     conceptIntroFigures,
@@ -1576,7 +1582,9 @@ $$P(\\bar X_{25} > 106) \\approx 0.023$$`],
 
 const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
 
-export default function PageTemplate({ pageTheorems,  pitfallData,
+const FACT_COMPONENTS = {}
+
+export default function PageTemplate({ pageTheorems, pageFactData,  pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -1923,6 +1931,8 @@ Every probability question built on the theorem refers to one of these curves. A
     
 ]
 
+  const factSections = withFactWidgets(genericSections, pageFactData, FACT_COMPONENTS)
+
   return (
    <>
    <Head>
@@ -1976,7 +1986,7 @@ Every probability question built on the theorem refers to one of these curves. A
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Central Limit Theorem</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={factSections}
     showSecondaryNav={true}
     secondaryNavMode="siblings"  // or "siblings"
     secondaryNavTitle="Other Pages in Probability Section" 
@@ -2002,7 +2012,7 @@ Every probability question built on the theorem refers to one of these curves. A
      variant="light"
    />
    <br/>
-   <Sections sections={genericSections.slice(1)}/>
+   <Sections sections={factSections.slice(1)}/>
    <br/>
    <br/>
    <br/>

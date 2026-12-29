@@ -1907,6 +1907,7 @@ import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
 import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 import AreaScaling from '@/app/components/page-components/rules/pictures/AreaScaling'
 import { withFactsSection } from '@/app/components/page-components/facts/FactsList'
+import { withFactWidgets } from '@/app/components/page-components/learning-widgets/fact-widget/placeFacts'
 
 // FeatureMatrix 2026-11-14: replaces the table obj10Table ("Determinant as Geometric Signature"); converted from the table's own cells.
 const fm_obj10Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"det(A)","features":[{"id":"c1","name":"Effect on area / volume","type":"text"},{"id":"c2","name":"Effect on orientation","type":"text"},{"id":"c3","name":"Typical transformations","type":"text"}],"items":[{"id":"r1","name":"|det(A)| > 1","values":{"c1":"expands by factor |det(A)|","c2":"preserves if det > 0, reverses if det < 0","c3":"uniform scaling with |c| > 1"}},{"id":"r2","name":"0 < |det(A)| < 1","values":{"c1":"shrinks by factor |det(A)|","c2":"preserves if det > 0, reverses if det < 0","c3":"uniform scaling with 0 < |c| < 1"}},{"id":"r3","name":"det(A) = +1","values":{"c1":"preserves area / volume","c2":"preserves orientation","c3":"rotation, shear"}},{"id":"r4","name":"det(A) = −1","values":{"c1":"preserves area / volume","c2":"reverses orientation (handedness flip)","c3":"reflection, improper rotation"}},{"id":"r5","name":"det(A) = 0","values":{"c1":"collapses at least one dimension (image is a proper subspace)","c2":"undefined / degenerate","c3":"projection onto a proper subspace, any singular matrix"}}]};
@@ -1931,8 +1932,8 @@ const skillsToLearn = {
 
 export async function getStaticProps(){
   // Facts on this page (shown from 3 facts up).
-  const { getPageFacts } = await import('@/app/utils/getPageFacts.mjs')
-  const pageFacts = getPageFacts('/linear-algebra/transformations/geometric')
+  const { getPageFactData } = await import('@/app/utils/getPageFacts.mjs')
+  const { pageFacts, pageFactData } = await getPageFactData('/linear-algebra/transformations/geometric')
 
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageTheorems } = await getPageRuleData('/linear-algebra/transformations/geometric')
@@ -2507,7 +2508,9 @@ Products of these matrices are where the templates stop helping. Turning by $90�
   },
   obj5: {
     title: `Reflections in R²`,
-    content: `Reflection across the $x$-axis flips the $y$-coordinate: $T(x, y) = (x, -y)$, with matrix $\\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}$.
+    content: `@fact[two-reflections-make-a-rotation]@
+
+Reflection across the $x$-axis flips the $y$-coordinate: $T(x, y) = (x, -y)$, with matrix $\\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}$.
 
 Reflection across the $y$-axis flips the $x$-coordinate: matrix $\\begin{pmatrix} -1 & 0 \\\\ 0 & 1 \\end{pmatrix}$.
 
@@ -2916,6 +2919,7 @@ $$= \\begin{pmatrix} 0 & -1 \\\\ -1 & 0 \\end{pmatrix}$$`, `The rotation takes $
 return {
   props:{
     pageFacts,
+    pageFactData,
     pageTheorems,
     pitfallData,
     demoUnits,
@@ -2942,8 +2946,9 @@ return {
 
 
 const THEOREM_COMPONENTS = { MatrixSteps, AreaScaling }
+const FACT_COMPONENTS = {}
 
-export default function GeometricTransformationsPage({ pageFacts, pageTheorems, pitfallData,seoData, sectionsContent, introContent, obj4Table, reflectionCases, obj10Table, transformationSignatures, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+export default function GeometricTransformationsPage({ pageFacts, pageFactData, pageTheorems, pitfallData,seoData, sectionsContent, introContent, obj4Table, reflectionCases, obj10Table, transformationSignatures, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -3222,7 +3227,7 @@ Treating $\\det = \\pm 1$ as proof of a rigid motion fails for $\\begin{pmatrix}
     },
 ]
 
-  const pageSections = withFactsSection(genericSections, pageFacts)
+  const pageSections = withFactsSection(withFactWidgets(genericSections, pageFactData, FACT_COMPONENTS), pageFacts)
 
   return (
    <>

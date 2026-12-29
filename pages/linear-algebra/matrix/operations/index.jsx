@@ -3172,6 +3172,7 @@ import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import IntroSection from '@/app/components/page-components/section/IntroContentSection'
 import Sections from '@/app/components/page-components/section/Sections'
 import { withFactsSection } from '@/app/components/page-components/facts/FactsList'
+import { withFactWidgets } from '@/app/components/page-components/learning-widgets/fact-widget/placeFacts'
 import { withRulesSection } from '@/app/components/page-components/rules/RulesList'
 import SectionTableOfContents from '@/app/components/page-components/section/SectionTableofContents'
 import '../../../pages.css'
@@ -3275,8 +3276,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
-  const { getPageFacts } = await import('@/app/utils/getPageFacts.mjs')
-  const pageFacts = getPageFacts('/linear-algebra/matrix/operations')
+  const { getPageFactData } = await import('@/app/utils/getPageFacts.mjs')
+  const { pageFacts, pageFactData } = await getPageFactData('/linear-algebra/matrix/operations')
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageRules, pageTheorems } = await getPageRuleData('/linear-algebra/matrix/operations')
 
@@ -3849,7 +3850,9 @@ The zero matrix $O$ of the same size serves as the additive identity ($A + O = A
   },
   obj2: {
     title: `Matrix Subtraction`,
-    content: `Subtraction is defined as addition of the negative:
+    content: `@fact[subtracting-photos-shows-motion]@
+
+Subtraction is defined as addition of the negative:
 
 @academic[formula_callout:matrix_subtraction|Matrix Subtraction|$$A - B = A + (-B)$$]@
 @academic[formulas_link:/linear-algebra/formulas#matrix_subtraction]@
@@ -4527,6 +4530,7 @@ $$AE = \\begin{pmatrix} 2 & 1 \\\\ 4 & 3 \\end{pmatrix}$$`, `The two columns of 
    return {
   props: {
     pageFacts,
+    pageFactData,
     pageRules,
     pageTheorems,
     outerProductStrip,
@@ -4559,7 +4563,9 @@ $$AE = \\begin{pmatrix} 2 & 1 \\\\ 4 & 3 \\end{pmatrix}$$`, `The two columns of 
    }
 
 
-   export default function MatrixOperationsPage({ pageFacts, pageRules, pageTheorems, outerProductStrip, formulaSummaryData, pitfallData,transposeStrip, matrixProductOrder, matrixProductAnatomy, scalarMultipleStrip, matrixAdditionStrip, seoData, sectionsContent, introContent, multiplicationLaws, productInterpretations, obj11Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const FACT_COMPONENTS = {}
+
+   export default function MatrixOperationsPage({ pageFacts, pageFactData, pageRules, pageTheorems, outerProductStrip, formulaSummaryData, pitfallData,transposeStrip, matrixProductOrder, matrixProductAnatomy, scalarMultipleStrip, matrixAdditionStrip, seoData, sectionsContent, introContent, multiplicationLaws, productInterpretations, obj11Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -4641,6 +4647,7 @@ $$\\begin{pmatrix} 1 & 4 \\\\ -2 & 3 \\\\ 0 & 5 \\end{pmatrix} + \\begin{pmatrix
         title:sectionsContent.obj1.title,
         link:sectionsContent.obj1.link,
         content:[
+          `@fact[number-plus-matrix-undefined,layout:compact]@`,
           <ConceptIntro key={'obj1-intro'} data={conceptIntro} />,
         ]
     },
@@ -4988,7 +4995,7 @@ $$\\begin{pmatrix} 1 & 4 \\\\ -2 & 3 \\\\ 0 & 5 \\end{pmatrix} + \\begin{pmatrix
 ]
 
   // Facts section goes right before the FAQ, in the side menu too.
-  const pageSections = withFactsSection(withRulesSection(genericSections, pageRules), pageFacts)
+  const pageSections = withFactsSection(withRulesSection(withFactWidgets(genericSections, pageFactData, FACT_COMPONENTS), pageRules), pageFacts)
 
   return (
    <>

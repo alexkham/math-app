@@ -1,0 +1,20 @@
+{
+  "section": "functions",
+  "landings": {
+    "vertical-line-test": {
+      "page": "/functions/basics",
+      "anchor": "3",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "photo",
+          "date": "2026-12-29"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "failed-line-test-still-function-of-y",
+      "video": null
+    }
+  }
+}

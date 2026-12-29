@@ -60,7 +60,8 @@ export async function getStaticProps(){
     title: "Fraction Visualizer: Interactive Fraction Circles | Learn Math Class",
     description: "See any fraction as a circle. Enter a numerator and denominator to get the picture, the simplest form, the decimal and the percentage. Free, no signup.",
     keywords: keyWords.join(", "),
-    url: "/visual-tools/fractions-visualizer"
+    url: "/visual-tools/fractions-visualizer",
+    svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="31" r="25" fill="#E6F1FB" stroke="#185FA5" stroke-width="1"/><path d="M 40 31 L 40 6 A 25 25 0 0 1 65 31 Z" fill="#85B7EB" stroke="#185FA5" stroke-width="1"/><path d="M 40 31 L 65 31 A 25 25 0 0 1 40 56 Z" fill="#85B7EB" stroke="#185FA5" stroke-width="1"/><path d="M 40 31 L 40 56 A 25 25 0 0 1 15 31 Z" fill="#85B7EB" stroke="#185FA5" stroke-width="1"/><text x="40" y="72" font-family="Georgia,serif" font-size="10" fill="#FAC775" text-anchor="middle" font-style="italic">3/4 = 0.75</text></svg>`
   };
 
   const sectionsContent = {

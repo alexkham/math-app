@@ -879,6 +879,7 @@ import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import IntroSection from '@/app/components/page-components/section/IntroContentSection'
 import Sections from '@/app/components/page-components/section/Sections'
 import { withFactsSection } from '@/app/components/page-components/facts/FactsList'
+import MediaWidget from '@/app/components/page-components/learning-widgets/media-widget/MediaWidget'
 import { withRulesSection } from '@/app/components/page-components/rules/RulesList'
 import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
 import DiagonalScaling from '@/app/components/page-components/rules/pictures/DiagonalScaling'
@@ -938,6 +939,8 @@ const skillsToLearn = {
 export async function getStaticProps(){
   const { getPageFacts } = await import('@/app/utils/getPageFacts.mjs')
   const pageFacts = getPageFacts('/linear-algebra/matrix/types')
+  const { getVideos } = await import('@/app/utils/getVideos.mjs')
+  const pageVideos = getVideos('linear-algebra', ['triangular-matrix-short'])
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageRules, pageTheorems } = await getPageRuleData('/linear-algebra/matrix/types')
 
@@ -1990,6 +1993,7 @@ $$= \\text{diag}(0, -2)\\,\\text{diag}(2, 0) = O$$`, `The swap $\\begin{pmatrix}
 
 return {
   props: {
+    pageVideos,
     pageFacts,
     pageRules,
     pageTheorems,
@@ -2023,7 +2027,7 @@ return {
 // Picture components the theorem tabs of this page may use.
 const THEOREM_COMPONENTS = { DiagonalScaling, ZeroLineSingular, MatrixSteps }
 
-export default function MatrixTypesPage({ pageFacts, pageRules, pageTheorems, specialCasesData, proofStepsData2, proofStepsData, pitfallData,permNest, demoUnits, seoData, sectionsContent, introContent, obj8Table, obj12Table, matrixTypeProfiles, faqQuestions, schemas, conceptIntroFigures}) {
+export default function MatrixTypesPage({ pageVideos, pageFacts, pageRules, pageTheorems, specialCasesData, proofStepsData2, proofStepsData, pitfallData,permNest, demoUnits, seoData, sectionsContent, introContent, obj8Table, obj12Table, matrixTypeProfiles, faqQuestions, schemas, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -2086,6 +2090,26 @@ export default function MatrixTypesPage({ pageFacts, pageRules, pageTheorems, sp
     ],
   }
 
+  // Landing block for the triangular matrix post (app/api/db/post-landings/linear-algebra.landings.json).
+  const triangularMatrixWidget = (
+    <MediaWidget
+      key={'what-is-a-triangular-matrix'}
+      id="what-is-a-triangular-matrix"
+      layout="compact"
+      title="What is a triangular matrix? The short video"
+      media={pageVideos['triangular-matrix-short'] || null}
+      labels={{ notes: 'Details' }}
+      sections={[
+        { style: 'idea', title: 'What the zeros are good for', content: 'In a system $U\\mathbf{x} = \\mathbf{b}$ with an upper triangular $U$ and no zeros on its diagonal, the last equation has only one unknown. Solve it, put the value into the equation above, and go up one row at a time. With $n$ unknowns this takes $n^2$ operations: one million for $n = 1000$. For a full matrix, elimination needs about $\\frac{2}{3}n^3$ operations, which is about $667$ million.' },
+        { style: 'try', content: 'Take $U = \\begin{pmatrix} 2 & 5 & 1 \\\\ 0 & 0 & 3 \\\\ 0 & 0 & 4 \\end{pmatrix}$. Is it upper triangular? Is it invertible?', answer: 'It is upper triangular: only the entries below the main diagonal must be zero, and a zero on the diagonal is allowed. It is not invertible: its determinant is $2 \\cdot 0 \\cdot 4 = 0$.' },
+      ]}
+      links={{ related: [
+        { url: '/linear-algebra/linear-systems/gaussian-elimination', label: 'How elimination makes a matrix triangular', kicker: 'Lesson' },
+        { url: '/linear-algebra/visual-tools/lu-decomposition', label: 'Split a matrix into two triangular ones', kicker: 'Tool' },
+      ] }}
+    />
+  )
+
   const genericSections=[
     {
         id:'1',
@@ -2132,6 +2156,7 @@ export default function MatrixTypesPage({ pageFacts, pageRules, pageTheorems, sp
         title:sectionsContent.obj4.title,
         link:sectionsContent.obj4.link,
         content:[
+          triangularMatrixWidget,
           sectionsContent.obj4.content,
           <div key={'unit-triangular'} dangerouslySetInnerHTML={{ __html: demoUnits.triangular }} />,
           `Elimination is, in these terms, the business of turning an arbitrary matrix into this shape.`,

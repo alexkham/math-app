@@ -733,6 +733,8 @@ The first rows fix the setup: the number of trials, the chance of success on eac
          @span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[See More Examples of Binomial Distribution](!/probability/distributions/discrete/binomial#11) →@
             `,
             calculators:`            
+@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[Open the Binomial Distribution Calculator and Visualizer](!/probability/visual-tools/distributions/binomial) →@
+
 @span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[See All Discrete Distributions Probability Calculators ](!/probability/calculators/discrete-distributions) →@
         `,
       title:``,

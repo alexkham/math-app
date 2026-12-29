@@ -1,4 +1,11 @@
 {
   "section": "combinatorics",
-  "videos": {}
+  "videos": {
+    "simple-permutations-short": {
+      "youtube": "2zz0zfsnDOo",
+      "kind": "short",
+      "title": "Simple Permutations",
+      "duration": "2:31"
+    }
+  }
 }

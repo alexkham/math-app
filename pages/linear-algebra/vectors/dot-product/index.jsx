@@ -1102,6 +1102,7 @@ import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import IntroSection from '@/app/components/page-components/section/IntroContentSection'
 import Sections from '@/app/components/page-components/section/Sections'
 import { withFactsSection } from '@/app/components/page-components/facts/FactsList'
+import { withFactWidgets } from '@/app/components/page-components/learning-widgets/fact-widget/placeFacts'
 import { withRulesSection } from '@/app/components/page-components/rules/RulesList'
 import SectionTableOfContents from '@/app/components/page-components/section/SectionTableofContents'
 import '../../../pages.css'
@@ -1167,8 +1168,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
-  const { getPageFacts } = await import('@/app/utils/getPageFacts.mjs')
-  const pageFacts = getPageFacts('/linear-algebra/vectors/dot-product')
+  const { getPageFactData } = await import('@/app/utils/getPageFacts.mjs')
+  const { pageFacts, pageFactData } = await getPageFactData('/linear-algebra/vectors/dot-product')
   const { getPageRules } = await import('@/app/utils/getPageRules.mjs')
   const pageRules = getPageRules('/linear-algebra/vectors/dot-product')
 
@@ -2271,6 +2272,7 @@ $$\\theta \\approx 57.5^\\circ$$`],
   return {
   props: {
     pageFacts,
+    pageFactData,
     pageRules,
     formulaSummaryData,
     pitfallData,
@@ -2296,7 +2298,9 @@ $$\\theta \\approx 57.5^\\circ$$`],
   }
 }
    }
-export default function DotProductPage({ pageFacts, pageRules, formulaSummaryData, pitfallData,dotProductAnatomy, seoData, sectionsContent, introContent, obj2Table, dotProductLaws, obj6Table, obj9Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const FACT_COMPONENTS = {}
+
+export default function DotProductPage({ pageFacts, pageFactData, pageRules, formulaSummaryData, pitfallData,dotProductAnatomy, seoData, sectionsContent, introContent, obj2Table, dotProductLaws, obj6Table, obj9Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -2379,6 +2383,7 @@ Multiplying the components of $(3, 4)$ and $(1, -2)$ and writing the answer as $
         title:sectionsContent.obj1.title,
         link:sectionsContent.obj1.link,
         content:[
+          `@fact[dot-product-from-lengths,layout:compact]@`,
           <ConceptIntro key={'obj1-intro'} data={conceptIntro} />,
           <DiagramFrameV2
             key={'obj1-diagram'}
@@ -2666,7 +2671,7 @@ Multiplying the components of $(3, 4)$ and $(1, -2)$ and writing the answer as $
 ]
 
   // Facts section goes right before the FAQ, in the side menu too.
-  const pageSections = withFactsSection(withRulesSection(genericSections, pageRules), pageFacts)
+  const pageSections = withFactsSection(withRulesSection(withFactWidgets(genericSections, pageFactData, FACT_COMPONENTS), pageRules), pageFacts)
 
   return (
    <>

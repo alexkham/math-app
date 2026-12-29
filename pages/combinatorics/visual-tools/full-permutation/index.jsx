@@ -1147,6 +1147,7 @@ import fullPermutationDiagrams from '@/app/components/combinatorics/new-visualiz
 import RelatedTools from '@/app/components/related-tools/RelatedTools'
 import ExplanationDetails from '@/app/components/ExplanationDetails'
 import ToolDemoPlayer from '@/app/components/demo-player/ToolDemoPlayer'
+import MediaWidget from '@/app/components/page-components/learning-widgets/media-widget/MediaWidget'
 import { processContent } from '@/app/utils/contentProcessor'
 import { getRelatedTools } from '@/app/utils/getRelatedTools'
 
@@ -1705,8 +1706,12 @@ Build area empty again.` },
     },
   }
 
+  const { getVideos } = await import('@/app/utils/getVideos.mjs')
+  const pageVideos = getVideos('combinatorics', ['simple-permutations-short'])
+
   return {
     props: {
+      pageVideos,
       instructions,
       demos,
       relatedTools: getRelatedTools('full-permutation'),
@@ -1732,7 +1737,7 @@ Build area empty again.` },
   }
 }
 
-export default function FullPermutationVisualizer({ instructions, demos,relatedTools, seoData, sectionsContent, introContent, faqQuestions, schemas, stateUnits, explanations}) {
+export default function FullPermutationVisualizer({ pageVideos, instructions, demos,relatedTools, seoData, sectionsContent, introContent, faqQuestions, schemas, stateUnits, explanations}) {
 
   const demo = (id) => (
     <ToolDemoPlayer
@@ -1882,6 +1887,25 @@ export default function FullPermutationVisualizer({ instructions, demos,relatedT
    <br/>
       <br/>
       <FullPermutation explanations={explanations}/>
+      <br/>
+      {/* Landing block for the simple permutations post (app/api/db/post-landings/combinatorics.landings.json) */}
+      <div style={{width:'80%', margin:'auto'}}>
+        <MediaWidget
+          id="simple-permutations"
+          layout="compact"
+          title="Why n items can be arranged in n! ways"
+          media={pageVideos['simple-permutations-short'] || null}
+          labels={{ notes: 'Details' }}
+          sections={[
+            { style: 'try', title: 'Try it in the tool above', content: 'Set $n = 4$ and let the tool finish. How many arrangements start with the same item?', answer: 'Six. Once the first item is fixed, the other three can be arranged in $3! = 6$ ways. There are $4$ possible first items, so the total is $4 \\times 6 = 24 = 4!$.' },
+            { style: 'idea', title: 'Shuffling a deck of cards', content: 'A deck of $52$ cards has $52!$ orders, about $8 \\times 10^{67}$. That is so many that a well shuffled deck is almost certainly in an order that no deck has ever had before.' },
+          ]}
+          links={{ related: [
+            { url: '#deriving-n-step-by-step', label: 'Where n! comes from, step by step', kicker: 'On this page' },
+            { url: '/combinatorics/permutations', label: 'All types of permutations', kicker: 'Lesson' },
+          ] }}
+        />
+      </div>
       <br/>
       <SectionTableOfContents sections={genericSections}
         showSecondaryNav={true}

@@ -75,10 +75,13 @@ import FunctionGraph from '@/app/components/page-components/rules/pictures/Funct
 import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
 import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import { withFactWidgets } from '@/app/components/page-components/learning-widgets/fact-widget/placeFacts'
 
 export async function getStaticProps() {
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageTheorems } = await getPageRuleData('/algebra/identities')
+  const { getPageFactData } = await import('@/app/utils/getPageFacts.mjs')
+  const { pageFactData } = await getPageFactData('/algebra/identities')
 
   const keyWords = [
   "algebraic identities",
@@ -398,7 +401,9 @@ Reading off one term is the usual task in practice. In $(x + 2)^5$ the role of $
 
     obj4: {
       title: `Trinomial Expansions`,
-      content: `When three terms are squared or cubed, the expansion produces every pairwise product of the original terms, each appearing twice (or more) due to the multiple ways factors can combine.
+      content: `@fact[sum-of-squares-from-sum-and-products]@
+
+When three terms are squared or cubed, the expansion produces every pairwise product of the original terms, each appearing twice (or more) due to the multiple ways factors can combine.
 
 The square of a trinomial follows directly from term-by-term [multiplication](!/algebra/polynomials/operations#5):`,
   contentAfterRule1: `
@@ -753,6 +758,7 @@ $$= (x + 2)(x^2 - 2x + 4)$$`],
 
   return {
   props: {
+    pageFactData,
     pageTheorems,
     identityPitfalls,
     identitiesOutline,
@@ -778,8 +784,9 @@ $$= (x + 2)(x^2 - 2x + 4)$$`],
 }
 
 const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+const FACT_COMPONENTS = {}
 
-export default function AlgebraicIdentitiesPage({ pageTheorems, identitiesOutline, identityPitfalls,
+export default function AlgebraicIdentitiesPage({ pageFactData, pageTheorems, identitiesOutline, identityPitfalls,
   seoData,
   sectionsContent,
   introContent,
@@ -881,6 +888,7 @@ Writing $(2x + 3)^2$ as $2x^2 + 12x + 9$ squares the $x$ but not the $2$; at $x 
       title: sectionsContent.obj1.title,
       link: sectionsContent.obj1.link,
       content: [
+        `@fact[square-of-number-ending-in-5,layout:compact]@`,
         <ConceptIntro key={'obj1-intro'} data={conceptIntro} />,
       ]
     },
@@ -1030,6 +1038,8 @@ Writing $(2x + 3)^2$ as $2x^2 + 12x + 9$ squares the $x$ but not the $2$; at $x 
     },
   ]
 
+  const factSections = withFactWidgets(genericSections, pageFactData, FACT_COMPONENTS)
+
   return (
     <>
     <Head>
@@ -1084,7 +1094,7 @@ Writing $(2x + 3)^2$ as $2x^2 + 12x + 9$ squares the $x$ but not the $2$; at $x 
       <br />
       <br />
       <SectionTableOfContents
-        sections={genericSections}
+        sections={factSections}
         showSecondaryNav={true}
         secondaryNavMode="siblings"
         secondaryNavTitle="More in this Section"
@@ -1108,7 +1118,7 @@ Writing $(2x + 3)^2$ as $2x^2 + 12x + 9$ squares the $x$ but not the $2$; at $x 
         variant="light"
       />
       <br />
-      <Sections sections={genericSections.slice(1)} />
+      <Sections sections={factSections.slice(1)} />
       <br />
       <br />
       <br />

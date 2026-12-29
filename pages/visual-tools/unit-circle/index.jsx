@@ -18,9 +18,65 @@ import demoUnitFrame from '@/app/components/demo-unit/demoUnitFrame'
 import unitCircleDiagrams from '@/app/components/trigo-calculator/unitCircleDiagrams'
 
 
+// Structured data. Static, so it is part of the server HTML.
+const unitCircleSchemas = {
+  "webApplication": {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Interactive Unit Circle",
+    "url": "https://www.learnmathclass.com/visual-tools/unit-circle",
+    "description": "Drag the point or enter any angle in degrees to see sin, cos, tan, csc, sec and cot. Special angles show exact values and radians. Free and interactive.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "featureList": [
+      "Drag the point around the circle to set the angle",
+      "Enter any angle in degrees, including angles beyond 360°",
+      "Live values of sin, cos, tan, csc, sec and cot",
+      "Special angles with exact values in degrees and radians",
+      "Quadrant signs and reference angles"
+    ],
+    "author": {
+      "@type": "Organization",
+      "name": "Learn Math Class"
+    },
+    "inLanguage": "en-US",
+    "isAccessibleForFree": true
+  },
+  "breadcrumb": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://www.learnmathclass.com"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Visual Tools",
+        "item": "https://www.learnmathclass.com/visual-tools"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Unit Circle",
+        "item": "https://www.learnmathclass.com/visual-tools/unit-circle"
+      }
+    ]
+  }
+}
+
 export async function getStaticProps() {
    const keyWords = [
-       "unit circle","trig circle","radian unit circle",
+       "interactive unit circle","unit circle calculator","unit circle visualizer","unit circle","trig circle","radian unit circle",
        "circle of trigonometry","circle unit trigonometry"
    ]
 
@@ -799,8 +855,8 @@ const pageIntroData = {
       relatedTools: getRelatedTools('trigonometry-unit-circle'),
            stateUnits,
            explanations,
-           title: 'Unit Circle Visualizer and Calculator | Learn Math Class',
-           description: 'Interactive unit circle visualization tool. Calculate and visualize sine, cosine, tangent and other trigonometric functions in real-time.',
+           title: 'Interactive Unit Circle: Calculator & Visualizer | Learn Math Class',
+           description: 'Drag the point or enter any angle in degrees to see sin, cos, tan, csc, sec and cot. Special angles show exact values and radians. Free and interactive.',
            keywords: keyWords,
            canonicalUrl: 'https://www.learnmathclass.com/visual-tools/unit-circle',
            unitCircleSVG,
@@ -1172,11 +1228,19 @@ const baseConverterIcon = (
                <meta name="description" content={description} />
                <meta name="keywords" content={keywords.join(', ')} />
                <link rel="canonical" href={canonicalUrl} />
-               <meta property="og:title" content="Unit Circle Visualizer and Calculator" />
+               <meta property="og:title" content="Interactive Unit Circle: Calculator & Visualizer" />
                <meta property="og:description" content={description} />
                <meta property="og:url" content={canonicalUrl} />
                <meta property="og:type" content="website" />
                <meta name="robots" content="index, follow" />
+               <script
+                 type="application/ld+json"
+                 dangerouslySetInnerHTML={{ __html: JSON.stringify(unitCircleSchemas.webApplication) }}
+               />
+               <script
+                 type="application/ld+json"
+                 dangerouslySetInnerHTML={{ __html: JSON.stringify(unitCircleSchemas.breadcrumb) }}
+               />
            </Head>
            {/* <GenericNavbar/> */}
            <br/>
@@ -1194,7 +1258,7 @@ const baseConverterIcon = (
            <Breadcrumb/>
            <br/>
            <br/>
-           <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Unit Circle Visualizer and Calculator</h1>
+           <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Interactive Unit Circle Calculator and Visualizer</h1>
         {/* <BaseConverterIntro/> */}
         {/* <div style={{marginBottom:'-60px',marginTop:'0px'}}>
         <PageIntro data={pageIntroData} icon={baseConverterIcon} theme='blue'/>

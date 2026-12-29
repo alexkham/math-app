@@ -800,6 +800,7 @@ import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
 import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import { withFactWidgets } from '@/app/components/page-components/learning-widgets/fact-widget/placeFacts'
 
 // FeatureMatrix 2026-11-14: replaces the table obj5Table ("Properties of Scalar Multiplication"); converted from the table's own cells.
 const fm_obj5Table = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Property","features":[{"id":"c1","name":"Formula","type":"text"},{"id":"c2","name":"Note","type":"text"}],"items":[{"id":"r1","name":"Associativity with scalars","values":{"c1":"c(da) = (cd)a","c2":"repeated scalings collapse to a single multiplication"}},{"id":"r2","name":"Distributivity over vector addition","values":{"c1":"c(a + b) = ca + cb","c2":"a scalar spreads across each term of a vector sum"}},{"id":"r3","name":"Distributivity over scalar addition","values":{"c1":"(c + d)a = ca + da","c2":"a sum of scalars splits into two separate scalings of the same vector"}},{"id":"r4","name":"Multiplicative identity","values":{"c1":"1a = a","c2":"scaling by 1 leaves any vector unchanged"}}]};
@@ -824,6 +825,8 @@ const skillsToLearn = {
 export async function getStaticProps(){
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageTheorems } = await getPageRuleData('/linear-algebra/vectors/basic-operations')
+  const { getPageFactData } = await import('@/app/utils/getPageFacts.mjs')
+  const { pageFactData } = await getPageFactData('/linear-algebra/vectors/basic-operations')
 
  const keyWords = [
   "vector addition",
@@ -1313,7 +1316,9 @@ Every vector $\\mathbf{a}$ has a corresponding vector $-\\mathbf{a} = (-a_1, -a_
   },
   obj3: {
     title: `Vector Subtraction`,
-    content: `Subtraction is not an independent operation — it is addition combined with negation. The difference $\\mathbf{a} - \\mathbf{b}$ is defined as:
+    content: `@fact[vector-difference-ignores-origin]@
+
+Subtraction is not an independent operation — it is addition combined with negation. The difference $\\mathbf{a} - \\mathbf{b}$ is defined as:
 
 @academic[formula_callout:Vector Subtraction
 $$\\mathbf{a} - \\mathbf{b} = \\mathbf{a} + (-\\mathbf{b}) = (a_1 - b_1,\\ a_2 - b_2,\\ \\ldots,\\ a_n - b_n)$$
@@ -1335,7 +1340,9 @@ The geometric picture of subtraction is particularly useful. When $\\mathbf{a}$ 
   },
   obj4: {
     title: `Scalar Multiplication`,
-    content: `Scalar multiplication takes a real number $c$ and a vector $\\mathbf{a}$ and scales every component by $c$:
+    content: `@fact[midpoints-make-a-parallelogram]@
+
+Scalar multiplication takes a real number $c$ and a vector $\\mathbf{a}$ and scales every component by $c$:
 
 @academic[formula_callout:Scalar Multiplication of Vectors
 $$c\\mathbf{a} = (ca_1,\\ ca_2,\\ \\ldots,\\ ca_n)$$
@@ -1673,6 +1680,7 @@ $$= |-2| \\cdot 5$$`, `The minus sign does not shrink anything; it turns $\\math
 
    return {
   props: {
+    pageFactData,
     pageTheorems,
     specialCasesData,
     formulaSummaryData,
@@ -1699,8 +1707,9 @@ $$= |-2| \\cdot 5$$`, `The minus sign does not shrink anything; it turns $\\math
 }
    }
 const THEOREM_COMPONENTS = { MatrixSteps, PlaneVectors }
+const FACT_COMPONENTS = {}
 
-export default function BasicVectorOperationsPage({ pageTheorems, specialCasesData, formulaSummaryData, pitfallData,
+export default function BasicVectorOperationsPage({ pageFactData, pageTheorems, specialCasesData, formulaSummaryData, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -1973,6 +1982,8 @@ Reading the arrow that joins the two tips as the sum gives, for $\\mathbf{a} = (
     },
 ]
 
+  const factSections = withFactWidgets(genericSections, pageFactData, FACT_COMPONENTS)
+
   return (
    <>
 <Head>
@@ -2027,7 +2038,7 @@ Reading the arrow that joins the two tips as the sum gives, for $\\mathbf{a} = (
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Basic Operations on Vectors</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={factSections}
     showSecondaryNav={true}
          secondaryNavMode="siblings"  // or "children"
          secondaryNavTitle="More in this Section"
@@ -2047,7 +2058,7 @@ Reading the arrow that joins the two tips as the sum gives, for $\\mathbf{a} = (
    <br/>
    <br/>
    <br/>
-   <Sections sections={genericSections}/>
+   <Sections sections={factSections}/>
    <br/>
    <br/>
    <br/>

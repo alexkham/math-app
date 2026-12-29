@@ -1,0 +1,66 @@
+{
+  "section": "probability",
+  "landings": {
+    "rule-68-95": {
+      "page": "/probability/distributions/continuous/normal",
+      "anchor": "8",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "photo",
+          "date": "2026-12-27"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "same-68-95-for-every-normal",
+      "video": null
+    },
+    "birthday-paradox": {
+      "page": "/probability/combinatorics",
+      "anchor": "birthday-paradox",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2026-12-28"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "shared-birthday-23-people",
+      "video": "birthday-paradox-short",
+      "note": "New section. The Facebook post still links to the page top."
+    },
+    "bayes-common-mistake": {
+      "page": "/probability/bayes-theorem",
+      "anchor": "mistakes",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "photo",
+          "date": "2026-12-30"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "reversed-conditional-equal-probabilities",
+      "video": null
+    },
+    "central-limit-theorem": {
+      "page": "/probability/central-limit-theorem",
+      "anchor": "4",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "photo",
+          "date": "2027-01-01"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "cauchy-average-never-settles",
+      "video": null
+    }
+  }
+}

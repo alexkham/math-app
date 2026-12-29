@@ -31,10 +31,13 @@ import FunctionGraph from '@/app/components/page-components/rules/pictures/Funct
 import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
 import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import { withFactWidgets } from '@/app/components/page-components/learning-widgets/fact-widget/placeFacts'
 
 export async function getStaticProps(){
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageTheorems } = await getPageRuleData('/algebra/sequences/square-numbers')
+  const { getPageFactData } = await import('@/app/utils/getPageFacts.mjs')
+  const { pageFactData } = await getPageFactData('/algebra/sequences/square-numbers')
 
   const keyWords = [
     "square numbers",
@@ -270,7 +273,9 @@ To list square numbers or test whether a number is a perfect square, use the [sq
 
   obj2: {
     title: `Recursive Form and Odd Number Sums`,
-    content: `Each square number can be built from the previous one by adding an L-shaped border — a **gnomon** — containing $2n - 1$ dots:
+    content: `@fact[odd-number-is-difference-of-squares]@
+
+Each square number can be built from the previous one by adding an L-shaped border — a **gnomon** — containing $2n - 1$ dots:
 
 @academic[formula_callout:Recursive Form (Square Numbers)
 $$S_1 = 1, \\quad S_n = S_{n-1} + (2n - 1)$$
@@ -593,6 +598,7 @@ $$3^2 = 9 < 13 < 16 = 4^2$$`, `So neither $26$ nor $13$ is a perfect square. A n
 
    return {
       props:{
+        pageFactData,
         pageTheorems,
     proofStepsData,
     formulaSummaryData,
@@ -616,8 +622,9 @@ $$3^2 = 9 < 13 < 16 = 4^2$$`, `So neither $26$ nor $13$ is a perfect square. A n
    }
 
 const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+const FACT_COMPONENTS = {}
 
-export default function SquareNumbersPage({ pageTheorems,  proofStepsData, formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+export default function SquareNumbersPage({ pageFactData, pageTheorems,  proofStepsData, formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const ciSvg = (key) => <div dangerouslySetInnerHTML={{ __html: conceptIntroFigures[key] }} />
   const ciTable = (key) => <div key={key} dangerouslySetInnerHTML={{ __html: conceptIntroFigures[key] }} />
@@ -943,6 +950,8 @@ $$1, 4, 9, 16, 25, 36, 49, 64, 81, 100, \\ldots$$]@`,
 
 ]
 
+  const factSections = withFactWidgets(genericSections, pageFactData, FACT_COMPONENTS)
+
   return (
    <>
    <Head>
@@ -998,7 +1007,7 @@ $$1, 4, 9, 16, 25, 36, 49, 64, 81, 100, \\ldots$$]@`,
    <h1 className='title' style={{marginTop:'-50px',marginBottom:'0px'}}>Square Numbers</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={factSections}
     showSecondaryNav={true}
          secondaryNavMode="siblings"  // or "children"
          secondaryNavTitle="More in this Section"
@@ -1024,7 +1033,7 @@ $$1, 4, 9, 16, 25, 36, 49, 64, 81, 100, \\ldots$$]@`,
      variant="light"
    /> */}
    <br/>
-   <Sections sections={genericSections}/>
+   <Sections sections={factSections}/>
    <br/>
    <br/>
    <br/>

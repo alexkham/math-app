@@ -723,7 +723,7 @@ export async function getStaticProps(){
   const { getPageFacts } = await import('@/app/utils/getPageFacts.mjs')
   const pageFacts = getPageFacts('/linear-algebra/matrix')
   const { getVideos } = await import('@/app/utils/getVideos.mjs')
-  const pageVideos = getVideos('linear-algebra', ['matrix-shapes-short'])
+  const pageVideos = getVideos('linear-algebra', ['what-is-a-matrix-short', 'matrix-shapes-short'])
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageRules, pageTheorems } = await getPageRuleData('/linear-algebra/matrix')
 
@@ -1473,6 +1473,26 @@ $$A = \\begin{pmatrix} a_{11} & a_{12} & \\cdots & a_{1n} \\\\ a_{21} & a_{22} &
     ],
   }
 
+  // Landing block for the "what is a matrix" post (app/api/db/post-landings/linear-algebra.landings.json).
+  const whatIsMatrixWidget = (
+    <MediaWidget
+      key={'what-is-a-matrix'}
+      id="what-is-a-matrix"
+      layout="compact"
+      title="What is a matrix? The one-minute video"
+      media={pageVideos['what-is-a-matrix-short'] || null}
+      labels={{ notes: 'Details' }}
+      sections={[
+        { style: 'idea', title: 'A matrix can also move things', content: 'A matrix is more than storage. Multiply $\\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}$ by the vector $\\begin{pmatrix} 3 \\\\ 1 \\end{pmatrix}$ and you get $\\begin{pmatrix} -1 \\\\ 3 \\end{pmatrix}$: the same length, turned by $90°$. This matrix turns every vector of the plane the same way.' },
+        { style: 'try', content: 'In $M = \\begin{pmatrix} 2 & -1 & 5 \\\\ 0 & 3 & 4 \\end{pmatrix}$, what is $m_{23}$? What is $m_{32}$?', answer: '$m_{23} = 4$: row $2$, column $3$. There is no $m_{32}$, because $M$ has only two rows.' },
+      ]}
+      links={{ related: [
+        { url: '/linear-algebra/transformations', label: 'Matrices that move vectors', kicker: 'Lesson' },
+        { url: '#2', label: 'Rows, columns and size', kicker: 'On this page' },
+      ] }}
+    />
+  )
+
   // Landing block for the matrix shape post (app/api/db/post-landings/linear-algebra.landings.json).
   const matrixShapesWidget = (
     <MediaWidget
@@ -1499,6 +1519,7 @@ $$A = \\begin{pmatrix} a_{11} & a_{12} & \\cdots & a_{1n} \\\\ a_{21} & a_{22} &
         title:sectionsContent.obj1.title,
         link:sectionsContent.obj1.link,
         content:[
+          whatIsMatrixWidget,
           <ConceptIntro key={'obj1-intro'} data={conceptIntro} />,
         ]
     },

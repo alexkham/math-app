@@ -655,6 +655,8 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
+import renderFunctionPlotV4 from '@/app/utils/illustrations/functions/graphs/functionPlot.v4'
+import { withFactWidgets } from '@/app/components/page-components/learning-widgets/fact-widget/placeFacts'
 
 // Surfaced on the section hub via buildSectionData extraction.
 const hubMeta = {
@@ -1032,6 +1034,27 @@ This interpretation provides the structural basis for Bayes' theorem.
       link:'',
   
     },
+    birthday:{
+      title:`The Birthday Paradox`,
+      content:`@fact[shared-birthday-23-people]@
+
+### How It Is Counted
+
+Take $365$ days, all equally likely, and give each of $n$ people one of them. Days may repeat, so there are $365^n$ equally likely outcomes.
+
+Counting the outcomes with a match directly is hard: there may be one pair, two pairs, or three people on the same day. The opposite event is easy to count. If all birthdays are different, the first person has $365$ possible days, the second $364$, the third $363$, and so on:
+
+@academic[formula_callout:All Birthdays Different
+$$P(\\text{all different}) = \\frac{365 \\cdot 364 \\cdot 363 \\cdots (365 - n + 1)}{365^n}$$]@
+
+For $n = 23$ this is about $0.493$. A shared birthday is everything else, so its probability is $1 - 0.493 = 0.507$.`,
+      after:`The same thing happens with any large set of equally likely options. With $N$ options, a repeat becomes likely after about $1.2\\sqrt{N}$ random picks. For birthdays, $1.2\\sqrt{365} \\approx 23$. For a million possible codes, a repeat becomes likely after only about $1200$ codes.
+
+@academic[pitfall:Looking for your own birthday
+In a room with $22$ other people, the probability that one of them shares **your** birthday is only $1 - \\left(\\frac{364}{365}\\right)^{22} \\approx 0.06$. That question has $22$ pairs, not $253$. For an even chance you would need $253$ other people.]@`,
+      before:``,
+      link:'',
+    },
     obj6:{
       title:`Expectation via Counting`,
       content:`
@@ -1186,6 +1209,17 @@ This page explains how counting methods connect to probability calculations, fro
     events: [{ label: 'double', test: (a, b) => a === b, color: 'r' }],
     notes: [{ text: 'given at least one 6:' }, { text: '11 outcomes remain' }, { text: 'P(double | a 6) = 1/11', color: 'r' }, { text: 'unconditionally 6/36', color: 'g' }],
     caption: 'Conditioning removes outcomes, then counts again' };
+  // Birthday problem: P(at least one shared birthday) in percent for n = 0..60, joined by straight lines.
+  const bdMatch = [0];
+  for (let n = 1, q = 1; n <= 61; n += 1) { q *= (365 - n + 1) / 365; bdMatch.push(100 * (1 - q)); }
+  const bdCurve = (x) => { const i = Math.min(Math.floor(x), 60); return bdMatch[i] + (bdMatch[i + 1] - bdMatch[i]) * (x - i); };
+  const fpBirthday = { kind: 'pieces', svgTitle: 'Probability of a shared birthday against group size: 50.7% at 23 people, 97% at 50 people', xRange: [0, 60], yRange: [0, 100], xStep: 10, yStep: 10, xLetter: 'n', yLetter: '%',
+    pieces: [
+      { fn: () => 50, from: 0, to: 0, ends: [null, null], color: 'r', ghost: [[0, 60]] },
+      { fn: bdCurve, from: 0, to: 60, ends: [null, null], color: 'f' },
+    ],
+    points: [{ x: 23, y: bdMatch[23], label: '23 people: 50.7%', pos: 'se' }, { x: 50, y: bdMatch[50], label: '50 people: 97%', pos: 'se' }],
+    caption: 'At 23 people a match is already more likely than not' };
   const conceptIntroFigures = {
     countTable: ciCountTable,
   };
@@ -1209,6 +1243,11 @@ This page explains how counting methods connect to probability calculations, fro
       svg: renderOutcomeGrid(ogOrdered),
       caption: 'Ordered outcomes behind an unordered result',
       text: 'The 36 equally likely outcomes of two distinguishable dice. The result a 1 and a 2 does not say which die shows which, so it covers two cells, (1,2) and (2,1), and has probability 2/36. Two 1s is a single cell, (1,1), with probability 1/36. Counting unordered results as if each were one outcome would make them look equally likely; the outcome space has to be defined first, then counted.',
+    }),
+    birthdayCurve: demoUnitFrame({
+      svg: renderFunctionPlotV4(fpBirthday),
+      caption: 'Probability of a shared birthday by group size',
+      text: 'The horizontal axis is the number of people and the vertical axis is the probability of at least one match, in percent. The curve starts slowly, crosses the dashed 50% line between 22 people (47.6%) and 23 people (50.7%), and is already at 97% for 50 people. It rises this fast because the number of pairs grows much faster than the number of people: 10 people make 45 pairs, 23 make 253, and 50 make 1225.',
     }),
     restricted: demoUnitFrame({
       svg: renderOutcomeGrid(ogRestricted),
@@ -1255,8 +1294,12 @@ $$P(\\text{two heads} \\mid \\text{at least one head}) = \\frac{1}{4}$$`],
     ],
   };
 
+  const { getPageFactData } = await import('@/app/utils/getPageFacts.mjs')
+  const { pageFactData } = await getPageFactData('/probability/combinatorics')
+
   return {
     props: {
+    pageFactData,
     pitfallData,
     demoUnits,
     conceptIntroFigures,
@@ -1277,7 +1320,9 @@ $$P(\\text{two heads} \\mid \\text{at least one head}) = \\frac{1}{4}$$`],
   }
 }
 
-export default function CombinatoricsPage({ pitfallData,
+const FACT_COMPONENTS = {}
+
+export default function CombinatoricsPage({ pageFactData, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -1421,6 +1466,16 @@ The hypergeometric count also judges claims of skill. In a tasting test, $8$ cup
           sectionsContent.obj5.content,
           <div key={'unit-restricted'} dangerouslySetInnerHTML={{ __html: demoUnits.restricted }} />,
           `The same counting on the restricted space is what Bayes' theorem formalizes.`,
+        ]
+    },
+    {
+        id:'birthday-paradox',
+        title:sectionsContent.birthday.title,
+        link:sectionsContent.birthday.link,
+        content:[
+          sectionsContent.birthday.content,
+          <div key={'unit-birthdayCurve'} dangerouslySetInnerHTML={{ __html: demoUnits.birthdayCurve }} />,
+          sectionsContent.birthday.after,
         ]
     },
     {
@@ -1580,6 +1635,8 @@ The hypergeometric count also judges claims of skill. In a tasting test, $8$ cup
     
 ]
 
+  const factSections = withFactWidgets(genericSections, pageFactData, FACT_COMPONENTS)
+
   return (
    <>
    <Head>
@@ -1634,7 +1691,7 @@ The hypergeometric count also judges claims of skill. In a tasting test, $8$ cup
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Combinatorics in Probability</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={factSections}
     showSecondaryNav={true}
     secondaryNavMode="siblings"  // or "siblings"
     secondaryNavTitle="Other Pages in Probability Section" 
@@ -1660,7 +1717,7 @@ The hypergeometric count also judges claims of skill. In a tasting test, $8$ cup
      variant="light"
    />
    <br/>
-   <Sections sections={genericSections.slice(1)}/>
+   <Sections sections={factSections.slice(1)}/>
    <br/>
    <br/>
    <br/>

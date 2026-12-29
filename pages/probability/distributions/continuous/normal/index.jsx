@@ -1188,11 +1188,14 @@ import FunctionGraph from '@/app/components/page-components/rules/pictures/Funct
 import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
 import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import { withFactWidgets } from '@/app/components/page-components/learning-widgets/fact-widget/placeFacts'
 import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
 
 export async function getStaticProps(){
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageTheorems } = await getPageRuleData('/probability/distributions/continuous/normal')
+  const { getPageFactData } = await import('@/app/utils/getPageFacts.mjs')
+  const { pageFactData } = await getPageFactData('/probability/distributions/continuous/normal')
 
   const keyWords = [
     'normal distribution',
@@ -1565,7 +1568,8 @@ To compute the expected value of a normal distribution for your own parameters, 
 
     obj8: {
   title: `Variance and Standard Deviation`,
-  content: `
+  content: `@fact[same-68-95-for-every-normal]@
+
 The [variance](!/probability/variance#calculate) of a continuous random variable quantifies the spread of values around the mean. For continuous distributions, it is calculated through integration:
 
 @academic[formula_callout:Variance and Standard Deviation
@@ -2469,6 +2473,7 @@ $$= 12.96$$`, `So $\\sigma_Y = 3.6$ and $Y \\sim N(68, 3.6^2)$.`],
 
    return {
       props:{
+        pageFactData,
         pageTheorems,
     specialCasesData,
     proofStepsData2,
@@ -2495,8 +2500,9 @@ $$= 12.96$$`, `So $\\sigma_Y = 3.6$ and $Y \\sim N(68, 3.6^2)$.`],
    }
 
 const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+const FACT_COMPONENTS = {}
 
-export default function NormalDistributionPage({ pageTheorems,  specialCasesData, proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,
+export default function NormalDistributionPage({ pageFactData, pageTheorems,  specialCasesData, proofStepsData2, proofStepsData, formulaSummaryData, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -2865,6 +2871,8 @@ export default function NormalDistributionPage({ pageTheorems,  specialCasesData
     },
 ]
 
+  const factSections = withFactWidgets(genericSections, pageFactData, FACT_COMPONENTS)
+
   return (
    <>
    <Head>
@@ -2917,7 +2925,7 @@ export default function NormalDistributionPage({ pageTheorems,  specialCasesData
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Normal Distribution</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={factSections}
     showSecondaryNav={true}
     secondaryNavMode="siblings"
     secondaryNavTitle="Other Continuous Distributions" 
@@ -2941,7 +2949,7 @@ export default function NormalDistributionPage({ pageTheorems,  specialCasesData
   variant="light"
 />
    <br/>
-   <Sections sections={genericSections.slice(1)}/>
+   <Sections sections={factSections.slice(1)}/>
    <br/>
    <br/>
    <br/>

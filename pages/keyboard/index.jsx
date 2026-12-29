@@ -42,6 +42,15 @@ Hover over any category button to see a tooltip describing what symbols it conta
       after: ``,
       link: '',
     },
+    // Has its own id, so the numbered anchors of the other sections do not move.
+    howToType: {
+      id: 'how-to-type-math-symbols',
+      title: `How to Type Math Symbols on Your Keyboard`,
+      content: ``,
+      before: ``,
+      after: ``,
+      link: '',
+    },
   obj2: {
   title: `Selecting Symbol Categories`,
   content: `Categories organize symbols by mathematical domain. Click any category button to load its keyboard layout. The active category appears highlighted with a blue background, and you can switch categories at any time without losing your typed content.
@@ -288,14 +297,63 @@ The interface combines click-based symbol insertion with direct keyboard typing.
   }
 }
 
+// Tables for the section "How to Type Math Symbols on Your Keyboard".
+const typingTables = {
+  windows: [['×', 'Alt + 0215'], ['÷', 'Alt + 0247'], ['±', 'Alt + 0177'], ['°', 'Alt + 0176']],
+  mac: [['π', 'Option + P'], ['√', 'Option + V'], ['≠', 'Option + ='], ['±', 'Option + Shift + ='], ['÷', 'Option + /'], ['≤', 'Option + ,'], ['≥', 'Option + .'], ['∞', 'Option + 5']],
+  word: [['≤', '2264'], ['≥', '2265'], ['≠', '2260'], ['√', '221A'], ['∞', '221E'], ['π', '03C0']],
+}
+
+const typingCellStyle = { border: '1px solid #cbd5e1', padding: '6px 14px', textAlign: 'left' }
+
+function TypingTable({ head, rows }) {
+  return (
+    <table style={{ borderCollapse: 'collapse', margin: '10px 0 22px', fontSize: '16px' }}>
+      <thead>
+        <tr>
+          <th style={{ ...typingCellStyle, backgroundColor: '#f1f5f9' }}>Symbol</th>
+          <th style={{ ...typingCellStyle, backgroundColor: '#f1f5f9' }}>{head}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(([symbol, keys]) => (
+          <tr key={symbol}>
+            <td style={{ ...typingCellStyle, fontSize: '18px' }}>{symbol}</td>
+            <td style={typingCellStyle}>{keys}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
+function HowToTypeSymbols() {
+  return (
+    <div>
+      <p>The fastest way is to click the symbol above and copy it. You can also type common symbols directly.</p>
+      <p><strong>Windows.</strong> Hold Alt and type the code on the number pad, then release Alt.</p>
+      <TypingTable head='Code' rows={typingTables.windows} />
+      <p><strong>Mac (US keyboard layout).</strong></p>
+      <TypingTable head='Keys' rows={typingTables.mac} />
+      <p><strong>Microsoft Word on Windows.</strong> Type the code, then press Alt + X.</p>
+      <TypingTable head='Code' rows={typingTables.word} />
+      <p>For a full equation in Word, press Alt + =.</p>
+    </div>
+  )
+}
+
 export default function KeyboardPage({ seoData, sectionsContent, introContent, schemas, toolLinks }) {
   
-  const genericSections = Object.keys(sectionsContent).map((key, index) => ({
-    id: `${index + 1}`,
-    title: sectionsContent[key].title,
-    link: sectionsContent[key].link,
-    content: [sectionsContent[key].content]
-  }))
+  let sectionNumber = 0
+  const genericSections = Object.keys(sectionsContent).map((key) => {
+    const section = sectionsContent[key]
+    return {
+      id: section.id || `${++sectionNumber}`,
+      title: section.title,
+      link: section.link,
+      content: key === 'howToType' ? [<HowToTypeSymbols key='how-to-type' />] : [section.content]
+    }
+  })
 
   return (
     <>

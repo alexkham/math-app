@@ -15,6 +15,126 @@
       "layout": "sections",
       "fact": null,
       "video": "matrix-shapes-short"
+    },
+    "what-is-a-matrix": {
+      "page": "/linear-algebra/matrix",
+      "anchor": "1",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2026-12-27"
+        }
+      ],
+      "widget": "MediaWidget",
+      "layout": "compact",
+      "fact": null,
+      "video": "what-is-a-matrix-short"
+    },
+    "reflection-matrix": {
+      "page": "/linear-algebra/transformations/geometric",
+      "anchor": "5",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2026-12-28"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "two-reflections-make-a-rotation",
+      "video": "reflection-matrix-short"
+    },
+    "subtracting-vectors": {
+      "page": "/linear-algebra/vectors/basic-operations",
+      "anchor": "3",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2026-12-29"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "vector-difference-ignores-origin",
+      "video": "subtracting-vectors-short"
+    },
+    "adding-matrices": {
+      "page": "/linear-algebra/matrix/operations",
+      "anchor": "1",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2026-12-30"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "compact",
+      "fact": "number-plus-matrix-undefined",
+      "video": "adding-matrices-short"
+    },
+    "triangular-matrix": {
+      "page": "/linear-algebra/matrix/types",
+      "anchor": "4",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2027-01-01"
+        }
+      ],
+      "widget": "MediaWidget",
+      "layout": "compact",
+      "fact": null,
+      "video": "triangular-matrix-short"
+    },
+    "scaling-a-vector": {
+      "page": "/linear-algebra/vectors/basic-operations",
+      "anchor": "4",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2027-01-01"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "midpoints-make-a-parallelogram",
+      "video": "scaling-a-vector-short"
+    },
+    "dot-product": {
+      "page": "/linear-algebra/vectors/dot-product",
+      "anchor": "1",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2027-01-01"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "compact",
+      "fact": "dot-product-from-lengths",
+      "video": "dot-product-short"
+    },
+    "subtracting-matrices": {
+      "page": "/linear-algebra/matrix/operations",
+      "anchor": "2",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2027-01-02"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "subtracting-photos-shows-motion",
+      "video": "subtracting-matrices-short"
     }
   }
 }

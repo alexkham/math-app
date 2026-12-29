@@ -226,6 +226,21 @@ const functionsFacts = {
       example: "For $f(x) = x^2$ the vertex is $(0, 0)$. The vertex of $f(x) + 3$ is $(0, 3)$. The vertex of $f(x + 3)$ is $(-3, 0)$.",
       picture: {"component":"FunctionGraph","props":{"curves":[{"coeffs":[0,0,1],"label":"x²","color":"gray","dashed":true},{"coeffs":[3,0,1],"label":"x² + 3","color":"blue"},{"coeffs":[9,6,1],"label":"(x + 3)²","color":"amber"}],"x":[-6,3],"y":[-1,8]},"caption":"Dashed: $x^2$. Blue: moved up $3$. Amber: moved left $3$."},
     },
+    {
+      id: "failed-line-test-still-function-of-y",
+      name: "A curve that fails the vertical line test can still be a function of $y$",
+      group: "basics",
+      category: "basics",
+      bridges: [],
+      surprise: "$x = y^2$ fails the vertical line test, so it looks like it is not a function at all.",
+      explanation: "The vertical line test asks only one question: does each $x$ give a single $y$? For $x = y^2$ the answer is no, because $x = 4$ gives $y = 2$ and $y = -2$. Now ask it the other way round: does each $y$ give a single $x$? Yes, that $x$ is $y^2$. So $x$ is a function of $y$. The test for this direction uses horizontal lines, and each one meets the curve once.",
+      summary: "The test decides only whether $y$ is a function of $x$.",
+      builtOn: [{"label":"Function","url":"/functions/definitions#function"}],
+      similar: ["restrict-domain-for-inverse"],
+      lesson: {"url":"/functions/basics#failed-line-test-still-function-of-y","label":"Basics"},
+      tabs: [{"title":"Not every curve","content":"The circle $x^2 + y^2 = 4$ fails both ways. The vertical line $x = 0$ meets it at $(0, 2)$ and $(0, -2)$, and the horizontal line $y = 0$ meets it at $(2, 0)$ and $(-2, 0)$. So on the full circle neither variable is a function of the other."}],
+      picture: {"component":"FunctionGraph","props":{"curves":[{"coeffs":[0,0,1],"inverse":true,"domain":[-2.6,2.6],"color":"blue"}],"x":[-1,6],"y":[-3,3],"vlines":[{"x":4,"label":"x = 4","color":"amber"}],"hlines":[{"y":1,"label":"y = 1","color":"green"}],"points":[{"at":[4,2],"label":"(4, 2)","color":"amber","below":true},{"at":[4,-2],"label":"(4, −2)","color":"amber"},{"at":[1,1],"label":"(1, 1)","color":"green","below":true}]},"caption":"The curve $x = y^2$. The vertical line meets it twice, the horizontal line once."},
+    },
   ],
 };
 

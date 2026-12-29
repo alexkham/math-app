@@ -698,10 +698,13 @@ import MappingDiagram from '@/app/components/page-components/rules/pictures/Mapp
 import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
 import VennRegions from '@/app/components/page-components/rules/pictures/VennRegions'
+import { withFactWidgets } from '@/app/components/page-components/learning-widgets/fact-widget/placeFacts'
 
 export async function getStaticProps(){
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageTheorems } = await getPageRuleData('/probability/bayes-theorem')
+  const { getPageFactData } = await import('@/app/utils/getPageFacts.mjs')
+  const { pageFactData } = await getPageFactData('/probability/bayes-theorem')
 
   const keyWords = [
     'Bayes theorem',
@@ -1164,6 +1167,8 @@ These examples show Bayes' theorem as a reasoning tool rather than a calculation
     mistakes:{
       title:`Common Mistakes`,
       content:`
+@fact[reversed-conditional-equal-probabilities]@
+
 Bayes' theorem is often misapplied, not because the formula is difficult, but because its structure is misunderstood.
 
 A frequent mistake is confusing $P(A \\mid B)$ with $P(B \\mid A)$. These two quantities describe different questions, and swapping them can completely change the interpretation of a result.
@@ -1355,6 +1360,7 @@ This idea is not an add-on to probability theory. Bayes' theorem sits at the int
   return {
     props: {
       pageTheorems,
+      pageFactData,
     bayesAnatomy,
     bayesFoundationLevels,
     demoUnits,
@@ -1381,7 +1387,9 @@ const hierarchyTheme = { title: '#06357A', accent: '#2563EB', warm: '#B45309' }
 
 const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
 
-export default function BayesPage({ pageTheorems, bayesAnatomy, bayesFoundationLevels, 
+const FACT_COMPONENTS = {}
+
+export default function BayesPage({ pageTheorems, pageFactData, bayesAnatomy, bayesFoundationLevels, 
   seoData,
   sectionsContent,
   introContent,
@@ -1705,6 +1713,8 @@ The numerator of Bayes' theorem is one of these contributions, and the denominat
     // },
 ]
 
+  const factSections = withFactWidgets(genericSections, pageFactData, FACT_COMPONENTS)
+
   return (
    <>
    <Head>
@@ -1758,7 +1768,7 @@ The numerator of Bayes' theorem is one of these contributions, and the denominat
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Bayes&apos; Theorem</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={factSections}
     showSecondaryNav={true}
     secondaryNavMode="siblings"  // or "siblings"
     secondaryNavTitle="Other Pages in Probability Section" 
@@ -1785,7 +1795,7 @@ The numerator of Bayes' theorem is one of these contributions, and the denominat
      variant="light"
    />
    <br/>
-   <Sections sections={genericSections.slice(1)}/>
+   <Sections sections={factSections.slice(1)}/>
    <br/>
    <br/>
    <br/>

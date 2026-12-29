@@ -6,6 +6,9 @@
     /* background-color: red; */
     flex-direction: row;
     margin-top: 0px;
+    /* centre the tool and its explanation card on the page */
+    justify-content: center;
+    flex-wrap: wrap;
   }
   
   .visualizer-card {
@@ -105,6 +108,19 @@
   .sqrt-display {
     min-width: 150px;
   }
+
+  /* per-state note under the controls (fed by the page through `notes`) */
+  .state-note {
+    max-width: 480px;
+    margin: -8px 0 16px;
+    padding: 8px 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #1e3a5f;
+    background: #f0f6ff;
+    border-left: 3px solid #3b82f6;
+    border-radius: 4px;
+  }
   
   .grid-container {
     position: relative;
@@ -197,7 +213,10 @@
     border-radius: 8px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     padding: 20px;
-    width: 400px;
+    /* was 400px with a 600px block inside, which spilled out on the right */
+    width: 520px;
+    max-width: 100%;
+    box-sizing: border-box;
     flex-shrink: 0;
   }
   
@@ -232,8 +251,8 @@
   .tab-content-container {
     padding: 16px 0;
     /* background-color: red; */
-    min-width: 300px;
-    width: 600px;
+    min-width: 0;
+    width: 100%;
   }
   
   .content-text {

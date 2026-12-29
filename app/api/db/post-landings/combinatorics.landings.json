@@ -1,0 +1,21 @@
+{
+  "section": "combinatorics",
+  "landings": {
+    "simple-permutations": {
+      "page": "/combinatorics/visual-tools/full-permutation",
+      "anchor": null,
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2026-12-28"
+        }
+      ],
+      "widget": "MediaWidget",
+      "layout": "compact",
+      "fact": null,
+      "video": "simple-permutations-short",
+      "note": "The post links to the page top. The widget is right under the tool."
+    }
+  }
+}

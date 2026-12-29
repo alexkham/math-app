@@ -150524,6 +150524,34 @@
           "added": "2026-12-27"
         }
       ]
+    },
+    "square-root": {
+      "slug": "square-root",
+      "name": "Square Root Visualizer",
+      "section": "arithmetic",
+      "pagePath": "pages/visual-tools/square-root/index.jsx",
+      "relatedTerms": [],
+      "diagramsModule": "app/components/visualizations/squareRootDiagrams.js",
+      "diagramStates": [
+        "perfectSquare",
+        "betweenSquares",
+        "justPastASquare",
+        "decimalSquare",
+        "full",
+        "zero"
+      ],
+      "line1": {
+        "done": true,
+        "completedAt": "2026-12-29",
+        "states": 5,
+        "sections": 16,
+        "units": 5,
+        "anchors": 40,
+        "orphans": 0,
+        "notes": "Top-level route kept (/visual-tools/square-root, Search Console traffic). Additive `notes` prop added to SquareRootVisualizer.jsx (null default = unchanged render): one note under the slider, picked by squareRootStateKey(number) -> zero | full | perfectSquare | decimalSquare | betweenSquares. justPastASquare and zero are diagram states only; zero has no unit yet. Explanation card widened from 400px to 520px (its 600px inner block overflowed).",
+        "howToMesh": "7 how-to instructions, each ending in an anchor link to its usage section (7 links, 0 orphans).",
+        "demos": "2 ToolDemoPlayer v3 demos of 5 steps in typing-a-number, the-blue-grid-of-perfect-squares. In-browser step check 2026-12-29: 10/10 steps changed the tool; step 4 of the first demo was then changed from 'TYPE 120' to 'TYPE -4' and checked by hand."
+      }
     }
   },
   "$stubTemplate": {

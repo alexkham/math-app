@@ -1274,7 +1274,9 @@ The distinction matters because functions have predictable behavior that relatio
 
   obj3: {
     title: `The Vertical Line Test`,
-    content: `The vertical line test determines whether a graph represents a function.
+    content: `@fact[failed-line-test-still-function-of-y]@
+
+The vertical line test determines whether a graph represents a function.
 
 `,
   contentAfterRule2: `

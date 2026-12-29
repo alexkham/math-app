@@ -81,10 +81,13 @@ import FunctionGraph from '@/app/components/page-components/rules/pictures/Funct
 import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
 import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import { withFactWidgets } from '@/app/components/page-components/learning-widgets/fact-widget/placeFacts'
 
 export async function getStaticProps(){
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageTheorems } = await getPageRuleData('/algebra/sequences/geometric')
+  const { getPageFactData } = await import('@/app/utils/getPageFacts.mjs')
+  const { pageFactData } = await getPageFactData('/algebra/sequences/geometric')
 const keyWords = [
   "geometric sequence",
   "geometric progression",
@@ -672,7 +675,9 @@ The closed form needs three inputs: the first term, the ratio and the number of 
   },
   obj6: {
     title: `Infinite Geometric Series`,
-    content: `When $|r| < 1$, the terms of a geometric sequence shrink toward zero, and the partial sums $S_n$ approach a finite limit as $n \\to \\infty$. Since $r^n \\to 0$, the finite sum formula $S_n = a_1 \\cdot \\frac{1 - r^n}{1 - r}$ simplifies to:`,
+    content: `@fact[repeating-nines-equal-one]@
+
+When $|r| < 1$, the terms of a geometric sequence shrink toward zero, and the partial sums $S_n$ approach a finite limit as $n \\to \\infty$. Since $r^n \\to 0$, the finite sum formula $S_n = a_1 \\cdot \\frac{1 - r^n}{1 - r}$ simplifies to:`,
   contentAfterRule2: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
@@ -992,6 +997,7 @@ $$S = \\frac{1 - 2^9}{1 - 2} = \\frac{1 - 512}{-1} = 511$$`],
    return {
   props:{
     pageTheorems,
+    pageFactData,
     proofStepsData,
     formulaSummaryData,
     pitfallData,
@@ -1017,7 +1023,9 @@ $$S = \\frac{1 - 2^9}{1 - 2} = \\frac{1 - 512}{-1} = 511$$`],
 
 const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
 
-export default function GeometricSequencesPage({ pageTheorems,  proofStepsData, formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj1Table, obj3Table, capstoneTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const FACT_COMPONENTS = {}
+
+export default function GeometricSequencesPage({ pageTheorems, pageFactData,  proofStepsData, formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, obj1Table, obj3Table, capstoneTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1363,6 +1371,8 @@ $$\\frac{a_{n+1}}{a_n} = r$$
     
 ]
 
+  const factSections = withFactWidgets(genericSections, pageFactData, FACT_COMPONENTS)
+
   return (
    <>
  <Head>
@@ -1418,7 +1428,7 @@ $$\\frac{a_{n+1}}{a_n} = r$$
    <h1 className='title' style={{marginTop:'0px',marginBottom:'0px'}}>Geometric Sequences</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={factSections}
     showSecondaryNav={true}
          secondaryNavMode="siblings"  // or "children"
          secondaryNavTitle="More in this Section"
@@ -1444,7 +1454,7 @@ $$\\frac{a_{n+1}}{a_n} = r$$
      variant="light"
    /> */}
    <br/>
-   <Sections sections={genericSections}/>
+   <Sections sections={factSections}/>
    <br/>
    <br/>
    <br/>
