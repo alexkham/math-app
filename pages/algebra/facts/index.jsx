@@ -18,7 +18,7 @@ const SITE = 'https://www.learnmathclass.com'
 
 const FACT_COMPONENTS = {}
 
-const HUB_INDEXED = false
+const HUB_INDEXED = true
 
 export async function getStaticProps() {
   const { default: factsData } = await import('@/app/api/db/facts/algebra.facts')

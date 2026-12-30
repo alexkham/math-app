@@ -774,7 +774,7 @@ const trigEquationsMethods = {
       tag: 'Composite',
       meta: '4 steps · 3 examples',
       category: 'composite',
-      indexed: false,
+      indexed: true,
       seo: {
         title: 'How to Use the Auxiliary Angle Method (a sin x + b cos x) | Learn Math Class',
         description: 'Rewrite a sin x + b cos x as R sin(x + α) with R = √(a² + b²): find R and α, solve the single sine equation, or read off the maximum R. Worked examples.',

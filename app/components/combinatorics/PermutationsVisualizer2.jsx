@@ -1,14 +1,47 @@
 
 'use client'
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import styles from './PermutationsVisualizer2.module.css';
+import { processContent } from '@/app/utils/contentProcessor';
 
-const PermutationVisualizer2 = () => {
-  const [n, setN] = useState(0);
-  const [inputValue, setInputValue] = useState('');
-  const [colors, setColors] = useState([]);
-  const [step, setStep] = useState(0);
-  const [partialPermutations, setPartialPermutations] = useState([]);
+// Opening state (optional props initialN, initialStep). The colours of an
+// opening state are fixed, not random, so the server and the browser draw the
+// same picture.
+const openingColors = (count) => Array.from({ length: count }, (_, i) => {
+  const hue = i * (360 / count);
+  return { color: `hsl(${hue}, 85%, 50%)`, hue, saturation: 85, lightness: 50 };
+});
+
+// Partial arrangements after `step` steps: same build and order as generateNextStep.
+const openingPermutations = (count, step) => {
+  let perms = [[]];
+  for (let s = 0; s < step; s++) {
+    const next = [];
+    perms.forEach((perm) => {
+      for (let i = 0; i < count; i++) {
+        if (!perm.includes(i)) next.push([...perm, i]);
+      }
+    });
+    perms = next;
+  }
+  return perms;
+};
+
+// `notes` is optional: { empty, ready, building, complete, tooLarge }.
+// One note is shown under the number box, picked by the current state.
+// Without it the tool renders exactly as before.
+// `initialN` (1 to 6) and `initialStep` are optional: the tool then opens with
+// that many items and that many positions filled. Default 0 = opens empty.
+const PermutationVisualizer2 = ({ notes = null, initialN = 0, initialStep = 0 }) => {
+  const openN = Number.isInteger(initialN) && initialN >= 1 && initialN <= 6 ? initialN : 0;
+  const openStep = Math.max(0, Math.min(openN, initialStep));
+  const [n, setN] = useState(openN);
+  const [inputValue, setInputValue] = useState(openN ? String(openN) : '');
+  const [colors, setColors] = useState(() => openingColors(openN));
+  const [step, setStep] = useState(openStep);
+  const [partialPermutations, setPartialPermutations] = useState(() => (openN ? openingPermutations(openN, openStep) : []));
+  // the number the current picture was built for; the effect below acts only when n changes
+  const builtFor = useRef(openN);
   const [isPlaying, setIsPlaying] = useState(false);
   const [useColors, setUseColors] = useState(true);
   const [warning, setWarning] = useState('');
@@ -146,10 +179,13 @@ const PermutationVisualizer2 = () => {
   };
 
   useEffect(() => {
-    resetVisualization();
+    if (!openN) resetVisualization();
   }, []);
 
   useEffect(() => {
+    // an opening state is already built: do nothing until the number changes
+    if (openN && builtFor.current === n) return;
+    builtFor.current = n;
     if (n === 0) {
       resetVisualization();
       return;
@@ -256,6 +292,13 @@ const PermutationVisualizer2 = () => {
     );
   };
 
+  const stateKey = n === 0 ? 'empty'
+    : warning ? 'tooLarge'
+    : step === 0 ? 'ready'
+    : step < n ? 'building'
+    : 'complete';
+  const stateNote = notes ? notes[stateKey] : null;
+
   const renderControls = () => (
     <div className={styles.controlsContainer}>
       <button className={styles.button} onClick={resetVisualization}>Reset</button>
@@ -289,6 +332,9 @@ const PermutationVisualizer2 = () => {
       className={styles.input}
     />
   </div>
+  {stateNote && (
+    <div className={styles.stateNote}>{processContent(stateNote)}</div>
+  )}
   {warning && (
     <div className={styles.alert}>
       {warning}

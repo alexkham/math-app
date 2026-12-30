@@ -135,6 +135,52 @@
       "layout": "expanded",
       "fact": "subtracting-photos-shows-motion",
       "video": "subtracting-matrices-short"
+    },
+    "vector-length": {
+      "page": "/linear-algebra/vectors/magnitude",
+      "anchor": "1",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2027-01-04"
+        }
+      ],
+      "widget": "MediaWidget",
+      "layout": "compact",
+      "fact": null,
+      "video": "vector-length-short",
+      "note": "The Facebook post still links to the page top. Point it to this section after deploy."
+    },
+    "shear-matrix": {
+      "page": "/linear-algebra/transformations/geometric",
+      "anchor": "8",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2027-01-05"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "sheared-triangle-keeps-area",
+      "video": "shear-matrix-short"
+    },
+    "matrix-times-number": {
+      "page": "/linear-algebra/matrix/operations",
+      "anchor": "3",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2027-01-05"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "tripling-matrix-determinant-ninefold",
+      "video": "matrix-times-number-short"
     }
   }
 }

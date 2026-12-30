@@ -49971,7 +49971,7 @@
     "probability-conditional-probability-tree-diagram": {
       "slug": "conditional-probability/tree-diagram",
       "line1": {
-        "howToMesh": "2026-10-02 retrofit: how-to block added, 7 instructions each ending in an anchor link to a usage section (7 links, 0 orphans).",
+        "howToMesh": "2026-10-02 retrofit: how-to block added, 7 instructions each ending in an anchor link to a usage section (7 links, 0 orphans). 2026-12-30: 2 instructions and 2 usage sections added for the new event-name boxes and the PNG/SVG download (naming-the-events, downloading-the-tree): 9 instructions, 9 links, 15 sections, 0 orphans.",
         "demos": "3 ToolDemoPlayer v3 demos of 4–5 steps in the-probability-sliders, clicking-to-highlight, bayes-in-the-tree; card highlights paired with a text change; tool does not write the URL; headless step check 13/13."
       },
       "name": "Tree Diagram - Conditional Probability Visualization",
@@ -150551,6 +150551,57 @@
         "notes": "Top-level route kept (/visual-tools/square-root, Search Console traffic). Additive `notes` prop added to SquareRootVisualizer.jsx (null default = unchanged render): one note under the slider, picked by squareRootStateKey(number) -> zero | full | perfectSquare | decimalSquare | betweenSquares. justPastASquare and zero are diagram states only; zero has no unit yet. Explanation card widened from 400px to 520px (its 600px inner block overflowed).",
         "howToMesh": "7 how-to instructions, each ending in an anchor link to its usage section (7 links, 0 orphans).",
         "demos": "2 ToolDemoPlayer v3 demos of 5 steps in typing-a-number, the-blue-grid-of-perfect-squares. In-browser step check 2026-12-29: 10/10 steps changed the tool; step 4 of the first demo was then changed from 'TYPE 120' to 'TYPE -4' and checked by hand."
+      }
+    },
+    "permutations-visualizer": {
+      "slug": "permutations-visualizer",
+      "name": "Permutations Visualizer",
+      "section": "combinatorics",
+      "pagePath": "pages/combinatorics/permutations/permutations-visualizer/index.jsx",
+      "relatedTerms": [],
+      "diagramsModule": "app/components/combinatorics/permutationsVisualizerDiagrams.js",
+      "diagramStates": [
+        "firstChoice",
+        "secondChoice",
+        "completeThree",
+        "completeFour"
+      ],
+      "line1": {
+        "done": true,
+        "completedAt": "2026-12-30",
+        "states": 5,
+        "sections": 17,
+        "units": 4,
+        "anchors": 37,
+        "orphans": 0,
+        "notes": "Route under /combinatorics/permutations/, not /combinatorics/visual-tools/ (kept, Search Console traffic). Additive `notes` prop added to PermutationsVisualizer2.jsx (null default = unchanged render): one note under the number box, picked by state -> empty | ready | building | complete | tooLarge. The tool opens empty and picks item colours at random around evenly spaced hues, so the diagrams use the middle of its saturation and lightness ranges. Card widened from 1000px to 1180px and padded (the step table ran out of it).",
+        "howToMesh": "7 how-to instructions, each ending in an anchor link to its usage section (7 links, 0 orphans).",
+        "demos": "2 ToolDemoPlayer v3 demos of 5 steps in entering-the-number-of-items, the-step-table."
+      }
+    },
+    "logic-syntax-tree-builder": {
+      "slug": "tree-builder",
+      "name": "Logic Syntax Tree Builder",
+      "section": "logic",
+      "pagePath": "pages/logic/propositional-logic/syntax/tree-builder/index.jsx",
+      "relatedTerms": [],
+      "diagramsModule": "app/components/logic-calculator/proposition-tree/propositionTreeDiagrams.js",
+      "diagramStates": [
+        "contingent",
+        "tautology",
+        "contradiction"
+      ],
+      "line1": {
+        "done": true,
+        "completedAt": "2026-12-30",
+        "states": 5,
+        "sections": 14,
+        "units": 3,
+        "anchors": 30,
+        "orphans": 0,
+        "notes": "The ten original sections keep the numbered ids 1 to 10; four new sections carry slugs (the-note-under-the-formula, a-contingent-formula, a-tautology, a-contradiction). Additive `notes` prop on PropositionTreeBuilder.jsx (null default = unchanged render): one note under the formula box -> empty | error | tautology | contradiction | contingent. The keyboard now inserts through a ref, not getElementById, so several copies of the tool can share a page. The diagrams module holds node positions measured from the live tool, not a parser. The tree and table are built in an effect, so they are not in the server HTML.",
+        "howToMesh": "8 how-to instructions, each ending in an anchor link to its usage section (8 links, 0 orphans).",
+        "demos": "2 ToolDemoPlayer v3 demos of 5 steps in sections 1 and 2."
       }
     }
   },

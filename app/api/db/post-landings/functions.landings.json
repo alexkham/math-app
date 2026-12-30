@@ -15,6 +15,21 @@
       "layout": "expanded",
       "fact": "failed-line-test-still-function-of-y",
       "video": null
+    },
+    "four-transformations": {
+      "page": "/functions/transformations",
+      "anchor": "9",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "photo",
+          "date": "2027-01-03"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "different-transformations-same-graph",
+      "video": null
     }
   }
 }

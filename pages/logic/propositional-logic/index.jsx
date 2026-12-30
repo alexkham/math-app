@@ -220,7 +220,7 @@ Whether you're working on simplifying complex logical statements, converting exp
 `,
 `Propositional logic syntax is built from **atomic propositions** (e.g., 'P', 'Q', 'R') — the indivisible units of meaning. These are combined using **logical connectives** such as '¬', '∧', '∨', '→', and '↔', which form more complex expressions. A **well-formed formula (WFF)** is any expression built according to the **formation rules**, which define how formulas can be recursively constructed from simpler components. **Parentheses** are essential for maintaining clarity, especially when multiple connectives are involved, ensuring expressions are structurally unambiguous.
 
-In addition to these core concepts, **syntax trees** are used to visually represent the hierarchical structure of formulas, and **structural induction** is a key proof method for demonstrating properties of formulas (e.g., that all formulas have finite depth). These tools help validate and analyze the form of logical statements without reference to their truth value — staying fully within the domain of syntax.
+In addition to these core concepts, [syntax trees](!/logic/propositional-logic/syntax/tree-builder) are used to visually represent the hierarchical structure of formulas, and **structural induction** is a key proof method for demonstrating properties of formulas (e.g., that all formulas have finite depth). These tools help validate and analyze the form of logical statements without reference to their truth value — staying fully within the domain of syntax.
 `,
 ],
 // Propositions (atomic formulas): e.g., P, Q, R

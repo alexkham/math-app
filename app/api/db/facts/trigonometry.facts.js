@@ -128,6 +128,22 @@ const trigonometryFacts = {
       video: "sin-60-short",
       links: {"related":[{"url":"/trigonometry/visual-tools/triangle-explorer","label":"Change the angle in the triangle explorer","kicker":"Tool"}]},
     },
+    {
+      id: "rope-around-the-earth",
+      name: "A rope around the Earth, made $1$ m longer, rises $16$ cm everywhere",
+      group: "angles",
+      category: "degrees-radians",
+      bridges: [],
+      surprise: "The rope is about $40{,}000$ km long. One extra metre seems too little to lift it at all.",
+      explanation: "Every circle holds the same number of radii along its edge: $2\\pi$, about $6.28$. This is why a full turn is $2\\pi$ radians for every circle. So if the circumference grows by $1$ m, the radius grows by $\\frac{1}{2\\pi} \\approx 0.16$ m. The size of the circle does not appear in this result. A rope around a football, made $1$ m longer, rises by the same $16$ cm.",
+      summary: "$C = 2\\pi r$, so $1$ m more of $C$ always means $\\frac{1}{2\\pi} \\approx 0.16$ m more of $r$.",
+      builtOn: [{"label":"Radian","url":"/trigonometry/definitions#radian"}],
+      similar: [],
+      lesson: {"url":"/trigonometry/degrees-radians#rope-around-the-earth","label":"Degrees and radians"},
+      tabs: [{"title":"On a running track","content":"Move one lane outwards, about $1.2$ m, and each full lap becomes $2\\pi \\cdot 1.2 \\approx 7.5$ m longer. It does not matter how large the track is. That is why runners in the outer lanes start further ahead."}],
+      video: "radian-short",
+      links: {"related":[{"url":"/trigonometry/visual-tools/arc-sector","label":"Press One radian in the tool and count the radii","kicker":"Tool"}]},
+    },
   ],
 };
 

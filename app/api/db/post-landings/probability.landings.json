@@ -61,6 +61,21 @@
       "layout": "expanded",
       "fact": "cauchy-average-never-settles",
       "video": null
+    },
+    "three-coin-tosses": {
+      "page": "/probability/combinatorics",
+      "anchor": "3",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "photo",
+          "date": "2027-01-04"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "three-coins-all-same-quarter",
+      "video": null
     }
   }
 }

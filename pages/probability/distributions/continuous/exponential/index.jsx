@@ -2166,6 +2166,8 @@ The first rows fix the setup: the rate of events and the waiting times that can 
          @span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[See More Examples of Exponential](!/probability/distributions/continuous/exponential#12) →@
             `,
                calculators:`            
+@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[Open the Exponential Distribution Calculator and Visualizer](!/probability/visual-tools/distributions/exponential) →@
+
 @span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[See All Continuous Distributions Probability Calculators ](!/probability/calculators/continuous-distributions) →@
         `,
   

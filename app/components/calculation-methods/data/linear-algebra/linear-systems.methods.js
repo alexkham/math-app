@@ -1346,7 +1346,7 @@ const linearSystemsMethods = {
       tag: 'Applied',
       meta: '5 setup steps · 4 examples',
       category: 'applied',
-      indexed: false,
+      indexed: true,
       seo: {
         title: 'How to Solve Word Problems with Linear Systems | Learn Math Class',
         description: 'Set up and solve linear system word problems: mixtures, a parabola through points, traffic network flow and balancing chemical equations, each worked in full.',

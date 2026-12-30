@@ -54,6 +54,24 @@
       "kind": "short",
       "title": "Subtracting Matrices",
       "duration": "1:03"
+    },
+    "vector-length-short": {
+      "youtube": "J50bGOv9bJQ",
+      "kind": "short",
+      "title": "Length of a Vector",
+      "duration": "1:02"
+    },
+    "shear-matrix-short": {
+      "youtube": "mq77qO3jek0",
+      "kind": "short",
+      "title": "Shear Matrix: Horizontal and Vertical Shear",
+      "duration": "0:58"
+    },
+    "matrix-times-number-short": {
+      "youtube": "i_X-1dyVslc",
+      "kind": "short",
+      "title": "Multiplying a Matrix by a Number",
+      "duration": "0:56"
     }
   }
 }

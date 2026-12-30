@@ -526,7 +526,7 @@ const logicMethods = {
       tag: 'Composite',
       meta: '4 steps · 3 examples',
       category: 'composite',
-      indexed: false,
+      indexed: true,
       seo: {
         title: 'How to Prove Two Formulas Are Equivalent with a Truth Table | Learn Math Class',
         description: 'Prove two logic formulas are equivalent with a truth table: use the same rows, compare the final columns, and find a counterexample row. Examples and mistakes.',
@@ -649,7 +649,7 @@ const logicMethods = {
       tag: 'Composite',
       meta: '5 steps · 3 examples',
       category: 'composite',
-      indexed: false,
+      indexed: true,
       seo: {
         title: 'How to Prove an Equivalence with the Laws of Logic | Learn Math Class',
         description: 'Prove a logical equivalence with the laws of logic: remove arrows, push negations inward, distribute and collapse, one law per line. Examples and mistakes.',
@@ -922,7 +922,7 @@ const logicMethods = {
       tag: 'Composite',
       meta: '5 steps · 3 examples',
       category: 'composite',
-      indexed: false,
+      indexed: true,
       seo: {
         title: 'How to Convert a Formula to Conjunctive Normal Form (CNF) | Learn Math Class',
         description: 'Convert a formula to conjunctive normal form: remove arrows, push negations onto letters, distribute or over and, or use the truth table. Worked examples.',
@@ -1060,7 +1060,7 @@ const logicMethods = {
       tag: 'Composite',
       meta: '4 steps · 3 examples',
       category: 'composite',
-      indexed: false,
+      indexed: true,
       seo: {
         title: 'How to Convert a Formula to Disjunctive Normal Form (DNF) | Learn Math Class',
         description: 'Convert a formula to disjunctive normal form: remove arrows, push negations onto letters, distribute and over or, or use the truth table. Worked examples.',
@@ -1434,7 +1434,7 @@ const logicMethods = {
       tag: 'Composite',
       meta: '5 steps · 3 examples',
       category: 'composite',
-      indexed: false,
+      indexed: true,
       seo: {
         title: 'How to Draw the Parse Tree of a Formula | Learn Math Class',
         description: 'Draw the parse tree of a logic formula: restore brackets by precedence, find the main connective, split each part and evaluate from the leaves. With examples.',
@@ -1550,7 +1550,7 @@ const logicMethods = {
       tag: 'Strategy',
       meta: 'decision tree',
       category: 'strategy',
-      indexed: false,
+      indexed: true,
       seo: {
         title: 'Truth Table or Laws of Logic: Which Should I Use? (Decision Tree) | Learn Math Class',
         description: 'Choose between a truth table and the laws of logic for tautologies, equivalences, normal forms, simplification and negation, with a decision tree and links.',

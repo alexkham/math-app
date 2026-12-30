@@ -103,7 +103,7 @@ const combinatoricsMethods = {
       tag: 'Composite',
       meta: '4 steps · 3 examples',
       category: 'composite',
-      indexed: false,
+      indexed: true,
       seo: {
         title: 'How to Count Permutations (Ordered Arrangements) | Learn Math Class',
         description: 'Count permutations step by step: check that order matters, read n and r, multiply r falling factors or use P(n, r). Worked examples and common mistakes.',
@@ -230,7 +230,7 @@ const combinatoricsMethods = {
       tag: 'Composite',
       meta: '4 steps · 3 examples',
       category: 'composite',
-      indexed: false,
+      indexed: true,
       seo: {
         title: 'How to Count Arrangements with Repetition (n^r) | Learn Math Class',
         description: 'Count codes, PINs and license plates where symbols may repeat: options per position, positions, then n^r or a product. Worked examples and common mistakes.',
@@ -353,7 +353,7 @@ const combinatoricsMethods = {
       tag: 'Composite',
       meta: '4 steps · 3 examples',
       category: 'composite',
-      indexed: false,
+      indexed: true,
       seo: {
         title: 'How to Count Arrangements with Identical Items | Learn Math Class',
         description: 'Count arrangements of letters or objects with repeats: group the equal items, divide n! by each group factorial. Worked examples like BANANA and mistakes.',
@@ -477,7 +477,7 @@ const combinatoricsMethods = {
       tag: 'Composite',
       meta: '4 steps · 3 examples',
       category: 'composite',
-      indexed: false,
+      indexed: true,
       seo: {
         title: 'How to Count Circular Arrangements (Round Table) | Learn Math Class',
         description: 'Count seatings around a round table: fix one person, arrange the rest in (n-1)! ways, halve for necklaces. Worked examples with blocks and common mistakes.',
@@ -607,7 +607,7 @@ const combinatoricsMethods = {
       tag: 'Composite',
       meta: '5 steps · 3 examples',
       category: 'composite',
-      indexed: false,
+      indexed: true,
       seo: {
         title: 'How to Count Combinations (n Choose r) | Learn Math Class',
         description: 'Count combinations when order does not matter: read n and r, count ordered picks, divide by r! to get n choose r. Worked examples, committees, mistakes.',
@@ -738,7 +738,7 @@ const combinatoricsMethods = {
       tag: 'Composite',
       meta: '4 steps · 3 examples',
       category: 'composite',
-      indexed: false,
+      indexed: true,
       seo: {
         title: 'How to Count Combinations with Repetition (Stars and Bars) | Learn Math Class',
         description: 'Count selections where kinds can repeat: stars for items, bars between kinds, then n+r-1 choose r. Worked examples with donuts and equations, plus mistakes.',
@@ -1607,7 +1607,7 @@ const combinatoricsMethods = {
       tag: 'Composite',
       meta: '4 steps · 3 examples',
       category: 'composite',
-      indexed: false,
+      indexed: true,
       seo: {
         title: 'How to Count Derangements (Subfactorial !n) | Learn Math Class',
         description: 'Count derangements, orders with no item in its own place: the alternating sum for !n, the recurrence and n!/e. Examples with envelopes and common mistakes.',
@@ -1739,7 +1739,7 @@ const combinatoricsMethods = {
       tag: 'Strategy',
       meta: 'decision tree',
       category: 'strategy',
-      indexed: false,
+      indexed: true,
       seo: {
         title: 'Which Counting Formula Should I Use? (Decision Tree) | Learn Math Class',
         description: 'Choose the right counting formula: does order matter, can items repeat, are some identical, is it a circle, or is it at least one. A decision tree with links.',

@@ -1112,7 +1112,7 @@ Although real probabilities cannot be read from the areas of a standard Venn dia
 **Tree diagram view:**  
 A probability tree makes independence especially clear. When events are independent, the branches for one event look the same regardless of whether the other event occurred. The structure of the tree does not change from one branch to the other, visually showing that no event alters the chances of the other.
 
-These representations help highlight the contrast with dependent situations, where the shapes or branch weights change once one event is known to have occurred.
+These representations help highlight the contrast with dependent situations, where the shapes or branch weights change once one event is known to have occurred. Try both cases in the [probability tree diagram maker](!/probability/visual-tools/conditional-probability/tree-diagram): set the two conditional probabilities equal and the two pairs of branches match.
 `,
       before:``,
       after:``,

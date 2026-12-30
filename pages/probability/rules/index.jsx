@@ -436,6 +436,7 @@ import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb';
 import OperaSidebar from '@/app/components/nav-bar/OperaSidebar';
 import GenericNavbar from '@/app/components/nav-bar2/GenericNavbar';
 import React from 'react'
+import Head from 'next/head'
 import '../../pages.css'
 import SectionTableOfContents from '@/app/components/page-components/section/SectionTableofContents';
 import IntroSection from '@/app/components/page-components/section/IntroContentSection';
@@ -1122,6 +1123,21 @@ Drawing two cards without replacement, $P(\\text{both aces}) = \\frac{4}{52} \\c
 
   return (
     <>
+    <Head>
+      <title>Probability Rules: Addition, Multiplication, Bayes | Learn Math Class</title>
+      <meta name="description" content="The rules of probability in one place: complement, addition, inclusion-exclusion, multiplication, total probability and Bayes' theorem, with formulas and examples." />
+      <meta name="keywords" content="probability rules, probability laws, addition rule, multiplication rule, bayes rule in probability" />
+      <link rel="canonical" href="https://www.learnmathclass.com/probability/rules" />
+      <meta property="og:title" content="Probability Rules: Addition, Multiplication, Bayes | Learn Math Class" />
+      <meta property="og:description" content="The rules of probability in one place: complement, addition, inclusion-exclusion, multiplication, total probability and Bayes' theorem, with formulas and examples." />
+      <meta property="og:url" content="https://www.learnmathclass.com/probability/rules" />
+      <meta property="og:type" content="article" />
+      <meta property="og:site_name" content="Learn Math Class" />
+      <meta name="twitter:card" content="summary" />
+      <meta name="twitter:title" content="Probability Rules: Addition, Multiplication, Bayes | Learn Math Class" />
+      <meta name="twitter:description" content="The rules of probability in one place: complement, addition, inclusion-exclusion, multiplication, total probability and Bayes' theorem, with formulas and examples." />
+      <meta name="robots" content="index, follow" />
+    </Head>
     {/* <GenericNavbar/> */}
     <br/>
     <br/>

@@ -1773,6 +1773,27 @@ export default function FullPermutationVisualizer({ pageVideos, instructions, de
     ]
   })
 
+  // Landing block for the simple permutations post (app/api/db/post-landings/combinatorics.landings.json).
+  const simplePermutationsWidget = (
+    <MediaWidget
+      key={'simple-permutations'}
+      id="simple-permutations"
+      layout="compact"
+      title="Why n items can be arranged in n! ways"
+      media={pageVideos['simple-permutations-short'] || null}
+      labels={{ notes: 'Details' }}
+      sections={[
+        { style: 'try', title: 'Try it in the tool above', content: 'Set $n = 4$ and let the tool finish. How many arrangements start with the same item?', answer: 'Six. Once the first item is fixed, the other three can be arranged in $3! = 6$ ways. There are $4$ possible first items, so the total is $4 \\times 6 = 24 = 4!$.' },
+        { style: 'idea', title: 'Shuffling a deck of cards', content: 'A deck of $52$ cards has $52!$ orders, about $8 \\times 10^{67}$. That is so many that a well shuffled deck is almost certainly in an order that no deck has ever had before.' },
+      ]}
+      links={{ related: [
+        { url: '#adjusting-n', label: 'How the total grows with n', kicker: 'On this page' },
+        { url: '/combinatorics/permutations', label: 'All types of permutations', kicker: 'Lesson' },
+      ] }}
+    />
+  )
+  const withWidget = (section, widget) => ({ ...section, content: [widget, ...section.content] })
+
   const genericSections = [
     plain('obj0', 'key-terms'),
     stateRow('obj1', 'getting-started', 'idle'),
@@ -1783,7 +1804,7 @@ export default function FullPermutationVisualizer({ pageVideos, instructions, de
     plain('obj6', 'mode-switch'),
     plain('obj7', 'right-panel-and-progress'),
     plain('obj8', 'what-is-a-full-permutation'),
-    stateRow('obj9', 'deriving-n-step-by-step', 'n5'),
+    withWidget(stateRow('obj9', 'deriving-n-step-by-step', 'n5'), simplePermutationsWidget),
     plain('obj10', 'related-concepts'),
     // {
     //     id:'11',
@@ -1887,25 +1908,6 @@ export default function FullPermutationVisualizer({ pageVideos, instructions, de
    <br/>
       <br/>
       <FullPermutation explanations={explanations}/>
-      <br/>
-      {/* Landing block for the simple permutations post (app/api/db/post-landings/combinatorics.landings.json) */}
-      <div style={{width:'80%', margin:'auto'}}>
-        <MediaWidget
-          id="simple-permutations"
-          layout="compact"
-          title="Why n items can be arranged in n! ways"
-          media={pageVideos['simple-permutations-short'] || null}
-          labels={{ notes: 'Details' }}
-          sections={[
-            { style: 'try', title: 'Try it in the tool above', content: 'Set $n = 4$ and let the tool finish. How many arrangements start with the same item?', answer: 'Six. Once the first item is fixed, the other three can be arranged in $3! = 6$ ways. There are $4$ possible first items, so the total is $4 \\times 6 = 24 = 4!$.' },
-            { style: 'idea', title: 'Shuffling a deck of cards', content: 'A deck of $52$ cards has $52!$ orders, about $8 \\times 10^{67}$. That is so many that a well shuffled deck is almost certainly in an order that no deck has ever had before.' },
-          ]}
-          links={{ related: [
-            { url: '#deriving-n-step-by-step', label: 'Where n! comes from, step by step', kicker: 'On this page' },
-            { url: '/combinatorics/permutations', label: 'All types of permutations', kicker: 'Lesson' },
-          ] }}
-        />
-      </div>
       <br/>
       <SectionTableOfContents sections={genericSections}
         showSecondaryNav={true}

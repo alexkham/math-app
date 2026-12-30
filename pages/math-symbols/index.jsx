@@ -2,6 +2,7 @@ import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb';
 import OperaSidebar from '@/app/components/nav-bar/OperaSidebar';
 import React from 'react';
 import Head from 'next/head';
+import Link from 'next/link';
 import '../pages.css';
 import DataWrapper from '@/app/components/generic-table/DataWrapper';
 import VerticalButtonGroup from '@/app/components/vertical-buttons/VerticalButtonGroup';
@@ -80,6 +81,9 @@ export default function MathSymbolsPage({ symbolsData, meta,menuItems }) {
       <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>
         {meta.pageHeading}
       </h1>
+      <p style={{textAlign:'center',margin:'18px auto 0',fontSize:'16px',color:'#1e293b'}}>
+        Need one of these in your own text? You can <Link href="/keyboard" style={{color:'#2563EB',fontWeight:600}}>type these symbols with the math keyboard</Link> and copy them.
+      </p>
       <br/>
       <br/>
       <br/>

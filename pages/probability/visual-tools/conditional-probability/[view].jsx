@@ -43,8 +43,8 @@ export async function getStaticProps({ params }) {
     'tree-diagram': {
       hubDescription: "A free probability tree diagram maker. Set P(A), P(B | A) and P(B | Aᶜ), and the tree fills in every branch with the joint probabilities, the total probability of B and the reversed probability P(A | B) from Bayes' theorem, step by step.",
       component: 'TreeDiagram',
-      title: "Probability Tree Diagram Maker | Learn Math Class",
-      description: "Free probability tree diagram maker. Set P(A), P(B|A) and P(B|Aᶜ) and get joint, total and Bayes' theorem probabilities step by step.",
+      title: "Probability Tree Diagram Maker and Generator | Learn Math Class",
+      description: "Free probability tree diagram generator. Set P(A), P(B|A) and P(B|Aᶜ) and the tree fills in the joint, total and Bayes' theorem probabilities step by step.",
       name: "Probability Tree Diagram Maker",
       url: "/probability/visual-tools/conditional-probability/tree-diagram",
       svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><line x1="18" y1="40" x2="42" y2="22" stroke="#B5D4F4" stroke-width="1.3"/><line x1="18" y1="40" x2="42" y2="58" stroke="#B5D4F4" stroke-width="1.3"/><line x1="48" y1="18" x2="66" y2="10" stroke="#B5D4F4" stroke-width="1.1"/><line x1="48" y1="26" x2="66" y2="32" stroke="#B5D4F4" stroke-width="1.1"/><line x1="48" y1="54" x2="66" y2="48" stroke="#B5D4F4" stroke-width="1.1"/><line x1="48" y1="62" x2="66" y2="70" stroke="#B5D4F4" stroke-width="1.1"/><circle cx="16" cy="40" r="4.2" fill="#FAC775" stroke="#854F0B" stroke-width="1.2"/><circle cx="45" cy="22" r="4" fill="#85B7EB" stroke="#0C447C" stroke-width="1.1"/><circle cx="45" cy="58" r="4" fill="#97C459" stroke="#27500A" stroke-width="1.1"/><circle cx="69" cy="10" r="3" fill="#B5D4F4" stroke="#185FA5" stroke-width="1"/><circle cx="69" cy="32" r="3" fill="#B5D4F4" stroke="#185FA5" stroke-width="1"/><circle cx="69" cy="48" r="3" fill="#B5D4F4" stroke="#185FA5" stroke-width="1"/><circle cx="69" cy="70" r="3" fill="#B5D4F4" stroke="#185FA5" stroke-width="1"/><text x="29" y="27" font-family="Georgia,serif" font-size="5.5" fill="#C0DD97" text-anchor="middle">.7</text><text x="29" y="55" font-family="Georgia,serif" font-size="5.5" fill="#C0DD97" text-anchor="middle">.3</text></svg>`,
@@ -54,6 +54,8 @@ export async function getStaticProps({ params }) {
       introContent: "Tree diagrams display probability relationships as branching paths. Each branch represents a possible outcome with its probability labeled along the path. This tool lets you adjust P(A), P(B|A), and P(B|Aᶜ) to see how joint probabilities, marginal probabilities, and Bayes' theorem calculations change in real time.",
       keywords: [
         "probability tree diagram",
+        "probability tree diagram generator",
+        "probability tree diagram maker",
         "tree diagram calculator",
         "conditional probability tree",
         "sequential probability visualization",
@@ -101,7 +103,7 @@ export async function getStaticProps({ params }) {
 sectionsContent: {
   obj1: {
     title: `Getting Started with the Tree Diagram`,
-    content: `This interactive tree diagram visualizes [conditional probability](!/probability/conditional-probability) as branching paths from left to right. The diagram starts at a single point and splits into branches representing possible outcomes, with [probabilities](!/probability/axioms) labeled along each path.
+    content: `This probability tree diagram generator draws [conditional probability](!/probability/conditional-probability) as branching paths from left to right. The diagram starts at a single point and splits into branches representing possible outcomes, with [probabilities](!/probability/axioms) labeled along each path.
 
 The left side displays the tree structure with nodes and connecting branches. The right side shows calculated probabilities organized into panels: joint probabilities, marginal probabilities, and conditional probabilities. All values update instantly as you adjust the input parameters.
 
@@ -224,6 +226,12 @@ Try this experiment: set P(B|A) = 0.9 and P(B|Aᶜ) = 0.1 with P(A) = 0.5. Then 
 
 • [Joint Probability](!/probability/joint-probability) details probability of combined events
 
+• [Tree Diagrams](!/probability/tree-diagrams) is the lesson on drawing and reading probability trees
+
+• [Independence](!/probability/independence) covers the case where both pairs of second-level branches match
+
+• [How to solve a problem with a tree diagram](!/probability/methods/tree-diagrams) gives the steps by hand
+
 **Other Visualizations:**
 
 • [Venn Diagrams](!/probability/visual-tools/conditional-probability/venn-diagram) show conditional probability through overlapping regions
@@ -287,6 +295,38 @@ Those two edges sum to $1$. Those two leaves sum to $0.6$, which is $P(A)$.`,
     after: `That contrast is the single most useful reading habit for trees. **Edges out of a node sum to 1**, because they are conditional on that node having been reached. **Leaves under a node sum to the node's own probability**, because they partition it.
 
 Confusing the two is the standard error. $0.42 + 0.18 = 0.6$, not $1$ — the branch under $A$ does not carry all the probability, only $A$'s share of it. Conditioning on $A$ is what rescales $0.42$ back up to $0.7$.`,
+    link: '',
+  },
+
+  obj13: {
+    title: `Naming the Events`,
+    content: `Two boxes above the sliders let you replace the letters A and B with your own words, up to 12 characters each. Type Rain for event A and Late for event B, and the tree relabels itself at once.
+
+The branches then read P(Rain), P(not Rain), P(Late | Rain) and so on. The four endpoints read Rain and Late, Rain and not Late, not Rain and Late, not Rain and not Late. The word "not" replaces the complement mark, and "and" replaces the intersection sign.
+
+The numbers do not change. Names are labels only: every probability still comes from the three sliders.
+
+The cards on the right keep the letters A and B, so the formulas stay short. A blue line at the top of the panel reminds you which name each letter stands for. Clear a box to go back to the letter.
+
+Naming the events is the step that turns a textbook tree into the tree of your own problem. For a worked problem of that kind, see [Bayes' theorem](!/probability/bayes-theorem).`,
+    before: ``,
+    after: ``,
+    link: '',
+  },
+
+  obj14: {
+    title: `Downloading the Tree`,
+    content: `Two buttons under the tree save the diagram exactly as it is drawn: with your slider values, your event names and any highlighted path.
+
+• **Download PNG** saves a picture at twice the screen size, on a white background. Use it in a document, a slide or a worksheet.
+
+• **Download SVG** saves a vector file. It stays sharp at any size and can be edited in a drawing program.
+
+To make a tree for a problem: name the events, set the three sliders to the given probabilities, click a card if you want one path coloured, and download.
+
+The file holds the tree only. The cards with the calculated probabilities are not part of the picture, so copy any value you need from the panel.`,
+    before: ``,
+    after: ``,
     link: '',
   },
 }
@@ -1091,6 +1131,7 @@ Both conditionals live here too, as the same cell over two different totals: $P(
   const orderByView = {
     'tree-diagram': [
       ['obj1', 'getting-started'],
+      ['obj13', 'naming-the-events'],
       ['obj2', 'the-probability-sliders'],
       ['obj3', 'reading-the-tree'],
       ['obj9', 'the-opening-tree', 'opening'],
@@ -1101,6 +1142,7 @@ Both conditionals live here too, as the same cell over two different totals: $P(
       ['obj5', 'joint-probabilities'],
       ['obj6', 'marginal-probabilities'],
       ['obj7', 'bayes-in-the-tree'],
+      ['obj14', 'downloading-the-tree'],
       ['obj8', 'related-tools'],
     ],
     'venn-diagram': [
@@ -1232,6 +1274,7 @@ Both conditionals live here too, as the same cell over two different totals: $P(
   // How-to instructions and animated demos (ToolDemoPlayer v3), keyed by view.
   const INSTRUCTIONS = {
     'tree-diagram': [
+      '**Name the events** in the two boxes above the sliders, up to 12 characters each; the tree swaps A and B for your words. [Learn more about naming the events](!#naming-the-events)',
       '**P(A) slider** sets the first split: branch A gets $P(A)$, branch Aᶜ gets $1 - P(A)$, from 0.01 to 0.99. [Learn more about the probability sliders](!#the-probability-sliders)',
       '**P(B|A)** and **P(B|Aᶜ)** sliders split each first-level branch into B and Bᶜ; $P(B^c \\mid A)$ and $P(B^c \\mid A^c)$ follow as 1 minus each. [Learn more about the probability sliders](!#the-probability-sliders)',
       '**Read the tree** left to right: edge labels carry the branch probabilities, and the four endpoints show the joint probabilities as P = values. [Learn more about reading the tree](!#reading-the-tree)',
@@ -1239,6 +1282,7 @@ Both conditionals live here too, as the same cell over two different totals: $P(
       '**Joint Probabilities** cards show each endpoint as a product along its path, e.g. $P(A \\cap B) = P(A) \\times P(B \\mid A)$; the four sum to 1. [Learn more about joint probabilities](!#joint-probabilities)',
       '**Marginal Probabilities** cards: P(A) and P(Aᶜ) come from the first split, while P(B) adds the two paths that end in B. [Learn more about marginal probabilities](!#marginal-probabilities)',
       '**Bayes Theorem** box turns the sliders\' direction around: $P(A \\mid B) = P(B \\mid A) \\, P(A) / P(B)$, and $P(A^c \\mid B)$ beside it. [Learn more about Bayes\' theorem in the tree](!#bayes-in-the-tree)',
+      '**Download PNG** or **Download SVG**, under the tree, saves the diagram as drawn, with your names, values and highlighted path. [Learn more about downloading the tree](!#downloading-the-tree)',
     ],
     'venn-diagram': [
       '**Compartments** B₁, B₂, … split the rectangle Ω into equal vertical strips, so each has $P(B_i) = 1/n$. [Learn more about the sample space partition](!#the-sample-space-partition)',
@@ -2026,7 +2070,9 @@ function getFeatureList(view) {
       "Marginal probability display",
       "Bayes theorem calculation panel",
       "Visual path multiplication demonstration",
-      "Clear selection button"
+      "Clear selection button",
+      "Custom names for the two events",
+      "Download the tree as PNG or SVG"
     ],
     'venn-diagram': [
       "Ellipse event overlapping partitioned sample space",

@@ -973,6 +973,8 @@ A classical probability uses the chosen structure twice: once to count the outco
   
       title:`Counting in Classical Probability Experiments`,
       content:`
+@fact[three-coins-all-same-quarter]@
+
 Standard probability experiments require explicit outcome definitions.
 
 • [Coin-toss](!/probability/models/coin-toss) experiments count sequences of results.

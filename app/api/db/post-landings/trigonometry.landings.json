@@ -61,6 +61,21 @@
       "layout": "expanded",
       "fact": "sin-60-not-double-sin-30",
       "video": "sin-60-short"
+    },
+    "radian": {
+      "page": "/trigonometry/degrees-radians",
+      "anchor": "2",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2027-01-04"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "compact",
+      "fact": "rope-around-the-earth",
+      "video": "radian-short"
     }
   }
 }

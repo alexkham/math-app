@@ -1161,7 +1161,7 @@ const probabilityMethods = {
       tag: 'Strategy',
       meta: 'decision tree',
       category: 'strategy',
-      indexed: false,
+      indexed: true,
       seo: {
         title: 'Which Probability Rule Should I Use? (Decision Tree) | Learn Math Class',
         description: 'Choose the right probability rule from the wording: counting, complement, addition, multiplication for independent or dependent events, conditional or Bayes.',

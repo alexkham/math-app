@@ -1117,7 +1117,7 @@ $$(0, 0), \\quad (1, 1), \\quad (4, 2), \\quad (9, 3), \\quad (16, 4)$$]@`,
             >
               <FunctionAnalysis data={sqrtProfile} theme={{ title: '#06357A', curve: '#06357A', accent: '#2563EB', warm: '#0284C7', warmInk: '#0369A1' }} />
             </DiagramFrameV2>,
-            `The perfect squares are the easy points to plot because their roots are whole numbers, and their spacing shows the slowing rise: each step of $1$ in height needs a longer run along $x$, from $1$ to $3$ to $5$ to $7$.`,
+            `The perfect squares are the easy points to plot because their roots are whole numbers, and their spacing shows the slowing rise: each step of $1$ in height needs a longer run along $x$, from $1$ to $3$ to $5$ to $7$. The [square root visualizer](!/visual-tools/square-root) shows the same spacing as squares on a grid.`,
         ],
       },
       {

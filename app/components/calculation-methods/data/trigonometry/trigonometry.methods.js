@@ -172,6 +172,7 @@ const trigonometryMethods = {
             ],
           },
         ],
+        examplesAfter: 'Check any of these on the [unit circle calculator](!/visual-tools/unit-circle): type the angle in degrees and read all six values.',
         visual: {
           component: 'AngleExplorer',
           caption:

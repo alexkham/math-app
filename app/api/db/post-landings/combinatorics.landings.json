@@ -3,7 +3,7 @@
   "landings": {
     "simple-permutations": {
       "page": "/combinatorics/visual-tools/full-permutation",
-      "anchor": null,
+      "anchor": "deriving-n-step-by-step",
       "posts": [
         {
           "network": "facebook",
@@ -15,7 +15,39 @@
       "layout": "compact",
       "fact": null,
       "video": "simple-permutations-short",
-      "note": "The post links to the page top. The widget is right under the tool."
+      "note": "The Facebook post still links to the page top. Point it to this section after deploy."
+    },
+    "permutations-or-combinations": {
+      "page": "/combinatorics/combinations",
+      "anchor": "combinations",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2027-01-02"
+        }
+      ],
+      "widget": "MediaWidget",
+      "layout": "compact",
+      "fact": null,
+      "video": "permutations-vs-combinations-short",
+      "note": "The Facebook post still links to the page top. Point it to this section after deploy."
+    },
+    "partial-permutations": {
+      "page": "/combinatorics/visual-tools/partial-permutation",
+      "anchor": "deriving-p-n-r-step-by-step",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2027-01-03"
+        }
+      ],
+      "widget": "MediaWidget",
+      "layout": "compact",
+      "fact": null,
+      "video": "partial-permutations-short",
+      "note": "The Facebook post still links to the page top. Point it to this section after deploy."
     }
   }
 }

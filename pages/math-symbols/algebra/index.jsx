@@ -99,7 +99,7 @@ export async function getStaticProps() {
       link: "/math-symbols/arithmetic"
     },
     {
-      title: "Mathematical Keyboard",
+      title: "Math Keyboard",
       link: "/keyboard"
     },
   ];

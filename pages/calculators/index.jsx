@@ -1,5 +1,6 @@
 import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb'
 import React from 'react'
+import Head from 'next/head'
 import '../pages.css'
 import CardsGroup from '@/app/components/cards/CardsGroup'
 import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
@@ -214,6 +215,17 @@ const CustomProbability=()=>(
     ]
   return (
     <>
+    <Head>
+      <title>Free Online Math Calculators | Learn Math Class</title>
+      <meta name="description" content="Free online math calculators: roots, logarithms, exponents, percentages, modulo, factorials, fractions, statistics, trigonometry, probability, algebra and combinatorics." />
+      <link rel="canonical" href="https://www.learnmathclass.com/calculators" />
+      <meta property="og:title" content="Free Online Math Calculators | Learn Math Class" />
+      <meta property="og:description" content="Free online math calculators: roots, logarithms, exponents, percentages, modulo, factorials, fractions, statistics, trigonometry, probability, algebra and combinatorics." />
+      <meta property="og:url" content="https://www.learnmathclass.com/calculators" />
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content="Learn Math Class" />
+      <meta name="robots" content="index, follow" />
+    </Head>
     {/* <GenericNavbar/> */}
     <br/>
     <br/>

@@ -315,7 +315,7 @@ For $x \\geq 2$, both are non-negative: $f(x) = (x - 2) + (x + 1) = 2x - 1$.
 
 Check one point in each interval: $f(-2) = 4 + 1 = 5 = -2(-2) + 1$, $\\; f(0) = 2 + 1 = 3$, $\\; f(3) = 1 + 4 = 5 = 2(3) - 1$.]@
 
-The result is a [piecewise function](!/functions/piecewise#8). Every expression built from absolute values of linear terms becomes one this way.`,
+The result is a [piecewise function](!/functions/piecewise#8). Every expression built from absolute values of linear terms becomes one this way. The builder shows [absolute value as a piecewise function](!/functions/visual-tools/piecewise): two lines glued at the break.`,
   before: ``,
   after: ``,
   link: '',

@@ -114,7 +114,7 @@ for any whole number $k$. Coterminal angles have the same reference angle and th
 - **Mixing units.** $180 - \\theta$ only works when $\\theta$ is in degrees.
 - **Giving a quadrant to an angle on an axis.** $90^\\circ$ is in no quadrant.` },
     { id: "related-tools", title: "Related tools and lessons", demo: null, picture: null, caption: null,
-      content: `To turn an angle by hand and watch its reference angle, complement and coterminal partners, open the [Angle Explorer](!/trigonometry/visual-tools/angle-explorer). The theory is in the lesson on the [unit circle](!/trigonometry/unit-circle).
+      content: `To turn an angle by hand and watch its reference angle, complement and coterminal partners, open the [Angle Explorer](!/trigonometry/visual-tools/angle-explorer). The theory is in the lesson on the [unit circle](!/trigonometry/unit-circle). To drag a point and read all six values of its angle, use the [interactive unit circle](!/visual-tools/unit-circle).
 
 The six functions of an angle, built on its reference angle, come from the [Trigonometric Functions Calculator](!/trigonometry/calculators/trigonometric-functions-calculator). Complements and supplements: the [Complementary and Supplementary Angle Calculator](!/trigonometry/calculators/complementary-supplementary-angle-calculator).` },
   ]

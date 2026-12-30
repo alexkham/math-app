@@ -12,6 +12,12 @@
       "kind": "short",
       "title": "Square of a Trinomial: Why (a + b + c)² = a² + b² + c² + 2ab + 2ac + 2bc",
       "duration": "1:04"
+    },
+    "difference-of-squares-short": {
+      "youtube": "D2NwvAz4RFQ",
+      "kind": "short",
+      "title": "Difference of Squares: Why a² − b² = (a + b)(a − b)",
+      "duration": "0:58"
     }
   }
 }

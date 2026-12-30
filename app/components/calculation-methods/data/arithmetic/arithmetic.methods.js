@@ -209,7 +209,7 @@ const arithmeticMethods = {
       tag: 'Composite',
       meta: '4 steps · 3 examples',
       category: 'composite',
-      indexed: false,
+      indexed: true,
       seo: {
         title: 'How to Use the Order of Operations (PEMDAS) | Learn Math Class',
         description: 'Evaluate expressions in the right order: groups, powers, multiplication and division left to right, then addition and subtraction. Examples and mistakes.',
@@ -326,7 +326,7 @@ const arithmeticMethods = {
       tag: 'Composite',
       meta: '5 steps · 3 examples',
       category: 'composite',
-      indexed: false,
+      indexed: true,
       seo: {
         title: 'How to Find the Prime Factorization of a Number | Learn Math Class',
         description: 'Find the prime factorization of any number: divide out the smallest prime again and again, use divisibility rules, check by multiplying. Examples and mistakes.',
@@ -1958,7 +1958,7 @@ const arithmeticMethods = {
       tag: 'Applied',
       meta: '5 setup steps · 4 examples',
       category: 'applied',
-      indexed: false,
+      indexed: true,
       seo: {
         title: 'How to Solve Fraction Word Problems | Learn Math Class',
         description: 'Solve fraction word problems: find the whole, choose add, subtract, multiply or divide from the wording, handle parts of the rest. Recipes, distances, shares.',

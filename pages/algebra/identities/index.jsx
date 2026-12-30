@@ -424,7 +424,9 @@ A useful identity hidden in the cubic case is $a^3 + b^3 + c^3 - 3abc = (a+b+c)(
 
     obj5: {
       title: `Sums and Differences of Powers`,
-      content: `These identities run in the opposite direction to the binomial expansions in the sections above: they take a two-term expression and break it into factors. The two anchors are the [difference of squares](!/algebra/polynomials/factoring#6) and the [sum and difference of cubes](!/algebra/polynomials/factoring#8), but the pattern extends to every degree.
+      content: `@fact[square-beats-rectangle-same-perimeter]@
+
+These identities run in the opposite direction to the binomial expansions in the sections above: they take a two-term expression and break it into factors. The two anchors are the [difference of squares](!/algebra/polynomials/factoring#6) and the [sum and difference of cubes](!/algebra/polynomials/factoring#8), but the pattern extends to every degree.
 
 The difference of squares $a^2 - b^2 = (a+b)(a-b)$ is the most-used factoring identity in algebra, appearing constantly in simplification, rationalization, and solving equations.
 

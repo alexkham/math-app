@@ -1378,7 +1378,7 @@ const functionsMethods = {
       tag: 'Composite',
       meta: '5 steps · 3 examples',
       category: 'composite',
-      indexed: false,
+      indexed: true,
       seo: {
         title: 'How to Find the Asymptotes of a Function | Learn Math Class',
         description: 'Find vertical, horizontal and slant asymptotes: factor, cancel to find holes, set the denominator to zero, compare degrees. Rational examples and mistakes.',

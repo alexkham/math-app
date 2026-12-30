@@ -241,6 +241,22 @@ const functionsFacts = {
       tabs: [{"title":"Not every curve","content":"The circle $x^2 + y^2 = 4$ fails both ways. The vertical line $x = 0$ meets it at $(0, 2)$ and $(0, -2)$, and the horizontal line $y = 0$ meets it at $(2, 0)$ and $(-2, 0)$. So on the full circle neither variable is a function of the other."}],
       picture: {"component":"FunctionGraph","props":{"curves":[{"coeffs":[0,0,1],"inverse":true,"domain":[-2.6,2.6],"color":"blue"}],"x":[-1,6],"y":[-3,3],"vlines":[{"x":4,"label":"x = 4","color":"amber"}],"hlines":[{"y":1,"label":"y = 1","color":"green"}],"points":[{"at":[4,2],"label":"(4, 2)","color":"amber","below":true},{"at":[4,-2],"label":"(4, −2)","color":"amber"},{"at":[1,1],"label":"(1, 1)","color":"green","below":true}]},"caption":"The curve $x = y^2$. The vertical line meets it twice, the horizontal line once."},
     },
+    {
+      id: "different-transformations-same-graph",
+      name: "Different transformations can give the same graph",
+      group: "transformations",
+      category: "transformations",
+      bridges: [],
+      surprise: "A vertical stretch and a horizontal compression move the points in different directions, so the results should differ.",
+      explanation: "Take $f(x) = x^2$. A vertical stretch by $4$ gives $4x^2$. A horizontal compression by $2$ gives $f(2x) = (2x)^2 = 4x^2$, the same formula and the same graph. The points take different ways to get there: the stretch moves $(1, 1)$ up to $(1, 4)$, and the compression moves $(2, 4)$ left to $(1, 4)$.",
+      summary: "$4x^2 = (2x)^2$: one graph, two descriptions.",
+      builtOn: [{"label":"Transformation","url":"/functions/definitions#transformation"}],
+      similar: ["outside-vertical-inside-horizontal"],
+      lesson: {"url":"/functions/transformations#different-transformations-same-graph","label":"Transformations"},
+      tabs: [{"title":"Reading a formula from a graph","content":"In $a \\cdot f(b(x - h)) + k$ the numbers $a$, $b$, $h$, $k$ are not always unique. For $f(x) = x^2$ you can always take $b = 1$ and let $a$ do the work. That is why the vertex form $a(x - h)^2 + k$ has no $b$."},{"title":"Not for every function","content":"$2\\sin x$ reaches the height $2$, but $\\sin(bx)$ never goes above $1$. So for the sine, a vertical stretch by $2$ cannot be replaced by a horizontal compression."}],
+      picture: {"component":"FunctionGraph","props":{"curves":[{"coeffs":[0,0,1],"color":"gray","dashed":true},{"coeffs":[0,0,4],"color":"blue"}],"legend":[{"color":"gray","label":"x²","kind":"line","dashed":true},{"color":"blue","label":"4x²","kind":"line"}],"x":[-3,3],"y":[-1,6],"points":[{"at":[1,1],"label":"(1, 1)","color":"green","below":true},{"at":[2,4],"label":"(2, 4)","color":"amber","below":true},{"at":[1,4],"label":"(1, 4)","color":"blue"}]},"caption":"The green point moves up and the amber point moves left. Both land on $(1, 4)$."},
+      links: {"related":[{"url":"/functions/visual-tools/transformations","label":"Try it in the tool: a = 2.25 and b = 1.5 give the same graph","kicker":"Tool"}]},
+    },
   ],
 };
 

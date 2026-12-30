@@ -1820,7 +1820,7 @@ const limitsMethods = {
       tag: 'Composite',
       meta: '4 steps · 3 examples',
       category: 'composite',
-      indexed: false,
+      indexed: true,
       seo: {
         title: 'How to Write an Epsilon-Delta Proof of a Limit | Learn Math Class',
         description:

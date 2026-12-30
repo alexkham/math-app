@@ -655,3 +655,15 @@
   .copyButton:hover {
     background-color: #e5e7eb;
   }
+
+  /* per-result note under the formula box (fed by the page through `notes`) */
+  .stateNote {
+    margin-top: 0.6rem;
+    padding: 8px 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #1e3a5f;
+    background: #f0f6ff;
+    border-left: 3px solid #3b82f6;
+    border-radius: 4px;
+  }

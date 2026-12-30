@@ -6,6 +6,18 @@
       "kind": "short",
       "title": "Simple Permutations",
       "duration": "2:31"
+    },
+    "permutations-vs-combinations-short": {
+      "youtube": "7FEHvVK_SgI",
+      "kind": "short",
+      "title": "Permutations vs Combinations: Does Order Matter?",
+      "duration": "0:45"
+    },
+    "partial-permutations-short": {
+      "youtube": "hIVKTvAb-2g",
+      "kind": "short",
+      "title": "Partial Permutations",
+      "duration": "2:07"
     }
   }
 }

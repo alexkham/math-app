@@ -130,7 +130,7 @@ import { buildToolIndexData } from '../../app/components/page-components/visual-
 export async function getStaticProps(){
 
   const keyWords = [
-   
+    'math tables','common derivatives table','common integrals table','trigonometric identities table','special angles table','normal distribution table'
   ]
 
   // const faqQuestions = {
@@ -306,11 +306,11 @@ export async function getStaticProps(){
       // faqQuestions,
       // schemas,
       seoData: {
-        title: "Free Linear Algebra Visual Tools | Learn Math Class",
-        description: "Free linear algebra visualizers and calculators: matrix multiplication, Gaussian elimination, vector operations, and linear systems. Step-by-step and free.",
+        title: "Math Tables: Derivatives, Integrals, Limits, Identities | Learn Math Class",
+        description: "Free math reference tables: common derivatives, integrals and limits, algebra and trigonometric identities, special angles, logarithms, powers, primes and distribution tables.",
         keywords: keyWords.join(", "),
-        url: "/linear-algebra/visual-tools",
-        name: "Linear Algebra Visual Tools"
+        url: "/tables",
+        name: "Math Tables"
       },
     }
   }

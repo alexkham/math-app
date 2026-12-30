@@ -2583,7 +2583,9 @@ All orthogonal projection matrices share the same algebraic signature: $P^2 = P$
   },
   obj8: {
     title: `Shears`,
-    content: `A shear displaces each point in proportion to its distance from a fixed line or plane. The two $2 \\times 2$ shear matrices are:
+    content: `@fact[sheared-triangle-keeps-area]@
+
+A shear displaces each point in proportion to its distance from a fixed line or plane. The two $2 \\times 2$ shear matrices are:
 
 @academic[formula_callout:Shear Matrix
 $$\\text{Shear}_x = \\begin{pmatrix} 1 & k \\\\ 0 & 1 \\end{pmatrix}, \\qquad \\text{Shear}_y = \\begin{pmatrix} 1 & 0 \\\\ k & 1 \\end{pmatrix}$$

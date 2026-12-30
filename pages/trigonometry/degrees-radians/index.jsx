@@ -1369,10 +1369,13 @@ import FunctionGraph from '@/app/components/page-components/rules/pictures/Funct
 import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
 import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import { withFactWidgets } from '@/app/components/page-components/learning-widgets/fact-widget/placeFacts'
 
 export async function getStaticProps(){
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageTheorems } = await getPageRuleData('/trigonometry/degrees-radians')
+  const { getPageFactData } = await import('@/app/utils/getPageFacts.mjs')
+  const { pageFactData } = await getPageFactData('/trigonometry/degrees-radians')
 
   const keyWords=[
     'degrees and radians',
@@ -2515,6 +2518,7 @@ The distinction matters far beyond notation. [Arc length](!/trigonometry/degrees
    return {
       props:{
         pageTheorems,
+        pageFactData,
     formulaSummaryData,
     pitfallData,
     anglePairTree,
@@ -2541,7 +2545,9 @@ The distinction matters far beyond notation. [Arc length](!/trigonometry/degrees
 
 const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
 
-export default function DegreesRadiansPage({ pageTheorems,  formulaSummaryData, pitfallData,anglePairTree, seoData,sectionsContent , introContent, obj3Table, obj8Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+const FACT_COMPONENTS = {}
+
+export default function DegreesRadiansPage({ pageTheorems, pageFactData,  formulaSummaryData, pitfallData,anglePairTree, seoData,sectionsContent , introContent, obj3Table, obj8Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -2631,6 +2637,7 @@ $$\\theta = \\frac{s}{r}$$]@`,
         title:sectionsContent.obj2.title,
         link:sectionsContent.obj2.link,
         content:[
+          `@fact[rope-around-the-earth,layout:compact]@`,
           <ConceptIntro key={'obj2-intro'} data={conceptIntro} />,
         ]
     },
@@ -2894,6 +2901,8 @@ $$\\theta = \\frac{s}{r}$$]@`,
     },
 ]
 
+  const factSections = withFactWidgets(genericSections, pageFactData, FACT_COMPONENTS)
+
   return (
    <>
    <Head>
@@ -2948,7 +2957,7 @@ $$\\theta = \\frac{s}{r}$$]@`,
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Degrees and Radians</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={factSections}
     showSecondaryNav={true}
          secondaryNavMode="siblings"  // or "children"
          secondaryNavTitle="More in this Section"
@@ -2975,7 +2984,7 @@ $$\\theta = \\frac{s}{r}$$]@`,
      variant="light"
    />
    <br/>
-   <Sections sections={genericSections.slice(1)}/>
+   <Sections sections={factSections.slice(1)}/>
    <br/>
    <br/>
    <br/>

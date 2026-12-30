@@ -299,7 +299,7 @@ Click **Calculate** to keep the current root in the **Recent** strip, and **Rese
 
   obj2: {
     title: `Using Square Root Mode`,
-    content: `Click **Square** to take square roots. The radical sign shows no index, and the chips under the buttons offer the perfect squares from $4$ to $169$. A square root asks: what number multiplied by itself equals the radicand? For $\\sqrt{25}$ the answer is $5$, because $5 \\times 5 = 25$.
+    content: `Click **Square** to take square roots. The radical sign shows no index, and the chips under the buttons offer the perfect squares from $4$ to $169$. A square root asks: what number multiplied by itself equals the radicand? For $\\sqrt{25}$ the answer is $5$, because $5 \\times 5 = 25$. The [square root visualizer](!/visual-tools/square-root) draws that answer as the side of a square.
 
 Type $36$ and the result reads $6$ at once; the Result card adds the **Exact** form because $36$ is a perfect square. Type $50$ and the result is $\\sqrt{50} \\approx 7.0711$, with the **Simplified radical** form $5\\sqrt{2}$ below it. Click the $144$ chip for $\\sqrt{144} = 12$, and type $2$ for the famous $\\sqrt{2} \\approx 1.4142$, which the panel marks as irrational.
 

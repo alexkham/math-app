@@ -90,6 +90,21 @@
       "layout": "expanded",
       "fact": "repeating-nines-equal-one",
       "video": null
+    },
+    "difference-of-squares": {
+      "page": "/algebra/identities",
+      "anchor": "5",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2027-01-03"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "square-beats-rectangle-same-perimeter",
+      "video": "difference-of-squares-short"
     }
   }
 }

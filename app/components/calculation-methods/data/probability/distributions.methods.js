@@ -434,7 +434,7 @@ const distributionsMethods = {
       tag: 'Composite',
       meta: '4 steps · 3 examples',
       category: 'composite',
-      indexed: false,
+      indexed: true,
       seo: {
         title: 'How to Find a Hypergeometric Probability | Learn Math Class',
         description: 'Find hypergeometric probabilities for draws without replacement: name N, K, n and k, count with combinations, divide by all samples. Cards and lot examples.',
@@ -1286,7 +1286,7 @@ const distributionsMethods = {
       tag: 'Composite',
       meta: '4 steps · 3 examples',
       category: 'composite',
-      indexed: false,
+      indexed: true,
       seo: {
         title: 'How to Approximate a Binomial with a Poisson | Learn Math Class',
         description: 'Approximate a binomial by a Poisson: check n > 20 and p < 0.05, set lambda = np, use the Poisson PMF and compare with the exact value. Examples and mistakes.',
@@ -1410,7 +1410,7 @@ const distributionsMethods = {
       tag: 'Composite',
       meta: '5 steps · 3 examples',
       category: 'composite',
-      indexed: false,
+      indexed: true,
       seo: {
         title: 'How to Approximate a Binomial with a Normal | Learn Math Class',
         description: 'Approximate a binomial by a normal: check np and n(1-p), find the mean and SD, apply the continuity correction, standardize and read Phi. Examples and mistakes.',

@@ -193,6 +193,21 @@ const probabilityFacts = {
       tabs: [{"title":"Where it comes from","content":"Stand $1$ m from a very long wall and point a laser at it in a random direction. The position of the spot, measured from the point nearest to you, has a Cauchy distribution. About $6\\%$ of the spots land more than $10$ m away. Take the average position of $1000$ spots: it is also more than $10$ m away about $6\\%$ of the time."}],
       links: {"related":[{"url":"/probability/central-limit-theorem#6","label":"When the theorem applies","kicker":"On this page"},{"url":"/probability/large-numbers-law","label":"Law of large numbers","kicker":"Lesson"}]},
     },
+    {
+      id: "three-coins-all-same-quarter",
+      name: "Three coins all land the same way with probability $\\frac{1}{4}$, not $\\frac{1}{2}$",
+      group: "combinatorics",
+      category: "combinatorics",
+      bridges: [],
+      surprise: "Two of the three coins always match. The third is heads or tails with equal chance, so it seems to match them half of the time.",
+      explanation: "Count the $2^3 = 8$ equally likely sequences. Only HHH and TTT have all three the same, so the probability is $\\frac{2}{8} = \\frac{1}{4}$. The mistake is in the words \"the third coin\". It is not a coin chosen in advance. In HHT, HTH and THH it is a different coin each time, and it is always the one that does not match.",
+      summary: "$2$ of the $8$ sequences, HHH and TTT, have all three the same.",
+      builtOn: [{"label":"Sample space","url":"/probability/definitions#sample_space"}],
+      similar: ["shared-birthday-23-people"],
+      lesson: {"url":"/probability/combinatorics#three-coins-all-same-quarter","label":"Combinatorics"},
+      tabs: [{"title":"HHH or THH first?","content":"Toss one coin again and again until HHH or THH appears. Which one comes first? THH does, with probability $\\frac{7}{8}$. HHH can win only if the first three tosses are all heads, which has probability $\\frac{1}{8}$. In every other case there is a tail before the first HHH, and that tail with the next two heads makes THH."}],
+      links: {"related":[{"url":"/probability/visual-tools/coin-toss","label":"See all outcomes in the coin toss tool","kicker":"Tool"},{"url":"/probability/models/coin-toss","label":"The coin toss model","kicker":"Lesson"}]},
+    },
   ],
 };
 

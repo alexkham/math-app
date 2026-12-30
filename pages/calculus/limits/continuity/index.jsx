@@ -1309,7 +1309,7 @@ export default function ContinuityPage({ pageTheorems,  pitfallData,ivtConverse,
         content:[
           sectionsContent.obj6.content,
                   <div key={'unit-jump'} dangerouslySetInnerHTML={{ __html: demoUnits.jump }} />,
-          `Jumps are the natural discontinuities of piecewise definitions and of the floor and ceiling functions.`,
+          `Jumps are the natural discontinuities of piecewise definitions and of the floor and ceiling functions. Open a jump and close it again in the [piecewise function builder](!/functions/visual-tools/piecewise).`,
         ]
     },
     {

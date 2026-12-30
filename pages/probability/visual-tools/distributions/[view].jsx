@@ -347,7 +347,7 @@ export async function getStaticProps({ params }) {
       componentName: 'BinomialDistributionExplorer',
       title: 'Binomial Distribution Calculator | Interactive Explorer | Learn Math Class',
       description: 'Calculate binomial probabilities for n trials with success probability p. Interactive tool with PMF/CDF visualization, parameter controls, and step-by-step probability calculations.',
-      h1Title: 'Binomial Distribution Explorer',
+      h1Title: 'Binomial Distribution Calculator',
       url: '/probability/visual-tools/distributions/binomial',
       svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="13" r="4" fill="#85B7EB" stroke="#185FA5" stroke-width="1"/><circle cx="31" cy="13" r="4" fill="none" stroke="#B5D4F4" stroke-width="1.2"/><rect x="14" y="56" width="7" height="6" fill="#85B7EB" fill-opacity="0.75" stroke="#185FA5" stroke-width="0.8"/><rect x="22" y="46" width="7" height="16" fill="#85B7EB" fill-opacity="0.75" stroke="#185FA5" stroke-width="0.8"/><rect x="30" y="32" width="7" height="30" fill="#85B7EB" fill-opacity="0.75" stroke="#185FA5" stroke-width="0.8"/><rect x="38" y="24" width="7" height="38" fill="#85B7EB" fill-opacity="0.75" stroke="#185FA5" stroke-width="0.8"/><rect x="46" y="32" width="7" height="30" fill="#85B7EB" fill-opacity="0.75" stroke="#185FA5" stroke-width="0.8"/><rect x="54" y="46" width="7" height="16" fill="#85B7EB" fill-opacity="0.75" stroke="#185FA5" stroke-width="0.8"/><rect x="62" y="56" width="7" height="6" fill="#85B7EB" fill-opacity="0.75" stroke="#185FA5" stroke-width="0.8"/><line x1="10" y1="62" x2="74" y2="62" stroke="#B5D4F4" stroke-width="1.1"/></svg>`,
       category: 'Distributions',
@@ -494,7 +494,11 @@ For large n and small p, the **Poisson distribution** approximates the binomial 
 
 [Poisson Distribution Calculator](!/probability/visual-tools/distributions/poisson) - Rare event modeling
 
-**Probability Theory Fundamentals** - Core concepts and definitions`,
+**Probability Theory Fundamentals** - Core concepts and definitions
+
+[Discrete Distributions Calculators](!/probability/calculators/discrete-distributions) - One probability at a time, without the chart
+
+[Binomial Distribution Table](!/tables/binomial-distribution) - Ready values for common n and p`,
     before: '',
     after: '',
     link: ''
@@ -744,7 +748,7 @@ schemas: {
       componentName: 'GeometricDistributionExplorer',
       title: 'Geometric Distribution Calculator | First Success Probability | Learn Math Class',
       description: 'Calculate geometric probabilities for trials until first success. Interactive calculator with memoryless property visualization, PMF/CDF charts, and comprehensive probability tools.',
-      h1Title: 'Geometric Distribution Explorer',
+      h1Title: 'Geometric Distribution Calculator',
       url: '/probability/visual-tools/distributions/geometric',
       svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="22" width="7" height="40" fill="#97C459" stroke="#27500A" stroke-width="1.4"/><rect x="22" y="36" width="7" height="26" fill="#97C459" fill-opacity="0.6" stroke="#3B6D11" stroke-width="0.8"/><rect x="30" y="45" width="7" height="17" fill="#97C459" fill-opacity="0.6" stroke="#3B6D11" stroke-width="0.8"/><rect x="38" y="51" width="7" height="11" fill="#97C459" fill-opacity="0.6" stroke="#3B6D11" stroke-width="0.8"/><rect x="46" y="55" width="7" height="7" fill="#97C459" fill-opacity="0.6" stroke="#3B6D11" stroke-width="0.8"/><rect x="54" y="58" width="7" height="4" fill="#97C459" fill-opacity="0.6" stroke="#3B6D11" stroke-width="0.8"/><rect x="62" y="59" width="7" height="3" fill="#97C459" fill-opacity="0.6" stroke="#3B6D11" stroke-width="0.8"/><line x1="10" y1="62" x2="74" y2="62" stroke="#B5D4F4" stroke-width="1.1"/><text x="17.5" y="17" font-family="Georgia,serif" font-size="7" fill="#C0DD97" text-anchor="middle" font-style="italic">1st</text></svg>`,
       category: 'Distributions',
@@ -891,7 +895,9 @@ The **exponential distribution** is the continuous version of the geometric, mod
 
 [Exponential Distribution Calculator](!/probability/visual-tools/distributions/exponential) - Continuous waiting times
 
-[Discrete Probability Distributions](!/probability/visual-tools/probability-function/discrete) - Overview and comparisons`,
+[Discrete Probability Distributions](!/probability/visual-tools/probability-function/discrete) - Overview and comparisons
+
+[Discrete Distributions Calculators](!/probability/calculators/discrete-distributions) - One probability at a time, without the chart`,
     before: '',
     after: '',
     link: ''
@@ -1141,7 +1147,7 @@ schemas: {
       componentName: 'NegativeBinomialDistributionExplorer',
       title: 'Negative Binomial Calculator | Trials Until r Successes | Learn Math Class',
       description: 'Calculate negative binomial probabilities for trials needed to achieve r successes. Interactive tool with PMF/CDF visualization and comprehensive probability calculations.',
-      h1Title: 'Negative Binomial Distribution Explorer',
+      h1Title: 'Negative Binomial Distribution Calculator',
       url: '/probability/visual-tools/distributions/negative-binomial',
       svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="13" r="3.4" fill="#AFA9EC" stroke="#3C3489" stroke-width="1"/><circle cx="25" cy="13" r="3.4" fill="#AFA9EC" stroke="#3C3489" stroke-width="1"/><circle cx="34" cy="13" r="3.4" fill="#AFA9EC" stroke="#3C3489" stroke-width="1"/><text x="43" y="16" font-family="Georgia,serif" font-size="7" fill="#CECBF6" font-style="italic">r = 3</text><rect x="14" y="58" width="7" height="4" fill="#AFA9EC" fill-opacity="0.7" stroke="#534AB7" stroke-width="0.8"/><rect x="22" y="50" width="7" height="12" fill="#AFA9EC" fill-opacity="0.7" stroke="#534AB7" stroke-width="0.8"/><rect x="30" y="38" width="7" height="24" fill="#AFA9EC" fill-opacity="0.7" stroke="#534AB7" stroke-width="0.8"/><rect x="38" y="28" width="7" height="34" fill="#AFA9EC" fill-opacity="0.7" stroke="#534AB7" stroke-width="0.8"/><rect x="46" y="30" width="7" height="32" fill="#AFA9EC" fill-opacity="0.7" stroke="#534AB7" stroke-width="0.8"/><rect x="54" y="40" width="7" height="22" fill="#AFA9EC" fill-opacity="0.7" stroke="#534AB7" stroke-width="0.8"/><rect x="62" y="50" width="7" height="12" fill="#AFA9EC" fill-opacity="0.7" stroke="#534AB7" stroke-width="0.8"/><line x1="10" y1="62" x2="74" y2="62" stroke="#B5D4F4" stroke-width="1.1"/></svg>`,
       category: 'Distributions',
@@ -1290,7 +1296,9 @@ The **Poisson distribution** assumes mean equals variance, but negative binomial
 
 [Poisson Distribution Calculator](!/probability/visual-tools/distributions/poisson) - Rare [events](!/probability/events) with equidispersion
 
-**Probability Distribution Comparison** - When to use each distribution`,
+**Probability Distribution Comparison** - When to use each distribution
+
+[Discrete Distributions Calculators](!/probability/calculators/discrete-distributions) - One probability at a time, without the chart`,
     before: '',
     after: '',
     link: ''
@@ -1689,7 +1697,11 @@ The **normal distribution** approximates Poisson for large λ (typically λ ≥ 
 
 [Normal Distribution Calculator](!/probability/visual-tools/distributions/normal) - Large λ approximation
 
-**Negative Binomial Calculator** - Overdispersed count data`,
+**Negative Binomial Calculator** - Overdispersed count data
+
+[Discrete Distributions Calculators](!/probability/calculators/discrete-distributions) - One probability at a time, without the chart
+
+[Poisson Distribution Table](!/tables/poisson-distribution) - Ready values for common rates`,
     before: '',
     after: '',
     link: ''
@@ -1939,7 +1951,7 @@ schemas: {
       componentName: 'HypergeometricDistributionExplorer',
       title: 'Hypergeometric Distribution Calculator | Sampling Without Replacement | Learn Math Class',
       description: 'Calculate hypergeometric probabilities for sampling without replacement from finite populations. Interactive N, K, n parameter controls with comprehensive probability calculations.',
-      h1Title: 'Hypergeometric Distribution Explorer',
+      h1Title: 'Hypergeometric Distribution Calculator',
       url: '/probability/visual-tools/distributions/hypergeometric',
       svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><path d="M 12 16 L 12 32 Q 12 40 20 40 L 30 40 Q 38 40 38 32 L 38 16 Z" fill="#E6F1FB" fill-opacity="0.9" stroke="#185FA5" stroke-width="1.3"/><circle cx="19" cy="26" r="3.2" fill="#85B7EB" stroke="#0C447C" stroke-width="0.9"/><circle cx="28" cy="26" r="3.2" fill="#ED93B1" stroke="#72243E" stroke-width="0.9"/><circle cx="23" cy="34" r="3.2" fill="#85B7EB" stroke="#0C447C" stroke-width="0.9"/><circle cx="32" cy="34" r="3.2" fill="#ED93B1" stroke="#72243E" stroke-width="0.9"/><path d="M 42 26 L 52 26 M 50 24 L 52 26 L 50 28" fill="none" stroke="#B5D4F4" stroke-width="1.2"/><text x="58" y="22" font-family="Georgia,serif" font-size="6.5" fill="#B5D4F4" text-anchor="middle">no</text><text x="58" y="30" font-family="Georgia,serif" font-size="6.5" fill="#B5D4F4" text-anchor="middle">repl.</text><rect x="20" y="52" width="9" height="10" fill="#ED93B1" fill-opacity="0.7" stroke="#72243E" stroke-width="0.8"/><rect x="31" y="44" width="9" height="18" fill="#ED93B1" fill-opacity="0.7" stroke="#72243E" stroke-width="0.8"/><rect x="42" y="48" width="9" height="14" fill="#ED93B1" fill-opacity="0.7" stroke="#72243E" stroke-width="0.8"/><rect x="53" y="56" width="9" height="6" fill="#ED93B1" fill-opacity="0.7" stroke="#72243E" stroke-width="0.8"/><line x1="14" y1="62" x2="70" y2="62" stroke="#B5D4F4" stroke-width="1.1"/></svg>`,
       category: 'Distributions',
@@ -2086,7 +2098,9 @@ In **quality control**, hypergeometric models acceptance sampling where you insp
 
 [Discrete Probability Distributions](!/probability/visual-tools/probability-function/discrete) - The hypergeometric PMF beside the other discrete families, same axes, same scale.
 
-[Discrete CDF Explorer](!/probability/visual-tools/cdf/discrete) - The running total of the hypergeometric probabilities, one step per possible count.`,
+[Discrete CDF Explorer](!/probability/visual-tools/cdf/discrete) - The running total of the hypergeometric probabilities, one step per possible count.
+
+[Discrete Distributions Calculators](!/probability/calculators/discrete-distributions) - One probability at a time, without the chart`,
     before: '',
     after: '',
     link: ''
@@ -3137,7 +3151,7 @@ schemas: {
       componentName: 'ExponentialDistributionExplorer',
       title: 'Exponential Distribution Calculator | Waiting Time Calculator | Learn Math Class',
       description: 'Calculate exponential distribution probabilities for time between events. Interactive λ parameter control with PDF/CDF visualization and memoryless property demonstration.',
-      h1Title: 'Exponential Distribution Explorer',
+      h1Title: 'Exponential Distribution Calculator',
       url: '/probability/visual-tools/distributions/exponential',
       svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><path d="M 16 18 C 24 44, 34 56, 50 60 C 58 61.5, 64 62, 70 62 L 16 62 Z" fill="#97C459" fill-opacity="0.35"/><path d="M 16 18 C 24 44, 34 56, 50 60 C 58 61.5, 64 62, 70 62" fill="none" stroke="#97C459" stroke-width="2"/><line x1="16" y1="12" x2="16" y2="66" stroke="#B5D4F4" stroke-width="1.1"/><line x1="10" y1="62" x2="74" y2="62" stroke="#B5D4F4" stroke-width="1.1"/><text x="52" y="34" font-family="Georgia,serif" font-size="7.5" fill="#C0DD97" text-anchor="middle" font-style="italic">&#955;e</text></svg>`,
       category: 'Distributions',
@@ -3284,7 +3298,9 @@ The **geometric distribution** is the discrete analog, counting trials until fir
 
 [Continuous CDF Visualizer](!/probability/visual-tools/cdf/continuous) - The cumulative curve 1 - e^(-lambda x) and the survival probability above it.
 
-[Markov Inequality Visualizer](!/probability/visual-tools/inequalities/markov) - The mean-only bound compared with the true exponential tail.`,
+[Markov Inequality Visualizer](!/probability/visual-tools/inequalities/markov) - The mean-only bound compared with the true exponential tail.
+
+[Continuous Distributions Calculators](!/probability/calculators/continuous-distributions) - One probability at a time, without the chart`,
     before: '',
     after: '',
     link: ''

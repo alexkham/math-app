@@ -1755,7 +1755,7 @@ Each term $P(A | Bᵢ)·P(Bᵢ)$ is actually $P(A ∩ Bᵢ)$ by the chain rule. 
 • Chain rule: multiply down a single branch of the probability tree
 • Total probability: add across multiple branches
 
-In a probability tree, you multiply along each path (chain rule) to get that path's probability. Then you add across paths (total probability) to get the overall probability of the endpoint.
+In a probability tree, you multiply along each path (chain rule) to get that path's probability. Then you add across paths (total probability) to get the overall probability of the endpoint. Set the branch probabilities yourself in the [probability tree diagram maker](!/probability/visual-tools/conditional-probability/tree-diagram) and watch both steps.
 
 **Why both matter:**
 

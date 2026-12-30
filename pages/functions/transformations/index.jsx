@@ -2543,7 +2543,9 @@ Across the six basic transformations covered in the sections above, a single pat
 
   obj9: {
     title: `Combining Transformations`,
-    content: `Multiple transformations can act together. The general form
+    content: `@fact[different-transformations-same-graph]@
+
+Multiple transformations can act together. The general form
 
 @academic[formula_callout:General Transformation
 $$g(x) = a \\cdot f(b(x - h)) + k$$

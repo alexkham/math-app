@@ -1,8 +1,14 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { processContent } from '@/app/utils/contentProcessor';
 import styles from './PropositionTreeBuilder.module.css';
 
-const PropositionTreeBuilder = () => {
+// `notes` is optional: { empty, error, tautology, contradiction, contingent }.
+// One note is shown under the formula box, picked by the current result.
+// Without it the tool renders exactly as before.
+const PropositionTreeBuilder = ({ notes = null }) => {
+  // this copy's own input box: several copies of the tool can be on one page (the demos)
+  const inputRef = useRef(null);
   const [proposition, setProposition] = useState('(P → Q) ∧ (¬P ∨ Q)');
   const [history, setHistory] = useState(['(P → Q) ∧ (¬P ∨ Q)']);
   const [historyIndex, setHistoryIndex] = useState(0);
@@ -273,7 +279,8 @@ const PropositionTreeBuilder = () => {
       return outputQueue[0];
     } catch (error) {
       setIsValid(false);
-      setErrorMessage(error.message);
+      // a connective with a missing part surfaces as an internal TypeError: say it in plain words
+      setErrorMessage(error instanceof TypeError ? 'Incomplete formula: a connective is missing one of its parts' : error.message);
       return null;
     }
   };
@@ -409,7 +416,7 @@ const PropositionTreeBuilder = () => {
   // Handle character insertion
   const handleCharacterClick = (char) => {
     // Get cursor position
-    const inputElement = document.getElementById('propositionInput');
+    const inputElement = inputRef.current;
     if (!inputElement) {
       // If input element not found, append to end (fallback)
       const newValue = proposition + char;
@@ -482,6 +489,15 @@ const PropositionTreeBuilder = () => {
     return truthTable.rows.every(row => row.result === false);
   };
   
+  // Which note of the `notes` prop fits the current result
+  const stateKey = proposition.trim() === '' ? 'empty'
+    : !isValid ? 'error'
+    : !truthTable || !truthTable.rows ? null
+    : isTautology() ? 'tautology'
+    : isContradiction() ? 'contradiction'
+    : 'contingent';
+  const stateNote = notes && stateKey ? notes[stateKey] : null;
+
   // Analyze on proposition change
   useEffect(() => {
     analyzeProposition();
@@ -494,6 +510,7 @@ const PropositionTreeBuilder = () => {
           <div className={styles.inputContainer}>
             <input
               id="propositionInput"
+              ref={inputRef}
               type="text"
               value={proposition}
               onChange={handleInputChange}
@@ -581,6 +598,9 @@ const PropositionTreeBuilder = () => {
           <div className={styles.errorMessage}>
             Error: {errorMessage}
           </div>
+        )}
+        {stateNote && (
+          <div className={styles.stateNote}>{processContent(stateNote)}</div>
         )}
       </div>
       

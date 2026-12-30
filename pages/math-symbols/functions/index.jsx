@@ -91,7 +91,7 @@ export async function getStaticProps() {
       link: "/math-symbols/complex-numbers"
     },
     {
-      title: "Mathematical Keyboard",
+      title: "Math Keyboard",
       link: "/keyboard"
     },
   ];

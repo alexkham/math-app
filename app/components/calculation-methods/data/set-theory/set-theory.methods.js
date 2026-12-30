@@ -939,7 +939,7 @@ const setTheoryMethods = {
       tag: 'Composite',
       meta: '4 steps · 3 examples',
       category: 'composite',
-      indexed: false,
+      indexed: true,
       seo: {
         title: 'How to Find a Cartesian Product of Sets | Learn Math Class',
         description: 'Find the Cartesian product of two sets: fix the order, pair each element of A with every element of B, list the ordered pairs, count |A| times |B|. Examples.',

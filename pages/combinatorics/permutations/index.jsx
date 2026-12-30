@@ -2175,6 +2175,8 @@ When applied to full permutations, apparently $r=n$ (because we use all the item
 
 The factorial soon outgrows every everyday quantity. Each new item multiplies the count by a larger number than the item before it did, so $n!$ eventually overtakes $2^n$, $10^n$ and any other fixed number raised to the power $n$. Already $13! = 6{,}227{,}020{,}800$ is more than six billion, and $20!$ has $19$ digits. Most pocket calculators give up at $70!$, the first factorial above $10^{100}$, because they show only two digits for the power of ten.
 
+To see where the product comes from, build every arrangement of up to six items, one position at a time, in the [permutations visualizer](!/combinatorics/permutations/permutations-visualizer).
+
       `,
       between:`
      **Full Permutation — Examples**:

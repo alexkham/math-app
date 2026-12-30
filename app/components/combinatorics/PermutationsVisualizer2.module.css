@@ -1,12 +1,16 @@
 .card {
     width: 100%;
-    max-width: 1000px;
+    /* was 1000px: the step table ran out of the card on the right */
+    max-width: 1180px;
     margin: 0 auto;
     background-color: #ffffff;
     border-radius: 8px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     font-family: Arial, sans-serif;
     min-height: 900px;
+    /* keep the switch, the rows and the table off the card edge */
+    padding: 0 16px 16px;
+    box-sizing: border-box;
   }
   
   .cardHeader {
@@ -47,6 +51,19 @@
     border-radius: 4px;
   }
   
+  /* per-state note under the number box (fed by the page through `notes`) */
+  .stateNote {
+    max-width: 620px;
+    margin: 0 auto 16px;
+    padding: 8px 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #1e3a5f;
+    background: #f0f6ff;
+    border-left: 3px solid #3b82f6;
+    border-radius: 4px;
+    text-align: left;
+  }
   .ballsContainer {
     display: flex;
     justify-content: center;

@@ -1513,7 +1513,7 @@ Here every outcome uses all three steps: a meal has one main, one drink and one 
 
 The rule requires that the number of options at each step not depend on the choices made at earlier steps. When the option count at a later step shifts based on earlier choices, the multiplication rule does not apply directly and the count must be broken down further — usually by splitting into cases via the addition rule.
  
-The multiplication rule is the engine behind every [permutation](!/combinatorics/permutations) formula. Arranging $n$ distinct items in a line uses the rule with decreasing counts at each step: $n$ choices for the first position AND $(n-1)$ for the second AND $(n-2)$ for the third, down to $1$, yielding $n!$ total arrangements. [Combinations](!/combinatorics/combinations) build on the same product, with a division step to remove the ordering.
+The multiplication rule is the engine behind every [permutation](!/combinatorics/permutations) formula. Arranging $n$ distinct items in a line uses the rule with decreasing counts at each step: $n$ choices for the first position AND $(n-1)$ for the second AND $(n-2)$ for the third, down to $1$, yielding $n!$ total arrangements. The [permutations visualizer](!/combinatorics/permutations/permutations-visualizer) runs exactly this count, one position per step. [Combinations](!/combinatorics/combinations) build on the same product, with a division step to remove the ordering.
 `,
     before: ``,
     between: ``,

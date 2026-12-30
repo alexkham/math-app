@@ -714,7 +714,7 @@ For the full theory of limits and continuity, see the **continuity** page.`,
 
     obj11: {
       title: `The Absolute Value Preset`,
-      content: `The gallery's opening preset builds $|x|$ from two linear pieces: $-x$ on $[-5, 0)$ and $x$ on $[0, 5]$ — the standard first example of a piecewise definition.`,
+      content: `The gallery's opening preset builds $|x|$ from two linear pieces: $-x$ on $[-5, 0)$ and $x$ on $[0, 5]$ — the standard first example of a piecewise definition. The lesson on [absolute value](!/algebra/absolute-value) derives the two pieces.`,
       before: ``,
       after: `The seam at $x = 0$ is where the [verdict](!#the-verdict) earns its keep: the left piece approaches $0$, the right piece starts at $0$, and the value belongs to the right piece — left limit, right limit, and value all agree, so the verdict is **continuous**. A filled dot swallows the open circle at the joint.
 

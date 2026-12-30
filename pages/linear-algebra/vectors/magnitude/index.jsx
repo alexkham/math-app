@@ -805,6 +805,7 @@ import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import IntroSection from '@/app/components/page-components/section/IntroContentSection'
 import Sections from '@/app/components/page-components/section/Sections'
 import SectionTableOfContents from '@/app/components/page-components/section/SectionTableofContents'
+import MediaWidget from '@/app/components/page-components/learning-widgets/media-widget/MediaWidget'
 import '../../../pages.css'
 import Head from 'next/head'
 import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
@@ -844,6 +845,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getVideos } = await import('@/app/utils/getVideos.mjs')
+  const pageVideos = getVideos('linear-algebra', ['vector-length-short'])
 const keyWords = [
   "vector magnitude",
   "magnitude of a vector",
@@ -1644,6 +1647,7 @@ $$\\hat{\\mathbf{v}} = \\frac{\\mathbf{v}}{3} = \\left(\\frac{1}{3}, \\frac{2}{3
 
    return {
   props: {
+    pageVideos,
     normalizationSteps,
     formulaSummaryData,
     pitfallData,
@@ -1665,7 +1669,7 @@ $$\\hat{\\mathbf{v}} = \\frac{\\mathbf{v}}{3} = \\left(\\frac{1}{3}, \\frac{2}{3
   }
 }
    }
-export default function VectorMagnitudePage({ normalizationSteps, formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, normProperties, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+export default function VectorMagnitudePage({ pageVideos, normalizationSteps, formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, normProperties, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1741,12 +1745,33 @@ Taking the root of each square separately, $\\sqrt{3^2} + \\sqrt{(-4)^2} = 3 + 4
     ],
   }
 
+  // Landing block for the vector length post (app/api/db/post-landings/linear-algebra.landings.json).
+  const vectorLengthWidget = (
+    <MediaWidget
+      key={'vector-length'}
+      id="vector-length"
+      layout="compact"
+      title="How long is a vector?"
+      media={pageVideos['vector-length-short'] || null}
+      labels={{ notes: 'Details' }}
+      sections={[
+        { style: 'idea', title: 'Comparing lengths needs no root', content: 'Which is longer, $(4, 7)$ or $(1, 8)$? Compare the squares: $16 + 49 = 65$ and $1 + 64 = 65$. They are equal, so both vectors have the same length, and no root was needed. Computer games use the same shortcut. To check whether a target is within $9$ units, they check whether $x^2 + y^2 \\leq 81$.' },
+        { style: 'try', content: 'How many vectors $(x, y)$ with whole-number entries have length $5$? Entries can be negative or zero.', answer: 'Twelve. We need $x^2 + y^2 = 25$. The numbers $3$ and $4$, in both orders and with all signs, give $8$ vectors: $(\\pm 3, \\pm 4)$ and $(\\pm 4, \\pm 3)$. The numbers $5$ and $0$ give $4$ more: $(\\pm 5, 0)$ and $(0, \\pm 5)$.' },
+      ]}
+      links={{ related: [
+        { url: '#4', label: 'Distance between two vectors', kicker: 'On this page' },
+        { url: '/linear-algebra/visual-tools/vector-magnitude', label: 'See how the formula is built in the tool', kicker: 'Tool' },
+      ] }}
+    />
+  )
+
   const genericSections=[
     {
         id:'1',
         title:sectionsContent.obj1.title,
         link:sectionsContent.obj1.link,
         content:[
+          vectorLengthWidget,
           <ConceptIntro key={'obj1-intro'} data={conceptIntro} />,
         ]
     },

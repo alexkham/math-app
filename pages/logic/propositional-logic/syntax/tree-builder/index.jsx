@@ -161,10 +161,17 @@ import ScrollUpButton from '@/app/components/scroll-up-button/ScrollUpButton'
 import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
 import Sections from '@/app/components/page-components/section/Sections'
 import SectionTableOfContents from '@/app/components/page-components/section/SectionTableofContents'
+import ExplanationDetails from '@/app/components/ExplanationDetails'
+import ToolDemoPlayer from '@/app/components/demo-player/ToolDemoPlayer'
+import demoUnitFrame from '@/app/components/demo-unit/demoUnitFrame'
+import propositionTreeDiagrams from '@/app/components/logic-calculator/proposition-tree/propositionTreeDiagrams'
+import { processContent } from '@/app/utils/contentProcessor'
 
 export async function getStaticProps() {
 
   const keyWords = [
+    'logic syntax tree builder',
+    'syntax tree generator logic',
     'proposition analyzer',
     'syntax tree builder',
     'propositional logic tool',
@@ -368,6 +375,12 @@ How to check: look at the root of the syntax tree. For $P \\to (Q \\to R)$ the r
 
 **[Logical equivalence](!/logic/propositional-logic/semantics/equivalences)** can be tested by entering two expressions connected with the biconditional operator and checking whether the result is a tautology.
 
+**[Laws of propositional logic](!/logic/propositional-logic/laws)** such as De Morgan's laws and distribution rewrite a formula without changing its truth table. Enter both sides of a law here to see two different trees with the same last column.
+
+**[Normal forms](!/logic/propositional-logic/syntax/normal-forms)** are the two standard shapes, conjunctive and disjunctive, that every formula can be rewritten into. Their trees are flat: one connective on top, the other below it.
+
+**[Logic definitions](!/logic/definitions)** lists the terms used on this page, from well-formed formula to main connective.
+
 **Digital logic design** uses the same connectives to model logic gates. AND, OR, NOT, and XOR gates correspond directly to the operators available in this tool, making it useful for verifying simple circuit behavior.`,
       before: ``,
       after: ``,
@@ -380,8 +393,8 @@ How to check: look at the root of the syntax tree. For $P \\to (Q \\to R)$ the r
     webApplication: {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      "name": "Proposition Analyzer & Tree Builder",
-      "description": "Build and analyze propositional logic syntax trees with an interactive parser. Generate truth tables, check tautologies, and visualize logical structure.",
+      "name": "Logic Syntax Tree Builder & Truth Table Generator",
+      "description": "Type a propositional logic formula and get its syntax tree and full truth table at once. Shows if it is a tautology, a contradiction or contingent. Free.",
       "url": "https://www.learnmathclass.com/logic/propositional-logic/syntax/tree-builder",
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "Any",
@@ -436,23 +449,172 @@ How to check: look at the root of the syntax tree. For $P \\to (Q \\to R)$ the r
         {
           "@type": "ListItem",
           "position": 4,
-          "name": "Proposition Analyzer & Tree Builder",
+          "name": "Logic Syntax Tree Builder",
           "item": "https://www.learnmathclass.com/logic/propositional-logic/syntax/tree-builder"
         }
       ]
     },
   }
 
+  // ── How-to block: one instruction per control, in screen order. Each ends
+  //    with an anchor link to its usage section (how-to mesh).
+  const instructions = [
+    'Type a formula in the box, with capital letters for the variables. The tree and the table are rebuilt on every keystroke. [Learn more about getting started](!#1)',
+    'Use the three small buttons beside the box to copy the formula, undo the last change or clear the box. **Analyze** rebuilds the result. [Learn more about the input controls](!#6)',
+    'Click the keys on the right to insert a letter or a connective at the cursor: and, or, implies, if and only if, exclusive or, not, and the two parentheses. [Learn more about the on-screen keyboard](!#2)',
+    'Read the blue note under the box. It names the kind of formula you entered. [Learn more about the note](!#the-note-under-the-formula)',
+    'Read the syntax tree from the top down. The top box is the whole formula, and each box splits into the parts its main connective joins. [Learn more about the syntax tree](!#3)',
+    'Read the truth table on the right: one row for each assignment of true and false to the variables, with the value of the formula in the last column. [Learn more about the truth table](!#4)',
+    'Check the badge beside the words Truth Table: Tautology, Contradiction or Contingent. [Learn more about the three classes](!#5)',
+    'If a red message appears under the box, the formula is not well formed and no tree is drawn. [Learn more about errors](!#9)',
+  ];
+
+  // ── Per-result notes shown in the tool, under the formula box (prop `notes`).
+  const notes = {
+    empty: 'The box is empty. Type a formula such as P → Q, or click the keys on the right. [Learn more about getting started](!#1) · [The on-screen keyboard](!#2)',
+    error: 'This is not a well-formed formula yet, so there is no tree and no table. [Learn more about errors](!#9) · [Connectives and precedence](!#8)',
+    tautology: 'A tautology: the last column of the table is true in every row. [Learn more about a tautology](!#a-tautology) · [The three classes](!#5)',
+    contradiction: 'A contradiction: the last column of the table is false in every row. [Learn more about a contradiction](!#a-contradiction) · [The three classes](!#5)',
+    contingent: 'A contingent formula: true in some rows of the table and false in others. [Learn more about a contingent formula](!#a-contingent-formula) · [The three classes](!#5)',
+  };
+
+  // ── Frozen states of the tool, framed (Line 1). No link: this is the tool's own page.
+  const stateUnits = {
+    contingent: demoUnitFrame({ svg: propositionTreeDiagrams.contingent, caption: '(P → Q) ∧ (¬P ∨ Q), frozen',
+      text: 'The top box splits at the ∧ into two halves, and each half splits again. ¬P gets a box of its own above P. The table has one F, in the row where P is true and Q is false, so the badge reads Contingent.' }),
+    tautology: demoUnitFrame({ svg: propositionTreeDiagrams.tautology, caption: 'P ∨ ¬P, frozen',
+      text: 'One variable, so the table has two rows. In each row one side of the ∨ is true: P itself, or ¬P. The last column is T both times and the badge reads Tautology.' }),
+    contradiction: demoUnitFrame({ svg: propositionTreeDiagrams.contradiction, caption: 'P ∧ ¬P, frozen',
+      text: 'The same tree shape as P ∨ ¬P, with ∧ in the top box. The two sides can never be true together, so the last column is F both times and the badge reads Contradiction.' }),
+  };
+
+  /* Animated demos (ToolDemoPlayer v3) against the real PropositionTreeBuilder,
+     which opens on (P → Q) ∧ (¬P ∨ Q). Targets: '#propositionInput' = the formula
+     box, keyboard keys and the ✕ / ↩ buttons by their text. */
+  const demos = {
+    '1': {
+      title: 'Typing a formula',
+      script: [
+        { say: `TYPE P → Q
+Tree: one blue box, two green leaves.
+Table: 4 rows. Badge: Contingent.`, at: 'br' },
+        { set: '#propositionInput', value: 'P → Q' },
+        { wait: 2600 },
+        { say: `TYPE P ∨ ¬P
+¬P gets its own box.
+Last column all T. Badge: Tautology.`, at: 'br' },
+        { set: '#propositionInput', value: 'P ∨ ¬P' },
+        { wait: 2600 },
+        { say: `TYPE P ∧ ¬P
+Same tree shape, ∧ on top.
+Last column all F. Badge: Contradiction.`, at: 'br' },
+        { set: '#propositionInput', value: 'P ∧ ¬P' },
+        { wait: 2600 },
+        { say: `TYPE (P → Q) ∧ (Q → R)
+Three variables.
+Table grows to 8 rows.`, at: 'bl' },
+        { set: '#propositionInput', value: '(P → Q) ∧ (Q → R)' },
+        { wait: 2800 },
+        { say: `TYPE (P ∧ Q
+Red message: mismatched parentheses.
+No tree. No table.`, at: 'br' },
+        { set: '#propositionInput', value: '(P ∧ Q' },
+        { wait: 2600 },
+      ],
+    },
+    '2': {
+      title: 'Building a formula with the keys',
+      script: [
+        { say: `TAP ✕
+Box cleared.
+No tree, no table.`, at: 'bl' },
+        { click: { button: '✕', exact: true } },
+        { wait: 2000 },
+        { say: `TAP P
+One green box.
+Table: 2 rows.`, at: 'bl' },
+        { click: { button: 'P', exact: true } },
+        { wait: 2200 },
+        { say: `TAP →
+Formula incomplete.
+Red message. Tree gone.`, at: 'bl' },
+        { click: { button: '→', exact: true } },
+        { wait: 2400 },
+        { say: `TAP Q
+P → Q is complete.
+Tree and 4-row table are back.`, at: 'bl' },
+        { click: { button: 'Q', exact: true } },
+        { wait: 2400 },
+        { say: `TAP ↩
+Undo: back to P →.
+Red message returns.`, at: 'bl' },
+        { click: { button: '↩', exact: true } },
+        { wait: 2400 },
+      ],
+    },
+  };
+
+  // Sections added on 2026-12-30. They carry their own ids; the ten numbered
+  // sections above keep the ids 1 to 10.
+  const extraSections = {
+    note: {
+      title: `The Note Under the Formula`,
+      content: `A blue note under the formula box sums up the result in one sentence. It has five versions.
+
+- **Empty box.** Nothing to analyze yet.
+- **Not well formed.** The formula has an error, so there is no tree and no table.
+- **Tautology.** True in every row.
+- **Contradiction.** False in every row.
+- **Contingent.** True in some rows, false in others.
+
+The last three repeat the badge beside the truth table and link to a frozen example of each: [a tautology](!#a-tautology), [a contradiction](!#a-contradiction) and [a contingent formula](!#a-contingent-formula). The error note links to [common errors](!#9).`,
+    },
+    contingent: {
+      title: `A Contingent Formula`,
+      content: `The tool opens on $(P \\to Q) \\land (\\neg P \\lor Q)$. Its table mixes T and F, so it is contingent.`,
+      after: `Read the tree first. The main connective is the $\\land$ in the middle, so the top box splits into $(P \\to Q)$ and $(\\neg P \\lor Q)$. Each of those splits once more. The negation $\\neg P$ is a box with a single child.
+
+Now the table. The formula is false in exactly one row: $P$ true and $Q$ false. That is the one row where $P \\to Q$ fails. In fact both halves say the same thing, because $P \\to Q$ and $\\neg P \\lor Q$ are [logically equivalent](!/logic/propositional-logic/semantics/equivalences).
+
+The row where an implication fails is treated in [truth tables of implications](!/logic/truth-tables/implications). To draw a tree like this one on paper, follow [how to draw a parse tree](!/logic/methods/parse-tree).
+
+Most formulas you type will be contingent. See [the three classes](!#5).`,
+    },
+    tautology: {
+      title: `A Tautology`,
+      content: `Type $P \\lor \\neg P$. The badge turns green and reads Tautology.`,
+      after: `The table has two rows, one for each value of $P$. When $P$ is true the left side of the $\\lor$ is true. When $P$ is false the right side is. Either way the whole formula is true.
+
+A tautology is true because of its form, not because of what $P$ says. This one is the law of excluded middle. Another to try is $(P \\land Q) \\to P$, with four rows that are all T.
+
+To test whether two formulas are equivalent, join them with $\\leftrightarrow$ and look for this badge. The steps by hand are in [how to check whether a formula is a tautology](!/logic/methods/tautology-check), and the standard examples are collected under [tautologies](!/logic/truth-tables/tautologies).`,
+    },
+    contradiction: {
+      title: `A Contradiction`,
+      content: `Type $P \\land \\neg P$. The badge turns red and reads Contradiction.`,
+      after: `The tree has the same shape as the tree of $P \\lor \\neg P$. Only the connective in the top box differs, and that is enough to flip every row of the table from T to F.
+
+A conjunction needs both sides true. $P$ and $\\neg P$ never are, so the formula is false in both rows.
+
+A contradiction is the negation of a tautology. Put $\\neg$ and a pair of parentheses around this formula, $\\neg(P \\land \\neg P)$, and the badge turns back to Tautology. The meaning of each class is in [semantics](!/logic/propositional-logic/semantics). More examples are under [contradictions](!/logic/truth-tables/contradictions), and the method by hand is [how to check whether a formula is a contradiction](!/logic/methods/contradiction-check).`,
+    },
+  };
+
   return {
     props: {
       sectionsContent,
+      extraSections,
+      instructions,
+      notes,
+      stateUnits,
+      demos,
       schemas,
       seoData: {
-        title: "Proposition Analyzer & Tree Builder | Learn Math Class",
-        description: "Build and analyze propositional logic syntax trees with an interactive parser. Generate truth tables, check tautologies, and visualize logical structure.",
+        title: "Logic Syntax Tree Builder & Truth Table Generator | Learn Math Class",
+        description: "Type a propositional logic formula and get its syntax tree and full truth table at once. Shows if it is a tautology, a contradiction or contingent. Free.",
         keywords: keyWords.join(", "),
         url: "/logic/propositional-logic/syntax/tree-builder",
-        name: "Proposition Analyzer & Tree Builder"
+        name: "Logic Syntax Tree Builder & Truth Table Generator"
       },
     }
   }
@@ -461,15 +623,57 @@ How to check: look at the root of the syntax tree. For $P \\to (Q \\to R)$ the r
 export default function PropositionTreeBuilderPage({
   seoData,
   sectionsContent,
+  extraSections,
+  instructions,
+  notes,
+  stateUnits,
+  demos,
   schemas
 }) {
 
-  const genericSections = Object.keys(sectionsContent).map((key, index) => ({
-    id: `${index + 1}`,
-    title: sectionsContent[key].title,
-    link: sectionsContent[key].link,
-    content: [sectionsContent[key].content]
-  }))
+  // Animated demo of the real tool, placed at the top of a usage section.
+  const demo = (id) => (
+    <ToolDemoPlayer
+      key={`demo-${id}`}
+      script={demos[id].script}
+      title={demos[id].title}
+      label={`Demo: ${demos[id].title}`}
+      scale={0.6}
+      renderText={processContent}
+    >
+      <PropositionTreeBuilder notes={notes}/>
+    </ToolDemoPlayer>
+  )
+
+  // The ten original sections keep their numbered ids (other pages link to them).
+  const numbered = Object.keys(sectionsContent).map((key, index) => {
+    const id = `${index + 1}`
+    return {
+      id,
+      title: sectionsContent[key].title,
+      link: sectionsContent[key].link,
+      content: demos[id] ? [demo(id), sectionsContent[key].content] : [sectionsContent[key].content]
+    }
+  })
+  // state section: prose, frozen picture, closing prose (a picture never closes a section)
+  const stateRow = (key, id) => ({
+    id,
+    title: extraSections[key].title,
+    link: '',
+    content: [
+      extraSections[key].content,
+      <div key={`u-${key}`} dangerouslySetInnerHTML={{ __html: stateUnits[key] }} />,
+      extraSections[key].after,
+    ],
+  })
+  const genericSections = [
+    ...numbered.slice(0, 6),
+    { id: 'the-note-under-the-formula', title: extraSections.note.title, link: '', content: [extraSections.note.content] },
+    stateRow('contingent', 'a-contingent-formula'),
+    stateRow('tautology', 'a-tautology'),
+    stateRow('contradiction', 'a-contradiction'),
+    ...numbered.slice(6),
+  ]
 
   return (
     <>
@@ -518,10 +722,13 @@ export default function PropositionTreeBuilderPage({
       />
       <Breadcrumb/>
       <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>
-        Proposition Analyzer &amp; Tree Builder
+        Logic Syntax Tree Builder and Truth Table Generator
       </h1>
+      <div style={{width:'80%', margin:'16px auto 20px'}}>
+        <ExplanationDetails title='How to use' instructions={instructions} accent='#2563EB' />
+      </div>
 
-      <PropositionTreeBuilder/>
+      <PropositionTreeBuilder notes={notes}/>
 
       <br/>
       <SectionTableOfContents sections={genericSections}/>

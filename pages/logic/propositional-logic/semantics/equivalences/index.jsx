@@ -759,7 +759,7 @@ All logical equivalences involving **implications** provide ways to rewrite cond
     verify:`@academic[pitfall,aside:true,width:35%:Checking only some rows
 Comparing $p \\to q$ and $q \\to p$ only at $p = q = T$ and $p = q = F$, where both are T, makes them look equivalent. At $p = T$, $q = F$ the first is F and the second is T, so they are not equivalent.
 [Read more](!#pitfall-checking-only-some-rows)]@
-Whichever method is used, the claim being tested is the same: the two formulas agree in every row of the truth table. With $n$ variables there are $2^n$ rows, four for two variables and eight for three, and the verdict depends on all of them. A single row in which the two columns differ is enough to show that the formulas are not equivalent.`,
+Whichever method is used, the claim being tested is the same: the two formulas agree in every row of the truth table. With $n$ variables there are $2^n$ rows, four for two variables and eight for three, and the verdict depends on all of them. A single row in which the two columns differ is enough to show that the formulas are not equivalent. To run the test, join the two formulas with a biconditional in the [syntax tree builder](!/logic/propositional-logic/syntax/tree-builder) and look for the Tautology badge.`,
     laws:`@academic[pitfall,aside:true,width:35%:Keeping the connective in De Morgan's law
 Rewriting $\\neg (P \\land Q)$ as $\\neg P \\land \\neg Q$ fails at $P = T$, $Q = F$: there $\\neg (P \\land Q)$ is T but $\\neg P \\land \\neg Q$ is F. The negation flips the connective, so $\\neg (P \\land Q) \\equiv \\neg P \\lor \\neg Q$.
 [Read more](!#pitfall-keeping-the-connective-in-de-morgan-s-law)]@

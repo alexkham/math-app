@@ -497,11 +497,14 @@ import partialPermutationDiagrams from '@/app/components/combinatorics/new-visua
 import RelatedTools from '@/app/components/related-tools/RelatedTools'
 import ExplanationDetails from '@/app/components/ExplanationDetails'
 import ToolDemoPlayer from '@/app/components/demo-player/ToolDemoPlayer'
+import MediaWidget from '@/app/components/page-components/learning-widgets/media-widget/MediaWidget'
 import { processContent } from '@/app/utils/contentProcessor'
 import { getRelatedTools } from '@/app/utils/getRelatedTools'
 
 
 export async function getStaticProps(){
+  const { getVideos } = await import('@/app/utils/getVideos.mjs')
+  const pageVideos = getVideos('combinatorics', ['partial-permutations-short'])
 
   const keyWords = [
     'partial permutation',
@@ -1113,6 +1116,7 @@ Press Play or Step to begin.` },
 
   return {
     props: {
+      pageVideos,
       instructions,
       demos,
       relatedTools: getRelatedTools('partial-permutation'),
@@ -1138,7 +1142,7 @@ Press Play or Step to begin.` },
   }
 }
 
-export default function PartialPermutationVisualizer({ instructions, demos,relatedTools, seoData, sectionsContent, introContent, faqQuestions, schemas, stateUnits, explanations}) {
+export default function PartialPermutationVisualizer({ pageVideos, instructions, demos,relatedTools, seoData, sectionsContent, introContent, faqQuestions, schemas, stateUnits, explanations}) {
 
   const demo = (id) => (
     <ToolDemoPlayer
@@ -1174,6 +1178,27 @@ export default function PartialPermutationVisualizer({ instructions, demos,relat
     ]
   })
 
+  // Landing block for the partial permutations post (app/api/db/post-landings/combinatorics.landings.json).
+  const partialPermutationsWidget = (
+    <MediaWidget
+      key={'partial-permutations'}
+      id="partial-permutations"
+      layout="compact"
+      title="Why we stop after r places"
+      media={pageVideos['partial-permutations-short'] || null}
+      labels={{ notes: 'Details' }}
+      sections={[
+        { style: 'try', title: 'Try it in the tool above', content: 'Set $n = 4$ and $r = 3$, and look at the total. Then set $r = 4$. Why does the total not change?', answer: 'Both totals are $24$. When three of the four places are filled, only one item is left, so the last place has $1$ option. Multiplying by $1$ changes nothing: $4 \\cdot 3 \\cdot 2 = 4 \\cdot 3 \\cdot 2 \\cdot 1$.' },
+        { style: 'idea', title: 'Codes with no repeated digit', content: 'There are $10^4 = 10{,}000$ four-digit codes. Those with four different digits are partial permutations: $10 \\cdot 9 \\cdot 8 \\cdot 7 = 5040$. So about half of all four-digit codes have no repeated digit, and the other half repeat at least one.' },
+      ]}
+      links={{ related: [
+        { url: '#when-r-equals-n', label: 'When every item is used: r = n', kicker: 'On this page' },
+        { url: '/combinatorics/permutations', label: 'All types of permutations', kicker: 'Lesson' },
+      ] }}
+    />
+  )
+  const withWidget = (section, widget) => ({ ...section, content: [widget, ...section.content] })
+
   const genericSections = [
     plain('obj0', 'key-terms'),
     stateRow('obj1', 'getting-started', 'idle'),
@@ -1186,7 +1211,7 @@ export default function PartialPermutationVisualizer({ instructions, demos,relat
     plain('obj6', 'mode-switch'),
     plain('obj7', 'right-panel-and-progress'),
     plain('obj8', 'what-is-a-partial-permutation'),
-    stateRow('obj9', 'deriving-p-n-r-step-by-step', 'big53'),
+    withWidget(stateRow('obj9', 'deriving-p-n-r-step-by-step', 'big53'), partialPermutationsWidget),
     plain('obj10', 'related-concepts'),
     // {
     //     id:'11',

@@ -27,7 +27,7 @@ export async function getStaticProps(){
     hubDescription: 'Eleven interactive explorers for the core ideas of calculus: limits and continuity, the derivative and tangent lines, average rate of change, Riemann sums, the Fundamental Theorem, the Mean Value Theorem, inflection points, optimization, and the Newton method — each one animated, adjustable, and built to make the definitions visible.',
   }
 
-  const keyWords=['','','','','']
+  const keyWords=['calculus visualizer','interactive calculus tools','derivative visualizer','riemann sum visualizer','tangent line visualizer','limit visualizer']
 
   // •
 
@@ -234,11 +234,11 @@ const toolsData = await buildToolIndexData('/calculus/visual-tools')
          introContent,
          toolsData,
           seoData: {
-        title: "Title | Learn Math Class",
-        description: "Metadescription",
+        title: "Calculus Visualizer: Interactive Calculus Tools | Learn Math Class",
+        description: "Free interactive calculus visualizers: limits and continuity, derivatives and tangent lines, Riemann sums, the Fundamental Theorem, the Mean Value Theorem and optimization.",
         keywords: keyWords.join(", "),
         url: "/calculus/visual-tools",
-         name: "name"
+         name: "Calculus Visual Tools"
       },
         
        }

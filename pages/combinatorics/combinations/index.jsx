@@ -1082,6 +1082,7 @@ import Head from 'next/head'
 import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
 import FAQSection from '../../../app/components/page-components/faq-component/FAQSection'
 import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
+import MediaWidget from '@/app/components/page-components/learning-widgets/media-widget/MediaWidget'
 import partialPermutationDiagrams from '@/app/components/combinatorics/new-visualizers/scenes/partialPermutationDiagrams'
 import simpleCombinationDiagrams from '@/app/components/combinatorics/new-visualizers/scenes/simpleCombinationDiagrams'
 import { tableHeaders } from '@/app/styles/theme'
@@ -1166,6 +1167,8 @@ const skillsToLearn = {
 export async function getStaticProps(){
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageTheorems } = await getPageRuleData('/combinatorics/combinations')
+  const { getVideos } = await import('@/app/utils/getVideos.mjs')
+  const pageVideos = getVideos('combinatorics', ['permutations-vs-combinations-short'])
 
  const keyWords = [
   'combinations',
@@ -2110,6 +2113,7 @@ const schemas = {
 
   return {
   props:{
+    pageVideos,
     pageTheorems,
     formulaSummaryData,
     pitfallData,
@@ -2137,7 +2141,7 @@ const schemas = {
   
 const THEOREM_COMPONENTS = { MatrixSteps, VennRegions }
 
-export default function CombinationsPage({ pageTheorems,  formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, simpleCombinationTable,
+export default function CombinationsPage({ pageVideos, pageTheorems,  formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, simpleCombinationTable,
   partitionTable, weakCompositionTable, strongCompositionTable, distributionTable,
   combinationsScenariosTableData, faqQuestions, schemas, conceptIntroFigures}) {
 
@@ -2241,6 +2245,26 @@ The $\\binom{n}{r}$ notation is the most widely used in modern mathematics, but 
     ],
   }
 
+  // Landing block for the permutations or combinations post (app/api/db/post-landings/combinatorics.landings.json).
+  const permutationOrCombinationWidget = (
+    <MediaWidget
+      key={'permutation-or-combination'}
+      id="permutation-or-combination"
+      layout="compact"
+      title="Does the order matter?"
+      media={pageVideos['permutations-vs-combinations-short'] || null}
+      labels={{ notes: 'Details' }}
+      sections={[
+        { style: 'idea', title: 'Swap two and look', content: 'Swap two of the chosen items. If the result is different, the order matters. Take $10$ people. In a handshake, "Ann and Ben" is the same as "Ben and Ann", so there are $\\binom{10}{2} = 45$ handshakes. In a message, "Ann to Ben" is not "Ben to Ann", so there are $P(10, 2) = 90$ possible messages.' },
+        { style: 'try', content: 'A club has $10$ members. In how many ways can it choose a president, a secretary and a treasurer? In how many ways can it choose a committee of three?', answer: '$10 \\cdot 9 \\cdot 8 = 720$ for the three jobs, because swapping two people changes who does what. $\\frac{720}{3!} = 120$ for the committee, because its three members have no order.' },
+      ]}
+      links={{ related: [
+        { url: '/combinatorics/visual-tools/combination', label: 'See the groups in the combination tool', kicker: 'Tool' },
+        { url: '/combinatorics/permutations', label: 'When order matters: permutations', kicker: 'Lesson' },
+      ] }}
+    />
+  )
+
   const combinationsSections=[
     {
         id:'types',
@@ -2265,6 +2289,7 @@ The $\\binom{n}{r}$ notation is the most widely used in modern mathematics, but 
         title:sectionsContent.combinations.title,
         link:'',
         content:[
+          permutationOrCombinationWidget,
           <ConceptIntro key={'combinations-intro'} data={conceptIntro} />,
           <Theorem key={'thm-combinations-formula'} id="combinations-formula" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]

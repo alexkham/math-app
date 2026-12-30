@@ -3864,7 +3864,9 @@ Entry by entry, $(A - B)_{ij} = a_{ij} - b_{ij}$. The same dimension requirement
   },
   obj3: {
     title: `Scalar Multiplication`,
-    content: `Multiplying a matrix by a scalar $c$ scales every entry:
+    content: `@fact[tripling-matrix-determinant-ninefold]@
+
+Multiplying a matrix by a scalar $c$ scales every entry:
 
 @academic[formula_callout:scalar_multiplication_of_matrices|Scalar Multiplication of Matrices|$$(cA)_{ij} = c \\cdot a_{ij}$$]@
 @academic[formulas_link:/linear-algebra/formulas#scalar_multiplication_of_matrices]@

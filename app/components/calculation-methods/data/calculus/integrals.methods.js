@@ -920,7 +920,7 @@ const integralsMethods = {
       tag: 'Composite',
       meta: '5 steps · 4 examples',
       category: 'composite',
-      indexed: false,
+      indexed: true,
       seo: {
         title: 'How to Integrate by Partial Fractions (Step by Step) | Learn Math Class',
         description:
@@ -1481,7 +1481,7 @@ const integralsMethods = {
       tag: 'Composite',
       meta: '4 steps · 3 examples',
       category: 'composite',
-      indexed: false,
+      indexed: true,
       seo: {
         title: "How to Approximate an Integral: Trapezoidal and Simpson's Rule | Learn Math Class",
         description:
@@ -1607,7 +1607,7 @@ const integralsMethods = {
       tag: 'Composite',
       meta: '4 steps · 3 examples',
       category: 'composite',
-      indexed: false,
+      indexed: true,
       seo: {
         title: 'How to Find the Area Between Two Curves (Step by Step) | Learn Math Class',
         description:
@@ -1736,7 +1736,7 @@ const integralsMethods = {
       tag: 'Composite',
       meta: '4 steps · 3 examples',
       category: 'composite',
-      indexed: false,
+      indexed: true,
       seo: {
         title: 'How to Find Volume by the Disk and Washer Methods | Learn Math Class',
         description:
@@ -1864,7 +1864,7 @@ const integralsMethods = {
       tag: 'Composite',
       meta: '4 steps · 3 examples',
       category: 'composite',
-      indexed: false,
+      indexed: true,
       seo: {
         title: 'How to Find Volume with Cylindrical Shells (Step by Step) | Learn Math Class',
         description:
@@ -1991,7 +1991,7 @@ const integralsMethods = {
       tag: 'Composite',
       meta: '4 steps · 3 examples',
       category: 'composite',
-      indexed: false,
+      indexed: true,
       seo: {
         title: 'How to Find the Arc Length of a Curve (Step by Step) | Learn Math Class',
         description:
@@ -2440,7 +2440,7 @@ const integralsMethods = {
       tag: 'Applied',
       meta: '5 setup steps · 2 examples',
       category: 'applied',
-      indexed: false,
+      indexed: true,
       seo: {
         title: 'How to Solve Area and Volume Word Problems with Integrals | Learn Math Class',
         description:
@@ -2529,7 +2529,7 @@ const integralsMethods = {
       tag: 'Applied',
       meta: '5 setup steps · 2 examples',
       category: 'applied',
-      indexed: false,
+      indexed: true,
       seo: {
         title: 'How to Solve Work Problems with Integrals (Springs and Pumping) | Learn Math Class',
         description:

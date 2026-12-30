@@ -1114,7 +1114,7 @@ const schemas = {
       title: "Derivative Rules: Formulas & Theorems | Learn Math Class",
       description: "Complete guide to differentiation rules: power, product, quotient, chain rules plus Mean Value Theorem, Rolle's Theorem, and L'Hôpital's rule with proofs and examples.",
       keywords: keyWords.join(", "),
-      url: "/calculus/derivatives",
+      url: "/calculus/derivatives/rules",
       name: "Derivative Rules"
     },
   }
