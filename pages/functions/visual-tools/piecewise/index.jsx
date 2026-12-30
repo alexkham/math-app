@@ -490,6 +490,7 @@ import IntroSection from '@/app/components/page-components/section/IntroContentS
 import Sections from '@/app/components/page-components/section/Sections'
 import SectionTableOfContents from '@/app/components/page-components/section/SectionTableofContents'
 import Head from 'next/head'
+import Link from 'next/link'
 import '@/pages/pages.css'
 import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
 // Canonical per-preset explanations live in getStaticProps below (SSR/SEO-visible);
@@ -1128,7 +1129,7 @@ export default function PiecewiseFunctionBuilder({ instructions, demos,relatedTo
      <ExplanationDetails title='How to use' instructions={instructions} accent='#2563EB' />
    </div>
    <p style={{textAlign:'center',margin:'14px auto 0',fontSize:'16px',color:'#1e293b'}}>
-     Want to type your own formulas? Open the <a href="/functions/calculators/piecewise-function-calculator" style={{color:'#2563EB',fontWeight:600}}>piecewise function calculator and grapher</a>.
+     Want to type your own formulas? Open the <Link href="/functions/calculators/piecewise-function-calculator" style={{color:'#2563EB',fontWeight:600}}>piecewise function calculator and grapher</Link>.
    </p>
    <br/>
       <br/>
