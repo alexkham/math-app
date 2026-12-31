@@ -747,7 +747,7 @@ export default function ComplexEigenvalues2DPage({ instructions, demos,seoData, 
    <Breadcrumb/>
    <br/>
    <br/>
-   <h1 className='title' style={{marginTop:'0px',marginBottom:'-50px'}}>Complex Eigenvalues in 2D</h1>
+   <h1 className='title' style={{marginTop:'0px',marginBottom:'-50px'}}>Complex Eigenvalues 2D Visualizer</h1>
    <div style={{width:'80%', margin:'auto'}}>
      <ExplanationDetails title='How to use' instructions={instructions} accent='#4F46E5' />
    </div>

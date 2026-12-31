@@ -1205,7 +1205,7 @@ obj0: {
 
 The correspondence is direct: the complex number $z = a + bi$ maps to the point with coordinates $(a, b)$. The number $4 + 3i$ becomes the point $(4, 3)$, located four units right of the origin and three units up. The number $-2 + i$ becomes $(-2, 1)$, sitting in the second quadrant.
 
-This visualization carries a historical name: the Argand diagram, honoring Jean-Robert Argand, who published the geometric interpretation in 1806. Other mathematicians including Caspar Wessel and Carl Friedrich Gauss developed similar ideas independently. The plane itself is called the complex plane, and its two axes receive names reflecting their contents — the real axis runs horizontally, the imaginary axis runs vertically.
+This visualization carries a historical name: the Argand diagram, honoring Jean-Robert Argand, who published the geometric interpretation in 1806. Other mathematicians including Caspar Wessel and Carl Friedrich Gauss developed similar ideas independently. The plane itself is called the complex plane, and its two axes receive names reflecting their contents — the real axis runs horizontally, the imaginary axis runs vertically. Every figure from the complex numbers pages is collected in the [complex numbers diagrams gallery](!/complex-numbers/visual-tools/diagrams).
 
 The identification of complex numbers with points transforms algebra into geometry. Questions about numbers become questions about locations. Properties of operations become properties of movements. The entire machinery of coordinate geometry — distance, angle, reflection, rotation — applies immediately to complex arithmetic, providing visual intuition that pure symbolism cannot offer.`,
   after: ``,
@@ -1733,7 +1733,7 @@ summary: $a + bi \\leftrightarrow (a, b)$ is a one-to-one match of $\\mathbb{C}$
         lead: `A complex number is a point of the plane, read off by its two coordinates.`,
         content: [
           `The correspondence is direct: the complex number $z = a + bi$ maps to the point with coordinates $(a, b)$. The number $4 + 3i$ becomes the point $(4, 3)$, located four units right of the origin and three units up. The number $-2 + i$ becomes $(-2, 1)$, sitting in the second quadrant.`,
-          `This visualization carries a historical name: the Argand diagram, honoring Jean-Robert Argand, who published the geometric interpretation in 1806. Other mathematicians including Caspar Wessel and Carl Friedrich Gauss developed similar ideas independently. The plane itself is called the complex plane, and its two axes receive names reflecting their contents — the real axis runs horizontally, the imaginary axis runs vertically.`,
+          `This visualization carries a historical name: the Argand diagram, honoring Jean-Robert Argand, who published the geometric interpretation in 1806. Other mathematicians including Caspar Wessel and Carl Friedrich Gauss developed similar ideas independently. The plane itself is called the complex plane, and its two axes receive names reflecting their contents — the real axis runs horizontally, the imaginary axis runs vertically. Every figure from the complex numbers pages is collected in the [complex numbers diagrams gallery](!/complex-numbers/visual-tools/diagrams).`,
         ],
         visual: ciSvg('plane'),
         caption: `$z = 2 + 3i$ at the point $(2, 3)$, in the first quadrant. The same state is on the [complex number explorer](!/complex-numbers/visual-tools/complex-explorer).`,

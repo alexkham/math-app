@@ -674,7 +674,7 @@ export default function Reflection2DPage({ instructions, demos,seoData, sections
    <Breadcrumb/>
    <br/>
    <br/>
-   <h1 className='title' style={{marginTop:'0px',marginBottom:'-50px'}}>Reflection across a Line</h1>
+   <h1 className='title' style={{marginTop:'0px',marginBottom:'-50px'}}>Reflection 2D Visualizer: Reflection across a Line</h1>
    <div style={{width:'80%', margin:'auto'}}>
      <ExplanationDetails title='How to use' instructions={instructions} accent='#4F46E5' />
    </div>

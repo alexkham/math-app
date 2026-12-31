@@ -683,6 +683,7 @@ import ConceptIntro from '@/app/components/concept-intro/ConceptIntro'
 import MistakeFix from '@/app/components/infographics/MistakeFix/MistakeFix'
 import DiagramFrame from '@/app/components/infographics/DiagramsFrameV2'
 import FeatureMatrix from '@/app/components/infographics/FeatureMatrix/FeatureMatrix'
+import MediaWidget from '@/app/components/page-components/learning-widgets/media-widget/MediaWidget'
 
 // FeatureMatrix 2026-11-14: replaces the table capstoneTable ("Equivalent Fractions at a Glance"); converted from the table's own cells.
 const fm_capstoneTable = {"theme":{"title":"#06357A","navy":"#06357A","blue":"#2563EB","bar":"#2563EB","tagInk":"#06357A","sparkLine":"#06357A"},"verdicts":{"yes":{"label":"Yes","mark":"✓","color":"#2563EB","bg":"#dbeafe"},"no":{"label":"No","mark":"✕","color":"#475569","bg":"#f1f5f9"}},"corner":"Concept","features":[{"id":"c1","name":"Statement","type":"text"},{"id":"c2","name":"Example","type":"text"}],"items":[{"id":"r1","name":"Equivalence definition","values":{"c1":"two fractions are equivalent when they represent the same value","c2":"1⁄2 = 2⁄4 = 3⁄6"}},{"id":"r2","name":"Scaling rule","values":{"c1":"multiplying both parts by the same nonzero number produces an equivalent fraction","c2":"3⁄5 × 2⁄2 = 6⁄10"}},{"id":"r3","name":"Why scaling preserves value","values":{"c1":"n⁄n = 1 for any nonzero n, so multiplying by it does not change the quantity","c2":"×(2⁄2) is just ×1"}},{"id":"r4","name":"Rewrite with target denominator","values":{"c1":"find what multiplies the original denominator to reach the target, scale both parts by it","c2":"2⁄3 → twelfths: ×4 → 8⁄12"}},{"id":"r5","name":"Simplest form","values":{"c1":"numerator and denominator share no factor other than 1 (equivalently, GCF = 1); also called lowest terms or reduced form","c2":"2⁄3 is simplest; 4⁄6 is not"}},{"id":"r6","name":"Cross-multiplication test","values":{"c1":"a⁄b = c⁄d if and only if a × d = b × c","c2":"3⁄4 vs 9⁄12: 3·12 = 36 = 4·9 ✓"}},{"id":"r7","name":"Cross-mult for [comparing](!/arithmetic/fractions/comparing)","values":{"c1":"when products differ, the larger product corresponds to the larger fraction","c2":"2⁄5 vs 3⁄7: 14 < 15 → 3⁄7 > 2⁄5"}},{"id":"r8","name":"Same point on number line","values":{"c1":"all members of an equivalence class mark the same location","c2":"1⁄2, 2⁄4, 50⁄100 all coincide"}},{"id":"r9","name":"LCD via [LCM](!/arithmetic/divisibility/lcm)","values":{"c1":"the least common denominator is the LCM of the denominators","c2":"denoms 6 and 8 → LCD = 24"}},{"id":"r10","name":"Any common multiple works","values":{"c1":"non-LCD common denominators are valid but produce larger numbers needing more simplification","c2":"48 works for denoms 6 and 8, but 24 is cleaner"}}]};
@@ -709,6 +710,9 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
+  const { getVideos } = await import('@/app/utils/getVideos.mjs')
+  const pageVideos = getVideos('arithmetic', ['equivalent-fractions-short'])
+
 const keyWords = [
   "equivalent fractions",
   "what are equivalent fractions",
@@ -1338,6 +1342,7 @@ const schemas = {
 
 return {
   props: {
+    pageVideos,
     equivalenceTestSelector,
     pitfallData,
     demoUnits,
@@ -1359,7 +1364,7 @@ return {
 }
    }
 
-export default function EquivalentFractionsPage({ equivalenceTestSelector, pitfallData,seoData, sectionsContent, introContent, obj3Table, capstoneTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+export default function EquivalentFractionsPage({ pageVideos, equivalenceTestSelector, pitfallData,seoData, sectionsContent, introContent, obj3Table, capstoneTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1427,6 +1432,26 @@ export default function EquivalentFractionsPage({ equivalenceTestSelector, pitfa
     ],
   }
 
+  // Landing block for the "equivalent fractions" post (app/api/db/post-landings/arithmetic.landings.json).
+  const equivalentFractionsWidget = (
+    <MediaWidget
+      key={'equivalent-fractions'}
+      id="equivalent-fractions"
+      layout="compact"
+      title="Why is 1/2 = 2/4 = 3/6? The video"
+      media={pageVideos['equivalent-fractions-short'] || null}
+      labels={{ notes: 'Details' }}
+      sections={[
+        { style: 'idea', title: 'The factor can be a fraction too', content: 'No whole number turns $4$ into $6$. Still, $\\frac{4}{6}$ and $\\frac{6}{9}$ are equivalent: multiply the top and the bottom of $\\frac{4}{6}$ by $1.5$. You can also go through the simplest form: both fractions simplify to $\\frac{2}{3}$.' },
+        { style: 'try', content: 'In one class, $10$ of $15$ students play a sport. In another class, $14$ of $21$ do. In which class does a larger part of the students play?', answer: 'In neither. $\\frac{10}{15} = \\frac{2}{3}$ and $\\frac{14}{21} = \\frac{2}{3}$. The second class has more players, but the part is the same.' },
+      ]}
+      links={{ related: [
+        { url: '#5', label: 'How to test two fractions', kicker: 'On this page' },
+        { url: '/visual-tools/fractions-visualizer', label: 'See a fraction in the visualizer', kicker: 'Tool' },
+      ] }}
+    />
+  )
+
   const genericSections=[
      {
         id:'0',
@@ -1441,6 +1466,7 @@ export default function EquivalentFractionsPage({ equivalenceTestSelector, pitfa
         title:sectionsContent.obj1.title,
         link:sectionsContent.obj1.link,
         content:[
+          equivalentFractionsWidget,
           <ConceptIntro key={'obj1-intro'} data={conceptIntro} />,
         ]
     },

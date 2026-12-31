@@ -196,6 +196,22 @@
       "layout": "expanded",
       "fact": "matrix-product-counts-routes",
       "video": "matrix-times-matrix-short"
+    },
+    "linear-combination": {
+      "page": "/linear-algebra/vectors/linear-combinations",
+      "anchor": "1",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2027-01-07"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "compact",
+      "fact": "whole-coefficients-reach-half-the-grid",
+      "video": "linear-combination-short",
+      "note": "The Facebook post still links to the page top."
     }
   }
 }

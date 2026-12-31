@@ -207,7 +207,7 @@ export default function ContinuousUniformDistributionCDF({ explanation }) {
         }
       `}</style>
 
-      <h1>Continuous Uniform Distribution CDF</h1>
+      <h2 style={{ fontSize: '2em', margin: '0.67em 0', fontFamily: 'var(--font-roboto-mono)' }}>Continuous Uniform Distribution CDF</h2>
       <p className="subtitle">Visualizing probability accumulation for continuous uniform distribution</p>
 
       <div className="main-layout">

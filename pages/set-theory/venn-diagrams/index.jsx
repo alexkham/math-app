@@ -1246,7 +1246,7 @@ const faqQuestions = {
   },
   obj5: {
     question: "How do you verify De Morgan's law with a Venn diagram?",
-    answer: "Shade each side separately and compare. For (A ∪ B)ᶜ, shade both circles then invert, leaving the area outside both. For Aᶜ ∩ Bᶜ, shade outside A, shade outside B, and keep only the overlap — again the area outside both. Matching shading confirms the identity. Step through it on the [two-set laws explorer](!/set-theory/visual-tools/two-sets-laws-venn).",
+    answer: "Shade each side separately and compare. For (A ∪ B)ᶜ, shade both circles then invert, leaving the area outside both. For Aᶜ ∩ Bᶜ, shade outside A, shade outside B, and keep only the overlap — again the area outside both. Matching shading confirms the identity. Step through it on the [two-set laws explorer](!/set-theory/visual-tools/two-sets-laws-venn). All of the set tools are listed on the [set theory visual tools](!/set-theory/visual-tools) page.",
     sectionId: "5"
   },
   obj6: {

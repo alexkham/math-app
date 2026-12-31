@@ -300,6 +300,7 @@ The one-function form is what makes the identities useful. It says that $\\cos 3
       title: `Related Concepts and Tools`,
       content: `The triple-angle identities sit at the end of a chain of identities, and the tools for the earlier links are the natural neighbours.
 
+• [De Moivre Theorem](!/complex-numbers/demoivre-theorem) — the second route to the same identities: expand a cube of a complex number and compare real and imaginary parts.
 • [Double Angle Identities](!/trigonometry/visual-tools/double-angle-identities) — the identities substituted at step 3 of both derivations, each with its own geometric proof.
 • [Half Angle Identities](!/trigonometry/visual-tools/half-angle-identities) — the double-angle identities solved the other way, for $\\theta/2$.
 • [Pythagorean Identities](!/trigonometry/visual-tools/pythagorean-identities) — the identity used at step 4 to write each result in one function.

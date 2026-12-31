@@ -214,7 +214,7 @@ export default function NegativeBinomialDistributionCDF({ explanation }) {
         }
       `}</style>
 {/* 
-      <h1>Negative Binomial Distribution CDF</h1>
+      <h2 style={{ fontSize: '2em', margin: '0.67em 0', fontFamily: 'var(--font-roboto-mono)' }}>Negative Binomial Distribution CDF</h2>
       <p className="subtitle">Interactive visualization of the cumulative distribution function</p> */}
 
       <div className="main-layout">

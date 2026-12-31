@@ -212,7 +212,7 @@ export async function getStaticProps(){
       faqQuestions,
       schemas,
       seoData: {
-        title: "Free Set Theory Visual Tools | Learn Math Class",
+        title: "Set Theory Visualizer: Free Interactive Venn Diagram Tools | Learn Math Class",
         description: "Free set theory visualizers: Venn diagram generator, two and three set identity explorers, power set lattice, set-builder notation, and inclusion-exclusion. Step-by-step and free.",
         keywords: keyWords.join(", "),
         url: "/set-theory/visual-tools",
@@ -298,7 +298,7 @@ export default function LinearAlgebraVisualToolsLanding({
    <VisualToolsPage
      tools={toolsData}
     //  customItems={comingSoonItems}
-     pageTitle="Set Theory Visual Tools"
+     pageTitle="Set Theory Visualizer Tools"
      intro={intro}
      icon="🧮"
      dropdownLabel="All Tools"

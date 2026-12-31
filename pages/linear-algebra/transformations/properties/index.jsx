@@ -1421,7 +1421,7 @@ When $\\dim(V) = \\dim(W)$ is finite, [these two conditions are equivalent](http
 
 An invertible linear transformation between spaces of the same [dimension](!/linear-algebra/vector-spaces/dimension) is called an isomorphism. It establishes that the two spaces are structurally identical as vector spaces.
 
-The equivalence for equal dimensions is [a counting argument](https://linearalgebranotes.com/spaces/rank-nullity-theorem#rule-linear-maps). [A trivial kernel](https://calculatematrix.com/matrix-calculators/nullspace#rank-nullity) gives $\\dim \\operatorname{im}(T) = \\dim(V)$ by rank–nullity, and a subspace of $W$ with $\\dim(W)$ dimensions must be all of $W$.
+The equivalence for equal dimensions is [a counting argument](https://linearalgebranotes.com/spaces/rank-nullity-theorem#rule-linear-maps). [A trivial kernel](https://calculatematrix.com/matrix-calculators/nullspace#rank-nullity) gives $\\dim \\operatorname{im}(T) = \\dim(V)$ by rank–nullity, and a subspace of $W$ with $\\dim(W)$ dimensions must be all of $W$. The [kernel and image 2D visualizer](!/linear-algebra/visual-tools/kernel-image-2d) shows the kernel and the image side by side for a 2 by 2 matrix.
 
 
 

@@ -120,6 +120,21 @@
       "layout": "expanded",
       "fact": "plus-minus-root-three-values",
       "video": null
+    },
+    "quadratic-formula-on-the-graph": {
+      "page": "/algebra/equations/quadratic",
+      "anchor": "4",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "photo",
+          "date": "2027-01-07"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "flipped-parabola-shows-complex-roots",
+      "video": null
     }
   }
 }

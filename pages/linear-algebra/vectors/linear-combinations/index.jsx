@@ -797,6 +797,7 @@ import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import IntroSection from '@/app/components/page-components/section/IntroContentSection'
 import Sections from '@/app/components/page-components/section/Sections'
 import SectionTableOfContents from '@/app/components/page-components/section/SectionTableofContents'
+import { withFactWidgets } from '@/app/components/page-components/learning-widgets/fact-widget/placeFacts'
 import '../../../pages.css'
 import Head from 'next/head'
 import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
@@ -870,6 +871,8 @@ const skillsToLearn = {
 export async function getStaticProps(){
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageTheorems } = await getPageRuleData('/linear-algebra/vectors/linear-combinations')
+  const { getPageFactData } = await import('@/app/utils/getPageFacts.mjs')
+  const { pageFactData } = await getPageFactData('/linear-algebra/vectors/linear-combinations')
 const keyWords = [
   "linear combination",
   "linear combination of vectors",
@@ -1538,6 +1541,7 @@ $$c_1 = 3, \\qquad c_2 = 7 - 6 = 1$$`, `And $3(1, 2) + 1(0, 1) = (3, 7) = \\math
   return {
   props: {
     pageTheorems,
+    pageFactData,
     pitfallData,
     conceptIntroFigures,
     sectionsContent,
@@ -1558,8 +1562,9 @@ $$c_1 = 3, \\qquad c_2 = 7 - 6 = 1$$`, `And $3(1, 2) + 1(0, 1) = (3, 7) = \\math
 }
    }
 const THEOREM_COMPONENTS = { MatrixSteps, PlaneVectors }
+const FACT_COMPONENTS = {}
 
-export default function LinearCombinationsPage({ pageTheorems, pitfallData,seoData, sectionsContent, introContent, obj5Table, combinationForms, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+export default function LinearCombinationsPage({ pageTheorems, pageFactData, pitfallData,seoData, sectionsContent, introContent, obj5Table, combinationForms, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1637,6 +1642,7 @@ $$c_1\\mathbf{v}_1 + c_2\\mathbf{v}_2 + \\cdots + c_k\\mathbf{v}_k$$
         title:sectionsContent.obj1.title,
         link:sectionsContent.obj1.link,
         content:[
+          `@fact[whole-coefficients-reach-half-the-grid,layout:compact]@`,
           <ConceptIntro key={'obj1-intro'} data={conceptIntro} />,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to write a vector as a linear combination](!/linear-algebra/vectors/methods/linear-combinations) →@`,
         ]
@@ -1859,6 +1865,8 @@ $$c_1\\mathbf{v}_1 + c_2\\mathbf{v}_2 + \\cdots + c_k\\mathbf{v}_k$$
     
 ]
 
+  const factSections = withFactWidgets(genericSections, pageFactData, FACT_COMPONENTS)
+
   return (
    <>
 <Head>
@@ -1913,7 +1921,7 @@ $$c_1\\mathbf{v}_1 + c_2\\mathbf{v}_2 + \\cdots + c_k\\mathbf{v}_k$$
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Linear Combinations</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={factSections}
     showSecondaryNav={true}
          secondaryNavMode="siblings"  // or "children"
          secondaryNavTitle="More in this Section"
@@ -1932,7 +1940,7 @@ $$c_1\\mathbf{v}_1 + c_2\\mathbf{v}_2 + \\cdots + c_k\\mathbf{v}_k$$
         />
    <br/>
    <br/>
-   <Sections sections={genericSections}/>
+   <Sections sections={factSections}/>
    <br/>
    <br/>
    <br/>

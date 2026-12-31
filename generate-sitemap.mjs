@@ -7,6 +7,8 @@ import { execFileSync } from 'child_process';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const SITE_URL = 'https://www.learnmathclass.com';
+// Build folder: '.next', or the folder named in NEXT_DIST_DIR (set by deploy.sh).
+const DIST = process.env.NEXT_DIST_DIR || '.next';
 
 const excludedPages = process.argv.slice(2).map(arg => arg.replace('--', ''));
 
@@ -110,7 +112,7 @@ function getSourceFileDate(route) {
   }
 
   // Fallback: use the built HTML file date
-  const builtHtml = path.join(__dirname, '.next', 'server', 'pages', `${cleanRoute}.html`);
+  const builtHtml = path.join(__dirname, DIST, 'server', 'pages', `${cleanRoute}.html`);
   try {
     const stats = fs.statSync(builtHtml);
     return stats.mtime.toISOString();
@@ -128,14 +130,14 @@ function getSourceFileDate(route) {
     console.log('Script directory:', __dirname);
 
     const pages = await globby([
-      '.next/server/pages/**/*.html',
-      '!.next/server/pages/404.html',
-      '!.next/server/pages/500.html',
-      '!.next/server/pages/_*.html',
+      `${DIST}/server/pages/**/*.html`,
+      `!${DIST}/server/pages/404.html`,
+      `!${DIST}/server/pages/500.html`,
+      `!${DIST}/server/pages/_*.html`,
     ]);
 
     // Ensure homepage is included
-    const homepagePath = '.next/server/pages/index.html';
+    const homepagePath = `${DIST}/server/pages/index.html`;
     if (!pages.includes(homepagePath)) {
       pages.unshift(homepagePath);
     }
@@ -151,7 +153,7 @@ function getSourceFileDate(route) {
     // Skip every built page whose HTML carries a noindex robots tag.
     const noindexPages = pages.filter(page => hasNoindexMeta(page));
     const noindexRoutes = noindexPages.map(page =>
-      page.replace('.next/server/pages', '').replace('.html', '').replace(/\/index$/, '') || '/'
+      page.replace(`${DIST}/server/pages`, '').replace('.html', '').replace(/\/index$/, '') || '/'
     );
     console.log(`Skipped ${noindexRoutes.length} noindex page(s):`);
     noindexRoutes.forEach(route => console.log('  ', route));
@@ -166,7 +168,7 @@ function getSourceFileDate(route) {
     ))
     .map((page) => {
       const route = page
-        .replace('.next/server/pages', '')
+        .replace(`${DIST}/server/pages`, '')
         .replace('.html', '')
         .replace(/\/index/g, '');
 

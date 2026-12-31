@@ -879,6 +879,22 @@ const linearAlgebraFacts = {
       video: "matrix-times-matrix-short",
       links: {"related":[{"url":"/visual-tools/matrix-multiplication","label":"Enter your own matrices in the tool","kicker":"Tool"}]},
     },
+    {
+      id: "whole-coefficients-reach-half-the-grid",
+      name: "With whole-number coefficients, $(1, -1)$ and $(1, 1)$ reach only half of the grid points",
+      group: "vectors",
+      category: "vectors/linear-combinations",
+      bridges: [],
+      surprise: "Combinations of these two vectors reach every point of the plane, so they seem to reach every grid point with whole numbers too.",
+      explanation: "A combination is $a(1, -1) + b(1, 1) = (a + b,\\ b - a)$. Add its two entries: $(a + b) + (b - a) = 2b$. If $a$ and $b$ are whole numbers, negative ones included, this sum is always even. So a point such as $(1, 0)$, with sum $1$, is never reached. Every grid point with an even sum is reached. These points are one color of a chessboard, half of all grid points.",
+      summary: "The entries of $a(1, -1) + b(1, 1)$ add up to $2b$, an even number.",
+      builtOn: [{"label":"Linear combination","url":"/linear-algebra/definitions#linear_combination"}],
+      similar: [],
+      lesson: {"url":"/linear-algebra/vectors/linear-combinations#whole-coefficients-reach-half-the-grid","label":"Vectors › Linear combinations"},
+      tabs: [{"title":"The chess bishop","content":"A bishop moves only along the directions $(1, 1)$ and $(1, -1)$, forward or back, in whole steps. That is why it never leaves its color."},{"title":"How to reach the other half","content":"Allow fractions. $(1, 0) = \\frac{1}{2}(1, -1) + \\frac{1}{2}(1, 1)$. With halves you reach every grid point, and with all real numbers you reach every point of the plane."},{"title":"Which pairs reach every grid point","content":"Take two vectors with whole-number entries. Whole coefficients reach every grid point exactly when the parallelogram on the two vectors has area $1$. For $(1, -1)$ and $(1, 1)$ the area is $2$, so they reach one point in two."}],
+      video: "linear-combination-short",
+      links: {"related":[{"url":"/linear-algebra/visual-tools/span-independence-2d","label":"See what two vectors can reach in the span tool","kicker":"Tool"},{"url":"/linear-algebra/vectors/linear-combinations#2","label":"Lines and planes from combinations","kicker":"On this page"}]},
+    },
   ],
 };
 

@@ -1305,7 +1305,7 @@ The cumulative distribution function can be understood visually as probability a
 
 Starting from the far left, the CDF begins at zero and increases as more possible values are included. In discrete cases, this accumulation appears as upward jumps. In continuous cases, it appears as a smooth rising curve. Mixed distributions show both behaviors together.
 
-Reading the CDF from left to right shows how probability builds up. At any point, the height of the curve represents how much of the total probability lies at or below that value.
+Reading the CDF from left to right shows how probability builds up. At any point, the height of the curve represents how much of the total probability lies at or below that value. The [CDF visualizers](!/probability/visual-tools/cdf) draw this for discrete and continuous distributions.
 `,
       before:``,
       after:``,

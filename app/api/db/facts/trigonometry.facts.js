@@ -144,6 +144,22 @@ const trigonometryFacts = {
       video: "radian-short",
       links: {"related":[{"url":"/trigonometry/visual-tools/arc-sector","label":"Press One radian in the tool and count the radii","kicker":"Tool"}]},
     },
+    {
+      id: "same-area-at-40-and-140-degrees",
+      name: "Open the angle between two sides from $40°$ to $140°$, and the triangle has the same area",
+      group: "angles",
+      category: "degrees-radians",
+      bridges: [],
+      surprise: "$140°$ is a much wider angle, so the triangle seems to become much larger.",
+      explanation: "Lay one side $a$ flat as the base. The height is the other side times the sine of the angle, $b \\sin\\theta$, so the area is $\\frac{1}{2}ab\\sin\\theta$. The angles $40°$ and $140°$ are supplementary, and supplementary angles have equal sines. So the height is the same, and the area is the same. Only the direction changes: at $140°$ the side $b$ leans the other way.",
+      summary: "$\\sin 140° = \\sin 40°$, so the height and the area do not change.",
+      builtOn: [{"label":"Supplementary angles","url":"/trigonometry/definitions#supplementary_angles"}],
+      similar: [],
+      lesson: {"url":"/trigonometry/degrees-radians#same-area-at-40-and-140-degrees","label":"Degrees and radians"},
+      tabs: [{"title":"Example","content":"Take sides $8$ and $5$. At $40°$ the height is $5 \\sin 40° \\approx 3.21$ and the area is about $12.9$. At $140°$ both numbers are the same. The area is largest at $90°$, where it is $\\frac{1}{2} \\cdot 8 \\cdot 5 = 20$."},{"title":"What a calculator hides","content":"Suppose you know the area and need the angle. The calculator finds $\\sin^{-1}(0.6428) \\approx 40°$ and stops. The second answer, $180° - 40° = 140°$, you must add yourself."}],
+      video: "supplementary-angles-short",
+      links: {"related":[{"url":"/trigonometry/visual-tools/supplementary-angle-identities","label":"Move the angle and its supplement in the tool","kicker":"Tool"}]},
+    },
   ],
 };
 

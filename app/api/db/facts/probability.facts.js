@@ -208,6 +208,21 @@ const probabilityFacts = {
       tabs: [{"title":"HHH or THH first?","content":"Toss one coin again and again until HHH or THH appears. Which one comes first? THH does, with probability $\\frac{7}{8}$. HHH can win only if the first three tosses are all heads, which has probability $\\frac{1}{8}$. In every other case there is a tail before the first HHH, and that tail with the next two heads makes THH."}],
       links: {"related":[{"url":"/probability/visual-tools/coin-toss","label":"See all outcomes in the coin toss tool","kicker":"Tool"},{"url":"/probability/models/coin-toss","label":"The coin toss model","kicker":"Lesson"}]},
     },
+    {
+      id: "exactly-half-heads-gets-rarer",
+      name: "Exactly half heads is about $10$ times less likely in $10{,}000$ flips than in $100$",
+      group: "large-numbers-law",
+      category: "large-numbers-law",
+      bridges: [],
+      surprise: "The share of heads settles at $0.5$, so more flips seem to make an exact half more likely.",
+      explanation: "The law says that the share gets close to $0.5$. It does not say that the share equals $0.5$. In $100$ flips the count usually falls within about $10$ of $50$. In $10{,}000$ flips it usually falls within about $100$ of $5000$. That is about $10$ times as many likely values, so each single value, the exact half included, gets about one tenth of the probability.",
+      summary: "$P(50 \\text{ of } 100) \\approx 0.080$, but $P(5000 \\text{ of } 10{,}000) \\approx 0.008$.",
+      builtOn: [{"label":"Binomial distribution","url":"/probability/definitions#binomial_distribution"}],
+      similar: [],
+      lesson: {"url":"/probability/large-numbers-law#exactly-half-heads-gets-rarer","label":"Law of large numbers"},
+      tabs: [{"title":"Exact and close","content":"In $100$ flips the chance of exactly half heads is about $8\\%$. In $10{,}000$ flips it is about $0.8\\%$. Now ask for a share from $0.49$ to $0.51$. The chance grows from about $24\\%$ to about $96\\%$. An exact half becomes rare, while a share close to a half becomes almost certain."},{"title":"The formula","content":"In $n$ flips, $n$ even, the probability of exactly half heads is $\\binom{n}{n/2} \\frac{1}{2^n}$. For large $n$ it is close to $\\sqrt{\\frac{2}{\\pi n}}$. Take $100$ times as many flips, and it becomes $\\sqrt{100} = 10$ times smaller."}],
+      links: {"related":[{"url":"/probability/visual-tools/coin-toss","label":"Flip a coin many times in the coin toss tool","kicker":"Tool"}]},
+    },
   ],
 };
 

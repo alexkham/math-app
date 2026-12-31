@@ -699,7 +699,7 @@ export default function ProjectionVisualizer({ instructions, demos,seoData, sect
    <Breadcrumb/>
    <br/>
    <br/>
-   <h1 className='title' style={{marginTop:'0px',marginBottom:'0px'}}>Vector Projection</h1>
+   <h1 className='title' style={{marginTop:'0px',marginBottom:'0px'}}>Vector Projection Visualizer</h1>
    <div style={{width:'80%', margin:'auto'}}>
      <ExplanationDetails title='How to use' instructions={instructions} accent='#4F46E5' />
    </div>

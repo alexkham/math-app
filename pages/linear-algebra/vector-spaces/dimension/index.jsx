@@ -3107,7 +3107,7 @@ $$\\dim(\\text{Col}\\,A) + \\dim(\\text{Null}\\,A) = n$$
 @academic[formulas_link:Browse all linear algebra formulas
 /linear-algebra/formulas]@
 
-The column space is a subspace of $\\mathbb{R}^m$ with dimension $\\text{rank}(A)$. The null space is a subspace of $\\mathbb{R}^n$ with dimension $n - \\text{rank}(A)$. Their dimensions add up to $n$, the dimension of the domain $\\mathbb{R}^n$.
+The column space is a subspace of $\\mathbb{R}^m$ with dimension $\\text{rank}(A)$. The null space is a subspace of $\\mathbb{R}^n$ with dimension $n - \\text{rank}(A)$. Their dimensions add up to $n$, the dimension of the domain $\\mathbb{R}^n$. The [matrix rank visualizer](!/linear-algebra/visual-tools/matrix-rank) row reduces a matrix and counts the pivot columns step by step.
 
 Interpreted through the lens of [linear transformations](!/linear-algebra/transformations), this says that the $n$ dimensions of the domain split between the image (what the map hits) and the kernel (what the map kills). No dimensions are lost or created — they are redistributed.
 

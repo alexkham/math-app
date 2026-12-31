@@ -319,9 +319,9 @@ export default function GeometricDistributionCalculator({ links, explanations = 
           textAlign: 'center',
           color: 'white'
         }}>
-          <h1 style={{ margin: '0 0 5px 0', fontSize: '24px', fontWeight: '600' }}>
+          <h2 style={{ margin: '0 0 5px 0', fontSize: '24px', fontWeight: '600' }}>
             Geometric Distribution Calculator
-          </h1>
+          </h2>
           <p style={{ margin: 0, fontSize: '13px', opacity: 0.95 }}>
             Calculate probabilities and distribution properties
           </p>

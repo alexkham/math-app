@@ -1570,7 +1570,7 @@ The graph is symmetric about the $y$-axis — the hallmark of an even function. 
 
 The horizontal shift between sine and cosine is precisely $\\frac{\\pi}{2}$:`,
   contentAfterRule2: `
-This means any statement about the sine graph can be translated into a statement about the cosine graph by shifting the reference point. The two functions are, in a sense, the same function observed from two different starting positions on the [unit circle](!/trigonometry/unit-circle) — one starting at the rightmost point (cosine) and the other starting at the top (sine, after a quarter turn). Drag the point on the [interactive unit circle](!/visual-tools/unit-circle) and watch the two coordinates change together.
+This means any statement about the sine graph can be translated into a statement about the cosine graph by shifting the reference point. The two functions are, in a sense, the same function observed from two different starting positions on the [unit circle](!/trigonometry/unit-circle) — one starting at the rightmost point (cosine) and the other starting at the top (sine, after a quarter turn). Drag the point on the [interactive unit circle](!/visual-tools/unit-circle) and watch the two coordinates change together. Every figure from the trigonometry pages is collected in the [trigonometry diagrams gallery](!/trigonometry/visual-tools/diagrams).
 
 The zeros of cosine occur at odd multiples of $\\frac{\\pi}{2}$: $\\ldots, -\\frac{3\\pi}{2}, -\\frac{\\pi}{2}, \\frac{\\pi}{2}, \\frac{3\\pi}{2}, \\ldots$ These are precisely the angles where the [tangent and secant functions](!/trigonometry/functions) are undefined.`,
     before: ``,

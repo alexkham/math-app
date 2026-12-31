@@ -788,6 +788,7 @@ const skillsToLearn = {
 };
 
 import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import { withFactWidgets } from '@/app/components/page-components/learning-widgets/fact-widget/placeFacts'
 import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
 import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
 import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
@@ -797,6 +798,8 @@ import VennRegions from '@/app/components/page-components/rules/pictures/VennReg
 export async function getStaticProps(){
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageTheorems } = await getPageRuleData('/probability/large-numbers-law')
+  const { getPageFactData } = await import('@/app/utils/getPageFacts.mjs')
+  const { pageFactData } = await getPageFactData('/probability/large-numbers-law')
 
   const keyWords = [
     'law of large numbers',
@@ -1120,7 +1123,8 @@ It describes how the **sample mean** behaves as the sample size grows—specific
     },
   obj4:{
   title:`Visual Intuition`,
-  content:`
+  content:`@fact[exactly-half-heads-gets-rarer]@
+
 ### Visual Intuition
 
 The Law of Large Numbers is best understood visually.  
@@ -1646,6 +1650,7 @@ $$n = 10{,}000: \\ \\frac{\\sqrt{10{,}000}}{2} = 50$$`, `The share $\\frac{H_n}{
    return {
       props:{
         pageTheorems,
+        pageFactData,
     pitfallData,
     llnCltComparison,
     demoUnits,
@@ -1671,8 +1676,9 @@ $$n = 10{,}000: \\ \\frac{\\sqrt{10{,}000}}{2} = 50$$`, `The share $\\frac{H_n}{
    }
 
 const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+const FACT_COMPONENTS = {}
 
-export default function LargeNumbersLawPage({ pageTheorems,  pitfallData,llnCltComparison, 
+export default function LargeNumbersLawPage({ pageTheorems, pageFactData, pitfallData,llnCltComparison, 
   seoData,
   sectionsContent,
   introContent,
@@ -1997,6 +2003,8 @@ The law of large numbers is a statement about the share. Dividing by $n$ is the 
     },
 ]
 
+  const factSections = withFactWidgets(genericSections, pageFactData, FACT_COMPONENTS)
+
   return (
    <>
    <Head>
@@ -2048,7 +2056,7 @@ The law of large numbers is a statement about the share. Dividing by $n$ is the 
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>The Law of Large Numbers</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}/>
+   <SectionTableOfContents sections={factSections}/>
    <br/>
    <br/>
    <br/>
@@ -2068,7 +2076,7 @@ The law of large numbers is a statement about the share. Dividing by $n$ is the 
      variant="light"
    />
    <br/>
-   <Sections sections={genericSections.slice(1)}/>
+   <Sections sections={factSections.slice(1)}/>
    <br/>
    <br/>
    <br/>

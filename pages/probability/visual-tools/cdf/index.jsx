@@ -119,7 +119,11 @@ CDFs also facilitate distribution comparison. Plotting multiple CDFs on the same
 
     obj6: {
       title: `Related Probability Visualization Tools`,
-      content: `**[Probability Mass Function Visualizers](!/probability/visual-tools/probability-function)** - Display discrete probabilities as bar charts showing $P(X = k)$ at each value rather than cumulative probability.
+      content: `**[Cumulative Distribution Function](!/probability/cdf)** - The lesson behind these tools: the definition, the properties, and the discrete, continuous and mixed cases.
+
+**[Probability Mass Function](!/probability/probability-function/pmf)** and **[Probability Density Function](!/probability/probability-function/pdf)** - The two functions a CDF is built from, by summing or by integrating.
+
+**[Probability Mass Function Visualizers](!/probability/visual-tools/probability-function)** - Display discrete probabilities as bar charts showing $P(X = k)$ at each value rather than cumulative probability.
 
 **[Probability Density Function Visualizers](!/probability/visual-tools/probability-function)** - Show continuous probability density curves where area under the curve represents probability.
 
@@ -327,7 +331,7 @@ export default function CDFVisualizerPage({seoData, sectionsContent, introConten
       <Breadcrumb/>
       <br/>
       <br/>
-      <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Cumulative Distribution Function(CDF) Visualization</h1>
+      <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Cumulative Distribution Function (CDF) Visualizers</h1>
       <br/>
         <div style={{width: '90%', margin: '0 auto'}}>
         <StaticCards cards={cardsData} theme="elegant" layout="grid" />

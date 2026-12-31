@@ -1428,7 +1428,7 @@ For general large matrices, eigenvalues are computed numerically by iterative al
     title: `Algebraic Multiplicity`,
     content: `If $\\lambda_0$ is a root of the characteristic polynomial $p(\\lambda)$, its algebraic multiplicity is the largest power $k$ such that $(\\lambda - \\lambda_0)^k$ divides $p(\\lambda)$. Equivalently, it is the multiplicity of $\\lambda_0$ as a root.
 
-If $p(\\lambda) = (\\lambda - 2)^3(\\lambda + 1)$, then $\\lambda = 2$ has algebraic multiplicity $3$ and $\\lambda = -1$ has algebraic multiplicity $1$. The algebraic multiplicities of all eigenvalues sum to $n$ — the degree of the polynomial — when complex roots are included.
+If $p(\\lambda) = (\\lambda - 2)^3(\\lambda + 1)$, then $\\lambda = 2$ has algebraic multiplicity $3$ and $\\lambda = -1$ has algebraic multiplicity $1$. The algebraic multiplicities of all eigenvalues sum to $n$ — the degree of the polynomial — when complex roots are included. The [complex eigenvalues 2D visualizer](!/linear-algebra/visual-tools/complex-eigenvalues-2d) shows what a 2 by 2 matrix does to the plane when its roots are complex.
 
 [The algebraic multiplicity is an upper bound for the geometric multiplicity](!#geometric-le-algebraic): $1 \\leq m_g(\\lambda) \\leq m_a(\\lambda)$.
 

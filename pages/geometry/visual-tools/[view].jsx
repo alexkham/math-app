@@ -8679,6 +8679,7 @@ The player keeps the radius between about 1.8 and 2.5 readout units, so that the
           title: 'Consequences',
           content: `• **The compass construction.** With the compass opened to the radius, six steps round a circle mark the vertices of a regular hexagon; every second mark gives an equilateral triangle, and bisecting the arcs gives the regular 12-gon.
 • **A first bound for π.** The hexagon's perimeter is $6r$ and it lies inside the circle, so $6r < 2\\pi r$ and $\\pi > 3$. Archimedes doubled the sides to 96 and found $3\\tfrac{10}{71} < \\pi < 3\\tfrac17$.
+• **Sixth roots of unity.** The six complex solutions of $z^6 = 1$ sit at the corners of a regular hexagon on the unit circle; see the [De Moivre theorem](!/complex-numbers/demoivre-theorem) lesson.
 • **Area.** Six equilateral triangles of side $r$ give the area $\\tfrac{3\\sqrt3}{2} r^2$, by the [Pythagorean theorem](!/geometry/visual-tools/pythagorean-theorem) in half of one triangle.
 • **Tiling and honeycombs.** The interior angle is $120°$ (also from the [polygon angle sum](!/geometry/visual-tools/polygon-angle-sum), $720°/6$), so three hexagons meet round a point: the honeycomb tiling.
 • **Chords of 60°.** A chord that subtends $60°$ at the centre equals the radius; it is the entry Ptolemy started his table of chords from, together with the [equal chords](!/geometry/visual-tools/equal-chords) page's fact that equal arcs have equal chords.`,
@@ -10080,7 +10081,7 @@ The player keeps the long leg long enough for the marks and both the triangle an
         },
         obj8: {
           title: 'Consequences',
-          content: `• **Exact trigonometric values.** With hypotenuse 1 the legs are $\\tfrac12$ and $\\tfrac{\\sqrt3}{2}$: $\\sin 30° = \\cos 60° = \\tfrac12$, $\\cos 30° = \\sin 60° = \\tfrac{\\sqrt3}{2}$, $\\tan 30° = \\tfrac{1}{\\sqrt3}$, $\\tan 60° = \\sqrt3$.
+          content: `• **Exact trigonometric values.** With hypotenuse 1 the legs are $\\tfrac12$ and $\\tfrac{\\sqrt3}{2}$: $\\sin 30° = \\cos 60° = \\tfrac12$, $\\cos 30° = \\sin 60° = \\tfrac{\\sqrt3}{2}$, $\\tan 30° = \\tfrac{1}{\\sqrt3}$, $\\tan 60° = \\sqrt3$. The lesson on [right triangle trigonometry](!/trigonometry/right-triangle) builds on these values.
 • **The height of an equilateral triangle.** An equilateral triangle of side $s$ has height $\\tfrac{\\sqrt3}{2}s$ and area $\\tfrac{\\sqrt3}{4}s^2$.
 • **The midpoint of the hypotenuse.** The median from the right angle is half the hypotenuse ([midpoint of the hypotenuse](!/geometry/visual-tools/midpoint-of-hypotenuse)); in a 30-60-90 triangle it is also equal to the short leg, cutting off an equilateral triangle at the $60°$ vertex.
 • **The regular hexagon.** Half of each of the six equilateral triangles of a [regular hexagon](!/geometry/visual-tools/regular-hexagon) is a 30-60-90 triangle, so the distance from the centre to a side is $\\tfrac{\\sqrt3}{2}$ times the side.
@@ -11300,7 +11301,7 @@ The player keeps $A$ within $20°$ of the top, the pentagon within a small range
         },
         obj9: {
           title: 'Consequences',
-          content: `• **The golden ratio itself.** The number $(1 + \\sqrt{5})/2$ satisfies $x^2 = x + 1$ and $1/x = x - 1 \\approx 0.618$, which is why the readout shows $1.618$ and $0.618$ together.
+          content: `• **The golden ratio itself.** The number $(1 + \\sqrt{5})/2$ satisfies $x^2 = x + 1$ and $1/x = x - 1 \\approx 0.618$, which is why the readout shows $1.618$ and $0.618$ together. The same number is the limit of the ratios of consecutive [Fibonacci numbers](!/algebra/sequences/fibonacci).
 • **The golden triangle.** The triangle $ACD$ has angles $36°$, $72°$, $72°$, and its long side over its short side is $d/s$, the golden ratio; the triangle $ABP$, with $108°$, $36°$, $36°$, is the golden gnomon.
 • **The pentagram.** The five diagonals make a star whose crossing points cut every diagonal into three pieces in the golden ratio, and the inner pentagon is again regular, smaller by the factor $(1 + \\sqrt{5})/2$ squared.
 • **cos 36°.** Dropping a perpendicular in the golden triangle gives $\\cos 36° = (1 + \\sqrt{5})/4$, half the golden ratio.

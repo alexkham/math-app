@@ -2246,7 +2246,9 @@ For example, $\\theta = 850°$: dividing $850$ by $360$ gives quotient 2 with re
   },
   obj8: {
     title: `Complementary and Supplementary Angles`,
-    content: `Two angles are complementary if they sum to $90°$ (or $\\frac{\\pi}{2}$ radians). Two angles are supplementary if they sum to $180°$ (or $\\pi$ radians). These relationships appear constantly in trigonometry, geometry, and the analysis of triangles.
+    content: `@fact[same-area-at-40-and-140-degrees]@
+
+Two angles are complementary if they sum to $90°$ (or $\\frac{\\pi}{2}$ radians). Two angles are supplementary if they sum to $180°$ (or $\\pi$ radians). These relationships appear constantly in trigonometry, geometry, and the analysis of triangles.
 
 `,
   contentAfterRule4: `

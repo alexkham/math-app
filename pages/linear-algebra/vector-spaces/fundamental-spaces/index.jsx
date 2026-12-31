@@ -3549,7 +3549,7 @@ The four subspaces are not independent of each other. They pair off into [orthog
         tex: `$\\text{Col}(A)$ · $\\text{Row}(A)$ · $\\text{Null}(A)$`,
         read: `The column space, row space, and null space of A`,
         means: `Word-fragment operators, each defined in its own section below. The names vary by author more than almost any notation on this site: Strang writes $C(A)$, $N(A)$; others $\\operatorname{col} A$, $\\operatorname{null} A$; the transformations tribe says $\\operatorname{im}$ and $\\ker$ for the same two spaces.`,
-        cases: `$\\ker A = \\text{Null}(A)$ and $\\operatorname{im} A = \\text{Col}(A)$ exactly — the [kernel and image](!/linear-algebra/transformations/image-kernel) vocabulary, one concept wearing map-clothing instead of matrix-clothing.`,
+        cases: `$\\ker A = \\text{Null}(A)$ and $\\operatorname{im} A = \\text{Col}(A)$ exactly — the [kernel and image](!/linear-algebra/transformations/image-kernel) vocabulary, one concept wearing map-clothing instead of matrix-clothing. The [kernel and image 2D visualizer](!/linear-algebra/visual-tools/kernel-image-2d) draws both for a 2 by 2 matrix.`,
         alsoWritten: `$R(A)$ — and here the naming wars draw blood: some texts mean the **range** (column space), others the **row** space. Same letter, two of the four subspaces; only the surrounding text decides.`,
         confusedWith: `Functions of $A$. $\\text{Col}(A)$ returns a subspace, not a number or matrix — these operators change species, like $\\det$ but landing on sets.`,
       },

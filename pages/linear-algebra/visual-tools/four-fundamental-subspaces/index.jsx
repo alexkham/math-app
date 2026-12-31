@@ -726,7 +726,7 @@ export default function SubspacesVisualizer({ instructions, demos,seoData, secti
    <Breadcrumb/>
    <br/>
    <br/>
-   <h1 className='title' style={{marginTop:'0px',marginBottom:'0px'}}>Four Fundamental Subspaces</h1>
+   <h1 className='title' style={{marginTop:'0px',marginBottom:'0px'}}>Four Fundamental Subspaces Visualizer</h1>
    <div style={{width:'80%', margin:'auto'}}>
      <ExplanationDetails title='How to use' instructions={instructions} accent='#4F46E5' />
    </div>

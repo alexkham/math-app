@@ -326,7 +326,7 @@ A proposition is unsatisfiable if it is false in all possible interpretations (i
             id:'proofs',
             title:`Proof System`,
             content:`
-# Hilbert Proof System in Propositional Logic
+## Hilbert Proof System in Propositional Logic
 
 ## A. Axioms (3 Schemas)
 

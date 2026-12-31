@@ -653,7 +653,7 @@ For $(2x + 3)(x - 4)$, the four steps produce: First $2x \\cdot x = 2x^2$, Outer
 
 FOIL is nothing more than a structured way to ensure all four products are accounted for — it is a special case of the general distribution used in multiplying any two polynomials. Its value lies in speed and reliability for the specific case of two binomials, where exactly four products always arise.
 
-The method does not extend beyond binomials. Attempting to apply FOIL to a binomial times a trinomial, or to two trinomials, misses terms. A binomial times a trinomial requires six products, not four. For anything beyond two binomials, the full term-by-term distribution described in the previous section is the correct approach.`,
+The method does not extend beyond binomials. Attempting to apply FOIL to a binomial times a trinomial, or to two trinomials, misses terms. A binomial times a trinomial requires six products, not four. Squaring a trinomial gives nine, drawn as areas in the [square of a trinomial visual proof](!/algebra/visual-tools/identities/square-of-trinomial). For anything beyond two binomials, the full term-by-term distribution described in the previous section is the correct approach.`,
     before: ``,
     after: ``,
     link: '',

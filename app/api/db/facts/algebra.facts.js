@@ -501,6 +501,22 @@ const algebraFacts = {
       tabs: [{"title":"Where the two answers belong","content":"$x^2 = 25$ is an equation, and it has two solutions: $x = \\sqrt{25} = 5$ and $x = -\\sqrt{25} = -5$. $\\sqrt{25}$ is a number, and it is $5$. The $\\pm$ comes from solving the equation, not from the root."},{"title":"In the quadratic formula","content":"The formula is $x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$. The $\\pm$ is written in front of the root because the root alone gives only one number. If the root already meant both signs, nobody would need to write it."}],
       links: {"related":[{"url":"/algebra/equations/quadratic","label":"Quadratic equations","kicker":"Lesson"},{"url":"/algebra/roots/functions","label":"The square root as a function","kicker":"Lesson"}]},
     },
+    {
+      id: "flipped-parabola-shows-complex-roots",
+      name: "A parabola that misses the $x$-axis still shows its complex roots",
+      group: "equations",
+      category: "equations/quadratic",
+      bridges: [],
+      surprise: "Without $x$-intercepts there seems to be nothing to read from the graph.",
+      explanation: "Flip the parabola upside down through its vertex, so that it does cross the $x$-axis. Write the original as $a(x - h)^2 + k$. Its roots satisfy $(x - h)^2 = -\\frac{k}{a}$. The flipped parabola is $-a(x - h)^2 + k$, and its roots satisfy $(x - h)^2 = \\frac{k}{a}$. The two right sides differ only in sign. So if the flipped roots are $h \\pm d$, the original roots are $h \\pm di$.",
+      summary: "Flipped roots $h \\pm d$ mean original roots $h \\pm di$.",
+      builtOn: [{"label":"Discriminant","url":"/algebra/definitions#discriminant"}],
+      similar: ["quadratic-roots-are-x-intercepts"],
+      lesson: {"url":"/algebra/equations/quadratic#flipped-parabola-shows-complex-roots","label":"Equations › Quadratic"},
+      tabs: [{"title":"Example","content":"The parabola $x^2 - 6x + 13$ has its vertex at $(3, 4)$ and misses the axis. Flipped, it crosses the axis at $1$ and $5$, that is $3 \\pm 2$. So the complex roots are $3 \\pm 2i$. The formula agrees: $\\frac{6 \\pm \\sqrt{36 - 52}}{2} = \\frac{6 \\pm 4i}{2} = 3 \\pm 2i$."},{"title":"The two parts of the formula","content":"The part $-\\frac{b}{2a}$ is the axis of the parabola in every case. The part after $\\pm$ is a distance from that axis. When the discriminant is positive, you see the distance on the parabola itself. When it is negative, you see it on the flipped one."}],
+      links: {"related":[{"url":"/algebra/calculators/equations/quadratic","label":"Solve your own quadratic equation step by step","kicker":"Tool"},{"url":"/complex-numbers/methods/quadratic-complex-roots","label":"How to find complex roots","kicker":"Method"}]},
+      picture: {"component":"FunctionGraph","props":{"curves":[{"coeffs":[13,-6,1],"color":"blue"},{"coeffs":[-5,6,-1],"color":"gray","dashed":true}],"legend":[{"color":"blue","label":"x² − 6x + 13","kind":"line"},{"color":"gray","label":"flipped over","kind":"line","dashed":true}],"x":[-1,7],"y":[-3,10],"points":[{"at":[3,4],"color":"blue"},{"at":[1,0],"label":"1","color":"amber","below":true},{"at":[5,0],"label":"5","color":"amber"}]},"caption":"The gray parabola crosses the axis at $1$ and $5$, each $2$ away from $x = 3$. The complex roots of the blue one are $3 \\pm 2i$."},
+    },
   ],
 };
 

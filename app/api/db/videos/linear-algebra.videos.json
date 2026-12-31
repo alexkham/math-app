@@ -78,6 +78,12 @@
       "kind": "short",
       "title": "Matrix Multiplication: Matrix Times a Matrix",
       "duration": "1:02"
+    },
+    "linear-combination-short": {
+      "youtube": "Ib5kHmuyHVM",
+      "kind": "short",
+      "title": "Linear Combinations of Vectors",
+      "duration": "0:54"
     }
   }
 }

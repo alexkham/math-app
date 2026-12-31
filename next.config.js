@@ -7,7 +7,11 @@ const nextConfig = {
   // One build folder per dev server: several sessions run `next dev` on this
   // checkout at once, and two servers sharing .next wipe each other's build.
   // The launcher hands each server its port in PORT; 3000 keeps plain .next.
-  distDir: process.env.NODE_ENV === 'development' && process.env.PORT && process.env.PORT !== '3000'
+  // NEXT_DIST_DIR: deploy.sh builds into a second folder, so the
+  // running site keeps its own .next until the new build is complete.
+  distDir: process.env.NEXT_DIST_DIR
+    ? process.env.NEXT_DIST_DIR
+    : process.env.NODE_ENV === 'development' && process.env.PORT && process.env.PORT !== '3000'
     ? `.next-${process.env.PORT}`
     : '.next',
   trailingSlash: false,

@@ -4,6 +4,7 @@ import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import IntroSection from '@/app/components/page-components/section/IntroContentSection'
 import Sections from '@/app/components/page-components/section/Sections'
 import SectionTableOfContents from '@/app/components/page-components/section/SectionTableofContents'
+import { withFactWidgets } from '@/app/components/page-components/learning-widgets/fact-widget/placeFacts'
 import '../../../../pages/pages.css'
 import Head from 'next/head'
 import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
@@ -139,6 +140,8 @@ import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneV
 export async function getStaticProps(){
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageTheorems } = await getPageRuleData('/algebra/equations/quadratic')
+  const { getPageFactData } = await import('@/app/utils/getPageFacts.mjs')
+  const { pageFactData } = await getPageFactData('/algebra/equations/quadratic')
 const keyWords = [
   "quadratic equations",
   "solving quadratic equations",
@@ -682,7 +685,9 @@ As a concrete example, consider $x^2 + 6x + 2 = 0$. Move the constant: $x^2 + 6x
 
   obj4: {
     title: `The Quadratic Formula`,
-    content: `Applying the method of completing the square to the general equation $ax^2 + bx + c = 0$ — with letters in place of specific numbers — produces a universal formula:`,
+    content: `@fact[flipped-parabola-shows-complex-roots]@
+
+Applying the method of completing the square to the general equation $ax^2 + bx + c = 0$ — with letters in place of specific numbers — produces a universal formula:`,
   contentAfterRule1: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@
@@ -1172,6 +1177,7 @@ $$\\Delta = 2^2 - 4(1)(-3) = 4 + 12 = 16 > 0$$`, `So there are two real roots, $
    return {
   props: {
     pageTheorems,
+    pageFactData,
     factoringSteps,
     proofStepsData,
     formulaSummaryData,
@@ -1202,8 +1208,9 @@ $$\\Delta = 2^2 - 4(1)(-3) = 4 + 12 = 16 > 0$$`, `So there are two real roots, $
 
 
 const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+const FACT_COMPONENTS = { FunctionGraph }
 
-export default function QuadraticEquationsPage({ pageTheorems,  factoringSteps, proofStepsData, formulaSummaryData, pitfallData,quadraticFormulaAnatomy, quadMethodTree, 
+export default function QuadraticEquationsPage({ pageTheorems, pageFactData, factoringSteps, proofStepsData, formulaSummaryData, pitfallData,quadraticFormulaAnatomy, quadMethodTree, 
   seoData,
   sectionsContent,
   introContent,
@@ -1569,6 +1576,8 @@ $$ax^2 + bx + c = 0$$]@`,
 
 ]
 
+  const factSections = withFactWidgets(genericSections, pageFactData, FACT_COMPONENTS)
+
   return (
    <>
  <Head>
@@ -1622,7 +1631,7 @@ $$ax^2 + bx + c = 0$$]@`,
    <br/>
    <br/>
    <SectionTableOfContents
-     sections={genericSections}
+     sections={factSections}
      showSecondaryNav={true}
      secondaryNavMode="siblings"
      secondaryNavTitle="More in this Section"
@@ -1647,7 +1656,7 @@ $$ax^2 + bx + c = 0$$]@`,
        variant="light"
      />
    <br/>
-   <Sections sections={genericSections.slice(1)}/>
+   <Sections sections={factSections.slice(1)}/>
    <br/>
    <br/>
    <br/>
