@@ -18,6 +18,12 @@
       "kind": "short",
       "title": "Difference of Squares: Why a² − b² = (a + b)(a − b)",
       "duration": "0:58"
+    },
+    "completing-the-square-short": {
+      "youtube": "_uKvcQG68x0",
+      "kind": "short",
+      "title": "Completing the Square: Why x² + 6x = (x + 3)² − 9",
+      "duration": "0:56"
     }
   }
 }

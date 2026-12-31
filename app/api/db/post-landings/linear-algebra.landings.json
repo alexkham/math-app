@@ -258,6 +258,22 @@
       "fact": "trace-counts-what-stayed-in-place",
       "video": "trace-short",
       "note": "The Facebook post still links to the page top."
+    },
+    "standard-basis": {
+      "page": "/linear-algebra/vector-spaces/basis",
+      "anchor": "5",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2027-01-10"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "two-vectors-decide-a-rotation",
+      "video": "standard-basis-short",
+      "note": "The Facebook post still links to the page top."
     }
   }
 }

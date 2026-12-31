@@ -501,6 +501,7 @@ const skillsToLearn = {
       { skill: "Find a conditional probability", href: "/probability/methods/conditional-probability", desc: "The probability of A given B: divide the overlap by the probability of the condition.", level: "composite" },
       { skill: "Find the probability of A and B for dependent events", href: "/probability/methods/multiplication-rule-dependent", desc: "Multiply the first probability by the second one, worked out after the first has happened.", level: "composite" },
       { skill: "Use the law of total probability", href: "/probability/methods/total-probability", desc: "Split into cases, find the chance of the event in each case, weight by the case and add.", level: "composite" },
+      { skill: "Choose the right probability rule", href: "/probability/methods/which-probability-rule", desc: "A decision tree from the wording of the question (not, or, and, given) to the rule that answers it.", level: "strategy" },
     ] },
   ],
   hub: { href: "/probability/methods", label: "All probability methods" },

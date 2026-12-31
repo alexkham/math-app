@@ -732,6 +732,7 @@ const skillsToLearn = {
       { skill: "Simplify fractions", href: "/arithmetic/methods/simplify-fractions", desc: "Reduce a fraction to lowest terms: divide the numerator and the denominator by their GCD, as in $\\frac{84}{126} = \\frac{2}{3}$.", level: "composite" },
       { skill: "Work with mixed numbers", href: "/arithmetic/methods/mixed-numbers", desc: "Convert between mixed numbers and improper fractions, $w\\tfrac{a}{b} = \\frac{wb + a}{b}$, and use the conversion to multiply and divide them.", level: "composite" },
       { skill: "Multiply fractions", href: "/arithmetic/methods/multiply-fractions", desc: "Multiply numerators together and denominators together, $\\frac{a}{b} \\times \\frac{c}{d} = \\frac{ac}{bd}$, cancelling common factors first.", level: "composite" },
+      { skill: "Solve fraction word problems", href: "/arithmetic/methods/fraction-word-problems", desc: "Recipes, shares, distances and parts of a whole: decide what the whole is, pick the operation from the wording, and compute with fractions.", level: "applied" },
     ] },
   ],
   hub: { href: "/arithmetic/methods", label: "All arithmetic methods" },

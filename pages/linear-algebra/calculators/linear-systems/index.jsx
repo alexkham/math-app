@@ -212,7 +212,7 @@ Both forms are defined in [Row echelon form](!/linear-algebra/linear-systems/ech
 
 For vector-level computations including **dot products**, **cross products**, **projections**, **Gram-Schmidt orthogonalization**, and **linear independence checks**, use the **Vector Operations Calculator**. Related topics include **eigenvalues**, [rank](!/linear-algebra/matrix/rank#1), [null space](!/linear-algebra/linear-systems/homogeneous#3), and **least squares** solutions.
 
-For the methods themselves see [Solution methods beyond row reduction](!/linear-algebra/linear-systems#10); the basics are in [What a linear system is](!/linear-algebra/linear-systems#1).`,
+For the methods themselves see [Solution methods beyond row reduction](!/linear-algebra/linear-systems#10); the basics are in [What a linear system is](!/linear-algebra/linear-systems#1). To set up a system from a story, see [how to solve word problems with linear systems](!/linear-algebra/linear-systems/methods/systems-word-problems).`,
     before: ``,
     after: ``,
     link: '',

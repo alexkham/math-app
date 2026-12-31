@@ -1883,7 +1883,7 @@ export default function HypergeometricDistributionPage({ pageTheorems,  formulaS
       {
         id: 'caveat',
         lead: `Read backwards, the diagnosis is a test: the smaller the population compared with the sample, the more the binomial misleads.`,
-        content: `With 5 balls, removing one changes the odds a lot. With thousands of items and a handful of draws, removing a few hardly changes anything, and the binomial becomes a good approximation. The section on [variance](!/probability/distributions/discrete/hypergeometric#7) compares the two side by side.`,
+        content: `With 5 balls, removing one changes the odds a lot. With thousands of items and a handful of draws, removing a few hardly changes anything, and the binomial becomes a good approximation. The section on [variance](!/probability/distributions/discrete/hypergeometric#7) compares the two side by side. To compute one probability by hand, follow [how to find a hypergeometric probability](!/probability/distributions/methods/hypergeometric-probability).`,
       },
       {
         id: 'exit',

@@ -3402,6 +3402,9 @@ const styles = {
 const categoryTooltips = {
   qwerty: "Standard QWERTY keyboard",
   arithmetic_symbols: "Basic math: +, −, ×, ÷, =, √",
+  fraction_symbols: "Fractions: ½, ⅓, ¼, ¾",
+  calculus_symbols: "Calculus: ∫, ∂, ∇, lim",
+  logic_symbols: "Logic: ¬, ∧, ∨, ⇒",
   basic_binary_operators: "Operators: ∧, ∨, ⊕, ⊗",
   advanced_binary_operators: "Advanced: ∔, ∸, ⋉, ⋊",
   geometry_symbols: "Geometry: ∠, ⊥, ∥, △",
@@ -3419,6 +3422,44 @@ const categoryTooltips = {
   probability_symbols: "Probability: P(A), E(X), σ, μ",
 };
 
+/* Alt + key types a symbol into the text area; pressing the same key again
+   (Alt still held) swaps it for the next variant. Added 2026-12-31.
+   Keyed by KeyboardEvent.code, so it does not depend on the keyboard language. */
+export const ALT_SHORTCUTS = {
+  KeyA: ['α', '∀', '∧', '∠'],
+  KeyB: ['β', '∵'],
+  KeyC: ['⊂', '⊆', '∩', 'ℂ'],
+  KeyD: ['δ', 'Δ', '∂', '°'],
+  KeyE: ['∈', '∉', 'ε', '∃'],
+  KeyF: ['φ', '∅'],
+  KeyG: ['γ', 'Γ', '∇'],
+  KeyH: ['½', '⅓', '¼', '¾'],
+  KeyI: ['∞', '∫', '∬', '∮'],
+  KeyL: ['λ', '≤', '←', '⇐'],
+  KeyM: ['μ', '±', '∓', '·'],
+  KeyN: ['≠', '¬', 'ℕ'],
+  KeyO: ['ω', 'Ω', '∘', '⊕'],
+  KeyP: ['π', 'Π', '∏', '∝'],
+  KeyQ: ['ℚ', 'θ', 'Θ'],
+  KeyR: ['√', '∛', 'ℝ', 'ρ'],
+  KeyS: ['σ', '∑', '∼'],
+  KeyT: ['θ', 'τ', '∴'],
+  KeyU: ['∪', '⊃', '⊇'],
+  KeyV: ['∨', '↓', '↑'],
+  KeyX: ['×', '⊗', 'χ', 'ξ'],
+  KeyY: ['ψ', '↔', '⇔'],
+  KeyZ: ['ℤ', 'ζ'],
+  Equal: ['≈', '≡', '≅', '≠'],
+  Minus: ['−', '±', '÷'],
+  Comma: ['≤', '⊂', '←'],
+  Period: ['≥', '⊃', '→', '⇒'],
+  Slash: ['÷', '⁄'],
+  Digit8: ['×', '·', '∗'],
+  Digit0: ['°', '∅'],
+};
+const altKeyLabel = (code) => ({ Equal: '=', Minus: '-', Comma: ',', Period: '.', Slash: '/' }[code]
+  || code.replace('Key', '').replace('Digit', ''));
+
 export default function NewMultipleTypeWriter({ toolLinks }) {
   const [input, setInput] = useState("");
   const [activeCategory, setActiveCategory] = useState('qwerty');
@@ -3427,6 +3468,41 @@ export default function NewMultipleTypeWriter({ toolLinks }) {
   const [hoveredCategory, setHoveredCategory] = useState(null);
   const [capsLock, setCapsLock] = useState(false);
   const textareaRef = useRef(null);
+  // Last Alt shortcut typed: { code, start, index }, used to cycle its variants.
+  const altCycleRef = useRef(null);
+
+  const handleTextareaKeyDown = (e) => {
+    // Ctrl + Alt is AltGr on many keyboards: leave it alone.
+    if (!e.altKey || e.ctrlKey || e.metaKey) {
+      if (e.key !== 'Alt') altCycleRef.current = null;
+      return;
+    }
+    const variants = ALT_SHORTCUTS[e.code];
+    if (!variants) return;
+    e.preventDefault();
+    const el = e.target;
+    const text = el.value;
+    const last = altCycleRef.current;
+    let start = el.selectionStart;
+    let end = el.selectionEnd;
+    let index = 0;
+    if (last && last.code === e.code && start === end) {
+      const prev = variants[last.index];
+      if (start === last.start + prev.length && text.slice(last.start, start) === prev) {
+        // Same key again: replace the symbol just typed with the next one.
+        index = (last.index + 1) % variants.length;
+        start = last.start;
+      }
+    }
+    const symbol = variants[index];
+    const next = text.slice(0, start) + symbol + text.slice(end);
+    const caret = start + symbol.length;
+    altCycleRef.current = { code: e.code, start, index };
+    setInput(next);
+    requestAnimationFrame(() => {
+      if (textareaRef.current) textareaRef.current.setSelectionRange(caret, caret);
+    });
+  };
 
   const categories = ['qwerty', ...Object.keys(data)];
 
@@ -3687,6 +3763,8 @@ export default function NewMultipleTypeWriter({ toolLinks }) {
             style={styles.textarea}
             value={input}
             onChange={(e) => setInput(e.target.value)}
+            onKeyDown={handleTextareaKeyDown}
+            onMouseDown={() => { altCycleRef.current = null; }}
             onFocus={(e) => {
               e.target.style.outline = 'none';
               e.target.style.borderColor = '#245de1';
@@ -3696,8 +3774,27 @@ export default function NewMultipleTypeWriter({ toolLinks }) {
               e.target.style.borderColor = '#cbd5e1';
               e.target.style.boxShadow = '0 2px 8px rgba(0,0,0,0.04)';
             }}
-            placeholder="Click symbols to insert, or type directly..."
+            placeholder="Click symbols to insert, type directly, or hold Alt and press a letter (Alt + P types π)..."
           />
+
+          <details style={{ marginTop: '10px', fontSize: '14px', color: '#334155' }}>
+            <summary style={{ cursor: 'pointer', fontWeight: 600 }}>
+              Keyboard shortcuts: hold Alt and press a key
+            </summary>
+            <p style={{ margin: '8px 0' }}>
+              Click in the text area first. Hold Alt and press a key to type its first symbol. Press the same key again, with Alt still held, to switch to the next symbol in its row.
+            </p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 18px' }}>
+              {Object.entries(ALT_SHORTCUTS).map(([code, variants]) => (
+                <span key={code} style={{ whiteSpace: 'nowrap' }}>
+                  <kbd style={{ border: '1px solid #cbd5e1', borderRadius: '4px', padding: '1px 6px', background: '#f8fafc', fontFamily: 'monospace' }}>
+                    Alt + {altKeyLabel(code)}
+                  </kbd>{' '}
+                  {variants.join(' ')}
+                </span>
+              ))}
+            </div>
+          </details>
 
           <div style={styles.actionButtons}>
             <button

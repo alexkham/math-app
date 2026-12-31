@@ -161,7 +161,7 @@ Levels and positions that are whole numbers, simple fractions or simple multiple
     },
     next: {
       title: 'Related tools and lessons',
-      content: `To see the three kinds of asymptote on prepared examples, with sliders that move them, open the [Asymptotes](!/functions/visual-tools/asymptotes) visual tool. Asymptotes are discussed with the other [properties of functions](!/functions/properties).
+      content: `To see the three kinds of asymptote on prepared examples, with sliders that move them, open the [Asymptotes](!/functions/visual-tools/asymptotes) visual tool. Asymptotes are discussed with the other [properties of functions](!/functions/properties). The steps by hand are in [how to find the asymptotes of a function](!/functions/methods/find-asymptotes).
 
 A vertical asymptote is a number missing from the domain, found by the [Domain Calculator](!/functions/calculators/domain-calculator); a horizontal one is often a value missing from the range, found by the [Range Calculator](!/functions/calculators/range-calculator). For everything about one function at once, use the [Function Explorer](!/functions/visual-tools/function-explorer).`,
     },

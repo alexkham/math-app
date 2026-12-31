@@ -2843,6 +2843,7 @@ const skillsToLearn = {
       { skill: "Find the difference of two sets", href: "/set-theory/methods#difference", desc: "The question asks for the elements of one set that are **not** in another: $A \\setminus B$ (also written $A - B$), \"in $A$ but not in $B$\". Order matters.", level: "atomic" },
       { skill: "Find the complement of a set", href: "/set-theory/methods#complement", desc: "The question asks for everything **not** in a set, relative to a universal set $U$: $A^c$, \"not in $A$\", \"outside the circle\". Without a stated $U$ the complement is not defined.", level: "atomic" },
       { skill: "Find the symmetric difference of two sets", href: "/set-theory/methods#symmetric-difference", desc: "The question asks for the elements in **exactly one** of two sets: $A \\triangle B$, \"in $A$ or in $B$ but not in both\".", level: "atomic" },
+      { skill: "Find a Cartesian product", href: "/set-theory/methods/cartesian-product", desc: "List $A \\times B$ as ordered pairs, first coordinate from $A$ and second from $B$, and count it as $|A| \\cdot |B|$.", level: "composite" },
     ] },
   ],
   hub: { href: "/set-theory/methods", label: "All set theory methods" },

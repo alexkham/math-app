@@ -914,6 +914,7 @@ const skillsToLearn = {
     { title: "More distribution methods", items: [
       { skill: "Find an exponential probability", href: "/probability/distributions/methods/exponential-probability", desc: "Waiting times at a constant rate: get $\\lambda$ from the mean, then use $1 - e^{-\\lambda x}$ or the tail $e^{-\\lambda x}$.", level: "composite" },
       { skill: "Choose the right probability distribution", href: "/probability/distributions/methods/which-distribution", desc: "A decision tree: equally likely values, then counted or measured, then what produces the count or the measurement.", level: "strategy" },
+      { skill: "Approximate a binomial with a Poisson", href: "/probability/distributions/methods/poisson-approximation", desc: "Many trials, small $p$: replace $\\operatorname{Bin}(n, p)$ by $\\operatorname{Poisson}(np)$ and use the short Poisson formula.", level: "composite" },
     ] },
   ],
   hub: { href: "/probability/distributions/methods", label: "All distribution methods" },

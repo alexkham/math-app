@@ -123,7 +123,7 @@ The area does not depend on where the $x$-axis is. A region partly below the axi
       title: 'Related Tools and Lessons',
       content: `To work out the area between any two functions you type, with the crossings found for you, use the [Area Between Curves Calculator](!/calculus/calculators/area-between-curves-calculator).
 
-The area under one curve is shown by the [Riemann Sum](!/calculus/visual-tools/riemann-sum) tool, and the link between area and antiderivatives by the [Fundamental Theorem of Calculus](!/calculus/visual-tools/fundamental-theorem) tool. The theory is in the lessons on [integrals](!/calculus/integrals) and [definite integrals](!/calculus/integrals/definite).`,
+The area under one curve is shown by the [Riemann Sum](!/calculus/visual-tools/riemann-sum) tool, and the link between area and antiderivatives by the [Fundamental Theorem of Calculus](!/calculus/visual-tools/fundamental-theorem) tool. The theory is in the lessons on [integrals](!/calculus/integrals) and [definite integrals](!/calculus/integrals/definite). The steps by hand are in [how to find the area between two curves](!/calculus/integrals/techniques/area-between-curves).`,
     },
   }
 

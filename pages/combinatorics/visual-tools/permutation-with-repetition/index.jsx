@@ -752,7 +752,9 @@ The exponent is what makes this the fastest-growing count in the permutation fam
 
     obj10: {
       title: `Related Concepts`,
-      content: `[Partial permutation without repetition](!/combinatorics/visual-tools/partial-permutation) — pick and arrange $r$ items from $n$ distinct items with no reuse. Formula $n! / (n - r)!$, always smaller than $n^r$ for $r > 1$ — the gap is [the repeated arrangements](!#sequences-versus-permutations).
+      content: `[How to count arrangements with repetition](!/combinatorics/methods/permutations-with-repetition) — the method by hand, step by step: every position can take any of the options again.
+
+[Partial permutation without repetition](!/combinatorics/visual-tools/partial-permutation) — pick and arrange $r$ items from $n$ distinct items with no reuse. Formula $n! / (n - r)!$, always smaller than $n^r$ for $r > 1$ — the gap is [the repeated arrangements](!#sequences-versus-permutations).
 
 [Full permutation](!/combinatorics/visual-tools/full-permutation) — every item used exactly once. Special case of [partial permutation](!/combinatorics/permutations#without) with $r = n$, formula $n!$.
 

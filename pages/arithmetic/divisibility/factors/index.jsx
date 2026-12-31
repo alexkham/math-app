@@ -66,6 +66,7 @@ const skillsToLearn = {
   groups: [
     { title: "Arithmetic methods", items: [
       { skill: "Find the GCD by prime factorization", href: "/arithmetic/methods/gcd-prime-factorization", desc: "Factor both numbers into primes and keep the shared primes with the smaller exponent: $\\gcd(72, 120) = 2^3 \\cdot 3 = 24$.", level: "composite" },
+      { skill: "Find the prime factorization of a number", href: "/arithmetic/methods/prime-factorization", desc: "Write a whole number as a product of primes: divide out $2$, then $3$, $5$, $7$, … until the quotient is $1$, as in $360 = 2^3 \\cdot 3^2 \\cdot 5$.", level: "composite" },
       { skill: "Find the least common multiple", href: "/arithmetic/methods/lcm", desc: "Find the smallest number that two or more numbers divide: take every prime with its larger exponent, or use $\\operatorname{lcm}(a, b) = \\frac{a \\cdot b}{\\gcd(a, b)}$.", level: "composite" },
       { skill: "Test divisibility by 2", href: "/arithmetic/methods#divisibility-by-2", desc: "You need to know whether a whole number is even, for example before halving it or factoring out a $2$: $1{,}746$, $3{,}821$, $90{,}318$.", level: "atomic" },
       { skill: "Test divisibility by 3", href: "/arithmetic/methods#divisibility-by-3", desc: "You want to know whether $3$ divides a number without dividing it: $729$, $1{,}234$, $5{,}832$.", level: "atomic" },

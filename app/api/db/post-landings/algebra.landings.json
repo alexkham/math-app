@@ -135,6 +135,36 @@
       "layout": "expanded",
       "fact": "flipped-parabola-shows-complex-roots",
       "video": null
+    },
+    "root-of-a-sum": {
+      "page": "/algebra/roots/radical-rules",
+      "anchor": "6",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "photo",
+          "date": "2027-01-10"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "roots-form-a-right-triangle",
+      "video": null
+    },
+    "completing-the-square": {
+      "page": "/algebra/equations/quadratic",
+      "anchor": "3",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2027-01-10"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "expression-with-a-lowest-value",
+      "video": "completing-the-square-short"
     }
   }
 }

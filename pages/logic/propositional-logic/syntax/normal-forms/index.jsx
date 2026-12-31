@@ -314,6 +314,8 @@ Normal forms also appear in other areas of mathematics and computer science. Dat
 
 **[Logical equivalence](!/logic/propositional-logic/semantics/equivalences)** means two expressions produce identical truth tables. A formula and its DNF or CNF are always logically equivalent by construction.
 
+**Conversion by hand** follows a fixed sequence of steps. See [how to convert a formula to conjunctive normal form](!/logic/methods/convert-to-cnf) and [how to convert a formula to disjunctive normal form](!/logic/methods/convert-to-dnf).
+
 **Boolean algebra** provides algebraic laws such as De Morgan's laws and the distributive law that can simplify normal form expressions after conversion.
 
 **SAT solvers** accept CNF as input and determine satisfiability. Converting to CNF is the standard preprocessing step before applying these tools.`,

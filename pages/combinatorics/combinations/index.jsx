@@ -1157,6 +1157,8 @@ const skillsToLearn = {
   groups: [
     { title: "Combinatorics methods", items: [
       { skill: "Compute binomial coefficients", href: "/combinatorics/methods/binomial-coefficients", desc: "Evaluate $\\binom{n}{k}$ by hand: switch to the smaller $k$ by symmetry, write $k$ falling factors over $k!$, and cancel before you multiply.", level: "composite" },
+      { skill: "Count combinations", href: "/combinatorics/methods/combinations", desc: "Choose $r$ of $n$ distinct items when order does not matter: count the ordered picks and divide by $r!$, which gives $\\binom{n}{r}$.", level: "composite" },
+      { skill: "Count combinations with repetition", href: "/combinatorics/methods/combinations-with-repetition", desc: "Choose $r$ items from $n$ kinds when a kind may be chosen again and order does not matter: stars and bars, $\\binom{n+r-1}{r}$.", level: "composite" },
       { skill: "Compute a factorial", href: "/combinatorics/methods#factorial", desc: "A product of all whole numbers from $n$ down to $1$ appears, or a ratio of factorials must be simplified: $6!$, $\\frac{8!}{6!}$, $0!$.", level: "atomic" },
       { skill: "Solve counting word problems", href: "/combinatorics/methods/counting-word-problems", desc: "Committees, license plates, seating plans and \"at least one\" questions: translate the story, pick the formula, count each stage.", level: "applied" },
     ] },

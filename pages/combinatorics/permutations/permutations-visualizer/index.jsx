@@ -239,7 +239,7 @@ The same step works for any number: $n! = n \\times (n-1)!$. Five items give 5 r
 
 Three items A, B and C have six permutations: ABC, ACB, BAC, BCA, CAB and CBA. Each one uses every item exactly once.
 
-Order is the whole point. ABC and CBA contain the same letters, but they count as two permutations. Read the full lesson on [permutations](!/combinatorics/permutations).`,
+Order is the whole point. ABC and CBA contain the same letters, but they count as two permutations. Read the full lesson on [permutations](!/combinatorics/permutations). To count them by hand, follow [how to count permutations](!/combinatorics/methods/permutations).`,
   },
   obj13: {
     title: `Why There Are n! Permutations`,

@@ -53,7 +53,7 @@ Hover over any category button to see a tooltip describing what symbols it conta
     },
   obj2: {
   title: `Selecting Symbol Categories`,
-  content: `Categories organize symbols by mathematical domain. Click any category button to load its keyboard layout. The active category appears highlighted with a blue background, and you can switch categories at any time without losing your typed content.
+  content: `Categories organize symbols by mathematical domain. Click any category button to load its keyboard layout. The active category appears highlighted with a blue background, and you can switch categories at any time without losing your typed content. Three categories sit right after the arithmetic one: **Fraction Symbols** (½, ⅓, ¾ and the other ready-made fractions), **Calculus Symbols** (∫, ∂, ∇, lim, the prime marks) and **Logic Symbols** (¬, ∧, ∨, ⇒, ∀, ∃).
 
 **Mathematical Branch Symbols:**
 - [Set Theory Symbols](!/math-symbols/set-theory) — ∈, ⊂, ∪, ∩, ∅ for working with sets
@@ -109,7 +109,7 @@ When hovering over mathematical symbols, a tooltip may appear showing the symbol
     },
     obj5: {
       title: `Typing in the Text Area`,
-      content: `The large text area on the right accepts both clicked symbols and direct keyboard input. Click inside to focus it, then type normally using your physical keyboard. The text area supports standard text editing: select text by dragging, use arrow keys to move the cursor, hold Shift while arrowing to select, use Ctrl+A (Cmd+A on Mac) to select all.
+      content: `The large text area on the right accepts both clicked symbols and direct keyboard input. Click inside to focus it, then type normally using your physical keyboard. The text area supports standard text editing: select text by dragging, use arrow keys to move the cursor, hold Shift while arrowing to select, use Ctrl+A (Cmd+A on Mac) to select all. You can also type symbols without the mouse: hold **Alt** and press a letter. Alt + P types π, Alt + R types √, Alt + I types ∞, Alt + E types ∈. Press the same key again, with Alt still held, to switch to the next symbol of that key: Alt + P gives π, then Π, then ∏. The full list is under the text area, in **Keyboard shortcuts**.
 
 Your current mode (Regular, Subscript, Superscript) affects characters typed from your keyboard just like clicked symbols. Type "x2" in Superscript mode and both characters become superscripted. Switch modes mid-typing to mix normal and superscript text.
 

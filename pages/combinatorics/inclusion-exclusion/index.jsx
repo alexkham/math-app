@@ -1047,6 +1047,7 @@ const skillsToLearn = {
     ] },
     { title: "More combinatorics methods", items: [
       { skill: "Use complementary counting", href: "/combinatorics/methods/complementary-counting", desc: "Count the outcomes you do not want and subtract them from the total; the standard route for \"at least one\" questions.", level: "composite" },
+      { skill: "Count derangements", href: "/combinatorics/methods/derangements", desc: "Count the orders in which no item stays in its own place: the alternating sum $!n = n!\\sum_{k=0}^{n} \\frac{(-1)^k}{k!}$ or the recurrence.", level: "composite" },
     ] },
   ],
   hub: { href: "/combinatorics/methods", label: "All combinatorics methods" },

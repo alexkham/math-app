@@ -943,6 +943,22 @@ const linearAlgebraFacts = {
       video: "trace-short",
       links: {"related":[{"url":"/linear-algebra/visual-tools/matrix-trace","label":"See the trace built step by step in the tool","kicker":"Tool"},{"url":"/linear-algebra/matrix/trace#3","label":"Trace of special matrices","kicker":"On this page"}]},
     },
+    {
+      id: "two-vectors-decide-a-rotation",
+      name: "To rotate every point of the plane, you only need to rotate two vectors",
+      group: "vector-spaces",
+      category: "vector-spaces/basis",
+      bridges: [],
+      surprise: "The plane has infinitely many points, so a rotation seems to need a new calculation for each one.",
+      explanation: "Every vector is a combination of the standard basis: $(x, y) = x\\mathbf{i} + y\\mathbf{j}$, with $\\mathbf{i} = (1, 0)$ and $\\mathbf{j} = (0, 1)$. A rotation about the origin keeps combinations: rotating $x\\mathbf{i} + y\\mathbf{j}$ gives $x$ times the rotated $\\mathbf{i}$ plus $y$ times the rotated $\\mathbf{j}$. So the two rotated vectors decide where every other vector goes.",
+      summary: "The image of $x\\mathbf{i} + y\\mathbf{j}$ is $x$ times the image of $\\mathbf{i}$ plus $y$ times the image of $\\mathbf{j}$.",
+      builtOn: [{"label":"Basis","url":"/linear-algebra/definitions#basis"},{"label":"Linear combination","url":"/linear-algebra/definitions#linear_combination"}],
+      similar: ["one-vector-reveals-hidden-matrix"],
+      lesson: {"url":"/linear-algebra/vector-spaces/basis#two-vectors-decide-a-rotation","label":"Vector spaces › Basis"},
+      tabs: [{"title":"Example","content":"Turn the plane by $90°$ counterclockwise. Then $\\mathbf{i}$ goes to $(0, 1)$ and $\\mathbf{j}$ goes to $(-1, 0)$. The vector $(-2, 3) = -2\\mathbf{i} + 3\\mathbf{j}$ goes to $-2(0, 1) + 3(-1, 0) = (-3, -2)$."},{"title":"Where it is used","content":"Write the two new vectors as columns, and you have the matrix of the rotation: $\\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}$. In space there are three standard basis vectors. So a computer game can store a rotation as three vectors, even when the model has a million points."}],
+      video: "standard-basis-short",
+      links: {"related":[{"url":"/linear-algebra/visual-tools/linear-transformation-2d","label":"See what a matrix does to the plane in the tool","kicker":"Tool"},{"url":"/linear-algebra/transformations/geometric#3","label":"Rotation matrix","kicker":"Lesson"}]},
+    },
   ],
 };
 

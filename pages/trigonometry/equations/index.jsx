@@ -1060,6 +1060,7 @@ const skillsToLearn = {
     { title: "Equation methods", items: [
       { skill: "Solve a quadratic equation by factoring", href: "/algebra/equations/methods/quadratic-factoring", desc: "Set it to zero, factor, set each factor to zero.", level: "composite" },
       { skill: "Use the quadratic formula", href: "/algebra/equations/methods/quadratic-formula", desc: "Read off a, b, c and substitute; works for every quadratic, factorable or not.", level: "composite" },
+      { skill: "Use the auxiliary angle method", href: "/trigonometry/equations/methods/auxiliary-angle", desc: "Combine $a\\sin x + b\\cos x$ into a single $R\\sin(x + \\alpha)$, then solve or find its maximum.", level: "composite" },
     ] },
   ],
   hub: { href: "/trigonometry/equations/methods", label: "All trig equation methods" },

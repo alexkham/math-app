@@ -143,7 +143,7 @@ The calculator works with functions of $x$; for sideways regions, set up the int
     },
     next: {
       title: 'Related tools',
-      content: `For the signed area between one curve and the $x$-axis, use the [Definite Integral Calculator](!/calculus/calculators/definite-integral-calculator). To compare two functions in depth — where they meet and which is higher — use **Compare** in the [Function Explorer](!/functions/visual-tools/function-explorer).`,
+      content: `For the signed area between one curve and the $x$-axis, use the [Definite Integral Calculator](!/calculus/calculators/definite-integral-calculator). To compare two functions in depth — where they meet and which is higher — use **Compare** in the [Function Explorer](!/functions/visual-tools/function-explorer). The steps by hand are in [how to find the area between two curves](!/calculus/integrals/techniques/area-between-curves).`,
     },
   }
 

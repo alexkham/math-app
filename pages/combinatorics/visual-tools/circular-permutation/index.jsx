@@ -1372,6 +1372,8 @@ The tool uses the anchoring approach because it produces unique arrangements dir
 
 **[Combinatorics calculator](!/combinatorics/calculator#circular-permutation)** — to compute $(n - 1)!$ for arbitrary $n$ values beyond the visual cap, see the **circular permutation calculator**.
 
+[How to count circular arrangements](!/combinatorics/methods/circular-permutations) — the method by hand, step by step: fix one item and arrange the rest.
+
 [Permutation with repetition](!/combinatorics/visual-tools/permutation-with-repetition) — reusing items around a circle breaks the rotation argument, because rotations of a repeated pattern can coincide.`,
       before: ``,
       after: ``,

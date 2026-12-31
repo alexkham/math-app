@@ -5,6 +5,7 @@ import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import IntroSection from '@/app/components/page-components/section/IntroContentSection'
 import Sections from '@/app/components/page-components/section/Sections'
 import SectionTableOfContents from '@/app/components/page-components/section/SectionTableofContents'
+import { withFactWidgets } from '@/app/components/page-components/learning-widgets/fact-widget/placeFacts'
 import '../../../../pages/pages.css'
 import Head from 'next/head'
 import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
@@ -58,6 +59,8 @@ import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneV
 export async function getStaticProps(){
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageTheorems } = await getPageRuleData('/algebra/roots/radical-rules')
+  const { getPageFactData } = await import('@/app/utils/getPageFacts.mjs')
+  const { pageFactData } = await getPageFactData('/algebra/roots/radical-rules')
 const keyWords = [
   'radical rules',
   'product rule radicals',
@@ -689,7 +692,9 @@ Violating the even-index restrictions does not merely give a wrong answer — it
 
   obj6: {
     title: `Common Errors`,
-    content: `Certain mistakes appear repeatedly when working with radical rules.
+    content: `@fact[roots-form-a-right-triangle]@
+
+Certain mistakes appear repeatedly when working with radical rules.
 
 Distributing a radical over addition:
 
@@ -1102,6 +1107,7 @@ $$= \\sqrt{36 \\cdot 2} = \\sqrt{36} \\cdot \\sqrt{2} = 6\\sqrt{2}$$`, `Starting
    return {
   props: {
     pageTheorems,
+    pageFactData,
     formulaSummaryData,
     pitfallData,
     radicalRuleIndexProperties,
@@ -1127,8 +1133,9 @@ $$= \\sqrt{36 \\cdot 2} = \\sqrt{36} \\cdot \\sqrt{2} = 6\\sqrt{2}$$`, `Starting
    }
 
 const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+const FACT_COMPONENTS = { PlaneVectors }
 
-export default function RadicalRulesPage({ pageTheorems,  formulaSummaryData, pitfallData,radicalRuleIndexProperties, radicalRuleTree, seoData, sectionsContent, introContent, obj5Table, obj6Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+export default function RadicalRulesPage({ pageTheorems, pageFactData, formulaSummaryData, pitfallData,radicalRuleIndexProperties, radicalRuleTree, seoData, sectionsContent, introContent, obj5Table, obj6Table, summaryTable, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -1453,6 +1460,8 @@ Splitting $\\sqrt{36 + 64}$ like a product gives $\\sqrt{36} + \\sqrt{64} = 14$.
     
 ]
 
+  const factSections = withFactWidgets(genericSections, pageFactData, FACT_COMPONENTS)
+
   return (
    <>
 <Head>
@@ -1507,7 +1516,7 @@ Splitting $\\sqrt{36 + 64}$ like a product gives $\\sqrt{36} + \\sqrt{64} = 14$.
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Radical Rules</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={factSections}
     showSecondaryNav={true}
          secondaryNavMode="siblings"  // or "children"
          secondaryNavTitle="More in this Section"
@@ -1533,7 +1542,7 @@ Splitting $\\sqrt{36 + 64}$ like a product gives $\\sqrt{36} + \\sqrt{64} = 14$.
         variant="light"
       />
    <br/>
-   <Sections sections={genericSections.slice(1)}/>
+   <Sections sections={factSections.slice(1)}/>
    <br/>
    <br/>
    <br/>

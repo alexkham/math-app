@@ -823,6 +823,7 @@ import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import IntroSection from '@/app/components/page-components/section/IntroContentSection'
 import Sections from '@/app/components/page-components/section/Sections'
 import SectionTableOfContents from '@/app/components/page-components/section/SectionTableofContents'
+import { withFactWidgets } from '@/app/components/page-components/learning-widgets/fact-widget/placeFacts'
 import React from 'react'
 import '../../../pages.css'
 import Head from 'next/head'
@@ -877,6 +878,8 @@ const skillsToLearn = {
 export async function getStaticProps(){
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageTheorems } = await getPageRuleData('/linear-algebra/vector-spaces/basis')
+  const { getPageFactData } = await import('@/app/utils/getPageFacts.mjs')
+  const { pageFactData } = await getPageFactData('/linear-algebra/vector-spaces/basis')
 const keyWords = [
   "basis of vector space",
   "vector space basis",
@@ -1244,7 +1247,9 @@ Taking $[\\mathbf{v}]_\\mathcal{B} = (3, 5)$ for $\\mathbf{v} = (3, 5)$ and $\\m
   },
   obj5: {
     title: `The Standard Basis for Rⁿ`,
-    content: `The most familiar basis for $\\mathbb{R}^n$ is the standard basis $\\{\\mathbf{e}_1, \\mathbf{e}_2, \\dots, \\mathbf{e}_n\\}$, where $\\mathbf{e}_i$ has a $1$ in position $i$ and zeros elsewhere:
+    content: `@fact[two-vectors-decide-a-rotation]@
+
+The most familiar basis for $\\mathbb{R}^n$ is the standard basis $\\{\\mathbf{e}_1, \\mathbf{e}_2, \\dots, \\mathbf{e}_n\\}$, where $\\mathbf{e}_i$ has a $1$ in position $i$ and zeros elsewhere:
 
 @academic[formula_callout:Standard Basis (Rn)
 $$\\mathbf{e}_i = (0, \\ldots, 0, \\underset{i\\text{-th}}{1}, 0, \\ldots, 0), \\quad i = 1, \\ldots, n$$
@@ -1658,6 +1663,7 @@ $$= \\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}$$`],
 
   return {
   props:{
+    pageFactData,
     pageTheorems,
     subspaceDimensionBars,
     subspaceBasesSteps,
@@ -1737,8 +1743,9 @@ const standardBases = {
 
 
 const THEOREM_COMPONENTS = { MatrixSteps, PlaneVectors }
+const FACT_COMPONENTS = {}
 
-export default function BasisVectorSpacePage({ pageTheorems, subspaceDimensionBars, subspaceBasesSteps, formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+export default function BasisVectorSpacePage({ pageTheorems, pageFactData, subspaceDimensionBars, subspaceBasesSteps, formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const ciTable = (key) => <div key={key} dangerouslySetInnerHTML={{ __html: conceptIntroFigures[key] }} />
 
@@ -2096,6 +2103,8 @@ $$\\mathcal{B} = \\{\\mathbf{v}_1, \\ldots, \\mathbf{v}_n\\} \\text{ is a basis 
     
 ]
 
+  const factSections = withFactWidgets(genericSections, pageFactData, FACT_COMPONENTS)
+
   return (
    <>
  <Head>
@@ -2151,7 +2160,7 @@ $$\\mathcal{B} = \\{\\mathbf{v}_1, \\ldots, \\mathbf{v}_n\\} \\text{ is a basis 
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Basis of Vector Space</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={factSections}
     showSecondaryNav={true}
          secondaryNavMode="siblings"  // or "children"
          secondaryNavTitle="More in this Section"
@@ -2170,7 +2179,7 @@ $$\\mathcal{B} = \\{\\mathbf{v}_1, \\ldots, \\mathbf{v}_n\\} \\text{ is a basis 
         />
    <br/>
    <br/>
-   <Sections sections={genericSections}/>
+   <Sections sections={factSections}/>
    <br/>
    <br/>
    <br/>

@@ -48,6 +48,7 @@ const skillsToLearn = {
       { skill: "Find the limit of a piecewise function", href: "/calculus/limits/methods/piecewise-limits", desc: "At a break, the lower piece gives the left limit and the upper piece the right; compare.", level: "composite" },
       { skill: "Evaluate a limit by direct substitution", href: "/calculus/limits/methods#direct-substitution", desc: "The function is continuous at $a$: polynomials, rational functions whose denominator is not $0$ at $a$, roots, exponentials, logarithms and trig functions on their domains.", level: "atomic" },
       { skill: "Evaluate a limit by factoring", href: "/calculus/limits/methods/factoring-limits", desc: "A $\\frac{0}{0}$ form with polynomials: factor, cancel the vanishing factor, substitute.", level: "composite" },
+      { skill: "Write an epsilon-delta proof", href: "/calculus/limits/methods/epsilon-delta-proofs", desc: "Scratch work backwards to find $\\delta$ in terms of $\\varepsilon$, then the proof forwards.", level: "composite" },
     ] },
   ],
   hub: { href: "/calculus/limits/methods", label: "All limit methods" },

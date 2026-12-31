@@ -1379,7 +1379,7 @@ The properties are usually applied without being named. The point of stating the
  
   obj13: {
     title: `Related Concepts`,
-    content: `The properties on this page connect to several adjacent topics on the site.
+    content: `The properties on this page connect to several adjacent topics on the site. When an expression mixes several operations, follow [how to use the order of operations](!/arithmetic/methods/order-of-operations).
  
 [Fractions](!/arithmetic/fractions) inherit every property of multiplication and addition. The [reciprocal](!/arithmetic/fractions/dividing#1) of a fraction is its multiplicative inverse, and adding fractions with a common denominator uses the same commutative and associative rules as adding integers.
  

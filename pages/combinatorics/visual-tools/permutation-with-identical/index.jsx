@@ -741,7 +741,9 @@ The collapse ratio is the same for every card, which is why plain division works
 
     obj10: {
       title: `Related Concepts`,
-      content: `[Full permutation](!/combinatorics/visual-tools/full-permutation) — the case where every item is distinct, so all $k_i = 1$. The formula reduces to $n!$ because [every factorial in the denominator is 1](!#why-divide-by-k).
+      content: `[How to count arrangements with identical items](!/combinatorics/methods/permutations-identical-items) — the method by hand, step by step: divide by the factorial of each group size.
+
+[Full permutation](!/combinatorics/visual-tools/full-permutation) — the case where every item is distinct, so all $k_i = 1$. The formula reduces to $n!$ because [every factorial in the denominator is 1](!#why-divide-by-k).
 
 [Partial permutation without repetition](!/combinatorics/visual-tools/partial-permutation) — pick and arrange only $r$ items from a distinct set of $n$. Formula $n! / (n - r)!$.
 

@@ -1178,6 +1178,7 @@ const skillsToLearn = {
     ] },
     { title: "More distribution methods", items: [
       { skill: "Choose the right probability distribution", href: "/probability/distributions/methods/which-distribution", desc: "A decision tree: equally likely values, then counted or measured, then what produces the count or the measurement.", level: "strategy" },
+      { skill: "Approximate a binomial with a normal", href: "/probability/distributions/methods/normal-approximation", desc: "Large $n$: use $N(np,\\, np(1-p))$, move each boundary by $0.5$ (continuity correction), then standardize.", level: "composite" },
     ] },
   ],
   hub: { href: "/probability/distributions/methods", label: "All distribution methods" },

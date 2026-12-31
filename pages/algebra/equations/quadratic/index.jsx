@@ -648,7 +648,9 @@ Whether a search for factors can succeed is decided before it starts. With integ
 
   obj3: {
     title: `Solving by Completing the Square`,
-    content: `Completing the square transforms any quadratic equation into a form where the solution can be extracted by taking a square root. The method works unconditionally — it does not depend on whether the quadratic factors neatly.`,
+    content: `@fact[expression-with-a-lowest-value]@
+
+Completing the square transforms any quadratic equation into a form where the solution can be extracted by taking a square root. The method works unconditionally — it does not depend on whether the quadratic factors neatly.`,
   contentAfterRule3: `
 @academic[formulas_link:Browse all algebra formulas
 /algebra/formulas]@`,
