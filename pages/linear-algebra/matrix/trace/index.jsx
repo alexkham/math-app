@@ -933,6 +933,7 @@ import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import IntroSection from '@/app/components/page-components/section/IntroContentSection'
 import Sections from '@/app/components/page-components/section/Sections'
 import { withFactsSection } from '@/app/components/page-components/facts/FactsList'
+import { withFactWidgets } from '@/app/components/page-components/learning-widgets/fact-widget/placeFacts'
 import { withRulesSection } from '@/app/components/page-components/rules/RulesList'
 import SectionTableOfContents from '@/app/components/page-components/section/SectionTableofContents'
 import '../../../pages.css'
@@ -986,8 +987,8 @@ const skillsToLearn = {
 };
 
 export async function getStaticProps(){
-  const { getPageFacts } = await import('@/app/utils/getPageFacts.mjs')
-  const pageFacts = getPageFacts('/linear-algebra/matrix/trace')
+  const { getPageFactData } = await import('@/app/utils/getPageFacts.mjs')
+  const { pageFacts, pageFactData } = await getPageFactData('/linear-algebra/matrix/trace')
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageRules, pageTheorems } = await getPageRuleData('/linear-algebra/matrix/trace')
 
@@ -1922,6 +1923,7 @@ $$= A^T$$`],
 
    return {
   props: {
+    pageFactData,
     pageFacts,
     pageRules,
     pageTheorems,
@@ -1951,8 +1953,9 @@ $$= A^T$$`],
 
 
 const THEOREM_COMPONENTS = { MatrixSteps }
+const FACT_COMPONENTS = {}
 
-export default function MatrixTracePage({ pageFacts, pageRules, pageTheorems, proofStepsData3, proofStepsData2, proofStepsData, pitfallData,seoData, sectionsContent, introContent, obj2Table, obj3Table, traceProperties, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+export default function MatrixTracePage({ pageFacts, pageFactData, pageRules, pageTheorems, proofStepsData3, proofStepsData2, proofStepsData, pitfallData,seoData, sectionsContent, introContent, obj2Table, obj3Table, traceProperties, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -2030,6 +2033,7 @@ summary: A rectangular matrix has diagonal entries, but their sum means nothing.
         title:sectionsContent.obj1.title,
         link:sectionsContent.obj1.link,
         content:[
+          `@fact[trace-counts-what-stayed-in-place,layout:compact]@`,
           <ConceptIntro key={'obj1-intro'} data={conceptIntro} />,
           `@span[backgroundColor:#e3f2fd,padding:4px 8px,borderRadius:4px,fontSize:12px]:[How to find the trace of a matrix](!/linear-algebra/matrix/methods/trace) →@`,
         ]
@@ -2283,7 +2287,7 @@ summary: A rectangular matrix has diagonal entries, but their sum means nothing.
 ]
 
   // Facts section goes right before the FAQ, in the side menu too.
-  const pageSections = withFactsSection(withRulesSection(genericSections, pageRules), pageFacts)
+  const pageSections = withFactsSection(withRulesSection(withFactWidgets(genericSections, pageFactData, FACT_COMPONENTS), pageRules), pageFacts)
 
   return (
    <>

@@ -242,6 +242,22 @@
       "layout": "compact",
       "fact": "clock-vectors-add-to-zero",
       "video": "adding-vectors-short"
+    },
+    "trace": {
+      "page": "/linear-algebra/matrix/trace",
+      "anchor": "1",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2027-01-09"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "compact",
+      "fact": "trace-counts-what-stayed-in-place",
+      "video": "trace-short",
+      "note": "The Facebook post still links to the page top."
     }
   }
 }

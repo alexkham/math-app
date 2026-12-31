@@ -927,6 +927,22 @@ const linearAlgebraFacts = {
       video: "adding-vectors-short",
       links: {"related":[{"url":"/linear-algebra/visual-tools/vector-addition","label":"See addition entry by entry in the tool","kicker":"Tool"}]},
     },
+    {
+      id: "trace-counts-what-stayed-in-place",
+      name: "The trace of a shuffle tells you how many cards stayed in place",
+      group: "matrix",
+      category: "matrix/trace",
+      bridges: [],
+      surprise: "The trace looks like a sum with no meaning of its own.",
+      explanation: "Write a shuffle as a permutation matrix. Row $i$ has a single $1$, in column $j$, when the card now in place $i$ came from place $j$. All other entries are $0$. The entry on the diagonal of row $i$ is $1$ exactly when the card in place $i$ came from place $i$, so it did not move. The trace adds up these entries, so it counts the cards that stayed.",
+      summary: "Each $1$ on the diagonal is one card that did not move.",
+      builtOn: [{"label":"Trace","url":"/linear-algebra/definitions#trace"},{"label":"Permutation matrix","url":"/linear-algebra/definitions#permutation_matrix"}],
+      similar: ["trace-square-only"],
+      lesson: {"url":"/linear-algebra/matrix/trace#trace-counts-what-stayed-in-place","label":"Matrix › Trace"},
+      tabs: [{"title":"Example","content":"Three cards $A, B, C$ become $C, B, A$. The matrix is $\\begin{pmatrix} 0 & 0 & 1 \\\\ 0 & 1 & 0 \\\\ 1 & 0 & 0 \\end{pmatrix}$, with trace $1$. Only $B$ stayed."},{"title":"On average, one card stays","content":"Three cards have $6$ orders, and their traces are $3, 1, 1, 1, 0, 0$. The average is $\\frac{6}{6} = 1$. It is $1$ for any number of cards. In a random shuffle of $n$ cards, each card stays with probability $\\frac{1}{n}$, and $n \\cdot \\frac{1}{n} = 1$. A full deck of $52$ cards also has one card in its old place on average."}],
+      video: "trace-short",
+      links: {"related":[{"url":"/linear-algebra/visual-tools/matrix-trace","label":"See the trace built step by step in the tool","kicker":"Tool"},{"url":"/linear-algebra/matrix/trace#3","label":"Trace of special matrices","kicker":"On this page"}]},
+    },
   ],
 };
 
