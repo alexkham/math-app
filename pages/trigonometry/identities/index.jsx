@@ -1523,6 +1523,7 @@ import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import '../../pages.css'
 import ExpandableTable from '@/app/components/generic-table/ExpandableTable'
 import SectionTableOfContents from '@/app/components/page-components/section/SectionTableofContents2'
+import { withFactWidgets } from '@/app/components/page-components/learning-widgets/fact-widget/placeFacts'
 import IntroSection from '@/app/components/page-components/section/IntroContentSection'
 import Sections from '@/app/components/page-components/section/Sections'
 import Head from 'next/head'
@@ -1585,6 +1586,8 @@ import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneV
 export async function getStaticProps(){
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageTheorems } = await getPageRuleData('/trigonometry/identities')
+  const { getPageFactData } = await import('@/app/utils/getPageFacts.mjs')
+  const { pageFactData } = await getPageFactData('/trigonometry/identities')
 
   // Not rendered on this page — surfaced on the /trigonometry hub via
   // buildSectionData extraction (first `name:` / `hubDescription:` match wins).
@@ -1845,7 +1848,9 @@ Inverse trigonometric identities like $\\sin^{-1}(x) + \\cos^{-1}(x) = \\frac{\\
     },
     pythagorean:{
       title:'Pythagorean Identities',
-      before:`Pythagorean Identities are based on the Pythagorean theorem applied to the [unit circle](!/visual-tools/unit-circle). 
+      before:`@fact[sine-squares-1-to-89-add-to-44-5]@
+
+Pythagorean Identities are based on the Pythagorean theorem applied to the [unit circle](!/visual-tools/unit-circle). 
       They express fundamental relationships that always equal 1 or have the form "1 + something²". The core identity sin²(θ) + cos²(θ) = 1 comes directly from the unit circle where any point (cos θ, sin θ) satisfies x² + y² = 1. The other two identities are derived by dividing this fundamental relationship by cos² or sin². The squared-function shorthand — sin²(θ) means (sin(θ))² — is the same superscript convention whose −1 exception is untangled in the [inverse-function notation note](!/trigonometry/inverse-functions#6).
 
       `,
@@ -2891,6 +2896,7 @@ const faqQuestions = {
 
     return{
         props:{
+          pageFactData,
           pageTheorems,
     pitfallData,
     trigIdentityOutline,
@@ -2910,8 +2916,9 @@ const faqQuestions = {
 }
 
 const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+const FACT_COMPONENTS = {}
 
-export default function TrigoIdentitiesPage({ pageTheorems,  pitfallData,trigIdentityOutline, trigIdentitiesData ,config ,sectionsContent,introContent, summaryTable, demoUnits, faqQuestions, conceptIntroFigures}) {
+export default function TrigoIdentitiesPage({ pageTheorems, pageFactData, pitfallData,trigIdentityOutline, trigIdentitiesData ,config ,sectionsContent,introContent, summaryTable, demoUnits, faqQuestions, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -3432,6 +3439,8 @@ export default function TrigoIdentitiesPage({ pageTheorems,  pitfallData,trigIde
       ]
     },
   ]
+
+  const factSections = withFactWidgets(identitiesSections, pageFactData, FACT_COMPONENTS)
   return (
     <>
     <Head>
@@ -3482,7 +3491,7 @@ export default function TrigoIdentitiesPage({ pageTheorems,  pitfallData,trigIde
     {/* <div style={{transform:'scale(0.9)',marginLeft:'100px',marginRight:'100px'}}>
     <DataWrapper2 data={trigIdentitiesData} config={config} searchable={false}/>
     </div> */}
-    <SectionTableOfContents sections={identitiesSections}/>
+    <SectionTableOfContents sections={factSections}/>
     <LessonLinks url="/trigonometry/identities" />
     <br/>
     <br/>
@@ -3506,7 +3515,7 @@ export default function TrigoIdentitiesPage({ pageTheorems,  pitfallData,trigIde
       variant="light"
     />
     <br/>
-    <Sections sections={identitiesSections.slice(1)}/>
+    <Sections sections={factSections.slice(1)}/>
    
     <br/>
     <br/>

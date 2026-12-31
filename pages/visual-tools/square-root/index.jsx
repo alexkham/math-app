@@ -83,9 +83,13 @@ export default function SquareRootVisualizerPage({ explanationsRoots, keyWords, 
       title={demos[id].title}
       label={`Demo: ${demos[id].title}`}
       scale={0.6}
+      minHeight={744}
       renderText={processContent}
     >
-      <SquareRootVisualizer explanations={explanationsRoots} notes={notes}/>
+      {/* Fixed minimum height, so the demo frame does not move between steps. */}
+      <div style={{ minHeight: '1240px' }}>
+        <SquareRootVisualizer explanations={explanationsRoots} notes={notes}/>
+      </div>
     </ToolDemoPlayer>
   );
 

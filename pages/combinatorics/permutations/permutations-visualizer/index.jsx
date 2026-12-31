@@ -378,9 +378,13 @@ export default function PermutationsVisualizerPage() {
       title={demos[id].title}
       label={`Demo: ${demos[id].title}`}
       scale={0.6}
+      minHeight={558}
       renderText={processContent}
     >
-      <PermutationsVisualizer2 notes={notes}></PermutationsVisualizer2>
+      {/* Fixed minimum height, so the demo frame does not move between steps. */}
+      <div style={{ minHeight: '930px' }}>
+        <PermutationsVisualizer2 notes={notes}></PermutationsVisualizer2>
+      </div>
     </ToolDemoPlayer>
   )
 

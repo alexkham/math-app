@@ -30,6 +30,21 @@
       "layout": "expanded",
       "fact": "different-transformations-same-graph",
       "video": null
+    },
+    "what-is-a-function": {
+      "page": "/functions/basics",
+      "anchor": "1",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "photo",
+          "date": "2027-01-08"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "compact",
+      "fact": "different-formulas-same-function",
+      "video": null
     }
   }
 }

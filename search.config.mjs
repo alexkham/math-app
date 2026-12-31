@@ -11,7 +11,8 @@
 export default {
   site: 'math-app',
 
-  pagesDir: '.next/server/pages',
+  // NEXT_DIST_DIR is set by deploy.sh, which builds into a second folder.
+  pagesDir: `${process.env.NEXT_DIST_DIR || '.next'}/server/pages`,
 
   // Routes never indexed
   exclude: [/^\/api(\/|$)/, /^\/(test|test1|dev)(\/|$)/],

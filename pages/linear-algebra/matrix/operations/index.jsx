@@ -4017,7 +4017,9 @@ Two further properties distinguish matrix multiplication from scalar multiplicat
   },
   obj7: {
     title: `Matrix Multiplication — Column and Row Interpretations`,
-    content: `The entry-by-entry formula is the most common way to define matrix multiplication, but two alternative viewpoints often provide sharper insight.
+    content: `@fact[one-vector-reveals-hidden-matrix]@
+
+The entry-by-entry formula is the most common way to define matrix multiplication, but two alternative viewpoints often provide sharper insight.
 
 [The column interpretation](https://linearalgebranotes.com/matrices/matrix-multiplication#rule-columns) says that column $j$ of $AB$ is obtained by multiplying $A$ times column $j$ of $B$:
 

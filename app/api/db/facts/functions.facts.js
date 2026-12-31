@@ -257,6 +257,22 @@ const functionsFacts = {
       picture: {"component":"FunctionGraph","props":{"curves":[{"coeffs":[0,0,1],"color":"gray","dashed":true},{"coeffs":[0,0,4],"color":"blue"}],"legend":[{"color":"gray","label":"x²","kind":"line","dashed":true},{"color":"blue","label":"4x²","kind":"line"}],"x":[-3,3],"y":[-1,6],"points":[{"at":[1,1],"label":"(1, 1)","color":"green","below":true},{"at":[2,4],"label":"(2, 4)","color":"amber","below":true},{"at":[1,4],"label":"(1, 4)","color":"blue"}]},"caption":"The green point moves up and the amber point moves left. Both land on $(1, 4)$."},
       links: {"related":[{"url":"/functions/visual-tools/transformations","label":"Try it in the tool: a = 2.25 and b = 1.5 give the same graph","kicker":"Tool"}]},
     },
+    {
+      id: "different-formulas-same-function",
+      name: "$x$ and $x^3$ can be the same function",
+      group: "basics",
+      category: "basics",
+      bridges: [],
+      surprise: "Two different formulas seem to mean two different functions.",
+      explanation: "Allow only three inputs: $-1$, $0$ and $1$. The formula $x$ gives $-1$, $0$, $1$. The formula $x^3$ also gives $-1$, $0$, $1$. Every input has the same output, so this is one function written in two ways. A function is the assignment of outputs to inputs. The formula is only one way to describe it.",
+      summary: "Same inputs and same outputs mean the same function.",
+      builtOn: [{"label":"Function","url":"/functions/definitions#function"},{"label":"Domain","url":"/functions/definitions#domain"}],
+      similar: ["different-transformations-same-graph"],
+      lesson: {"url":"/functions/basics#different-formulas-same-function","label":"Basics"},
+      tabs: [{"title":"When all real inputs are allowed","content":"Now $x$ and $x^3$ are different functions: the input $2$ gives $2$ and $8$. But $\\sqrt{x^2}$ and $|x|$ are still the same function, because they agree for every real $x$."},{"title":"One formula, two functions","content":"Take $x^2$ with all real inputs, and $x^2$ with only the inputs $x \\geq 0$. The formula is the same, but the functions are different. In the second one, no output is repeated, so it has an inverse. In the first one, $3$ and $-3$ both give $9$."}],
+      links: {"related":[{"url":"/functions/visual-tools/domain","label":"Explore domains in the tool","kicker":"Tool"},{"url":"/functions/basics#4","label":"Ways to represent a function","kicker":"On this page"}]},
+      picture: {"component":"FunctionGraph","props":{"curves":[{"coeffs":[0,1],"color":"blue"},{"coeffs":[0,0,0,1],"color":"gray","dashed":true}],"legend":[{"color":"blue","label":"x","kind":"line"},{"color":"gray","label":"x³","kind":"line","dashed":true}],"x":[-2,2],"y":[-2,2],"points":[{"at":[-1,-1],"label":"(−1, −1)","color":"amber","below":true},{"at":[0,0],"color":"amber"},{"at":[1,1],"label":"(1, 1)","color":"amber","below":true}]},"caption":"The two curves meet only at the inputs $-1$, $0$ and $1$. If these are the only inputs, the two formulas give one function."},
+    },
   ],
 };
 

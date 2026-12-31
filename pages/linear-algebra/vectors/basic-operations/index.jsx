@@ -1798,6 +1798,7 @@ Reading the arrow that joins the two tips as the sum gives, for $\\mathbf{a} = (
         title:sectionsContent.obj1.title,
         link:sectionsContent.obj1.link,
         content:[
+          `@fact[clock-vectors-add-to-zero,layout:compact]@`,
           <ConceptIntro key={'obj1-intro'} data={conceptIntro} />,
           <Theorem key={'thm-vector-sum-geometric'} id="vector-sum-geometric" data={pageTheorems} components={THEOREM_COMPONENTS} />,
         ]

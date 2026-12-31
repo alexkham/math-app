@@ -160,6 +160,22 @@ const trigonometryFacts = {
       video: "supplementary-angles-short",
       links: {"related":[{"url":"/trigonometry/visual-tools/supplementary-angle-identities","label":"Move the angle and its supplement in the tool","kicker":"Tool"}]},
     },
+    {
+      id: "sine-squares-1-to-89-add-to-44-5",
+      name: "$\\sin^2 1° + \\sin^2 2° + \\cdots + \\sin^2 89°$ is exactly $44.5$",
+      group: "identities",
+      category: "identities",
+      bridges: [],
+      surprise: "Almost all of these sines are long decimals, so the sum seems to need a calculator.",
+      explanation: "Pair the first term with the last. The angles $1°$ and $89°$ add up to $90°$, so $\\sin 89° = \\cos 1°$. Then $\\sin^2 1° + \\sin^2 89° = \\sin^2 1° + \\cos^2 1° = 1$. The same works for $2°$ and $88°$, and so on up to $44°$ and $46°$. That makes $44$ pairs, each equal to $1$. Only $45°$ is left alone, with $\\sin^2 45° = \\frac{1}{2}$.",
+      summary: "$44$ pairs equal to $1$, plus $\\sin^2 45° = \\frac{1}{2}$.",
+      builtOn: [{"label":"Complementary angles","url":"/trigonometry/definitions#complementary_angles"}],
+      similar: ["sin-equals-cos-only-at-45"],
+      lesson: {"url":"/trigonometry/identities#sine-squares-1-to-89-add-to-44-5","label":"Identities"},
+      tabs: [{"title":"The average is one half","content":"Over a full turn, $\\sin^2\\theta$ and $\\cos^2\\theta$ take the same values, only shifted by $90°$. So they have the same average. Their sum is always $1$, so each average is $\\frac{1}{2}$."},{"title":"Where it is used","content":"The voltage in a wall socket follows a sine curve, and the power of a heater depends on its square. So the average power is half of the peak power."}],
+      video: "pythagorean-identity-short",
+      links: {"related":[{"url":"/trigonometry/visual-tools/pythagorean-identities","label":"See the identity in the tool","kicker":"Tool"},{"url":"/trigonometry/identities#co-function","label":"Why sin 89° equals cos 1°","kicker":"On this page"}]},
+    },
   ],
 };
 

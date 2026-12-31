@@ -91,6 +91,21 @@
       "layout": "expanded",
       "fact": "same-area-at-40-and-140-degrees",
       "video": "supplementary-angles-short"
+    },
+    "pythagorean-identity": {
+      "page": "/trigonometry/identities",
+      "anchor": "pythagorean",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2027-01-07"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "sine-squares-1-to-89-add-to-44-5",
+      "video": "pythagorean-identity-short"
     }
   }
 }

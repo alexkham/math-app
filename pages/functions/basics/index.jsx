@@ -1892,6 +1892,7 @@ export default function FunctionsBasicsPage({ pageFactData, pageTheorems,  gsFig
         title:sectionsContent.obj1.title,
         link:sectionsContent.obj1.link,
         content:[
+          `@fact[different-formulas-same-function,layout:compact]@`,
           <ConceptIntro key={'obj1-intro'} data={conceptIntro} />,
         ]
     },

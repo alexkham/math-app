@@ -212,6 +212,36 @@
       "fact": "whole-coefficients-reach-half-the-grid",
       "video": "linear-combination-short",
       "note": "The Facebook post still links to the page top."
+    },
+    "matrix-times-vector": {
+      "page": "/linear-algebra/matrix/operations",
+      "anchor": "7",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2027-01-08"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "one-vector-reveals-hidden-matrix",
+      "video": "matrix-times-vector-short"
+    },
+    "adding-vectors": {
+      "page": "/linear-algebra/vectors/basic-operations",
+      "anchor": "1",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2027-01-08"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "compact",
+      "fact": "clock-vectors-add-to-zero",
+      "video": "adding-vectors-short"
     }
   }
 }

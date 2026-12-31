@@ -526,7 +526,7 @@ No tree. No table.`, at: 'br' },
       title: 'Building a formula with the keys',
       script: [
         { say: `TAP ✕
-Box cleared.
+Box cleared. Red message.
 No tree, no table.`, at: 'bl' },
         { click: { button: '✕', exact: true } },
         { wait: 2000 },
@@ -639,9 +639,14 @@ export default function PropositionTreeBuilderPage({
       title={demos[id].title}
       label={`Demo: ${demos[id].title}`}
       scale={0.6}
+      minHeight={498}
       renderText={processContent}
     >
-      <PropositionTreeBuilder notes={notes}/>
+      {/* Fixed minimum height: the tool is 689 to 810 px tall depending on the
+          formula, and the demo frame followed it and jumped between steps. */}
+      <div style={{ minHeight: '830px' }}>
+        <PropositionTreeBuilder notes={notes}/>
+      </div>
     </ToolDemoPlayer>
   )
 

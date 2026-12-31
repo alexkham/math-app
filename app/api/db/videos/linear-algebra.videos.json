@@ -84,6 +84,18 @@
       "kind": "short",
       "title": "Linear Combinations of Vectors",
       "duration": "0:54"
+    },
+    "matrix-times-vector-short": {
+      "youtube": "kunAwnHoR68",
+      "kind": "short",
+      "title": "Matrix Multiplication: Matrix Times a Vector",
+      "duration": "1:41"
+    },
+    "adding-vectors-short": {
+      "youtube": "lPrKeZVBMrY",
+      "kind": "short",
+      "title": "Adding Vectors",
+      "duration": "1:09"
     }
   }
 }
