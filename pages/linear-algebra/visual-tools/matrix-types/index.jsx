@@ -18,6 +18,7 @@
 // component's HTML/CSS matrix display.
 
 import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb'
+import MobileFit from '@/app/components/mobile-fit/MobileFit'
 import MatrixGenerator from '@/app/components/matrices/MatrixGenerator'
 import matrixTypesDiagrams from '@/app/components/matrices/matrixTypesDiagrams'
 import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
@@ -738,7 +739,9 @@ export default function MatrixTypesPage({ instructions, demos, seoData, sections
       <br/>
       {/* zoom, not transform: scale keeps the full layout height and leaves empty space above and below the tool */}
       <div style={{ zoom: 0.95}}>
+        <MobileFit>
         <MatrixGenerator explanations={matrixTypesExplanations}/>
+        </MobileFit>
       </div>
       <br/>
       <br/>

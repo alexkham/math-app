@@ -1,5 +1,6 @@
 
 import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb'
+import MobileFit from '@/app/components/mobile-fit/MobileFit'
 import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import IntroSection from '@/app/components/page-components/section/IntroContentSection'
 import Sections from '@/app/components/page-components/section/Sections'
@@ -3063,13 +3064,17 @@ export default function AlgebraicIdentityViewPage({
 
         {componentName === 'SquareOfDifference' && (
           <div style={{ zoom: 0.9 }}>
+            <MobileFit>
             <SquareOfDifference explanations={explanations} />
+            </MobileFit>
           </div>
         )}
 
         {componentName === 'SquareOfTrinomial' && (
           <div style={{ zoom: 0.9 }}>
+            <MobileFit>
             <SquareOfTrinomial explanations={explanations} />
+            </MobileFit>
           </div>
         )}
 

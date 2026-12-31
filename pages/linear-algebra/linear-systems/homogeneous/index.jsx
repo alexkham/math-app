@@ -1344,7 +1344,7 @@ When the nullity is $0$, the null space is $\\{\\mathbf{0}\\}$ and only the triv
   },
   obj4: {
     title: `Finding the Null Space`,
-    content: `The algorithm is a direct application of [Gaussian elimination](!/linear-algebra/linear-systems/gaussian-elimination). Row reduce $A$ to echelon form (reducing just $A$ — the zero augmented column adds nothing). [Identify the pivot variables and the free variables](https://calculatematrix.com/matrix-calculators/nullspace#method). For each free variable, set it to $1$ with all other free variables at $0$, and solve for the pivot variables by back substitution. [Each setting produces one basis vector for the null space](https://linearalgebranotes.com/spaces/null-space#rule-special-solutions-basis).
+    content: `The algorithm is a direct application of [Gaussian elimination](!/linear-algebra/linear-systems/gaussian-elimination). The [Gaussian elimination calculator](!/linear-algebra/visual-tools/gauss-elimination) runs it step by step on any matrix you enter. Row reduce $A$ to echelon form (reducing just $A$ — the zero augmented column adds nothing). [Identify the pivot variables and the free variables](https://calculatematrix.com/matrix-calculators/nullspace#method). For each free variable, set it to $1$ with all other free variables at $0$, and solve for the pivot variables by back substitution. [Each setting produces one basis vector for the null space](https://linearalgebranotes.com/spaces/null-space#rule-special-solutions-basis).
 
 ## Worked Example
 

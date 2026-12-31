@@ -1204,7 +1204,7 @@ export default function EigenVectors2DPage({ instructions, demos,seoData, sectio
    <Breadcrumb/>
    <br/>
    <br/>
-   <h1 className='title' style={{marginTop:'0px',marginBottom:'-50px'}}>Eigen Vectors</h1>
+   <h1 className='title' style={{marginTop:'0px',marginBottom:'-50px'}}>Eigenvectors 2D Visualizer</h1>
    <div style={{width:'80%', margin:'auto'}}>
      <ExplanationDetails title='How to use' instructions={instructions} accent='#4F46E5' />
    </div>

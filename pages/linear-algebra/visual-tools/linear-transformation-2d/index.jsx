@@ -542,7 +542,7 @@ export async function getStaticProps(){
 
 [Eigenvalue](!/linear-algebra/definitions#eigenvalue) &mdash; A scalar $\\lambda$ such that $Av = \\lambda v$ for some nonzero $v$. The directions preserved by $A$ up to scaling.
 
-**Interpolation Parameter $t$** &mdash; A scrub variable from 0 to 1. The displayed matrix is $M(t) = (1 - t) I + t A$, morphing the identity into $A$.`,
+**Interpolation Parameter $t$** &mdash; A scrub variable from 0 to 1. The displayed matrix is $M(t) = (1 - t) I + t A$, morphing the identity into $A$. For a rotation matrix, $M(t)$ is the rotation by $t$ times the angle instead, so the grid turns without changing size.`,
       before:``,
       after:``,
       link:'',
@@ -557,7 +557,7 @@ The fundamental workflow:
 &bull; **Drag the t slider** under the canvas &mdash; manually scrub through the morph at any speed.
 &bull; **Edit the matrix A** on the right &mdash; the visualization updates instantly. The scenario indicator clears since you are now in custom mode.
 
-The matrix $M(t) = (1 - t) I + t A$ blends linearly from the identity at $t = 0$ to the full transformation at $t = 1$, so the canvas shows the transformation actually happening rather than just its end state.
+The matrix $M(t) = (1 - t) I + t A$ blends linearly from the identity at $t = 0$ to the full transformation at $t = 1$, so the canvas shows the transformation actually happening rather than just its end state. A rotation matrix is the one exception: there $M(t)$ rotates by $t\\theta$, so $\\det M(t)$ stays 1 for the whole turn.
 
 For exact step-by-step results on your own input, use the [linear transformation](https://calculatematrix.com/matrix-calculators/linear-transformation) calculator on CalculateMatrix.`,
       before:``,
@@ -737,7 +737,7 @@ For comprehensive treatment see **eigenvalues and eigenvectors**, **matrix rank*
 
 It is worth starting here because it establishes what every later picture is a deviation **from**. Whatever a preset does, it does it to this.`,
       before:``,
-      after:`The identity is also the left end of the scrub slider. The displayed matrix is $M(t) = (1-t)I + tA$, so at $t = 0$ every preset shows this same picture, and the animation is a straight-line morph from here to $A$.
+      after:`The identity is also the left end of the scrub slider. The displayed matrix is $M(t) = (1-t)I + tA$, so at $t = 0$ every preset shows this same picture, and the animation is a straight-line morph from here to $A$. Rotation matrices are the exception: they are animated as a turn.
 
 Two properties fall out immediately. Every non-zero vector is an eigenvector with eigenvalue 1, since $Iv = 1 \\cdot v$ holds for all $v$. And $\\det I = 1$, so areas and orientation are untouched — which is the baseline the determinant readout measures against.`,
       link:'',

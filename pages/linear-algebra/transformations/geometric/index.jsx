@@ -2448,7 +2448,9 @@ In $\\mathbb{R}^3$, $\\text{diag}(c_1, c_2, c_3)$ scales each coordinate axis in
   },
   obj3: {
     title: `Rotations in R²`,
-    content: `Rotation by angle $\\theta$ counterclockwise about the origin has matrix
+    content: `@fact[no-equilateral-triangle-on-the-grid]@
+
+Rotation by angle $\\theta$ counterclockwise about the origin has matrix
 
 @academic[formula_callout:Rotation Matrix 2D
 $$R_\\theta = \\begin{pmatrix} \\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta \\end{pmatrix}$$
@@ -2550,7 +2552,9 @@ This matrix [subtracts twice the component](https://linearalgebranotes.com/maps/
   },
   obj7: {
     title: `Projections`,
-    content: `Orthogonal [projection](!/linear-algebra/orthogonality/projections) onto a subspace [collapses each vector onto its nearest point in the subspace](https://linearalgebranotes.com/orthogonality/orthogonal-projection#rule-closest), discarding the perpendicular component.
+    content: `@fact[extra-projection-saves-the-vector]@
+
+Orthogonal [projection](!/linear-algebra/orthogonality/projections) onto a subspace [collapses each vector onto its nearest point in the subspace](https://linearalgebranotes.com/orthogonality/orthogonal-projection#rule-closest), discarding the perpendicular component.
 
 Projection onto the $x$-axis in $\\mathbb{R}^2$: $T(x, y) = (x, 0)$, with matrix $\\begin{pmatrix} 1 & 0 \\\\ 0 & 0 \\end{pmatrix}$.
 

@@ -961,6 +961,7 @@ import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import IntroSection from '@/app/components/page-components/section/IntroContentSection'
 import Sections from '@/app/components/page-components/section/Sections'
 import SectionTableOfContents from '@/app/components/page-components/section/SectionTableofContents'
+import { withFactWidgets } from '@/app/components/page-components/learning-widgets/fact-widget/placeFacts'
 import React from 'react'
 import '../../../pages.css'
 import Head from 'next/head'
@@ -1020,6 +1021,8 @@ const skillsToLearn = {
 export async function getStaticProps(){
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageTheorems } = await getPageRuleData('/linear-algebra/vector-spaces/span')
+  const { getPageFactData } = await import('@/app/utils/getPageFacts.mjs')
+  const { pageFactData } = await getPageFactData('/linear-algebra/vector-spaces/span')
 const keyWords = [
   "span linear algebra",
   "span of vectors",
@@ -1442,7 +1445,9 @@ By convention, the span of the empty set is $\\{\\mathbf{0}\\}$. With no vectors
   },
   obj2: {
     title: `Geometric Interpretation`,
-    content: `In $\\mathbb{R}^2$ and $\\mathbb{R}^3$, the span of a set of vectors is a flat subspace whose shape depends on how many [independent](!/linear-algebra/vector-spaces/linear-independence) vectors the set contains.
+    content: `@fact[almost-parallel-vectors-span-the-plane]@
+
+In $\\mathbb{R}^2$ and $\\mathbb{R}^3$, the span of a set of vectors is a flat subspace whose shape depends on how many [independent](!/linear-algebra/vector-spaces/linear-independence) vectors the set contains.
 
 The span of a single nonzero vector $\\mathbf{v}$ is the line $\\{t\\mathbf{v} : t \\in \\mathbb{R}\\}$ — a one-dimensional subspace passing through the origin in the direction of $\\mathbf{v}$.
 
@@ -1887,6 +1892,7 @@ $$\\xrightarrow{R_3 - 2R_2} \\begin{pmatrix} 1 & 0 & 1 \\\\ 0 & 1 & 1 \\\\ 0 & 0
 
 return {
   props:{
+    pageFactData,
     pageTheorems,
     spanningTestSelector,
     spanTrace,
@@ -1915,8 +1921,9 @@ return {
 // export default function PageTemplate({seoData,sectionsContent , introContent}) {
 
 const THEOREM_COMPONENTS = { MatrixSteps, PlaneVectors }
+const FACT_COMPONENTS = {}
 
-export default function SpanPage({ pageTheorems, spanningTestSelector, spanTrace, specialCasesData, pitfallData,seoData, sectionsContent, introContent, obj2Table, obj8Table, spanDiagnostics, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+export default function SpanPage({ pageTheorems, pageFactData, spanningTestSelector, spanTrace, specialCasesData, pitfallData,seoData, sectionsContent, introContent, obj2Table, obj8Table, spanDiagnostics, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const tableWrapStyle = { margin: '20px auto', width: '100%' }
 
@@ -2279,6 +2286,8 @@ $$\\text{Span}(K) = \\bigcap_{\\substack{W \\text{ subspace} \\\\ K \\subseteq W
     
 ]
 
+  const factSections = withFactWidgets(genericSections, pageFactData, FACT_COMPONENTS)
+
   return (
    <>
    {/* <Head>
@@ -2377,7 +2386,7 @@ $$\\text{Span}(K) = \\bigcap_{\\substack{W \\text{ subspace} \\\\ K \\subseteq W
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Span</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={factSections}
     showSecondaryNav={true}
          secondaryNavMode="siblings"  // or "children"
          secondaryNavTitle="More in this Section"
@@ -2396,7 +2405,7 @@ $$\\text{Span}(K) = \\bigcap_{\\substack{W \\text{ subspace} \\\\ K \\subseteq W
         />
    <br/>
    <br/>
-   <Sections sections={genericSections}/>
+   <Sections sections={factSections}/>
    <br/>
    <br/>
    <br/>

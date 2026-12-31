@@ -1,4 +1,5 @@
 import Head from 'next/head'
+import MobileFit from '@/app/components/mobile-fit/MobileFit'
 import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb'
 import PermutationsVisualizer2 from '@/app/components/combinatorics/PermutationsVisualizer2'
 import '../../../pages.css'
@@ -463,7 +464,9 @@ export default function PermutationsVisualizerPage() {
      <ExplanationDetails title='How to use' instructions={instructions} accent='#2563EB' />
    </div>
    {/* opens on 3 items with two positions filled, so the page never shows an empty tool */}
+   <MobileFit>
    <PermutationsVisualizer2 notes={notes} initialN={3} initialStep={2}></PermutationsVisualizer2>
+   </MobileFit>
    <div style={{maxWidth:'1000px',margin:'0 auto',padding:'0 20px'}}>
      <AffiliateBlock variant="strip" {...COURSES.probability} headline="From counting arrangements to computing probabilities" />
    </div>

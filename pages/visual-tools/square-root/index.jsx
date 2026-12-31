@@ -2,6 +2,7 @@
 
 
 import React from 'react';
+import MobileFit from '@/app/components/mobile-fit/MobileFit'
 import Head from 'next/head';
 import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb';
 import OperaSidebar from '@/app/components/nav-bar/OperaSidebar';
@@ -183,7 +184,9 @@ export default function SquareRootVisualizerPage({ explanationsRoots, keyWords, 
         <ExplanationDetails title='How to use' instructions={instructions} accent='#2563EB' />
       </div>
       <div style={{ zoom: 0.85, marginTop: '28px' }}>
+        <MobileFit>
         <SquareRootVisualizer explanations={explanationsRoots} notes={notes}/>
+        </MobileFit>
       </div>
       <br/>
       <SectionTableOfContents sections={genericSections}/>

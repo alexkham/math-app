@@ -1,4 +1,5 @@
 import Head from 'next/head'
+import MobileFit from '@/app/components/mobile-fit/MobileFit'
 import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb'
 import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import IntroSection from '@/app/components/page-components/section/IntroContentSection'
@@ -739,11 +740,13 @@ export default function TripleAngleIdentitiesPage({
         topOffset='200px'
       />
       <div style={{ width: '90%', margin: 'auto', zoom: 0.9 }}>
+        <MobileFit>
         <TripleAngleExplorer
           explanations={explanations}
           renderText={processContent}
           showFrozen={false}
         />
+        </MobileFit>
       </div>
 
       <br />

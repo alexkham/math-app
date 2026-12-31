@@ -1,6 +1,7 @@
 
 
 import React from 'react'
+import MobileFit from '@/app/components/mobile-fit/MobileFit'
 import Head from 'next/head'
 import NewMultipleTypeWriter from '@/app/components/keyboards/NewMultipleTypeWriter'
 import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
@@ -410,7 +411,9 @@ export default function KeyboardPage({ seoData, sectionsContent, introContent, s
       
       <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Math Keyboard</h1>
        <div style={{transform:'scale(0.95)',margin:'auto',width:'80%'}}>
+        <MobileFit>
         <NewMultipleTypeWriter toolLinks={toolLinks}/>
+        </MobileFit>
       </div>
       <br/>
       

@@ -1373,7 +1373,9 @@ const sectionsContent = {
 
   obj1: {
     title: `The Coordinate Plane`,
-    content: `The coordinate plane is the stage on which functions are graphed. Two perpendicular number lines — the horizontal $x$-axis and the vertical $y$-axis — intersect at the origin $(0, 0)$ and extend infinitely in all directions.
+    content: `@fact[line-never-visits-all-quadrants]@
+
+The coordinate plane is the stage on which functions are graphed. Two perpendicular number lines — the horizontal $x$-axis and the vertical $y$-axis — intersect at the origin $(0, 0)$ and extend infinitely in all directions.
 
 Every point in the plane is identified by an ordered pair $(x, y)$. The first coordinate gives the horizontal position: positive to the right of the origin, negative to the left. The second coordinate gives the vertical position: positive above the origin, negative below.
 

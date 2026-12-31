@@ -156,9 +156,14 @@ export default function SiblingsNav({
 
   return (
     <div style={s.outer(maxWidth, padding)}>
-      <div style={s.wrapper(gap, width)}>
+      {/* Phone layout (added 2026-12-31). The grid gives the nav a fixed 200 px column, which
+          left about 75 px for the page content on a 390 px screen. Up to 760 px the two cells
+          stack, content first, and the nav takes the full width under it. Inline styles win
+          over a stylesheet, hence !important. */}
+      <style>{'@media (max-width: 760px){.lmc-sib-wrap{grid-template-columns:minmax(0,1fr) !important}.lmc-sib-nav{width:100% !important;min-width:0 !important;position:static !important;order:2}.lmc-sib-cell{overflow-x:auto;-webkit-overflow-scrolling:touch}}'}</style>
+      <div className="lmc-sib-wrap" style={s.wrapper(gap, width)}>
         {/* ── Nav panel ── */}
-        <nav style={s.nav(bg, width, topOffset)} aria-label="Section navigation">
+        <nav className="lmc-sib-nav" style={s.nav(bg, width, topOffset)} aria-label="Section navigation">
           {title && <div style={s.title(color)}>{title}</div>}
           <ul style={s.list}>
             {siblings.map(({ slug, path, label }) => {
@@ -177,7 +182,7 @@ export default function SiblingsNav({
 
         {/* ── Content cell: rigid single-column grid that forces
               direct children to stretch to full width ── */}
-        <div style={s.contentCell(childMaxWidth)}>
+        <div className="lmc-sib-cell" style={s.contentCell(childMaxWidth)}>
           {children}
         </div>
       </div>

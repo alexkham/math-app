@@ -370,9 +370,9 @@ const COMPONENT_CSS = `
 .pr-readout.pr-pv{color:var(--pv)}
 
 .pr-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-card);padding:12px 14px}
-.pr-card h2{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--text-faint);margin:0 0 10px;display:flex;align-items:center;justify-content:space-between}
+.pr-card .r2-card-title{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--text-faint);margin:0 0 10px;display:flex;align-items:center;justify-content:space-between}
 .pr-badge{color:var(--accent);margin-right:6px;font-weight:600}
-.pr-card h2 .pr-note{font-weight:500;letter-spacing:.04em;text-transform:none;font-size:11px;color:var(--text-dim);font-family:var(--font-mono)}
+.pr-card .r2-card-title .pr-note{font-weight:500;letter-spacing:.04em;text-transform:none;font-size:11px;color:var(--text-dim);font-family:var(--font-mono)}
 
 .pr-anim-card{padding:12px 14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-card)}
 .pr-anim-head{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--text-faint);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
@@ -437,7 +437,7 @@ const COMPONENT_CSS = `
 .pr-check-row{margin-top:10px;padding:7px 11px;border-radius:5px;display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11px;background:var(--pvSoft);border:1px solid rgba(5,150,105,.4);color:var(--pv);font-weight:600}
 .pr-check-row .pr-ok{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--pv);color:#fff;font-weight:700;font-size:11px}
 
-.pr-scenarios-card h2{margin-bottom:8px}
+.pr-scenarios-card .r2-card-title{margin-bottom:8px}
 .pr-scen-sections{display:flex;flex-direction:column;gap:13px}
 .pr-scen-section-label{display:flex;align-items:center;justify-content:space-between;gap:6px;font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);margin-bottom:6px}
 .pr-scen-section-label .pr-tag{padding:2px 7px;border-radius:3px;font-size:9.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent-hover);white-space:nowrap}
@@ -643,7 +643,7 @@ function ProjectionMatrixCard({ theta = Math.PI / 4, onThetaChange = () => {} })
   const deg = Math.round(theta * 180 / Math.PI);
   return (
     <div className="pr-card pr-matrix-card">
-      <h2><span><span className="pr-badge">A</span>Projection matrix</span><span className="pr-note">P = uu&#7488;</span></h2>
+      <div className="r2-card-title"><span><span className="pr-badge">A</span>Projection matrix</span><span className="pr-note">P = uu&#7488;</span></div>
       <div className="pr-matrix-wrap">
         <span className="pr-matrix-eq">P</span>
         <span className="pr-matrix-op">=</span>
@@ -697,7 +697,7 @@ function LiveCard({ theta = Math.PI / 4, v = [1, 0] }) {
   const angleVLine = vMag > 1e-6 ? Math.acos(Math.max(-1, Math.min(1, Math.abs(dot) / vMag))) * 180 / Math.PI : 0;
   return (
     <div className="pr-card">
-      <h2><span><span className="pr-badge">04</span>Live</span><span className="pr-note">drag v</span></h2>
+      <div className="r2-card-title"><span><span className="pr-badge">04</span>Live</span><span className="pr-note">drag v</span></div>
       <div className="pr-live-grid">
         <span className="pr-lk">|v|</span><span className="pr-lv pr-v">{Math2D.fmt(vMag)}</span>
         <span className="pr-lk">|Pv|</span><span className="pr-lv pr-pv">{Math2D.fmt(pvMag)}</span>
@@ -728,7 +728,7 @@ function ScenariosPanel({
     : scenarios;
   return (
     <div className="pr-card pr-scenarios-card">
-      <h2><span><span className="pr-badge">{badge}</span>{title}</span></h2>
+      <div className="r2-card-title"><span><span className="pr-badge">{badge}</span>{title}</span></div>
       <div className="pr-scen-sections">
         {groups.map((g) => {
           const items = Object.entries(visible).filter(([, sc]) => sc.group === g.key);

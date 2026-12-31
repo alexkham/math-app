@@ -1,5 +1,6 @@
 
 import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb'
+import MobileFit from '@/app/components/mobile-fit/MobileFit'
 import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import IntroSection from '@/app/components/page-components/section/IntroContentSection'
 import Sections from '@/app/components/page-components/section/Sections'
@@ -1240,7 +1241,9 @@ export default function FunctionsSignsPage({ instructions, demos,relatedTools, s
    >
    {/* zoom, not transform: scale keeps the full layout height and leaves empty space above and below the tool */}
    <div style={{ zoom: 0.9}}>
+   <MobileFit>
    <Quadrants explanations={explanations}/>
+   </MobileFit>
    <ToolLinks url="/trigonometry/visual-tools/functions-signs" />
    </div>
    </SiblingsNav>

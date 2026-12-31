@@ -2325,7 +2325,7 @@ The theorem unifies the existence and dimension questions into a single rank com
 
 If $\\det(A) \\neq 0$: the matrix is [invertible](!/linear-algebra/matrix/inverse), the rank is $n$, and the system $A\\mathbf{x} = \\mathbf{b}$ has exactly one solution for every $\\mathbf{b}$. See [the invertible matrix theorem](!/linear-algebra/matrix/inverse#invertible-matrix-theorem).
 
-The solution is $\\mathbf{x} = A^{-1}\\mathbf{b}$, or equivalently, the solution obtained by [Gaussian elimination](!/linear-algebra/linear-systems/gaussian-elimination). Existence and uniqueness both hold universally — the right-hand side does not matter.
+The solution is $\\mathbf{x} = A^{-1}\\mathbf{b}$, or equivalently, the solution obtained by [Gaussian elimination](!/linear-algebra/linear-systems/gaussian-elimination). To run it on your own numbers, use the [Gaussian elimination calculator](!/linear-algebra/visual-tools/gauss-elimination). Existence and uniqueness both hold universally — the right-hand side does not matter.
 
 @academic[pitfall,aside:true,width:35%:Reading a zero determinant as no solution
 Concluding "no solution" from $\\det(A) = 0$ fails for $x_1 + 2x_2 = 3$, $2x_1 + 4x_2 = 6$: the determinant is $0$, yet $x_1 = 3 - 2t$, $x_2 = t$ solves it for every $t$. Only a $\\mathbf{b}$ outside $\\text{Col}(A)$, such as $(3, 5)$, leaves no solution.

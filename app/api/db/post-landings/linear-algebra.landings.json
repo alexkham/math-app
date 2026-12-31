@@ -289,6 +289,52 @@
       "layout": "compact",
       "fact": "parentheses-change-the-work",
       "video": "which-sizes-fit-short"
+    },
+    "rotation-matrix": {
+      "page": "/linear-algebra/transformations/geometric",
+      "anchor": "3",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2027-01-12"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "no-equilateral-triangle-on-the-grid",
+      "video": "rotation-matrix-short"
+    },
+    "projection-matrix": {
+      "page": "/linear-algebra/transformations/geometric",
+      "anchor": "7",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2027-01-13"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "extra-projection-saves-the-vector",
+      "video": "projection-matrix-short"
+    },
+    "span": {
+      "page": "/linear-algebra/vector-spaces/span",
+      "anchor": "2",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2027-01-13"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "almost-parallel-vectors-span-the-plane",
+      "video": "span-of-two-vectors-short",
+      "note": "The Facebook post still links to the page top."
     }
   }
 }

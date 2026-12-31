@@ -45,6 +45,21 @@
       "layout": "compact",
       "fact": "different-formulas-same-function",
       "video": null
+    },
+    "four-quadrants": {
+      "page": "/functions/graphs",
+      "anchor": "1",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "photo",
+          "date": "2027-01-13"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "line-never-visits-all-quadrants",
+      "video": null
     }
   }
 }

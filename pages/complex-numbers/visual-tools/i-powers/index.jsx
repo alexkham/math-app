@@ -1,4 +1,5 @@
 import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb'
+import MobileFit from '@/app/components/mobile-fit/MobileFit'
 import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import Sections from '@/app/components/page-components/section/Sections'
 import SectionTableOfContents from '@/app/components/page-components/section/SectionTableofContents'
@@ -770,7 +771,9 @@ For any whole exponent, type it into the calculator at the top of the page. It s
    <br/>
    <br/>
    <SiblingsNav maxWidth='100%'>
+  <MobileFit>
   <PowersOfICalculator explanations={explanations}/>
+  </MobileFit>
   </SiblingsNav>
    <br/>
    <ToolLinks url={seoData.url} style={{ maxWidth: 1180, margin: '14px auto 24px' }} />

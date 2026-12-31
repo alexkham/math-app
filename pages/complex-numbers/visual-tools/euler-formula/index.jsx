@@ -1,5 +1,6 @@
 
 import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb'
+import MobileFit from '@/app/components/mobile-fit/MobileFit'
 import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import Sections from '@/app/components/page-components/section/Sections'
 import SectionTableOfContents from '@/app/components/page-components/section/SectionTableofContents'
@@ -853,7 +854,9 @@ export default function PageTemplate({ instructions, demos,relatedTools, seoData
    <br/>
    <br/>
    <SiblingsNav maxWidth='100%'>
+   <MobileFit>
    <EulerFormulaExplorer explanations={explanations}/>
+   </MobileFit>
    </SiblingsNav>
    <br/>
    <ToolLinks url={seoData.url} style={{ maxWidth: 1180, margin: '14px auto 24px' }} />

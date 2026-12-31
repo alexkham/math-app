@@ -664,13 +664,13 @@ const COMPONENT_CSS = `
   background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
   box-shadow:var(--shadow-card);padding:12px 14px;
 }
-.ki-card h2{
+.ki-card .r2-card-title{
   font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.18em;
   text-transform:uppercase;color:var(--text-faint);margin:0 0 10px;
   display:flex;align-items:center;justify-content:space-between;
 }
 .ki-badge{color:var(--accent);margin-right:6px;font-weight:600}
-.ki-card h2 .ki-note{font-weight:500;letter-spacing:.04em;text-transform:none;font-size:11px;color:var(--text-dim)}
+.ki-card .r2-card-title .ki-note{font-weight:500;letter-spacing:.04em;text-transform:none;font-size:11px;color:var(--text-dim)}
 
 /* ---- Explanation card ---- */
 .ki-ex-header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--border)}
@@ -745,7 +745,7 @@ const COMPONENT_CSS = `
 
 /* ---- Scenarios cards (under each canvas, single-column stack) ---- */
 .ki-scenarios-card{padding:11px 13px}
-.ki-scenarios-card h2{margin-bottom:7px}
+.ki-scenarios-card .r2-card-title{margin-bottom:7px}
 .ki-scen-sections{display:flex;flex-direction:column;gap:12px}
 .ki-scen-section{min-width:0}
 .ki-scen-section-label{
@@ -1018,7 +1018,7 @@ function MultiplicationBlock({
   );
   return (
     <div className="ki-card ki-mult-card">
-      <h2><span><span className="ki-badge">01</span>Multiplication</span><span className="ki-note">A &middot; v = Av</span></h2>
+      <div className="r2-card-title"><span><span className="ki-badge">01</span>Multiplication</span><span className="ki-note">A &middot; v = Av</span></div>
       <div className="ki-mult-eq">
         <span className="ki-av-lab">Av</span>
         <span className="ki-opx">=</span>
@@ -1094,7 +1094,7 @@ function PropertiesCard({ A = [[1, 0], [0, 1]], v = [1.5, 1] }) {
   else if (collapsed) inKer = { text: 'yes \u2014 collapses', cls: 'ki-pval ki-collapsed' };
   return (
     <div className="ki-card">
-      <h2><span><span className="ki-badge">02</span>Properties</span></h2>
+      <div className="r2-card-title"><span><span className="ki-badge">02</span>Properties</span></div>
       <div className="ki-props-grid">
         <span className="ki-pkey">Rank A</span><span className="ki-pval">{ki.rank}</span>
         <span className="ki-pkey">dim ker A</span><span className="ki-pval ki-ker">{dimKer}</span>
@@ -1130,7 +1130,7 @@ function ScenariosPanel({
     : groups;
   return (
     <div className="ki-card ki-scenarios-card">
-      <h2><span><span className="ki-badge">{badge}</span>Scenarios</span></h2>
+      <div className="r2-card-title"><span><span className="ki-badge">{badge}</span>Scenarios</span></div>
       <div className="ki-scen-sections">
         {useGroups.map((g) => {
           const items = Object.entries(visible).filter(([, sc]) => sc.group === g.key);

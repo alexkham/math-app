@@ -589,11 +589,11 @@ const COMPONENT_CSS = `
 
 /* Cards */
 .mc-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-card);padding:12px 14px}
-.mc-card h2{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--text-faint);margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:6px}
-.mc-card h2 .mc-note{font-weight:500;letter-spacing:.04em;text-transform:none;font-size:11px;color:var(--text-dim);font-family:var(--font-mono)}
+.mc-card .r2-card-title{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--text-faint);margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.mc-card .r2-card-title .mc-note{font-weight:500;letter-spacing:.04em;text-transform:none;font-size:11px;color:var(--text-dim);font-family:var(--font-mono)}
 
 /* Scenarios */
-.mc-scen-card h2{margin-bottom:8px}
+.mc-scen-card .r2-card-title{margin-bottom:8px}
 .mc-scen-sections{display:flex;flex-direction:column;gap:13px}
 .mc-scen-section-label{display:flex;align-items:center;justify-content:space-between;gap:6px;font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);margin-bottom:6px}
 .mc-tag{padding:2px 7px;border-radius:3px;font-size:9.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:1px solid transparent;white-space:nowrap}
@@ -1117,7 +1117,7 @@ function MatricesCard({ A = [[1, 0], [0, 1]], B = [[1, 0], [0, 1]], mode = 'AB',
   const composedLabel = mode === 'AB' ? 'AB' : 'BA';
   return (
     <div className="mc-card">
-      <h2><span><span className="mc-badge">A</span>Matrices</span><span className="mc-note">click to edit</span></h2>
+      <div className="r2-card-title"><span><span className="mc-badge">A</span>Matrices</span><span className="mc-note">click to edit</span></div>
       <div className="mc-mat-block">
         <span className="mc-mat-label mc-a-lbl">A</span>
         <span className="mc-mat-eq">=</span>
@@ -1176,7 +1176,7 @@ function LiveCard({ A = [[1, 0], [0, 1]], B = [[1, 0], [0, 1]], v = [1.5, 1], mo
 
   return (
     <div className="mc-card">
-      <h2><span><span className="mc-badge">04</span>Live</span><span className="mc-note">AB vs BA</span></h2>
+      <div className="r2-card-title"><span><span className="mc-badge">04</span>Live</span><span className="mc-note">AB vs BA</span></div>
       <div className="mc-live-section">
         <div className="mc-live-section-head">matrices side by side</div>
         <div className="mc-matrix-side-by-side">
@@ -1253,7 +1253,7 @@ function ScenariosPanel({
     : scenarios;
   return (
     <div className="mc-card mc-scen-card">
-      <h2><span><span className="mc-badge">{badge}</span>{title}</span></h2>
+      <div className="r2-card-title"><span><span className="mc-badge">{badge}</span>{title}</span></div>
       <div className="mc-scen-sections">
         {groups.map((g) => {
           const items = Object.entries(visible).filter(([, sc]) => sc.group === g.key);

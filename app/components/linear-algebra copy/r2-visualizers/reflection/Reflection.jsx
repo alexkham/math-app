@@ -376,9 +376,9 @@ const COMPONENT_CSS = `
 .rf-readout.rf-rv{color:var(--rv)}
 
 .rf-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-card);padding:12px 14px}
-.rf-card h2{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--text-faint);margin:0 0 10px;display:flex;align-items:center;justify-content:space-between}
+.rf-card .r2-card-title{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--text-faint);margin:0 0 10px;display:flex;align-items:center;justify-content:space-between}
 .rf-badge{color:var(--accent);margin-right:6px;font-weight:600}
-.rf-card h2 .rf-note{font-weight:500;letter-spacing:.04em;text-transform:none;font-size:11px;color:var(--text-dim);font-family:var(--font-mono)}
+.rf-card .r2-card-title .rf-note{font-weight:500;letter-spacing:.04em;text-transform:none;font-size:11px;color:var(--text-dim);font-family:var(--font-mono)}
 
 .rf-anim-card{padding:12px 14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-card)}
 .rf-anim-head{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--text-faint);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -446,7 +446,7 @@ const COMPONENT_CSS = `
 .rf-check-row{margin-top:10px;padding:7px 11px;border-radius:5px;display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11px;background:var(--rvSoft);border:1px solid rgba(8,145,178,.4);color:var(--rv);font-weight:600}
 .rf-check-row .rf-ok{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--rv);color:#fff;font-weight:700;font-size:11px}
 
-.rf-scenarios-card h2{margin-bottom:8px}
+.rf-scenarios-card .r2-card-title{margin-bottom:8px}
 .rf-scen-sections{display:flex;flex-direction:column;gap:13px}
 .rf-scen-section-label{display:flex;align-items:center;justify-content:space-between;gap:6px;font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);margin-bottom:6px}
 .rf-scen-section-label .rf-tag{padding:2px 7px;border-radius:3px;font-size:9.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent-hover);white-space:nowrap}
@@ -656,7 +656,7 @@ function ReflectionMatrixCard({ theta = Math.PI / 4, onThetaChange = () => {} })
   const deg = Math.round(theta * 180 / Math.PI);
   return (
     <div className="rf-card rf-matrix-card">
-      <h2><span><span className="rf-badge">A</span>Reflection matrix</span><span className="rf-note">R = 2uu&#7488; &minus; I</span></h2>
+      <div className="r2-card-title"><span><span className="rf-badge">A</span>Reflection matrix</span><span className="rf-note">R = 2uu&#7488; &minus; I</span></div>
       <div className="rf-matrix-wrap">
         <span className="rf-matrix-eq">R</span>
         <span className="rf-matrix-op">=</span>
@@ -710,7 +710,7 @@ function LiveCard({ theta = Math.PI / 4, v = [1, 0] }) {
   const angleVLine = vMag > 1e-6 ? Math.acos(Math.max(-1, Math.min(1, Math.abs(dot) / vMag))) * 180 / Math.PI : 0;
   return (
     <div className="rf-card">
-      <h2><span><span className="rf-badge">04</span>Live</span><span className="rf-note">drag v</span></h2>
+      <div className="r2-card-title"><span><span className="rf-badge">04</span>Live</span><span className="rf-note">drag v</span></div>
       <div className="rf-live-grid">
         <span className="rf-lk">|v|</span><span className="rf-lv rf-v">{Math2D.fmt(vMag)}</span>
         <span className="rf-lk">|Rv|</span><span className="rf-lv rf-rv">{Math2D.fmt(rvMag)}</span>
@@ -741,7 +741,7 @@ function ScenariosPanel({
     : scenarios;
   return (
     <div className="rf-card rf-scenarios-card">
-      <h2><span><span className="rf-badge">{badge}</span>{title}</span></h2>
+      <div className="r2-card-title"><span><span className="rf-badge">{badge}</span>{title}</span></div>
       <div className="rf-scen-sections">
         {groups.map((g) => {
           const items = Object.entries(visible).filter(([, sc]) => sc.group === g.key);

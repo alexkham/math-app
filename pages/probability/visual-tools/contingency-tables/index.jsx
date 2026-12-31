@@ -1,6 +1,7 @@
 
 
 import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb'
+import MobileFit from '@/app/components/mobile-fit/MobileFit'
 import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import Sections from '@/app/components/page-components/section/Sections'
 import SectionTableOfContents from '@/app/components/page-components/section/SectionTableofContents'
@@ -969,6 +970,7 @@ const genericSections = [
       <br/>
       {/* zoom, not transform: scale keeps the full layout height and leaves empty space above and below the tool */}
       <div style={{ zoom: 0.95}}>
+      <MobileFit>
       <GenericMultiComponentFrame
         components={tableComponents}
         initialActive={1}
@@ -978,6 +980,7 @@ const genericSections = [
         paramName="table"
         defaultSlug="2x2"
       />
+      </MobileFit>
       </div>
       <br/>
       <ToolLinks url="/probability/visual-tools/contingency-tables" style={{ maxWidth: 1180, margin: '14px auto 24px' }} />

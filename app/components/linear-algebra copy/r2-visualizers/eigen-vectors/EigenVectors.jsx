@@ -500,13 +500,13 @@ const COMPONENT_CSS = `
   background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
   box-shadow:var(--shadow-card);padding:12px 14px;
 }
-.ev-card h2{
+.ev-card .r2-card-title{
   font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.18em;
   text-transform:uppercase;color:var(--text-faint);margin:0 0 10px;
   display:flex;align-items:center;justify-content:space-between;
 }
 .ev-badge{color:var(--accent);margin-right:6px;font-weight:600}
-.ev-card h2 .ev-note{font-weight:500;letter-spacing:.04em;text-transform:none;font-size:11px;color:var(--text-dim)}
+.ev-card .r2-card-title .ev-note{font-weight:500;letter-spacing:.04em;text-transform:none;font-size:11px;color:var(--text-dim)}
 
 /* ---- Chips (inside info col) ---- */
 .ev-chips-strip{
@@ -656,7 +656,7 @@ const COMPONENT_CSS = `
 
 /* ---- Scenarios sidebar (single column) ---- */
 .ev-scenarios-card{padding:12px 14px}
-.ev-scenarios-card h2{margin-bottom:8px}
+.ev-scenarios-card .r2-card-title{margin-bottom:8px}
 .ev-scen-sections{display:flex;flex-direction:column;gap:13px}
 .ev-scen-section{min-width:0}
 .ev-scen-section-label{
@@ -892,10 +892,10 @@ function LiveCard({ A = [[1, 0], [0, 1]], v = [1, 0] }) {
   const align = Math2D.alignment(A, v);
   return (
     <div className="ev-card">
-      <h2>
+      <div className="r2-card-title">
         <span><span className="ev-badge">01</span>Live</span>
         <span className="ev-note">{align.aligned ? 'aligned' : 'drag v'}</span>
-      </h2>
+      </div>
       <div className="ev-live-grid">
         <span className="ev-live-key">|v|</span>
         <span className="ev-live-val ev-v">{Math2D.fmt(align.vMag)}</span>
@@ -988,7 +988,7 @@ function EigenStructureCard({ A = [[1, 0], [0, 1]], onSnap }) {
 
   return (
     <div className="ev-card">
-      <h2><span><span className="ev-badge">02</span>Eigen structure of A</span></h2>
+      <div className="r2-card-title"><span><span className="ev-badge">02</span>Eigen structure of A</span></div>
       <div className="ev-eigen-struct">{rows}</div>
       <div className="ev-char-poly">
         &lambda;&sup2; &minus; <code>{Math2D.fmt(tr)}</code>&middot;&lambda; + <code>{Math2D.fmt(det)}</code> = 0
@@ -1033,7 +1033,7 @@ function ScenariosPanel({
     : scenarios;
   return (
     <div className="ev-card ev-scenarios-card">
-      <h2><span><span className="ev-badge">{badge}</span>Scenarios</span></h2>
+      <div className="r2-card-title"><span><span className="ev-badge">{badge}</span>Scenarios</span></div>
       <div className="ev-scen-sections">
         {groups.map((g) => {
           const items = Object.entries(visible).filter(([, sc]) => sc.group === g.key);

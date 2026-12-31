@@ -9,10 +9,16 @@ const Math2D = {
   apply: (M, p) => [M[0][0] * p[0] + M[0][1] * p[1], M[1][0] * p[0] + M[1][1] * p[1]],
   det: (M) => M[0][0] * M[1][1] - M[0][1] * M[1][0],
   trace: (M) => M[0][0] + M[1][1],
-  interp: (t, A) => [
-    [(1 - t) + t * A[0][0], t * A[0][1]],
-    [t * A[1][0], (1 - t) + t * A[1][1]],
-  ],
+  interp: (t, A) => {
+    const a = A[0][0], b = A[0][1], c = A[1][0], d = A[1][1];
+    // A rotation is animated as a turn by t * theta, so det M(t) stays 1 on the way.
+    if (Math.abs(b) > 1e-6 && Math.abs(b + c) < 1e-6 && Math.abs(a - d) < 1e-6 && Math.abs(a * a + b * b - 1) < 1e-3) {
+      const th = t * Math.atan2(c, a);
+      const r = 1 + t * (Math.hypot(a, c) - 1);
+      return [[r * Math.cos(th), -r * Math.sin(th)], [r * Math.sin(th), r * Math.cos(th)]];
+    }
+    return [[(1 - t) + t * a, t * b], [t * c, (1 - t) + t * d]];
+  },
 
   eigenvalues(A) {
     const tr = A[0][0] + A[1][1];
@@ -76,6 +82,7 @@ const Math2D = {
     }
     if (Math.abs(b) < 1e-6 && Math.abs(c) < 1e-6) {
       if (Math.abs(a - d) < 1e-6) return a > 0 ? 'uniform scaling' : 'scaling + 180\u00B0';
+      if (Math.abs(a + d) < 1e-6 && Math.abs(Math.abs(a) - 1) < 1e-3) return 'reflection';
       return 'axis-aligned stretch';
     }
     if (Math.abs(b + c) < 1e-6 && Math.abs(a - d) < 1e-6 && Math.abs(a * a + b * b - 1) < 1e-3) return 'rotation';
@@ -637,13 +644,13 @@ ${SVG_STYLE_CSS}
   background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
   box-shadow:var(--shadow-card);padding:12px 14px;
 }
-.lt5-card h2{
+.lt5-card .r2-card-title{
   font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.18em;
   text-transform:uppercase;color:var(--text-faint);margin:0 0 10px;
   display:flex;align-items:center;justify-content:space-between;
 }
 .lt5-badge{color:var(--accent);margin-right:6px;font-weight:600}
-.lt5-card h2 .lt5-note{font-weight:500;letter-spacing:.04em;text-transform:none;font-size:11px;color:var(--text-dim);font-family:var(--font-mono)}
+.lt5-card .r2-card-title .lt5-note{font-weight:500;letter-spacing:.04em;text-transform:none;font-size:11px;color:var(--text-dim);font-family:var(--font-mono)}
 
 /* ---- Chips ---- */
 .lt5-chips-strip{
@@ -728,7 +735,7 @@ ${SVG_STYLE_CSS}
 
 /* ---- Scenarios sidebar ---- */
 .lt5-scenarios-card{padding:12px 14px}
-.lt5-scenarios-card h2{margin-bottom:8px}
+.lt5-scenarios-card .r2-card-title{margin-bottom:8px}
 .lt5-scen-sections{display:flex;flex-direction:column;gap:13px}
 .lt5-scen-section{min-width:0}
 .lt5-scen-section-label{
@@ -909,7 +916,7 @@ function ScenariosPanel({
     : scenarios;
   return (
     <div className="lt5-card lt5-scenarios-card">
-      <h2><span><span className="lt5-badge">{badge}</span>Scenarios</span></h2>
+      <div className="r2-card-title"><span><span className="lt5-badge">{badge}</span>Scenarios</span></div>
       <div className="lt5-scen-sections">
         {groups.map((g) => {
           const inGroup = Object.entries(visible).filter(([, sc]) => sc.group === g.key);
@@ -977,10 +984,10 @@ function LiveDataCard({ A, t, className, style }) {
     : `${Math2D.fmt(ev.vals[0].re)} \u00B1 ${Math2D.fmt(ev.vals[0].im)}i`;
   return (
     <div className={'lt5-card' + (className ? ' ' + className : '')} style={style}>
-      <h2>
+      <div className="r2-card-title">
         <span><span className="lt5-badge">04</span>Live</span>
         <span className="lt5-note">t = {t.toFixed(3)}</span>
-      </h2>
+      </div>
       <div className="lt5-live-grid">
         <span className="lt5-live-label">M(t)</span>
         <div className="lt5-math-matrix">
@@ -1194,7 +1201,7 @@ export default function LinearTransform({
                   {slotChips}
                   {slotMatrix !== null && (
                     <div className="lt5-card">
-                      <h2><span><span className="lt5-badge">A</span>Matrix</span></h2>
+                      <div className="r2-card-title"><span><span className="lt5-badge">A</span>Matrix</span></div>
                       {slotMatrix}
                     </div>
                   )}

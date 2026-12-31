@@ -3819,7 +3819,7 @@ export default function LUDecompositionPage({ paLuAnatomy, proofStepsData, pitfa
           `The LU decomposition writes an $n \\times n$ [matrix](!/linear-algebra/matrix) $A$ as`,
           `@academic[formula_callout:lu_decomposition|LU Decomposition|$$A = LU$$]@
 @academic[formulas_link:/linear-algebra/formulas#lu_decomposition]@`,
-          `where $L$ is lower [triangular](!/linear-algebra/matrix/types) with ones on the diagonal (unit lower triangular) and $U$ is upper triangular. The matrix $U$ is the [row echelon form](!/linear-algebra/linear-systems/echelon-form) of $A$, and $L$ stores the multipliers that [Gaussian elimination](!/linear-algebra/linear-systems/gaussian-elimination) used to produce it.`,
+          `where $L$ is lower [triangular](!/linear-algebra/matrix/types) with ones on the diagonal (unit lower triangular) and $U$ is upper triangular. The matrix $U$ is the [row echelon form](!/linear-algebra/linear-systems/echelon-form) of $A$, and $L$ stores the multipliers that [Gaussian elimination](!/linear-algebra/linear-systems/gaussian-elimination) used to produce it. The [Gaussian elimination calculator](!/linear-algebra/visual-tools/gauss-elimination) shows those multipliers one row operation at a time.`,
         ],
         footer: `So $A$ with rows $(2, 1)$, $(6, 4)$ is $LU$ with $L$ rows $(1, 0)$, $(3, 1)$ and $U$ rows $(2, 1)$, $(0, 1)$.`,
       },

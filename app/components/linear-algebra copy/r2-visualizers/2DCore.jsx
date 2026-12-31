@@ -484,13 +484,13 @@ export const SHARED_CSS = `
   background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
   box-shadow:var(--shadow-card);padding:12px 14px;
 }
-.r2-card h2{
+.r2-card .r2-card-title{
   font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.18em;
   text-transform:uppercase;color:var(--text-faint);margin-bottom:10px;
   display:flex;align-items:center;justify-content:space-between;
 }
 .r2-badge{color:var(--accent);margin-right:6px;font-weight:600}
-.r2-card h2 .r2-note{font-weight:500;letter-spacing:.04em;text-transform:none;font-size:11px;color:var(--text-dim)}
+.r2-card .r2-card-title .r2-note{font-weight:500;letter-spacing:.04em;text-transform:none;font-size:11px;color:var(--text-dim)}
 
 /* ---- Explanation card ---- */
 .r2-ex-card{flex:0 0 auto}
@@ -513,7 +513,7 @@ export const SHARED_CSS = `
 
 /* ---- Scenarios panel ---- */
 .r2-scenarios-card{padding:12px 18px}
-.r2-scenarios-card h2{margin-bottom:8px;display:flex;font-size:11px}
+.r2-scenarios-card .r2-card-title{margin-bottom:8px;display:flex;font-size:11px}
 .r2-scen-sections{display:grid;gap:18px;align-items:start}
 .r2-scen-sections.cols-3{grid-template-columns:repeat(3,1fr)}
 .r2-scen-sections.cols-4{grid-template-columns:repeat(4,1fr)}
@@ -640,10 +640,10 @@ export function Card({ badge, title, note, children, className, scroll }) {
   return (
     <div className={'r2-card' + (scroll ? ' scroll' : '') + (className ? ' ' + className : '')}>
       {(badge || title || note) && (
-        <h2>
+        <div className="r2-card-title">
           <span>{badge && <span className="r2-badge">{badge}</span>}{title}</span>
           {note && <span className="r2-note">{note}</span>}
-        </h2>
+        </div>
       )}
       {children}
     </div>
@@ -697,7 +697,7 @@ export function ScenariosPanel({
     : scenarios;
   return (
     <div className="r2-card r2-scenarios-card">
-      <h2><span><span className="r2-badge">{badge}</span>{title}</span></h2>
+      <div className="r2-card-title"><span><span className="r2-badge">{badge}</span>{title}</span></div>
       <div className={`r2-scen-sections cols-${columns}`}>
         {groups.map((g) => {
           const items = Object.entries(visible).filter(([, sc]) => sc.group === g.key);

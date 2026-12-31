@@ -1,6 +1,6 @@
 # LinearTransformations v7
 
-A 2D visualizer for **linear transformations** of the plane. A 2&times;2 matrix `A` morphs the grid, unit square, unit circle, and basis vectors. The user scrubs `t` from 0 to 1; `M(t)` interpolates between the identity and `A`.
+A 2D visualizer for **linear transformations** of the plane. A 2&times;2 matrix `A` morphs the grid, unit square, unit circle, and basis vectors. The user scrubs `t` from 0 to 1; `M(t)` interpolates between the identity and `A`. A rotation matrix is animated as a turn by `t` times its angle (det stays 1); every other matrix uses `(1 - t)I + tA`.
 
 ---
 

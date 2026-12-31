@@ -573,9 +573,9 @@ const COMPONENT_CSS = `
 .sp-readout.sp-b{color:var(--b)}
 
 .sp-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-card);padding:12px 14px}
-.sp-card h2{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--text-faint);margin:0 0 10px;display:flex;align-items:center;justify-content:space-between}
+.sp-card .r2-card-title{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--text-faint);margin:0 0 10px;display:flex;align-items:center;justify-content:space-between}
 .sp-badge{color:var(--accent);margin-right:6px;font-weight:600}
-.sp-card h2 .sp-note{font-weight:500;letter-spacing:.04em;text-transform:none;font-size:11px;color:var(--text-dim);font-family:var(--font-mono)}
+.sp-card .r2-card-title .sp-note{font-weight:500;letter-spacing:.04em;text-transform:none;font-size:11px;color:var(--text-dim);font-family:var(--font-mono)}
 
 /* ---- Animation card ---- */
 .sp-anim-card{padding:12px 14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-card)}
@@ -671,7 +671,7 @@ const COMPONENT_CSS = `
 .sp-status-strip.sp-zero .sp-pill{background:var(--text-dim)}
 
 /* ---- Scenarios panel ---- */
-.sp-scenarios-card h2{margin-bottom:8px}
+.sp-scenarios-card .r2-card-title{margin-bottom:8px}
 .sp-scen-sections{display:flex;flex-direction:column;gap:13px}
 .sp-scen-section-label{display:flex;align-items:center;justify-content:space-between;gap:6px;font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);margin-bottom:6px}
 .sp-tag{padding:2px 7px;border-radius:3px;font-size:9.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:1px solid transparent;white-space:nowrap}
@@ -902,7 +902,7 @@ function CanvasReadout({ kind = 'a', label = 'a', value = '(0, 0)' }) {
 function VectorsCard({ a = [2, 1], b = [-1, 2], onAChange = () => {}, onBChange = () => {}, step = 0.1 }) {
   return (
     <div className="sp-card">
-      <h2><span><span className="sp-badge">A</span>Vectors</span></h2>
+      <div className="r2-card-title"><span><span className="sp-badge">A</span>Vectors</span></div>
       <div className="sp-vec-grid">
         <span className="sp-vec-lab sp-a">a</span>
         <div className="sp-vec-bracket">
@@ -942,7 +942,7 @@ function LiveCard({ a = [2, 1], b = [-1, 2] }) {
 
   return (
     <div className="sp-card">
-      <h2><span><span className="sp-badge">04</span>Live</span><span className="sp-note">drag a, b</span></h2>
+      <div className="r2-card-title"><span><span className="sp-badge">04</span>Live</span><span className="sp-note">drag a, b</span></div>
       <div className="sp-live-grid">
         <span className="sp-lk">|a|</span><span className="sp-lv sp-a-val">{Math2D.fmt(magA)}</span>
         <span className="sp-lk">|b|</span><span className="sp-lv sp-b-val">{Math2D.fmt(magB)}</span>
@@ -997,7 +997,7 @@ function ScenariosPanel({
     : scenarios;
   return (
     <div className="sp-card sp-scenarios-card">
-      <h2><span><span className="sp-badge">{badge}</span>{title}</span></h2>
+      <div className="r2-card-title"><span><span className="sp-badge">{badge}</span>{title}</span></div>
       <div className="sp-scen-sections">
         {groups.map((g) => {
           const items = Object.entries(visible).filter(([, sc]) => sc.group === g.key);

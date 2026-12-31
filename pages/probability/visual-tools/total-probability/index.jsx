@@ -2,6 +2,7 @@
 
 
 import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb'
+import MobileFit from '@/app/components/mobile-fit/MobileFit'
 import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import Sections from '@/app/components/page-components/section/Sections'
 import SectionTableOfContents from '@/app/components/page-components/section/SectionTableofContents'
@@ -653,7 +654,9 @@ export default function TotalProbabilityPage({ instructions, demos,relatedTools,
    <br/>
       {/* zoom, not transform: scale keeps the full layout height and left a gap under How to use */}
       <div style={{zoom:0.85}}>
+        <MobileFit>
         <TotalProbabilityVisualizerV2 explanations={explanations}/>
+        </MobileFit>
       </div>
       <br/>
       <ToolLinks url="/probability/visual-tools/total-probability" style={{ maxWidth: 1180, margin: '14px auto 24px' }} />

@@ -109,7 +109,13 @@ export default function SiblingsNavStandalone({
   const currentPath = pathname.replace(/\/$/, '');
 
   return (
+    <>
+    {/* Phone layout (added 2026-12-31). The floated 200 px nav left about 117 px for the tool
+        beside it on a 390 px screen. Up to 760 px the nav stops floating and takes the full
+        width above the tool. Inline styles win over a stylesheet, hence !important. */}
+    <style>{'@media (max-width: 760px){.lmc-sib-standalone{float:none !important;width:auto !important;min-width:0 !important;position:static !important;margin:0 16px 16px 16px !important}}'}</style>
     <nav
+      className="lmc-sib-standalone"
       style={s.nav(bg, width, topOffset, float, marginRight, marginBottom)}
       aria-label="Section navigation"
     >
@@ -128,6 +134,7 @@ export default function SiblingsNavStandalone({
         })}
       </ul>
     </nav>
+    </>
   );
 }
 

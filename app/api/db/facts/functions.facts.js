@@ -273,6 +273,22 @@ const functionsFacts = {
       links: {"related":[{"url":"/functions/visual-tools/domain","label":"Explore domains in the tool","kicker":"Tool"},{"url":"/functions/basics#4","label":"Ways to represent a function","kicker":"On this page"}]},
       picture: {"component":"FunctionGraph","props":{"curves":[{"coeffs":[0,1],"color":"blue"},{"coeffs":[0,0,0,1],"color":"gray","dashed":true}],"legend":[{"color":"blue","label":"x","kind":"line"},{"color":"gray","label":"x³","kind":"line","dashed":true}],"x":[-2,2],"y":[-2,2],"points":[{"at":[-1,-1],"label":"(−1, −1)","color":"amber","below":true},{"at":[0,0],"color":"amber"},{"at":[1,1],"label":"(1, 1)","color":"amber","below":true}]},"caption":"The two curves meet only at the inputs $-1$, $0$ and $1$. If these are the only inputs, the two formulas give one function."},
     },
+    {
+      id: "line-never-visits-all-quadrants",
+      name: "A straight line never passes through all four quadrants",
+      group: "graphs",
+      category: "graphs",
+      bridges: [],
+      surprise: "A line goes on forever in both directions, so it seems able to get everywhere.",
+      explanation: "To go from one quadrant to another, a line must cross an axis. A line that is not an axis itself meets the $x$-axis at most once and the $y$-axis at most once. That makes at most two crossings, so the line visits at most three quadrants. At least one quadrant is always missed.",
+      summary: "At most two crossings of the axes, so at most three quadrants.",
+      builtOn: [{"label":"Linear function","url":"/functions/definitions#linear_function"}],
+      similar: ["at-most-one-y-intercept"],
+      lesson: {"url":"/functions/graphs#line-never-visits-all-quadrants","label":"Graphs"},
+      tabs: [{"title":"Which quadrant is missed","content":"The line $y = x + 2$ misses Quadrant IV: when $x$ is positive, $y$ is positive too. The line $y = -x + 2$ misses Quadrant III. A line through the origin crosses both axes at the same point, so it visits only two quadrants."},{"title":"A parabola can do it","content":"The parabola $y = x^2 - 1$ visits all four. It crosses the $x$-axis twice, at $-1$ and $1$, and the $y$-axis once, at $-1$. Three crossings are enough. From left to right it passes through Quadrants II, III, IV and I."}],
+      links: {"related":[{"url":"/functions/visual-tools/function-explorer","label":"Look at other graphs in the function explorer","kicker":"Tool"},{"url":"/functions/graphs#6","label":"Where a graph crosses the axes","kicker":"On this page"}]},
+      picture: {"component":"FunctionGraph","props":{"curves":[{"coeffs":[2,1],"color":"blue"},{"coeffs":[-1,0,1],"color":"gray","dashed":true}],"legend":[{"color":"blue","label":"y = x + 2","kind":"line"},{"color":"gray","label":"y = x² − 1","kind":"line","dashed":true}],"x":[-4,4],"y":[-3,5],"points":[{"at":[-2,0],"color":"amber"},{"at":[0,2],"color":"amber"}]},"caption":"The line crosses the axes twice and misses Quadrant IV. The parabola visits all four quadrants."},
+    },
   ],
 };
 

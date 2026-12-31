@@ -1,5 +1,6 @@
 
 import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb'
+import MobileFit from '@/app/components/mobile-fit/MobileFit'
 import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import GenericNavbar from '@/app/components/nav-bar2/GenericNavbar'
 import ScrollUpButton from '@/app/components/scroll-up-button/ScrollUpButton'
@@ -1331,7 +1332,7 @@ const baseConverterIcon = (
         {/* <div style={{marginBottom:'-60px',marginTop:'0px'}}>
         <PageIntro data={pageIntroData} icon={baseConverterIcon} theme='blue'/>
         </div> */}
-           <div style={{marginTop:'-18px'}}><UnitCircle explanations={explanations}/></div>
+           <div style={{marginTop:'-18px'}}><MobileFit><UnitCircle explanations={explanations}/></MobileFit></div>
            <div style={{maxWidth:'1300px',margin:'0 auto',padding:'0 20px'}}>
            <AffiliateBlock variant="strip" {...COURSES.trigonometry} headline="Learn the trigonometry behind this tool" />
            </div>

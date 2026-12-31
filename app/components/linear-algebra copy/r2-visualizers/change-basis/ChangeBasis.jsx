@@ -1964,8 +1964,8 @@
 // // .r2-scen-sections.cols-1{grid-template-columns:1fr;gap:14px}
 
 // // /* ---- right column: 10% smaller fonts ---- */
-// // .r2-info-col .r2-card h2{font-size:9.9px}
-// // .r2-info-col .r2-card h2 .r2-note{font-size:9.9px}
+// // .r2-info-col .r2-card .r2-card-title{font-size:9.9px}
+// // .r2-info-col .r2-card .r2-card-title .r2-note{font-size:9.9px}
 // // .r2-info-col .r2-ex-header h3{font-size:17.1px}
 // // .r2-info-col .r2-ex-tag{font-size:9px}
 // // .r2-info-col .r2-ex-body{font-size:12.6px}
@@ -2657,8 +2657,8 @@
 // .r2-scen-sections.cols-1{grid-template-columns:1fr;gap:14px}
 
 // /* ---- right column: 10% smaller fonts ---- */
-// .r2-info-col .r2-card h2{font-size:9.9px}
-// .r2-info-col .r2-card h2 .r2-note{font-size:9.9px}
+// .r2-info-col .r2-card .r2-card-title{font-size:9.9px}
+// .r2-info-col .r2-card .r2-card-title .r2-note{font-size:9.9px}
 // .r2-info-col .r2-ex-header h3{font-size:17.1px}
 // .r2-info-col .r2-ex-tag{font-size:9px}
 // .r2-info-col .r2-ex-body{font-size:12.6px}
@@ -3351,8 +3351,8 @@ export const TOOL_CSS = `
 .r2-scen-sections.cols-1{grid-template-columns:1fr;gap:14px}
 
 /* ---- right column: 10% smaller fonts ---- */
-.r2-info-col .r2-card h2{font-size:9.9px}
-.r2-info-col .r2-card h2 .r2-note{font-size:9.9px}
+.r2-info-col .r2-card .r2-card-title{font-size:9.9px}
+.r2-info-col .r2-card .r2-card-title .r2-note{font-size:9.9px}
 .r2-info-col .r2-ex-header h3{font-size:17.1px}
 .r2-info-col .r2-ex-tag{font-size:9px}
 .r2-info-col .r2-ex-body{font-size:12.6px}

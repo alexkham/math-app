@@ -151,6 +151,7 @@
 // }
 
 import Breadcrumb from '@/app/components/breadcrumb/Breadcrumb'
+import MobileFit from '@/app/components/mobile-fit/MobileFit'
 import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import GenericNavbar from '@/app/components/nav-bar2/GenericNavbar'
 import React from 'react'
@@ -733,7 +734,9 @@ export default function PropositionTreeBuilderPage({
         <ExplanationDetails title='How to use' instructions={instructions} accent='#2563EB' />
       </div>
 
+      <MobileFit>
       <PropositionTreeBuilder notes={notes}/>
+      </MobileFit>
 
       <br/>
       <SectionTableOfContents sections={genericSections}/>

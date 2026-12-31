@@ -438,9 +438,9 @@ const COMPONENT_CSS = `
 .ce-readout.ce-k{color:var(--k)}
 
 .ce-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-card);padding:12px 14px}
-.ce-card h2{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--text-faint);margin:0 0 10px;display:flex;align-items:center;justify-content:space-between}
+.ce-card .r2-card-title{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--text-faint);margin:0 0 10px;display:flex;align-items:center;justify-content:space-between}
 .ce-badge{color:var(--accent);margin-right:6px;font-weight:600}
-.ce-card h2 .ce-note{font-weight:500;letter-spacing:.04em;text-transform:none;font-size:11px;color:var(--text-dim);font-family:var(--font-mono)}
+.ce-card .r2-card-title .ce-note{font-weight:500;letter-spacing:.04em;text-transform:none;font-size:11px;color:var(--text-dim);font-family:var(--font-mono)}
 
 .ce-anim-card{padding:12px 14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-card)}
 .ce-anim-head{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--text-faint);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -507,7 +507,7 @@ const COMPONENT_CSS = `
 .ce-check-row.ce-warn{background:rgba(180,83,9,.08);border-color:rgba(180,83,9,.4);color:var(--r)}
 .ce-check-row.ce-warn .ce-ok{background:var(--r)}
 
-.ce-scenarios-card h2{margin-bottom:8px}
+.ce-scenarios-card .r2-card-title{margin-bottom:8px}
 .ce-scen-sections{display:flex;flex-direction:column;gap:13px}
 .ce-scen-section-label{display:flex;align-items:center;justify-content:space-between;gap:6px;font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);margin-bottom:6px}
 .ce-scen-section-label .ce-tag{padding:2px 7px;border-radius:3px;font-size:9.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent-hover);white-space:nowrap}
@@ -747,7 +747,7 @@ function MatrixCard({ A, onAChange = () => {} }) {
   );
   return (
     <div className="ce-card ce-matrix-card">
-      <h2><span><span className="ce-badge">A</span>Matrix</span><span className="ce-note">edit the entries</span></h2>
+      <div className="r2-card-title"><span><span className="ce-badge">A</span>Matrix</span><span className="ce-note">edit the entries</span></div>
       <div className="ce-matrix-wrap">
         <span className="ce-matrix-eq">A</span>
         <span className="ce-matrix-op">=</span>
@@ -807,7 +807,7 @@ function LiveCard({ A, x0 = DEFAULT_X0, steps = DEFAULT_STEPS }) {
     : 0;
   return (
     <div className="ce-card">
-      <h2><span><span className="ce-badge">04</span>Live</span><span className="ce-note">drag x₀</span></h2>
+      <div className="r2-card-title"><span><span className="ce-badge">04</span>Live</span><span className="ce-note">drag x₀</span></div>
       <div className="ce-live-grid">
         {dec.complex ? (
           <>
@@ -859,7 +859,7 @@ function ScenariosPanel({
     : scenarios;
   return (
     <div className="ce-card ce-scenarios-card">
-      <h2><span><span className="ce-badge">{badge}</span>{title}</span></h2>
+      <div className="r2-card-title"><span><span className="ce-badge">{badge}</span>{title}</span></div>
       <div className="ce-scen-sections">
         {groups.map((g) => {
           const items = Object.entries(visible).filter(([, sc]) => sc.group === g.key);

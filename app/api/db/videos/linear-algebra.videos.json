@@ -114,6 +114,24 @@
       "kind": "short",
       "title": "Matrix Multiplication: When Is It Defined?",
       "duration": "1:06"
+    },
+    "rotation-matrix-short": {
+      "youtube": "bEeZJtJsNwc",
+      "kind": "short",
+      "title": "Rotation Matrix",
+      "duration": "1:05"
+    },
+    "projection-matrix-short": {
+      "youtube": "f1qzDXZllL0",
+      "kind": "short",
+      "title": "Projection Matrix: Flattening the Plane",
+      "duration": "0:59"
+    },
+    "span-of-two-vectors-short": {
+      "youtube": "3hbzTvRyZHQ",
+      "kind": "short",
+      "title": "Span of Two Vectors",
+      "duration": "1:07"
     }
   }
 }
