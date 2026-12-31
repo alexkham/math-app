@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import GenericDistributionExplorer from './GenericDistributionExplorer';
+import buildSteps, { fmtProb } from './discreteSteps';
 
 export default function GeometricDistributionExplorerer({ 
   title = "Geometric Distribution",
@@ -18,6 +19,17 @@ export default function GeometricDistributionExplorerer({
   maxK = 30
 }) {
   const [p, setP] = useState(initialP);
+  // Typed values may go beyond the slider range (added 2026-12-31).
+  const [pText, setPText] = useState(String(initialP));
+  const minTypedP = 0.001;
+  const maxTypedP = 0.999;
+  const handlePText = (text) => {
+    setPText(text);
+    const v = parseFloat(text);
+    if (!isNaN(v) && v >= minTypedP && v <= maxTypedP) setP(v);
+  };
+  // A small typed p has a long tail: the charts follow it, up to 600 bars.
+  const chartMaxK = Math.min(600, Math.max(maxK, Math.ceil(1 / p + 4 * Math.sqrt(1 - p) / p)));
 
   const geometricPMF = (k, p) => {
     if (k < 1) return 0;
@@ -26,19 +38,19 @@ export default function GeometricDistributionExplorerer({
 
   const pmfData = useMemo(() => {
     const result = [];
-    for (let k = 1; k <= maxK; k++) {
+    for (let k = 1; k <= chartMaxK; k++) {
       result.push({
         x: k,
         probability: geometricPMF(k, p)
       });
     }
     return result;
-  }, [p, maxK]);
+  }, [p, chartMaxK]);
 
   const cdfData = useMemo(() => {
     const result = [];
     let cumulative = 0;
-    for (let k = 1; k <= maxK; k++) {
+    for (let k = 1; k <= chartMaxK; k++) {
       cumulative += geometricPMF(k, p);
       result.push({
         x: k,
@@ -46,7 +58,7 @@ export default function GeometricDistributionExplorerer({
       });
     }
     return result;
-  }, [p, maxK]);
+  }, [p, chartMaxK]);
 
   const statistics = useMemo(() => {
     const mean = 1 / p;
@@ -70,7 +82,7 @@ export default function GeometricDistributionExplorerer({
     {
       name: 'Success Probability',
       symbol: 'p',
-      value: p.toFixed(2),
+      value: String(Number(p.toFixed(4))),
       explanation: 'The probability of success on each trial'
     },
     {
@@ -120,14 +132,18 @@ export default function GeometricDistributionExplorerer({
           marginBottom: '6px',
           fontSize: '13px'
         }}>
-          Success Probability (p): {p.toFixed(2)}
+          Success Probability (p): {Number(p.toFixed(4))}
           <input
             type="range"
             min={minP}
             max={maxP}
             step={stepP}
-            value={p}
-            onChange={(e) => setP(parseFloat(e.target.value))}
+            value={Math.min(Math.max(p, minP), maxP)}
+            onChange={(e) => {
+              const v = parseFloat(e.target.value);
+              setP(v);
+              setPText(String(v));
+            }}
             style={{
               width: '100%',
               height: '6px',
@@ -138,9 +154,55 @@ export default function GeometricDistributionExplorerer({
             }}
           />
         </label>
+        <label style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '8px',
+          marginTop: '10px',
+          fontSize: '12px',
+          fontWeight: '600',
+          color: '#2c3e50'
+        }}>
+          Or type p:
+          <input
+            type="number"
+            min={minTypedP}
+            max={maxTypedP}
+            step="any"
+            value={pText}
+            onChange={(e) => handlePText(e.target.value)}
+            style={{
+              width: '90px',
+              padding: '6px 8px',
+              border: '2px solid #ddd',
+              borderRadius: '4px',
+              fontSize: '13px',
+              boxSizing: 'border-box'
+            }}
+          />
+          <span style={{ fontWeight: '400', color: '#7f8c8d' }}>
+            ({minTypedP} to {maxTypedP})
+          </span>
+        </label>
       </div>
     </>
   );
+
+  // Step-by-step working for the Probability Calculator (rendered by GenericDistributionExplorer).
+  const getSteps = (type, x, y) => {
+    const P = Number(p.toFixed(4));
+    const Q = Number((1 - p).toFixed(4));
+    return buildSteps({
+      type, x, y,
+      lo: 1,
+      hi: Infinity,
+      pmf: (i) => geometricPMF(i, p),
+      term: (i) => (
+        <>P(X = {i}) = (1 − p)<sup>{i - 1}</sup> · p = {Q}<sup>{i - 1}</sup> · {P} = {fmtProb(geometricPMF(i, p))}</>
+      ),
+      formula: <>Formula: P(X = k) = (1 − p)<sup>k − 1</sup> · p, with p = {P}</>
+    });
+  };
 
   const onCalculatePointProbability = (k) => {
     return geometricPMF(k, p);
@@ -216,7 +278,8 @@ export default function GeometricDistributionExplorerer({
     onCalculateRangeProbability,
     onCalculateStrictRangeProbability,
     onCalculateLeftIncRangeProbability,
-    onCalculateRightIncRangeProbability
+    onCalculateRightIncRangeProbability,
+    getSteps
   };
 
   return <GenericDistributionExplorer distribution={distributionData} />;

@@ -76,6 +76,8 @@ const skillsToLearn = {
       { skill: "Solve a linear equation with fractions", href: "/algebra/equations/methods/linear-equations-with-fractions", desc: "Multiply every term by the least common denominator, then solve the whole-number equation.", level: "composite" },
       { skill: "Solve a literal equation for a variable", href: "/algebra/equations/methods/literal-equations", desc: "Rearrange a formula for one letter, treating every other letter as a number.", level: "composite" },
       { skill: "Solve a polynomial equation", href: "/algebra/equations/methods/polynomial-equations", desc: "Factor out what you can, find a rational root, divide it out, repeat until quadratic.", level: "composite" },
+      { skill: "Use the discriminant", href: "/algebra/equations/methods/discriminant", desc: "Compute $b^2 - 4ac$ to count and classify the roots without solving.", level: "composite" },
+      { skill: "Find all complex roots of a polynomial", href: "/complex-numbers/methods/polynomial-complex-roots", desc: "Expect $n$ roots, peel off a real root or a conjugate pair by division, and solve the last quadratic over the complex numbers.", level: "composite" },
       { skill: "Solve a rational equation", href: "/algebra/equations/methods/rational-equations", desc: "Note the excluded values, multiply by the LCD, solve, then reject excluded answers.", level: "composite" },
     ] },
   ],

@@ -1572,6 +1572,7 @@ const skillsToLearn = {
       { skill: "Use the Pythagorean identities", href: "/trigonometry/identities/methods#pythagorean-identities", desc: "A squared sine or cosine to trade for the other, or $1 + \\tan^2$, $1 + \\cot^2$: $1 - \\cos^2 x$, $\\sec^2 x - 1$.", level: "atomic" },
       { skill: "Handle a negative angle", href: "/trigonometry/identities/methods#negative-angle", desc: "A trig function of $-x$: $\\sin(-\\frac{\\pi}{6})$, $\\cos(-x)$, $\\tan(-\\theta)$.", level: "atomic" },
       { skill: "Simplify a shift by π/2 or π", href: "/trigonometry/identities/methods#shift-identities", desc: "An angle shifted by a quarter or a half turn: $\\sin(x + \\frac{\\pi}{2})$, $\\cos(\\pi - x)$, $\\sin(\\frac{\\pi}{2} - x)$.", level: "atomic" },
+      { skill: "Solve a trig equation using identities", href: "/trigonometry/equations/methods/equations-with-identities", desc: "Rewrite everything in one function of one angle with an identity, then solve.", level: "composite" },
     ] },
   ],
   hub: { href: "/trigonometry/identities/methods", label: "All identity methods" },

@@ -549,6 +549,21 @@ const algebraFacts = {
       video: "completing-the-square-short",
       links: {"related":[{"url":"/algebra/visual-tools/completing-square","label":"Complete the square with your own numbers","kicker":"Tool"},{"url":"/algebra/equations/quadratic#8","label":"The vertex on the graph","kicker":"On this page"}]},
     },
+    {
+      id: "five-cuts-sixteen-pieces",
+      name: "With $5$ straight cuts you can cut a pizza into $16$ pieces, and never into more",
+      group: "sequences",
+      category: "sequences/triangular-numbers",
+      bridges: [],
+      surprise: "The usual $5$ cuts through the center give only $10$ pieces.",
+      explanation: "Start with $1$ piece. The first cut adds $1$ piece. A new cut can cross each earlier cut at most once. So the $n$-th cut has at most $n - 1$ crossing points, and they divide it into at most $n$ parts. Each part splits one piece into two, so the $n$-th cut adds at most $n$ pieces. This is the rule of the triangular numbers, $T_n = T_{n-1} + n$. So $n$ cuts give at most $1 + T_n$ pieces, and for $5$ cuts this is $1 + 15 = 16$.",
+      summary: "$n$ cuts give at most $1 + T_n$ pieces.",
+      builtOn: [],
+      similar: ["odd-number-is-difference-of-squares"],
+      lesson: {"url":"/algebra/sequences/triangular-numbers#five-cuts-sixteen-pieces","label":"Sequences › Triangular numbers"},
+      tabs: [{"title":"It looks like doubling, but it is not","content":"With $0, 1, 2, 3, 4, 5$ cuts the largest numbers of pieces are $1, 2, 4, 7, 11, 16$. The start $1, 2, 4$ looks like doubling. The third cut already breaks it: it gives $7$ pieces, not $8$."},{"title":"How to get all 16","content":"Every new cut must cross all the earlier cuts inside the pizza, and no three cuts may meet at one point. Cuts through the center all meet at one point, so every cut after the first adds only $2$ pieces."}],
+      links: {"related":[{"url":"/algebra/sequences/triangular-numbers#3","label":"The formula for the nth triangular number","kicker":"On this page"},{"url":"/algebra/calculators/sequences/triangular-numbers","label":"List triangular numbers in the calculator","kicker":"Tool"}]},
+    },
   ],
 };
 

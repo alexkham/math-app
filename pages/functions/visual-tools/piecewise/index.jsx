@@ -692,7 +692,9 @@ For the full theory of limits and continuity, see the **continuity** page.`,
 
     obj10: {
       title: `Related Concepts`,
-      content: `**[Functions](!/functions/basics)** — the general theory of functions, [domain](!/functions/visual-tools/domain), [range](!/functions/visual-tools/range), and notation. The foundation behind piecewise definitions.
+      content: `**Step-by-step method by hand:** [how to evaluate and graph a piecewise function](!/functions/methods/piecewise-functions).
+
+**[Functions](!/functions/basics)** — the general theory of functions, [domain](!/functions/visual-tools/domain), [range](!/functions/visual-tools/range), and notation. The foundation behind piecewise definitions.
 
 **[Continuity](!/calculus/limits/continuity)** — the formal definition of continuous functions and the classification of discontinuities (jump, removable, essential).
 
@@ -1019,8 +1021,8 @@ a hole and a stray dot — removable.` },
       explanations,
       stateUnits,
       seoData: {
-        title: "Piecewise Function Builder & Visualizer | Learn Math Class",
-        description: "Make a piecewise function from ready pieces: absolute value, step, sign, hole or jump. Move the break point, lift a piece and see if it stays continuous.",
+        title: "Piecewise Function Maker and Grapher | Learn Math Class",
+        description: "Piecewise function maker and grapher: build a piecewise function from ready pieces (absolute value, step, sign, hole or jump), move the break point, and see the graph and whether it stays continuous.",
         keywords: keyWords.join(", "),
         url: "/functions/visual-tools/piecewise",
         name: "Piecewise Function Builder",
@@ -1124,7 +1126,7 @@ export default function PiecewiseFunctionBuilder({ instructions, demos,relatedTo
       <Breadcrumb/>
       <br/>
       <br/>
-      <h1 className='title' style={{marginTop:'0px',marginBottom:'0px'}}>Piecewise Function Builder & Visualizer</h1>
+      <h1 className='title' style={{marginTop:'0px',marginBottom:'0px'}}>Piecewise Function Maker and Grapher</h1>
    <div style={{width:'80%', margin:'auto'}}>
      <ExplanationDetails title='How to use' instructions={instructions} accent='#2563EB' />
    </div>

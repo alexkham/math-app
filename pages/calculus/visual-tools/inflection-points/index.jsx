@@ -664,7 +664,9 @@ This is exactly why the tool checks the sign of the second derivative on both si
 
     obj10: {
       title: `Related Concepts`,
-      content: `**[Concavity](!/calculus/derivatives/graph-analysis#7)** — General theory of how curves bend, with worked examples across multiple function families.
+      content: `**Step-by-step methods by hand:** [how to sketch a curve using derivatives](!/calculus/derivatives/techniques/curve-sketching) and [how to find where a function is increasing or decreasing](!/calculus/derivatives/techniques/increasing-decreasing-intervals).
+
+**[Concavity](!/calculus/derivatives/graph-analysis#7)** — General theory of how curves bend, with worked examples across multiple function families.
 
 [Second derivative](!/calculus/visual-tools/derivative) — Definition, computation rules, and geometric interpretation as the rate of change of slope.
 

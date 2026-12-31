@@ -19,6 +19,15 @@ export default function ExponentialDistributionExplorer({
   numPoints = 300
 }) {
   const [lambda, setLambda] = useState(initialLambda);
+  // A typed λ may go beyond the slider range (added 2026-12-31).
+  const [lambdaText, setLambdaText] = useState(String(initialLambda));
+  const minTypedLambda = 0.001;
+  const maxTypedLambda = 1000;
+  const handleLambdaText = (text) => {
+    setLambdaText(text);
+    const v = parseFloat(text);
+    if (!isNaN(v) && v >= minTypedLambda && v <= maxTypedLambda) setLambda(v);
+  };
 
   const exponentialPDF = (x, lambda) => {
     if (x < 0) return 0;
@@ -138,14 +147,18 @@ export default function ExponentialDistributionExplorer({
           marginBottom: '6px',
           fontSize: '13px'
         }}>
-          Rate Parameter (λ): {lambda.toFixed(1)}
+          Rate Parameter (λ): {Number(lambda.toFixed(4))}
           <input
             type="range"
             min={minLambda}
             max={maxLambda}
             step={stepLambda}
-            value={lambda}
-            onChange={(e) => setLambda(parseFloat(e.target.value))}
+            value={Math.min(Math.max(lambda, minLambda), maxLambda)}
+            onChange={(e) => {
+              const v = parseFloat(e.target.value);
+              setLambda(v);
+              setLambdaText(String(v));
+            }}
             style={{
               width: '100%',
               height: '6px',
@@ -155,6 +168,36 @@ export default function ExponentialDistributionExplorer({
               marginTop: '6px'
             }}
           />
+        </label>
+        <label style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '8px',
+          marginTop: '10px',
+          fontSize: '12px',
+          fontWeight: '600',
+          color: '#2c3e50'
+        }}>
+          Or type λ:
+          <input
+            type="number"
+            min={minTypedLambda}
+            max={maxTypedLambda}
+            step="any"
+            value={lambdaText}
+            onChange={(e) => handleLambdaText(e.target.value)}
+            style={{
+              width: '90px',
+              padding: '6px 8px',
+              border: '2px solid #ddd',
+              borderRadius: '4px',
+              fontSize: '13px',
+              boxSizing: 'border-box'
+            }}
+          />
+          <span style={{ fontWeight: '400', color: '#7f8c8d' }}>
+            ({minTypedLambda} to {maxTypedLambda})
+          </span>
         </label>
       </div>
     </>

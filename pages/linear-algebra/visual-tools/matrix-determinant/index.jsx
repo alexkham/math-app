@@ -362,7 +362,9 @@ The visualizer sizes every strategy card to the sizes it is valid for, which rul
 
     obj17: {
       title: `Related Concepts`,
-      content: `[Matrix inverse](!/linear-algebra/visual-tools/matrix-inverse) — exists exactly when the determinant is non-zero, and the adjugate formula divides by it; the inverse tool's cofactor phase is this tool's expansion repeated for every entry.
+      content: `**Step-by-step methods by hand:** [how to find the inverse of a 2×2 matrix](!/linear-algebra/matrix/methods/inverse-2x2) and [how to find an inverse with the adjugate](!/linear-algebra/matrix/methods/inverse-adjugate).
+
+[Matrix inverse](!/linear-algebra/visual-tools/matrix-inverse) — exists exactly when the determinant is non-zero, and the adjugate formula divides by it; the inverse tool's cofactor phase is this tool's expansion repeated for every entry.
 
 **[Cofactor and adjugate](!/linear-algebra/determinants/cofactors)** — the signed minors, and the transposed matrix of them; the bridge from determinants to inverses.
 

@@ -106,6 +106,21 @@
       "layout": "expanded",
       "fact": "sum-seven-says-nothing-about-first-die",
       "video": null
+    },
+    "coin-tosses-bell-curve": {
+      "page": "/probability/models/coin-toss",
+      "anchor": "9",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "photo",
+          "date": "2027-01-11"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "balls-through-pins-make-a-bell",
+      "video": null
     }
   }
 }

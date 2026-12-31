@@ -1087,7 +1087,7 @@ Blue again, opacity back to 0.85.` },
       stateUnits,
       explanations,
       seoData: {
-        title: "Three-Set Venn Diagram: Basic Identities | Learn Math Class",
+        title: "Three-Set Venn Diagram: Shading and Formulas for 3 Sets | Learn Math Class",
         description: "Shade Venn diagram regions for three-set operations: triple union, triple intersection, complements, differences, counting identities, and De Morgan's laws.",
         keywords: keyWords.join(", "),
         url: "/set-theory/visual-tools/three-sets-basic-venn",
@@ -1269,7 +1269,7 @@ export default function ThreeSetsBasicVennPage({ instructions, demos,relatedTool
       <Breadcrumb/>
       <br/>
       <br/>
-      <h1 className='title' style={{marginTop:'-10px',marginBottom:'-80px'}}>Venn Diagrams: Three Sets Basic Identities</h1>
+      <h1 className='title' style={{marginTop:'-10px',marginBottom:'-80px'}}>Three-Set Venn Diagram: Shading and Formulas</h1>
    <div style={{width:'80%', margin:'auto'}}>
      <ExplanationDetails title='How to use' instructions={instructions} accent='#4F46E5' />
    </div>

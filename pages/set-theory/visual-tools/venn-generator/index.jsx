@@ -566,7 +566,9 @@ For formal statements, see **set identities**.`,
 
     obj11: {
       title: `Related Concepts and Tools`,
-      content: `**[Set Theory](!/set-theory/basics)** - Sets, membership, subsets, and the universe the diagram divides.
+      content: `**Step-by-step methods by hand:** [how to solve Venn diagram survey problems](!/set-theory/methods/survey-problems) and [how to prove a set identity](!/set-theory/methods/prove-set-identities).
+
+**[Set Theory](!/set-theory/basics)** - Sets, membership, subsets, and the universe the diagram divides.
 
 **[Set Operations](!/set-theory/operations)** - Formal definitions of intersection, union, difference, complement, and symmetric difference.
 

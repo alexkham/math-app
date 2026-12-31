@@ -3,6 +3,7 @@ import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import IntroSection from '@/app/components/page-components/section/IntroContentSection'
 import Sections from '@/app/components/page-components/section/Sections'
 import SectionTableOfContents from '@/app/components/page-components/section/SectionTableofContents'
+import { withFactWidgets } from '@/app/components/page-components/learning-widgets/fact-widget/placeFacts'
 import Head from 'next/head'
 import '@/pages/pages.css'
 import KeyTermsCard from '@/app/components/page-components/KeyTermsCard'
@@ -36,6 +37,8 @@ import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneV
 export async function getStaticProps(){
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageTheorems } = await getPageRuleData('/algebra/sequences/triangular-numbers')
+  const { getPageFactData } = await import('@/app/utils/getPageFacts.mjs')
+  const { pageFactData } = await getPageFactData('/algebra/sequences/triangular-numbers')
 
   const keyWords = [
   "triangular numbers",
@@ -255,7 +258,9 @@ To compute any triangular number with each step shown, use the [triangular numbe
 
   obj2: {
     title: `Recursive Form`,
-    content: `Each triangular number is the previous one plus a new row of $n$ dots:
+    content: `@fact[five-cuts-sixteen-pieces]@
+
+Each triangular number is the previous one plus a new row of $n$ dots:
 
 @academic[formula_callout:Recursive Form (Triangular Numbers)
 $$T_1 = 1, \\quad T_n = T_{n-1} + n$$
@@ -562,6 +567,7 @@ const schemas = {
 
    return {
   props:{
+    pageFactData,
     pageTheorems,
     proofStepsData,
     formulaSummaryData,
@@ -584,8 +590,9 @@ const schemas = {
    }
 
 const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+const FACT_COMPONENTS = {}
 
-export default function TriangularNumbersPage({ pageTheorems,  proofStepsData, formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
+export default function TriangularNumbersPage({ pageTheorems, pageFactData, proofStepsData, formulaSummaryData, pitfallData,seoData, sectionsContent, introContent, faqQuestions, schemas, demoUnits, conceptIntroFigures}) {
 
   const ciSvg = (key) => <div dangerouslySetInnerHTML={{ __html: conceptIntroFigures[key] }} />
   const ciTable = (key) => <div key={key} dangerouslySetInnerHTML={{ __html: conceptIntroFigures[key] }} />
@@ -906,6 +913,8 @@ $$1, 3, 6, 10, 15, 21, 28, 36, 45, 55, \\ldots$$]@`,
     
 ]
 
+  const factSections = withFactWidgets(genericSections, pageFactData, FACT_COMPONENTS)
+
   return (
    <>
  <Head>
@@ -961,7 +970,7 @@ $$1, 3, 6, 10, 15, 21, 28, 36, 45, 55, \\ldots$$]@`,
    <h1 className='title' style={{marginTop:'-50px',marginBottom:'0px'}}>Triangular Numbers Sequence</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={factSections}
     showSecondaryNav={true}
          secondaryNavMode="siblings"  // or "children"
          secondaryNavTitle="More in this Section"
@@ -987,7 +996,7 @@ $$1, 3, 6, 10, 15, 21, 28, 36, 45, 55, \\ldots$$]@`,
      variant="light"
    /> */}
    <br/>
-   <Sections sections={genericSections}/>
+   <Sections sections={factSections}/>
    <br/>
    <br/>
    <br/>

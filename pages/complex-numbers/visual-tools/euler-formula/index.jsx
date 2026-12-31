@@ -220,7 +220,9 @@ Speaking of which, the [Powers of i Calculator](!/complex-numbers/visual-tools/i
 
 [Addition & Subtraction Visualizer](!/complex-numbers/visual-tools/addition-subtraction) — the one operation Euler's formula does not simplify: sums stay rectangular while products go exponential.
 
-[Division Visualizer](!/complex-numbers/visual-tools/division) — division is subtraction of exponents once both numbers are written as $re^{i\\theta}$.`,
+[Division Visualizer](!/complex-numbers/visual-tools/division) — division is subtraction of exponents once both numbers are written as $re^{i\\theta}$.
+
+**Step-by-step method by hand:** [how to write a complex number in exponential form](!/complex-numbers/methods/exponential-form).`,
   before:``,
   after:``,
   link:'',
@@ -596,7 +598,7 @@ Breakdown adds: Multiply by r.`, at: 'tl' },
          explanations,
          stateUnits,
           seoData: {
-        title: "Euler's Formula Explorer | Learn Math Class",
+        title: "Euler's Formula Visualizer: e^iθ = cos θ + i sin θ | Learn Math Class",
         description: "Interactive Euler's formula visualization on the complex plane. Drag points, adjust angle and radius, and see real-time trigonometric breakdowns for e^iθ.",
         keywords: keyWords.join(", "),
         url: "/complex-numbers/visual-tools/euler-formula",

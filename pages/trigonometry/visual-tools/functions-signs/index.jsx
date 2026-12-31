@@ -706,7 +706,7 @@ csc → NEGATIVE.` },
          demos,
          stateUnits,
           seoData: {
-        title: "ASTC Quadrant Diagram: Signs of Trig Functions by Quadrant | Learn Math Class",
+        title: "ASTC Quadrant Diagram: Trig Function Signs | Learn Math Class",
         description: "The ASTC rule (All Students Take Calculus) as an interactive diagram: see which of sin, cos, tan, csc, sec and cot are positive in each quadrant of the unit circle, with step-by-step reasoning.",
         hubDescription: "An interactive quadrant explorer that shows the sign of every trigonometric function in each of the four quadrants. Click a quadrant or press 1-4, pick a function, and watch the unit circle, coordinate signs, ASTC rule, and step-by-step reasoning update together. A clean way to internalize why sine, cosine, tangent, and their reciprocals flip sign as the angle moves around the circle.",
         category: "Functions",
@@ -737,7 +737,62 @@ export default function FunctionsSignsPage({ instructions, demos,relatedTools, s
 
 
 
+  // The ASTC diagram as a static picture and a table. Added 2026-12-31: the
+  // searches for this page are "astc diagram", "astc quadrant", "astc graph".
+  const astcRows = [
+    ['I', '0° to 90°', 'A — All', '+', '+', '+'],
+    ['II', '90° to 180°', 'S — Sine', '+', '−', '−'],
+    ['III', '180° to 270°', 'T — Tangent', '−', '−', '+'],
+    ['IV', '270° to 360°', 'C — Cosine', '−', '+', '−'],
+  ];
+  const astcCell = { border: '1px solid #cbd5e1', padding: '6px 12px', textAlign: 'center' };
+  const astcHead = { ...astcCell, background: '#f1f5f9', fontWeight: 700 };
+  const astcSection = {
+    id: 'astc-quadrant-diagram',
+    title: 'ASTC Quadrant Diagram: Signs of Trig Functions by Quadrant',
+    link: '',
+    content: [
+      `ASTC is the rule for the signs of the trigonometric functions in the four quadrants. Going counterclockwise from Quadrant I, the letters say which functions are positive: **A**ll, **S**ine, **T**angent, **C**osine. A common way to remember the order is "All Students Take Calculus".`,
+      <figure key={'astc-figure'} style={{ margin: '20px auto', maxWidth: '760px', textAlign: 'center' }}>
+        <img
+          src="/images/astc-quadrant-diagram.svg"
+          alt="ASTC quadrant diagram showing which trigonometric functions are positive in each of the four quadrants: all in I, sine in II, tangent in III, cosine in IV"
+          width="1000"
+          height="900"
+          style={{ width: '100%', height: 'auto', border: '1px solid #e2e8f0', borderRadius: '8px' }}
+        />
+        <figcaption style={{ fontSize: '14px', color: '#475569', marginTop: '8px' }}>
+          The ASTC diagram: the bold lines in each quadrant are the positive functions.{' '}
+          <a href="/images/astc-quadrant-diagram.png" target="_blank" rel="noopener">Open the diagram as a PNG image</a>
+        </figcaption>
+      </figure>,
+      `The same rule as a table. Cosecant has the sign of sine, secant the sign of cosine, and cotangent the sign of tangent.`,
+      <div key={'astc-table'} style={{ overflowX: 'auto', margin: '16px 0' }}>
+        <table style={{ borderCollapse: 'collapse', margin: '0 auto', fontSize: '16px' }}>
+          <thead>
+            <tr>
+              {['Quadrant', 'Angles', 'ASTC', 'sin θ', 'cos θ', 'tan θ'].map((h) => (
+                <th key={h} style={astcHead}>{h}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {astcRows.map((row) => (
+              <tr key={row[0]}>
+                {row.map((cell, i) => (
+                  <td key={i} style={astcCell}>{cell}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>,
+      `The reason behind the rule: on the unit circle, cosine is the x-coordinate of the point and sine is the y-coordinate. The sign of each follows the sign of that coordinate in the quadrant, and tangent is sine divided by cosine. Pick a quadrant in the tool at the top of the page to see it for any of the six functions.`,
+    ],
+  };
+
   const genericSections=[
+    astcSection,
     {
         id:'key-terms',
         title:sectionsContent.obj0.title,

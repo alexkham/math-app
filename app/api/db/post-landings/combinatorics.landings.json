@@ -80,6 +80,22 @@
       "fact": null,
       "video": "simple-combination-short",
       "note": "The Facebook post still links to the page top. Point it to this section after deploy."
+    },
+    "strong-composition": {
+      "page": "/combinatorics/visual-tools/strong-composition",
+      "anchor": "the-gap-choice-argument",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2027-01-12"
+        }
+      ],
+      "widget": "MediaWidget",
+      "layout": "compact",
+      "fact": null,
+      "video": "strong-composition-short",
+      "note": "The Facebook post still links to the page top. Point it to this section after deploy."
     }
   }
 }

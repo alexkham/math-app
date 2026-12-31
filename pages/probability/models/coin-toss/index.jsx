@@ -711,6 +711,7 @@ import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import IntroSection from '@/app/components/page-components/section/IntroContentSection'
 import Sections from '@/app/components/page-components/section/Sections'
 import SectionTableOfContents from '@/app/components/page-components/section/SectionTableofContents'
+import { withFactWidgets } from '@/app/components/page-components/learning-widgets/fact-widget/placeFacts'
 import React from 'react'
 import '../../../../pages/pages.css'
 import Head from 'next/head'
@@ -772,6 +773,8 @@ import VennRegions from '@/app/components/page-components/rules/pictures/VennReg
 export async function getStaticProps(){
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageTheorems } = await getPageRuleData('/probability/models/coin-toss')
+  const { getPageFactData } = await import('@/app/utils/getPageFacts.mjs')
+  const { pageFactData } = await getPageFactData('/probability/models/coin-toss')
 
   const keyWords = [
     "coin toss probability model",
@@ -1233,7 +1236,8 @@ They depend entirely on how the outcomes are aggregated and measured, not on the
     },
     obj9:{
       title:`Approximating Continuous Distributions`,
-      content:`
+      content:`@fact[balls-through-pins-make-a-bell]@
+
 Repeated coin tosses can also be used to construct experiments whose outcomes behave like continuous random variables.
 
 By combining long sequences of binary outcomes and rescaling the resulting values, it is possible to produce distributions that closely resemble continuous ones.  
@@ -1457,6 +1461,7 @@ $$P(5 \\text{ heads}) = \\frac{252}{1024} \\approx 0.246$$`, `The count is not $
 
   return {
     props: {
+      pageFactData,
       pageTheorems,
     pitfallData,
     demoUnits,
@@ -1480,8 +1485,9 @@ $$P(5 \\text{ heads}) = \\frac{252}{1024} \\approx 0.246$$`, `The count is not $
 }
 
 const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+const FACT_COMPONENTS = {}
 
-export default function CoinTossPage({ pageTheorems,  pitfallData,
+export default function CoinTossPage({ pageTheorems, pageFactData, pitfallData,
   seoData,
   sectionsContent,
   introContent,
@@ -1822,6 +1828,8 @@ The binomial bars for ten tosses are tallest at 5, the count equal to half the n
     
 ]
 
+  const factSections = withFactWidgets(genericSections, pageFactData, FACT_COMPONENTS)
+
   return (
    <>
    <Head>
@@ -1875,7 +1883,7 @@ The binomial bars for ten tosses are tallest at 5, the count equal to half the n
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Coin Toss</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}/>
+   <SectionTableOfContents sections={factSections}/>
    <LessonLinks url="/probability/models/coin-toss" />
    <br/>
    <br/>
@@ -1897,7 +1905,7 @@ The binomial bars for ten tosses are tallest at 5, the count equal to half the n
      variant="light"
    />
    <br/>
-   <Sections sections={genericSections.slice(1)}/>
+   <Sections sections={factSections.slice(1)}/>
    <br/>
    <br/>
    <br/>

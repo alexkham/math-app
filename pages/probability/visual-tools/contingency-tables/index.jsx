@@ -748,7 +748,7 @@ Cell A₁ ∩ B₁ + total P(B₁) highlighted.
       faqQuestions,
       schemas,
       seoData: {
-        title: "Contingency Table and Joint Probability Table: Interactive Tool | Learn Math Class",
+        title: "Contingency Table and Joint Probability Table | Learn Math Class",
         description: "Explore joint, marginal, and conditional probabilities with interactive contingency tables. Visualize 2×2, 2×3, 2×4, and 3×3 probability tables with highlighting.",
         keywords: keyWords.join(", "),
         url: "/probability/visual-tools/contingency-tables",

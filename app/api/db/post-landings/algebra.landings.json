@@ -165,6 +165,21 @@
       "layout": "expanded",
       "fact": "expression-with-a-lowest-value",
       "video": "completing-the-square-short"
+    },
+    "triangular-numbers": {
+      "page": "/algebra/sequences/triangular-numbers",
+      "anchor": "2",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "photo",
+          "date": "2027-01-12"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "five-cuts-sixteen-pieces",
+      "video": null
     }
   }
 }

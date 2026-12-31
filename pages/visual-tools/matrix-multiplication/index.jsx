@@ -852,7 +852,9 @@ The tool guards against the first two by construction: the rows of $B$ are linke
 
     obj19: {
       title: `Related Concepts`,
-      content: `[Matrix addition](!/linear-algebra/visual-tools/matrix-addition) — entrywise combination of two matrices of the same shape; distributes with multiplication.
+      content: `**Step-by-step method by hand:** [how to multiply matrices](!/linear-algebra/matrix/methods/matrix-multiplication).
+
+[Matrix addition](!/linear-algebra/visual-tools/matrix-addition) — entrywise combination of two matrices of the same shape; distributes with multiplication.
 
 [Scalar multiplication](!/linear-algebra/visual-tools/matrix-scalar-multiplication) — scaling every entry; passes through a product, $(kA)B = k(AB)$.
 

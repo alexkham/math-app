@@ -686,7 +686,9 @@ Both geometric methods only make sense once you are comfortable with polar form,
 
 Finally, the "dividing conjugates" preset here — $(3+4i)/(3-4i)$ — always lands on the unit circle because the moduli cancel exactly. That unit circle behavior is the core subject of [De Moivre's Theorem](!/complex-numbers/visual-tools/demoivre-visualizer), which generalizes it to arbitrary powers.
 
-[Addition & Subtraction Visualizer](!/complex-numbers/visual-tools/addition-subtraction) — the operation the conjugate trick converts the denominator into, one real number at a time.`,
+[Addition & Subtraction Visualizer](!/complex-numbers/visual-tools/addition-subtraction) — the operation the conjugate trick converts the denominator into, one real number at a time.
+
+**Step-by-step method by hand:** [how to multiply and divide complex numbers in polar form](!/complex-numbers/methods/multiply-divide-polar).`,
   before:``,
   after:``,
   link:'',

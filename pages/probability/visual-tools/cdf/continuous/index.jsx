@@ -139,7 +139,9 @@ For detailed comparison of [probability functions](!/probability/random-variable
 
     obj10: {
       title: `Related Probability Tools and Concepts`,
-      content: `**[Continuous Distribution Calculators](!/probability/calculators/continuous-distributions)** - Compute exact probabilities, quantiles, means, and [variances](!/probability/variance) for normal, exponential, uniform, and other continuous distributions.
+      content: `**Step-by-step methods by hand:** [how to find a normal probability](!/probability/distributions/methods/normal-probability), [how to find a normal percentile](!/probability/distributions/methods/normal-percentiles) and [how to find a continuous uniform probability](!/probability/distributions/methods/continuous-uniform-probability).
+
+**[Continuous Distribution Calculators](!/probability/calculators/continuous-distributions)** - Compute exact probabilities, quantiles, means, and [variances](!/probability/variance) for normal, exponential, uniform, and other continuous distributions.
 
 [PDF Visualizers](!/probability/visual-tools/probability-function) - Display probability density functions as curves showing where values are most likely rather than cumulative probability.
 

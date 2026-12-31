@@ -211,7 +211,9 @@ For contrast, the reflection preset $\\frac{1}{\\sqrt{2}}\\begin{pmatrix} 1 & 1 
     },
     obj10: {
       title: `Related Concepts`,
-      content: `[Gram–Schmidt](!/linear-algebra/visual-tools/gram-schmidt) — how to manufacture an orthogonal matrix from any independent set of columns.
+      content: `**Step-by-step methods by hand:** [how to compute an inner product](!/linear-algebra/orthogonality/methods/inner-product) and [how to check if a set is orthogonal or orthonormal](!/linear-algebra/orthogonality/methods/orthogonal-set-check).
+
+[Gram–Schmidt](!/linear-algebra/visual-tools/gram-schmidt) — how to manufacture an orthogonal matrix from any independent set of columns.
 
 [QR decomposition](!/linear-algebra/visual-tools/qr-decomposition) — $A = QR$ with $Q$ orthogonal; the tool for least squares and the eigenvalue algorithm.
 
@@ -643,7 +645,7 @@ STOP. No rescaling helps.` },
       faqQuestions,
       schemas,
       seoData: {
-        title: "Orthogonal Matrices Visualizer | Test QᵀQ = I and Classify",
+        title: "Orthogonal Matrix Visualizer: Test QᵀQ = I Step by Step",
         description: "Test a 2×2 or 3×3 matrix for orthogonality step by step: QᵀQ = I, determinant ±1, lengths and angles preserved, Q⁻¹ = Qᵀ, and the rotation angle, mirror line, or 3D axis and angle read off.",
         keywords: keyWords.join(", "),
         url: "/linear-algebra/visual-tools/orthogonal-matrices",

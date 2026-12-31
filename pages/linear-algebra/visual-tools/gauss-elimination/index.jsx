@@ -956,7 +956,9 @@ It is also the computational backbone of the subject. Rank, inverses, [determina
 
     obj15: {
       title: `Related Matrix Operations`,
-      content: `Gaussian elimination connects to most of the rest of linear algebra:
+      content: `**Step-by-step method by hand:** [how to find a determinant by row reduction](!/linear-algebra/determinants/methods/determinant-row-reduction).
+
+Gaussian elimination connects to most of the rest of linear algebra:
 
 [LU Decomposition](!/linear-algebra/visual-tools/lu-decomposition) — factors a matrix as $A = LU$ by recording the elimination itself. $U$ is the echelon form and $L$ holds the factors used to get there, which makes it the direct continuation of this page.
 

@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import GenericDistributionExplorer from './GenericDistributionExplorer';
+import buildSteps, { fmtProb, fmtChoose, lnChoose } from './discreteSteps';
 
 const binomialCoefficient = (n, k) => {
   if (k < 0 || k > n) return 0;
@@ -14,7 +15,8 @@ const binomialCoefficient = (n, k) => {
 
 const negativeBinomialPMF = (k, r, p) => {
   if (k < r) return 0;
-  return binomialCoefficient(k - 1, r - 1) * Math.pow(p, r) * Math.pow(1 - p, k - r);
+  // Log space, so large typed values do not overflow.
+  return Math.exp(lnChoose(k - 1, r - 1) + r * Math.log(p) + (k - r) * Math.log(1 - p));
 };
 
 export default function NegativeBinomialDistributionExplorer({ 
@@ -38,22 +40,40 @@ export default function NegativeBinomialDistributionExplorer({
 }) {
   const [r, setR] = useState(initialR);
   const [p, setP] = useState(initialP);
+  // Typed values may go beyond the slider range (added 2026-12-31).
+  const [pText, setPText] = useState(String(initialP));
+  const minTypedP = 0.001;
+  const maxTypedP = 0.999;
+  const handlePText = (text) => {
+    setPText(text);
+    const v = parseFloat(text);
+    if (!isNaN(v) && v >= minTypedP && v <= maxTypedP) setP(v);
+  };
+  const [rText, setRText] = useState(String(initialR));
+  const maxTypedR = 100;
+  const handleRText = (text) => {
+    setRText(text);
+    const v = Number(text);
+    if (text !== '' && Number.isInteger(v) && v >= minR && v <= maxTypedR) setR(v);
+  };
+  // Large r or small p has a long tail: the charts follow it, up to 600 bars.
+  const chartMaxK = Math.min(r + 600, Math.max(maxK, Math.ceil(r / p + 4 * Math.sqrt(r * (1 - p)) / p)));
 
   const pmfData = useMemo(() => {
     const result = [];
-    for (let k = r; k <= maxK; k++) {
+    for (let k = r; k <= chartMaxK; k++) {
       result.push({
         x: k,
         probability: negativeBinomialPMF(k, r, p)
       });
     }
     return result;
-  }, [r, p, maxK]);
+  }, [r, p, chartMaxK]);
 
   const cdfData = useMemo(() => {
     const result = [];
     let cumulative = 0;
-    for (let k = r; k <= maxK; k++) {
+    for (let k = r; k <= chartMaxK; k++) {
       cumulative += negativeBinomialPMF(k, r, p);
       result.push({
         x: k,
@@ -61,7 +81,7 @@ export default function NegativeBinomialDistributionExplorer({
       });
     }
     return result;
-  }, [r, p, maxK]);
+  }, [r, p, chartMaxK]);
 
   const statistics = useMemo(() => {
     const mean = r / p;
@@ -91,7 +111,7 @@ export default function NegativeBinomialDistributionExplorer({
     {
       name: 'Success Probability',
       symbol: 'p',
-      value: p.toFixed(2),
+      value: String(Number(p.toFixed(4))),
       explanation: 'The probability of success on each trial'
     },
     {
@@ -147,8 +167,12 @@ export default function NegativeBinomialDistributionExplorer({
             min={minR}
             max={maxR}
             step="1"
-            value={r}
-            onChange={(e) => setR(parseInt(e.target.value))}
+            value={Math.min(r, maxR)}
+            onChange={(e) => {
+              const v = parseInt(e.target.value);
+              setR(v);
+              setRText(String(v));
+            }}
             style={{
               width: '100%',
               height: '6px',
@@ -158,6 +182,36 @@ export default function NegativeBinomialDistributionExplorer({
               marginTop: '6px'
             }}
           />
+        </label>
+        <label style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '8px',
+          marginTop: '10px',
+          fontSize: '12px',
+          fontWeight: '600',
+          color: '#2c3e50'
+        }}>
+          Or type r:
+          <input
+            type="number"
+            min={minR}
+            max={maxTypedR}
+            step="1"
+            value={rText}
+            onChange={(e) => handleRText(e.target.value)}
+            style={{
+              width: '90px',
+              padding: '6px 8px',
+              border: '2px solid #ddd',
+              borderRadius: '4px',
+              fontSize: '13px',
+              boxSizing: 'border-box'
+            }}
+          />
+          <span style={{ fontWeight: '400', color: '#7f8c8d' }}>
+            ({minR} to {maxTypedR})
+          </span>
         </label>
       </div>
       <div>
@@ -168,14 +222,18 @@ export default function NegativeBinomialDistributionExplorer({
           marginBottom: '6px',
           fontSize: '13px'
         }}>
-          Success Probability (p): {p.toFixed(2)}
+          Success Probability (p): {Number(p.toFixed(4))}
           <input
             type="range"
             min={minP}
             max={maxP}
             step={stepP}
-            value={p}
-            onChange={(e) => setP(parseFloat(e.target.value))}
+            value={Math.min(Math.max(p, minP), maxP)}
+            onChange={(e) => {
+              const v = parseFloat(e.target.value);
+              setP(v);
+              setPText(String(v));
+            }}
             style={{
               width: '100%',
               height: '6px',
@@ -186,9 +244,55 @@ export default function NegativeBinomialDistributionExplorer({
             }}
           />
         </label>
+        <label style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '8px',
+          marginTop: '10px',
+          fontSize: '12px',
+          fontWeight: '600',
+          color: '#2c3e50'
+        }}>
+          Or type p:
+          <input
+            type="number"
+            min={minTypedP}
+            max={maxTypedP}
+            step="any"
+            value={pText}
+            onChange={(e) => handlePText(e.target.value)}
+            style={{
+              width: '90px',
+              padding: '6px 8px',
+              border: '2px solid #ddd',
+              borderRadius: '4px',
+              fontSize: '13px',
+              boxSizing: 'border-box'
+            }}
+          />
+          <span style={{ fontWeight: '400', color: '#7f8c8d' }}>
+            ({minTypedP} to {maxTypedP})
+          </span>
+        </label>
       </div>
     </>
   );
+
+  // Step-by-step working for the Probability Calculator (rendered by GenericDistributionExplorer).
+  const getSteps = (type, x, y) => {
+    const P = Number(p.toFixed(4));
+    const Q = Number((1 - p).toFixed(4));
+    return buildSteps({
+      type, x, y,
+      lo: r,
+      hi: Infinity,
+      pmf: (i) => negativeBinomialPMF(i, r, p),
+      term: (i) => (
+        <>P(X = {i}) = C({i - 1}, {r - 1}) · {P}<sup>{r}</sup> · {Q}<sup>{i - r}</sup> = {fmtChoose(i - 1, r - 1)} · {P}<sup>{r}</sup> · {Q}<sup>{i - r}</sup> = {fmtProb(negativeBinomialPMF(i, r, p))}</>
+      ),
+      formula: <>Formula: P(X = k) = C(k − 1, r − 1) · p<sup>r</sup> · (1 − p)<sup>k − r</sup>, with r = {r}, p = {P}</>
+    });
+  };
 
   const onCalculatePointProbability = (k) => {
     return negativeBinomialPMF(k, r, p);
@@ -288,7 +392,8 @@ export default function NegativeBinomialDistributionExplorer({
     onCalculateRangeProbability,
     onCalculateStrictRangeProbability,
     onCalculateLeftIncRangeProbability,
-    onCalculateRightIncRangeProbability
+    onCalculateRightIncRangeProbability,
+    getSteps
   };
 
   return <GenericDistributionExplorer distribution={distributionData} />;

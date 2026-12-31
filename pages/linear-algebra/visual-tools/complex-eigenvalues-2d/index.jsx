@@ -202,7 +202,9 @@ The dynamical reading is the important one. For $\\mathbf{x}_{k+1} = A\\mathbf{x
     },
     obj10: {
       title: `Related Concepts`,
-      content: `[Eigenvectors in 2D](!/linear-algebra/visual-tools/eigen-vectors-2d) &mdash; the real case, where two directions are preserved; the complex case is what happens when there are none.
+      content: `**Step-by-step method by hand:** [how to find complex eigenvalues and eigenvectors](!/linear-algebra/eigen/methods/complex-eigenvalues).
+
+[Eigenvectors in 2D](!/linear-algebra/visual-tools/eigen-vectors-2d) &mdash; the real case, where two directions are preserved; the complex case is what happens when there are none.
 
 [Eigenvalues and eigenvectors](!/linear-algebra/visual-tools/eigenvalues-eigenvectors) &mdash; the characteristic polynomial whose negative discriminant produces the complex pair.
 

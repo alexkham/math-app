@@ -275,7 +275,9 @@ To go the other way, from a decimal back to a fraction, write the digits over a 
 
     obj17: {
       title: `Related Concepts and Tools`,
-      content: `The fraction lessons cover each idea on this page in full: [what a fraction is](!/arithmetic/fractions#1), [equivalent fractions](!/arithmetic/fractions/equivalent#1), [comparing fractions](!/arithmetic/fractions/comparing#1), [mixed numbers](!/arithmetic/fractions/mixed-numbers#1), [adding and subtracting fractions](!/arithmetic/fractions/adding-subtracting#1) and [multiplying fractions](!/arithmetic/fractions/multiplying#1).
+      content: `**Step-by-step methods by hand:** [how to compare fractions](!/arithmetic/methods/compare-fractions) and [how to simplify fractions](!/arithmetic/methods/simplify-fractions).
+
+The fraction lessons cover each idea on this page in full: [what a fraction is](!/arithmetic/fractions#1), [equivalent fractions](!/arithmetic/fractions/equivalent#1), [comparing fractions](!/arithmetic/fractions/comparing#1), [mixed numbers](!/arithmetic/fractions/mixed-numbers#1), [adding and subtracting fractions](!/arithmetic/fractions/adding-subtracting#1) and [multiplying fractions](!/arithmetic/fractions/multiplying#1).
 
 Simplest form rests on the greatest common divisor. The [Euclidean Algorithm Visualizer](!/arithmetic/visual-tools/euclidean-algorithm) finds the GCD of two numbers step by step; dividing a numerator and a denominator by it gives the simplest form in one move.
 

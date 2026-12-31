@@ -959,6 +959,22 @@ const linearAlgebraFacts = {
       video: "standard-basis-short",
       links: {"related":[{"url":"/linear-algebra/visual-tools/linear-transformation-2d","label":"See what a matrix does to the plane in the tool","kicker":"Tool"},{"url":"/linear-algebra/transformations/geometric#3","label":"Rotation matrix","kicker":"Lesson"}]},
     },
+    {
+      id: "parentheses-change-the-work",
+      name: "The same product of three matrices can take $7500$ multiplications or $75{,}000$",
+      group: "matrix",
+      category: "matrix/operations",
+      bridges: [],
+      surprise: "$(AB)C$ and $A(BC)$ are the same matrix, so the parentheses seem not to matter.",
+      explanation: "Take $A$ of size $10 \\times 100$, $B$ of size $100 \\times 5$ and $C$ of size $5 \\times 50$. An $m \\times n$ matrix times an $n \\times k$ matrix has $mk$ entries, and each entry takes $n$ multiplications, so $mnk$ in all. Starting with $AB$ takes $10 \\cdot 100 \\cdot 5 = 5000$ and leaves a small $10 \\times 5$ matrix. Multiplying it by $C$ takes $10 \\cdot 5 \\cdot 50 = 2500$. The total is $7500$.",
+      summary: "$(AB)C$ takes $5000 + 2500$ multiplications, $A(BC)$ takes $25{,}000 + 50{,}000$.",
+      builtOn: [{"label":"Conformability","url":"/linear-algebra/definitions#conformability"}],
+      similar: ["matrix-product-counts-routes"],
+      lesson: {"url":"/linear-algebra/matrix/operations#parentheses-change-the-work","label":"Matrix › Operations"},
+      tabs: [{"title":"The other order","content":"Starting with $BC$ takes $100 \\cdot 5 \\cdot 50 = 25{,}000$ and leaves a large $100 \\times 50$ matrix. Multiplying $A$ by it takes $10 \\cdot 100 \\cdot 50 = 50{,}000$. The total is $75{,}000$, ten times more, for the same $10 \\times 50$ result."},{"title":"How to choose","content":"Write the sizes in a row: $10, 100, 5, 50$. Each multiplication removes one inner number. Here it is best to remove the large $100$ first, because then it never appears again. Programs that multiply many matrices look for the best order before they start."}],
+      video: "which-sizes-fit-short",
+      links: {"related":[{"url":"/visual-tools/matrix-multiplication","label":"Multiply your own matrices in the tool","kicker":"Tool"},{"url":"/linear-algebra/matrix/operations#6","label":"Why the parentheses do not change the result","kicker":"On this page"}]},
+    },
   ],
 };
 

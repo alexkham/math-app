@@ -274,6 +274,21 @@
       "fact": "two-vectors-decide-a-rotation",
       "video": "standard-basis-short",
       "note": "The Facebook post still links to the page top."
+    },
+    "which-sizes-fit": {
+      "page": "/linear-algebra/matrix/operations",
+      "anchor": "which-sizes-fit",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2027-01-11"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "compact",
+      "fact": "parentheses-change-the-work",
+      "video": "which-sizes-fit-short"
     }
   }
 }

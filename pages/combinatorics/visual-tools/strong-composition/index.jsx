@@ -496,6 +496,7 @@ import StrongComposition from '../../../../app/components/combinatorics/new-visu
 import demoUnitFrame from '../../../../app/components/demo-unit/demoUnitFrame'
 import strongCompositionDiagrams from '@/app/components/combinatorics/new-visualizers/scenes/strongCompositionDiagrams'
 import RelatedTools from '@/app/components/related-tools/RelatedTools'
+import MediaWidget from '@/app/components/page-components/learning-widgets/media-widget/MediaWidget'
 import ExplanationDetails from '@/app/components/ExplanationDetails'
 import ToolDemoPlayer from '@/app/components/demo-player/ToolDemoPlayer'
 import { processContent } from '@/app/utils/contentProcessor'
@@ -503,6 +504,8 @@ import { getRelatedTools } from '@/app/utils/getRelatedTools'
 
 
 export async function getStaticProps(){
+  const { getVideos } = await import('@/app/utils/getVideos.mjs')
+  const pageVideos = getVideos('combinatorics', ['strong-composition-short'])
 
   const keyWords = [
     'strong composition',
@@ -1133,6 +1136,7 @@ Filed strip redrawn with red balls.` },
 
   return {
     props: {
+      pageVideos,
       instructions,
       demos,
       relatedTools: getRelatedTools('strong-composition'),
@@ -1158,7 +1162,7 @@ Filed strip redrawn with red balls.` },
   }
 }
 
-export default function StrongCompositionVisualizer({ instructions, demos,relatedTools, seoData, sectionsContent, introContent, faqQuestions, schemas, stateUnits, explanations}) {
+export default function StrongCompositionVisualizer({ pageVideos, instructions, demos,relatedTools, seoData, sectionsContent, introContent, faqQuestions, schemas, stateUnits, explanations}) {
 
   const demo = (id) => (
     <ToolDemoPlayer
@@ -1194,6 +1198,27 @@ export default function StrongCompositionVisualizer({ instructions, demos,relate
     ]
   })
 
+  // Landing block for the strong composition post (app/api/db/post-landings/combinatorics.landings.json).
+  const strongCompositionWidget = (
+    <MediaWidget
+      key={'strong-composition'}
+      id="strong-composition"
+      layout="compact"
+      title="Why the bars go into the gaps"
+      media={pageVideos['strong-composition-short'] || null}
+      labels={{ notes: 'Details' }}
+      sections={[
+        { style: 'idea', title: 'When everyone must get at least two', content: 'Share $10$ equal candies among $3$ children, at least $2$ for each child. First give each child one candy. Now $7$ candies are left, and each child must get at least one more. That is a strong composition of $7$ into $3$ parts: $\\binom{6}{2} = 15$ ways. In the tool above, set $n = 7$ and $k = 3$ to see all $15$.' },
+        { style: 'try', content: 'You roll a red, a green and a blue die. In how many ways can the sum be $8$?', answer: '$21$. Each die shows at least $1$, so you split $8$ into $3$ parts with no part empty: $\\binom{7}{2} = 21$. No part can be larger than $6$ here, because the other two dice take at least $2$. For the sum $9$ this no longer works: the split $7 + 1 + 1$ is not a roll.' },
+      ]}
+      links={{ related: [
+        { url: '#items-and-gaps', label: 'Watch the bars land in the gaps', kicker: 'On this page' },
+        { url: '/combinatorics/visual-tools/weak-composition', label: 'When a part may be empty', kicker: 'Tool' },
+      ] }}
+    />
+  )
+  const withWidget = (section, widget) => ({ ...section, content: [widget, ...section.content] })
+
   const genericSections = [
     plain('obj0', 'key-terms'),
     stateRow('obj1', 'getting-started', 'idle'),
@@ -1208,7 +1233,7 @@ export default function StrongCompositionVisualizer({ instructions, demos,relate
     withDemo(plain('obj6', 'mode-switch')),
     plain('obj7', 'right-panel-and-progress'),
     plain('obj8', 'what-is-a-strong-composition'),
-    plain('obj9', 'the-gap-choice-argument'),
+    withWidget(plain('obj9', 'the-gap-choice-argument'), strongCompositionWidget),
     plain('obj10', 'related-concepts'),
 
   ]

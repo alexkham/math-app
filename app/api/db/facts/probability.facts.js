@@ -238,6 +238,21 @@ const probabilityFacts = {
       tabs: [{"title":"Compare sum 8 and sum 7","content":"Given the sum $8$, the first die is $2, 3, 4, 5$ or $6$. Three of these five values are even, so the chance of an even first die rises from $\\frac{1}{2}$ to $\\frac{3}{5}$. Given the sum $7$, all six values remain, and the chance stays $\\frac{3}{6} = \\frac{1}{2}$."},{"title":"The sums that tell you the most","content":"The sums $2$ and $12$ leave only one outcome, so you know both dice. The sums $3$ and $11$ leave two outcomes. The closer the sum is to $7$, the more outcomes remain, and the less you learn."}],
       links: {"related":[{"url":"/probability/visual-tools/dice-roll","label":"List the outcomes for any sum in the dice tool","kicker":"Tool"},{"url":"/probability/independence","label":"Independent events","kicker":"Lesson"}]},
     },
+    {
+      id: "balls-through-pins-make-a-bell",
+      name: "Drop balls through rows of pins, and they pile up into a bell curve",
+      group: "models",
+      category: "models/coin-toss",
+      bridges: [],
+      surprise: "Every ball bounces left or right at random, so the balls seem to spread evenly.",
+      explanation: "This is called a Galton board. At each pin a ball goes left or right with equal chance, so each row of pins is one coin toss. The place where a ball lands is the number of times it went right, like the number of heads. Many different paths lead to the middle, but only one path leads to each edge. So most balls land near the middle, and few land far from it.",
+      summary: "One row of pins is one coin toss. The landing place is the number of heads.",
+      builtOn: [{"label":"Binomial distribution","url":"/probability/definitions#binomial_distribution"},{"label":"Normal distribution","url":"/probability/definitions#normal_distribution"}],
+      similar: ["same-68-95-for-every-normal"],
+      lesson: {"url":"/probability/models/coin-toss#balls-through-pins-make-a-bell","label":"Models › Coin toss"},
+      tabs: [{"title":"Ten rows of pins","content":"There are $2^{10} = 1024$ possible paths. $\\binom{10}{5} = 252$ of them end in the middle place, and only $1$ ends at each edge. So about one ball in four lands in the middle, and about one in $1000$ lands at the left edge."},{"title":"Tilt the board","content":"Let each ball go right $7$ times out of $10$, like an unfair coin. After $100$ rows the center moves from $50$ to $70$, but the pile is still close to a bell. The chance of landing at $65$ is about $4.7\\%$, and at $75$ about $5.0\\%$: almost the same on both sides."}],
+      links: {"related":[{"url":"/probability/visual-tools/coin-toss","label":"Toss a fair or unfair coin many times in the tool","kicker":"Tool"},{"url":"/combinatorics/visual-tools/pascal-triangle","label":"The numbers of paths: Pascal's triangle","kicker":"Tool"}]},
+    },
   ],
 };
 

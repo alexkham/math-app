@@ -212,7 +212,7 @@ Multiplying by $i$ is equivalent to rotating a point 90° counterclockwise on th
 
 obj10:{
   title:`Related Concepts and Tools`,
-  content:`The mod 4 cycle here is algebraically simple, but its geometric meaning becomes clear once you see it on the complex plane.
+  content:`The mod 4 cycle here is algebraically simple, but its geometric meaning becomes clear once you see it on the complex plane. For a plain calculator that takes any exponent, negative ones included, use the [powers of i calculator](!/complex-numbers/calculators/powers-of-i-calculator).
 
 The direct geometric explanation lives in the [Multiplication Visualizer](!/complex-numbers/visual-tools/multiplication). Each multiplication by $i$ is a 90° rotation — [modulus](!/complex-numbers/absolute-value#1) stays at 1, angle increases by 90°. Four rotations return to the start. The cycle $i, -1, -i, 1$ is just that rotation applied repeatedly, and you can reproduce it exactly by setting $z_1 = i$ and $z_2 = i$ there, then mentally chaining the result.
 
@@ -519,8 +519,8 @@ Result column: 1, i, −1, −i, repeating.`, at: 'tl' },
          explanations,
          stateUnits,
           seoData: {
-        title: "Powers of i Calculator: i to the Power of Any Number | Learn Math Class",
-        description: "Calculate any power of the imaginary unit i instantly. See the mod 4 cycle, step-by-step solution, animated diagram, and full reference table from i⁰ to i¹⁰⁰.",
+        title: "Powers of i: What Is i to the Power of 2, 3, 4? | Learn Math Class",
+        description: "What is i to the power of 2, 3, 4 or 2025? See the answer on the cycle diagram, with the mod 4 rule, step-by-step working and a reference table from i⁰ to i¹⁰⁰.",
         keywords: keyWords.join(", "),
         url: "/complex-numbers/visual-tools/i-powers",
         hubDescription: "Calculate any power of i instantly. See the 4-step cycle in a dynamic diagram, follow the division-by-4 method step by step, and look up results from i⁰ to i¹⁰⁰ in the reference table.",
@@ -763,7 +763,7 @@ For any whole exponent, type it into the calculator at the top of the page. It s
    <Breadcrumb/>
    <br/>
    <br/>
-   <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Powers of i Calculator and Visualizer</h1>
+   <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Powers of i Visualizer</h1>
    <div style={{width:'80%', margin:'auto'}}>
      <ExplanationDetails title='How to use' instructions={instructions} accent='#4F46E5' />
    </div>

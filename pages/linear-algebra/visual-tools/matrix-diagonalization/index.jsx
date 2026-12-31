@@ -217,7 +217,9 @@ Direct multiplication agrees: $A^2 = \\begin{pmatrix} 18 & 7 \\\\ 14 & 11 \\end{
     },
     obj10: {
       title: `Related Concepts`,
-      content: `[Eigenvalues and eigenvectors](!/linear-algebra/visual-tools/eigenvalues-eigenvectors) — the input to diagonalization; the eigenvalue tool derives them.
+      content: `**Step-by-step methods by hand:** [how to find eigenvalues](!/linear-algebra/eigen/methods/eigenvalues), [how to find eigenvectors](!/linear-algebra/eigen/methods/eigenvectors), [how to find the characteristic polynomial](!/linear-algebra/eigen/methods/characteristic-polynomial), [how to find a basis for an eigenspace](!/linear-algebra/eigen/methods/eigenspace-basis), [how to check if a matrix is diagonalizable](!/linear-algebra/eigen/methods/diagonalizability-check) and [how to compute matrix powers by diagonalization](!/linear-algebra/eigen/methods/matrix-powers-diagonalization).
+
+[Eigenvalues and eigenvectors](!/linear-algebra/visual-tools/eigenvalues-eigenvectors) — the input to diagonalization; the eigenvalue tool derives them.
 
 [Matrix inverse](!/linear-algebra/visual-tools/matrix-inverse) — $P^{-1}$ is computed here by the same row reduction of $[P \\mid I]$.
 
@@ -238,7 +240,7 @@ Direct multiplication agrees: $A^2 = \\begin{pmatrix} 18 & 7 \\\\ 14 & 11 \\end{
     },
     obj11: {
       title: `The Eigenvector Matrix`,
-      content: `The first thing the tool checks is whether there are enough eigenvectors. The frozen picture below shows the default preset's eigenvalues $5$ and $2$ with their eigenvectors $(1, 1)$ and $(1, -2)$ as columns, each above its eigenvalue.
+      content: `In $A = PDP^{-1}$, the columns of $P$ are the eigenvectors of $A$, and $D$ is the diagonal matrix that holds the matching eigenvalues, in the same order. The first thing the tool checks is whether there are enough eigenvectors. The frozen picture below shows the default preset's eigenvalues $5$ and $2$ with their eigenvectors $(1, 1)$ and $(1, -2)$ as columns, each above its eigenvalue.
 
 Two eigenvectors for a $2 \\times 2$ matrix, independent since they are not parallel: $A$ is diagonalizable.`,
       before: ``,

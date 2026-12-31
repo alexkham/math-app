@@ -1551,7 +1551,7 @@ A drag that would lay the two lines on top of each other is refused: with the li
         },
         obj1: {
           title: 'The Statement',
-          content: `Two lines in the plane are parallel when they never meet, however far they are extended. A third line that crosses both is a transversal. At the two crossings, $P$ on the first line and $Q$ on the second, the transversal makes eight angles, and the theorem says how they are related when the lines are parallel:
+          content: `This page proves how the angles formed by parallel lines and a transversal are related: the corresponding angles, the alternate interior angles and the co-interior angles. Two lines in the plane are parallel when they never meet, however far they are extended. A third line that crosses both is a transversal. At the two crossings, $P$ on the first line and $Q$ on the second, the transversal makes eight angles, and the theorem says how they are related when the lines are parallel:
 
 • **Corresponding angles**, in the same position at the two crossings (both upper right, say), are equal: $\\alpha = \\alpha'$.
 • **Alternate angles**, between the parallels on opposite sides of the transversal, are equal: $\\angle APQ = \\alpha'$. These are the [alternate interior angles](!/trigonometry/right-triangle#9) that the proof of the triangle angle sum relies on.
@@ -3530,7 +3530,7 @@ A drag that would flatten the triangle, or carry a vertex or the point $F$ out o
     },
     'varignon': {
       proofKey: 'varignon',
-      title: "Varignon's Theorem Proof | The Midpoint Parallelogram Step by Step",
+      title: "Varignon Parallelogram: Proof of Varignon's Theorem Step by Step",
       description: 'Watch the proof that the midpoints of the sides of any quadrilateral form a parallelogram, step by step with the two diagonals and the midsegment theorem four times. Then drag the vertices into any shape and watch the inner parallelogram hold.',
       h1Title: "Varignon's Theorem: The Midpoint Parallelogram",
       url: '/geometry/visual-tools/varignon',
@@ -3559,7 +3559,7 @@ A drag that would flatten the triangle, or carry a vertex or the point $F$ out o
         },
         obj1: {
           title: 'The Statement',
-          content: `Take any quadrilateral $ABCD$, not a parallelogram, not a trapezoid, nothing special, and mark the midpoints $P$, $Q$, $R$, $S$ of its four sides. Join them in order. The theorem, published by Pierre Varignon in 1731, says that the figure $PQRS$ is always a parallelogram, and more precisely that
+          content: `Take any quadrilateral $ABCD$, not a parallelogram, not a trapezoid, nothing special, and mark the midpoints $P$, $Q$, $R$, $S$ of its four sides. Join them in order. The theorem, published by Pierre Varignon in 1731, says that the figure $PQRS$, called the Varignon parallelogram, is always a parallelogram, and more precisely that
 
 $$PQ \\parallel SR \\parallel AC, \\quad QR \\parallel PS \\parallel BD, \\quad PQ = SR = \\tfrac{1}{2} AC, \\quad QR = PS = \\tfrac{1}{2} BD$$
 
@@ -5589,7 +5589,7 @@ A drag that would flatten the triangle or carry a vertex out of the frame is ref
     },
     'kite-diagonals': {
       proofKey: 'kiteDiagonals',
-      title: 'Kite Diagonals Proof | Perpendicular Diagonals, One Bisecting the Other, Step by Step',
+      title: 'Diagonals of a Kite: Perpendicular, One Bisects the Other | Proof',
       description: 'Watch the proof that the diagonals of a kite are perpendicular and that the axis bisects the other diagonal, from SSS, SAS and a linear pair, step by step. Then drag the vertices.',
       h1Title: 'The Diagonals of a Kite',
       url: '/geometry/visual-tools/kite-diagonals',
@@ -5618,7 +5618,7 @@ A drag that would flatten the triangle or carry a vertex out of the frame is ref
         },
         obj1: {
           title: 'The Statement',
-          content: `A kite is a quadrilateral with two pairs of equal adjacent sides: $AB = AD$ and $CB = CD$, the equal sides meeting at the two ends $A$ and $C$ of its axis. The theorem says what its diagonals do:
+          content: `**The diagonals of a kite are perpendicular, and the axis diagonal bisects the other diagonal.** A kite is a quadrilateral with two pairs of equal adjacent sides: $AB = AD$ and $CB = CD$, the equal sides meeting at the two ends $A$ and $C$ of its axis. The theorem says what its diagonals do:
 
 $$AC \\perp BD \\qquad \\text{and} \\qquad BM = MD$$
 
@@ -13112,7 +13112,7 @@ The player keeps the hexagon between two sizes and every vertex far enough insid
         },
         obj1: {
           title: 'The Statement',
-          content: `In a quadrilateral $ABCD$ the diagonals $AC$ and $BD$ cross at $O$. Suppose each diagonal is cut in half at that point:
+          content: `**If the diagonals of a quadrilateral bisect each other, the quadrilateral is a parallelogram.** In a quadrilateral $ABCD$ the diagonals $AC$ and $BD$ cross at $O$. Suppose each diagonal is cut in half at that point:
 
 $$AO = OC, \\qquad BO = OD$$
 

@@ -121,7 +121,9 @@ For $n = 2$ the two square roots are opposite each other: $w$ and $-w$.` },
 - **Finding only one root.** There are $n$ of them; the others come from adding whole turns before dividing the angle.
 - **Dividing the modulus by $n$ for a root.** The modulus of a root is $\\sqrt[n]{r}$.` },
     { id: "related-tools", title: "Related tools and lessons", demo: null, picture: null, caption: null,
-      content: `To watch a power animate on the plane with its spiral of intermediate powers, open the [De Moivre's Theorem Visual Calculator](!/complex-numbers/visual-tools/demoivre-visualizer). The theory is in the lessons on [De Moivre's theorem](!/complex-numbers/demoivre-theorem) and the [trigonometric form](!/complex-numbers/trigonometric-form).
+      content: `**Step-by-step methods by hand:** [repeated multiplication](!/complex-numbers/methods/de-moivre-powers) and [how to find the nth roots of a complex number](!/complex-numbers/methods/nth-roots).
+
+To watch a power animate on the plane with its spiral of intermediate powers, open the [De Moivre's Theorem Visual Calculator](!/complex-numbers/visual-tools/demoivre-visualizer). The theory is in the lessons on [De Moivre's theorem](!/complex-numbers/demoivre-theorem) and the [trigonometric form](!/complex-numbers/trigonometric-form).
 
 The polar form that the theorem starts from is given by the [Polar Form Calculator](!/complex-numbers/calculators/polar-form-calculator). Powers of $i$ alone have a shortcut: the [Powers of i Calculator](!/complex-numbers/calculators/powers-of-i-calculator).` },
   ]

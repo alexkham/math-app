@@ -750,7 +750,9 @@ The modulus is always non-negative (zero or positive). For $0 + 0i$, the modulus
 
   obj10: {
     title: `Related Calculators and Mathematical Tools`,
-    content: `**Quadratic Equation Solver** - Solve equations like $x^2 + 1 = 0$ that have complex solutions. When the discriminant is negative, the roots are complex numbers. Use the complex calculator to verify and work with these solutions.
+    content: `**Step-by-step methods by hand:** [how to divide complex numbers](!/complex-numbers/methods/divide-complex), [how to find the square roots of a complex number](!/complex-numbers/methods/complex-square-roots) and [how to solve a quadratic equation with complex roots](!/complex-numbers/methods/quadratic-complex-roots).
+
+**Quadratic Equation Solver** - Solve equations like $x^2 + 1 = 0$ that have complex solutions. When the discriminant is negative, the roots are complex numbers. Use the complex calculator to verify and work with these solutions.
 
 **[Polynomial Calculator](!/algebra/calculators/polynomial)** - Factor and solve polynomials with complex roots. Every polynomial can be factored into linear factors over the complex numbers, following the Fundamental Theorem of Algebra.
 

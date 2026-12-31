@@ -116,7 +116,9 @@ The longest side is always opposite the largest angle, and the shortest side opp
 - **Forgetting the triangle inequality.** Not every three lengths make a triangle.
 - **Using the Pythagorean theorem in a triangle with no right angle.** Use the law of cosines.` },
     { id: "related-tools", title: "Related tools and lessons", demo: null, picture: null, caption: null,
-      content: `To drag the vertices of a triangle and watch its sides, angles and laws update, open the [Triangle Explorer](!/trigonometry/visual-tools/triangle-explorer). The theory is in the lessons on the [law of sines and cosines](!/trigonometry/sines-cosines-law) and the [right triangle](!/trigonometry/right-triangle).
+      content: `**Step-by-step methods by hand:** [how to use the law of sines](!/trigonometry/methods/law-of-sines), [how to use the law of cosines](!/trigonometry/methods/law-of-cosines), [how to solve a right triangle](!/trigonometry/methods/solve-right-triangle), [how to find the area of a triangle with trigonometry](!/trigonometry/methods/triangle-area), [which method should I use to solve a triangle](!/trigonometry/methods/which-triangle-law) and [how to handle the ambiguous case (SSA)](!/trigonometry/methods/ambiguous-case).
+
+To drag the vertices of a triangle and watch its sides, angles and laws update, open the [Triangle Explorer](!/trigonometry/visual-tools/triangle-explorer). The theory is in the lessons on the [law of sines and cosines](!/trigonometry/sines-cosines-law) and the [right triangle](!/trigonometry/right-triangle).
 
 The sine and cosine of an angle: the [Trigonometric Functions Calculator](!/trigonometry/calculators/trigonometric-functions-calculator). An angle from its sine or cosine: the [Inverse Trig Calculator](!/trigonometry/calculators/inverse-trig-calculator).` },
   ]

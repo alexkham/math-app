@@ -273,7 +273,7 @@ Messages appear in red above the result when the input is not usable: **Please e
 
 The panel follows the scenario buttons, not the numbers: it shows $P(n, r) = n! / (n - r)!$ for a partial permutation, $n^r$ for a permutation with repetition, the multinomial coefficient for a partition into groups, and $r^n$ for a distribution into cells, whatever you have typed. The result box, by contrast, shows the formula with your own numbers.
 
-Read the example first when a scenario is new: it names a situation, people in a line, a PIN, candies among children, and that is the quickest way to recognise which scenario a problem belongs to. For a step-by-step choice, see [which counting formula should I use](!/combinatorics/methods/which-counting-formula).
+Read the example first when a scenario is new: it names a situation, people in a line, a PIN, candies among children, and that is the quickest way to recognise which scenario a problem belongs to. For a step-by-step choice, see [which counting formula should I use](!/combinatorics/methods/which-counting-formula). For powers of a binomial, see [how to expand a binomial power](!/combinatorics/methods/binomial-expansion) and [how to find a specific term in a binomial expansion](!/combinatorics/methods/specific-binomial-term).
 
 The principle every panel rests on, multiplying the choices made one after another, is explained in [permutations](!#permutations).`,
     before: ``, after: ``, link: '',

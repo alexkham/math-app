@@ -1343,7 +1343,9 @@ Use mixed numbers for measurements and real-world quantities like "$2\\frac{1}{2
 
   obj10: {
     title: `Related Calculators and Visual Tools`,
-    content: `**[Fractions Visualizer](!/visual-tools/fractions-visualizer)** - See fractions as visual shapes and diagrams. Watch how $\\frac{1}{2} + \\frac{1}{4}$ combines graphically, making abstract fraction operations concrete and understandable.
+    content: `**Step-by-step methods by hand:** [how to simplify complex fractions](!/arithmetic/methods/complex-fractions) and [how to simplify fractions](!/arithmetic/methods/simplify-fractions).
+
+**[Fractions Visualizer](!/visual-tools/fractions-visualizer)** - See fractions as visual shapes and diagrams. Watch how $\\frac{1}{2} + \\frac{1}{4}$ combines graphically, making abstract fraction operations concrete and understandable.
 
 **[Percentage Calculator](!/calculators/percentage-calculator)** - Convert between fractions, decimals, and percentages. The fraction $\\frac{3}{4}$ equals $75\\%$, and understanding these relationships helps with real-world applications.
 

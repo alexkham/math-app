@@ -684,7 +684,9 @@ For deeper coverage of one-sided limits, see the **one-sided limits** page.`,
 
     obj10: {
       title: `Related Concepts`,
-      content: `**[Continuity](!/calculus/limits/continuity)** — a function is continuous at $c$ exactly when the limit at $c$ exists, $f(c)$ is defined, and they agree. The limit is one of the three conditions in the continuity definition. See the [continuity checker](!/calculus/visual-tools/continuity).
+      content: `**Step-by-step methods by hand:** [how to evaluate one-sided limits](!/calculus/limits/methods/one-sided-limits), [how to find and remove a removable discontinuity](!/calculus/limits/methods/removable-discontinuities), [how to find vertical asymptotes](!/calculus/limits/methods/vertical-asymptotes) and [how to check whether a function is continuous at a point](!/calculus/limits/methods/continuity-check).
+
+**[Continuity](!/calculus/limits/continuity)** — a function is continuous at $c$ exactly when the limit at $c$ exists, $f(c)$ is defined, and they agree. The limit is one of the three conditions in the continuity definition. See the [continuity checker](!/calculus/visual-tools/continuity).
 
 **[Limit laws](!/calculus/limits/rules)** — the algebraic rules for combining limits: limits of sums, products, quotients, compositions. Most limit computations reduce to applying the laws and evaluating at the point.
 

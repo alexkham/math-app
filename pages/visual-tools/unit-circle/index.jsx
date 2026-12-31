@@ -855,7 +855,7 @@ const pageIntroData = {
       relatedTools: getRelatedTools('trigonometry-unit-circle'),
            stateUnits,
            explanations,
-           title: 'Unit Circle Chart and Interactive Unit Circle Calculator | Learn Math Class',
+           title: 'Unit Circle Chart and Interactive Calculator | Learn Math Class',
            description: 'The full unit circle chart with degrees, radians and coordinates, plus an interactive unit circle: drag the point or enter any angle to see sin, cos, tan, csc, sec and cot.',
            keywords: keyWords,
            canonicalUrl: 'https://www.learnmathclass.com/visual-tools/unit-circle',
@@ -1295,7 +1295,7 @@ const baseConverterIcon = (
                <meta name="description" content={description} />
                <meta name="keywords" content={keywords.join(', ')} />
                <link rel="canonical" href={canonicalUrl} />
-               <meta property="og:title" content="Unit Circle Chart and Interactive Unit Circle Calculator" />
+               <meta property="og:title" content="Unit Circle Chart and Interactive Calculator" />
                <meta property="og:image" content="https://www.learnmathclass.com/images/unit-circle-chart.png" />
                <meta property="og:description" content={description} />
                <meta property="og:url" content={canonicalUrl} />

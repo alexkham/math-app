@@ -196,7 +196,9 @@ The visualizer shows both so you can see their relationship: $\\sigma = \\sqrt{\
 
     obj10: {
       title: `Related Statistical Concepts`,
-      content: `Variance connects to many other important statistical measures:
+      content: `**Step-by-step method by hand:** [how to find the variance of a random variable](!/probability/random-variables/methods/variance).
+
+Variance connects to many other important statistical measures:
 
 **[Expected Value](!/probability/expected-value)** — The mean that variance measures spread around.
 

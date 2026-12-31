@@ -60,7 +60,7 @@ export default function buildSteps({ type, x, y, lo, hi, pmf, term, formula }) {
 
   switch (type) {
     case 'point':
-      if (x < lo || x > hi) return [formula, <>X takes whole values from {lo} to {hi} only, so P(X = {x}) = 0.</>];
+      if (x < lo || x > hi) return [formula, <>X takes whole values {hi === Infinity ? <>{lo} and above</> : <>from {lo} to {hi}</>} only, so P(X = {x}) = 0.</>];
       return [formula, term(x)];
     case 'cumulative':
       return [formula, ...sumBlock(lo, x)];

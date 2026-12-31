@@ -4742,6 +4742,7 @@ $$\\begin{pmatrix} 1 & 4 \\\\ -2 & 3 \\\\ 0 & 5 \\end{pmatrix} + \\begin{pmatrix
         title:sectionsContent.objSizes.title,
         link:sectionsContent.objSizes.link,
         content:[
+          `@fact[parentheses-change-the-work,layout:compact]@`,
           sectionsContent.objSizes.content,
           <div key={'sizes-tool'} style={{ margin: '18px 0' }}>
             <MatrixMultiplicationOrderVisualizer showHeader={false} />

@@ -334,7 +334,9 @@ In the calculator this is the **GCF Formula** method: the GCF is found with the 
 
   obj10: {
     title: `Related Calculators and Concepts`,
-    content: `**[GCF Calculator](!/arithmetic/calculators/gcf-calculator)** - Find the greatest common factor. Essential companion to LCM since LCM($a$, $b$) = $\\frac{a × b}{\\text{GCF}(a, b)}$. Both concepts work together in fraction operations.
+    content: `**Step-by-step method by hand:** [how to find the GCD by prime factorization](!/arithmetic/methods/gcd-prime-factorization).
+
+**[GCF Calculator](!/arithmetic/calculators/gcf-calculator)** - Find the greatest common factor. Essential companion to LCM since LCM($a$, $b$) = $\\frac{a × b}{\\text{GCF}(a, b)}$. Both concepts work together in fraction operations.
 
 **[Factoring Calculator](!/algebra/calculators/factoring)** - Break numbers into prime factors. Understanding prime factorization is key to seeing how LCM works and computing it manually.
 
