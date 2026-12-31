@@ -18,6 +18,18 @@
       "kind": "short",
       "title": "Partial Permutations",
       "duration": "2:07"
+    },
+    "identical-items-short": {
+      "youtube": "OTDXOESFqMY",
+      "kind": "short",
+      "title": "Permutations with Identical Items",
+      "duration": "1:53"
+    },
+    "simple-combination-short": {
+      "youtube": "OyQdtusEeac",
+      "kind": "short",
+      "title": "Combination Formula: Why Divide by r!",
+      "duration": "1:03"
     }
   }
 }

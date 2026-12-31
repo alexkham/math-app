@@ -855,8 +855,8 @@ const pageIntroData = {
       relatedTools: getRelatedTools('trigonometry-unit-circle'),
            stateUnits,
            explanations,
-           title: 'Interactive Unit Circle: Calculator & Visualizer | Learn Math Class',
-           description: 'Drag the point or enter any angle in degrees to see sin, cos, tan, csc, sec and cot. Special angles show exact values and radians. Free and interactive.',
+           title: 'Unit Circle Chart and Interactive Unit Circle Calculator | Learn Math Class',
+           description: 'The full unit circle chart with degrees, radians and coordinates, plus an interactive unit circle: drag the point or enter any angle to see sin, cos, tan, csc, sec and cot.',
            keywords: keyWords,
            canonicalUrl: 'https://www.learnmathclass.com/visual-tools/unit-circle',
            unitCircleSVG,
@@ -871,7 +871,74 @@ export default function UnitCirclePage({ relatedTools, title, description, keywo
   unitCircleSVG , sectionsContent ,pageIntroData, stateUnits, explanations}) {
 
 
+  // The full chart, as a static picture and as a table. Added 2026-12-31:
+  // the main search for this page is "unit circle", by people who want the chart.
+  const chartRows = [
+    ['0°', '0', '1', '0', '0'],
+    ['30°', 'π/6', '√3/2', '1/2', '√3/3'],
+    ['45°', 'π/4', '√2/2', '√2/2', '1'],
+    ['60°', 'π/3', '1/2', '√3/2', '√3'],
+    ['90°', 'π/2', '0', '1', 'undefined'],
+    ['120°', '2π/3', '−1/2', '√3/2', '−√3'],
+    ['135°', '3π/4', '−√2/2', '√2/2', '−1'],
+    ['150°', '5π/6', '−√3/2', '1/2', '−√3/3'],
+    ['180°', 'π', '−1', '0', '0'],
+    ['210°', '7π/6', '−√3/2', '−1/2', '√3/3'],
+    ['225°', '5π/4', '−√2/2', '−√2/2', '1'],
+    ['240°', '4π/3', '−1/2', '−√3/2', '√3'],
+    ['270°', '3π/2', '0', '−1', 'undefined'],
+    ['300°', '5π/3', '1/2', '−√3/2', '−√3'],
+    ['315°', '7π/4', '√2/2', '−√2/2', '−1'],
+    ['330°', '11π/6', '√3/2', '−1/2', '−√3/3'],
+  ];
+  const chartCell = { border: '1px solid #cbd5e1', padding: '6px 12px', textAlign: 'center' };
+  const chartHead = { ...chartCell, background: '#f1f5f9', fontWeight: 700 };
+  const chartSection = {
+    id: 'unit-circle-chart',
+    title: 'Unit Circle Chart: Degrees, Radians and Coordinates',
+    link: '',
+    content: [
+      `The chart shows the unit circle with its 16 special angles. Each angle is written in degrees and in radians. Each point on the circle is written as its coordinates, and those coordinates are the cosine and the sine of the angle: the point at angle θ is (cos θ, sin θ).`,
+      <figure key={'unit-circle-chart-figure'} style={{ margin: '20px auto', maxWidth: '760px', textAlign: 'center' }}>
+        <img
+          src="/images/unit-circle-chart.svg"
+          alt="Unit circle chart with all 16 special angles in degrees and radians and the coordinates (cos, sin) of each point"
+          width="1000"
+          height="1000"
+          style={{ width: '100%', height: 'auto', border: '1px solid #e2e8f0', borderRadius: '8px' }}
+        />
+        <figcaption style={{ fontSize: '14px', color: '#475569', marginTop: '8px' }}>
+          The complete unit circle: blue for the 30° family, green for the 45° family, red for the axes.{' '}
+          <a href="/images/unit-circle-chart.png" target="_blank" rel="noopener">Open the chart as a PNG image</a>
+        </figcaption>
+      </figure>,
+      `The same values as a table. Cosine is the x-coordinate, sine is the y-coordinate, and tangent is sine divided by cosine.`,
+      <div key={'unit-circle-chart-table'} style={{ overflowX: 'auto', margin: '16px 0' }}>
+        <table style={{ borderCollapse: 'collapse', margin: '0 auto', fontSize: '16px' }}>
+          <thead>
+            <tr>
+              {['Degrees', 'Radians', 'cos θ', 'sin θ', 'tan θ'].map((h) => (
+                <th key={h} style={chartHead}>{h}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {chartRows.map((row) => (
+              <tr key={row[0]}>
+                {row.map((cell, i) => (
+                  <td key={i} style={chartCell}>{cell}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>,
+      `To read a value for any other angle, use the interactive unit circle at the top of the page: drag the point or type the angle.`,
+    ],
+  };
+
   const unitCircleSections=[
+    chartSection,
     {
         id:'definition',
         title: sectionsContent.definition.title,
@@ -1228,7 +1295,8 @@ const baseConverterIcon = (
                <meta name="description" content={description} />
                <meta name="keywords" content={keywords.join(', ')} />
                <link rel="canonical" href={canonicalUrl} />
-               <meta property="og:title" content="Interactive Unit Circle: Calculator & Visualizer" />
+               <meta property="og:title" content="Unit Circle Chart and Interactive Unit Circle Calculator" />
+               <meta property="og:image" content="https://www.learnmathclass.com/images/unit-circle-chart.png" />
                <meta property="og:description" content={description} />
                <meta property="og:url" content={canonicalUrl} />
                <meta property="og:type" content="website" />
@@ -1258,7 +1326,7 @@ const baseConverterIcon = (
            <Breadcrumb/>
            <br/>
            <br/>
-           <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Interactive Unit Circle Calculator and Visualizer</h1>
+           <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Unit Circle: Interactive Chart and Calculator</h1>
         {/* <BaseConverterIntro/> */}
         {/* <div style={{marginBottom:'-60px',marginTop:'0px'}}>
         <PageIntro data={pageIntroData} icon={baseConverterIcon} theme='blue'/>

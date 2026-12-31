@@ -609,6 +609,7 @@ import OperaSidebar from '@/app/components/nav-bar/OperaSidebar'
 import IntroSection from '@/app/components/page-components/section/IntroContentSection'
 import Sections from '@/app/components/page-components/section/Sections'
 import SectionTableOfContents from '@/app/components/page-components/section/SectionTableofContents'
+import { withFactWidgets } from '@/app/components/page-components/learning-widgets/fact-widget/placeFacts'
 import React from 'react'
 import '../../../pages/pages.css'
 import Head from 'next/head'
@@ -724,6 +725,8 @@ import VennRegions from '@/app/components/page-components/rules/pictures/VennReg
 export async function getStaticProps(){
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageTheorems } = await getPageRuleData('/probability/conditional-probability')
+  const { getPageFactData } = await import('@/app/utils/getPageFacts.mjs')
+  const { pageFactData } = await getPageFactData('/probability/conditional-probability')
 
   const keyWords = [
     'conditional probability',
@@ -1037,7 +1040,8 @@ export async function getStaticProps(){
 
     conditioning:{
       title:`Conditioning as Restricting the Situation`,
-      content:`
+      content:`@fact[sum-seven-says-nothing-about-first-die]@
+
 When a condition is known, we no longer reason over all possible outcomes. The information tells us that only certain situations remain relevant, and everything outside that condition is discarded.
 
 From this point on, probabilities are evaluated **within** the condition. We are not changing the event itself — we are changing the context in which it is viewed. The situation is the same, but the frame of reference is smaller.
@@ -1376,6 +1380,7 @@ The rest of the page explains how this change of viewpoint works, how it is expr
   return {
     props: {
       pageTheorems,
+      pageFactData,
     demoUnits,
     conditionalFormulaAnatomy,
       sectionsContent,
@@ -1402,8 +1407,9 @@ const siteTheme = {
 }
 
 const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+const FACT_COMPONENTS = {}
 
-export default function ConditionalProbabilityPage({ pageTheorems, 
+export default function ConditionalProbabilityPage({ pageTheorems, pageFactData, 
   seoData,
   conditionalFormulaAnatomy,
   sectionsContent,
@@ -1700,6 +1706,8 @@ For the two dice, both directions can be read off the grid. Among the 5 outcomes
     // },
 ]
 
+  const factSections = withFactWidgets(genericSections, pageFactData, FACT_COMPONENTS)
+
   return (
    <>
    <Head>
@@ -1753,7 +1761,7 @@ For the two dice, both directions can be read off the grid. Among the 5 outcomes
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Conditional Probability</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={factSections}
     showSecondaryNav={true}
     secondaryNavMode="siblings"  // or "siblings"
     secondaryNavTitle="Other Pages in Probability Section" 
@@ -1780,7 +1788,7 @@ For the two dice, both directions can be read off the grid. Among the 5 outcomes
      variant="light"
    />
    <br/>
-   <Sections sections={genericSections.slice(1)}/>
+   <Sections sections={factSections.slice(1)}/>
    <br/>
    <br/>
    <br/>

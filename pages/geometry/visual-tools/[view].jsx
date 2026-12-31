@@ -3056,7 +3056,7 @@ Notice that the two diagonals are usually of different lengths, and that they us
     'rhombus-diagonals': {
       proofKey: 'rhombusDiagonals',
       title: 'Diagonals of a Rhombus Are Perpendicular | Proof Step by Step',
-      description: 'Watch the proof that the diagonals of a rhombus meet at right angles, step by step: the diagonals bisect each other, two triangles congruent by SSS, equal angles in a linear pair. Then open and close the rhombus and watch the angle stay 90°.',
+      description: 'Yes: the diagonals of a rhombus are always perpendicular. Watch the proof that they meet at right angles, step by step: the diagonals bisect each other, two triangles congruent by SSS, equal angles in a linear pair. Then open and close the rhombus and watch the angle stay 90°.',
       h1Title: 'The Diagonals of a Rhombus Are Perpendicular',
       url: '/geometry/visual-tools/rhombus-diagonals',
       svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><polygon points="8,40 40,20 72,40 40,60" fill="none" stroke="#E6F1FB" stroke-width="1.4"/><polygon points="8,40 40,60 40,40" fill="#FAC775" fill-opacity="0.45" stroke="none"/><polygon points="8,40 40,20 40,40" fill="#85B7EB" fill-opacity="0.45" stroke="none"/><line x1="8" y1="40" x2="72" y2="40" stroke="#B5D4F4" stroke-width="1.1"/><line x1="40" y1="20" x2="40" y2="60" stroke="#B5D4F4" stroke-width="1.1"/><path d="M 34 40 L 34 34 L 40 34" fill="none" stroke="#FAC775" stroke-width="1.3"/><circle cx="40" cy="40" r="2" fill="#E6F1FB" stroke="#185FA5" stroke-width="1"/><text x="40" y="76" font-family="Georgia,serif" font-size="8" fill="#E6F1FB" text-anchor="middle" font-style="italic">AC &#8869; BD</text></svg>`,
@@ -3084,7 +3084,7 @@ Notice that the two diagonals are usually of different lengths, and that they us
         },
         obj1: {
           title: 'The Statement',
-          content: `A rhombus is a quadrilateral with four equal sides. Its two diagonals $AC$ and $BD$ cross at a point $M$, and the theorem says they cross at right angles:
+          content: `**Yes, the diagonals of a rhombus are always perpendicular.** A rhombus is a quadrilateral with four equal sides. Its two diagonals $AC$ and $BD$ cross at a point $M$, and the theorem says they cross at right angles:
 
 $$AC \\perp BD$$
 
@@ -3209,7 +3209,7 @@ $D$ cannot leave its circle, since that would make $AD \\neq AB$ and the figure 
     'rectangle-diagonals': {
       proofKey: 'rectangleDiagonals',
       title: 'Diagonals of a Rectangle Are Equal | Proof Step by Step',
-      description: 'Watch the proof that the two diagonals of a rectangle have the same length, step by step: a rectangle is a parallelogram, opposite sides are equal, and two right triangles on the same base are congruent by SAS. Then change the height and watch the diagonals stay equal.',
+      description: 'Yes: the diagonals of a rectangle are always equal. Watch the proof that the two diagonals have the same length, step by step: a rectangle is a parallelogram, opposite sides are equal, and two right triangles on the same base are congruent by SAS. Then change the height and watch the diagonals stay equal.',
       h1Title: 'The Diagonals of a Rectangle Are Equal',
       url: '/geometry/visual-tools/rectangle-diagonals',
       svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="22" width="60" height="38" fill="none" stroke="#E6F1FB" stroke-width="1.4"/><polygon points="10,60 70,60 10,22" fill="#FAC775" fill-opacity="0.4" stroke="none"/><polygon points="10,60 70,60 70,22" fill="#85B7EB" fill-opacity="0.4" stroke="none"/><line x1="10" y1="60" x2="70" y2="22" stroke="#B5D4F4" stroke-width="1.1"/><line x1="70" y1="60" x2="10" y2="22" stroke="#B5D4F4" stroke-width="1.1"/><path d="M 10 54 L 16 54 L 16 60" fill="none" stroke="#FAC775" stroke-width="1.1"/><path d="M 70 54 L 64 54 L 64 60" fill="none" stroke="#FAC775" stroke-width="1.1"/><text x="40" y="76" font-family="Georgia,serif" font-size="8" fill="#E6F1FB" text-anchor="middle" font-style="italic">AC = BD</text></svg>`,
@@ -3237,7 +3237,7 @@ $D$ cannot leave its circle, since that would make $AD \\neq AB$ and the figure 
         },
         obj1: {
           title: 'The Statement',
-          content: `A rectangle is a quadrilateral with four right angles. Its diagonals $AC$ and $BD$ are, in general, not perpendicular and not the axes of any symmetry, but they are equal:
+          content: `**Yes, the diagonals of a rectangle are always equal in length.** A rectangle is a quadrilateral with four right angles. Its diagonals $AC$ and $BD$ are, in general, not perpendicular and not the axes of any symmetry, but they are equal:
 
 $$AC = BD$$
 

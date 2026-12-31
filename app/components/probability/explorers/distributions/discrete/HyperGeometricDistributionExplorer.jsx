@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import GenericDistributionExplorer from './GenericDistributionExplorer';
+import buildSteps, { fmtProb, fmtChoose, lnChoose } from './discreteSteps';
 
 const binomialCoefficient = (n, k) => {
   if (k < 0 || k > n) return 0;
@@ -18,10 +19,8 @@ const hypergeometricPMF = (k, N, K, n) => {
 
   if (k < minK || k > maxK) return 0;
 
-  const numerator = binomialCoefficient(K, k) * binomialCoefficient(N - K, n - k);
-  const denominator = binomialCoefficient(N, n);
-
-  return numerator / denominator;
+  // Log space, so a typed population up to 1000 does not overflow.
+  return Math.exp(lnChoose(K, k) + lnChoose(N - K, n - k) - lnChoose(N, n));
 };
 
 export default function HypergeometricDistributionExplorer({ 
@@ -45,6 +44,36 @@ export default function HypergeometricDistributionExplorer({
   const [N, setN] = useState(initialN);
   const [K, setK] = useState(initialK);
   const [n, setn] = useState(initialn);
+  // Typed values may go beyond the slider range (added 2026-12-31).
+  const [NText, setNText] = useState(String(initialN));
+  const [KText, setKText] = useState(String(initialK));
+  const [nText, setnText] = useState(String(initialn));
+  const maxTypedN = 1000;
+
+  const applyN = (v) => {
+    setN(v);
+    if (K > v) { setK(v); setKText(String(v)); }
+    if (n > v) { setn(v); setnText(String(v)); }
+  };
+  const whole = (text) => {
+    const v = Number(text);
+    return text !== '' && Number.isInteger(v) ? v : null;
+  };
+  const handleNText = (text) => {
+    setNText(text);
+    const v = whole(text);
+    if (v !== null && v >= minN && v <= maxTypedN) applyN(v);
+  };
+  const handleKText = (text) => {
+    setKText(text);
+    const v = whole(text);
+    if (v !== null && v >= minK && v <= N) setK(v);
+  };
+  const handlenText = (text) => {
+    setnText(text);
+    const v = whole(text);
+    if (v !== null && v >= minDraws && v <= N) setn(v);
+  };
 
   const pmfData = useMemo(() => {
     const result = [];
@@ -163,15 +192,14 @@ export default function HypergeometricDistributionExplorer({
           Population Size (N): {N}
           <input
             type="range"
-            min={Math.max(minN, K, n)}
+            min={Math.min(Math.max(minN, K, n), maxN)}
             max={maxN}
             step="1"
-            value={N}
+            value={Math.min(N, maxN)}
             onChange={(e) => {
               const newN = parseInt(e.target.value);
-              setN(newN);
-              if (K > newN) setK(newN);
-              if (n > newN) setn(newN);
+              applyN(newN);
+              setNText(String(newN));
             }}
             style={{
               width: '100%',
@@ -182,6 +210,36 @@ export default function HypergeometricDistributionExplorer({
               marginTop: '6px'
             }}
           />
+        </label>
+        <label style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '8px',
+          marginTop: '10px',
+          fontSize: '12px',
+          fontWeight: '600',
+          color: '#2c3e50'
+        }}>
+          Or type N:
+          <input
+            type="number"
+            min={minN}
+            max={maxTypedN}
+            step="1"
+            value={NText}
+            onChange={(e) => handleNText(e.target.value)}
+            style={{
+              width: '90px',
+              padding: '6px 8px',
+              border: '2px solid #ddd',
+              borderRadius: '4px',
+              fontSize: '13px',
+              boxSizing: 'border-box'
+            }}
+          />
+          <span style={{ fontWeight: '400', color: '#7f8c8d' }}>
+            ({minN} to {maxTypedN})
+          </span>
         </label>
       </div>
       <div style={{ marginBottom: '15px' }}>
@@ -199,7 +257,11 @@ export default function HypergeometricDistributionExplorer({
             max={N}
             step="1"
             value={K}
-            onChange={(e) => setK(Math.min(parseInt(e.target.value), N))}
+            onChange={(e) => {
+              const v = Math.min(parseInt(e.target.value), N);
+              setK(v);
+              setKText(String(v));
+            }}
             style={{
               width: '100%',
               height: '6px',
@@ -209,6 +271,36 @@ export default function HypergeometricDistributionExplorer({
               marginTop: '6px'
             }}
           />
+        </label>
+        <label style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '8px',
+          marginTop: '10px',
+          fontSize: '12px',
+          fontWeight: '600',
+          color: '#2c3e50'
+        }}>
+          Or type K:
+          <input
+            type="number"
+            min={minK}
+            max={N}
+            step="1"
+            value={KText}
+            onChange={(e) => handleKText(e.target.value)}
+            style={{
+              width: '90px',
+              padding: '6px 8px',
+              border: '2px solid #ddd',
+              borderRadius: '4px',
+              fontSize: '13px',
+              boxSizing: 'border-box'
+            }}
+          />
+          <span style={{ fontWeight: '400', color: '#7f8c8d' }}>
+            ({minK} to {N})
+          </span>
         </label>
       </div>
       <div>
@@ -226,7 +318,11 @@ export default function HypergeometricDistributionExplorer({
             max={N}
             step="1"
             value={n}
-            onChange={(e) => setn(Math.min(parseInt(e.target.value), N))}
+            onChange={(e) => {
+              const v = Math.min(parseInt(e.target.value), N);
+              setn(v);
+              setnText(String(v));
+            }}
             style={{
               width: '100%',
               height: '6px',
@@ -237,9 +333,51 @@ export default function HypergeometricDistributionExplorer({
             }}
           />
         </label>
+        <label style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '8px',
+          marginTop: '10px',
+          fontSize: '12px',
+          fontWeight: '600',
+          color: '#2c3e50'
+        }}>
+          Or type n:
+          <input
+            type="number"
+            min={minDraws}
+            max={N}
+            step="1"
+            value={nText}
+            onChange={(e) => handlenText(e.target.value)}
+            style={{
+              width: '90px',
+              padding: '6px 8px',
+              border: '2px solid #ddd',
+              borderRadius: '4px',
+              fontSize: '13px',
+              boxSizing: 'border-box'
+            }}
+          />
+          <span style={{ fontWeight: '400', color: '#7f8c8d' }}>
+            ({minDraws} to {N})
+          </span>
+        </label>
       </div>
     </>
   );
+
+  // Step-by-step working for the Probability Calculator (rendered by GenericDistributionExplorer).
+  const getSteps = (type, x, y) => buildSteps({
+    type, x, y,
+    lo: Math.max(0, n - (N - K)),
+    hi: Math.min(n, K),
+    pmf: (i) => hypergeometricPMF(i, N, K, n),
+    term: (i) => (
+      <>P(X = {i}) = C({K}, {i}) · C({N - K}, {n - i}) / C({N}, {n}) = {fmtChoose(K, i)} · {fmtChoose(N - K, n - i)} / {fmtChoose(N, n)} = {fmtProb(hypergeometricPMF(i, N, K, n))}</>
+    ),
+    formula: <>Formula: P(X = k) = C(K, k) · C(N − K, n − k) / C(N, n), with N = {N}, K = {K}, n = {n}</>
+  });
 
   const onCalculatePointProbability = (k) => {
     return hypergeometricPMF(k, N, K, n);
@@ -389,7 +527,8 @@ export default function HypergeometricDistributionExplorer({
     onCalculateRangeProbability,
     onCalculateStrictRangeProbability,
     onCalculateLeftIncRangeProbability,
-    onCalculateRightIncRangeProbability
+    onCalculateRightIncRangeProbability,
+    getSteps
   };
 
   return <GenericDistributionExplorer distribution={distributionData} />;

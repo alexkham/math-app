@@ -519,7 +519,7 @@ Result column: 1, i, −1, −i, repeating.`, at: 'tl' },
          explanations,
          stateUnits,
           seoData: {
-        title: "Powers of i Calculator | Learn Math Class",
+        title: "Powers of i Calculator: i to the Power of Any Number | Learn Math Class",
         description: "Calculate any power of the imaginary unit i instantly. See the mod 4 cycle, step-by-step solution, animated diagram, and full reference table from i⁰ to i¹⁰⁰.",
         keywords: keyWords.join(", "),
         url: "/complex-numbers/visual-tools/i-powers",
@@ -551,7 +551,36 @@ export default function PageTemplate({ instructions, demos,relatedTools, seoData
 
 
     
+  // Direct answers, added 2026-12-31. The searches for this page are questions
+  // ("what is i to the power of 3"), so the answers stand first, as text.
+  const answersSection = {
+    id: 'powers-of-i-answers',
+    title: 'Powers of i: What Is i to the Power of 1, 2, 3 and 4?',
+    link: '',
+    content: [
+      `The powers of $i$ repeat in a cycle of four values: $i$, $-1$, $-i$, $1$.
+
+- **i to the power of 0** is $1$: $i^0 = 1$.
+- **i to the power of 1** is $i$: $i^1 = i$.
+- **i to the power of 2** is $-1$: $i^2 = -1$. This is the definition of $i$.
+- **i to the power of 3** is $-i$: $i^3 = i^2 \\cdot i = -i$.
+- **i to the power of 4** is $1$: $i^4 = (i^2)^2 = 1$.
+- **i to the power of 5** is $i$, **to the power of 6** is $-1$, **to the power of 7** is $-i$, and **to the power of 8** is $1$. The cycle has started again.
+
+**Any other power of i.** Divide the exponent by 4 and keep the remainder. Remainder 0 gives $1$, remainder 1 gives $i$, remainder 2 gives $-1$, remainder 3 gives $-i$.
+
+- $i^{17} = i$, because $17 = 4 \\cdot 4 + 1$.
+- $i^{100} = 1$, because $100 = 4 \\cdot 25 + 0$.
+- $i^{2025} = i$, because $2025 = 4 \\cdot 506 + 1$.
+
+**i to the power of i** is a real number: $i^i = e^{-\\pi/2} \\approx 0.2079$ (the principal value). It does not belong to the cycle, because the exponent is not a whole number.
+
+For any whole exponent, type it into the calculator at the top of the page. It shows the remainder, the steps and the result.`,
+    ],
+  };
+
   const genericSections=[
+    answersSection,
     {
         id:'getting-started-enter-any-exponent',
         title:sectionsContent.obj1.title,
@@ -734,7 +763,7 @@ export default function PageTemplate({ instructions, demos,relatedTools, seoData
    <Breadcrumb/>
    <br/>
    <br/>
-   <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Powers of i Calculator/Visualizer</h1>
+   <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Powers of i Calculator and Visualizer</h1>
    <div style={{width:'80%', margin:'auto'}}>
      <ExplanationDetails title='How to use' instructions={instructions} accent='#4F46E5' />
    </div>

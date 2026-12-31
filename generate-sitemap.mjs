@@ -32,7 +32,13 @@ function hasNoindexMeta(htmlPath) {
 // The homepage is the one page that lives in app/ (app/page.js), not in pages/.
 const HOME_FILES = ['app/page.js', 'app/page.jsx', 'app/page.tsx', 'app/page.ts'];
 
-// Last commit date of every file under pages/, read from git in one pass.
+// Data folder of the method pages. A method page is built from a dynamic file
+// (pages/x/methods/[view].jsx) plus one data file from this folder, so a change
+// in the data file changes the page too.
+const METHOD_DATA_DIR = 'app/components/calculation-methods/data';
+
+// Last commit date of every file under pages/ and of the method data files,
+// read from git in one pass.
 // File times on disk are not usable for this: git does not keep them, so after
 // a pull every file it wrote carries the time of the pull, and hundreds of
 // pages end up with the same lastmod. The commit date is the real change date.
@@ -43,7 +49,7 @@ function loadGitDates() {
   try {
     const out = execFileSync(
       'git',
-      ['-c', 'core.quotepath=off', 'log', '--format=%x00%cI', '--name-only', '--', 'pages', ...HOME_FILES],
+      ['-c', 'core.quotepath=off', 'log', '--format=%x00%cI', '--name-only', '--', 'pages', METHOD_DATA_DIR, ...HOME_FILES],
       { cwd: __dirname, encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] }
     );
     let date = null;
@@ -69,6 +75,31 @@ function fileDate(file) {
   const committed = loadGitDates().get(rel);
   if (committed) return committed;
   return fs.statSync(file).mtime.toISOString();
+}
+
+// Method data files that a page file imports.
+function methodDataFiles(pageFile) {
+  const src = fs.readFileSync(pageFile, 'utf8');
+  const re = new RegExp(`from\\s+['"]@/(${METHOD_DATA_DIR}/[^'"]+)['"]`, 'g');
+  const files = [];
+  for (const m of src.matchAll(re)) {
+    const base = path.join(__dirname, m[1]);
+    const hit = [base, `${base}.js`, `${base}.jsx`].find(
+      f => fs.existsSync(f) && fs.statSync(f).isFile()
+    );
+    if (hit) files.push(hit);
+  }
+  return files;
+}
+
+// Latest date among several source files.
+function latestFileDate(files) {
+  let best = null;
+  for (const file of files) {
+    const d = fileDate(file);
+    if (!best || new Date(d) > new Date(best)) best = d;
+  }
+  return best;
 }
 
 function getSourceFileDate(route) {
@@ -102,11 +133,17 @@ function getSourceFileDate(route) {
   }
 
   // A page built from a dynamic route (pages/x/[slug].jsx → /x/abc) has no
-  // source file of its own name: use the dynamic file in its folder.
+  // source file of its own name: use the dynamic file in its folder, and for
+  // method pages also the data file it imports.
   try {
     const parent = path.join(pagesDir, path.dirname(cleanRoute));
     const dynamic = fs.readdirSync(parent).find(f => /^\[.+\]\.(jsx?|tsx?)$/.test(f));
-    if (dynamic) return fileDate(path.join(parent, dynamic));
+    if (dynamic) {
+      // The page changes when its dynamic file or its data file changes:
+      // take the later of the two dates.
+      const pageFile = path.join(parent, dynamic);
+      return latestFileDate([pageFile, ...methodDataFiles(pageFile)]);
+    }
   } catch {
     // No such folder, fall through
   }

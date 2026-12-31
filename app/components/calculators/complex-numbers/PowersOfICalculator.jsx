@@ -748,7 +748,7 @@ export default function PowersOfICalculator({ explanations }) {
       ` }} />
 
       <div style={styles.header}>
-        <h1 style={styles.title}>Powers of <span style={styles.titleI}>i</span></h1>
+        <h2 style={{ ...styles.title, margin: 0 }}>Powers of <span style={styles.titleI}>i</span></h2>
         <span style={styles.subtitle}>i&#x2074; = 1, so powers cycle every 4. Just find k mod 4.</span>
       </div>
 

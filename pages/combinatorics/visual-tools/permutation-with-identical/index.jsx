@@ -496,6 +496,7 @@ import PermutationWithIdenticalItems from '../../../../app/components/combinator
 import demoUnitFrame from '../../../../app/components/demo-unit/demoUnitFrame'
 import permutationWithIdenticalDiagrams from '@/app/components/combinatorics/new-visualizers/scenes/permutationWithIdenticalDiagrams'
 import RelatedTools from '@/app/components/related-tools/RelatedTools'
+import MediaWidget from '@/app/components/page-components/learning-widgets/media-widget/MediaWidget'
 import ExplanationDetails from '@/app/components/ExplanationDetails'
 import ToolDemoPlayer from '@/app/components/demo-player/ToolDemoPlayer'
 import { processContent } from '@/app/utils/contentProcessor'
@@ -503,6 +504,8 @@ import { getRelatedTools } from '@/app/utils/getRelatedTools'
 
 
 export async function getStaticProps(){
+  const { getVideos } = await import('@/app/utils/getVideos.mjs')
+  const pageVideos = getVideos('combinatorics', ['identical-items-short'])
 
   const keyWords = [
     'permutation with identical items',
@@ -1097,6 +1100,7 @@ Red 1, blue 2, green 3 = A, B, C.` },
 
   return {
     props: {
+      pageVideos,
       instructions,
       demos,
       relatedTools: getRelatedTools('permutation-with-identical'),
@@ -1122,7 +1126,7 @@ Red 1, blue 2, green 3 = A, B, C.` },
   }
 }
 
-export default function PermutationWithIdenticalItemsVisualizer({ instructions, demos,relatedTools, seoData, sectionsContent, introContent, faqQuestions, schemas, stateUnits, explanations}) {
+export default function PermutationWithIdenticalItemsVisualizer({ pageVideos, instructions, demos,relatedTools, seoData, sectionsContent, introContent, faqQuestions, schemas, stateUnits, explanations}) {
 
   const demo = (id) => (
     <ToolDemoPlayer
@@ -1158,6 +1162,27 @@ export default function PermutationWithIdenticalItemsVisualizer({ instructions, 
     ]
   })
 
+  // Landing block for the identical items post (app/api/db/post-landings/combinatorics.landings.json).
+  const identicalItemsWidget = (
+    <MediaWidget
+      key={'identical-items'}
+      id="identical-items"
+      layout="compact"
+      title="Why we divide when items are the same"
+      media={pageVideos['identical-items-short'] || null}
+      labels={{ notes: 'Details' }}
+      sections={[
+        { style: 'idea', title: 'Routes on a grid', content: 'You walk from one corner of a street grid to the opposite corner, $3$ blocks right and $2$ blocks up, never going back. Each route is a word such as $RRURU$, with three $R$ and two $U$. So the number of routes is $\\frac{5!}{3! \\cdot 2!} = 10$. In the tool above this is $AAABB$: read $A$ as right and $B$ as up.' },
+        { style: 'try', content: 'In how many arrangements of MISSISSIPPI do the four S stand together?', answer: '$840$. Glue the four S into one block. Now there are $8$ items: the block, one M, four I and two P. So the number is $\\frac{8!}{4! \\cdot 2!} = 840$. That is only about $2.4\\%$ of all $34{,}650$ arrangements.' },
+      ]}
+      links={{ related: [
+        { url: '#aaabb-two-letters-ten-arrangements', label: 'AAABB and its ten arrangements', kicker: 'On this page' },
+        { url: '/combinatorics/calculator#permutation-with-identical-items', label: 'Count your own word in the calculator', kicker: 'Tool' },
+      ] }}
+    />
+  )
+  const withWidget = (section, widget) => ({ ...section, content: [widget, ...section.content] })
+
   const genericSections = [
     plain('obj0', 'key-terms'),
     withDemo(stateRow('obj1', 'getting-started', 'idle')),
@@ -1172,7 +1197,7 @@ export default function PermutationWithIdenticalItemsVisualizer({ instructions, 
     withDemo(plain('obj6', 'mode-switch')),
     plain('obj7', 'right-panel-and-progress'),
     plain('obj8', 'what-is-a-permutation-with-identical-items'),
-    stateRow('obj9', 'why-divide-by-k', 'mAABB'),
+    withWidget(stateRow('obj9', 'why-divide-by-k', 'mAABB'), identicalItemsWidget),
     plain('obj10', 'related-concepts'),
     // {
     //     id:'11',

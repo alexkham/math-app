@@ -379,9 +379,9 @@ export async function getStaticProps({ params }) {
 sectionsContent: {
   obj1: {
     title: 'Using the Parameter Controls',
-    content: `Adjust **n (number of trials)** using the top slider to set how many independent experiments you're running. The slider ranges from 1 to 50 trials, allowing you to model scenarios from a single coin flip to extensive quality control batches.
+    content: `Adjust **n (number of trials)** using the top slider to set how many independent experiments you're running. The slider ranges from 1 to 50 trials, allowing you to model scenarios from a single coin flip to extensive quality control batches. For a larger number, type it in the box under the slider: the calculator accepts up to 1000 trials.
 
-Set **p (success probability)** with the bottom slider to define the likelihood of success on each trial. Values range from 0.01 to 0.99, with 0.5 representing equally likely [outcomes](!/probability/sample-space) like fair coin flips.
+Set **p (success probability)** with the bottom slider to define the likelihood of success on each trial. The slider covers 0.01 to 0.99, and the box under it accepts any typed value from 0.0001 to 0.9999, such as 0.125, with 0.5 representing equally likely [outcomes](!/probability/sample-space) like fair coin flips.
 
 Watch the visualization update in real-time as you modify parameters. The blue bars show the [probability mass function](!/probability/probability-function) (PMF), displaying the exact probability for each possible number of successes from 0 to n.`,
     before: '',
@@ -1983,7 +1983,7 @@ schemas: {
 sectionsContent: {
   obj1: {
     title: 'Setting Population Parameters',
-    content: `Adjust **N (population size)** to define the total number of items in your finite population. The slider accommodates populations from 5 to 100, suitable for quality control batches and sampling scenarios.
+    content: `Adjust **N (population size)** to define the total number of items in your finite population. The slider accommodates populations from 5 to 100, suitable for quality control batches and sampling scenarios. For a larger population, such as a 52-card deck with exact counts or a lot of 500 items, type the numbers in the boxes under the sliders: the calculator accepts a population up to 1000.
 
 Set **K (success states)** to specify how many items in the population have the desired characteristic. This must be ≤ N and defines the proportion K/N of successes available.
 

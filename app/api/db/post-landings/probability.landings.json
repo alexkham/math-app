@@ -91,6 +91,21 @@
       "layout": "expanded",
       "fact": "exactly-half-heads-gets-rarer",
       "video": null
+    },
+    "conditional-probability-dice": {
+      "page": "/probability/conditional-probability",
+      "anchor": "conditioning",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "photo",
+          "date": "2027-01-09"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "sum-seven-says-nothing-about-first-die",
+      "video": null
     }
   }
 }

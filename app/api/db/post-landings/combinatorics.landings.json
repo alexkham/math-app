@@ -48,6 +48,38 @@
       "fact": null,
       "video": "partial-permutations-short",
       "note": "The Facebook post still links to the page top. Point it to this section after deploy."
+    },
+    "identical-items": {
+      "page": "/combinatorics/visual-tools/permutation-with-identical",
+      "anchor": "why-divide-by-k",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2027-01-09"
+        }
+      ],
+      "widget": "MediaWidget",
+      "layout": "compact",
+      "fact": null,
+      "video": "identical-items-short",
+      "note": "The Facebook post still links to the page top. Point it to this section after deploy."
+    },
+    "simple-combination": {
+      "page": "/combinatorics/visual-tools/combination",
+      "anchor": "deriving-c-n-r",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2027-01-09"
+        }
+      ],
+      "widget": "MediaWidget",
+      "layout": "compact",
+      "fact": null,
+      "video": "simple-combination-short",
+      "note": "The Facebook post still links to the page top. Point it to this section after deploy."
     }
   }
 }

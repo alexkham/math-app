@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import GenericDistributionExplorer from './GenericDistributionExplorer';
+import buildSteps, { fmtProb, fmtChoose, lnChoose } from './discreteSteps';
 
 const binomialCoefficient = (n, k) => {
   if (k < 0 || k > n) return 0;
@@ -14,7 +15,8 @@ const binomialCoefficient = (n, k) => {
 
 const binomialPMF = (k, n, p) => {
   if (k < 0 || k > n) return 0;
-  return binomialCoefficient(n, k) * Math.pow(p, k) * Math.pow(1 - p, n - k);
+  // Log space, so a typed n up to 1000 does not overflow.
+  return Math.exp(lnChoose(n, k) + k * Math.log(p) + (n - k) * Math.log(1 - p));
 };
 
 export default function BinomialDistributionExplorer({ 
@@ -37,6 +39,23 @@ export default function BinomialDistributionExplorer({
 }) {
   const [n, setN] = useState(initialN);
   const [p, setP] = useState(initialP);
+  // Typed values may go beyond the slider range (added 2026-12-31).
+  const [nText, setNText] = useState(String(initialN));
+  const [pText, setPText] = useState(String(initialP));
+  const maxTypedN = 1000;
+  const minTypedP = 0.0001;
+  const maxTypedP = 0.9999;
+
+  const handleNText = (text) => {
+    setNText(text);
+    const v = Number(text);
+    if (text !== '' && Number.isInteger(v) && v >= minN && v <= maxTypedN) setN(v);
+  };
+  const handlePText = (text) => {
+    setPText(text);
+    const v = parseFloat(text);
+    if (!isNaN(v) && v >= minTypedP && v <= maxTypedP) setP(v);
+  };
 
   const pmfData = useMemo(() => {
     const result = [];
@@ -140,8 +159,12 @@ export default function BinomialDistributionExplorer({
             min={minN}
             max={maxN}
             step="1"
-            value={n}
-            onChange={(e) => setN(parseInt(e.target.value))}
+            value={Math.min(n, maxN)}
+            onChange={(e) => {
+              const v = parseInt(e.target.value);
+              setN(v);
+              setNText(String(v));
+            }}
             style={{
               width: '100%',
               height: '6px',
@@ -151,6 +174,36 @@ export default function BinomialDistributionExplorer({
               marginTop: '6px'
             }}
           />
+        </label>
+        <label style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '8px',
+          marginTop: '10px',
+          fontSize: '12px',
+          fontWeight: '600',
+          color: '#2c3e50'
+        }}>
+          Or type n:
+          <input
+            type="number"
+            min={minN}
+            max={maxTypedN}
+            step="1"
+            value={nText}
+            onChange={(e) => handleNText(e.target.value)}
+            style={{
+              width: '90px',
+              padding: '6px 8px',
+              border: '2px solid #ddd',
+              borderRadius: '4px',
+              fontSize: '13px',
+              boxSizing: 'border-box'
+            }}
+          />
+          <span style={{ fontWeight: '400', color: '#7f8c8d' }}>
+            ({minN} to {maxTypedN})
+          </span>
         </label>
       </div>
       <div>
@@ -161,14 +214,18 @@ export default function BinomialDistributionExplorer({
           marginBottom: '6px',
           fontSize: '13px'
         }}>
-          Success Probability (p): {p.toFixed(2)}
+          Success Probability (p): {Number(p.toFixed(4))}
           <input
             type="range"
             min={minP}
             max={maxP}
             step={stepP}
-            value={p}
-            onChange={(e) => setP(parseFloat(e.target.value))}
+            value={Math.min(Math.max(p, minP), maxP)}
+            onChange={(e) => {
+              const v = parseFloat(e.target.value);
+              setP(v);
+              setPText(String(v));
+            }}
             style={{
               width: '100%',
               height: '6px',
@@ -179,9 +236,55 @@ export default function BinomialDistributionExplorer({
             }}
           />
         </label>
+        <label style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '8px',
+          marginTop: '10px',
+          fontSize: '12px',
+          fontWeight: '600',
+          color: '#2c3e50'
+        }}>
+          Or type p:
+          <input
+            type="number"
+            min={minTypedP}
+            max={maxTypedP}
+            step="any"
+            value={pText}
+            onChange={(e) => handlePText(e.target.value)}
+            style={{
+              width: '90px',
+              padding: '6px 8px',
+              border: '2px solid #ddd',
+              borderRadius: '4px',
+              fontSize: '13px',
+              boxSizing: 'border-box'
+            }}
+          />
+          <span style={{ fontWeight: '400', color: '#7f8c8d' }}>
+            ({minTypedP} to {maxTypedP})
+          </span>
+        </label>
       </div>
     </>
   );
+
+  // Step-by-step working for the Probability Calculator (rendered by GenericDistributionExplorer).
+  const getSteps = (type, x, y) => {
+    const P = Number(p.toFixed(4));
+    const Q = Number((1 - p).toFixed(4));
+    return buildSteps({
+      type, x, y,
+      lo: 0,
+      hi: n,
+      pmf: (i) => binomialPMF(i, n, p),
+      term: (i) => (
+        <>P(X = {i}) = C({n}, {i}) · {P}<sup>{i}</sup> · {Q}<sup>{n - i}</sup> = {fmtChoose(n, i)} · {P}<sup>{i}</sup> · {Q}<sup>{n - i}</sup> = {fmtProb(binomialPMF(i, n, p))}</>
+      ),
+      formula: <>Formula: P(X = k) = C(n, k) · p<sup>k</sup> · (1 − p)<sup>n − k</sup>, with n = {n}, p = {P}</>
+    });
+  };
 
   const onCalculatePointProbability = (k) => {
     return binomialPMF(k, n, p);
@@ -292,7 +395,8 @@ export default function BinomialDistributionExplorer({
     onCalculateRangeProbability,
     onCalculateStrictRangeProbability,
     onCalculateLeftIncRangeProbability,
-    onCalculateRightIncRangeProbability
+    onCalculateRightIncRangeProbability,
+    getSteps
   };
 
   return <GenericDistributionExplorer distribution={distributionData} />;

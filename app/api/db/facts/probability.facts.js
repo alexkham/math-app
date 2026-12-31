@@ -223,6 +223,21 @@ const probabilityFacts = {
       tabs: [{"title":"Exact and close","content":"In $100$ flips the chance of exactly half heads is about $8\\%$. In $10{,}000$ flips it is about $0.8\\%$. Now ask for a share from $0.49$ to $0.51$. The chance grows from about $24\\%$ to about $96\\%$. An exact half becomes rare, while a share close to a half becomes almost certain."},{"title":"The formula","content":"In $n$ flips, $n$ even, the probability of exactly half heads is $\\binom{n}{n/2} \\frac{1}{2^n}$. For large $n$ it is close to $\\sqrt{\\frac{2}{\\pi n}}$. Take $100$ times as many flips, and it becomes $\\sqrt{100} = 10$ times smaller."}],
       links: {"related":[{"url":"/probability/visual-tools/coin-toss","label":"Flip a coin many times in the coin toss tool","kicker":"Tool"}]},
     },
+    {
+      id: "sum-seven-says-nothing-about-first-die",
+      name: "$7$ is the only sum of two dice that tells you nothing about the first die",
+      group: "conditional-probability",
+      category: "conditional-probability",
+      bridges: [],
+      surprise: "If you know the sum, you seem to know something about each die.",
+      explanation: "The outcomes with sum $7$ are $(1,6)$, $(2,5)$, $(3,4)$, $(4,3)$, $(5,2)$ and $(6,1)$. Each value of the first die appears exactly once. So, given the sum $7$, every value of the first die still has probability $\\frac{1}{6}$, the same as before. Any other sum rules out some values. If the sum is less than $7$, the first die cannot be $6$. If it is more than $7$, the first die cannot be $1$.",
+      summary: "$P(\\text{first die} = k \\mid \\text{sum } 7) = \\frac{1}{6}$ for every $k$ from $1$ to $6$.",
+      builtOn: [{"label":"Conditional probability","url":"/probability/definitions#conditional_probability"},{"label":"Independent events","url":"/probability/definitions#independent_events"}],
+      similar: ["reversed-conditional-equal-probabilities"],
+      lesson: {"url":"/probability/conditional-probability#sum-seven-says-nothing-about-first-die","label":"Conditional probability"},
+      tabs: [{"title":"Compare sum 8 and sum 7","content":"Given the sum $8$, the first die is $2, 3, 4, 5$ or $6$. Three of these five values are even, so the chance of an even first die rises from $\\frac{1}{2}$ to $\\frac{3}{5}$. Given the sum $7$, all six values remain, and the chance stays $\\frac{3}{6} = \\frac{1}{2}$."},{"title":"The sums that tell you the most","content":"The sums $2$ and $12$ leave only one outcome, so you know both dice. The sums $3$ and $11$ leave two outcomes. The closer the sum is to $7$, the more outcomes remain, and the less you learn."}],
+      links: {"related":[{"url":"/probability/visual-tools/dice-roll","label":"List the outcomes for any sum in the dice tool","kicker":"Tool"},{"url":"/probability/independence","label":"Independent events","kicker":"Lesson"}]},
+    },
   ],
 };
 

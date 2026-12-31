@@ -496,6 +496,7 @@ import SimpleCombination from '../../../../app/components/combinatorics/new-visu
 import demoUnitFrame from '../../../../app/components/demo-unit/demoUnitFrame'
 import simpleCombinationDiagrams from '@/app/components/combinatorics/new-visualizers/scenes/simpleCombinationDiagrams'
 import RelatedTools from '@/app/components/related-tools/RelatedTools'
+import MediaWidget from '@/app/components/page-components/learning-widgets/media-widget/MediaWidget'
 import ExplanationDetails from '@/app/components/ExplanationDetails'
 import ToolDemoPlayer from '@/app/components/demo-player/ToolDemoPlayer'
 import { processContent } from '@/app/utils/contentProcessor'
@@ -503,6 +504,8 @@ import { getRelatedTools } from '@/app/utils/getRelatedTools'
 
 
 export async function getStaticProps(){
+  const { getVideos } = await import('@/app/utils/getVideos.mjs')
+  const pageVideos = getVideos('combinatorics', ['simple-combination-short'])
 
   const keyWords = [
     'combination',
@@ -1118,6 +1121,7 @@ Press Play or Step to begin.` },
 
   return {
     props: {
+      pageVideos,
       instructions,
       demos,
       relatedTools: getRelatedTools('combination'),
@@ -1143,7 +1147,7 @@ Press Play or Step to begin.` },
   }
 }
 
-export default function SimpleCombinationVisualizer({ instructions, demos,relatedTools, seoData, sectionsContent, introContent, faqQuestions, schemas, stateUnits, explanations}) {
+export default function SimpleCombinationVisualizer({ pageVideos, instructions, demos,relatedTools, seoData, sectionsContent, introContent, faqQuestions, schemas, stateUnits, explanations}) {
 
   const demo = (id) => (
     <ToolDemoPlayer
@@ -1179,6 +1183,27 @@ export default function SimpleCombinationVisualizer({ instructions, demos,relate
     ]
   })
 
+  // Landing block for the simple combination post (app/api/db/post-landings/combinatorics.landings.json).
+  const simpleCombinationWidget = (
+    <MediaWidget
+      key={'simple-combination'}
+      id="simple-combination"
+      layout="compact"
+      title="Why we divide by r!"
+      media={pageVideos['simple-combination-short'] || null}
+      labels={{ notes: 'Details' }}
+      sections={[
+        { style: 'idea', title: 'Triangles from points on a circle', content: 'Mark $5$ points on a circle and connect any three of them. The triangle $ABC$ is the same as $BCA$ or $CAB$, so the order does not matter. The number of triangles is $C(5, 3) = \\frac{5 \\cdot 4 \\cdot 3}{3!} = 10$. In the tool above, set $n = 5$ and $r = 3$: each card is one triangle.' },
+        { style: 'try', content: 'At a party, every two people shake hands exactly once. There are $45$ handshakes. How many people are at the party?', answer: '$10$. A handshake is a choice of $2$ people, and the order does not matter. So $C(n, 2) = \\frac{n(n - 1)}{2} = 45$, which gives $n(n - 1) = 90 = 10 \\cdot 9$.' },
+      ]}
+      links={{ related: [
+        { url: '#grouping-by-smallest-item', label: 'Count the same groups by smallest item', kicker: 'On this page' },
+        { url: '/combinatorics/combinations#combinations', label: 'Permutation or combination?', kicker: 'Lesson' },
+      ] }}
+    />
+  )
+  const withWidget = (section, widget) => ({ ...section, content: [widget, ...section.content] })
+
   const genericSections = [
     plain('obj0', 'key-terms'),
     stateRow('obj1', 'getting-started', 'idle'),
@@ -1190,7 +1215,7 @@ export default function SimpleCombinationVisualizer({ instructions, demos,relate
     plain('obj6', 'mode-switch'),
     plain('obj7', 'right-panel-and-progress'),
     plain('obj8', 'what-is-a-combination'),
-    stateRow('obj9', 'deriving-c-n-r', 'default32'),
+    withWidget(stateRow('obj9', 'deriving-c-n-r', 'default32'), simpleCombinationWidget),
     plain('obj10', 'related-concepts'),
     // {
     //     id:'11',
