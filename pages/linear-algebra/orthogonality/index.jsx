@@ -1096,7 +1096,7 @@ These two pairs of complements are the structural backbone of projection and [le
 
 [Least-squares](!/linear-algebra/orthogonality/least-squares) approximation — the best approximate solution when $A\\mathbf{x} = \\mathbf{b}$ has no exact solution — reduces to projecting $\\mathbf{b}$ onto the column space. The normal equations $A^TA\\hat{\\mathbf{x}} = A^T\\mathbf{b}$ are [a direct consequence of the orthogonality condition on the residual](https://linearalgebranotes.com/orthogonality/normal-equations#rule-normal).
 
-[Orthogonal matrices](!/linear-algebra/matrix/types) preserve lengths and angles, making them numerically stable in computation. The [Gram-Schmidt process](!/linear-algebra/orthogonality/gram-schmidt) converts any basis into an orthogonal one, ensuring these benefits are always available.
+[Orthogonal matrices](!/linear-algebra/matrix/types) preserve lengths and angles, making them numerically stable in computation. The [orthogonal matrices visualizer](!/linear-algebra/visual-tools/orthogonal-matrices) tests a matrix for both properties. The [Gram-Schmidt process](!/linear-algebra/orthogonality/gram-schmidt) converts any basis into an orthogonal one, ensuring these benefits are always available.
 
 @academic[punchline:Perpendicular directions do not interfere, so each piece of a problem is solved on its own, with one dot product.]@`,
     before: ``,

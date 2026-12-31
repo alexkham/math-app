@@ -72,6 +72,12 @@
       "kind": "short",
       "title": "Multiplying a Matrix by a Number",
       "duration": "0:56"
+    },
+    "matrix-times-matrix-short": {
+      "youtube": "4dLFfGdAht0",
+      "kind": "short",
+      "title": "Matrix Multiplication: Matrix Times a Matrix",
+      "duration": "1:02"
     }
   }
 }

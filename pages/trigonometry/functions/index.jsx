@@ -2774,7 +2774,7 @@ Several patterns are worth noting. Tangent and secant share the same excluded po
 
 **Step 1: Reduce to a standard range.** If the angle exceeds $360°$ (or $2\\pi$), or if it is negative, find a coterminal angle in $[0°, 360°)$ or $[0, 2\\pi)$ by adding or subtracting full rotations. For example, $\\sin(750°) = \\sin(750° - 2 \\times 360°) = \\sin(30°)$.
 
-**Step 2: Identify the quadrant.** Determine which quadrant the angle falls in (or whether it is a quadrantal angle lying on an axis). This determines the sign of the function value.
+**Step 2: Identify the quadrant.** Determine which quadrant the angle falls in (or whether it is a quadrantal angle lying on an axis). This determines the sign of the function value. The [ASTC sign chart](!/trigonometry/visual-tools/functions-signs) shows the sign of all six functions in each quadrant.
 
 **Step 3: Find the reference angle.** Compute the acute angle between the terminal side and the $x$-axis. The reference angle identifies which set of exact values (from the [special right triangles](!/trigonometry/right-triangle)) to use.
 

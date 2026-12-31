@@ -181,6 +181,21 @@
       "layout": "expanded",
       "fact": "tripling-matrix-determinant-ninefold",
       "video": "matrix-times-number-short"
+    },
+    "matrix-times-matrix": {
+      "page": "/linear-algebra/matrix/operations",
+      "anchor": "5",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2027-01-05"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "matrix-product-counts-routes",
+      "video": "matrix-times-matrix-short"
     }
   }
 }

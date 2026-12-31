@@ -486,6 +486,21 @@ const algebraFacts = {
       video: "difference-of-squares-short",
       links: {"related":[{"url":"/algebra/visual-tools/identities/difference-of-squares","label":"Cut the square into a rectangle in the tool","kicker":"Tool"}]},
     },
+    {
+      id: "plus-minus-root-three-values",
+      name: "If $\\sqrt{25}$ meant $\\pm 5$, then $\\sqrt{25} + \\sqrt{25}$ would have three values",
+      group: "roots",
+      category: "roots",
+      bridges: [],
+      surprise: "Both $5^2$ and $(-5)^2$ are $25$, so $\\pm 5$ looks like the more complete answer.",
+      explanation: "Suppose each $\\sqrt{25}$ could be $5$ or $-5$. Then $\\sqrt{25} + \\sqrt{25}$ could be $5 + 5 = 10$, or $5 - 5 = 0$, or $-5 - 5 = -10$. One expression would have three values, and you could not calculate with it. So the symbol $\\sqrt{\\phantom{x}}$ has one meaning, the non-negative root. That gives $\\sqrt{25} = 5$.",
+      summary: "$\\sqrt{25} = 5$, one value, so that expressions with roots have one value too.",
+      builtOn: [{"label":"Principal root","url":"/algebra/definitions#principal_root"}],
+      similar: [],
+      lesson: {"url":"/algebra/roots#plus-minus-root-three-values","label":"Roots"},
+      tabs: [{"title":"Where the two answers belong","content":"$x^2 = 25$ is an equation, and it has two solutions: $x = \\sqrt{25} = 5$ and $x = -\\sqrt{25} = -5$. $\\sqrt{25}$ is a number, and it is $5$. The $\\pm$ comes from solving the equation, not from the root."},{"title":"In the quadratic formula","content":"The formula is $x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$. The $\\pm$ is written in front of the root because the root alone gives only one number. If the root already meant both signs, nobody would need to write it."}],
+      links: {"related":[{"url":"/algebra/equations/quadratic","label":"Quadratic equations","kicker":"Lesson"},{"url":"/algebra/roots/functions","label":"The square root as a function","kicker":"Lesson"}]},
+    },
   ],
 };
 

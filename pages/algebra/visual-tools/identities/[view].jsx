@@ -398,6 +398,8 @@ The right panel shows the four written steps with the current step highlighted a
           title: `Related Concepts and Tools`,
           content: `**Algebraic Identities** — Hub for all seven identity visualizers.
 
+[Algebraic Identities](!/algebra/identities) — The lesson that states and proves all of the identities, this one included.
+
 [Square of a Multinomial](!/algebra/visual-tools/identities/square-of-multinomial) — Visual proof of $(a+b+c+d)^2$ for any number of terms, drawn for 2 to 10: an n × n grid of squares and twin pairs.
 
 [Product of Two Binomials](!/algebra/visual-tools/identities/product-of-binomials) — Visual proof of $(a+b)(c+d) = ac + ad + bc + bd$: a rectangle cut into four pieces.

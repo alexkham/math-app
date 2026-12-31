@@ -842,7 +842,8 @@ A drag that would put $A$ on the segment $BC$ is refused: with the three points 
           content: `• **Which lengths make a triangle.** Three lengths are the sides of a triangle exactly when each is shorter than the other two together; it is enough to check the longest. Sides $3$, $4$, $5$ work; sides $2$, $3$, $6$ do not, since $2 + 3 < 6$.
 • **The difference of two sides.** Rearranging $BA + AC > BC$ gives $BC - AC < BA$: any side is longer than the difference of the other two.
 • **Polygons and paths.** Applied corner by corner, a straight segment is shorter than any broken line joining its ends, so the perimeter of a polygon drawn inside another convex polygon is shorter than the outer perimeter.
-• **Beyond geometry.** The same inequality, $d(x, z) \\le d(x, y) + d(y, z)$, is one of the three conditions that every notion of distance must satisfy, from the ordinary plane to abstract metric spaces.`,
+• **Beyond geometry.** The same inequality, $d(x, z) \\le d(x, y) + d(y, z)$, is one of the three conditions that every notion of distance must satisfy, from the ordinary plane to abstract metric spaces.
+• **The same inequality for numbers and vectors.** For real numbers it reads $|a + b| \\le |a| + |b|$: see [absolute value](!/algebra/absolute-value). For complex numbers it bounds the [modulus of a sum](!/complex-numbers/absolute-value), and for vectors the [length of a sum](!/linear-algebra/orthogonality/inner-product).`,
           before: '',
           after: '',
           link: ''

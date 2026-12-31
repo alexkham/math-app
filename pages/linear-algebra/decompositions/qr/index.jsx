@@ -2202,7 +2202,7 @@ Householder QR is more numerically stable than Gram-Schmidt. It achieves backwar
     title: `Thin QR vs. Full QR`,
     content: `The thin (reduced) QR factorization has $Q_1$ of size $m \\times n$ with orthonormal columns and $R_1$ of size $n \\times n$ upper triangular: $A = Q_1 R_1$. This is the version produced by Gram-Schmidt and is sufficient for most applications.
 
-[The full QR factorization extends](https://linearalgebranotes.com/orthogonality/gram-schmidt#rule-extension) $Q_1$ to a square $m \\times m$ orthogonal matrix $Q$ by appending $m - n$ columns forming an orthonormal basis for $\\text{Col}(A)^\\perp$. The factor $R$ is extended to $m \\times n$ by appending $m - n$ rows of zeros: $A = QR$.
+[The full QR factorization extends](https://linearalgebranotes.com/orthogonality/gram-schmidt#rule-extension) $Q_1$ to a square $m \\times m$ orthogonal matrix $Q$ by appending $m - n$ columns forming an orthonormal basis for $\\text{Col}(A)^\\perp$. The factor $R$ is extended to $m \\times n$ by appending $m - n$ rows of zeros: $A = QR$. To test whether a square $Q$ is orthogonal, enter it in the [orthogonal matrices visualizer](!/linear-algebra/visual-tools/orthogonal-matrices).
 
 The full version is needed when the [orthogonal complement](!/linear-algebra/orthogonality) of the column space is required — for instance, when extracting a basis for the [left null space](!/linear-algebra/vector-spaces/fundamental-spaces). The thin version is more economical for system solving and [least squares](!/linear-algebra/orthogonality/least-squares).
 

@@ -814,7 +814,7 @@ $$a^2 + 2ab + b^2 = (a + b)^2$$]@
 @academic[formula_callout:Perfect Square Trinomials
 $$a^2 - 2ab + b^2 = (a - b)^2$$]@
 
-The test for a perfect square trinomial has three parts: the first term must be a perfect square, the last term must be a perfect square, and the middle term must equal twice the product of their square roots. If all three conditions hold, the trinomial is the square of a binomial.
+The test for a perfect square trinomial has three parts: the first term must be a perfect square, the last term must be a perfect square, and the middle term must equal twice the product of their square roots. If all three conditions hold, the trinomial is the square of a binomial. The minus pattern is drawn as areas in the [square of a difference visual proof](!/algebra/visual-tools/identities/square-of-difference).
 
 @academic[example:Example
 For $x^2 + 10x + 25$, the first term is $x^2$, the last is $5^2$, and the middle term $10x = 2 \\cdot x \\cdot 5$. All conditions are met, so $x^2 + 10x + 25 = (x + 5)^2$.]@

@@ -3902,7 +3902,9 @@ Addition and scalar multiplication together give the set of all $m \\times n$ ma
   },
   obj5: {
     title: `Matrix Multiplication — Definition`,
-    content: `For $A$ of size $m \\times n$ and $B$ of size $n \\times p$, the product $AB$ is an $m \\times p$ matrix whose $(i,j)$ entry is the [dot product](!/linear-algebra/vectors/dot-product) of row $i$ of $A$ with column $j$ of $B$:
+    content: `@fact[matrix-product-counts-routes]@
+
+For $A$ of size $m \\times n$ and $B$ of size $n \\times p$, the product $AB$ is an $m \\times p$ matrix whose $(i,j)$ entry is the [dot product](!/linear-algebra/vectors/dot-product) of row $i$ of $A$ with column $j$ of $B$:
 
 @academic[formula_callout:matrix_multiplication|Matrix Multiplication|$$(AB)_{ij} = \\sum_{k=1}^{n} a_{ik} b_{kj}$$]@
 @academic[formulas_link:/linear-algebra/formulas#matrix_multiplication]@

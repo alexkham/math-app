@@ -105,6 +105,21 @@
       "layout": "expanded",
       "fact": "square-beats-rectangle-same-perimeter",
       "video": "difference-of-squares-short"
+    },
+    "square-root-of-25": {
+      "page": "/algebra/roots",
+      "anchor": "3",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "photo",
+          "date": "2027-01-05"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "plus-minus-root-three-values",
+      "video": null
     }
   }
 }

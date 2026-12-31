@@ -1067,7 +1067,7 @@ const characteristicPolynomial = {
           formula: 'multiplicity of $\\lambda$ as a root',
           condition: '$m_g \\leq m_a$, never the reverse',
           strict: true,
-          note: 'How many times a root repeats, which is not the same as how many independent eigenvectors it has. When the geometric count falls short the matrix is defective and cannot be [diagonalized](!/linear-algebra/eigen/diagonalization) \u2014 the polynomial cannot detect this on its own.',
+          note: 'How many times a root repeats, which is not the same as how many independent eigenvectors it has. When the geometric count falls short the matrix is defective and cannot be [diagonalized](!/linear-algebra/eigen/diagonalization) \u2014 the polynomial cannot detect this on its own. Enter a defective matrix in the [matrix diagonalization visualizer](!/linear-algebra/visual-tools/matrix-diagonalization) to see where the process stops.',
         },
         {
           name: 'Similarity invariance',

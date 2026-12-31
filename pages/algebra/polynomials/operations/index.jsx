@@ -605,7 +605,7 @@ $$(a - b)^2 = a^2 - 2ab + b^2$$
 Squaring each term on its own gives $(x + 3)^2 = x^2 + 9$; at $x = 1$ that is $10$, but $(1 + 3)^2 = 16$. The square keeps its middle term: $(x + 3)^2 = x^2 + 6x + 9$.
 [Read more](!#pitfall-dropping-the-middle-term)]@
 
-Squaring a binomial means multiplying it by itself: $(a + b)^2 = (a + b)(a + b)$. Distributing produces four products, $a^2$, $ab$, $ba$ and $b^2$, and the two middle ones are equal, so they combine into a single term.
+Squaring a binomial means multiplying it by itself: $(a + b)^2 = (a + b)(a + b)$. Distributing produces four products, $a^2$, $ab$, $ba$ and $b^2$, and the two middle ones are equal, so they combine into a single term. For the minus case, the [square of a difference visual proof](!/algebra/visual-tools/identities/square-of-difference) shows the same pieces as areas.
 
 The middle term is always twice the product of the two original terms — a detail that connects directly to identifying perfect square trinomials when [factoring](!/algebra/polynomials/factoring).
 

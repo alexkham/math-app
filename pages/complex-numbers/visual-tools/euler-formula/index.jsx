@@ -208,6 +208,8 @@ obj10:{
   title:`Related Concepts and Tools`,
   content:`Euler's formula is the theoretical backbone of the entire visual tools section. Almost everything else here is a consequence of $e^{i\\theta} = \\cos\\theta + i\\sin\\theta$ in one way or another.
 
+The formula itself is derived in the lesson on the [exponential form](!/complex-numbers/exponential-form). Its right-hand side, cosine plus $i$ times sine, is the [trigonometric form](!/complex-numbers/trigonometric-form) of a complex number on the unit circle.
+
 The most direct application is the [Polar & Rectangular Converter](!/complex-numbers/visual-tools/polar-rectangular). The polar form $re^{i\\theta}$ you see labeled on this plane is exactly what that tool converts to and from. If you set $r = 1$ here and drag $\\theta$, you are tracing the same right triangle that converter uses to extract $a = r\\cos\\theta$ and $b = r\\sin\\theta$.
 
 The reason $e^{i\\theta}$ matters for arithmetic becomes concrete in the [Multiplication Visualizer](!/complex-numbers/visual-tools/multiplication). The key property is $e^{i\\alpha} \\cdot e^{i\\beta} = e^{i(\\alpha+\\beta)}$ — multiplying two complex numbers in polar form just adds their angles. That is not a coincidence or a trick; it follows directly from the exponential law you see here.

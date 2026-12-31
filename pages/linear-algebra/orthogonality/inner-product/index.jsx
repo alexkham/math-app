@@ -1444,7 +1444,7 @@ The proof considers the expression $\\|\\mathbf{u} - t\\mathbf{v}\\|^2 \\geq 0$ 
 @academic[formula_callout:triangle_inequality|Triangle Inequality|$$\\|\\mathbf{u} + \\mathbf{v}\\| \\leq \\|\\mathbf{u}\\| + \\|\\mathbf{v}\\|$$]@
 @academic[formulas_link:/linear-algebra/formulas#triangle_inequality]@
 
-The length of one side of a triangle never exceeds the sum of the other two. Equality holds if and only if $\\mathbf{u}$ and $\\mathbf{v}$ point in the same direction (one is a non-negative scalar multiple of the other).
+The length of one side of a triangle never exceeds the sum of the other two, the fact Euclid proves for any triangle in the [triangle inequality proof](!/geometry/visual-tools/triangle-inequality). Equality holds if and only if $\\mathbf{u}$ and $\\mathbf{v}$ point in the same direction (one is a non-negative scalar multiple of the other).
 
 @academic[pitfall,aside:true,width:35%:Adding the lengths of a sum
 Writing $\\|\\mathbf{u} + \\mathbf{v}\\| = \\|\\mathbf{u}\\| + \\|\\mathbf{v}\\|$ for $\\mathbf{u} = (3, 0)$ and $\\mathbf{v} = (0, 4)$ gives $3 + 4 = 7$. The sum is $(3, 4)$, so $\\|\\mathbf{u} + \\mathbf{v}\\| = 5$.

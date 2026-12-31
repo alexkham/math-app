@@ -656,7 +656,7 @@ export default function CDFDiscreteVisualizerPage({ instructions, demos,relatedT
       <Breadcrumb/>
       <br/>
       <br/>
-      <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Cumulative Distribution Function(CDF) of Discrete Distributions</h1>
+      <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Discrete CDF Visualizer: Cumulative Distribution Function</h1>
    <div style={{width:'80%', margin:'auto'}}>
      <ExplanationDetails title='How to use' instructions={instructions} accent='#4F46E5' />
    </div>

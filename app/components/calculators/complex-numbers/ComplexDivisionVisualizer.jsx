@@ -175,7 +175,8 @@ export default function ComplexDivisionVisualizer({ explanations }) {
       ` }} />
 
       <div style={styles.header}>
-        <h1 style={styles.title}>Complex Division</h1>
+        {/* h2: the page title is the only h1 */}
+        <h2 style={styles.title}>Complex Division</h2>
         <span style={styles.subtitle}>Divide magnitudes, subtract angles</span>
       </div>
 

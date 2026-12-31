@@ -1170,7 +1170,7 @@ export default function FunctionsSignsPage({ instructions, demos,relatedTools, s
    <Breadcrumb/>
    <br/>
    <br/>
-   <h1 className='title' style={{marginTop:'-50px',marginBottom:'-50px'}}>Trigonometric Functions Signs by Quadrants</h1>
+   <h1 className='title' style={{marginTop:'-50px',marginBottom:'-50px'}}>Trig Function Signs by Quadrant (ASTC)</h1>
    <div style={{width:'80%', margin:'auto'}}>
      <ExplanationDetails title='How to use' instructions={instructions} accent='#4F46E5' />
    </div>

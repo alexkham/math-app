@@ -62,10 +62,13 @@ import FunctionGraph from '@/app/components/page-components/rules/pictures/Funct
 import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
 import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
 import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneVectors'
+import { withFactWidgets } from '@/app/components/page-components/learning-widgets/fact-widget/placeFacts'
 
 export async function getStaticProps(){
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageTheorems } = await getPageRuleData('/algebra/roots')
+  const { getPageFactData } = await import('@/app/utils/getPageFacts.mjs')
+  const { pageFactData } = await getPageFactData('/algebra/roots')
 const keyWords = [
   'roots algebra',
   'radicals math',
@@ -379,7 +382,9 @@ To compute a square, cube or nth root of any number, use the [root calculator](!
 
   obj3: {
     title: `Principal Roots`,
-    content: `Positive numbers have two square roots. Both 5 and $-5$ square to 25. But the radical symbol returns only one value — the principal root.
+    content: `@fact[plus-minus-root-three-values]@
+
+Positive numbers have two square roots. Both 5 and $-5$ square to 25. But the radical symbol returns only one value — the principal root.
 
 For square roots and all even-index roots, the principal root is the non-negative one.
 
@@ -904,6 +909,7 @@ $$= \\sqrt{25} = 5$$`, `An expression such as $\\sqrt{x^2 + 9}$ stays as it is; 
    return {
   props: {
     pageTheorems,
+    pageFactData,
     formulaSummaryData,
     pitfallData,
     faqQuestions,
@@ -935,7 +941,9 @@ const figureTheme = { title: '#06357A', parentBg: '#06357A', accent: '#2563EB', 
 
 const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
 
-export default function RootsAndRadicalsPage({ pageTheorems,  formulaSummaryData, pitfallData,faqQuestions, rootsSubtreeOutline, radicalFunctionCases,
+const FACT_COMPONENTS = {}
+
+export default function RootsAndRadicalsPage({ pageTheorems, pageFactData,  formulaSummaryData, pitfallData,faqQuestions, rootsSubtreeOutline, radicalFunctionCases,
   seoData,
   sectionsContent,
   introContent,
@@ -1310,6 +1318,8 @@ $$\\sqrt[4]{81} = 3 \\quad \\text{because} \\quad 3^4 = 81$$]@`,
     
 ]
 
+  const factSections = withFactWidgets(genericSections, pageFactData, FACT_COMPONENTS)
+
   return (
    <>
  <Head>
@@ -1364,7 +1374,7 @@ $$\\sqrt[4]{81} = 3 \\quad \\text{because} \\quad 3^4 = 81$$]@`,
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Roots (Radicals)</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={factSections}
     showSecondaryNav={true}
          secondaryNavMode="children"  // or "children"
          secondaryNavTitle="More in this Section"
@@ -1390,7 +1400,7 @@ $$\\sqrt[4]{81} = 3 \\quad \\text{because} \\quad 3^4 = 81$$]@`,
      variant="light"
    />
    <br/>
-   <Sections sections={genericSections.slice(1)}/>
+   <Sections sections={factSections.slice(1)}/>
    <br/>
    <br/>
    <br/>

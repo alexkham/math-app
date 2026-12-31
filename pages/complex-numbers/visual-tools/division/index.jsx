@@ -676,6 +676,8 @@ obj11:{
   title:`Related Concepts and Tools`,
   content:`Division is where the conjugate and polar form converge — the algebraic method needs one, the geometric method needs the other. Both threads lead somewhere.
 
+The lessons behind the two methods are the [complex conjugate](!/complex-numbers/complex-conjugate), the [multiplicative inverse](!/complex-numbers/multiplicative-inverse), which is division of 1 by a complex number, and the [exponential form](!/complex-numbers/exponential-form), where dividing becomes subtracting exponents.
+
 The algebraic side connects directly to the [Complex Conjugate Explorer](!/complex-numbers/visual-tools/complex-conjugate). Multiplying by $\\frac{\\bar{z_2}}{\\bar{z_2}}$ works precisely because $z_2 \\cdot \\bar{z_2} = |z_2|^2$ is always real — that identity is the whole mechanism. If the step-by-step panel here feels like a trick, that tool explains why it always works.
 
 The geometric side — divide the moduli, subtract the angles — is the mirror image of multiplication. The [Multiplication Visualizer](!/complex-numbers/visual-tools/multiplication) shows the same logic in reverse: multiply moduli, add angles. Running both tools with the same two points makes the relationship between the operations immediate.
@@ -1191,7 +1193,7 @@ export default function PageTemplate({ instructions, demos,relatedTools, seoData
    <Breadcrumb/>
    <br/>
    <br/>
-   <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Complex Numbers Division</h1>
+   <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Complex Division Visualizer</h1>
    <div style={{width:'80%', margin:'auto'}}>
      <ExplanationDetails title='How to use' instructions={instructions} accent='#4F46E5' />
    </div>

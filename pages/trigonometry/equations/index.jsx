@@ -1428,7 +1428,7 @@ If $|a| > 1$, there is no solution.
 
 **Step 1: Find the reference angle.** Compute $\\alpha = \\arcsin(|a|)$ — the acute angle whose sine equals $|a|$. For standard values, this comes from the [unit circle](!/trigonometry/unit-circle) or special triangles. For non-standard values, use a calculator with the [inverse sine function](!/trigonometry/inverse-functions).
 
-**Step 2: Determine the quadrants.** Sine is positive in Quadrants I and II, negative in Quadrants III and IV.
+**Step 2: Determine the quadrants.** Sine is positive in Quadrants I and II, negative in Quadrants III and IV. Check any function and quadrant in the [trig function signs visualizer](!/trigonometry/visual-tools/functions-signs).
 
 - If $a > 0$: solutions are in Quadrants I and II.
 - If $a < 0$: solutions are in Quadrants III and IV.

@@ -764,7 +764,7 @@ export default function OrthogonalVisualizer({ instructions, demos,seoData, sect
    <Breadcrumb/>
    <br/>
    <br/>
-   <h1 className='title' style={{marginTop:'0px',marginBottom:'0px'}}>Orthogonal Matrices</h1>
+   <h1 className='title' style={{marginTop:'0px',marginBottom:'0px'}}>Orthogonal Matrices Visualizer</h1>
    <div style={{width:'80%', margin:'auto'}}>
      <ExplanationDetails title='How to use' instructions={instructions} accent='#4F46E5' />
    </div>

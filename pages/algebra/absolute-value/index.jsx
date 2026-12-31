@@ -285,7 +285,7 @@ When $a$ and $b$ have the same sign, nothing cancels and the two sides are equal
 
 Replacing $b$ by $b - a$ and rearranging gives the reverse form, $\\big||a| - |b|\\big| \\leq |a - b|$: two numbers are at least as far apart as their distances from zero differ.
 
-The same inequality holds for complex numbers, where $a$, $b$ and $a + b$ form the sides of an actual triangle. The proof and the reverse form are on the [modulus of complex numbers](!/complex-numbers/absolute-value) page.`,
+The same inequality holds for complex numbers, where $a$, $b$ and $a + b$ form the sides of an actual triangle. The proof and the reverse form are on the [modulus of complex numbers](!/complex-numbers/absolute-value) page. The geometric fact behind the name, that two sides of a triangle are together longer than the third, is shown step by step in the [triangle inequality proof](!/geometry/visual-tools/triangle-inequality).`,
   before: ``,
   after: ``,
   link: '',

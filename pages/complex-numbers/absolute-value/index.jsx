@@ -786,7 +786,9 @@ The name comes from geometry. In the [complex plane](!/complex-numbers/geometric
 
 The vector interpretation makes this vivid. View $z_1$ and $z_2$ as arrows from the origin. Their sum $z_1 + z_2$ places $z_2$ at the tip of $z_1$ and measures the resultant. Walking along both vectors sequentially covers distance $|z_1| + |z_2|$. The straight-line resultant covers at most that distance, and typically less unless the vectors point in the same direction.
 
-The inequality extends to any finite sum: $|z_1 + z_2 + \\cdots + z_n| \\leq |z_1| + |z_2| + \\cdots + |z_n|$. Repeated application of the two-term inequality yields this generalization immediately.`,
+The inequality extends to any finite sum: $|z_1 + z_2 + \\cdots + z_n| \\leq |z_1| + |z_2| + \\cdots + |z_n|$. Repeated application of the two-term inequality yields this generalization immediately.
+
+The triangle itself has a classical proof that uses no coordinates at all. Watch Euclid's argument step by step in the [triangle inequality proof](!/geometry/visual-tools/triangle-inequality).`,
   after: ``,
   link: '',
 },

@@ -1075,7 +1075,7 @@ const spectralProperties = {
   title: 'Spectral properties at a glance',
   tallyLabel: 'operations',
   intro: 'Nine operations, each linked to the section that derives it. The column worth watching is whether the eigenvectors survive \u2014 most operations move the eigenvalues while leaving the directions fixed, and the two exceptions are the informative ones.',
-  footnote: 'The pattern: anything built from $A$ by polynomials, inversion or shifting keeps the eigenvectors and transforms the eigenvalues by the same rule. Transposition and similarity are the exceptions \u2014 they preserve the spectrum but change or relabel the directions, which is exactly why [diagonalization](!/linear-algebra/eigen/diagonalization) is a statement about a basis rather than about numbers.',
+  footnote: 'The pattern: anything built from $A$ by polynomials, inversion or shifting keeps the eigenvectors and transforms the eigenvalues by the same rule. Transposition and similarity are the exceptions \u2014 they preserve the spectrum but change or relabel the directions, which is exactly why [diagonalization](!/linear-algebra/eigen/diagonalization) is a statement about a basis rather than about numbers. The [matrix diagonalization visualizer](!/linear-algebra/visual-tools/matrix-diagonalization) builds that basis step by step.',
   laws: [
     {
       name: 'Trace',

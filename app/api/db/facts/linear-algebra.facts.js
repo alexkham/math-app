@@ -863,6 +863,22 @@ const linearAlgebraFacts = {
       video: "matrix-times-number-short",
       links: {"related":[{"url":"/linear-algebra/visual-tools/matrix-scalar-multiplication","label":"See every entry multiplied in the tool","kicker":"Tool"},{"url":"/linear-algebra/determinants/properties","label":"Properties of determinants","kicker":"Lesson"}]},
     },
+    {
+      id: "matrix-product-counts-routes",
+      name: "Multiplying two matrices counts the routes of a two-step trip",
+      group: "matrix",
+      category: "matrix/operations",
+      bridges: [],
+      surprise: "Row times column looks like a rule that somebody invented.",
+      explanation: "Let $P$ hold the number of bus lines from each start town (rows) to each middle town (columns), and $Q$ from each middle town (rows) to each end town (columns). To go from start $i$ to end $j$, pass through one middle town: multiply the two numbers, because every first bus can be followed by every second bus. Then add over all the middle towns. That is row $i$ of $P$ times column $j$ of $Q$.",
+      summary: "Entry $(i, j)$ of $PQ$ is the number of ways to go from $i$ to $j$ in two steps.",
+      builtOn: [{"label":"Matrix","url":"/linear-algebra/definitions#matrix"}],
+      similar: ["subtracting-photos-shows-motion"],
+      lesson: {"url":"/linear-algebra/matrix/operations#matrix-product-counts-routes","label":"Matrix › Operations"},
+      tabs: [{"title":"Example","content":"Take $P = \\begin{pmatrix} 1 & 2 \\\\ 3 & 0 \\end{pmatrix}$ and $Q = \\begin{pmatrix} 2 & 1 \\\\ 1 & 4 \\end{pmatrix}$. From start $1$ to end $1$ there are $1 \\cdot 2$ routes through the first middle town and $2 \\cdot 1$ through the second, $4$ in all. The full table is $PQ = \\begin{pmatrix} 4 & 9 \\\\ 6 & 3 \\end{pmatrix}$."},{"title":"Why the sizes must match","content":"The columns of $P$ and the rows of $Q$ are the same middle towns, so there must be equally many of them. The start and end towns can be any number, and they give the size of the product."}],
+      video: "matrix-times-matrix-short",
+      links: {"related":[{"url":"/visual-tools/matrix-multiplication","label":"Enter your own matrices in the tool","kicker":"Tool"}]},
+    },
   ],
 };
 

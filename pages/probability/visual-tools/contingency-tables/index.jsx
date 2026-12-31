@@ -748,7 +748,7 @@ Cell A₁ ∩ B₁ + total P(B₁) highlighted.
       faqQuestions,
       schemas,
       seoData: {
-        title: "Contingency Tables - Interactive Probability Tool | Learn Math Class",
+        title: "Contingency Table and Joint Probability Table: Interactive Tool | Learn Math Class",
         description: "Explore joint, marginal, and conditional probabilities with interactive contingency tables. Visualize 2×2, 2×3, 2×4, and 3×3 probability tables with highlighting.",
         keywords: keyWords.join(", "),
         url: "/probability/visual-tools/contingency-tables",
@@ -960,7 +960,7 @@ const genericSections = [
       <Breadcrumb/>
       <br/>
       <br/>
-      <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Contingency Tables</h1>
+      <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Contingency Tables: the Joint Probability Table</h1>
    <div style={{width:'80%', margin:'auto'}}>
      <ExplanationDetails title='How to use' instructions={instructions} accent='#4F46E5' />
    </div>
