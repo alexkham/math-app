@@ -135,6 +135,7 @@ const inequalitySymbolsCompare = {
 }
 
 import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import { withFactWidgets } from '@/app/components/page-components/learning-widgets/fact-widget/placeFacts'
 import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
 import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
 import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
@@ -143,6 +144,8 @@ import PlaneVectors from '@/app/components/page-components/rules/pictures/PlaneV
 export async function getStaticProps(){
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageTheorems } = await getPageRuleData('/algebra/inequalities')
+  const { getPageFactData } = await import('@/app/utils/getPageFacts.mjs')
+  const { pageFactData } = await getPageFactData('/algebra/inequalities')
 const keyWords = [
   "inequalities",
   "solving inequalities",
@@ -694,7 +697,9 @@ Endpoint inclusion is the final step. For non-strict inequalities ($\\leq$ or $\
 
   obj9: {
     title: `Linear Inequalities`,
-    content: `A [linear inequality](!/algebra/inequalities/linear) in one variable takes the form $ax + b < 0$ (or $>$, $\\leq$, $\\geq$) with $a \\neq 0$. The solution is always a single ray — a half-line extending from one boundary point toward positive or negative infinity.
+    content: `@fact[linear-inequality-without-a-flip]@
+
+A [linear inequality](!/algebra/inequalities/linear) in one variable takes the form $ax + b < 0$ (or $>$, $\\leq$, $\\geq$) with $a \\neq 0$. The solution is always a single ray — a half-line extending from one boundary point toward positive or negative infinity.
 
 The solving procedure is identical to that of a [linear equation](!/algebra/equations/linear): isolate the variable using addition and multiplication. The only complication arises when dividing by a negative coefficient, which reverses the inequality direction. The inequality $-3x \\geq 12$ becomes $x \\leq -4$ after dividing by $-3$, not $x \\geq -4$.
 
@@ -1120,6 +1125,7 @@ const schemas = {
    return {
   props: {
     pageTheorems,
+    pageFactData,
     pitfallData,
     faqQuestions,
     inequalityMoveProperties,
@@ -1148,8 +1154,9 @@ const schemas = {
    }
 
 const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors }
+const FACT_COMPONENTS = {}
 
-export default function InequalitiesPage({ pageTheorems,  pitfallData,inequalityMoveProperties, inequalityFamilyTree, faqQuestions,
+export default function InequalitiesPage({ pageTheorems, pageFactData, pitfallData,inequalityMoveProperties, inequalityFamilyTree, faqQuestions,
   seoData,
   sectionsContent,
   introContent,
@@ -1591,6 +1598,8 @@ export default function InequalitiesPage({ pageTheorems,  pitfallData,inequality
     
 ]
 
+  const factSections = withFactWidgets(genericSections, pageFactData, FACT_COMPONENTS)
+
   return (
    <>
  <Head>
@@ -1645,7 +1654,7 @@ export default function InequalitiesPage({ pageTheorems,  pitfallData,inequality
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Inequalities</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={factSections}
     showSecondaryNav={true}
          secondaryNavMode="siblings"  // or "children"
          secondaryNavTitle="More in this Section"
@@ -1673,7 +1682,7 @@ export default function InequalitiesPage({ pageTheorems,  pitfallData,inequality
 />
 
    <br/>
-   <Sections sections={genericSections.slice(1)}/>
+   <Sections sections={factSections.slice(1)}/>
    <br/>
    <br/>
    <br/>

@@ -96,6 +96,38 @@
       "fact": null,
       "video": "strong-composition-short",
       "note": "The Facebook post still links to the page top. Point it to this section after deploy."
+    },
+    "circular-permutations": {
+      "page": "/combinatorics/visual-tools/circular-permutation",
+      "anchor": "why-n-1-instead-of-n",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2027-01-13"
+        }
+      ],
+      "widget": "MediaWidget",
+      "layout": "compact",
+      "fact": null,
+      "video": "circular-permutations-short",
+      "note": "The Facebook post still links to the page top. Point it to this section after deploy."
+    },
+    "weak-composition": {
+      "page": "/combinatorics/visual-tools/weak-composition",
+      "anchor": "the-stars-and-bars-argument",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2027-01-15"
+        }
+      ],
+      "widget": "MediaWidget",
+      "layout": "compact",
+      "fact": null,
+      "video": "weak-composition-short",
+      "note": "The Facebook post still links to the page top. Point it to this section after deploy."
     }
   }
 }

@@ -634,6 +634,7 @@ const skillsToLearn = {
 };
 
 import Theorem from '@/app/components/page-components/rules/theorem/Theorem'
+import { withFactWidgets } from '@/app/components/page-components/learning-widgets/fact-widget/placeFacts'
 import FunctionGraph from '@/app/components/page-components/rules/pictures/FunctionGraph'
 import MappingDiagram from '@/app/components/page-components/rules/pictures/MappingDiagram'
 import MatrixSteps from '@/app/components/page-components/rules/pictures/patterns/MatrixSteps'
@@ -643,6 +644,8 @@ import VennRegions from '@/app/components/page-components/rules/pictures/VennReg
 export async function getStaticProps(){
   const { getPageRuleData } = await import('@/app/utils/getPageRules.mjs')
   const { pageTheorems } = await getPageRuleData('/probability/events')
+  const { getPageFactData } = await import('@/app/utils/getPageFacts.mjs')
+  const { pageFactData } = await getPageFactData('/probability/events')
 
   const keyWords = [
     'events in probability',
@@ -1110,7 +1113,8 @@ This idea prepares the ground for conditional probability and forms a key step t
     },
     patterns:{
       title:`Common Event Patterns in Problems`,
-      content:`
+      content:`@fact[one-six-in-six-dice-beats-two-in-twelve]@
+
 Certain forms of events appear again and again in probability questions. Recognizing these patterns makes it easier to break down situations and understand how different possibilities interact.
 
 - **"At least one"** — captures situations where any one of several conditions is enough.
@@ -1312,6 +1316,7 @@ $$P = 1 - \\left(\\frac{1}{6}\\right)^2 = 1 - \\frac{1}{36} = \\frac{35}{36}$$`,
   return {
     props: {
       pageTheorems,
+      pageFactData,
     pitfallData,
     eventTypesOutline,
     demoUnits,
@@ -1335,8 +1340,9 @@ $$P = 1 - \\left(\\frac{1}{6}\\right)^2 = 1 - \\frac{1}{36} = \\frac{35}{36}$$`,
 }
 
 const THEOREM_COMPONENTS = { FunctionGraph, MappingDiagram, MatrixSteps, PlaneVectors, VennRegions }
+const FACT_COMPONENTS = {}
 
-export default function EventsPage({ pageTheorems,  pitfallData,eventTypesOutline, 
+export default function EventsPage({ pageTheorems, pageFactData, pitfallData,eventTypesOutline, 
   seoData,
   sectionsContent,
   introContent,
@@ -1625,6 +1631,8 @@ The formula also tests a common hunch: a six comes up on one roll in six, so six
     // },
 ]
 
+  const factSections = withFactWidgets(genericSections, pageFactData, FACT_COMPONENTS)
+
   return (
    <>
    <Head>
@@ -1678,7 +1686,7 @@ The formula also tests a common hunch: a six comes up on one roll in six, so six
    <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Events in Probability</h1>
    <br/>
    <br/>
-   <SectionTableOfContents sections={genericSections}
+   <SectionTableOfContents sections={factSections}
     showSecondaryNav={true}
     secondaryNavMode="siblings"  // or "siblings"
     secondaryNavTitle="Other Pages in Probability Section" 
@@ -1704,7 +1712,7 @@ The formula also tests a common hunch: a six comes up on one roll in six, so six
      variant="light"
    />
    <br/>
-   <Sections sections={genericSections.slice(1)}/>
+   <Sections sections={factSections.slice(1)}/>
    <br/>
    <br/>
    <br/>

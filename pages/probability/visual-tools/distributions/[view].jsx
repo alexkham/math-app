@@ -345,7 +345,7 @@ export async function getStaticProps({ params }) {
   const viewConfig = {
     'binomial': {
       componentName: 'BinomialDistributionExplorer',
-      title: 'Binomial Distribution Calculator | Interactive Explorer | Learn Math Class',
+      title: 'Binomial Distribution Calculator with Steps | Learn Math Class',
       description: 'Calculate binomial probabilities for n trials with success probability p. Interactive tool with PMF/CDF visualization, parameter controls, and step-by-step probability calculations.',
       h1Title: 'Binomial Distribution Calculator',
       url: '/probability/visual-tools/distributions/binomial',
@@ -746,7 +746,7 @@ schemas: {
 
     'geometric': {
       componentName: 'GeometricDistributionExplorer',
-      title: 'Geometric Distribution Calculator | First Success Probability | Learn Math Class',
+      title: 'Geometric Distribution Calculator with Steps | Learn Math Class',
       description: 'Calculate geometric probabilities for trials until first success. Interactive calculator with memoryless property visualization, PMF/CDF charts, and comprehensive probability tools.',
       h1Title: 'Geometric Distribution Calculator',
       url: '/probability/visual-tools/distributions/geometric',
@@ -1546,7 +1546,7 @@ schemas: {
 
     'poisson': {
       componentName: 'PoissonDistributionExplorer',
-      title: 'Poisson Distribution Calculator | Event Rate Calculator | Learn Math Class',
+      title: 'Poisson Distribution Calculator with Steps | Learn Math Class',
       description: 'Calculate Poisson probabilities for events in fixed intervals. Interactive rate parameter λ control with PMF/CDF visualization and comprehensive probability tools.',
       h1Title: 'Poisson Distribution Calculator',
       url: '/probability/visual-tools/distributions/poisson',
@@ -1949,7 +1949,7 @@ schemas: {
 
     'hypergeometric': {
       componentName: 'HypergeometricDistributionExplorer',
-      title: 'Hypergeometric Distribution Calculator | Sampling Without Replacement | Learn Math Class',
+      title: 'Hypergeometric Distribution Calculator with Steps',
       description: 'Calculate hypergeometric probabilities for sampling without replacement from finite populations. Interactive N, K, n parameter controls with comprehensive probability calculations.',
       h1Title: 'Hypergeometric Distribution Calculator',
       url: '/probability/visual-tools/distributions/hypergeometric',
@@ -3149,7 +3149,7 @@ schemas: {
 
     'exponential': {
       componentName: 'ExponentialDistributionExplorer',
-      title: 'Exponential Distribution Calculator | Waiting Time Calculator | Learn Math Class',
+      title: 'Exponential Distribution Calculator | Learn Math Class',
       description: 'Calculate exponential distribution probabilities for time between events. Interactive λ parameter control with PDF/CDF visualization and memoryless property demonstration.',
       h1Title: 'Exponential Distribution Calculator',
       url: '/probability/visual-tools/distributions/exponential',

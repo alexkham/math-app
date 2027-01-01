@@ -123,7 +123,7 @@ Text wraps automatically at the right edge. Use Enter to create explicit line br
     },
     obj6: {
       title: `Managing Your Content`,
-      content: `Two action buttons sit below the text area. **Copy to Clipboard** copies all text area content to your system clipboard. After clicking, paste into any application using Ctrl+V (Cmd+V on Mac). The copied text includes all symbols and formatting from your session.
+      content: `Three action buttons sit below the text area. **Copy to Clipboard** copies all text area content to your system clipboard. **Save as .txt** downloads the same text as a plain text file named math-text.txt, so you can keep it or attach it to an email. After clicking, paste into any application using Ctrl+V (Cmd+V on Mac). The copied text includes all symbols and formatting from your session.
 
 **Clear** erases all content from the text area instantly. Use this to start fresh without manually deleting text. There's no undo for Clear, so copy important content first if you want to save it.
 
@@ -213,6 +213,7 @@ The interface maintains consistent spacing and alignment across all categories. 
         "Real-time symbol insertion with hover tooltips",
         "Direct keyboard typing support with mode awareness",
         "Copy to clipboard functionality",
+        "Save the text as a .txt file",
         "Categories include arithmetic, Greek letters, set theory, logic, calculus, and more"
       ],
       "author": {

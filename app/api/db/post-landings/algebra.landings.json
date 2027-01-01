@@ -180,6 +180,21 @@
       "layout": "expanded",
       "fact": "five-cuts-sixteen-pieces",
       "video": null
+    },
+    "inequality-sign-flip": {
+      "page": "/algebra/inequalities",
+      "anchor": "9",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "photo",
+          "date": "2027-01-15"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "linear-inequality-without-a-flip",
+      "video": null
     }
   }
 }

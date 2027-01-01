@@ -564,6 +564,21 @@ const algebraFacts = {
       tabs: [{"title":"It looks like doubling, but it is not","content":"With $0, 1, 2, 3, 4, 5$ cuts the largest numbers of pieces are $1, 2, 4, 7, 11, 16$. The start $1, 2, 4$ looks like doubling. The third cut already breaks it: it gives $7$ pieces, not $8$."},{"title":"How to get all 16","content":"Every new cut must cross all the earlier cuts inside the pizza, and no three cuts may meet at one point. Cuts through the center all meet at one point, so every cut after the first adds only $2$ pieces."}],
       links: {"related":[{"url":"/algebra/sequences/triangular-numbers#3","label":"The formula for the nth triangular number","kicker":"On this page"},{"url":"/algebra/calculators/sequences/triangular-numbers","label":"List triangular numbers in the calculator","kicker":"Tool"}]},
     },
+    {
+      id: "linear-inequality-without-a-flip",
+      name: "You can solve any linear inequality without flipping the sign",
+      group: "inequalities",
+      category: "inequalities",
+      bridges: [],
+      surprise: "The flip looks like a special rule that you must remember.",
+      explanation: "Take $-2x < 6$. Add $2x$ to both sides: $0 < 6 + 2x$. Subtract $6$: $-6 < 2x$. Divide by $2$, which is positive: $-3 < x$. This is the same answer as $x > -3$, and you never divided by a negative number. The flip is a short way to write these steps: the two sides changed places, so the sign points the other way.",
+      summary: "Move the $x$-term to the side where its coefficient is positive.",
+      builtOn: [{"label":"Inequality","url":"/algebra/definitions#inequality"}],
+      similar: ["boundary-is-equation-solution"],
+      lesson: {"url":"/algebra/inequalities#linear-inequality-without-a-flip","label":"Inequalities"},
+      tabs: [{"title":"A negative number you cannot see","content":"A sample loses half of its mass every hour. After how many full hours is less than $\\frac{1}{1000}$ left? Solve $0.5^n < 0.001$ with logarithms: $n \\ln 0.5 < \\ln 0.001$. Now divide by $\\ln 0.5$. It does not look negative, but it is about $-0.693$, so the sign flips: $n > 9.97$. The answer is $10$ hours."},{"title":"Think of money","content":"Having $5$ dollars is better than having $2$ dollars. Owing $5$ dollars is worse than owing $2$ dollars. So $2 < 5$, but $-2 > -5$: a minus on both sides reverses the order."}],
+      links: {"related":[{"url":"/algebra/calculators/inequalities/linear","label":"Solve your own inequality and see each flip","kicker":"Tool"},{"url":"/algebra/inequalities/linear","label":"Linear inequalities in full","kicker":"Lesson"}]},
+    },
   ],
 };
 

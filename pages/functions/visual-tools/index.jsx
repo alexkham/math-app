@@ -229,7 +229,7 @@ const toolsData = await buildToolIndexData('/functions/visual-tools')
          introContent,
          toolsData,
           seoData: {
-        title: "Function Visualizer: Interactive Math Function Tools | Learn Math Class",
+        title: "Function Visualizer: Interactive Math Tools | Learn Math Class",
         description: "Free math function visualizers: domain and range, graphs and asymptotes, symmetry, transformations, composition, inverse and piecewise functions. Interactive, no signup.",
         keywords: keyWords.join(", "),
         url: "/functions/visual-tools",

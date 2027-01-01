@@ -253,6 +253,21 @@ const probabilityFacts = {
       tabs: [{"title":"Ten rows of pins","content":"There are $2^{10} = 1024$ possible paths. $\\binom{10}{5} = 252$ of them end in the middle place, and only $1$ ends at each edge. So about one ball in four lands in the middle, and about one in $1000$ lands at the left edge."},{"title":"Tilt the board","content":"Let each ball go right $7$ times out of $10$, like an unfair coin. After $100$ rows the center moves from $50$ to $70$, but the pile is still close to a bell. The chance of landing at $65$ is about $4.7\\%$, and at $75$ about $5.0\\%$: almost the same on both sides."}],
       links: {"related":[{"url":"/probability/visual-tools/coin-toss","label":"Toss a fair or unfair coin many times in the tool","kicker":"Tool"},{"url":"/combinatorics/visual-tools/pascal-triangle","label":"The numbers of paths: Pascal's triangle","kicker":"Tool"}]},
     },
+    {
+      id: "one-six-in-six-dice-beats-two-in-twelve",
+      name: "At least one six in $6$ dice is more likely than at least two sixes in $12$ dice",
+      group: "events",
+      category: "events",
+      bridges: [],
+      surprise: "Twice the dice for twice the sixes seems to give the same chance.",
+      explanation: "Look at how each bet loses. With $6$ dice, only one case loses: no six at all. Its chance is $\\left(\\frac{5}{6}\\right)^6 \\approx 33.5\\%$. With $12$ dice, two cases lose: no six, about $11.2\\%$, and exactly one six, about $26.9\\%$. Together they make about $38.1\\%$. So the first bet wins about $66.5\\%$ of the time, and the second only about $61.9\\%$.",
+      summary: "$P(\\text{at least one six in } 6) \\approx 0.665$, and $P(\\text{at least two sixes in } 12) \\approx 0.619$.",
+      builtOn: [{"label":"Event","url":"/probability/definitions#event"},{"label":"Complement","url":"/probability/definitions#complement_of_set"}],
+      similar: ["exactly-half-heads-gets-rarer"],
+      lesson: {"url":"/probability/events#one-six-in-six-dice-beats-two-in-twelve","label":"Events"},
+      tabs: [{"title":"Keep adding dice","content":"At least three sixes in $18$ dice has a chance of about $59.7\\%$. At least $100$ sixes in $600$ dice has about $51.7\\%$. The chance keeps falling toward $50\\%$: with very many dice, the number of sixes is above or below its average about equally often."},{"title":"Newton answered this question","content":"In $1693$ Samuel Pepys asked Isaac Newton which bet is best: at least one six in $6$ dice, at least two in $12$, or at least three in $18$. Pepys thought it was the third. Newton answered that it is the first."}],
+      links: {"related":[{"url":"/probability/visual-tools/distributions/binomial","label":"Check both bets in the binomial tool: n = 6 and n = 12, p = 0.1667","kicker":"Tool"},{"url":"/probability/rules","label":"The complement rule","kicker":"Lesson"}]},
+    },
   ],
 };
 

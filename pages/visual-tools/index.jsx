@@ -92,7 +92,7 @@ export async function getStaticProps() {
       intro,
       schemas,
       seoData: {
-        title: "Math Visualizer: Free Interactive Math Visual Tools | Learn Math Class",
+        title: "Math Visualizer: Interactive Math Visual Tools | Learn Math Class",
         description: `${total} free interactive math visualizers across ten branches of mathematics. Animated, step-by-step, and free to use.`,
         keywords: keyWords.join(", "),
         url: "/visual-tools",

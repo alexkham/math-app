@@ -36,6 +36,12 @@
       "kind": "short",
       "title": "The Pythagorean Identity: Why sin²θ + cos²θ = 1",
       "duration": "0:47"
+    },
+    "radians-to-degrees-short": {
+      "youtube": "IwqEdRgivIM",
+      "kind": "short",
+      "title": "Radians to Degrees: Why π = 180°",
+      "duration": "1:03"
     }
   }
 }

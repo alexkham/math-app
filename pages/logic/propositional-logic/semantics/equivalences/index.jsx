@@ -743,7 +743,7 @@ All logical equivalences involving **implications** provide ways to rewrite cond
 
     title:'Equivalences with Biconditionals',
     content:``,
-    before:`Logical equivalences involving **biconditional statements** ($p↔q$) focus on expressing the mutual dependence of two propositions in different but logically equivalent ways. The biconditional means "p if and only if q," meaning both must have the same truth value (either both true or both false).
+    before:`Logical equivalences involving **biconditional statements** ($p↔q$) focus on expressing the mutual dependence of two propositions in different but logically equivalent ways. The [biconditional](!/logic/truth-tables/biconditionals) means "p if and only if q," meaning both must have the same truth value (either both true or both false).
                 Here are some equivalences involving **biconditional statements**:
                 
                 `,
@@ -770,7 +770,7 @@ De Morgan's laws are the tools for moving a negation inside brackets. They are n
     conditional:`@academic[pitfall,aside:true,width:35%:Negating an implication into an implication
 Writing $\\neg (p \\to q)$ as $p \\to \\neg q$ fails at $p = F$, $q = T$: there $\\neg (p \\to q)$ is F but $p \\to \\neg q$ is T. The negation is a conjunction, $\\neg (p \\to q) \\equiv p \\land \\neg q$.
 [Read more](!#pitfall-negating-an-implication-into-an-implication)]@
-Negating a conditional comes up whenever a claim of the form "if $p$, then $q$" has to be refuted. To deny such a claim is to describe the cases in which it fails, and the truth table of $p \\to q$ has exactly one such row. Material implication turns the arrow into $\\neg p \\lor q$, and from there De Morgan's law carries the negation inside.
+Negating a conditional comes up whenever a claim of the form "if $p$, then $q$" has to be refuted. To deny such a claim is to describe the cases in which it fails, and the [truth table](!/logic/truth-tables/implications#3) of $p \\to q$ has exactly one such row. Material implication turns the arrow into $\\neg p \\lor q$, and from there De Morgan's law carries the negation inside.
 
 @academic[pitfall,aside:true,width:35%:Joining the antecedents with AND
 Rewriting $(p \\to r) \\land (q \\to r)$ as $(p \\land q) \\to r$ fails at $p = T$, $q = F$, $r = F$: the left side is F, the right side is T. Joined by $\\land$, the two implications combine their antecedents with $\\lor$: $(p \\lor q) \\to r$.

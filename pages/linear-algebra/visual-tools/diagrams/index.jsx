@@ -10,6 +10,7 @@ import '@/pages/pages.css'
 import Head from 'next/head'
 import DiagramsExplorer from '@/app/components/diagrams-explorer/DiagramsExplorer'
 import diagrams from '@/app/api/db/repositories/diagrams/linear-algebra.json'
+import { trimDiagrams } from '@/app/components/diagrams-explorer/diagramsSplit'
 
 export async function getStaticProps() {
   const keyWords = [
@@ -44,7 +45,7 @@ export async function getStaticProps() {
   }
   return {
     props: {
-      diagrams,
+      diagrams: trimDiagrams(diagrams),
       schemas,
       seoData: {
         title: 'Linear Algebra Diagrams: Every Figure on the Linear Algebra Pages | Learn Math Class',
@@ -96,7 +97,7 @@ export default function LinearAlgebraDiagramsPage({ diagrams, seoData, schemas }
       <br />
       <br />
       <h1 className='title' style={{ marginTop: '-20px', marginBottom: '10px' }}>Linear Algebra Diagrams</h1>
-      <DiagramsExplorer data={diagrams} subjectLabel="Linear algebra" />
+      <DiagramsExplorer data={diagrams} subjectLabel="Linear algebra" svgSrc="/api/diagrams/linear-algebra" />
       <br />
       <br />
     </>

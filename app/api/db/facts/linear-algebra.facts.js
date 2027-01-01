@@ -1023,6 +1023,22 @@ const linearAlgebraFacts = {
       video: "span-of-two-vectors-short",
       links: {"related":[{"url":"/linear-algebra/visual-tools/span-independence-2d","label":"Drag two vectors until the span collapses","kicker":"Tool"},{"url":"/linear-algebra/vector-spaces/span#4","label":"How to test whether a vector is in a span","kicker":"On this page"}]},
     },
+    {
+      id: "ab-zero-while-ba-is-not",
+      name: "$AB$ can be the zero matrix while $BA$ is not",
+      group: "matrix",
+      category: "matrix/operations",
+      bridges: ["numbers"],
+      surprise: "With numbers, a product that is $0$ in one order is $0$ in the other order too.",
+      explanation: "Take $A = \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$ and $B = \\begin{pmatrix} 1 & 0 \\\\ 0 & 0 \\end{pmatrix}$. Read them as moves: $A$ sends $(x, y)$ to $(y, 0)$, and $B$ sends $(x, y)$ to $(x, 0)$. In $AB$ the move $B$ comes first. It deletes $y$, and then $A$ has nothing left to use, so the result is always $(0, 0)$. In $BA$ the move $A$ comes first. It saves $y$ in the first place, and $B$ keeps it: the result is $(y, 0)$.",
+      summary: "$AB = \\begin{pmatrix} 0 & 0 \\\\ 0 & 0 \\end{pmatrix}$, but $BA = \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$.",
+      builtOn: [{"label":"Zero matrix","url":"/linear-algebra/definitions#zero_matrix"}],
+      similar: ["parentheses-change-the-work","trace-counts-what-stayed-in-place"],
+      lesson: {"url":"/linear-algebra/matrix/operations#ab-zero-while-ba-is-not","label":"Matrix › Operations"},
+      tabs: [{"title":"What stays the same","content":"The entries change with the order, but the trace and the determinant do not. For $P = \\begin{pmatrix} 1 & 2 \\\\ 3 & 0 \\end{pmatrix}$ and $Q = \\begin{pmatrix} 2 & 1 \\\\ 1 & 4 \\end{pmatrix}$, $PQ = \\begin{pmatrix} 4 & 9 \\\\ 6 & 3 \\end{pmatrix}$ and $QP = \\begin{pmatrix} 5 & 4 \\\\ 13 & 2 \\end{pmatrix}$. Both have trace $7$ and determinant $-42$."},{"title":"When the order does not matter","content":"Two rotations of the plane about the same point can be done in any order. So can two diagonal matrices of the same size. And every square matrix $A$ can change places with $I$, with $A^2$, and with its own inverse if it has one."}],
+      video: "order-matters-short",
+      links: {"related":[{"url":"/linear-algebra/visual-tools/matrix-composition-2d","label":"See two moves in both orders in the tool","kicker":"Tool"},{"url":"/visual-tools/matrix-multiplication","label":"Multiply your own matrices","kicker":"Tool"}]},
+    },
   ],
 };
 

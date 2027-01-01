@@ -335,6 +335,21 @@
       "fact": "almost-parallel-vectors-span-the-plane",
       "video": "span-of-two-vectors-short",
       "note": "The Facebook post still links to the page top."
+    },
+    "order-matters": {
+      "page": "/linear-algebra/matrix/operations",
+      "anchor": "6",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2027-01-14"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "ab-zero-while-ba-is-not",
+      "video": "order-matters-short"
     }
   }
 }

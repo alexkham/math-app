@@ -498,11 +498,14 @@ import weakCompositionDiagrams from '@/app/components/combinatorics/new-visualiz
 import RelatedTools from '@/app/components/related-tools/RelatedTools'
 import ExplanationDetails from '@/app/components/ExplanationDetails'
 import ToolDemoPlayer from '@/app/components/demo-player/ToolDemoPlayer'
+import MediaWidget from '@/app/components/page-components/learning-widgets/media-widget/MediaWidget'
 import { processContent } from '@/app/utils/contentProcessor'
 import { getRelatedTools } from '@/app/utils/getRelatedTools'
 
 
 export async function getStaticProps(){
+  const { getVideos } = await import('@/app/utils/getVideos.mjs')
+  const pageVideos = getVideos('combinatorics', ['weak-composition-short'])
 
   const keyWords = [
     'weak composition',
@@ -1096,6 +1099,7 @@ Filed strip redrawn with red balls.` },
     props: {
       instructions,
       demos,
+      pageVideos,
       relatedTools: getRelatedTools('weak-composition'),
       sectionsContent,
       introContent,
@@ -1119,7 +1123,7 @@ Filed strip redrawn with red balls.` },
   }
 }
 
-export default function WeakCompositionVisualizer({ instructions, demos,relatedTools, seoData, sectionsContent, introContent, faqQuestions, schemas, stateUnits, explanations}) {
+export default function WeakCompositionVisualizer({ pageVideos, instructions, demos,relatedTools, seoData, sectionsContent, introContent, faqQuestions, schemas, stateUnits, explanations}) {
 
   const demo = (id) => (
     <ToolDemoPlayer
@@ -1155,6 +1159,27 @@ export default function WeakCompositionVisualizer({ instructions, demos,relatedT
     ]
   })
 
+  // Landing block for the weak composition post (app/api/db/post-landings/combinatorics.landings.json).
+  const weakCompositionWidget = (
+    <MediaWidget
+      key={'weak-composition'}
+      id="weak-composition"
+      layout="compact"
+      title="When a group may be empty"
+      media={pageVideos['weak-composition-short'] || null}
+      labels={{ notes: 'Details' }}
+      sections={[
+        { style: 'idea', title: 'When you do not have to use everything', content: 'You have $4$ equal candies and $2$ children. You can give out all of them, some of them or none. In how many ways can you do it? Add a third group: the candies that stay in the bag. Now all $4$ candies are shared among $3$ groups, and any group may be empty: $\\binom{6}{2} = 15$ ways. In the tool above, set $n = 4$ and $k = 3$, and read $x_3$ as the bag.' },
+        { style: 'try', content: 'How many whole numbers from $0$ to $999$ have digits that add up to $5$?', answer: '$21$. Write each number with three digits, like $005$ or $140$. You split $5$ among $3$ places, and a place may be $0$: $\\binom{7}{2} = 21$. For the sum $10$ this no longer works: the split $10 + 0 + 0$ is not a number, because a digit is at most $9$.' },
+      ]}
+      links={{ related: [
+        { url: '#the-strip-and-bars', label: 'Watch the bars drop into the strip', kicker: 'On this page' },
+        { url: '/combinatorics/visual-tools/strong-composition', label: 'When every part needs at least one', kicker: 'Tool' },
+      ] }}
+    />
+  )
+  const withWidget = (section, widget) => ({ ...section, content: [widget, ...section.content] })
+
   const genericSections = [
     plain('obj0', 'key-terms'),
     stateRow('obj1', 'getting-started', 'idle'),
@@ -1167,7 +1192,7 @@ export default function WeakCompositionVisualizer({ instructions, demos,relatedT
     withDemo(plain('obj6', 'mode-switch')),
     plain('obj7', 'right-panel-and-progress'),
     plain('obj8', 'what-is-a-weak-composition'),
-    stateRow('obj9', 'the-stars-and-bars-argument', 'twoBins'),
+    withWidget(stateRow('obj9', 'the-stars-and-bars-argument', 'twoBins'), weakCompositionWidget),
     plain('obj10', 'related-concepts'),
 
   ]

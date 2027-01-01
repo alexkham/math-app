@@ -12,10 +12,17 @@ const PropositionTreeBuilder = ({ notes = null }) => {
   const [proposition, setProposition] = useState('(P → Q) ∧ (¬P ∨ Q)');
   const [history, setHistory] = useState(['(P → Q) ∧ (¬P ∨ Q)']);
   const [historyIndex, setHistoryIndex] = useState(0);
-  const [isValid, setIsValid] = useState(true);
-  const [errorMessage, setErrorMessage] = useState('');
-  const [treeData, setTreeData] = useState(null);
-  const [truthTable, setTruthTable] = useState([]);
+  const [isValid, setIsValidState] = useState(true);
+  const [errorMessage, setErrorMessageState] = useState('');
+  const [treeDataState, setTreeData] = useState(null);
+  const [truthTableState, setTruthTable] = useState([]);
+  // The first render (server HTML included) shows the tree and the table of the
+  // opening formula. They are computed once during render, with the setters off.
+  const [analyzed, setAnalyzed] = useState(false);
+  const inRender = useRef(false);
+  const firstResult = useRef(null);
+  const setIsValid = (v) => { if (!inRender.current) setIsValidState(v); };
+  const setErrorMessage = (v) => { if (!inRender.current) setErrorMessageState(v); };
   const [copySuccess, setCopySuccess] = useState(false);
   
   // Supported operators
@@ -475,7 +482,17 @@ const PropositionTreeBuilder = ({ notes = null }) => {
     } else {
       setTruthTable([]);
     }
+    setAnalyzed(true);
   };
+
+  if (firstResult.current === null) {
+    inRender.current = true;
+    const firstTree = parseProposition(proposition);
+    firstResult.current = { tree: firstTree, table: firstTree ? generateTruthTable(firstTree) : [] };
+    inRender.current = false;
+  }
+  const treeData = analyzed ? treeDataState : firstResult.current.tree;
+  const truthTable = analyzed ? truthTableState : firstResult.current.table;
   
   // Check if the proposition is a tautology
   const isTautology = () => {

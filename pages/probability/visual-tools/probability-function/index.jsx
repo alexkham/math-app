@@ -674,7 +674,7 @@ These concepts connect across all distributions, making it valuable to explore m
       faqQuestions,
       schemas,
       seoData: {
-        title: "Probability Functions - Interactive PMF & PDF Visualizers | Learn Math Class",
+        title: "Probability Functions: PMF and PDF Visualizers | Learn Math Class",
         description: "Interactive probability function visualizers for 9 distributions. Explore PMF for discrete and PDF/CDF for continuous distributions with real-time parameter controls.",
         keywords: keyWords.join(", "),
         url: "/probability/visual-tools/probability-function",

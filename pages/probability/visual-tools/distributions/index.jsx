@@ -737,7 +737,7 @@ Experiment with different parameter values to build intuition about how each dis
       faqQuestions,
       schemas,
       seoData: {
-        title: "Probability Distribution Explorers | Interactive Calculators | Learn Math Class",
+        title: "Probability Distribution Calculators | Learn Math Class",
         description: "Explore discrete and continuous probability distributions with interactive calculators and visualizations. Calculate probabilities, understand parameters, and visualize distributions including binomial, normal, Poisson, and exponential.",
         keywords: keyWords.join(", "),
         url: "/probability/visual-tools/distributions",

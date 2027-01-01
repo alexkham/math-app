@@ -141,7 +141,7 @@ export async function getStaticProps({ params }) {
       sectionsContent: {
         obj0: {
           title: 'Getting Started with the Visualizer',
-          content: `Step through the proof, then drag the triangle to see that nothing in the argument depends on its shape. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
+          content: `**The three interior angles of a triangle add up to 180°.** Step through the proof, then drag the triangle to see that nothing in the argument depends on its shape. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
           before: '',
           after: '',
           link: ''
@@ -583,7 +583,7 @@ A drag that would put the three vertices on one line is refused, as in the other
     },
     'isosceles-base-angles': {
       proofKey: 'isosceles',
-      title: 'Isosceles Triangle Base Angles Proof | Interactive Step-by-Step Visualizer',
+      title: 'Isosceles Triangle Base Angles Proof | Step by Step',
       description: 'Watch the proof that the base angles of an isosceles triangle are equal, step by step with congruent triangles, then drag the figure to see it hold for every isosceles triangle.',
       h1Title: 'Isosceles Triangle Base Angles',
       url: '/geometry/visual-tools/isosceles-base-angles',
@@ -606,7 +606,7 @@ A drag that would put the three vertices on one line is refused, as in the other
       sectionsContent: {
         obj0: {
           title: 'Getting Started with the Visualizer',
-          content: `Step through the proof, then drag the figure to see that the two base angles stay equal whatever the shape of the isosceles triangle. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
+          content: `**The base angles of an isosceles triangle are equal.** Step through the proof, then drag the figure to see that the two base angles stay equal whatever the shape of the isosceles triangle. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
           before: '',
           after: '',
           link: ''
@@ -752,7 +752,7 @@ Whatever you do, the readout shows the two leg lengths equal and the two base an
       sectionsContent: {
         obj0: {
           title: 'Getting Started with the Visualizer',
-          content: `Step through the proof, then drag the triangle to see that two sides together always beat the third, whatever the shape. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
+          content: `**In any triangle, the sum of two sides is greater than the third side.** Step through the proof, then drag the triangle to see that two sides together always beat the third, whatever the shape. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
           before: '',
           after: '',
           link: ''
@@ -1521,7 +1521,7 @@ A drag that would lay the two lines on top of each other is refused: with the li
     },
     'parallel-lines': {
       proofKey: 'parallelLines',
-      title: 'Parallel Lines and a Transversal Proof | Corresponding, Alternate and Co-interior Angles',
+      title: 'Parallel Lines and a Transversal: Angle Proofs Step by Step',
       description: 'Watch the proof that a transversal makes equal corresponding angles, equal alternate angles and supplementary co-interior angles with two parallel lines, then tilt the transversal to see it hold every time.',
       h1Title: 'Parallel Lines and a Transversal',
       url: '/geometry/visual-tools/parallel-lines',
@@ -2434,7 +2434,7 @@ Drag $T$ to move the point of contact (and with it the radius), or $O$ to move t
     },
     'two-tangents': {
       proofKey: 'twoTangents',
-      title: 'Two Tangents from a Point Are Equal | Circle Tangent Proof Step by Step',
+      title: 'Two Tangents from a Point Are Equal | Circle Tangent Proof',
       description: 'Watch the proof that the two tangent segments from an outside point to a circle are equal, step by step with the tangent-radius theorem and Pythagoras in two right triangles, then drag the point and watch the tangents swing.',
       h1Title: 'Two Tangents from a Point Are Equal',
       url: '/geometry/visual-tools/two-tangents',
@@ -2456,7 +2456,7 @@ Drag $T$ to move the point of contact (and with it the radius), or $O$ to move t
       sectionsContent: {
         obj0: {
           title: 'Getting Started with the Visualizer',
-          content: `Step through the proof, then drag the outside point and watch the two tangents swing round the circle while the readout keeps them equal. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
+          content: `**The two tangent segments from a point outside a circle are equal.** Step through the proof, then drag the outside point and watch the two tangents swing round the circle while the readout keeps them equal. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
           before: '',
           after: '',
           link: ''
@@ -2591,7 +2591,7 @@ A drag that would bring $P$ onto or inside the circle is refused, since then the
     },
     'chord-bisector': {
       proofKey: 'chordBisector',
-      title: 'Perpendicular from the Centre Bisects a Chord | Circle Chord Proof Step by Step',
+      title: 'Perpendicular from the Centre Bisects a Chord | Proof',
       description: 'Watch the proof that the perpendicular from the centre of a circle to a chord cuts the chord in half, step by step with two right triangles and Pythagoras, then slide the chord round the circle.',
       h1Title: 'The Perpendicular from the Centre Bisects a Chord',
       url: '/geometry/visual-tools/chord-bisector',
@@ -2613,7 +2613,7 @@ A drag that would bring $P$ onto or inside the circle is refused, since then the
       sectionsContent: {
         obj0: {
           title: 'Getting Started with the Visualizer',
-          content: `Step through the proof, then slide the ends of the chord round the circle and watch the foot of the perpendicular stay at the midpoint. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
+          content: `**The perpendicular from the centre of a circle to a chord bisects the chord.** Step through the proof, then slide the ends of the chord round the circle and watch the foot of the perpendicular stay at the midpoint. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
           before: '',
           after: '',
           link: ''
@@ -2902,7 +2902,7 @@ Make $D$ sit straight above $A$ and the parallelogram becomes a rectangle, with 
     },
     'parallelogram-diagonals': {
       proofKey: 'parallelogramDiagonals',
-      title: 'Diagonals of a Parallelogram Bisect Each Other | Proof Step by Step',
+      title: 'Diagonals of a Parallelogram Bisect Each Other | Proof',
       description: 'Watch the proof that the diagonals of a parallelogram cut each other in half, step by step: equal opposite sides, two pairs of alternate angles, two congruent triangles. Then drag the vertices and watch the crossing point stay at both midpoints.',
       h1Title: 'The Diagonals of a Parallelogram Bisect Each Other',
       url: '/geometry/visual-tools/parallelogram-diagonals',
@@ -2924,7 +2924,7 @@ Make $D$ sit straight above $A$ and the parallelogram becomes a rectangle, with 
       sectionsContent: {
         obj0: {
           title: 'Getting Started with the Visualizer',
-          content: `Step through the proof, then drag the vertices and watch the crossing point of the diagonals stay at the midpoint of both. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
+          content: `**The diagonals of a parallelogram bisect each other.** Step through the proof, then drag the vertices and watch the crossing point of the diagonals stay at the midpoint of both. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
           before: '',
           after: '',
           link: ''
@@ -3840,7 +3840,7 @@ $C$ cannot leave the line through $D$ parallel to $AB$, since then the figure wo
     },
     'centroid': {
       proofKey: 'centroid',
-      title: 'Medians and the Centroid Proof | The Three Medians Meet at One Point Step by Step',
+      title: 'Centroid Proof: The Three Medians Meet at One Point',
       description: 'Watch the proof that the three medians of a triangle meet at one point, the centroid, which cuts each median in the ratio 2 : 1, step by step with two midsegments and a parallelogram. Then drag the vertices.',
       h1Title: 'The Medians Meet at the Centroid',
       url: '/geometry/visual-tools/centroid',
@@ -3862,7 +3862,7 @@ $C$ cannot leave the line through $D$ parallel to $AB$, since then the figure wo
       sectionsContent: {
         obj0: {
           title: 'Getting Started with the Visualizer',
-          content: `Step through the proof, then drag the vertices and watch the three medians keep meeting at one point, two thirds of the way down each of them. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
+          content: `**The three medians of a triangle meet at one point, the centroid, which divides each median in the ratio 2 : 1 from the vertex.** Step through the proof, then drag the vertices and watch the three medians keep meeting at one point, two thirds of the way down each of them. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
           before: '',
           after: '',
           link: ''
@@ -4173,7 +4173,7 @@ The perpendiculars from $D$ must land on the sides themselves, not on their exte
     },
     'circumcentre': {
       proofKey: 'circumcentre',
-      title: 'Circumcentre Proof | The Perpendicular Bisectors Meet at One Point Step by Step',
+      title: 'Circumcentre Proof: Perpendicular Bisectors Meet at One Point',
       description: 'Watch the proof that the three perpendicular bisectors of a triangle meet at one point, equidistant from the vertices, and that the circle about it passes through all three, step by step. Then drag the vertices.',
       h1Title: 'The Perpendicular Bisectors Meet at the Circumcentre',
       url: '/geometry/visual-tools/circumcentre',
@@ -4195,7 +4195,7 @@ The perpendiculars from $D$ must land on the sides themselves, not on their exte
       sectionsContent: {
         obj0: {
           title: 'Getting Started with the Visualizer',
-          content: `Step through the proof, then drag the vertices and watch the three perpendicular bisectors keep meeting at one point, with the circle about it still passing through all three corners. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
+          content: `**The three perpendicular bisectors of the sides of a triangle meet at one point, the circumcentre, which is the centre of the circle through the three vertices.** Step through the proof, then drag the vertices and watch the three perpendicular bisectors keep meeting at one point, with the circle about it still passing through all three corners. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
           before: '',
           after: '',
           link: ''
@@ -4485,7 +4485,7 @@ A drag that would flatten the triangle, or carry a vertex out of the frame, is r
     },
     'orthocentre': {
       proofKey: 'orthocentre',
-      title: 'Orthocentre Proof | The Three Altitudes Meet at One Point Step by Step',
+      title: 'Orthocentre Proof | The Three Altitudes Meet at One Point',
       description: 'Watch the proof that the three altitudes of a triangle meet at one point, the orthocentre, step by step: a larger triangle built from parallels turns the altitudes into perpendicular bisectors. Then drag the vertices.',
       h1Title: 'The Altitudes Meet at the Orthocentre',
       url: '/geometry/visual-tools/orthocentre',
@@ -4507,7 +4507,7 @@ A drag that would flatten the triangle, or carry a vertex out of the frame, is r
       sectionsContent: {
         obj0: {
           title: 'Getting Started with the Visualizer',
-          content: `Step through the proof, then drag the vertices and watch the three altitudes keep meeting at one point inside the triangle. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
+          content: `**The three altitudes of a triangle meet at one point, the orthocentre.** Step through the proof, then drag the vertices and watch the three altitudes keep meeting at one point inside the triangle. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
           before: '',
           after: '',
           link: ''
@@ -4787,7 +4787,7 @@ The player also keeps the triangle acute, so that $H$ stays inside and the pictu
     },
     'nine-point-circle': {
       proofKey: 'ninePointCircle',
-      title: 'Nine-Point Circle Proof | Midpoints and Feet of the Altitudes on One Circle Step by Step',
+      title: 'Nine-Point Circle Proof | Nine Points on One Circle Step by Step',
       description: 'Watch the proof that the midpoints of the sides, the feet of the altitudes and the midpoints from the vertices to the orthocentre all lie on one circle, centred halfway between the circumcentre and the orthocentre, step by step. Then drag the vertices.',
       h1Title: 'The Nine-Point Circle',
       url: '/geometry/visual-tools/nine-point-circle',
@@ -4809,7 +4809,7 @@ The player also keeps the triangle acute, so that $H$ stays inside and the pictu
       sectionsContent: {
         obj0: {
           title: 'Getting Started with the Visualizer',
-          content: `Step through the proof, then drag the vertices and watch nine computed points stay on one circle, with its centre sliding along the Euler line. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
+          content: `**In any triangle, the midpoints of the three sides, the feet of the three altitudes and the midpoints of the segments from the vertices to the orthocentre lie on one circle.** Step through the proof, then drag the vertices and watch nine computed points stay on one circle, with its centre sliding along the Euler line. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
           before: '',
           after: '',
           link: ''
@@ -4973,7 +4973,7 @@ The player keeps the triangle acute, so that the feet of the altitudes lie on th
       sectionsContent: {
         obj0: {
           title: 'Getting Started with the Visualizer',
-          content: `Step through the proof, then slide the ends of the two chords round the circle and watch the two products in the readout stay equal to each other and to a number that depends only on the crossing point. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
+          content: `**When two chords cross inside a circle, the product of the two parts of one chord equals the product of the two parts of the other.** Step through the proof, then slide the ends of the two chords round the circle and watch the two products in the readout stay equal to each other and to a number that depends only on the crossing point. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
           before: '',
           after: '',
           link: ''
@@ -5442,7 +5442,7 @@ The player keeps $E$ strictly between $A$ and $C$, away from both ends, so that 
     },
     'aas-congruence': {
       proofKey: 'aasCongruence',
-      title: 'AAS Congruence Proof | Two Angles and a Side Not Between Them Step by Step',
+      title: 'AAS Congruence Proof | Two Angles and a Side Not Between Them',
       description: 'Watch the proof that two triangles with two equal angles and an equal side not between them are congruent: the angle sum fixes the third angle and angle-side-angle finishes, step by step. Then drag the vertices.',
       h1Title: 'The AAS Congruence Criterion',
       url: '/geometry/visual-tools/aas-congruence',
@@ -5465,7 +5465,7 @@ The player keeps $E$ strictly between $A$ and $C$, away from both ends, so that 
       sectionsContent: {
         obj0: {
           title: 'Getting Started with the Visualizer',
-          content: `Step through the proof, then drag the vertices and watch the readout keep the third angle equal to 180° minus the other two. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
+          content: `**Two triangles with two pairs of equal angles and a pair of equal corresponding sides not between them are congruent.** Step through the proof, then drag the vertices and watch the readout keep the third angle equal to 180° minus the other two. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
           before: '',
           after: '',
           link: ''
@@ -5770,7 +5770,7 @@ The player keeps the kite convex: the foot of $B$ on the axis must fall strictly
       sectionsContent: {
         obj0: {
           title: 'Getting Started with the Visualizer',
-          content: `Step through the proof, then slide $A$ along the line and drag $B$ or $C$, and watch the copy keep the same angle at its far vertex and the same other leg. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
+          content: `**Two right triangles with equal hypotenuses and one pair of equal legs are congruent.** Step through the proof, then slide $A$ along the line and drag $B$ or $C$, and watch the copy keep the same angle at its far vertex and the same other leg. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
           before: '',
           after: '',
           link: ''
@@ -6253,7 +6253,7 @@ The player keeps $P$ outside the circle, keeps $A$ and $C$ the nearer ends of th
       sectionsContent: {
         obj0: {
           title: 'Getting Started with the Visualizer',
-          content: `Step through the proof, then drag the point $P$ anywhere inside the triangle, or a vertex, and watch the three ratios change while their product stays at 1. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
+          content: `**If three cevians of a triangle meet at one point, the product of the three ratios in which they divide the sides is 1.** Step through the proof, then drag the point $P$ anywhere inside the triangle, or a vertex, and watch the three ratios change while their product stays at 1. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
           before: '',
           after: '',
           link: ''
@@ -6414,7 +6414,7 @@ The player keeps $P$ strictly inside the triangle, so that all three feet lie on
       sectionsContent: {
         obj0: {
           title: 'Getting Started with the Visualizer',
-          content: `Step through the proof, then drag $D$ along the side $BC$ or $F$ along the extension of $AB$ to swing the line, or drag a vertex, and watch the three ratios change while their product stays at 1. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
+          content: `**If a line crosses the three sides of a triangle, extended where needed, the product of the three ratios in which it divides the sides is 1.** Step through the proof, then drag $D$ along the side $BC$ or $F$ along the extension of $AB$ to swing the line, or drag a vertex, and watch the three ratios change while their product stays at 1. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
           before: '',
           after: '',
           link: ''
@@ -6555,7 +6555,7 @@ The player keeps $F$ beyond $B$ and $D$ on the side $BC$ itself, which forces $E
     },
     'intercept-theorem': {
       proofKey: 'interceptTheorem',
-      title: 'Intercept Theorem Proof | A Parallel Cuts Two Sides in the Same Ratio',
+      title: 'Intercept Theorem Proof | Parallel Cuts Sides in the Same Ratio',
       description: 'Watch the proof of the intercept theorem (basic proportionality theorem): a line parallel to one side of a triangle cuts the other two sides in the same ratio, by comparing areas, step by step. Then drag the parallel and the vertices.',
       h1Title: 'Intercept Theorem',
       url: '/geometry/visual-tools/intercept-theorem',
@@ -6577,7 +6577,7 @@ The player keeps $F$ beyond $B$ and $D$ on the side $BC$ itself, which forces $E
       sectionsContent: {
         obj0: {
           title: 'Getting Started with the Visualizer',
-          content: `Step through the proof, then drag $D$ along the side $AB$ to move the parallel, or drag a vertex, and watch the two ratios in the readout stay equal. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
+          content: `**A line parallel to one side of a triangle divides the other two sides in the same ratio.** Step through the proof, then drag $D$ along the side $AB$ to move the parallel, or drag a vertex, and watch the two ratios in the readout stay equal. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
           before: '',
           after: '',
           link: ''
@@ -7034,7 +7034,7 @@ The player keeps the second triangle smaller than the first; for a larger one sw
       sectionsContent: {
         obj0: {
           title: 'Getting Started with the Visualizer',
-          content: `Step through the proof, then drag $D$ along the side $AB$ to change the size of the second triangle, or drag a vertex, and watch the angles at $D$ and $B$ stay equal. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
+          content: `**Two triangles whose three pairs of sides are in the same ratio are similar.** Step through the proof, then drag $D$ along the side $AB$ to change the size of the second triangle, or drag a vertex, and watch the angles at $D$ and $B$ stay equal. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
           before: '',
           after: '',
           link: ''
@@ -7326,7 +7326,7 @@ The player keeps the four vertices in the order $A$, $B$, $C$, $D$ round the cir
     },
     'right-triangle-altitude': {
       proofKey: 'altitudeTheorem',
-      title: 'Right Triangle Altitude Theorem Proof | Geometric Mean Step by Step',
+      title: 'Right Triangle Altitude Theorem Proof | Geometric Mean',
       description: 'Watch the proof of the right triangle altitude theorem: the altitude to the hypotenuse is the geometric mean of the two pieces it cuts, and each leg is the geometric mean of the hypotenuse and its adjacent piece, by three similar triangles, step by step. Then drag the right angle round the semicircle.',
       h1Title: 'Right Triangle Altitude Theorem',
       url: '/geometry/visual-tools/right-triangle-altitude',
@@ -7349,7 +7349,7 @@ The player keeps the four vertices in the order $A$, $B$, $C$, $D$ round the cir
       sectionsContent: {
         obj0: {
           title: 'Getting Started with the Visualizer',
-          content: `Step through the proof, then drag $C$ round the semicircle to change the shape of the right triangle, or drag $A$ or $B$, and watch each square in the readout stay equal to its product. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
+          content: `**In a right triangle, the altitude to the hypotenuse is the geometric mean of the two segments it cuts on the hypotenuse.** Step through the proof, then drag $C$ round the semicircle to change the shape of the right triangle, or drag $A$ or $B$, and watch each square in the readout stay equal to its product. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
           before: '',
           after: '',
           link: ''
@@ -7488,7 +7488,7 @@ The player keeps $C$ above $AB$ and the foot $D$ at least a little way from both
     },
     'tangent-chord-angle': {
       proofKey: 'tangentChord',
-      title: 'Tangent-Chord Angle Theorem Proof | The Alternate Segment Step by Step',
+      title: 'Tangent-Chord Angle Theorem Proof | The Alternate Segment',
       description: 'Watch the proof of the tangent-chord angle theorem (alternate segment theorem): the angle between a tangent and a chord equals the inscribed angle on that chord in the alternate segment, by a diameter, Thales and inscribed angles, step by step. Then drag the points round the circle.',
       h1Title: 'Tangent-Chord Angle Theorem',
       url: '/geometry/visual-tools/tangent-chord-angle',
@@ -7510,7 +7510,7 @@ The player keeps $C$ above $AB$ and the foot $D$ at least a little way from both
       sectionsContent: {
         obj0: {
           title: 'Getting Started with the Visualizer',
-          content: `Step through the proof, then drag $B$ or $C$ round the circle and watch the three angles in the readout stay equal. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
+          content: `**The angle between a tangent and a chord through the point of contact equals the inscribed angle in the alternate segment.** Step through the proof, then drag $B$ or $C$ round the circle and watch the three angles in the readout stay equal. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
           before: '',
           after: '',
           link: ''
@@ -7797,7 +7797,7 @@ The player keeps the pentagon convex (every corner turning the same way), with s
     },
     'isosceles-trapezoid': {
       proofKey: 'isoscelesTrapezoid',
-      title: 'Isosceles Trapezoid Proof | Equal Base Angles and Equal Diagonals Step by Step',
+      title: 'Isosceles Trapezoid Proof | Equal Base Angles and Diagonals',
       description: 'Watch the proof that a trapezoid with equal legs has equal base angles and equal diagonals: a parallel through one vertex, an isosceles triangle, corresponding angles and SAS, step by step. Then drag the vertices.',
       h1Title: 'Isosceles Trapezoid',
       url: '/geometry/visual-tools/isosceles-trapezoid',
@@ -7819,7 +7819,7 @@ The player keeps the pentagon convex (every corner turning the same way), with s
       sectionsContent: {
         obj0: {
           title: 'Getting Started with the Visualizer',
-          content: `Step through the proof, then drag $D$ to reshape the trapezoid ($C$ follows so the legs stay equal), or drag $A$ or $B$, and watch the two base angles and the two diagonals in the readout stay equal. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
+          content: `**In an isosceles trapezoid the base angles are equal and the diagonals are equal.** Step through the proof, then drag $D$ to reshape the trapezoid ($C$ follows so the legs stay equal), or drag $A$ or $B$, and watch the two base angles and the two diagonals in the readout stay equal. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
           before: '',
           after: '',
           link: ''
@@ -8126,7 +8126,7 @@ The player keeps $C$ above the line and both angles at least $20°$, so that all
       sectionsContent: {
         obj0: {
           title: 'Getting Started with the Visualizer',
-          content: `Step through the proof, then drag $B$ to change the length of the chords ($D$ follows so the second chord stays equal), or $C$ to move the second chord round the circle, and watch the two distances in the readout stay equal. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
+          content: `**Equal chords of a circle are at the same distance from the centre.** Step through the proof, then drag $B$ to change the length of the chords ($D$ follows so the second chord stays equal), or $C$ to move the second chord round the circle, and watch the two distances in the readout stay equal. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
           before: '',
           after: '',
           link: ''
@@ -8599,7 +8599,7 @@ The player keeps the quadrilateral convex and its sides long enough for the tick
       sectionsContent: {
         obj0: {
           title: 'Getting Started with the Visualizer',
-          content: `Step through the proof, then drag $A$ to turn and resize the hexagon, or $O$ to move it, and watch the side and the radius in the readout stay equal. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
+          content: `**The side of a regular hexagon equals the radius of its circumscribed circle.** Step through the proof, then drag $A$ to turn and resize the hexagon, or $O$ to move it, and watch the side and the radius in the readout stay equal. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
           before: '',
           after: '',
           link: ''
@@ -8731,7 +8731,7 @@ The player keeps the radius between about 1.8 and 2.5 readout units, so that the
     },
     'simson-line': {
       proofKey: 'simsonLine',
-      title: 'Simson Line Proof | Feet of Perpendiculars from the Circumcircle Step by Step',
+      title: 'Simson Line Proof | Feet of Perpendiculars on One Line',
       description: 'Watch the proof of the Simson line: the feet of the perpendiculars from a point of the circumcircle to the three sides of a triangle lie on one line, by two auxiliary circles, a cyclic quadrilateral and vertical angles, step by step. Then drag the point round the circle.',
       h1Title: 'Simson Line',
       url: '/geometry/visual-tools/simson-line',
@@ -8753,7 +8753,7 @@ The player keeps the radius between about 1.8 and 2.5 readout units, so that the
       sectionsContent: {
         obj0: {
           title: 'Getting Started with the Visualizer',
-          content: `Step through the proof, then drag $P$ round the arc $BC$, or a vertex round the circle, and watch the three feet stay on one line: the angle $FDE$ in the readout stays at $180°$. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
+          content: `**The feet of the perpendiculars from a point on the circumcircle of a triangle to its three sides lie on one line, the Simson line.** Step through the proof, then drag $P$ round the arc $BC$, or a vertex round the circle, and watch the three feet stay on one line: the angle $FDE$ in the readout stays at $180°$. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
           before: '',
           after: '',
           link: ''
@@ -9349,7 +9349,7 @@ The player keeps the radius within a range that keeps the five angle marks at th
     },
     'perpendicular-bisector': {
       proofKey: 'perpendicularBisector',
-      title: 'Perpendicular Bisector Theorem Proof | Equidistant Points Step by Step',
+      title: 'Perpendicular Bisector Theorem Proof | Equidistant Points',
       description: 'Watch the proof that a point lies on the perpendicular bisector of a segment exactly when it is equally far from the two ends, by SAS one way and SSS the other, step by step. Then drag the point along the bisector.',
       h1Title: 'Perpendicular Bisector Theorem',
       url: '/geometry/visual-tools/perpendicular-bisector',
@@ -9371,7 +9371,7 @@ The player keeps the radius within a range that keeps the five angle marks at th
       sectionsContent: {
         obj0: {
           title: 'Getting Started with the Visualizer',
-          content: `Step through the proof, then drag $P$ along the dashed perpendicular bisector, or drag $A$ or $B$, and watch the two distances in the readout stay equal while the angle at $M$ stays $90°$. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
+          content: `**Every point on the perpendicular bisector of a segment is at the same distance from its two ends.** Step through the proof, then drag $P$ along the dashed perpendicular bisector, or drag $A$ or $B$, and watch the two distances in the readout stay equal while the angle at $M$ stays $90°$. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
           before: '',
           after: '',
           link: ''
@@ -9506,7 +9506,7 @@ The player keeps $P$ on the bisector above $AB$ and the whole dashed line inside
     },
     'angle-bisector-locus': {
       proofKey: 'angleBisectorLocus',
-      title: 'Angle Bisector Locus Proof | Equidistant from the Two Arms Step by Step',
+      title: 'Angle Bisector Locus Proof | Equidistant from the Two Arms',
       description: 'Watch the proof that a point lies on the bisector of an angle exactly when it is equally far from the two arms, by AAS one way and HL the other, step by step. Then drag the point along the bisector.',
       h1Title: 'Angle Bisector: Equidistant from the Arms',
       url: '/geometry/visual-tools/angle-bisector-locus',
@@ -9528,7 +9528,7 @@ The player keeps $P$ on the bisector above $AB$ and the whole dashed line inside
       sectionsContent: {
         obj0: {
           title: 'Getting Started with the Visualizer',
-          content: `Step through the proof, then drag $P$ along the dashed bisector, or drag $O$, $A$ or $B$ to change the angle, and watch the two distances in the readout stay equal while the two half angles stay equal. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
+          content: `**Every point on the bisector of an angle is at the same distance from the two arms of the angle.** Step through the proof, then drag $P$ along the dashed bisector, or drag $O$, $A$ or $B$ to change the angle, and watch the two distances in the readout stay equal while the two half angles stay equal. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
           before: '',
           after: '',
           link: ''
@@ -9663,7 +9663,7 @@ The player keeps the angle between $30°$ and $120°$, the feet $D$ and $E$ on t
     },
     'square-diagonals': {
       proofKey: 'squareDiagonals',
-      title: 'Square Diagonals Proof | Equal, Perpendicular, 45° and Side √2 Step by Step',
+      title: 'Square Diagonals Proof | Equal, Perpendicular, 45° and Side √2',
       description: 'Watch the proof that the diagonals of a square are equal, perpendicular, bisect each other, meet the sides at 45° and are √2 times the side, by isosceles right triangles, SAS and Pythagoras, step by step. Then drag the square.',
       h1Title: 'Diagonals of a Square',
       url: '/geometry/visual-tools/square-diagonals',
@@ -9685,7 +9685,7 @@ The player keeps the angle between $30°$ and $120°$, the feet $D$ and $E$ on t
       sectionsContent: {
         obj0: {
           title: 'Getting Started with the Visualizer',
-          content: `Step through the proof, then drag $A$ or $B$ to turn and resize the square, and watch the readout: the two diagonals stay equal to each other and to the side times $\\sqrt2$, and they cross at $90°$. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
+          content: `**The diagonals of a square are equal and perpendicular, make 45° angles with the sides, and each is √2 times the side.** Step through the proof, then drag $A$ or $B$ to turn and resize the square, and watch the readout: the two diagonals stay equal to each other and to the side times $\\sqrt2$, and they cross at $90°$. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
           before: '',
           after: '',
           link: ''
@@ -9981,7 +9981,7 @@ The player keeps the side long enough for the angle marks and the whole triangle
     },
     '30-60-90-triangle': {
       proofKey: 'triangle306090',
-      title: '30-60-90 Triangle Proof | Short Leg Half the Hypotenuse Step by Step',
+      title: '30-60-90 Triangle Proof | Short Leg Is Half the Hypotenuse',
       description: 'Watch the proof that in a 30-60-90 triangle the side opposite 30° is half the hypotenuse and the long leg is half the hypotenuse times √3, by reflecting the triangle into an equilateral triangle, step by step. Then drag the triangle.',
       h1Title: 'The 30-60-90 Triangle',
       url: '/geometry/visual-tools/30-60-90-triangle',
@@ -10003,7 +10003,7 @@ The player keeps the side long enough for the angle marks and the whole triangle
       sectionsContent: {
         obj0: {
           title: 'Getting Started with the Visualizer',
-          content: `Step through the proof, then drag $A$ or $C$ to turn and resize the triangle, and watch the readout: $BC$ stays equal to $AB/2$ and $AC$ to $AB\\sqrt3/2$, while the angle at $A$ stays $30°$. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
+          content: `**In a 30-60-90 triangle the short leg is half the hypotenuse and the long leg is √3 times the short leg.** Step through the proof, then drag $A$ or $C$ to turn and resize the triangle, and watch the readout: $BC$ stays equal to $AB/2$ and $AC$ to $AB\\sqrt3/2$, while the angle at $A$ stays $30°$. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
           before: '',
           after: '',
           link: ''
@@ -10134,7 +10134,7 @@ The player keeps the long leg long enough for the marks and both the triangle an
     },
     'cyclic-exterior-angle': {
       proofKey: 'cyclicExteriorAngle',
-      title: 'Exterior Angle of a Cyclic Quadrilateral Proof | Equals the Opposite Angle Step by Step',
+      title: 'Exterior Angle of a Cyclic Quadrilateral | Proof Step by Step',
       description: 'Watch the proof that the exterior angle of a cyclic quadrilateral equals the interior angle at the opposite vertex, by a linear pair and the opposite angles of a cyclic quadrilateral, step by step. Then drag the vertices round the circle.',
       h1Title: 'Exterior Angle of a Cyclic Quadrilateral',
       url: '/geometry/visual-tools/cyclic-exterior-angle',
@@ -10156,7 +10156,7 @@ The player keeps the long leg long enough for the marks and both the triangle an
       sectionsContent: {
         obj0: {
           title: 'Getting Started with the Visualizer',
-          content: `Step through the proof, then drag $A$ or $C$ round the circle and watch the exterior angle at $B$ and the interior angle at $D$ in the readout stay equal. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
+          content: `**An exterior angle of a cyclic quadrilateral equals the interior angle at the opposite vertex.** Step through the proof, then drag $A$ or $C$ round the circle and watch the exterior angle at $B$ and the interior angle at $D$ in the readout stay equal. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
           before: '',
           after: '',
           link: ''
@@ -10424,7 +10424,7 @@ The player keeps $C$ and $D$ on the arc on the centre's side of the chord, with 
     },
     'isosceles-converse': {
       proofKey: 'isoscelesConverse',
-      title: 'Converse of the Isosceles Triangle Theorem Proof | Equal Angles, Equal Sides Step by Step',
+      title: 'Converse of the Isosceles Triangle Theorem | Proof Step by Step',
       description: 'Watch the proof that a triangle with two equal angles has equal sides opposite them, by the angle bisector from the apex and AAS congruence, step by step. Then drag the apex.',
       h1Title: 'Equal Angles Make an Isosceles Triangle',
       url: '/geometry/visual-tools/isosceles-converse',
@@ -10446,7 +10446,7 @@ The player keeps $C$ and $D$ on the arc on the centre's side of the chord, with 
       sectionsContent: {
         obj0: {
           title: 'Getting Started with the Visualizer',
-          content: `Step through the proof, then drag $A$ up or down to change the two equal base angles, or drag $B$ or $C$, and watch the two sides $AB$ and $AC$ in the readout stay equal. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
+          content: `**If two angles of a triangle are equal, the sides opposite them are equal.** Step through the proof, then drag $A$ up or down to change the two equal base angles, or drag $B$ or $C$, and watch the two sides $AB$ and $AC$ in the readout stay equal. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
           before: '',
           after: '',
           link: ''
@@ -10718,7 +10718,7 @@ The player keeps $A$ on the larger arc, on the same side of $BC$ as the centre, 
     },
     'incentre-excentre-lemma': {
       proofKey: 'incentreExcentre',
-      title: 'Incentre-Excentre Lemma Proof | The Arc Midpoint Is Equidistant from the Incentre Step by Step',
+      title: 'Incentre-Excentre Lemma Proof | Arc Midpoint and the Incentre',
       description: 'Watch the proof of the incentre-excentre lemma: the point where the angle bisector meets the circumcircle again is equally far from the two other vertices and the incentre, by angles in the same segment and the exterior angle theorem, step by step. Then drag the triangle.',
       h1Title: 'The Incentre-Excentre Lemma',
       url: '/geometry/visual-tools/incentre-excentre-lemma',
@@ -10740,7 +10740,7 @@ The player keeps $A$ on the larger arc, on the same side of $BC$ as the centre, 
       sectionsContent: {
         obj0: {
           title: 'Getting Started with the Visualizer',
-          content: `Step through the proof, then drag $A$, $B$ or $C$ round the circle and watch the readout: the three distances $MB$, $MC$ and $MI$ stay equal. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
+          content: `**The midpoint of an arc of the circumcircle cut off by a side of a triangle is at the same distance from the two ends of that side and from the incentre.** Step through the proof, then drag $A$, $B$ or $C$ round the circle and watch the readout: the three distances $MB$, $MC$ and $MI$ stay equal. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
           before: '',
           after: '',
           link: ''
@@ -11180,7 +11180,7 @@ The player keeps $A$ within $30°$ of the top, the pentagon within a small range
     },
     'pentagon-golden-ratio': {
       proofKey: 'pentagonGoldenRatio',
-      title: 'Regular Pentagon and the Golden Ratio | Diagonal over Side Proof Step by Step',
+      title: 'Regular Pentagon and the Golden Ratio | Diagonal over Side Proof',
       description: 'Watch the proof that the diagonal of a regular pentagon is the golden ratio times its side, (1 + √5)/2, by isosceles triangles and AA similarity, step by step. Then turn and resize the pentagon.',
       h1Title: 'The Regular Pentagon and the Golden Ratio',
       url: '/geometry/visual-tools/pentagon-golden-ratio',
@@ -11202,7 +11202,7 @@ The player keeps $A$ within $30°$ of the top, the pentagon within a small range
       sectionsContent: {
         obj0: {
           title: 'Getting Started with the Visualizer',
-          content: `Step through the proof, then drag $A$ to turn and resize the pentagon and watch the readout: the diagonal over the side stays $1.618$ and the two smaller ratios stay $0.618$. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
+          content: `**In a regular pentagon the ratio of a diagonal to a side is the golden ratio, about 1.618.** Step through the proof, then drag $A$ to turn and resize the pentagon and watch the readout: the diagonal over the side stays $1.618$ and the two smaller ratios stay $0.618$. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
           before: '',
           after: '',
           link: ''
@@ -11354,7 +11354,7 @@ The player keeps $A$ within $20°$ of the top, the pentagon within a small range
     },
     'pentagram-angles': {
       proofKey: 'pentagramAngles',
-      title: 'Angles of a Pentagram Add Up to 180° | Star Angle Sum Proof Step by Step',
+      title: 'Angles of a Pentagram Add Up to 180° | Star Angle Sum Proof',
       description: 'Watch the proof that the five point angles of any five-pointed star add up to 180°, by the exterior angle theorem twice and the angle sum of a triangle, step by step. Then drag the points of the star.',
       h1Title: 'The Angles of a Pentagram',
       url: '/geometry/visual-tools/pentagram-angles',
@@ -11376,7 +11376,7 @@ The player keeps $A$ within $20°$ of the top, the pentagon within a small range
       sectionsContent: {
         obj0: {
           title: 'Getting Started with the Visualizer',
-          content: `Step through the proof, then drag any of the five points of the star and watch the readout: the five angles change, but their sum stays $180°$. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
+          content: `**The five angles at the points of a pentagram add up to 180°.** Step through the proof, then drag any of the five points of the star and watch the readout: the five angles change, but their sum stays $180°$. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
           before: '',
           after: '',
           link: ''
@@ -11498,7 +11498,7 @@ The player keeps the five points in order round a convex pentagon, so that the s
     },
     'parallelogram-bisectors': {
       proofKey: 'parallelogramBisectors',
-      title: 'Angle Bisectors of a Parallelogram Form a Rectangle | Proof Step by Step',
+      title: 'Angle Bisectors of a Parallelogram Form a Rectangle | Proof',
       description: 'Watch the proof that the four angle bisectors of a parallelogram enclose a rectangle, by co-interior angles and the angle sum of a triangle, step by step. Then drag the parallelogram.',
       h1Title: 'Angle Bisectors of a Parallelogram',
       url: '/geometry/visual-tools/parallelogram-bisectors',
@@ -11520,7 +11520,7 @@ The player keeps the five points in order round a convex pentagon, so that the s
       sectionsContent: {
         obj0: {
           title: 'Getting Started with the Visualizer',
-          content: `Step through the proof, then drag $A$, $B$ or $D$ to change the parallelogram and watch the four angles of $PQRS$ in the readout stay at $90°$. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
+          content: `**The bisectors of the four angles of a parallelogram form a rectangle.** Step through the proof, then drag $A$, $B$ or $D$ to change the parallelogram and watch the four angles of $PQRS$ in the readout stay at $90°$. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
           before: '',
           after: '',
           link: ''
@@ -11655,7 +11655,7 @@ The player keeps the long side at least $1.45$ times the short side, $P$ and $R$
     },
     'angle-between-chords': {
       proofKey: 'chordsAngle',
-      title: 'Angle Between Two Chords Theorem | Half the Sum of the Arcs Proof Step by Step',
+      title: 'Angle Between Two Chords Theorem | Half the Sum of the Arcs',
       description: 'Watch the proof that the angle between two chords crossing inside a circle is half the sum of the central angles of the arcs it cuts off, by the exterior angle theorem and the inscribed angle theorem, step by step. Then drag the points round the circle.',
       h1Title: 'The Angle Between Two Chords',
       url: '/geometry/visual-tools/angle-between-chords',
@@ -11677,7 +11677,7 @@ The player keeps the long side at least $1.45$ times the short side, $P$ and $R$
       sectionsContent: {
         obj0: {
           title: 'Getting Started with the Visualizer',
-          content: `Step through the proof, then drag $A$, $B$, $C$ or $D$ round the circle and watch the readout: the angle at $E$ and half the sum of the two central angles stay equal. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
+          content: `**The angle between two chords that cross inside a circle equals half the sum of the two arcs they cut off: the arc facing the angle and the arc facing its vertical angle.** Step through the proof, then drag $A$, $B$, $C$ or $D$ round the circle and watch the readout: the angle at $E$ and half the sum of the two central angles stay equal. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
           before: '',
           after: '',
           link: ''
@@ -12379,7 +12379,7 @@ The player keeps $P$ inside the triangle with some room to each side so that eve
     },
     'pitot-theorem': {
       proofKey: 'pitot',
-      title: 'Pitot\'s Theorem | Tangential Quadrilateral Opposite Sides Proof Step by Step',
+      title: 'Pitot\'s Theorem Proof | Tangential Quadrilateral Opposite Sides',
       description: 'Watch the proof of Pitot\'s theorem: in a quadrilateral drawn round a circle the two pairs of opposite sides have equal sums, by the equal tangents from each vertex, step by step. Then drag the points of contact round the circle.',
       h1Title: 'Pitot\'s Theorem',
       url: '/geometry/visual-tools/pitot-theorem',
@@ -12402,7 +12402,7 @@ The player keeps $P$ inside the triangle with some room to each side so that eve
       sectionsContent: {
         obj0: {
           title: 'Getting Started with the Visualizer',
-          content: `Step through the proof, then drag any of the points of contact $P$, $Q$, $R$, $S$ round the circle and watch the readout: the sides change, but $AB + CD$ and $BC + DA$ stay equal. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
+          content: `**In a quadrilateral with an inscribed circle, the two pairs of opposite sides have equal sums.** Step through the proof, then drag any of the points of contact $P$, $Q$, $R$, $S$ round the circle and watch the readout: the sides change, but $AB + CD$ and $BC + DA$ stay equal. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
           before: '',
           after: '',
           link: ''
@@ -12662,7 +12662,7 @@ The player keeps $\\beta$ between $70°$ and $110°$ so that every mark stays re
     },
     'median-halves-area': {
       proofKey: 'medianArea',
-      title: 'A Median Divides a Triangle Into Two Equal Areas | Proof Step by Step',
+      title: 'A Median Divides a Triangle Into Two Equal Areas | Proof',
       description: 'Watch the proof that a median of a triangle splits it into two triangles of equal area, by equal bases and a common height, step by step. Then drag the vertices.',
       h1Title: 'A Median Halves the Area',
       url: '/geometry/visual-tools/median-halves-area',
@@ -12684,7 +12684,7 @@ The player keeps $\\beta$ between $70°$ and $110°$ so that every mark stays re
       sectionsContent: {
         obj0: {
           title: 'Getting Started with the Visualizer',
-          content: `Step through the proof, then drag $A$, $B$ or $C$ and watch the readout: the two shaded triangles change shape, but their areas stay equal. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
+          content: `**A median divides a triangle into two triangles of equal area.** Step through the proof, then drag $A$, $B$ or $C$ and watch the readout: the two shaded triangles change shape, but their areas stay equal. The picture below is the player with its parts numbered; the other tabs list what can be dragged, what each control does and what the step log shows.`,
           before: '',
           after: '',
           link: ''
@@ -13082,7 +13082,7 @@ The player keeps the hexagon between two sizes and every vertex far enough insid
     },
     'diagonals-bisect-converse': {
       proofKey: 'diagonalsBisectConverse',
-      title: 'Diagonals That Bisect Each Other Make a Parallelogram | Proof Step by Step',
+      title: 'Diagonals Bisect Each Other: Parallelogram Proof Step by Step',
       description: 'Watch the proof that a quadrilateral whose diagonals bisect each other is a parallelogram, by vertical angles, SAS congruence and alternate angles, step by step. Then drag the diagonals.',
       h1Title: 'Diagonals That Bisect Each Other',
       url: '/geometry/visual-tools/diagonals-bisect-converse',

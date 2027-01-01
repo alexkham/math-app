@@ -1452,6 +1452,29 @@ export default function EquivalentFractionsPage({ pageVideos, equivalenceTestSel
     />
   )
 
+  // Landing block for the "simplifying fractions" post (app/api/db/post-landings/arithmetic.landings.json).
+  // No video yet: when the Short is on YouTube, add 'simplifying-fractions-short' to
+  // arithmetic.videos.json and to the getVideos list above.
+  const simplifyingFractionsWidget = (
+    <MediaWidget
+      key={'simplifying-fractions'}
+      id="simplifying-fractions"
+      layout="compact"
+      title="Cannot see a common factor? Subtract"
+      media={pageVideos['simplifying-fractions-short'] || null}
+      labels={{ notes: 'Details' }}
+      sections={[
+        { style: 'idea', title: 'The difference shows where to look', content: 'Can $\\frac{91}{119}$ be simplified? Subtract: $119 - 91 = 28$. If a whole number divides both parts, it also divides their difference. The only primes that divide $28$ are $2$ and $7$, so you need to test only these two. $2$ fails, because $91$ is odd. $7$ works: $\\frac{91}{119} = \\frac{13}{17}$.' },
+        { style: 'note', title: 'When the difference is 1', content: 'The fraction is already in simplest form, because no whole number greater than $1$ divides $1$. So you know at once that $\\frac{2026}{2027}$ cannot be simplified.' },
+        { style: 'try', content: 'Simplify $\\frac{221}{247}$.', answer: 'The difference is $26 = 2 \\times 13$, so test only $2$ and $13$. Both parts are odd, so $2$ fails. $13$ works: $221 = 13 \\times 17$ and $247 = 13 \\times 19$. The answer is $\\frac{17}{19}$.' },
+      ]}
+      links={{ related: [
+        { url: '/arithmetic/visual-tools/euclidean-algorithm', label: 'Find the greatest common factor in the tool', kicker: 'Tool' },
+        { url: '/arithmetic/methods/simplify-fractions', label: 'How to simplify fractions', kicker: 'Method' },
+      ] }}
+    />
+  )
+
   const genericSections=[
      {
         id:'0',
@@ -1483,6 +1506,7 @@ export default function EquivalentFractionsPage({ pageVideos, equivalenceTestSel
         title:sectionsContent.obj3.title,
         link:sectionsContent.obj3.link,
         content:[
+          simplifyingFractionsWidget,
           sectionsContent.obj3.content,
           <DiagramFrame
             key={'feature-matrix-equivalent-simplifying-fractions-matrix'}

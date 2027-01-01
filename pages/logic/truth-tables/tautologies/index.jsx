@@ -570,7 +570,7 @@ Declining a law is not the same as denying it. An intuitionist who will not asse
       title: `(P → Q) ∨ (Q → P): Implication Comparability`,
       content: `This [tautology](!/logic/propositional-logic/semantics/tautology) states that for any two propositions, at least one of them implies the other. This may seem surprising, but it follows directly from how material [implication](!/logic/propositional-logic/semantics/implication) works: P → Q is false only when P is true and Q is false, and Q → P is false only when Q is true and P is false. These two falsifying conditions cannot hold simultaneously.
 
-If P and Q are both true, both implications hold. If both are false, both hold (vacuously). If one is true and the other false, exactly one implication holds. In every case, the disjunction is true.
+If P and Q are both true, both [implications](!/logic/truth-tables/implications) hold. If both are false, both hold (vacuously). If one is true and the other false, exactly one implication holds. In every case, the disjunction is true.
 
 This result does not mean that there is a meaningful logical relationship between any two propositions — it is a consequence of the truth-functional definition of material implication, where a false antecedent makes the conditional vacuously true.`,
       before: ``,

@@ -10,6 +10,7 @@ import '@/pages/pages.css'
 import Head from 'next/head'
 import DiagramsExplorer from '@/app/components/diagrams-explorer/DiagramsExplorer'
 import diagrams from '@/app/api/db/repositories/diagrams/probability.json'
+import { trimDiagrams } from '@/app/components/diagrams-explorer/diagramsSplit'
 
 export async function getStaticProps() {
   const keyWords = [
@@ -44,7 +45,7 @@ export async function getStaticProps() {
   }
   return {
     props: {
-      diagrams,
+      diagrams: trimDiagrams(diagrams),
       schemas,
       seoData: {
         title: 'Probability Diagrams: Every Figure on the Probability Pages | Learn Math Class',
@@ -96,7 +97,7 @@ export default function ProbabilityDiagramsPage({ diagrams, seoData, schemas }) 
       <br />
       <br />
       <h1 className='title' style={{ marginTop: '-20px', marginBottom: '10px' }}>Probability Diagrams</h1>
-      <DiagramsExplorer data={diagrams} subjectLabel="Probability" />
+      <DiagramsExplorer data={diagrams} subjectLabel="Probability" svgSrc="/api/diagrams/probability" />
       <br />
       <br />
     </>

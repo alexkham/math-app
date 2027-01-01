@@ -1128,6 +1128,7 @@ import CircularPermutation from '../../../../app/components/combinatorics/new-vi
 import demoUnitFrame from '../../../../app/components/demo-unit/demoUnitFrame'
 import circularPermutationsDiagrams from '@/app/components/combinatorics/new-visualizers/scenes/circularPermutationsDiagrams'
 import RelatedTools from '@/app/components/related-tools/RelatedTools'
+import MediaWidget from '@/app/components/page-components/learning-widgets/media-widget/MediaWidget'
 import ExplanationDetails from '@/app/components/ExplanationDetails'
 import ToolDemoPlayer from '@/app/components/demo-player/ToolDemoPlayer'
 import { processContent } from '@/app/utils/contentProcessor'
@@ -1135,6 +1136,8 @@ import { getRelatedTools } from '@/app/utils/getRelatedTools'
 
 
 export async function getStaticProps(){
+  const { getVideos } = await import('@/app/utils/getVideos.mjs')
+  const pageVideos = getVideos('combinatorics', ['circular-permutations-short'])
 
   const keyWords = [
     'circular permutation',
@@ -1675,6 +1678,7 @@ n = 5. (5−1)! = 24.
 
   return {
     props: {
+      pageVideos,
       instructions,
       demos,
       relatedTools: getRelatedTools('circular-permutation'),
@@ -1700,7 +1704,7 @@ n = 5. (5−1)! = 24.
   }
 }
 
-export default function CircularPermutationVisualizer({ instructions, demos,relatedTools, seoData, sectionsContent, introContent, faqQuestions, schemas, stateUnits, explanations}) {
+export default function CircularPermutationVisualizer({ pageVideos, instructions, demos,relatedTools, seoData, sectionsContent, introContent, faqQuestions, schemas, stateUnits, explanations}) {
 
   const demo = (id) => (
     <ToolDemoPlayer
@@ -1736,6 +1740,27 @@ export default function CircularPermutationVisualizer({ instructions, demos,rela
     ]
   })
 
+  // Landing block for the circular permutation post (app/api/db/post-landings/combinatorics.landings.json).
+  const circularPermutationsWidget = (
+    <MediaWidget
+      key={'circular-permutations'}
+      id="circular-permutations"
+      layout="compact"
+      title="Why a circle gives (n − 1)!"
+      media={pageVideos['circular-permutations-short'] || null}
+      labels={{ notes: 'Details' }}
+      sections={[
+        { style: 'idea', title: 'Every second seat', content: 'Three women and three men sit at a round table, and no two women sit side by side. Seat the women first, in every second chair: in a circle that is $(3 - 1)! = 2$ ways. Now the table is no longer symmetric, because the free chairs are different: each one is between two particular women. So the men have $3! = 6$ ways, not $2$. In all there are $2 \\cdot 6 = 12$ ways.' },
+        { style: 'try', content: 'Five friends sit at a round table at random. What is the chance that Ann and Ben sit side by side?', answer: '$\\frac{1}{2}$. Glue Ann and Ben into one person. Now there are $4$ people in a circle, $(4 - 1)! = 6$ ways, and the two can sit as Ann-Ben or Ben-Ann, so $12$ ways. That is half of all $(5 - 1)! = 24$. Another way to see it: two of the four chairs left are next to Ann.' },
+      ]}
+      links={{ related: [
+        { url: '#the-anchor', label: 'Why one item stays in place', kicker: 'On this page' },
+        { url: '/combinatorics/permutations#circular', label: 'Circular permutations', kicker: 'Lesson' },
+      ] }}
+    />
+  )
+  const withWidget = (section, widget) => ({ ...section, content: [widget, ...section.content] })
+
   const genericSections = [
     plain('obj0', 'key-terms'),
     stateRow('obj1', 'getting-started', 'idle'),
@@ -1746,7 +1771,7 @@ export default function CircularPermutationVisualizer({ instructions, demos,rela
     plain('obj6', 'mode-switch'),
     stateRow('obj7', 'the-completed-grid', 'n5'),
     plain('obj8', 'what-is-a-circular-permutation'),
-    plain('obj9', 'why-n-1-instead-of-n'),
+    withWidget(plain('obj9', 'why-n-1-instead-of-n'), circularPermutationsWidget),
     plain('obj10', 'related-concepts'),
     // {
     //     id:'11',

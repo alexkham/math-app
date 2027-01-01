@@ -52,6 +52,7 @@ const prepSvg = (svg, p) => svg
   .replace(/<svg\b([^>]*)>/, (m, at) => `<svg${at.replace(/\s(width|height|style)="[^"]*"/g, '')} preserveAspectRatio="xMidYMid meet" focusable="false" aria-hidden="true">`);
 const svgCache = new Map();
 function svgHtml(it, ctx) {
+  if (!it.svgs) return ''; // drawing not loaded yet (see svgSrc)
   const key = ctx + '|' + it.id;
   if (!svgCache.has(key)) svgCache.set(key, it.svgs.map((x, k) => prepSvg(x, `${ctx}-${it.id.replace(/[^a-zA-Z0-9_-]/g, '_')}-${k}`)).join(''));
   return svgCache.get(key);
@@ -79,6 +80,7 @@ const Tile = React.memo(function Tile({ it, i, pinned, onToggle, onOpen, style, 
       onClick={() => onOpen(i)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen(i); } }}>
       <Svg it={it} ctx="t" className={s.fig} style={figStyle} /><Pin it={it} pinned={pinned} onToggle={onToggle} />
       <p className={s.cap}>{title(it)}</p>
+      {it.text ? <p className={s.desc} dangerouslySetInnerHTML={{ __html: it.text }} /> : null}
       {sub === undefined ? <p className={s.sub}><Dot it={it} />{it.page} › {it.secTitle}</p> : sub}
     </div>);
 });
@@ -95,13 +97,23 @@ function writeHash(parts) {
 }
 
 /* ================================================================ */
-export default function DiagramsExplorer({ data, subjectLabel }) {
+// `svgSrc` is optional: a URL that answers { id: svgs } for the items that came
+// with `svgs: null`. It is fetched once, after the page opens.
+export default function DiagramsExplorer({ data, subjectLabel, svgSrc = null }) {
+  const [lateSvgs, setLateSvgs] = useState(null);
+  useEffect(() => {
+    if (!svgSrc || !data.items.some((it) => !it.svgs)) return undefined;
+    let live = true;
+    fetch(svgSrc).then((r) => (r.ok ? r.json() : null)).then((m) => { if (live && m) setLateSvgs(m); }).catch(() => {});
+    return () => { live = false; };
+  }, [svgSrc, data]);
   // captions, section titles and page names render as plain text: decode their entities
   // (&epsilon;, &lambda;, &apos; ...) once; explanations go through innerHTML and are fine
   const D = useMemo(() => {
     const dec = (o, keys) => { const c = { ...o }; keys.forEach((k) => { if (typeof c[k] === 'string') c[k] = decodeEntities(c[k]); }); return c; };
-    return { ...data, items: data.items.map((it) => dec(it, ['caption', 'secTitle', 'page', 'linkText'])), pages: (data.pages || []).map((pg) => dec(pg, ['title'])) };
-  }, [data]);
+    const withSvgs = (it) => (!it.svgs && lateSvgs && lateSvgs[it.id] ? { ...it, svgs: lateSvgs[it.id] } : it);
+    return { ...data, items: data.items.map((it) => dec(withSvgs(it), ['caption', 'secTitle', 'page', 'linkText'])), pages: (data.pages || []).map((pg) => dec(pg, ['title'])) };
+  }, [data, lateSvgs]);
   const label = subjectLabel || D.$meta.label;
   const [view, setViewState] = useState('gallery');
   const [chapter, setChapter] = useState(null);

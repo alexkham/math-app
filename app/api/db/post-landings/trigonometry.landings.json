@@ -106,6 +106,21 @@
       "layout": "expanded",
       "fact": "sine-squares-1-to-89-add-to-44-5",
       "video": "pythagorean-identity-short"
+    },
+    "radians-to-degrees": {
+      "page": "/trigonometry/degrees-radians",
+      "anchor": "3",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2027-01-15"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "same-sine-in-degree-and-radian-mode",
+      "video": "radians-to-degrees-short"
     }
   }
 }

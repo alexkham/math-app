@@ -232,7 +232,7 @@ export async function getStaticProps(){
       faqQuestions,
       schemas,
       seoData: {
-        title: "Linear Algebra Visualizer: Free Interactive Tools | Learn Math Class",
+        title: "Linear Algebra Visualizer: Interactive Tools | Learn Math Class",
         description: "Free linear algebra visualizers and calculators: matrix multiplication, Gaussian elimination, vector operations, and linear systems. Step-by-step and free.",
         keywords: keyWords.join(", "),
         url: "/linear-algebra/visual-tools",

@@ -2115,7 +2115,9 @@ The radian is not an arbitrary alternative to degrees. It is the angle measure t
   },
   obj3: {
     title: `Converting Between Degrees and Radians`,
-    content: `The two systems are linked by a single relationship: a half rotation is simultaneously $180°$ and $\\pi$ radians. Every conversion follows from this.
+    content: `@fact[same-sine-in-degree-and-radian-mode]@
+
+The two systems are linked by a single relationship: a half rotation is simultaneously $180°$ and $\\pi$ radians. Every conversion follows from this.
 
 To convert degrees to radians, multiply by $\\frac{\\pi}{180}$:
 

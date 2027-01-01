@@ -36,6 +36,18 @@
       "kind": "short",
       "title": "Combinations With Repetition: At Least One Each",
       "duration": "0:48"
+    },
+    "circular-permutations-short": {
+      "youtube": "0XoMRw6r9-s",
+      "kind": "short",
+      "title": "Circular Permutations: Why (n − 1)!",
+      "duration": "0:51"
+    },
+    "weak-composition-short": {
+      "youtube": "xHmJCKRf0oc",
+      "kind": "short",
+      "title": "Combinations With Repetition: Empty Groups Allowed",
+      "duration": "0:51"
     }
   }
 }

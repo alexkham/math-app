@@ -132,6 +132,12 @@
       "kind": "short",
       "title": "Span of Two Vectors",
       "duration": "1:07"
+    },
+    "order-matters-short": {
+      "youtube": "xdLCDIgYemY",
+      "kind": "short",
+      "title": "Matrix Multiplication: Does Order Matter?",
+      "duration": "1:28"
     }
   }
 }

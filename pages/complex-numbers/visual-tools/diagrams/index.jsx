@@ -10,6 +10,7 @@ import '@/pages/pages.css'
 import Head from 'next/head'
 import DiagramsExplorer from '@/app/components/diagrams-explorer/DiagramsExplorer'
 import diagrams from '@/app/api/db/repositories/diagrams/complex-numbers.json'
+import { trimDiagrams } from '@/app/components/diagrams-explorer/diagramsSplit'
 
 export async function getStaticProps() {
   const keyWords = [
@@ -44,10 +45,10 @@ export async function getStaticProps() {
   }
   return {
     props: {
-      diagrams,
+      diagrams: trimDiagrams(diagrams),
       schemas,
       seoData: {
-        title: 'Complex Numbers Diagrams: Every Figure on the Complex Numbers Pages | Learn Math Class',
+        title: 'Complex Numbers Diagrams: Every Figure | Learn Math Class',
         description: 'Browse every complex numbers diagram in one gallery: the complex plane, operations, polar and exponential forms, roots and powers, each linked to the exact section it illustrates and to the tool that drew it.',
         hubDescription: 'A gallery of every diagram already shown on the complex numbers pages: figures drawn for the lessons and frozen states of the visual tools. Browse by chapter or page, search captions, compare two figures side by side, and jump from any picture to the exact section where it appears or to the tool that drew it.',
         category: 'Diagrams',
@@ -96,7 +97,7 @@ export default function ComplexNumbersDiagramsPage({ diagrams, seoData, schemas 
       <br />
       <br />
       <h1 className='title' style={{ marginTop: '-20px', marginBottom: '10px' }}>Complex Numbers Diagrams</h1>
-      <DiagramsExplorer data={diagrams} subjectLabel="Complex numbers" />
+      <DiagramsExplorer data={diagrams} subjectLabel="Complex numbers" svgSrc="/api/diagrams/complex-numbers" />
       <br />
       <br />
     </>

@@ -611,7 +611,7 @@ A contradiction is the negation of a tautology. Put $\\neg$ and a pair of parent
       demos,
       schemas,
       seoData: {
-        title: "Logic Syntax Tree Builder & Truth Table Generator | Learn Math Class",
+        title: "Logic Syntax Tree Builder & Truth Table Generator",
         description: "Type a propositional logic formula and get its syntax tree and full truth table at once. Shows if it is a tautology, a contradiction or contingent. Free.",
         keywords: keyWords.join(", "),
         url: "/logic/propositional-logic/syntax/tree-builder",

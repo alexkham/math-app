@@ -176,6 +176,22 @@ const trigonometryFacts = {
       video: "pythagorean-identity-short",
       links: {"related":[{"url":"/trigonometry/visual-tools/pythagorean-identities","label":"See the identity in the tool","kicker":"Tool"},{"url":"/trigonometry/identities#co-function","label":"Why sin 89° equals cos 1°","kicker":"On this page"}]},
     },
+    {
+      id: "same-sine-in-degree-and-radian-mode",
+      name: "One number near $3.09$ has the same sine in degree mode and in radian mode",
+      group: "angles",
+      category: "degrees-radians",
+      bridges: [],
+      surprise: "A calculator in the wrong mode seems to give a wrong answer every time, except for $0$.",
+      explanation: "The number is $x = \\frac{180\\pi}{180 + \\pi} \\approx 3.0877$. Convert $x$ radians to degrees: $3.0877 \\times \\frac{180}{\\pi} \\approx 176.9123°$. Now add $x$ degrees: $176.9123° + 3.0877° = 180°$. Two angles that add up to $180°$ have the same sine. So both modes show about $0.0539$. No smaller positive number does this.",
+      summary: "For $x = \\frac{180\\pi}{180 + \\pi} \\approx 3.0877$, the angles $x°$ and $x$ radians add up to $180°$.",
+      builtOn: [{"label":"Degree","url":"/trigonometry/definitions#degree"},{"label":"Radian","url":"/trigonometry/definitions#radian"}],
+      similar: ["same-area-at-40-and-140-degrees","rope-around-the-earth"],
+      lesson: {"url":"/trigonometry/degrees-radians#same-sine-in-degree-and-radian-mode","label":"Degrees and radians"},
+      tabs: [{"title":"Radians to degrees in your head","content":"One radian is about $57.3°$, a little less than $60°$. So multiply by $60$ and take away $5\\%$. For $2$ radians: $120 - 6 = 114°$. The exact value is about $114.6°$."},{"title":"One degree off","content":"One degree is about $\\frac{1}{57.3}$ of a radian, close to $\\frac{1}{60}$. So if you walk $60$ meters in a direction that is wrong by $1°$, you end up about $1$ meter from your goal. Pilots use the same rule: $1°$ off for $60$ miles is about $1$ mile."}],
+      video: "radians-to-degrees-short",
+      links: {"related":[{"url":"/trigonometry/visual-tools/angle-explorer","label":"See an angle in degrees and radians in the tool","kicker":"Tool"},{"url":"/trigonometry/degrees-radians#8","label":"Angles that add up to 180°","kicker":"Lesson"}]},
+    },
   ],
 };
 

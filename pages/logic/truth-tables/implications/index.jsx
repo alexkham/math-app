@@ -261,7 +261,7 @@ export default function ImplicationsTruthTablesPage({ pageTheorems,  formulaSumm
           panelWidth='300px'
           iconColor='white'
           panelBackgroundColor='#f2f2f2'/> 
-      <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Implications Truth Tables</h1> 
+      <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Implication Truth Tables</h1> 
 
       <br/>
       <div style={{display: 'grid', gridTemplateColumns: '200px 1fr', gap: '0px', alignItems: 'start', paddingTop: '30px'}}>
@@ -404,7 +404,7 @@ Filling in the column for P → Q means going through the four rows one by one. 
 
 • **[Inverse](!/logic/truth-tables/implications#7)**: ¬P → ¬Q — negates both antecedent and consequent. Not logically equivalent to P → Q.
 
-• **[Contrapositive](!/logic/truth-tables/implications#8)**: ¬Q → ¬P — reverses and negates. Logically equivalent to P → Q.
+• **[Contrapositive](!/logic/truth-tables/implications#8)**: ¬Q → ¬P — reverses and negates. [Logically equivalent](!/logic/propositional-logic/semantics/equivalences) to P → Q.
 
 The contrapositive equivalence (P → Q ≡ ¬Q → ¬P) is one of the most important results in propositional logic. It is the basis of proof by contrapositive: to prove "if P then Q," it suffices to prove "if not Q then not P." The converse and inverse, while related to each other (each is the contrapositive of the other), are not equivalent to the original implication, and neither follows from it.`,
       before: ``,
@@ -412,7 +412,7 @@ The contrapositive equivalence (P → Q ≡ ¬Q → ¬P) is one of the most impo
       link: ``,
     },
     obj3: {
-      title: `P → Q: Material Implication`,
+      title: `P → Q: If P Then Q (P Implies Q)`,
       content: `The material [implication](!/logic/propositional-logic/semantics/implication) P → Q is the foundational conditional in propositional logic. It is defined by the equivalence P → Q ≡ ¬P ∨ Q: the implication is true whenever P is false or Q is true (or both).
 
 @academic[pitfall,aside:true,width:35%:Negating Q instead of P
@@ -421,7 +421,11 @@ Rewriting P → Q as P ∨ ¬Q fails at P = F, Q = T: there P → Q is T but P �
 
 The only falsifying assignment is P = T, Q = F. This single false row captures the core idea of logical consequence — a true premise cannot lead to a false conclusion.
 
-Material implication is used throughout mathematics to express theorems, definitions, and inference rules. Every mathematical theorem of the form "if hypothesis then conclusion" is a material conditional. The [truth table](!/logic/truth-tables) for P → Q has three true rows and one false row.`,
+Material implication is used throughout mathematics to express theorems, definitions, and inference rules. Every mathematical theorem of the form "if hypothesis then conclusion" is a material conditional. The [truth table](!/logic/truth-tables) for P → Q has three true rows and one false row.
+
+P → Q is read in several ways: "if P then Q", "P implies Q", "P only if Q" and "Q if P". All of them have the same truth table. Row by row: T → T = T, T → F = F, F → T = T, F → F = T.
+
+The negation of P → Q is P ∧ ¬Q, the one case in which it fails. So (P → Q) ∧ (P ∧ ¬Q) is a [contradiction](!/logic/propositional-logic/semantics/contradiction): no row makes both parts true.`,
       before: ``,
       after: ``,
       link: ``,
@@ -488,7 +492,7 @@ The inverse is false when P is false and Q is true. Confusing the inverse with t
       content: ``,
   contentAfterRule1: `
 
-Their truth tables are identical: both are false only when P is true and Q is false (equivalently, when ¬Q is true and ¬P is false).
+Their truth tables are identical: both are false only when P is true and Q is false (equivalently, when ¬Q is true and ¬P is false). So (P → Q) ↔ (¬Q → ¬P) is true in every row: it is a [tautology](!/logic/truth-tables/tautologies).
 
 @academic[pitfall,aside:true,width:35%:Negating without reversing
 Forming the contrapositive by negating both parts but keeping their order gives the inverse ¬P → ¬Q, which differs from P → Q at P = F, Q = T: P → Q is T, ¬P → ¬Q is F. The parts must also swap: ¬Q → ¬P.

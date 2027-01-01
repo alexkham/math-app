@@ -211,6 +211,9 @@
     .pageLayout {
       flex-direction: column;
       padding: 1rem;
+      /* Added 2027-01-01: the base rule sets min-width: 1200px, which made the page
+         1,200 px wide on a phone. */
+      min-width: 0;
     }
   
     .container, .explanationContainer {

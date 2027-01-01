@@ -599,7 +599,7 @@ Breakdown adds: Multiply by r.`, at: 'tl' },
          explanations,
          stateUnits,
           seoData: {
-        title: "Euler's Formula Visualizer: e^iθ = cos θ + i sin θ | Learn Math Class",
+        title: "Euler's Formula Visualizer: e^iθ = cos θ + i sin θ",
         description: "Interactive Euler's formula visualization on the complex plane. Drag points, adjust angle and radius, and see real-time trigonometric breakdowns for e^iθ.",
         keywords: keyWords.join(", "),
         url: "/complex-numbers/visual-tools/euler-formula",

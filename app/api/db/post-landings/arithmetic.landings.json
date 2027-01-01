@@ -30,6 +30,22 @@
       "layout": "compact",
       "fact": null,
       "video": "equivalent-fractions-short"
+    },
+    "simplifying-fractions": {
+      "page": "/arithmetic/fractions/equivalent",
+      "anchor": "3",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "video",
+          "date": "2027-01-14"
+        }
+      ],
+      "widget": "MediaWidget",
+      "layout": "compact",
+      "fact": null,
+      "video": null,
+      "note": "The video is made (vid-20-simplifying-fractions.mp4) but was not on YouTube on 2027-01-01. Once uploaded: add it to arithmetic.videos.json as simplifying-fractions-short and add that key to the getVideos list of the page."
     }
   }
 }

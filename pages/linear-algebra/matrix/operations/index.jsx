@@ -3976,7 +3976,9 @@ Once the sizes fit, the [matrix multiplication visualizer](!/visual-tools/matrix
   },
   obj6: {
     title: `Matrix Multiplication — Properties`,
-    content: `Matrix multiplication obeys several familiar algebraic rules and violates one that is deeply ingrained from scalar arithmetic.
+    content: `@fact[ab-zero-while-ba-is-not]@
+
+Matrix multiplication obeys several familiar algebraic rules and violates one that is deeply ingrained from scalar arithmetic.
 
 [Associativity holds](https://linearalgebranotes.com/matrices/matrix-multiplication#rule-associative) whenever all products are defined:
 

@@ -501,7 +501,7 @@ export async function getStaticProps(){
       faqQuestions,
       schemas,
       seoData: {
-        title: "Probability Visualizer: Free Interactive Probability Tools | Learn Math Class",
+        title: "Probability Visualizer: Interactive Tools | Learn Math Class",
         description: "Interactive probability visualization tools including distributions, conditional probability, Venn diagrams, expected value, variance, and probability functions with real-time feedback.",
         keywords: keyWords.join(", "),
         url: "/probability/visual-tools",

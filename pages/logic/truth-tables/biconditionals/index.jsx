@@ -189,7 +189,7 @@ Taking P ↔ Q to mean "P and Q are both true" marks the FF row F, which is the 
           id: 'caveat',
           lead: `What the name buys: one symbol that carries two implications at once.`,
           content: [
-            `The biconditional is equivalent to the conjunction of two conditionals: P ↔ Q ≡ (P → Q) ∧ (Q → P). This means P is both sufficient and necessary for Q. In mathematics, "if and only if" (abbreviated iff) signals that a definition or characterization is being given — the two sides are interchangeable.`,
+            `The biconditional is equivalent to the conjunction of two [conditionals](!/logic/truth-tables/implications): P ↔ Q ≡ (P → Q) ∧ (Q → P). This means P is both sufficient and necessary for Q. In mathematics, "if and only if" (abbreviated iff) signals that a definition or characterization is being given — the two sides are interchangeable.`,
             `So proving a biconditional always means proving two things, and once proved it lets either side replace the other. The next section, [biconditionals and logical equivalence](!/logic/truth-tables/biconditionals#2), shows when that replacement is guaranteed.`,
           ],
         },
@@ -423,7 +423,7 @@ Taking P ↔ Q to mean "P and Q are both true" marks the FF row F, which is the 
           panelWidth='300px'
           iconColor='white'
           panelBackgroundColor='#f2f2f2'/> 
-      <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Biconditionals (Double Implications) Truth Tables</h1> 
+      <h1 className='title' style={{marginTop:'0px',marginBottom:'10px'}}>Biconditional Truth Tables: The Logical Biconditional P ↔ Q</h1> 
 
       <br/>
       <div style={{display: 'grid', gridTemplateColumns: '200px 1fr', gap: '0px', alignItems: 'start', paddingTop: '30px'}}>
@@ -487,7 +487,7 @@ export async function getStaticProps() {
 
   const biconditionalExplanations = {
     'P ↔ Q': {
-      text: "This formula represents the most basic biconditional relationship in propositional logic. It states that P and Q must have the same truth value - both true or both false. The biconditional is equivalent to the conjunction of two implications (P→Q) ∧ (Q→P), demonstrating that logical equivalence requires mutual implication. This fundamental relation is used to establish definitions and equivalences in formal logical systems.",
+      text: "This formula represents the most basic biconditional relationship in propositional logic. It states that P and Q must have the same truth value - both true or both false. The biconditional is equivalent to the conjunction of two [implications](!/logic/truth-tables/implications) (P→Q) ∧ (Q→P), demonstrating that logical equivalence requires mutual implication. This fundamental relation is used to establish definitions and equivalences in formal logical systems.",
       links: [
         { title: "Generate Your Own Logical Expressions and See the Truth Tables", link: "/logic/truth-tables" },
         { title: "Check our logic equivalence validator", link: "/logic/propositional-logic/semantics/equivalence-validator" },
@@ -596,13 +596,13 @@ The truth table for P ↔ Q has two true rows (TT and FF) and two false rows (TF
       content: ``,
   contentAfterRule5: `
 
-Logical equivalence means the two formulas have identical truth tables: they agree on every possible input.
+[Logical equivalence](!/logic/propositional-logic/semantics/equivalences) means the two formulas have identical truth tables: they agree on every possible input.
 
 @academic[pitfall,aside:true,width:35%:Checking only some rows
 Seeing (P → Q) ↔ (Q → P) come out T at P = Q = T and at P = Q = F suggests that P → Q and Q → P are equivalent. At P = T, Q = F it is F, so they are not: only a biconditional that is T in all four rows gives an equivalence.
 [Read more](!#pitfall-checking-only-some-rows)]@
 
-Many of the formulas on this page are tautological biconditionals. For example, (P ↔ Q) ↔ ((P → Q) ∧ (Q → P)) is true in every row, confirming that "if and only if" and "mutual [implication](!/logic/propositional-logic/semantics/implication)" mean exactly the same thing.
+Many of the formulas on this page are [tautological](!/logic/truth-tables/tautologies) biconditionals. For example, (P ↔ Q) ↔ ((P → Q) ∧ (Q → P)) is true in every row, confirming that "if and only if" and "mutual [implication](!/logic/propositional-logic/semantics/implication)" mean exactly the same thing.
 
 Key properties of the biconditional include symmetry (P ↔ Q ≡ Q ↔ P), transitivity (if P ↔ Q and Q ↔ R then P ↔ R), and preservation under negation ((P ↔ Q) ↔ (¬P ↔ ¬Q)). These properties make the biconditional the natural connective for expressing equivalences in formal systems.`,
       before: ``,
@@ -610,12 +610,16 @@ Key properties of the biconditional include symmetry (P ↔ Q ≡ Q ↔ P), tran
       link: ``,
     },
     obj3: {
-      title: `P ↔ Q: The Basic Biconditional`,
+      title: `P ↔ Q: The Biconditional Statement`,
       content: `P ↔ Q is the fundamental biconditional. It asserts that P and Q share the same truth value. When both are true, the biconditional is true. When both are false, it is also true. When they differ, it is false.
 
 The decomposition P ↔ Q ≡ (P → Q) ∧ (Q → P) shows that the biconditional requires mutual [implication](!/logic/propositional-logic/semantics/implication): P implies Q (the "only if" direction) and Q implies P (the "if" direction). This is why "if and only if" proofs in mathematics always have two parts — one for each direction.
 
-The biconditional can also be expressed using other connectives: P ↔ Q ≡ (P ∧ Q) ∨ (¬P ∧ ¬Q), which directly states that either both hold or neither does.`,
+The biconditional can also be expressed using other connectives: P ↔ Q ≡ (P ∧ Q) ∨ (¬P ∧ ¬Q), which directly states that either both hold or neither does.
+
+The logical biconditional P ↔ Q is also called a biconditional statement, a double implication or a bi-implication. It is read "P if and only if Q" (P iff Q). Row by row: T ↔ T = T, T ↔ F = F, F ↔ T = F, F ↔ F = T. A biconditional statement is true exactly when the conditional P → Q and its converse Q → P are both true.
+
+The negation of P ↔ Q is the exclusive or P ⊕ Q: true when the two values differ. So (P ⊕ Q) ∧ (P ↔ Q) is a [contradiction](!/logic/propositional-logic/semantics/contradiction): no row makes both parts true.`,
       before: ``,
       after: ``,
       link: ``,
@@ -688,7 +692,7 @@ While section 5 shows the biconditional is the conjunction of both implications 
 
 P → Q and ¬Q → ¬P have identical truth tables — they are true and false in exactly the same rows.
 
-The contrapositive equivalence is one of the most important results in propositional logic and one of the most used tools in mathematical proof. To prove "if P then Q," it is often easier to prove "if not Q then not P" — the two statements are logically identical.
+The [contrapositive](!/logic/truth-tables/implications#8) equivalence is one of the most important results in propositional logic and one of the most used tools in mathematical proof. To prove "if P then Q," it is often easier to prove "if not Q then not P" — the two statements are logically identical.
 
 Note that this is a biconditional [tautology](!/logic/propositional-logic/semantics/tautology): both directions hold. The conditional implies its contrapositive, and the contrapositive implies the original conditional. This is stronger than the converse or inverse relationships, which are not equivalent to the original.`,
       before: ``,

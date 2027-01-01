@@ -3373,6 +3373,19 @@ const styles = {
     transition: 'all 0.2s',
     boxShadow: '0 4px 12px rgba(36,93,225,0.3)',
   },
+  saveBtn: {
+    flex: 1,
+    padding: '14px',
+    background: 'linear-gradient(135deg, #0f766e 0%, #115e59 100%)',
+    color: 'white',
+    border: '2px solid #115e59',
+    borderRadius: '6px',
+    cursor: 'pointer',
+    fontSize: '14px',
+    fontWeight: '700',
+    transition: 'all 0.2s',
+    boxShadow: '0 4px 12px rgba(15,118,110,0.3)',
+  },
   clearBtn: {
     flex: 1,
     padding: '14px',
@@ -3535,6 +3548,19 @@ export default function NewMultipleTypeWriter({ toolLinks }) {
       setInput(prev => prev + char);
     }
     textareaRef.current?.focus();
+  };
+
+  const saveToFile = () => {
+    if (!input) return;
+    const blob = new Blob([input], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'math-text.txt';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
   };
 
   const copyToClipboard = () => {
@@ -3812,6 +3838,14 @@ export default function NewMultipleTypeWriter({ toolLinks }) {
               }}
             >
               Copy to Clipboard
+            </button>
+            <button
+              style={styles.saveBtn}
+              onClick={saveToFile}
+              disabled={!input}
+              title="Download the text as a .txt file"
+            >
+              Save as .txt
             </button>
             <button
               style={styles.clearBtn}

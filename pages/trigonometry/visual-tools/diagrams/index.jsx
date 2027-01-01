@@ -10,6 +10,7 @@ import '@/pages/pages.css'
 import Head from 'next/head'
 import DiagramsExplorer from '@/app/components/diagrams-explorer/DiagramsExplorer'
 import diagrams from '@/app/api/db/repositories/diagrams/trigonometry.json'
+import { trimDiagrams } from '@/app/components/diagrams-explorer/diagramsSplit'
 
 export async function getStaticProps() {
   const keyWords = [
@@ -44,10 +45,10 @@ export async function getStaticProps() {
   }
   return {
     props: {
-      diagrams,
+      diagrams: trimDiagrams(diagrams),
       schemas,
       seoData: {
-        title: 'Trigonometry Diagrams: Every Figure on the Trig Pages | Learn Math Class',
+        title: 'Trigonometry Diagrams: Every Figure | Learn Math Class',
         description: 'Browse every trigonometry diagram in one gallery: angles, identities, triangles and graphs, each linked to the exact section it illustrates and to the tool that drew it.',
         hubDescription: 'A gallery of every diagram already shown on the trigonometry pages: figures drawn for the lessons and frozen states of the visual tools. Browse by chapter or page, search captions, compare two figures side by side, and jump from any picture to the exact section where it appears or to the tool that drew it.',
         category: 'Diagrams',
@@ -96,7 +97,7 @@ export default function TrigonometryDiagramsPage({ diagrams, seoData, schemas })
       <br />
       <br />
       <h1 className='title' style={{ marginTop: '-20px', marginBottom: '10px' }}>Trigonometry Diagrams</h1>
-      <DiagramsExplorer data={diagrams} subjectLabel="Trigonometry" />
+      <DiagramsExplorer data={diagrams} subjectLabel="Trigonometry" svgSrc="/api/diagrams/trigonometry" />
       <br />
       <br />
     </>

@@ -520,7 +520,7 @@ Marginals still sum to 1.`, at: 'bl' },
       faqQuestions,
       schemas,
       seoData: {
-        title: "Total Probability Visualizer - Interactive Tool | Learn Math Class",
+        title: "Total Probability Visualizer: Interactive Tool | Learn Math Class",
         description: "Visualize the law of total probability with interactive tree diagrams. Calculate marginal, joint, and conditional probabilities with real-time updates and path highlighting.",
         keywords: keyWords.join(", "),
         url: "/probability/visual-tools/total-probability",

@@ -121,6 +121,21 @@
       "layout": "expanded",
       "fact": "balls-through-pins-make-a-bell",
       "video": null
+    },
+    "at-least-one-six": {
+      "page": "/probability/events",
+      "anchor": "patterns",
+      "posts": [
+        {
+          "network": "facebook",
+          "kind": "photo",
+          "date": "2027-01-14"
+        }
+      ],
+      "widget": "FactWidget",
+      "layout": "expanded",
+      "fact": "one-six-in-six-dice-beats-two-in-twelve",
+      "video": null
     }
   }
 }
